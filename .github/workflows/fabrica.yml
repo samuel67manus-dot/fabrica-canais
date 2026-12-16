@@ -58,8 +58,8 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: kokoro-82m-v1
-      - name: Dependências Python (torch só CPU, bem menor)
-        run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt pytest
+      - name: Dependências Python (torch só CPU; 2.8 porque o torch 2.16 tirou o torch.jit.script que a voz Kokoro usa)
+        run: pip install "torch==2.8.0" --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt pytest
       - run: npm ci
         working-directory: render
       - name: Claude Code (reserva para escrever roteiros com o plano)
