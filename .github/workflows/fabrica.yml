@@ -1,0 +1,128 @@
+name: fabrica
+
+# Horários em UTC (São Paulo = UTC-3):
+#  13:00 UTC = 10:00 SP  -> analisa a central, produz os vídeos de AMANHÃ e agenda no YouTube (publishAt)
+#  21:45 UTC = 18:45 SP  -> manda o vídeo de HOJE para o TikTok (a API não agenda)
+on:
+  schedule:
+    - cron: "0 13 * * *"
+    - cron: "45 21 * * *"
+  workflow_dispatch:
+    inputs:
+      comando:
+        description: "ciclo | produzir | publicar | aprovar | analisar"
+        default: ciclo
+      canal:
+        description: "todos ou o slug do canal"
+        default: todos
+      data:
+        description: "amanha, hoje ou AAAA-MM-DD"
+        default: amanha
+      plataforma:
+        description: "youtube ou tiktok (para publicar)"
+        default: youtube
+
+permissions:
+  contents: write   # grava estado/ e pautas/ de volta no repositório
+  actions: read     # baixa o vídeo do dia anterior para o TikTok
+
+concurrency:
+  group: fabrica
+  cancel-in-progress: false
+
+env:
+  TZ: America/Sao_Paulo
+  PUBLICAR: ${{ vars.PUBLICAR }}               # só "sim" libera envio real
+  # roteiros: 1º o que a rotina do Claude Duet gravou na central; 2º Claude Code com o token do plano
+  CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  FABRICA_ROTEIRO: central,claude-code
+  FABRICA_SEGREDO: ${{ secrets.FABRICA_SEGREDO }}
+  FABRICA_SAIDA: saida
+
+jobs:
+  produzir:
+    # os horários só rodam com a variável do repositório FABRICA_LIGADA = sim (desligada até o seu sim)
+    if: github.event_name == 'workflow_dispatch' || (vars.FABRICA_LIGADA == 'sim' && github.event.schedule == '0 13 * * *')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: render/package-lock.json }
+      - name: Programas do sistema
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+      - name: Modelo de voz em cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-82m-v1
+      - name: Dependências Python (torch só CPU, bem menor)
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt pytest
+      - run: npm ci
+        working-directory: render
+      - name: Claude Code (reserva para escrever roteiros com o plano)
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Testes antes de tudo
+        run: python -m pytest -q tests
+      - name: Data alvo
+        id: data
+        env: { ENTRADA_DATA: "${{ github.event.inputs.data || 'amanha' }}" }
+        run: |
+          D="$ENTRADA_DATA"
+          case "$D" in amanha) D=$(date -d tomorrow +%F);; hoje) D=$(date +%F);; esac
+          [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "data inválida"; exit 1; }
+          echo "dia=$D" >> "$GITHUB_OUTPUT"
+      - name: Rodar a fábrica
+        # entradas passam por variáveis de ambiente, nunca coladas no script (evita injeção de comando)
+        env:
+          CMD: ${{ github.event.inputs.comando || 'ciclo' }}
+          CANAL: ${{ github.event.inputs.canal || 'todos' }}
+          PLATAFORMA: ${{ github.event.inputs.plataforma || 'youtube' }}
+          DIA: ${{ steps.data.outputs.dia }}
+        run: |
+          case "$CMD" in ciclo|produzir|publicar|aprovar|analisar) ;; *) echo "comando inválido"; exit 1;; esac
+          if [ "$CMD" = "analisar" ]; then python -m fabrica analisar; exit $?; fi
+          if [ "$CMD" = "ciclo" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; fi
+          python -m fabrica "$CMD" --canal "$CANAL" --data "$DIA" --plataforma "$PLATAFORMA" --real
+      - name: Guardar vídeos (3 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ steps.data.outputs.dia }}
+          path: saida/
+          retention-days: 3
+          if-no-files-found: ignore
+      - name: Gravar estado no repositório
+        if: always()
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          git add estado pautas
+          git diff --cached --quiet || (git commit -m "estado: ${{ github.run_id }}" && git push)
+
+  tiktok:
+    if: vars.FABRICA_LIGADA == 'sim' && github.event.schedule == '45 21 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install pyyaml requests pydantic numpy
+      - name: Baixar os vídeos de hoje (produzidos ontem)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          NOME="videos-$(date +%F)"
+          ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$NOME" --jq '.artifacts[0].workflow_run.id // empty')
+          if [ -z "$ID" ]; then echo "sem $NOME: nada para o TikTok hoje"; exit 0; fi
+          gh run download "$ID" -n "$NOME" --dir saida
+      - run: python -m fabrica publicar --canal todos --data hoje --plataforma tiktok --real
+      - name: Gravar estado no repositório
+        if: always()
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          git add estado
+          git diff --cached --quiet || (git commit -m "estado tiktok: ${{ github.run_id }}" && git push)

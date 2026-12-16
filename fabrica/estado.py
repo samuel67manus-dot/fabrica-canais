@@ -1,0 +1,38 @@
+"""Memória da fábrica em JSON versionado no próprio repositório (o workflow faz commit)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from .config import ESTADO
+
+ARQ = ESTADO / "publicados.json"
+
+
+def ler() -> dict:
+    if not ARQ.exists():
+        return {}
+    return json.loads(ARQ.read_text(encoding="utf-8") or "{}")
+
+
+def gravar(dados: dict) -> None:
+    ARQ.parent.mkdir(parents=True, exist_ok=True)
+    tmp = ARQ.with_suffix(".tmp")
+    tmp.write_text(json.dumps(dados, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
+    tmp.replace(ARQ)
+
+
+def registro(slug: str, dia: str) -> dict:
+    return ler().get(slug, {}).get(dia, {})
+
+
+def atualizar(slug: str, dia: str, **campos) -> dict:
+    dados = ler()
+    reg = dados.setdefault(slug, {}).setdefault(dia, {})
+    reg.update(campos)
+    gravar(dados)
+    return reg
+
+
+def pautas_usadas(slug: str) -> set[str]:
+    return {r.get("pauta", "").strip().lower() for r in ler().get(slug, {}).values() if r.get("pauta")}

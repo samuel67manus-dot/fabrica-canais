@@ -1,0 +1,7 @@
+anthropic>=0.75   # só para a opção FABRICA_ROTEIRO=api (desligada)
+pydantic>=2.7
+pyyaml>=6
+requests>=2.31
+kokoro>=0.9
+soundfile>=0.12
+numpy>=1.26

@@ -1,0 +1,31 @@
+slug: corte-das-coisas
+nome: Corte das Coisas
+idioma: pt-BR
+voz: pf_dora           # Kokoro, português (confira com a voz usada no PC)
+lang_code: p
+velocidade: 1.05
+handle: "@cortedascoisas"
+cta: "Segue pra ver por dentro de mais coisas"
+formato: short
+duracao_alvo: [45, 70]
+mascote: true
+paleta: {fundo1: "#0b3d2e", fundo2: "#127a5a", acento: "#ff8c42", acento2: "#ffd166", texto: "#ffffff"}
+rodape: "Narração com voz sintética. Animação feita em código."
+musica: null              # ex.: {arquivo: musica/faixa.mp3, credito: "Música: ... CC BY 4.0", volume: 0.12}
+estilo: >
+  Como as coisas do dia a dia funcionam por dentro (objetos, comidas, invenções).
+  Português do Brasil, segunda pessoa, frases curtas, um "uau" a cada poucos segundos.
+  Nada de política, saúde ou conselhos perigosos.
+checar_fatos: true
+aprovacao_humana: false
+publicar: false
+youtube:
+  channel_id: UCfjiXG5Dxx3G3nAA3GV1-vQ
+  horario: "19:00"
+  categoria: "27"
+  idioma_audio: pt-BR
+  conteudo_sintetico: false
+tiktok:
+  handle: cortedascoisas7
+  horario: "19:00"
+  modo: inbox

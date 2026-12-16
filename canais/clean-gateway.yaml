@@ -1,0 +1,31 @@
+slug: clean-gateway
+nome: Clean Gateway
+idioma: en
+voz: am_michael
+lang_code: a
+velocidade: 1.0
+handle: "@cleangatewaymaps"
+cta: "Full case on the channel"
+formato: short
+duracao_alvo: [45, 60]
+mascote: false
+paleta: {fundo1: "#0d1b2a", fundo2: "#1b263b", acento: "#e63946", acento2: "#a8dadc", texto: "#f1faee"}
+rodape: "Synthetic voice. Animation made in code."
+musica: null              # ex.: {arquivo: musica/faixa.mp3, credito: "Música: ... CC BY 4.0", volume: 0.12}
+estilo: >
+  Real heists and cons explained like a map briefing: the plan, the route, the one
+  mistake. Neutral, factual tone. Never name private people who were not convicted.
+  State disputed numbers as disputed.
+checar_fatos: true
+aprovacao_humana: true   # caso real com pessoas reais: fica parado esperando seu ok (ver README)
+publicar: false
+youtube:
+  channel_id: UC0TZV_vRfe8oTr3HsGqJtfQ
+  horario: "14:00"
+  categoria: "27"
+  idioma_audio: en
+  conteudo_sintetico: false
+tiktok:
+  handle: cleangatewaymaps
+  horario: "14:00"
+  modo: inbox

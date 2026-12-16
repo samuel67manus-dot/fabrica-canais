@@ -1,0 +1,6 @@
+node_modules/
+saida/
+.cache/
+__pycache__/
+render/public/narracao-*.wav
+checagem-total/

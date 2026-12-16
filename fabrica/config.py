@@ -1,0 +1,66 @@
+from __future__ import annotations
+
+import os
+import re
+from datetime import date, datetime, time, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import yaml
+
+RAIZ = Path(__file__).resolve().parent.parent
+SP = ZoneInfo("America/Sao_Paulo")
+SAIDA = Path(os.environ.get("FABRICA_SAIDA", RAIZ / "saida"))
+ESTADO = RAIZ / "estado"
+
+
+class ErroFabrica(Exception):
+    """Erro com mensagem curta e clara, sem dados sensíveis."""
+
+
+def carregar_canal(slug: str) -> dict:
+    if not re.fullmatch(r"[a-z0-9-]{2,40}", slug or ""):
+        raise ErroFabrica("nome de canal inválido")
+    caminho = RAIZ / "canais" / f"{slug}.yaml"
+    if not caminho.exists():
+        raise ErroFabrica(f"canal desconhecido: {slug}")
+    c = yaml.safe_load(caminho.read_text(encoding="utf-8"))
+    for campo in ("slug", "nome", "idioma", "voz", "lang_code", "paleta", "youtube", "tiktok", "duracao_alvo"):
+        if campo not in c:
+            raise ErroFabrica(f"{slug}.yaml sem o campo '{campo}'")
+    return c
+
+
+def todos_canais() -> list[str]:
+    return sorted(p.stem for p in (RAIZ / "canais").glob("*.yaml"))
+
+
+def data_alvo(txt: str | None) -> date:
+    hoje = datetime.now(SP).date()
+    if not txt or txt == "hoje":
+        return hoje
+    if txt == "amanha":
+        return hoje + timedelta(days=1)
+    return date.fromisoformat(txt)
+
+
+def horario_publicacao(dia: date, hhmm: str) -> datetime:
+    h, m = (int(x) for x in hhmm.split(":"))
+    return datetime.combine(dia, time(h, m), tzinfo=SP).astimezone(timezone.utc)
+
+
+def pasta_video(slug: str, dia: date) -> Path:
+    p = SAIDA / slug / dia.isoformat()
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def pode_publicar(canal: dict, real: bool) -> tuple[bool, str]:
+    """Três travas: o canal liberado no yaml, a flag --real e PUBLICAR=sim no ambiente."""
+    if not real:
+        return False, "ensaio (sem --real)"
+    if not canal.get("publicar"):
+        return False, f"canal {canal['slug']} com publicar: false"
+    if os.environ.get("PUBLICAR", "").lower() != "sim":
+        return False, "variável PUBLICAR diferente de 'sim'"
+    return True, "liberado"

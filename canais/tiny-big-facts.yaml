@@ -1,0 +1,31 @@
+slug: tiny-big-facts
+nome: Tiny Big Facts
+idioma: en
+voz: af_heart          # Kokoro, a mesma voz aprovada no PC
+lang_code: a           # Kokoro: a = inglês americano
+velocidade: 1.05
+handle: "@TinyBigFacts-d5r"
+cta: "Follow for a tiny big fact a day"
+formato: short
+duracao_alvo: [45, 70]   # segundos
+mascote: true
+paleta: {fundo1: "#1b1464", fundo2: "#6a1b9a", acento: "#ffd23f", acento2: "#3bceac", texto: "#ffffff"}
+rodape: "Synthetic voice. Animation made in code."
+musica: null              # ex.: {arquivo: musica/faixa.mp3, credito: "Música: ... CC BY 4.0", volume: 0.12}
+estilo: >
+  Curious, playful facts about everyday things, animals and the human body that sound
+  impossible but are true. Second person, short punchy sentences, one surprise every
+  few seconds. No gore, no medical advice, no politics.
+checar_fatos: true
+aprovacao_humana: false
+publicar: false          # chave geral do canal: só vira true depois do seu sim
+youtube:
+  channel_id: UCc8KIeOt8-PW9SlP6c9PYXw
+  horario: "19:00"       # horário de São Paulo
+  categoria: "27"        # Educação
+  idioma_audio: en
+  conteudo_sintetico: false   # animação 2D não é "realista"; ver README
+tiktok:
+  handle: tinybigfacts.ofc
+  horario: "19:00"
+  modo: inbox            # inbox = rascunho no app (sem auditoria) | direto = posta sozinho (pede auditoria do app)

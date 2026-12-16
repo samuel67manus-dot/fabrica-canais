@@ -1,0 +1,14 @@
+{"canais": [
+ {"canal": "tiny-big-facts", "perfis": [
+   {"plataforma": "youtube", "seguidores": 1, "avisos": [], "videos": [
+     {"titulo": "Why does Velcro stick without glue?", "views": 577, "pct_assistido": 49.27},
+     {"titulo": "How does a cat's tongue clean its fur?", "views": 502},
+     {"titulo": "How does an elephant move its trunk?", "views": 51}]},
+   {"plataforma": "tiktok", "seguidores": 0, "avisos": [], "videos": [
+     {"titulo": "Why does Velcro stick without glue?", "views": 0}]}]},
+ {"canal": "corte-das-coisas", "perfis": [
+   {"plataforma": "youtube", "seguidores": 1, "avisos": [{"texto": "teste de aviso"}], "videos": [
+     {"titulo": "Como o velcro gruda sem cola? #shorts", "views": 415, "pct_assistido": 26.88},
+     {"titulo": "Por que o gelo boia na água? #shorts", "views": 248, "pct_assistido": 33.59},
+     {"titulo": "Por que o ímã só gruda de um lado? #shorts", "views": 209}]}]}
+]}
