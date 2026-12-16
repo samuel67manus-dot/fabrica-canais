@@ -1,8 +1,9 @@
 """Envio para o YouTube pela API oficial (upload retomável), já agendado com publishAt.
 
-Custo de cota: ~1.600 unidades por upload (a cota grátis padrão é 10.000 por dia).
-Enquanto o projeto do Google não passar pela auditoria da API do YouTube, todo vídeo enviado
-pela API fica privado. A fábrica detecta isso e avisa em vez de fingir que agendou.
+Cota: cada upload gasta 1 unidade do balde "Video Uploads" (100 por dia, sobra para 3 canais).
+Segundo a documentação do videos.insert (lida em 16/12/2026), vídeos de projetos não verificados
+não ficam mais presos no modo privado. Mesmo assim, se o YouTube devolver o vídeo sem horário de
+publicação, a fábrica avisa em vez de fingir que agendou.
 """
 from __future__ import annotations
 
@@ -106,5 +107,5 @@ def enviar(canal: dict, video: Path, meta: dict, quando: datetime) -> dict:
         "id": dados.get("id"),
         "url": f"https://youtube.com/shorts/{dados.get('id')}",
         "agendado_para": st.get("publishAt"),
-        "privado_por_falta_de_auditoria": not agendado,
+        "ficou_sem_agendamento": not agendado,
     }

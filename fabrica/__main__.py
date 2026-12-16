@@ -133,8 +133,8 @@ def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
         from .publicar_youtube import enviar
 
         res = enviar(canal, video, meta, quando)
-        if res["privado_por_falta_de_auditoria"]:
-            log("[aviso] YouTube aceitou mas deixou privado: o projeto da API ainda não passou na auditoria")
+        if res["ficou_sem_agendamento"]:
+            log("[aviso] YouTube aceitou o vídeo mas ele ficou privado, sem horário de publicação: confira no Studio")
     else:
         from .publicar_tiktok import enviar
 

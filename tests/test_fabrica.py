@@ -133,7 +133,7 @@ def test_youtube_upload_agendado(canal, tmp_path, monkeypatch):
     assert st["privacyStatus"] == "private" and st["publishAt"] == "2026-12-18T22:00:00.000Z"
     assert st["selfDeclaredMadeForKids"] is False and "containsSyntheticMedia" in st
     assert "Synthetic voice" in enviado["corpo"]["snippet"]["description"]
-    assert len(puts) == 2 and r["agendado_para"] and not r["privado_por_falta_de_auditoria"]
+    assert len(puts) == 2 and r["agendado_para"] and not r["ficou_sem_agendamento"]
 
 
 @pytest.mark.parametrize("tam", [3_000_000, 10 * 1024 * 1024, 57_000_000])
