@@ -1,0 +1,72 @@
+{
+  "canal": "clean-gateway",
+  "tem_dados": true,
+  "plataformas": {
+    "youtube": {
+      "mediana_views": 13.0,
+      "seguidores": 0,
+      "top": [
+        [
+          "The cameras recorded nothing #shorts",
+          135
+        ],
+        [
+          "They built a fake turf shop to rob a central bank #shorts",
+          125
+        ],
+        [
+          "They stole millions, then bought cars #shorts",
+          26
+        ]
+      ],
+      "fracos": [
+        [
+          "They Dug an 80-Metre Tunnel to Brazil's Central Bank. No Alarm Went Off.",
+          0
+        ],
+        [
+          "They broke in a week early #shorts",
+          0
+        ]
+      ],
+      "retencao_media": 50.5
+    },
+    "tiktok": {
+      "mediana_views": 0,
+      "seguidores": 0,
+      "top": [
+        [
+          "Step one: rob a central bank. Step two: go car shopping with cash. Synthetic voice. #truecrime #heist #CleanGateway",
+          0
+        ],
+        [
+          "Eight hours inside a central bank vault. No recording. Synthetic voice. #truecrime #heist #CleanGateway",
+          0
+        ],
+        [
+          "They opened a turf shop. It never sold any turf. Synthetic voice. #truecrime #heist #CleanGateway",
+          0
+        ]
+      ],
+      "fracos": [
+        [
+          "Step one: rob a central bank. Step two: go car shopping with cash. Synthetic voice. #truecrime #heist #CleanGateway",
+          0
+        ],
+        [
+          "Eight hours inside a central bank vault. No recording. Synthetic voice. #truecrime #heist #CleanGateway",
+          0
+        ]
+      ],
+      "retencao_media": null
+    }
+  },
+  "linhas": [
+    "youtube: mediana 13 views; melhores: \"The cameras recorded nothing #shorts\" (135); \"They built a fake turf shop to rob a central bank #shorts\" (125); \"They stole millions, then bought cars #shorts\" (26)",
+    "youtube: retenção média 50.5%; pior: \"They built a fake turf shop to rob a central bank #shorts\" (50.49%)",
+    "tiktok: mediana 0 views; melhores: \"Step one: rob a central bank. Step two: go car shopping with cash. Synthetic voice. #truecrime #heist #CleanGateway\" (0); \"Eight hours inside a central bank vault. No recording. Synthetic voice. #truecrime #heist #CleanGateway\" (0); \"They opened a turf shop. It never sold any turf. Synthetic voice. #truecrime #heist #CleanGateway\" (0)"
+  ],
+  "avisos": [
+    "\"The cameras recorded nothing #shorts\" ganhou 51 views em um dia; os outros ganharam 0"
+  ]
+}

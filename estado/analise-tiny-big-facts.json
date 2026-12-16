@@ -1,0 +1,73 @@
+{
+  "canal": "tiny-big-facts",
+  "tem_dados": true,
+  "plataformas": {
+    "youtube": {
+      "mediana_views": 51,
+      "seguidores": 3,
+      "top": [
+        [
+          "Why does Velcro stick without glue?",
+          577
+        ],
+        [
+          "How does a cat's tongue clean its fur?",
+          502
+        ],
+        [
+          "How does an elephant move its trunk?",
+          51
+        ]
+      ],
+      "fracos": [
+        [
+          "Why do golf balls have dimples?",
+          0
+        ],
+        [
+          "Why can a gecko walk up glass?",
+          0
+        ]
+      ],
+      "retencao_media": 49.3
+    },
+    "tiktok": {
+      "mediana_views": 0,
+      "seguidores": 0,
+      "top": [
+        [
+          "How does an elephant move its trunk? Sources: en.wikipedia.org/wiki/Elephant Synthetic voice. Music: \"Pamgaea\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts",
+          0
+        ],
+        [
+          "How does a cat's tongue clean its fur? Sources: pubmed.ncbi.nlm.nih.gov/30455290 en.wikipedia.org/wiki/Cat_anatomy Synthetic voice. Music: \"Sneaky Snitch\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts",
+          0
+        ],
+        [
+          "Why does Velcro stick without glue? Sources: en.wikipedia.org/wiki/Velcro Synthetic voice. Music: \"Investigations\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts",
+          0
+        ]
+      ],
+      "fracos": [
+        [
+          "How does an elephant move its trunk? Sources: en.wikipedia.org/wiki/Elephant Synthetic voice. Music: \"Pamgaea\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts",
+          0
+        ],
+        [
+          "How does a cat's tongue clean its fur? Sources: pubmed.ncbi.nlm.nih.gov/30455290 en.wikipedia.org/wiki/Cat_anatomy Synthetic voice. Music: \"Sneaky Snitch\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts",
+          0
+        ]
+      ],
+      "retencao_media": null
+    }
+  },
+  "linhas": [
+    "youtube: mediana 51 views; melhores: \"Why does Velcro stick without glue?\" (577); \"How does a cat's tongue clean its fur?\" (502); \"How does an elephant move its trunk?\" (51)",
+    "youtube: retenção média 49.3%; pior: \"Why does Velcro stick without glue?\" (49.27%)",
+    "tiktok: mediana 0 views; melhores: \"How does an elephant move its trunk? Sources: en.wikipedia.org/wiki/Elephant Synthetic voice. Music: \"Pamgaea\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts\" (0); \"How does a cat's tongue clean its fur? Sources: pubmed.ncbi.nlm.nih.gov/30455290 en.wikipedia.org/wiki/Cat_anatomy Synthetic voice. Music: \"Sneaky Snitch\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts\" (0); \"Why does Velcro stick without glue? Sources: en.wikipedia.org/wiki/Velcro Synthetic voice. Music: \"Investigations\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts\" (0)"
+  ],
+  "avisos": [
+    "\"How does an elephant move its trunk?\" ganhou 51 views em um dia; os outros ganharam 10",
+    "\"How does a cat's tongue clean its fur?\" ganhou 152 views em um dia; os outros ganharam 10"
+  ]
+}

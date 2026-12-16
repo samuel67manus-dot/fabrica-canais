@@ -1,0 +1,72 @@
+{
+  "canal": "corte-das-coisas",
+  "tem_dados": true,
+  "plataformas": {
+    "youtube": {
+      "mediana_views": 0.0,
+      "seguidores": 1,
+      "top": [
+        [
+          "Como o velcro gruda sem cola? #shorts",
+          415
+        ],
+        [
+          "Por que o gelo boia na água? #shorts",
+          248
+        ],
+        [
+          "Por que o ímã só gruda de um lado? #shorts",
+          209
+        ]
+      ],
+      "fracos": [
+        [
+          "Por que a bolha de sabão é redonda? #shorts",
+          0
+        ],
+        [
+          "Como a tela sabe onde você tocou? #shorts",
+          0
+        ]
+      ],
+      "retencao_media": 30.2
+    },
+    "tiktok": {
+      "mediana_views": 0.0,
+      "seguidores": 0,
+      "top": [
+        [
+          "Por que o ímã só gruda de um lado? Pega um desses ímãs de geladeira flexíveis e vira ao contrário. Ele quase não gruda. Por que só um lado funciona? Narração com voz sintética e imagens geradas por IA. #ciencia #curiosidades #comofunciona #cortedascoisas",
+          0
+        ],
+        [
+          "Como a garrafa térmica funciona? A mesma garrafa mantém o café quente e a água gelada. Ela não liga na tomada. Então, como ela sabe o que fazer? Narração com voz sintética e imagens geradas por IA. #ciencia #curiosidades #comofunciona #cortedascoisas",
+          0
+        ],
+        [
+          "Por que o gelo boia na água? Quase todo líquido, quando vira sólido, fica mais denso e afunda nele mesmo. A água faz o contrário. Por que o gelo boia? Narração com voz sintética e imagens geradas por IA. #ciencia #curiosidades #comofunciona #cortedascoisas",
+          0
+        ]
+      ],
+      "fracos": [
+        [
+          "Por que o ímã só gruda de um lado? Pega um desses ímãs de geladeira flexíveis e vira ao contrário. Ele quase não gruda. Por que só um lado funciona? Narração com voz sintética e imagens geradas por IA. #ciencia #curiosidades #comofunciona #cortedascoisas",
+          0
+        ],
+        [
+          "Como a garrafa térmica funciona? A mesma garrafa mantém o café quente e a água gelada. Ela não liga na tomada. Então, como ela sabe o que fazer? Narração com voz sintética e imagens geradas por IA. #ciencia #curiosidades #comofunciona #cortedascoisas",
+          0
+        ]
+      ],
+      "retencao_media": null
+    }
+  },
+  "linhas": [
+    "youtube: mediana 0 views; melhores: \"Como o velcro gruda sem cola? #shorts\" (415); \"Por que o gelo boia na água? #shorts\" (248); \"Por que o ímã só gruda de um lado? #shorts\" (209)",
+    "youtube: retenção média 30.2%; pior: \"Como o velcro gruda sem cola? #shorts\" (26.88%)",
+    "tiktok: mediana 0 views; melhores: \"Por que o ímã só gruda de um lado? Pega um desses ímãs de geladeira flexíveis e vira ao contrário. Ele quase não gruda. Por que só um lado funciona? Narração com voz sintética e imagens geradas por IA. #ciencia #curiosidades #comofunciona #cortedascoisas\" (0); \"Como a garrafa térmica funciona? A mesma garrafa mantém o café quente e a água gelada. Ela não liga na tomada. Então, como ela sabe o que fazer? Narração com voz sintética e imagens geradas por IA. #ciencia #curiosidades #comofunciona #cortedascoisas\" (0); \"Por que o gelo boia na água? Quase todo líquido, quando vira sólido, fica mais denso e afunda nele mesmo. A água faz o contrário. Por que o gelo boia? Narração com voz sintética e imagens geradas por IA. #ciencia #curiosidades #comofunciona #cortedascoisas\" (0)"
+  ],
+  "avisos": [
+    "\"Por que o ímã só gruda de um lado? #shorts\" ganhou 209 views em um dia; os outros ganharam 0"
+  ]
+}
