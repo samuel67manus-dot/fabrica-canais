@@ -32,6 +32,7 @@ def montar_props(canal: dict, cenas: list[dict], palavras: list[dict], audio_nom
 
 def renderizar(props: dict, wav: Path, destino: Path, rascunho: bool = False) -> Path:
     """Copia o áudio para render/public, roda o Remotion e devolve o MP4 final (com loudnorm)."""
+    destino = Path(destino).resolve()  # o Remotion roda dentro de render/, então caminhos relativos quebram
     publico = PASTA_RENDER / "public"
     publico.mkdir(exist_ok=True)
     nome_audio = f"narracao-{destino.parent.parent.name}-{destino.parent.name}.wav"

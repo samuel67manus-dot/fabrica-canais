@@ -10,7 +10,7 @@ import yaml
 
 RAIZ = Path(__file__).resolve().parent.parent
 SP = ZoneInfo("America/Sao_Paulo")
-SAIDA = Path(os.environ.get("FABRICA_SAIDA", RAIZ / "saida"))
+SAIDA = Path(os.environ.get("FABRICA_SAIDA", RAIZ / "saida")).resolve()  # absoluto: o Remotion roda dentro de render/
 ESTADO = RAIZ / "estado"
 
 
