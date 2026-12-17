@@ -7,7 +7,7 @@ velocidade: 1.05
 handle: "@cortedascoisas"
 cta: "Segue pra ver por dentro de mais coisas"
 formato: short
-duracao_alvo: [45, 70]
+duracao_alvo: [62, 80]
 mascote: true
 paleta: {fundo1: "#0b3d2e", fundo2: "#127a5a", acento: "#ff8c42", acento2: "#ffd166", texto: "#ffffff"}
 rodape: "Narração com voz sintética. Animação feita em código."

@@ -7,7 +7,7 @@ velocidade: 1.05
 handle: "@TinyBigFacts-d5r"
 cta: "Follow for a tiny big fact a day"
 formato: short
-duracao_alvo: [45, 70]   # segundos
+duracao_alvo: [62, 80]   # segundos
 mascote: true
 paleta: {fundo1: "#1b1464", fundo2: "#6a1b9a", acento: "#ffd23f", acento2: "#3bceac", texto: "#ffffff"}
 rodape: "Synthetic voice. Animation made in code."

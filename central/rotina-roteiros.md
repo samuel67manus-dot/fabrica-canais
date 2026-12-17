@@ -39,11 +39,11 @@ Cada cena vira uma animação de um tipo fixo:
 - revelacao: a virada do vídeo, um "?" que vira a resposta.
 - mascote: o mascote fala uma frase curta e divertida (só se o canal tiver mascote).
 - final: fecha o assunto e conecta de volta com o gancho, para o vídeo dar vontade de rever.
-Regras: 7 a 12 cenas; primeira = gancho; última = final; troque de cena a cada 3 a 6 segundos;
+Regras: 10 a 16 cenas; primeira = gancho; última = final; troque de cena a cada 3 a 6 segundos;
 'texto' com no máximo 7 palavras e diferente da fala (é o resumo visual); nada de pedir inscrição
 na fala; só fatos verdadeiros e confirmados, com as URLs das fontes em 'fontes';
 título no idioma do canal. Escreva tudo no idioma do canal.
-Duração da fala: 45 a 70 s (clean-gateway: 45 a 60 s), cerca de 2,7 palavras por segundo em inglês e 2,5 em português.
+Duração da fala: 62 a 80 s nos 3 canais (o TikTok só paga vídeos com mais de 1 minuto), cerca de 2,7 palavras por segundo em inglês e 2,5 em português.
 Gancho com no máximo 3 s de fala. Nada de pedir inscrição.
 
 Esquema JSON do roteiro (campo `roteiro`):

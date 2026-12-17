@@ -61,7 +61,7 @@ Cada cena vira uma animação de um tipo fixo:
 - revelacao: a virada do vídeo, um "?" que vira a resposta.
 - mascote: o mascote fala uma frase curta e divertida (só se o canal tiver mascote).
 - final: fecha o assunto e conecta de volta com o gancho, para o vídeo dar vontade de rever.
-Regras: 7 a 12 cenas; primeira = gancho; última = final; troque de cena a cada 3 a 6 segundos;
+Regras: 10 a 16 cenas; primeira = gancho; última = final; troque de cena a cada 3 a 6 segundos;
 'texto' com no máximo 7 palavras e diferente da fala (é o resumo visual); nada de pedir inscrição
 na fala; só fatos verdadeiros e confirmados, com as URLs das fontes em 'fontes';
 título no idioma do canal. Escreva tudo no idioma do canal."""
@@ -212,8 +212,8 @@ def validar_roteiro(rot: Roteiro, canal: dict) -> list[str]:
     """Regras em código. Devolve a lista de problemas (vazia = aprovado)."""
     erros: list[str] = []
     n = len(rot.cenas)
-    if not 6 <= n <= 13:
-        erros.append(f"{n} cenas (esperado 7 a 12)")
+    if not 9 <= n <= 17:
+        erros.append(f"{n} cenas (esperado 10 a 16)")
     if n and rot.cenas[0].tipo != "gancho":
         erros.append("a primeira cena precisa ser 'gancho'")
     if n and rot.cenas[-1].tipo != "final":
@@ -223,7 +223,7 @@ def validar_roteiro(rot: Roteiro, canal: dict) -> list[str]:
     pps = PALAVRAS_POR_SEG.get(canal["idioma"], 2.6)
     total = sum(_palavras(c.fala) for c in rot.cenas) / pps
     lo, hi = canal["duracao_alvo"]
-    if not lo * 0.85 <= total <= hi * 1.1:
+    if not lo * 0.95 <= total <= hi * 1.1:
         erros.append(f"fala estimada em {total:.0f} s (alvo {lo} a {hi} s)")
     if n and _palavras(rot.cenas[0].fala) / pps > 3.5:
         erros.append("gancho longo demais: precisa caber em ~3 s")

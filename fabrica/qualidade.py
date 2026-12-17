@@ -7,6 +7,8 @@ from pathlib import Path
 
 from .voz import ffprobe_json
 
+DURACAO_MINIMA = 61.0  # segundos: o TikTok (Creator Rewards) só paga vídeos com mais de 1 minuto
+
 GATILHOS = re.compile(
     r"\d|\?|never|nobody|impossible|secret|actually|wrong|why|how|nunca|ninguém|impossível|segredo|"
     r"na verdade|errado|por que|como|você",
@@ -26,6 +28,8 @@ def checar_video(video: Path, duracao_esperada: float, alvo: list[int]) -> list[
         erros.append("vídeo sem áudio")
     if abs(dur - duracao_esperada) > 1.5:
         erros.append(f"duração {dur:.1f} s diferente da esperada {duracao_esperada:.1f} s")
+    if dur < DURACAO_MINIMA:
+        erros.append(f"{dur:.1f} s: menos de 1 minuto, o TikTok não paga")
     if dur > 179:
         erros.append("mais de 3 min: não conta como Short")
     if not alvo[0] * 0.8 <= dur <= alvo[1] * 1.25:
@@ -67,10 +71,10 @@ def nota_retencao(roteiro: dict, cenas: list[dict], duracao: float) -> tuple[flo
         pontos += 1
     else:
         motivos.append("alguma cena passa de 8 s parada")
-    if 35 <= duracao <= 70:
+    if 61 <= duracao <= 90:
         pontos += 1.5
     else:
-        motivos.append(f"duração {duracao:.0f} s (o ideal fica entre 35 e 70 s)")
+        motivos.append(f"duração {duracao:.0f} s (precisa passar de 1 minuto e o ideal vai até 90 s)")
     tipos = {c["tipo"] for c in cenas}
     if len(tipos) >= 4:
         pontos += 1

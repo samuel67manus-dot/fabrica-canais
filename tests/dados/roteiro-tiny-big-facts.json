@@ -1,17 +1,113 @@
 {
   "titulo": "Why an octopus needs THREE hearts",
   "descricao": "An octopus has three hearts, blue blood, and one heart that stops when it swims. Here's why.",
-  "tags": ["octopus", "animal facts", "science", "ocean", "shorts"],
-  "fontes": ["https://ocean.si.edu/ocean-life/invertebrates/how-many-hearts-does-octopus-have"],
+  "tags": [
+    "octopus",
+    "animal facts",
+    "science",
+    "ocean",
+    "shorts"
+  ],
+  "fontes": [
+    "https://ocean.si.edu/ocean-life/invertebrates/how-many-hearts-does-octopus-have"
+  ],
   "cenas": [
-    {"tipo": "gancho", "fala": "This animal has three hearts.", "texto": "3 HEARTS?!", "destaque": "3"},
-    {"tipo": "revelacao", "fala": "It's the octopus. And it actually needs all three.", "texto": "The octopus", "destaque": "octopus"},
-    {"tipo": "numero", "fala": "Two small hearts do one job only: pushing blood through the gills.", "texto": "hearts just for the gills", "destaque": "gills", "numero": {"valor": 2, "unidade": "gill hearts"}},
-    {"tipo": "passos", "fala": "Then the big heart takes that fresh blood and sends it to the rest of the body.", "texto": "The big heart", "destaque": "big", "itens": ["Gills", "Big heart", "Whole body"]},
-    {"tipo": "mascote", "fala": "Why so much work? Because octopus blood is blue.", "texto": "Wait... BLUE blood?"},
-    {"tipo": "lista", "fala": "Blue blood uses copper instead of iron. It works in cold water, but it carries less oxygen.", "texto": "Blue blood", "destaque": "blue", "itens": ["Copper, not iron", "Great in cold water", "Carries less oxygen"]},
-    {"tipo": "comparacao", "fala": "So extra hearts pump harder to make up for it.", "texto": "Hearts per animal", "destaque": "hearts", "a": {"rotulo": "You", "valor": 1}, "b": {"rotulo": "Octopus", "valor": 3}},
-    {"tipo": "revelacao", "fala": "And here's the weird part: when it swims, the big heart stops beating.", "texto": "It STOPS when it swims", "destaque": "stops"},
-    {"tipo": "final", "fala": "That's why octopuses would rather crawl than swim. Three hearts, and still tired.", "texto": "3 hearts, still tired", "destaque": "tired"}
+    {
+      "tipo": "gancho",
+      "fala": "This animal has three hearts.",
+      "texto": "3 HEARTS?!",
+      "destaque": "3"
+    },
+    {
+      "tipo": "revelacao",
+      "fala": "It's the octopus. And it actually needs all three of them to stay alive.",
+      "texto": "The octopus",
+      "destaque": "octopus"
+    },
+    {
+      "tipo": "numero",
+      "fala": "Two small hearts do one job only: they push blood through the gills, where it picks up oxygen.",
+      "texto": "hearts just for the gills",
+      "destaque": "gills",
+      "numero": {
+        "valor": 2,
+        "unidade": "gill hearts"
+      }
+    },
+    {
+      "tipo": "passos",
+      "fala": "Then the big heart takes that fresh blood and sends it out to the rest of the body.",
+      "texto": "The big heart",
+      "destaque": "big",
+      "itens": [
+        "Gills",
+        "Big heart",
+        "Whole body"
+      ]
+    },
+    {
+      "tipo": "mascote",
+      "fala": "Why does it need so much help? Because octopus blood is blue.",
+      "texto": "Wait... BLUE blood?"
+    },
+    {
+      "tipo": "lista",
+      "fala": "Blue blood uses copper instead of iron. It works well in cold water, but it carries less oxygen than ours.",
+      "texto": "Blue blood",
+      "destaque": "blue",
+      "itens": [
+        "Copper, not iron",
+        "Great in cold water",
+        "Carries less oxygen"
+      ]
+    },
+    {
+      "tipo": "comparacao",
+      "fala": "So the extra hearts pump harder to make up for it. You have one heart. The octopus has three.",
+      "texto": "Hearts per animal",
+      "destaque": "hearts",
+      "a": {
+        "rotulo": "You",
+        "valor": 1
+      },
+      "b": {
+        "rotulo": "Octopus",
+        "valor": 3
+      }
+    },
+    {
+      "tipo": "revelacao",
+      "fala": "And here's the weird part: when it swims, the big heart actually stops beating.",
+      "texto": "It STOPS when it swims",
+      "destaque": "stops"
+    },
+    {
+      "tipo": "mascote",
+      "fala": "That means every swim leaves it short on oxygen, so it gets tired really fast.",
+      "texto": "Tired after every swim"
+    },
+    {
+      "tipo": "revelacao",
+      "fala": "So most of the time, the octopus does the smarter thing.",
+      "texto": "The smarter move",
+      "destaque": "smarter"
+    },
+    {
+      "tipo": "passos",
+      "fala": "It crawls along the sea floor on its arms, and its big heart keeps beating.",
+      "texto": "Crawl, don't swim",
+      "destaque": "crawl",
+      "itens": [
+        "Swim: heart stops",
+        "Crawl: heart keeps going",
+        "Energy saved"
+      ]
+    },
+    {
+      "tipo": "final",
+      "fala": "That's why octopuses would rather crawl than swim. Three hearts, and they still get tired.",
+      "texto": "3 hearts, still tired",
+      "destaque": "tired"
+    }
   ]
 }

@@ -15,7 +15,7 @@ import traceback
 
 from . import analise, central, estado, pauta, roteiro
 from .config import ErroFabrica, carregar_canal, data_alvo, horario_publicacao, pasta_video, pode_publicar, todos_canais
-from .qualidade import checar_video, nota_retencao
+from .qualidade import DURACAO_MINIMA, checar_video, nota_retencao
 from .render import capa, montar_props, renderizar
 from .voz import narrar
 
@@ -79,6 +79,13 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
             continue
         cenas_in = [c.model_dump() for c in rot.cenas]
         cenas, palavras, duracao = narrar(cenas_in, canal, pasta / "narracao.wav")
+        if duracao < DURACAO_MINIMA:
+            log(f"[roteiro] tentativa {tentativa}: fala de {duracao:.1f} s, menos de 1 minuto")
+            if origem == "central":
+                _avisar_central(slug, dia, "reprovado", f"fala de {duracao:.0f} s; precisa passar de 1 minuto")
+            feedback = f"a fala narrada ficou com {duracao:.0f} s; escreva mais para chegar a 62 a 80 s (mais de 1 minuto)"
+            erros = [feedback]
+            continue
         nota, motivos = nota_retencao(rot.model_dump(), cenas, duracao)
         log(f"[retencao] nota {nota}/10" + (f" ({'; '.join(motivos)})" if motivos else ""))
         if nota < NOTA_MINIMA and tentativa == 1:
