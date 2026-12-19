@@ -18,9 +18,9 @@ central; se não houver, ou se for reprovado, o Claude Code reescreve dentro do 
 `af_heart` do PC) → animação 2D em Remotion (`render/src/Short.tsx`) → checagem do vídeo (1080x1920,
 duração, tela preta, imagem parada, silêncio, volume -14 LUFS) → juiz.
 
-## Ciclo de até 5 voltas (fazer, julgar, identificar, melhorar)
+## Ciclo de até 7 voltas (fazer, julgar, identificar, melhorar)
 
-Cada vídeo passa por até `FABRICA_ITERACOES` voltas (padrão 5):
+Cada vídeo passa por até `FABRICA_ITERACOES` voltas (padrão 7):
 
 1. **Fazer:** o roteiro é escrito com as skills de roteiro do canal carregadas no prompt (`skills/`).
 2. **Portões de código (barato):** regras do roteiro, duração da fala, nota de retenção calculada (mín. 6),
@@ -30,7 +30,7 @@ Cada vídeo passa por até `FABRICA_ITERACOES` voltas (padrão 5):
 4. **Melhorar:** os problemas viram o pedido da volta seguinte.
 
 Para quando o juiz dá `FABRICA_NOTA_JUIZ` (padrão 8) ou mais. Se nenhuma volta chegar lá, fica o vídeo da
-melhor volta, em `aguardando_aprovacao`. O `meta.json` guarda a nota de cada volta e as skills usadas.
+melhor volta, que segue para a agenda com a nota registrada. O `meta.json` guarda a nota de cada volta e as skills usadas.
 Ver [skills/LEIA.md](skills/LEIA.md).
 
 ## Travas (nada sai sem você)
@@ -40,8 +40,7 @@ Ver [skills/LEIA.md](skills/LEIA.md).
 2. Sem `--real`, todo envio vira ensaio.
 3. Variável `PUBLICAR` do repositório diferente de `sim`.
 4. Antes de subir no YouTube, confere que o token é do canal certo; se não for, para.
-5. Vídeo sem nota do juiz acima do corte, ou com skill faltando, para em `aguardando_aprovacao`.
-6. Clean Gateway (casos reais) para em `aguardando_aprovacao`. Aprovar: Actions → fabrica → Run workflow
+5. Clean Gateway (casos reais) para em `aguardando_aprovacao`. Aprovar: Actions → fabrica → Run workflow
    → comando `aprovar`, canal `clean-gateway`, data do vídeo.
 
 ## Comandos
@@ -58,7 +57,7 @@ node central/teste/teste-fabrica.mjs
 
 Variáveis: `CLAUDE_CODE_OAUTH_TOKEN`, `FABRICA_SEGREDO`, `PUBLICAR`, `FABRICA_ROTEIRO` (padrão `central,claude-code`;
 `api` liga a API paga, desligada), `FABRICA_MODELO_CC` (padrão `opus`),
-`FABRICA_ITERACOES` (1 a 5, padrão 5), `FABRICA_NOTA_JUIZ` (padrão 8), `FABRICA_MODELO_JUIZ` (padrão o do Claude Code),
+`FABRICA_ITERACOES` (1 a 7, padrão 7), `FABRICA_NOTA_JUIZ` (padrão 8), `FABRICA_MODELO_JUIZ` (padrão o do Claude Code),
 `FABRICA_VOZ=teste` (tom no lugar da voz, para testes), `FABRICA_CHROME` (Chrome local, opcional).
 
 ## O que o modelo decide e o que é código

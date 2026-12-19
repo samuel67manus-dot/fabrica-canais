@@ -1,6 +1,6 @@
 """Julgar o vídeo pronto: o Claude Code olha quadros de verdade do MP4 e dá nota com as skills de julgamento.
 
-É o passo "julgar e identificar" do ciclo fazer → julgar → identificar → melhorar (até 5 voltas).
+É o passo "julgar e identificar" do ciclo fazer → julgar → identificar → melhorar (até 7 voltas).
 O código já reprovou o que tem regra (duração, cortes, tela preta, quadro congelado, volume);
 o juiz só entra no que pede olho: o gancho prende? a tela muda o tempo todo? dá vontade de rever?
 """

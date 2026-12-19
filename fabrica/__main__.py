@@ -22,7 +22,7 @@ from .render import capa, montar_props, renderizar
 from .voz import narrar
 
 NOTA_MINIMA = 6.0  # nota de retenção calculada em código (portão barato antes do render)
-ITERACOES = max(1, min(5, int(os.environ.get("FABRICA_ITERACOES", "5"))))  # combinado: até 5 voltas
+ITERACOES = max(1, min(7, int(os.environ.get("FABRICA_ITERACOES", "7"))))  # pedido dele (19/12): até 7 voltas
 
 
 def log(msg: str) -> None:
@@ -139,8 +139,11 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
             "duracao": duracao, "nota_juiz": nota_juiz, "juiz": d["juiz"], "voltas": historico,
             "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    # sem nota do juiz acima do corte, ou com skill faltando, o vídeo não sai sozinho: espera o seu ok
-    precisa_ok = canal.get("aprovacao_humana") or not aprovado_juiz or bool(faltando)
+    # pedido dele (19/12): nota baixa, juiz fora do ar ou skill faltando não seguram o vídeo; segue o melhor
+    # e fica registrado no meta.json. Só o canal com aprovacao_humana (casos reais) espera o ok.
+    if not aprovado_juiz:
+        log(f"[aviso] {slug} {dia}: nenhuma volta chegou à nota {juiz.NOTA_APROVA}; segue o melhor vídeo (juiz {nota_juiz})")
+    precisa_ok = bool(canal.get("aprovacao_humana"))
     status = "rascunho" if rascunho else ("aguardando_aprovacao" if precisa_ok else "pronto")
     if not rascunho and origem == "central":
         _avisar_central(slug, dia, "usado")

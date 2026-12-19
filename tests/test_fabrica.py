@@ -209,7 +209,7 @@ def test_claude_code_le_saida_json(canal, rot, monkeypatch):
         roteiro._via_claude_code(canal, "pedido")
 
 
-# ---------- skills carregadas de fato e ciclo de até 5 voltas ----------
+# ---------- skills carregadas de fato e ciclo de até 7 voltas ----------
 
 def test_skills_carrega_e_aponta_faltando(canal):
     from fabrica import skills
@@ -276,18 +276,24 @@ def test_ciclo_para_quando_o_juiz_aprova(monkeypatch, tmp_path, rot):
     assert res["nota_juiz"] == 8.5 and res["voltas"] == 3
 
 
-def test_ciclo_no_maximo_5_e_guarda_a_melhor(monkeypatch, tmp_path, rot):
-    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [5.0, 7.0, 6.0, 6.5, 4.0])
+def test_ciclo_no_maximo_7_e_guarda_a_melhor(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [5.0, 7.0, 6.0, 6.5, 4.0, 5.5, 6.0])
     res = m.produzir("tiny-big-facts", date(2026, 12, 25))
-    assert len(fbs) == 5 and res["nota_juiz"] == 7.0
-    assert res["status"] == "aguardando_aprovacao"  # nenhuma volta chegou à nota: espera o seu ok
+    assert len(fbs) == 7 and res["nota_juiz"] == 7.0
+    assert res["status"] == "pronto"  # nenhuma volta chegou à nota: segue o melhor, sem esperar ok
     assert (tmp_path / "tiny-big-facts" / "2026-12-25" / "video.mp4").read_bytes() == b"v2"  # vídeo da volta 2
 
 
-def test_sem_juiz_espera_aprovacao(monkeypatch, tmp_path, rot):
+def test_sem_juiz_segue_o_melhor(monkeypatch, tmp_path, rot):
     m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [None])
     res = m.produzir("tiny-big-facts", date(2026, 12, 25))
-    assert res["status"] == "aguardando_aprovacao" and res["nota_juiz"] is None and len(fbs) == 1
+    assert res["status"] == "pronto" and res["nota_juiz"] is None and len(fbs) == 1
+
+
+def test_caso_real_ainda_espera_ok(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [9.0])
+    monkeypatch.setattr(m, "carregar_canal", lambda s: {**config.carregar_canal("tiny-big-facts"), "aprovacao_humana": True})
+    assert m.produzir("tiny-big-facts", date(2026, 12, 25))["status"] == "aguardando_aprovacao"
 
 
 def test_quadro_congelado_reprova(tmp_path, monkeypatch):

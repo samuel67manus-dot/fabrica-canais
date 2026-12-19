@@ -5,8 +5,8 @@ mora aqui, em `skills/<nome>/SKILL.md`, e o texto dela entra inteiro no prompt d
 (`fabrica/skills.py`). Cada vídeo grava no `meta.json` quais skills foram carregadas
 (`skills_roteiro`, `skills_julgamento`) e quais faltaram (`skills_faltando`).
 
-Se uma skill listada no `canais/*.yaml` não estiver aqui, o vídeo sai, mas fica em
-`aguardando_aprovacao`: nada vai ao ar sem a skill ou sem o seu ok.
+Se uma skill listada no `canais/*.yaml` não estiver aqui, o vídeo sai sem ela e o log mostra
+`FALTANDO` com o nome; o `meta.json` também grava a falta.
 
 | Skill | Etapa | Está aqui? | Para quê |
 |---|---|---|---|

@@ -38,7 +38,7 @@ env:
   FABRICA_ROTEIRO: central,claude-code
   FABRICA_SEGREDO: ${{ secrets.FABRICA_SEGREDO }}
   FABRICA_SAIDA: saida
-  FABRICA_ITERACOES: "5"        # combinado: fazer, julgar, identificar e melhorar até 5 voltas
+  FABRICA_ITERACOES: "7"        # fazer, julgar, identificar e melhorar até 7 voltas
   FABRICA_NOTA_JUIZ: "8"        # abaixo disso o vídeo espera o seu ok
 
 jobs:
@@ -46,7 +46,7 @@ jobs:
     # os horários só rodam com a variável do repositório FABRICA_LIGADA = sim (desligada até o seu sim)
     if: github.event_name == 'workflow_dispatch' || (vars.FABRICA_LIGADA == 'sim' && github.event.schedule == '0 13 * * *')
     runs-on: ubuntu-latest
-    timeout-minutes: 330   # até 5 voltas (render + juiz) por canal
+    timeout-minutes: 355   # até 7 voltas (render + juiz) por canal; o GitHub para em 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
