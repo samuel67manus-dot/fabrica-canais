@@ -9,6 +9,9 @@ cta: "Follow for a tiny big fact a day"
 formato: short
 duracao_alvo: [30, 42]   # segundos (19/12: era 62-80)
 duracao_minima: 20      # 19/12: Shorts de 62-74 s seguravam 19-40 s; curto e com loop retém mais (TikTok Creator Rewards só com 10 mil seguidores)
+duracao_completa: [62, 80]  # só TikTok: regra dele 19/12, curto até 10 mil seguidores lá, depois completo
+duracao_minima_completa: 61
+limite_seguidores: 10000  # seguidores da conta do TikTok; o YouTube fica sempre curto
 jitter_min: 12          # varia o horário em até ±12 min por dia (não postar como robô)
 estruturas:             # gira por dia: dois vídeos seguidos nunca têm a mesma estrutura
   - "Pergunta absurda + escalada: cada cena deixa o fato mais estranho, a resposta só na virada"

@@ -11,7 +11,8 @@
     "TikTok só por rascunho (inbox): post direto não auditado fica privado",
     "Corte das Coisas sem mascote (Tiny mantém): os 2 canais deixam de ter o mesmo personagem",
     "ritmo de câmera diferente por canal (2,0 / 2,5 / 3,0 s)",
-    "rajada barrada: 2 Shorts do mesmo canal com menos de 4 h de intervalo não são agendados"
+    "rajada barrada: 2 Shorts do mesmo canal com menos de 4 h de intervalo não são agendados",
+    "YouTube sempre curto; TikTok curto até a conta de lá ter 10 mil seguidores, depois ganha versão completa (62-80 s)"
   ],
   "metrica": "views do Short na coleta mais perto de 40 h de vida (30-60 h). % assistido só informativo (Short curto tem % maior só pela duração).",
   "base": {
@@ -40,13 +41,13 @@
       },
       "queda_16_12": {
         "views_40h": [
-          3
+          3,
+          5
         ],
-        "provisorio_14h": {
-          "golfe_17_12": 4
-        },
+        "provisorio_14h": {},
         "duracao_s": [
-          67
+          67,
+          66
         ]
       }
     },
@@ -79,12 +80,14 @@
       },
       "queda_16_12": {
         "views_40h": [
-          30
+          30,
+          100
         ],
         "provisorio_14h": {
-          "pipoca_17_12": 89
+          "caneta_18_12": 143
         },
         "duracao_s": [
+          71,
           71
         ]
       }
@@ -114,12 +117,12 @@
       },
       "queda_16_12": {
         "views_40h": [
-          17
+          17,
+          22
         ],
-        "provisorio_19h": {
-          "semana_antes_17_12": 21
-        },
+        "provisorio_19h": {},
         "duracao_s": [
+          65,
           65
         ]
       }
@@ -130,7 +133,7 @@
     "views_40h_vs_antes": 1,
     "n_minimo": 5
   },
-  "fonte_da_base": "D1 da central (coletas diárias 13-18/12/2026). Fase da queda: só os Shorts de 16/12, que tinham 38-43 h na coleta de 18/12; os de 17/12 tinham 14-19 h e ficam como provisórios (fora da mediana).",
+  "fonte_da_base": "D1 da central (coletas diárias 13-19/12/2026). Fase da queda: Shorts de 16/12 e 17/12, cada um na coleta com 38-43 h de vida. O Corte de 18/12 (caneta, formato antigo) tinha 143 views com ~14 h: o Corte não parece cortado; Tiny e Clean seguem baixos.",
   "falta_medir": "'Exibido no feed' e 'Escolheram assistir' só aparecem no Studio (a API não dá): é o que separa corte de distribuição de falha de retenção.",
   "leitura": "Veredito indicativo: todas as mudanças entram juntas e não há grupo de controle; o alcance pode voltar sozinho. Critério principal: mediana >= a de antes da queda. A fase da queda tem 1 vídeo por canal (os de 16/12).",
   "incluir_ids": {

@@ -39,6 +39,14 @@ Para quando o juiz dá `FABRICA_NOTA_JUIZ` (padrão 8) ou mais. Se nenhuma volta
 melhor volta, que segue para a agenda com a nota registrada. O `meta.json` guarda a nota de cada volta e as skills usadas.
 Ver [skills/LEIA.md](skills/LEIA.md).
 
+## Duração por plataforma (regra de 19/12/2026)
+
+"Os shorts podem ser curtos sempre, no tik tok, eles sao curtos ate os 10k". O YouTube recebe sempre a versão
+curta (`duracao_alvo` do canal). Quando a conta do TikTok do canal passa de `limite_seguidores` (10 mil, lido da
+central na análise), `produzir`/`ciclo` fazem também uma versão completa de `duracao_completa` (62-80 s, mínimo
+`duracao_minima_completa`) em `saida/<canal>/<dia>/completa/`, e só o TikTok publica essa. Se a completa falhar,
+o TikTok fica com a curta e o log avisa.
+
 ## Engajamento (mudança de 19/12/2026)
 
 As views caíram nos 3 canais a partir dos Shorts de 16/12 (de 100-580 para 3-30 nas primeiras 40 h) e o TikTok

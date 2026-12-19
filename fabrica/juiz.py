@@ -30,8 +30,9 @@ INSTRUCOES = """Você é o juiz de qualidade de Shorts animados em 2D feitos em 
 Recebe quadros reais do vídeo, a lista de cenas com os tempos e o roteiro. Abra cada imagem com Read.
 Julgue como o público do canal: gancho dos 3 primeiros segundos, se a tela muda a cada 2 a 3 s, se o
 texto na tela se lê no celular sem cobrir o que importa, variedade de planos, se a virada surpreende e
-se o final volta ao gancho. Dados reais do canal (19/12/2026): Shorts longos (62-74 s) perdiam metade do
-público; quem sai, sai no começo. Cobre com rigor, nesta ordem:
+se o final volta ao gancho. Dados reais do canal (19/12/2026): Shorts de 62-74 s perdiam metade do
+público; quem sai, sai no começo. A duração alvo vem no pedido (curta; a completa existe só para TikTok com
+10 mil+ seguidores); cobre o ritmo dentro dela. Cobre com rigor, nesta ordem:
 1) Quadro 0 (o primeiro): já tem movimento e o texto do gancho legível? Tela branca, vazia ou texto ainda
    entrando no quadro 0 é problema grave (o feed mostra esse quadro antes do som).
 2) A fala do primeiro segundo já é o fato/pergunta? Abertura morna derruba a nota para no máximo 6.
@@ -76,6 +77,8 @@ def julgar(canal: dict, roteiro: dict, cenas: list[dict], video: Path, duracao: 
         f"Canal: {canal['nome']} ({canal['idioma']}). Estilo: {canal['estilo'].strip()}\n"
         f"Quadros (abra todos): {', '.join(p.name for p in imgs)}\n"
         f"Título: {roteiro.get('titulo', '')}\n"
+        f"Duração alvo: {canal['duracao_alvo'][0]} a {canal['duracao_alvo'][1]} s (versão {canal.get('versao', 'curta')}); "
+        f"este vídeo tem {duracao:.0f} s.\n"
         + (f"{brief_dados}\nUse esses dados: cobre do vídeo o que funcionou no canal e aponte se repete o que não funcionou.\n"
            if brief_dados else "")
         + 
