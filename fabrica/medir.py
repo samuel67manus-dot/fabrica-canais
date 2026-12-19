@@ -22,20 +22,34 @@ def _exp() -> dict:
     return json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
 
 
+def _hora_da_coleta(p: dict) -> datetime | None:
+    """A central coleta o YouTube às 09:05 de São Paulo; o perfil traz a data da coleta usada."""
+    if not p.get("data"):
+        return None
+    from datetime import date, time
+
+    from .config import SP
+
+    return datetime.combine(date.fromisoformat(p["data"]), time(9, 5), tzinfo=SP).astimezone(timezone.utc)
+
+
 def guardar_fotos(resumo: dict, quando: datetime | None = None) -> int:
-    """Grava uma linha por Short do YouTube com as views de agora. Devolve quantas linhas gravou."""
-    quando = quando or datetime.now(timezone.utc)
+    """Grava uma linha por Short do YouTube com as views da última coleta da central (hora da coleta, não a
+    hora em que a fábrica rodou). Devolve quantas linhas gravou."""
     n = 0
     ESTADO.mkdir(exist_ok=True)
     for c in resumo.get("canais", []):
         for p in c.get("perfis", []):
             if p.get("plataforma") != "youtube":
                 continue
+            em = quando or _hora_da_coleta(p) or datetime.now(timezone.utc)
+            if any(f.get("em") == em.isoformat(timespec="minutes") for f in _fotos(c.get("canal"))):
+                continue  # essa coleta já foi guardada (analisar rodou 2 vezes no mesmo dia)
             linhas = []
             for v in p.get("videos", []):
                 if v.get("tipo") not in (None, "short") or not v.get("publicado") or not v.get("id"):
                     continue
-                linhas.append({"em": quando.isoformat(timespec="minutes"), "id": v.get("id"), "titulo": v.get("titulo"),
+                linhas.append({"em": em.isoformat(timespec="minutes"), "id": v.get("id"), "titulo": v.get("titulo"),
                                "publicado": v["publicado"], "views": v.get("views"), "pct": v.get("pct_assistido"),
                                "avd_s": v.get("duracao_media_s")})
             if linhas:
@@ -62,7 +76,9 @@ def novos(slug: str, inicio: str) -> list[dict]:
     """Um item por Short publicado desde `inicio`, com a foto mais perto de 40 h de vida."""
     por_id: dict[str, dict] = {}
     for f in _fotos(slug):
-        if f["publicado"][:10] < inicio or not isinstance(f.get("views"), (int, float)):
+        from .config import SP
+
+        if _hora(f["publicado"]).astimezone(SP).date().isoformat() < inicio or not isinstance(f.get("views"), (int, float)):
             continue
         idade = (_hora(f["em"]) - _hora(f["publicado"])).total_seconds() / 3600
         if not IDADE_MIN_H <= idade <= IDADE_MAX_H:
@@ -73,7 +89,7 @@ def novos(slug: str, inicio: str) -> list[dict]:
     return sorted(por_id.values(), key=lambda x: x["publicado"])
 
 
-N_DECIDIR = 5   # Shorts novos por canal antes de dar veredito (menos que isso é ruído)
+N_DECIDIR = 5   # padrão; o experimento.json pode mudar em metas.n_minimo
 
 ACOES = {
     "meta batida": "manter o formato e dobrar a aposta na estrutura com mais views",
@@ -107,8 +123,9 @@ def medir() -> dict:
             })
             ok_queda = m >= metas.get("views_40h_vs_queda", 5) * queda
             ok_antes = m >= metas.get("views_40h_vs_antes", 1) * antes
-            if len(vids) < N_DECIDIR:
-                item["veredito"] = f"parcial ({len(vids)} de {N_DECIDIR}): " + (
+            n_min = int(metas.get("n_minimo", N_DECIDIR))
+            if len(vids) < n_min:
+                item["veredito"] = f"parcial ({len(vids)} de {n_min}): " + (
                     "acima da base de antes" if ok_antes else "acima da queda" if ok_queda else "ainda na faixa da queda")
             else:
                 item["veredito"] = ("meta batida" if ok_queda and ok_antes else

@@ -6,9 +6,12 @@
     "gancho legível no quadro 0 (sem clarão branco) e primeira palavra = o fato",
     "final em loop (sem cartão de 'siga'; último quadro = primeiro)",
     "estrutura de roteiro que gira por dia e identidade visual própria por canal",
-    "título sem molde repetido; nenhum tema repetido entre canais da conta",
+    "título sem molde repetido; evita tema repetido entre canais da conta",
     "horários separados por canal com variação de até ±15 min",
-    "TikTok só por rascunho (inbox): post direto não auditado fica privado"
+    "TikTok só por rascunho (inbox): post direto não auditado fica privado",
+    "Corte das Coisas sem mascote (Tiny mantém): os 2 canais deixam de ter o mesmo personagem",
+    "ritmo de câmera diferente por canal (2,0 / 2,5 / 3,0 s)",
+    "rajada barrada: 2 Shorts do mesmo canal com menos de 4 h de intervalo não são agendados"
   ],
   "metrica": "views do Short na coleta mais perto de 40 h de vida (30-60 h). % assistido só informativo (Short curto tem % maior só pela duração).",
   "base": {
@@ -128,5 +131,6 @@
     "n_minimo": 5
   },
   "fonte_da_base": "D1 da central (coletas diárias 13-18/12/2026). Fase da queda: só os Shorts de 16/12, que tinham 38-43 h na coleta de 18/12; os de 17/12 tinham 14-19 h e ficam como provisórios (fora da mediana).",
-  "falta_medir": "'Exibido no feed' e 'Escolheram assistir' só aparecem no Studio (a API não dá): é o que separa corte de distribuição de falha de retenção."
+  "falta_medir": "'Exibido no feed' e 'Escolheram assistir' só aparecem no Studio (a API não dá): é o que separa corte de distribuição de falha de retenção.",
+  "leitura": "Veredito indicativo: todas as mudanças entram juntas e não há grupo de controle; o alcance pode voltar sozinho. Critério principal: mediana >= a de antes da queda. A fase da queda tem 1 vídeo por canal (os de 16/12)."
 }

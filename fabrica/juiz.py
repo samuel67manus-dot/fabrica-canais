@@ -37,7 +37,8 @@ público; quem sai, sai no começo. Cobre com rigor, nesta ordem:
 2) A fala do primeiro segundo já é o fato/pergunta? Abertura morna derruba a nota para no máximo 6.
 3) Duração dentro do alvo do canal e nenhuma cena enrolando.
 4) Loop: o último quadro e a última frase emendam no primeiro? Cartão de "siga" ou fim parado é problema.
-5) Parece molde repetido (mesma abertura e mesma sequência de cenas dos vídeos recentes citados no pedido)?
+5) Parece molde repetido? Compare só com o que o pedido trouxer (títulos recentes e sequência de cenas do
+   último vídeo); se o pedido não trouxer, não julgue este item.
 Seja duro: 8 é bom de verdade, 6 é mediano. Só aponte o que viu nos quadros
 ou no roteiro; não invente. Em 'correcoes', escreva só o que o roteiro pode mudar (cenas, falas, textos,
 tipos de cena, ordem), porque o visual de cada tipo de cena é fixo no código."""

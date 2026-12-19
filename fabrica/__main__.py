@@ -92,7 +92,7 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     except ErroFabrica as e:
         log(f"[central] sem roteiro pronto ({e}); escrevo aqui")
         pronto = None
-    if pronto and pauta.repete_tema(pronto.get("pauta", ""), pauta._temas_dos_outros(slug)):
+    if pronto and pauta.repete_tema(pronto.get("pauta", ""), pauta._temas_dos_outros(slug), pauta.palavras_dos_outros(slug)):
         log(f"[produzir] {slug} {dia}: o roteiro da central repete tema de outro canal da conta; escolho outra pauta")
         pronto = None
     tema = (pronto or {}).get("pauta") or reg.get("pauta") or pauta.escolher(canal)
@@ -107,12 +107,15 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
             log(f"[analise] {slug}: não consegui atualizar ({e}); uso a última análise")
     contexto = analise.brief(slug)
     recentes = pauta.titulos_recentes(slug)
+    seq_ant = pauta.sequencia_anterior(slug)
     estrutura = pauta.estrutura_do_dia(canal, dia)
     extra = []
     if estrutura:
         extra.append(f"Estrutura de hoje (siga): {estrutura}")
     if recentes:
         extra.append("Títulos mais recentes do canal (não comece igual nem use o mesmo molde): " + " | ".join(recentes))
+    if seq_ant:
+        extra.append("Sequência de cenas do último vídeo (não repita): " + " > ".join(seq_ant))
     if extra:
         contexto = (contexto + "\n" if contexto else "") + "\n".join(extra)
     skills_roteiro = skills.carregar(canal, "roteiro")
@@ -128,7 +131,7 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     for volta in range(1, ITERACOES + 1):
         rot, origem = roteiro.gerar_roteiro(canal, tema, contexto, feedback, (pronto or {}).get("roteiro"))
         log(f"[volta {volta}/{ITERACOES}] roteiro escrito por {origem}")
-        erros = roteiro.validar_roteiro(rot, canal, recentes)
+        erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant)
         if erros:
             feedback = "; ".join(erros)
         else:
@@ -202,7 +205,7 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     return estado.atualizar(slug, dia.isoformat(), pauta=tema, status=status, titulo=rot.titulo, nota=nota,
                             nota_juiz=nota_juiz, voltas=volta, juiz_problemas=((d["juiz"] or {}).get("problemas") or [])[:3],
                             duracao=duracao, roteiro_por=origem, skills_faltando=faltando,
-                            estrutura=estrutura)
+                            estrutura=estrutura, cenas_tipos=[c.tipo for c in rot.cenas])
 
 
 def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:

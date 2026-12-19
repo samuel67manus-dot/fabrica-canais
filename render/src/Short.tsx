@@ -520,7 +520,7 @@ const Progresso: React.FC<{ canal: Canal }> = ({ canal }) => {
   );
 };
 
-// Tudo o que se vê (sem o áudio). O Short usa isso normal e, nos últimos 12 quadros (0,4 s de silêncio
+// Tudo o que se vê (sem o áudio). O Short usa isso normal e, nos últimos LOOP_QUADROS quadros (silêncio
 // que a voz já deixa no fim), congela no quadro 0: o último quadro fica igual ao primeiro e o loop não "pula".
 const Corpo: React.FC<Props> = ({ canal, cenas, palavras }) => {
   const frame = useCurrentFrame();
@@ -556,7 +556,7 @@ const Corpo: React.FC<Props> = ({ canal, cenas, palavras }) => {
   );
 };
 
-export const LOOP_QUADROS = 12;
+export const LOOP_QUADROS = 6; // 0,2 s; a voz deixa 0,3 s de silêncio no fim (fabrica/voz.py CAUDA)
 
 export const Short: React.FC<Props> = (props) => {
   const frame = useCurrentFrame();

@@ -482,3 +482,46 @@ def test_nao_agenda_em_rajada(monkeypatch, tmp_path):
     monkeypatch.setattr(m, "pode_publicar", lambda c, r: (True, "liberado"))
     with pytest.raises(config.ErroFabrica, match="mínimo 4 h"):
         m.publicar("tiny-big-facts", date(2026, 12, 20), "youtube", True)
+
+
+def test_mesma_sequencia_de_cenas_reprova(canal, rot):
+    seq = [c.tipo for c in rot.cenas]
+    assert any("mesma sequência" in e for e in roteiro.validar_roteiro(rot, canal, (), seq))
+    assert not any("mesma sequência" in e for e in roteiro.validar_roteiro(rot, canal, (), list(reversed(seq))))
+
+
+def test_titulo_igual_nao_conta_duas_vezes(monkeypatch):
+    from fabrica import pauta
+    monkeypatch.setattr(pauta.estado, "ler", lambda: {"tiny-big-facts": {
+        "2026-12-20": {"titulo": "Why X #facts", "status": "pronto"},
+        "2026-12-21": {"titulo": "Why reprovado", "status": "reprovado"}}})
+    monkeypatch.setattr(pauta, "carregar", lambda s: {"plataformas": {"youtube": {"recentes": ["Why X"]}}})
+    assert pauta.titulos_recentes("tiny-big-facts") == ["Why X"]
+
+
+def test_palavra_comum_nao_bloqueia_tema():
+    from fabrica import pauta
+    outros = {"milli", "centr", "bank", "velcr", "gruda"}
+    palavras = {"millions", "million", "central", "bank", "velcro", "gruda"}
+    assert not pauta.repete_tema("A million ants weigh more than you", outros, palavras)
+    assert pauta.repete_tema("Why Velcro sticks", outros, palavras)
+
+
+def test_voz_deixa_silencio_curto_para_o_loop(canal, rot, tmp_path, monkeypatch):
+    monkeypatch.setenv("FABRICA_VOZ", "teste")
+    from fabrica import voz
+    cenas, palavras, dur = narrar([c.model_dump() for c in rot.cenas], canal, tmp_path / "n.wav")
+    assert cenas[0]["inicio"] <= 0.06
+    fim_fala = max(p["t"] + p["d"] for p in palavras)
+    assert dur - fim_fala < 0.6 and voz.CAUDA >= 6 / 30   # cabe o congelamento de 6 quadros
+
+
+def test_foto_usa_hora_da_coleta(tmp_path, monkeypatch):
+    from fabrica import medir
+    monkeypatch.setattr(medir, "ESTADO", tmp_path)
+    r = {"canais": [{"canal": "tiny-big-facts", "perfis": [{"plataforma": "youtube", "data": "2026-12-22",
+         "videos": [{"id": "a", "publicado": "2026-12-20T23:00:00Z", "views": 9, "tipo": "short"}]}]}]}
+    assert medir.guardar_fotos(r) == 1
+    assert medir.guardar_fotos(r) == 0   # a mesma coleta não entra duas vezes
+    f = medir._fotos("tiny-big-facts")[0]
+    assert f["em"].startswith("2026-12-22T12:05")

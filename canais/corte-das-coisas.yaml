@@ -22,7 +22,7 @@ visual:
   legenda: caixa
   barra_progresso: false
   batida_s: 2.0           # ritmo da câmera, diferente em cada canal
-mascote: true
+mascote: false          # 19/12: o Tiny já usa o mascote; o Corte fica sem, para os canais não terem o mesmo personagem
 paleta: {fundo1: "#0b3d2e", fundo2: "#127a5a", acento: "#ff8c42", acento2: "#ffd166", texto: "#ffffff"}
 rodape: "Narração com voz sintética. Animação feita em código."
 musica: null              # ex.: {arquivo: musica/faixa.mp3, credito: "Música: ... CC BY 4.0", volume: 0.12}

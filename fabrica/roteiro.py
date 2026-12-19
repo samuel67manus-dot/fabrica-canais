@@ -286,7 +286,8 @@ def _palavras(t: str) -> int:
     return len(re.findall(r"[\w'’-]+", t))
 
 
-def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = ()) -> list[str]:
+def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
+                    seq_anterior: list[str] | tuple = ()) -> list[str]:
     """Regras em código. Devolve a lista de problemas (vazia = aprovado).
     `recentes`: títulos mais novos do canal, para não repetir o mesmo molde de título."""
     erros: list[str] = []
@@ -301,7 +302,8 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = ())
     if len(rot.titulo) > 70 or len(rot.titulo) < 10:
         erros.append("título com tamanho fora de 10 a 70 caracteres")
     pps = PALAVRAS_POR_SEG.get(canal["idioma"], 2.6)
-    total = sum(_palavras(c.fala) for c in rot.cenas) / pps
+    # fala + pausas entre cenas + silêncio de início e fim (fabrica/voz.py)
+    total = sum(_palavras(c.fala) for c in rot.cenas) / pps + 0.18 * max(0, n - 1) + 0.35
     lo, hi = canal["duracao_alvo"]
     if not lo * 0.95 <= total <= hi * 1.1:
         erros.append(f"fala estimada em {total:.0f} s (alvo {lo} a {hi} s)")
@@ -313,8 +315,8 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = ())
             if abre.startswith(a):
                 erros.append(f"gancho abre com '{a}': a primeira palavra tem que ser o fato ou a pergunta")
                 break
-        if not 1 <= _palavras(rot.cenas[0].texto) <= 6:
-            erros.append("texto do gancho precisa ter 1 a 6 palavras (tem que ler mudo no 1º segundo)")
+        if not 1 <= _palavras(rot.cenas[0].texto) <= 5 or len(rot.cenas[0].texto) > 28:
+            erros.append("texto do gancho precisa ter 1 a 5 palavras e até 28 letras (ler mudo no 1º segundo, sem cobrir a legenda)")
     if n >= 2 and not (_raizes(rot.cenas[-1].fala) & _raizes(rot.cenas[0].fala + " " + rot.cenas[0].texto)):
         erros.append("final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop")
     if n:
@@ -323,6 +325,11 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = ())
             if c in fim:
                 erros.append(f"final com chamada '{c}': quebra o loop; termine emendando no gancho")
                 break
+    if seq_anterior:
+        atual = [c.tipo for c in rot.cenas]
+        iguais = sum(1 for a, b in zip(atual, seq_anterior) if a == b)
+        if iguais / max(len(atual), len(seq_anterior)) >= 0.8:
+            erros.append("mesma sequência de tipos de cena do vídeo anterior: mude a ordem e os tipos (molde repetido)")
     if rot.titulo.count("#") > 1:
         erros.append("título com mais de 1 hashtag")
     prim = primeira_palavra(rot.titulo)

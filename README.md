@@ -51,7 +51,7 @@ ficou todo em 0. O diagnóstico e as fontes estão em `canais-dark/engajamento/`
   palavra-chave do gancho no final.
 - Estrutura de roteiro que gira por dia (`estruturas` no yaml) e visual próprio por canal (`visual`: fundo,
   caixa alta, legenda, barra de progresso).
-- Título sem molde repetido (reprova se a 1ª palavra repete 2 dos últimos 5) e nenhum tema repetido entre canais.
+- Título sem molde repetido (reprova se a 1ª palavra repete 2 dos últimos 5) e evita tema repetido entre canais (2 palavras em comum ou a mesma palavra longa).
 - Horários separados por canal com variação de até ±15 min por dia (`jitter_min`).
 - TikTok: modo direto não posta mais "só eu"; o padrão é rascunho (inbox), publicado por você no app.
 - Medição: cada `analisar` guarda a foto das views (`estado/fotos-<canal>.jsonl`); `python -m fabrica medir`

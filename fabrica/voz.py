@@ -11,6 +11,8 @@ import numpy as np
 
 TAXA = 24000
 PAUSA = 0.18  # segundos entre cenas
+INICIO = 0.05  # silêncio antes da 1ª palavra
+CAUDA = 0.3    # silêncio depois da última (o render congela no quadro 0 nos últimos 6 quadros)
 
 
 def _palavras(texto: str) -> list[str]:
@@ -71,18 +73,19 @@ def narrar(cenas: list[dict], canal: dict, destino: Path) -> tuple[list[dict], l
     """Gera um único WAV com todas as falas. Devolve (cenas com inicio/duracao, palavras, duração total)."""
     voz = Voz(canal["lang_code"], canal["voz"], canal.get("velocidade", 1.0))
     blocos, palavras, saida_cenas = [], [], []
-    t = 0.25  # respiro inicial curto: o gancho entra quase na hora
+    t = INICIO  # 19/12: quase sem respiro: a voz do gancho entra no 1º segundo e o loop não fica mudo
     blocos.append(np.zeros(int(t * TAXA), dtype=np.float32))
-    for c in cenas:
+    for i, c in enumerate(cenas):
         audio, tempos = voz.falar(c["fala"])
         dur = len(audio) / TAXA
         if tempos:
             palavras += [{"t": round(t + p["t"], 3), "d": round(max(0.08, p["d"]), 3), "w": p["w"]} for p in tempos]
         else:
             palavras += _tempos_proporcionais(c["fala"], t, dur)
-        saida_cenas.append({**c, "inicio": round(t, 3), "duracao": round(dur + PAUSA, 3)})
-        blocos += [audio, np.zeros(int(PAUSA * TAXA), dtype=np.float32)]
-        t += dur + PAUSA
+        pausa = PAUSA if i < len(cenas) - 1 else 0.0  # sem pausa depois da última fala (emenda no gancho)
+        saida_cenas.append({**c, "inicio": round(t, 3), "duracao": round(dur + pausa, 3)})
+        blocos += [audio, np.zeros(int(pausa * TAXA), dtype=np.float32)]
+        t += dur + pausa
     final = np.concatenate(blocos)
     pico = float(np.max(np.abs(final))) or 1.0
     final = np.clip(final / pico * 0.89, -1, 1)
@@ -92,7 +95,7 @@ def narrar(cenas: list[dict], canal: dict, destino: Path) -> tuple[list[dict], l
         w.setsampwidth(2)
         w.setframerate(TAXA)
         w.writeframes((final * 32767).astype(np.int16).tobytes())
-    total = len(final) / TAXA + 0.6
+    total = len(final) / TAXA + CAUDA  # a cauda curta é onde o vídeo congela no quadro 0 (loop)
     # a última cena segura até o fim (respiro para o loop)
     if saida_cenas:
         saida_cenas[-1]["duracao"] = round(total - saida_cenas[-1]["inicio"], 3)

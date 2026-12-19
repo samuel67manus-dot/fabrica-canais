@@ -58,17 +58,34 @@ def estrutura_do_dia(canal: dict, dia) -> str:
     return lista[dia.toordinal() % len(lista)] if lista else ""
 
 
+FEITOS = ("pronto", "aprovado", "aguardando_aprovacao")
+
+
 def titulos_recentes(slug: str) -> list[str]:
-    """Até 5 títulos mais novos do canal: os da fábrica e os que a central viu no YouTube."""
+    """Até 5 títulos mais novos do canal (limpos de hashtag e fonte): os da fábrica que ficaram prontos e os
+    que a central viu no YouTube, sem contar o mesmo vídeo duas vezes."""
+    from .analise import titulo_limpo
+
     regs = estado.ler().get(slug, {})
-    da_fabrica = [r["titulo"] for _, r in sorted(regs.items(), reverse=True) if r.get("titulo")]
+    da_fabrica = [r["titulo"] for _, r in sorted(regs.items(), reverse=True)
+                  if r.get("titulo") and r.get("status") in FEITOS]
     yt = (carregar(slug).get("plataformas") or {}).get("youtube") or {}
     vistos, out = set(), []
     for t in da_fabrica + list(yt.get("recentes") or []):
-        if t and t.lower() not in vistos:
-            vistos.add(t.lower())
-            out.append(t)
+        limpo = titulo_limpo(t)
+        if limpo and limpo.lower() not in vistos:
+            vistos.add(limpo.lower())
+            out.append(limpo)
     return out[:5]
+
+
+def sequencia_anterior(slug: str) -> list[str]:
+    """Tipos de cena, em ordem, do último vídeo pronto do canal (para não repetir o molde)."""
+    regs = estado.ler().get(slug, {})
+    for _, r in sorted(regs.items(), reverse=True):
+        if r.get("cenas_tipos") and r.get("status") in FEITOS:
+            return list(r["cenas_tipos"])
+    return []
 
 
 def _temas_dos_outros(slug: str) -> set[str]:
@@ -93,21 +110,51 @@ def _temas_dos_outros(slug: str) -> set[str]:
     return raizes
 
 
-def repete_tema(texto: str, outros: set[str]) -> bool:
-    """Repete quando divide 2 raízes com os temas dos outros canais, ou 1 raiz de palavra longa (6+ letras,
-    tipo 'velcro', 'geladeira'). Uma palavra comum sozinha ('never', 'água') não basta."""
+COMUNS_LONGAS = set("""million millions billion minutes seconds hundred thousand people inside outside without
+because everything something nothing anything really little before after through around another should
+milhões milhão minutos segundos centenas milhares pessoas através depois antes sempre alguma alguém
+qualquer""".split())
+
+
+def repete_tema(texto: str, outros: set[str], palavras_outros: set[str] | None = None) -> bool:
+    """Repete quando divide 2 raízes com os temas dos outros canais, ou a MESMA palavra longa (6+ letras, fora
+    das comuns: 'velcro', 'geladeira'). Uma palavra comum sozinha ('never', 'million') não basta."""
     from .roteiro import _chaves
 
-    comuns = [w for w in _chaves(texto) if w[:5] in outros]
-    return len({w[:5] for w in comuns}) >= 2 or any(len(w) >= 6 for w in comuns)
+    ws = _chaves(texto)
+    raizes = {w[:5] for w in ws if w[:5] in outros}
+    if len(raizes) >= 2:
+        return True
+    return any(len(w) >= 6 and w not in COMUNS_LONGAS and w in (palavras_outros or set()) for w in ws)
+
+
+def palavras_dos_outros(slug: str) -> set[str]:
+    from .analise import titulo_limpo
+    from .roteiro import _chaves
+
+    ps: set[str] = set()
+    for outro in todos_canais():
+        if outro == slug:
+            continue
+        for p in estado.pautas_usadas(outro):
+            ps |= _chaves(p)
+        for t in titulos_recentes(outro):
+            ps |= _chaves(titulo_limpo(t))
+        for plat in (carregar(outro).get("plataformas") or {}).values():
+            for item in (plat.get("top") or []) + (plat.get("fracos") or []):
+                ps |= _chaves(titulo_limpo(str(item[0])))
+    return ps
 
 
 def escolher(canal: dict) -> str:
     slug = canal["slug"]
     usadas = estado.pautas_usadas(slug)
-    outros = _temas_dos_outros(slug)
+    outros, palavras = _temas_dos_outros(slug), palavras_dos_outros(slug)
     banco = [p for p in _banco(slug) if p.lower() not in usadas]
-    livres = [p for p in banco if not repete_tema(p, outros)] or banco
+    livres = [p for p in banco if not repete_tema(p, outros, palavras)]
+    if banco and not livres:
+        print(f"[pauta] {slug}: todas as pautas livres lembram temas de outro canal; sigo com a 1ª do banco", flush=True)
+        livres = banco
     if len(livres) < 3:
         novas = [p for p in _sugerir(canal, sorted(usadas)) if p.lower() not in usadas and p not in livres]
         if novas:
