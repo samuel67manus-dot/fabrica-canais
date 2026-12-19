@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Easing,
+  Freeze,
   interpolate,
   Sequence,
   spring,
@@ -49,6 +50,42 @@ const Fundo: React.FC<{ canal: Canal; cena: number }> = ({ canal, cena }) => {
     const x = ruido(i, 13) * width + Math.sin(frame / 30 + i) * 12;
     return <circle key={"p" + i} cx={x} cy={y} r={3 + ruido(i, 17) * 5} fill={p.texto} opacity={0.18} />;
   });
+  const tipo = canal.visual?.fundo ?? "bolhas";
+  if (tipo === "listras") {
+    // listras diagonais que correm (Corte das Coisas): cara de "corte" de objeto, bem diferente das bolhas
+    const passo = 120;
+    const desl = (frame * 3) % (passo * 2);
+    const listras = Array.from({ length: 30 }, (_, i) => (
+      <rect key={i} x={i * passo * 2 - height + desl} y={-200} width={passo} height={height + 400}
+        fill={i % 3 ? p.acento2 : p.acento} opacity={0.1} transform={`rotate(-24 ${width / 2} ${height / 2})`} />
+    ));
+    return (
+      <AbsoluteFill style={{ background: `linear-gradient(${180 + cena * 25}deg, ${p.fundo1}, ${p.fundo2})` }}>
+        <svg width={width} height={height} style={{ position: "absolute" }}>{listras}</svg>
+      </AbsoluteFill>
+    );
+  }
+  if (tipo === "grade") {
+    // grade de mapa/planta com uma rota tracejada que anda (Clean Gateway: briefing de assalto)
+    const passo = 90;
+    const off = (frame * 1.5) % passo;
+    const linhas = [];
+    for (let x = -passo; x < width + passo; x += passo) {
+      linhas.push(<line key={"v" + x} x1={x + off} y1={0} x2={x + off} y2={height} stroke={p.acento2} strokeWidth={2} opacity={0.12} />);
+    }
+    for (let y = -passo; y < height + passo; y += passo) {
+      linhas.push(<line key={"h" + y} x1={0} y1={y + off} x2={width} y2={y + off} stroke={p.acento2} strokeWidth={2} opacity={0.12} />);
+    }
+    const rota = `M ${-50} ${height * 0.8} C ${width * 0.3} ${height * 0.55}, ${width * 0.6} ${height * 0.95}, ${width + 50} ${height * 0.25 + cena * 40}`;
+    return (
+      <AbsoluteFill style={{ background: `radial-gradient(circle at 50% ${40 + Math.sin(frame / 80) * 10}%, ${p.fundo2}, ${p.fundo1})` }}>
+        <svg width={width} height={height} style={{ position: "absolute" }}>
+          {linhas}
+          <path d={rota} fill="none" stroke={p.acento} strokeWidth={10} strokeDasharray="34 26" strokeDashoffset={-frame * 4} opacity={0.35} />
+        </svg>
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ background: `linear-gradient(${ang}deg, ${p.fundo1}, ${p.fundo2})` }}>
       <svg width={width} height={height} style={{ position: "absolute", filter: "blur(40px)" }}>
@@ -98,21 +135,27 @@ const Mascote: React.FC<{ canal: Canal; falando: boolean; tamanho: number; pulo?
 };
 
 // ---------- texto grande com palavra destacada ----------
-const TextoGrande: React.FC<{ texto: string; destaque?: string; canal: Canal; tamanho?: number; atraso?: number }> = ({
+const TextoGrande: React.FC<{ texto: string; destaque?: string; canal: Canal; tamanho?: number; atraso?: number; imediato?: boolean }> = ({
   texto,
   destaque,
   canal,
   tamanho = 110,
   atraso = 0,
+  imediato = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const palavras = texto.split(/\s+/).filter(Boolean);
   const alvo = (destaque || "").toLowerCase();
+  // 19/12: palavra longa ("OCTOPUSES", "EXTRAORDINÁRIO") estourava os 1080 px. Cabe em ~880 px
+  // (largura média do Poppins 900 em caixa alta ~0,72 em; com folga para a escala do gancho).
+  const maior = Math.max(1, ...palavras.map((w) => w.length));
+  tamanho = Math.min(tamanho, Math.floor(780 / (maior * 0.72)));
   return (
     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0 28px", padding: "0 70px" }}>
       {palavras.map((w, i) => {
-        const s = pulso(frame, fps, atraso + i * 3);
+        // imediato (gancho): o texto já está legível no quadro 0, que o feed mostra antes do som
+        const s = imediato ? 0.88 + 0.12 * pulso(frame, fps, 0) : pulso(frame, fps, atraso + i * 3);
         const eh = alvo && alvo.split(/\s+/).some((a) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "") === a.replace(/[^\p{L}\p{N}]/gu, ""));
         return (
           <span
@@ -127,9 +170,9 @@ const TextoGrande: React.FC<{ texto: string; destaque?: string; canal: Canal; ta
               paintOrder: "stroke fill",
               textShadow: "0 10px 0 rgba(0,0,0,0.35)",
               transform: `translateY(${(1 - s) * 80}px) scale(${0.6 + s * 0.4}) rotate(${eh ? Math.sin(frame / 6) * 3 : 0}deg)`,
-              opacity: s,
+              opacity: imediato ? 1 : s,
               display: "inline-block",
-              textTransform: "uppercase",
+              textTransform: canal.visual?.caixa_alta === false ? "none" : "uppercase",
             }}
           >
             {w}
@@ -145,14 +188,17 @@ const CenaGancho: React.FC<{ c: Cena; canal: Canal }> = ({ c, canal }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame, fps, config: { damping: 9, stiffness: 120 } });
-  const tremor = frame < 12 ? (ruido(frame, 2) - 0.5) * 30 : 0;
-  const flash = interpolate(frame, [0, 6], [0.8, 0], clamp);
+  const tremor = frame < 12 ? (ruido(frame, 2) - 0.5) * 24 : 0;
+  // 19/12: antes o quadro 0 era um clarão branco com o texto 3x maior e invisível. Agora o gancho já
+  // aparece inteiro no quadro 0 e só "assenta" (de 1,18x para 1x), com um anel de cor batendo atrás.
+  const anel = interpolate(frame, [0, 18], [0.6, 1.6], clamp);
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-      <div style={{ transform: `scale(${3 - s * 2}) translate(${tremor}px, ${tremor / 2}px)` }}>
-        <TextoGrande texto={c.texto} destaque={c.destaque} canal={canal} tamanho={190} />
+      <div style={{ position: "absolute", width: 900, height: 900, borderRadius: 999, border: `28px solid ${canal.paleta.acento}`,
+        opacity: interpolate(frame, [0, 18], [0.55, 0], clamp), transform: `scale(${anel})` }} />
+      <div style={{ transform: `scale(${1.18 - s * 0.18}) translate(${tremor}px, ${tremor / 2}px)` }}>
+        <TextoGrande texto={c.texto} destaque={c.destaque} canal={canal} tamanho={170} imediato />
       </div>
-      <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
     </AbsoluteFill>
   );
 };
@@ -376,32 +422,10 @@ const CenaMascote: React.FC<{ c: Cena; canal: Canal }> = ({ c, canal }) => {
 };
 
 const CenaFinal: React.FC<{ c: Cena; canal: Canal }> = ({ c, canal }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const s = pulso(frame, fps, 6);
+  // 19/12: sem cartão de "siga" e sem @: o fim emenda no gancho (loop). Quem quer seguir acha o botão.
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", flexDirection: "column", gap: 40 }}>
-      <TextoGrande texto={c.texto} destaque={c.destaque} canal={canal} tamanho={120} />
-      <div
-        style={{
-          transform: `scale(${s * (1 + Math.sin(frame / 5) * 0.04)})`,
-          background: canal.paleta.acento,
-          border: "8px solid #111",
-          borderRadius: 999,
-          padding: "26px 60px",
-          fontFamily: FONTE,
-          fontWeight: 900,
-          fontSize: 52,
-          lineHeight: 1.15,
-          textAlign: "center",
-          maxWidth: 940,
-          color: "#111",
-          boxShadow: "0 12px 0 rgba(0,0,0,0.3)",
-        }}
-      >
-        {canal.cta}
-      </div>
-      <div style={{ fontFamily: FONTE, fontWeight: 700, fontSize: 48, color: canal.paleta.texto, opacity: s }}>{canal.handle}</div>
+      <TextoGrande texto={c.texto} destaque={c.destaque} canal={canal} tamanho={130} />
     </AbsoluteFill>
   );
 };
@@ -427,16 +451,17 @@ const ENQUADRES = [
   { s: 1.03, x: 26, y: 12 },
   { s: 1.12, x: 0, y: -36 },
 ];
-const Camera: React.FC<{ children: React.ReactNode; idx: number }> = ({ children, idx }) => {
+const Camera: React.FC<{ children: React.ReactNode; idx: number; batida?: number }> = ({ children, idx, batida = BATIDA }) => {
+  const BATIDA_C = Math.max(30, Math.round(batida));
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const zoom = interpolate(frame, [0, durationInFrames], [1, 1.07], clamp);
   const entrada = interpolate(frame, [0, 7], [idx % 2 ? 1.18 : 0.86, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
   const deriva = Math.sin(frame / 35 + idx) * 8;
-  const b = Math.floor(frame / BATIDA);
+  const b = Math.floor(frame / BATIDA_C);
   const de = ENQUADRES[(b + idx + ENQUADRES.length - 1) % ENQUADRES.length];
   const para = ENQUADRES[(b + idx) % ENQUADRES.length];
-  const k = b === 0 ? 1 : interpolate(frame - b * BATIDA, [0, 9], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const k = b === 0 ? 1 : interpolate(frame - b * BATIDA_C, [0, 9], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const base = b === 0 ? ENQUADRES[idx % ENQUADRES.length] : para;
   const s = b === 0 ? base.s : de.s + (para.s - de.s) * k;
   const x = b === 0 ? base.x : de.x + (para.x - de.x) * k;
@@ -455,9 +480,11 @@ const Legendas: React.FC<{ palavras: Palavra[]; canal: Canal }> = ({ palavras, c
   if (idx < 0) return null;
   const ini = Math.floor(idx / 3) * 3;
   const grupo = palavras.slice(ini, ini + 3);
+  const caixa = canal.visual?.legenda === "caixa";
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 270 }}>
-      <div style={{ display: "flex", gap: "8px 40px", flexWrap: "wrap", justifyContent: "center", maxWidth: 980 }}>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: caixa ? 330 : 270 }}>
+      <div style={{ display: "flex", gap: caixa ? "8px 22px" : "8px 40px", flexWrap: "wrap", justifyContent: "center", maxWidth: 980,
+        ...(caixa ? { background: "rgba(0,0,0,0.72)", borderRadius: 28, padding: "18px 34px" } : {}) }}>
         {grupo.map((p, i) => {
           const ativo = ini + i === idx;
           const s = spring({ frame: frame - Math.round(p.t * fps), fps, config: { damping: 10, stiffness: 260 } });
@@ -467,10 +494,10 @@ const Legendas: React.FC<{ palavras: Palavra[]; canal: Canal }> = ({ palavras, c
               style={{
                 fontFamily: FONTE,
                 fontWeight: 900,
-                fontSize: 82,
-                textTransform: "uppercase",
+                fontSize: caixa ? 70 : 82,
+                textTransform: canal.visual?.caixa_alta === false ? "none" : "uppercase",
                 color: ativo ? canal.paleta.acento : "#fff",
-                WebkitTextStroke: "8px #000",
+                WebkitTextStroke: caixa ? "0px #000" : "8px #000",
                 paintOrder: "stroke fill",
                 transform: `translateY(${ativo ? -10 * s : 0}px)`,
                 display: "inline-block",
@@ -493,7 +520,9 @@ const Progresso: React.FC<{ canal: Canal }> = ({ canal }) => {
   );
 };
 
-export const Short: React.FC<Props> = ({ canal, cenas, palavras, audio, musica }) => {
+// Tudo o que se vê (sem o áudio). O Short usa isso normal e, nos últimos LOOP_QUADROS quadros (silêncio
+// que a voz já deixa no fim), congela no quadro 0: o último quadro fica igual ao primeiro e o loop não "pula".
+const Corpo: React.FC<Props> = ({ canal, cenas, palavras }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -505,9 +534,12 @@ export const Short: React.FC<Props> = ({ canal, cenas, palavras, audio, musica }
       <Fundo canal={canal} cena={cenaAtual} />
       {cenas.map((c, i) => {
         const C = RENDER[c.tipo] || CenaGancho;
+        // a 1ª cena começa no quadro 0, mesmo com o respiro de 0,25 s antes da voz: o feed mostra o quadro 0
+        const de = i === 0 ? 0 : Math.round(c.inicio * fps);
+        const ate = Math.round((c.inicio + c.duracao) * fps);
         return (
-          <Sequence key={i} from={Math.round(c.inicio * fps)} durationInFrames={Math.max(1, Math.round(c.duracao * fps))}>
-            <Camera idx={i}>
+          <Sequence key={i} from={de} durationInFrames={Math.max(1, ate - de)}>
+            <Camera idx={i} batida={(canal.visual?.batida_s ?? 2.5) * fps}>
               <C c={c} canal={canal} />
             </Camera>
           </Sequence>
@@ -519,7 +551,27 @@ export const Short: React.FC<Props> = ({ canal, cenas, palavras, audio, musica }
         </div>
       ) : null}
       <Legendas palavras={palavras} canal={canal} />
-      <Progresso canal={canal} />
+      {canal.visual?.barra_progresso ? <Progresso canal={canal} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+export const LOOP_QUADROS = 6; // 0,2 s; a voz deixa 0,3 s de silêncio no fim (fabrica/voz.py CAUDA)
+
+export const Short: React.FC<Props> = (props) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const { audio, musica } = props;
+  const loop = durationInFrames > LOOP_QUADROS * 4 && frame >= durationInFrames - LOOP_QUADROS;
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      {loop ? (
+        <Freeze frame={0}>
+          <Corpo {...props} />
+        </Freeze>
+      ) : (
+        <Corpo {...props} />
+      )}
       {audio ? <Audio src={staticFile(audio)} /> : null}
       {musica?.arquivo ? <Audio src={staticFile(musica.arquivo)} volume={musica.volume ?? 0.12} loop /> : null}
     </AbsoluteFill>

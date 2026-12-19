@@ -59,7 +59,12 @@ def enviar(canal: dict, video: Path, meta: dict) -> dict:
     if modo == "direto":
         criador = _post("/post/publish/creator_info/query/", tok, {})
         niveis = criador.get("privacy_level_options") or ["SELF_ONLY"]
-        nivel = "PUBLIC_TO_EVERYONE" if "PUBLIC_TO_EVERYONE" in niveis else niveis[0]
+        if "PUBLIC_TO_EVERYONE" not in niveis:
+            # 19/12: os 16 vídeos do TikTok ficaram com 0 view porque app não auditado só posta "só eu"
+            # (doc oficial do Content Posting API). Postar privado é pior que não postar: para e avisa.
+            raise ErroFabrica("TikTok: este app ainda não pode postar público (sem auditoria); use modo inbox "
+                              "e publique pelo app, ou peça a auditoria")
+        nivel = "PUBLIC_TO_EVERYONE"
         dados = _post("/post/publish/video/init/", tok, {
             "post_info": {
                 "title": " ".join(x for x in (

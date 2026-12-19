@@ -16,6 +16,14 @@ export type Canal = {
   cta: string;
   paleta: { fundo1: string; fundo2: string; acento: string; acento2: string; texto: string };
   mascote: boolean;
+  // identidade visual própria de cada canal (19/12: os 3 canais saíam do mesmo molde)
+  visual?: {
+    fundo?: "bolhas" | "listras" | "grade";
+    caixa_alta?: boolean;
+    legenda?: "contorno" | "caixa";
+    barra_progresso?: boolean;
+    batida_s?: number; // a câmera troca de enquadramento a cada batida_s segundos (ritmo do canal)
+  };
 };
 export type Props = {
   canal: Canal;

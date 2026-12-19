@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       comando:
-        description: "ciclo | produzir | publicar | aprovar | analisar"
+        description: "ciclo | produzir | publicar | aprovar | analisar | medir"
         default: ciclo
       canal:
         description: "todos ou o slug do canal"
@@ -84,8 +84,8 @@ jobs:
           PLATAFORMA: ${{ github.event.inputs.plataforma || 'youtube' }}
           DIA: ${{ steps.data.outputs.dia }}
         run: |
-          case "$CMD" in ciclo|produzir|publicar|aprovar|analisar) ;; *) echo "comando inválido"; exit 1;; esac
-          if [ "$CMD" = "analisar" ]; then python -m fabrica analisar; exit $?; fi
+          case "$CMD" in ciclo|produzir|publicar|aprovar|analisar|medir) ;; *) echo "comando inválido"; exit 1;; esac
+          if [ "$CMD" = "analisar" ] || [ "$CMD" = "medir" ]; then python -m fabrica "$CMD"; exit $?; fi
           if [ "$CMD" = "ciclo" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; fi
           python -m fabrica "$CMD" --canal "$CANAL" --data "$DIA" --plataforma "$PLATAFORMA" --real
       - name: Guardar vídeos (3 dias)

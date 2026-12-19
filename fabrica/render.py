@@ -21,6 +21,7 @@ def montar_props(canal: dict, cenas: list[dict], palavras: list[dict], audio_nom
             "cta": canal["cta"],
             "paleta": canal["paleta"],
             "mascote": bool(canal.get("mascote")),
+            "visual": canal.get("visual") or {},
         },
         "cenas": [{k: c[k] for k in campos if c.get(k) not in (None, "", [])} for c in cenas],
         "palavras": palavras,
