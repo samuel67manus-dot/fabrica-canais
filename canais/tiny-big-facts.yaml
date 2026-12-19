@@ -38,7 +38,7 @@ skills:                  # texto do SKILL.md entra no prompt da etapa; ver skill
   roteiro: [cartoon-3d-short, humanizer]
   julgamento: [cartoon-3d-short, animation-principles]
 aprovacao_humana: false
-publicar: false          # chave geral do canal: só vira true depois do seu sim
+publicar: true          # chave geral do canal: só vira true depois do seu sim
 youtube:
   channel_id: UCc8KIeOt8-PW9SlP6c9PYXw
   horario: "20:10"       # horário de São Paulo
