@@ -20,7 +20,9 @@ jobs:
       - run: nproc && free -g | head -2
       - run: npm ci
       - run: npx remotion browser ensure
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg xvfb mesa-utils libgl1-mesa-dri > /dev/null
       - name: Medir
+        shell: bash {0}
         run: |
           medir() { # nome, argumentos extras do remotion
             nome=$1; shift
@@ -33,9 +35,9 @@ jobs:
             done
             [ -f /tmp/$nome-59.mp4 ] && ffmpeg -v error -i /tmp/$nome-59.mp4 -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null - | awk -F= '/YAVG/{n++;s+=$2} END{print "'$nome' quadros lidos",n,"brilho medio",(n?s/n:0)}'
           }
-          npx remotion gpu --gl=swangle 2>&1 | grep -iE "renderer|vendor|webgl|canvas" | head -8 || true
-          medir swangle --gl=swangle
-          medir swangle-meia --gl=swangle --scale=0.5
-          medir swiftshader --gl=swiftshader
-          medir egl --gl=egl
-          medir angle-egl --gl=angle-egl
+          medir swangle-c4 --gl=swangle --concurrency=4
+          medir swiftshader-c4 --gl=swiftshader --concurrency=4
+          medir egl-c4 --gl=egl --concurrency=4
+          medir angle-egl-c4 --gl=angle-egl --concurrency=4
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a bash -c "$(declare -f medir); medir angle-llvmpipe-c4 --gl=angle --concurrency=4" || true
+          exit 0
