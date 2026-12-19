@@ -1,56 +1,191 @@
-"""Análise só com código, a partir do resumo da central. O modelo não lê números brutos:
-recebe um resumo de 5 linhas com o que funcionou, que vai junto no pedido do roteiro."""
+"""Análise de dados antes de cada roteiro: o primeiro passo do ciclo da fábrica.
+
+Tudo em código, a partir do resumo da central (D1 da Cloudflare) e da memória da própria fábrica.
+O modelo não lê números brutos: recebe um "brief de dados" curto, que entra no pedido do roteiro e
+no juiz. A cada análise, o que mudou no brief fica registrado em estado/evolucao-<canal>.jsonl,
+para dar para ver como a fábrica foi se adaptando e por quê.
+
+Tendências do nicho: uma vez por semana por canal, o Claude Code pesquisa na web e deixa 3 a 5 linhas
+em estado/tendencias-<canal>.json (opcional; sem o token do plano, a análise segue sem elas).
+"""
 from __future__ import annotations
 
 import json
+import os
+import re
+import time
+from datetime import datetime
 from statistics import median
 
-from .config import ESTADO
+from .config import ESTADO, SP
+
+TENDENCIAS_DIAS = 7
+VALIDADE_H = 20        # análise mais velha que isso é refeita antes de produzir
+MIN_COMPARAR = 2       # vídeos de cada lado para comparar grupos
 
 
 def _ok(x):
-    return isinstance(x, (int, float))
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def titulo_limpo(t: str | None) -> str:
+    """Tira fontes, créditos e hashtags que algumas plataformas guardam no título."""
+    t = (t or "").split(" Sources:")[0].split(" Fontes:")[0]
+    t = re.sub(r"#\w+", "", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _media(xs):
+    xs = [x for x in xs if _ok(x)]
+    return round(sum(xs) / len(xs), 1) if xs else None
+
+
+def _plataforma(p: dict) -> dict:
+    vids = [v for v in p.get("videos", []) if _ok(v.get("views"))]
+    out = {"plataforma": p.get("plataforma"), "seguidores": p.get("seguidores"), "n": len(vids)}
+    if not vids:
+        out["sem_dados"] = True
+        return out
+    if all(v["views"] == 0 for v in vids):
+        # dado real (confirmado por ele em 19/12): a plataforma não está entregando esses vídeos
+        out["zerado"] = True
+        return out
+    por_views = sorted(vids, key=lambda v: v["views"], reverse=True)
+    metade = max(1, len(por_views) // 2)
+    cima, baixo = por_views[:metade], (por_views[-metade:] if len(por_views) > 1 else [])
+    out.update({
+        "mediana_views": median(v["views"] for v in vids),
+        "top": [(titulo_limpo(v.get("titulo")), v["views"], v.get("pct_assistido")) for v in por_views[:3]],
+        "fracos": [(titulo_limpo(v.get("titulo")), v["views"], v.get("pct_assistido")) for v in por_views[-2:]]
+        if len(por_views) > 3 else [],
+        "retencao_media": _media(v.get("pct_assistido") for v in vids),
+        "retencao_top": _media(v.get("pct_assistido") for v in cima),
+        "retencao_fracos": _media(v.get("pct_assistido") for v in baixo),
+        "assistido_s": _media(v.get("duracao_media_s") for v in vids),
+    })
+    eng = [((v.get("likes") or 0) + (v.get("comentarios") or 0) * 2 + (v.get("compartilhamentos") or 0) * 3) / v["views"]
+           for v in vids if v["views"] >= 50]
+    if eng:
+        out["engajamento_mediano"] = round(median(eng) * 100, 2)
+    return out
+
+
+def _historico_fabrica(slug: str, yt: dict | None) -> dict:
+    """Junta o que a fábrica produziu (nota do juiz, voltas, problemas) com as views no YouTube."""
+    from . import estado
+
+    regs = estado.ler().get(slug, {})
+    views = {t.lower(): v for t, v, _ in (yt or {}).get("top", []) + (yt or {}).get("fracos", [])}
+    feitos = []
+    for dia, r in sorted(regs.items()):
+        if not r.get("titulo"):
+            continue
+        feitos.append({"dia": dia, "nota_juiz": r.get("nota_juiz"), "views": views.get(titulo_limpo(r["titulo"]).lower()),
+                       "problemas": r.get("juiz_problemas") or []})
+    altos = [f["views"] for f in feitos if _ok(f["views"]) and _ok(f["nota_juiz"]) and f["nota_juiz"] >= 8]
+    baixos = [f["views"] for f in feitos if _ok(f["views"]) and _ok(f["nota_juiz"]) and f["nota_juiz"] < 8]
+    out = {"feitos": len(feitos), "problemas_recentes": [p for f in feitos[-3:] for p in f["problemas"]][:5]}
+    if len(altos) >= MIN_COMPARAR and len(baixos) >= MIN_COMPARAR:
+        out["juiz_x_views"] = {"nota_8_ou_mais": median(altos), "abaixo_de_8": median(baixos)}
+    return out
+
+
+def _tendencias(slug: str) -> dict:
+    arq = ESTADO / f"tendencias-{slug}.json"
+    return json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+
+
+def atualizar_tendencias(canal: dict, forcar: bool = False) -> dict:
+    """Uma vez por semana: o Claude Code pesquisa o que está crescendo no nicho do canal (opcional)."""
+    import subprocess
+
+    from pydantic import BaseModel
+
+    class Tendencias(BaseModel):
+        linhas: list[str]
+        fontes: list[str] = []
+
+    slug = canal["slug"]
+    atual = _tendencias(slug)
+    if not forcar and atual.get("em") and time.time() - atual["em"] < TENDENCIAS_DIAS * 86400:
+        return atual
+    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        return atual
+    pedido = (
+        f"Canal de Shorts animados em 2D: {canal['nome']} (idioma {canal['idioma']}). Nicho: {canal['estilo'].strip()}\n"
+        "Pesquise na web o que está crescendo agora nesse nicho em Shorts e TikTok (temas, formatos de gancho, "
+        "duração, ritmo). Devolva de 3 a 5 linhas curtas e acionáveis para quem escreve o próximo roteiro, "
+        "só o que você confirmou numa fonte, com as URLs em 'fontes'. Nada de canais para copiar."
+    )
+    try:
+        r = subprocess.run(
+            ["claude", "-p", pedido, "--output-format", "json", "--json-schema", json.dumps(Tendencias.model_json_schema()),
+             "--model", os.environ.get("FABRICA_MODELO_CC", "opus"), "--max-turns", "10",
+             "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch"],
+            capture_output=True, text=True, timeout=600, stdin=subprocess.DEVNULL,
+        )
+        t = Tendencias.model_validate(json.loads(r.stdout).get("structured_output") or {})
+    except Exception:  # tendência é complemento: se falhar, a análise segue com os dados da central
+        return atual
+    novo = {"em": int(time.time()), "data": datetime.now(SP).date().isoformat(),
+            "linhas": [l.strip()[:200] for l in t.linhas if l.strip()][:5], "fontes": t.fontes[:8]}
+    ESTADO.mkdir(exist_ok=True)
+    (ESTADO / f"tendencias-{slug}.json").write_text(json.dumps(novo, ensure_ascii=False, indent=2), encoding="utf-8")
+    return novo
 
 
 def analisar_canal(resumo: dict, slug: str) -> dict:
     canal = next((c for c in resumo.get("canais", []) if c.get("canal") == slug), None)
-    if not canal:
-        return {"canal": slug, "tem_dados": False, "linhas": [], "avisos": []}
-    linhas, plat_out = [], {}
-    for p in canal.get("perfis", []):
-        vids = [v for v in p.get("videos", []) if _ok(v.get("views"))]
-        if not vids:
-            continue
-        med = median(v["views"] for v in vids)
-        top = sorted(vids, key=lambda v: v["views"], reverse=True)[:3]
-        fraco = sorted(vids, key=lambda v: v["views"])[:2]
-        ret = [v for v in vids if _ok(v.get("pct_assistido"))]
-        plat_out[p["plataforma"]] = {
-            "mediana_views": med,
-            "seguidores": p.get("seguidores"),
-            "top": [(v.get("titulo"), v["views"]) for v in top],
-            "fracos": [(v.get("titulo"), v["views"]) for v in fraco],
-            "retencao_media": round(sum(v["pct_assistido"] for v in ret) / len(ret), 1) if ret else None,
-        }
-        linhas.append(
-            f"{p['plataforma']}: mediana {med:.0f} views; melhores: "
-            + "; ".join(f"\"{t}\" ({v})" for t, v in plat_out[p["plataforma"]]["top"])
-        )
-        if ret:
-            pior = min(ret, key=lambda v: v["pct_assistido"])
-            linhas.append(f"{p['plataforma']}: retenção média {plat_out[p['plataforma']]['retencao_media']}%; pior: \"{pior.get('titulo')}\" ({pior['pct_assistido']}%)")
-    trafego = []
-    for p in canal.get("perfis", []):
-        for t in p.get("trafego", []) or []:
-            trafego.append(t)
-    avisos = [a.get("texto") for p in canal.get("perfis", []) for a in p.get("avisos", [])]
-    out = {"canal": slug, "tem_dados": bool(plat_out), "plataformas": plat_out, "linhas": linhas[:5], "avisos": avisos}
-    return out
+    plats = {p.get("plataforma"): _plataforma(p) for p in (canal or {}).get("perfis", [])}
+    com = {k: v for k, v in plats.items() if not v.get("sem_dados") and not v.get("zerado")}
+    avisos = [a.get("texto") for p in (canal or {}).get("perfis", []) for a in p.get("avisos", [])]
+    hist = _historico_fabrica(slug, com.get("youtube"))
+    tend = _tendencias(slug)
+
+    linhas = []
+    for nome, p in com.items():
+        top = "; ".join(f"\"{t}\" ({v} views" + (f", {r:.0f}% assistido" if _ok(r) else "") + ")" for t, v, r in p["top"])
+        linhas.append(f"{nome}: mediana {p['mediana_views']:.0f} views. O que mais funcionou: {top}.")
+        if p.get("fracos"):
+            linhas.append(f"{nome}: o que menos funcionou: " + "; ".join(f"\"{t}\" ({v})" for t, v, _ in p["fracos"]) + ".")
+        if _ok(p.get("retencao_top")) and _ok(p.get("retencao_fracos")) and p["retencao_top"] != p["retencao_fracos"]:
+            linhas.append(f"{nome}: os mais vistos seguram {p['retencao_top']}% do vídeo; os menos vistos, "
+                          f"{p['retencao_fracos']}%. Gancho e ritmo pesam mais que o tema.")
+        elif _ok(p.get("retencao_media")):
+            linhas.append(f"{nome}: retenção média {p['retencao_media']}%"
+                          + (f", {p['assistido_s']} s assistidos em média." if _ok(p.get("assistido_s")) else "."))
+    for nome, p in plats.items():
+        if p.get("zerado"):
+            qtd = "o único vídeo está" if p["n"] == 1 else f"os {p['n']} vídeos estão"
+            linhas.append(f"{nome}: {qtd} com 0 views de verdade: a plataforma não está entregando "
+                          "esse formato. Não use os títulos de lá como exemplo do que funciona.")
+    if hist.get("juiz_x_views"):
+        j = hist["juiz_x_views"]
+        linhas.append(f"fábrica: vídeos com nota do juiz 8+ tiveram mediana {j['nota_8_ou_mais']:.0f} views; "
+                      f"abaixo de 8, {j['abaixo_de_8']:.0f}.")
+    if hist.get("problemas_recentes"):
+        linhas.append("evite o que o juiz apontou nos últimos vídeos: " + "; ".join(hist["problemas_recentes"][:3]))
+    for l in tend.get("linhas", [])[:3]:
+        linhas.append(f"tendência ({tend.get('data')}): {l}")
+
+    return {"canal": slug, "tem_dados": bool(com) or any(p.get("zerado") for p in plats.values()), "plataformas": plats, "fabrica": hist,
+            "tendencias": tend.get("linhas", []), "linhas": linhas[:10], "avisos": avisos,
+            "em": int(time.time()), "data": datetime.now(SP).date().isoformat()}
 
 
-def salvar(analise: dict) -> None:
+def salvar(analise: dict) -> list[str]:
+    """Grava a análise e registra na evolução o que entrou e saiu do brief. Devolve as linhas novas."""
     ESTADO.mkdir(exist_ok=True)
-    (ESTADO / f"analise-{analise['canal']}.json").write_text(json.dumps(analise, ensure_ascii=False, indent=2), encoding="utf-8")
+    slug = analise["canal"]
+    antes = carregar(slug).get("linhas", [])
+    depois = analise.get("linhas", [])
+    novas = [l for l in depois if l not in antes]
+    saiu = [l for l in antes if l not in depois]
+    (ESTADO / f"analise-{slug}.json").write_text(json.dumps(analise, ensure_ascii=False, indent=2), encoding="utf-8")
+    if novas or saiu:
+        with (ESTADO / f"evolucao-{slug}.jsonl").open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"data": analise.get("data"), "entrou": novas, "saiu": saiu}, ensure_ascii=False) + "\n")
+    return novas
 
 
 def carregar(slug: str) -> dict:
@@ -58,5 +193,18 @@ def carregar(slug: str) -> dict:
     return json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {"linhas": []}
 
 
-def contexto_para_roteiro(slug: str) -> str:
-    return "\n".join(carregar(slug).get("linhas", []))
+def recente(slug: str) -> bool:
+    em = carregar(slug).get("em")
+    return bool(em) and time.time() - em < VALIDADE_H * 3600
+
+
+def brief(slug: str) -> str:
+    """O brief de dados que entra no roteiro e no juiz."""
+    a = carregar(slug)
+    if not a.get("linhas"):
+        return ""
+    return f"Dados do canal ({a.get('data', 'sem data')}):\n- " + "\n- ".join(a["linhas"])
+
+
+def contexto_para_roteiro(slug: str) -> str:  # nome antigo, mantido para quem já chama
+    return brief(slug)
