@@ -17,7 +17,7 @@ import sys
 import traceback
 
 from . import analise, central, estado, juiz, medir, pauta, roteiro, skills
-from .config import ErroFabrica, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
+from .config import ErroFabrica, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
 from .render import capa, montar_props, renderizar
 from .voz import narrar
@@ -79,23 +79,34 @@ def _avisar_central(slug: str, dia, status: str, motivo: str = "") -> None:
         log(f"[central] não consegui marcar o roteiro como {status}: {e}")
 
 
-def produzir(slug: str, dia, rascunho: bool = False) -> dict:
+def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta") -> dict:
+    """versao 'curta' serve YouTube e TikTok; 'completa' (62-80 s) é só do TikTok, quando a conta de lá
+    passou de 10 mil seguidores (regra dele de 19/12). A completa fica em <pasta>/completa e no estado
+    em reg['completa']."""
     canal = carregar_canal(slug)
-    reg = estado.registro(slug, dia.isoformat())
+    completa = versao == "completa"
+    if completa:
+        canal = canal_completo(canal)
+    reg_dia = estado.registro(slug, dia.isoformat())
+    reg = reg_dia.get("completa", {}) if completa else reg_dia
     pasta = pasta_video(slug, dia)
+    if completa:
+        pasta = pasta / "completa"
+        pasta.mkdir(parents=True, exist_ok=True)
     video = pasta / "video.mp4"
     if reg.get("status") in ("pronto", "aguardando_aprovacao", "aprovado") and video.exists() and not rascunho:
-        log(f"[produzir] {slug} {dia}: já pronto, pulando")
+        log(f"[produzir] {slug} {dia} {versao}: já pronto, pulando")
         return reg
-    try:
-        pronto = central.roteiro_pronto(slug, dia.isoformat())
-    except ErroFabrica as e:
-        log(f"[central] sem roteiro pronto ({e}); escrevo aqui")
-        pronto = None
+    pronto = None
+    if not completa:  # os roteiros da central são da duração curta
+        try:
+            pronto = central.roteiro_pronto(slug, dia.isoformat())
+        except ErroFabrica as e:
+            log(f"[central] sem roteiro pronto ({e}); escrevo aqui")
     if pronto and pauta.repete_tema(pronto.get("pauta", ""), pauta._temas_dos_outros(slug), pauta.palavras_dos_outros(slug)):
         log(f"[produzir] {slug} {dia}: o roteiro da central repete tema de outro canal da conta; escolho outra pauta")
         pronto = None
-    tema = (pronto or {}).get("pauta") or reg.get("pauta") or pauta.escolher(canal)
+    tema = (pronto or {}).get("pauta") or reg.get("pauta") or reg_dia.get("pauta") or pauta.escolher(canal)
     log(f"[produzir] {slug} {dia}: pauta = {tema}")
     # 1º passo do ciclo: analisar os dados antes de escrever (refaz se a análise tiver mais de 20 h)
     if not analise.recente(slug):
@@ -116,6 +127,9 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
         extra.append("Títulos mais recentes do canal (não comece igual nem use o mesmo molde): " + " | ".join(recentes))
     if seq_ant:
         extra.append("Sequência de cenas do último vídeo (não repita): " + " > ".join(seq_ant))
+    if completa:
+        extra.append("Versão completa só para o TikTok (a conta de lá passou de 10 mil seguidores): mesmo tema "
+                     "do Short do dia, mas com mais escalada e mais um exemplo; o gancho e o loop valem igual.")
     if extra:
         contexto = (contexto + "\n" if contexto else "") + "\n".join(extra)
     skills_roteiro = skills.carregar(canal, "roteiro")
@@ -205,15 +219,30 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
         log(f"[aviso] {slug} {dia}: nenhuma volta chegou à nota {juiz.NOTA_APROVA}; segue o melhor vídeo (juiz {nota_juiz})")
     precisa_ok = bool(canal.get("aprovacao_humana"))
     status = "rascunho" if rascunho else ("aguardando_aprovacao" if precisa_ok else "pronto")
-    if not rascunho and origem == "central":
+    if not rascunho and origem == "central" and not completa:
         _avisar_central(slug, dia, "usado")
-    log(f"[produzir] {slug} {dia}: {status}, {duracao:.1f} s, retenção {nota}, juiz {nota_juiz}, título \"{rot.titulo}\"")
+    log(f"[produzir] {slug} {dia} {versao}: {status}, {duracao:.1f} s, retenção {nota}, juiz {nota_juiz}, título \"{rot.titulo}\"")
     if rascunho:
         return {"status": status}
-    return estado.atualizar(slug, dia.isoformat(), pauta=tema, status=status, titulo=rot.titulo, nota=nota,
-                            nota_juiz=nota_juiz, voltas=volta, juiz_problemas=((d["juiz"] or {}).get("problemas") or [])[:3],
-                            duracao=duracao, roteiro_por=origem, skills_faltando=faltando,
-                            estrutura=estrutura, cenas_tipos=[c.tipo for c in rot.cenas])
+    campos = dict(pauta=tema, status=status, titulo=rot.titulo, nota=nota,
+                  nota_juiz=nota_juiz, voltas=volta, juiz_problemas=((d["juiz"] or {}).get("problemas") or [])[:3],
+                  duracao=duracao, roteiro_por=origem, skills_faltando=faltando,
+                  estrutura=estrutura, cenas_tipos=[c.tipo for c in rot.cenas])
+    if completa:
+        return estado.atualizar(slug, dia.isoformat(), completa=campos)["completa"]
+    return estado.atualizar(slug, dia.isoformat(), **campos)
+
+
+def produzir_dia(slug: str, dia, rascunho: bool = False) -> dict:
+    """A curta sempre; a completa do TikTok só quando a conta de lá tem 10 mil+ seguidores."""
+    reg = produzir(slug, dia, rascunho=rascunho)
+    canal = carregar_canal(slug)
+    if versao_tiktok(canal, analise.carregar(slug).get("plataformas")) == "completa":
+        try:
+            produzir(slug, dia, rascunho=rascunho, versao="completa")
+        except ErroFabrica as e:
+            log(f"[aviso] {slug} {dia}: versão completa do TikTok não saiu ({e}); o TikTok fica com a curta")
+    return reg
 
 
 def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
@@ -221,6 +250,11 @@ def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
     reg = estado.registro(slug, dia.isoformat())
     pasta = pasta_video(slug, dia)
     video, arq_meta = pasta / "video.mp4", pasta / "meta.json"
+    comp = reg.get("completa") or {}
+    if plataforma == "tiktok" and comp.get("status") in ("pronto", "aprovado") and (pasta / "completa" / "video.mp4").exists():
+        # conta do TikTok com 10 mil+ seguidores: vai a versão completa (o YouTube segue com a curta)
+        video, arq_meta = pasta / "completa" / "video.mp4", pasta / "completa" / "meta.json"
+        log(f"[publicar] {slug} {dia} tiktok: versão completa ({comp.get('duracao', 0):.0f} s)")
     if reg.get(plataforma, {}).get("ok"):
         log(f"[publicar] {slug} {dia} {plataforma}: já enviado")
         return reg
@@ -287,7 +321,7 @@ def main(argv=None) -> int:
                 log(f"[aprovar] {slug} {dia}: aprovado")
                 continue
             if args.cmd in ("produzir", "ciclo"):
-                produzir(slug, dia, rascunho=args.rascunho)
+                produzir_dia(slug, dia, rascunho=args.rascunho)
             if args.cmd == "publicar" or (args.cmd == "ciclo" and not args.rascunho):
                 reg = estado.registro(slug, dia.isoformat())
                 if args.cmd == "ciclo" and reg.get("status") == "aguardando_aprovacao":

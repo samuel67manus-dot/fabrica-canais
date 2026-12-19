@@ -9,6 +9,9 @@ cta: "Segue pra ver por dentro de mais coisas"
 formato: short
 duracao_alvo: [30, 42]   # segundos (19/12: era 62-80)
 duracao_minima: 20      # 19/12: curto e com loop; TikTok Creator Rewards só com 10 mil seguidores
+duracao_completa: [62, 80]  # só TikTok: regra dele 19/12, curto até 10 mil seguidores lá, depois completo
+duracao_minima_completa: 61
+limite_seguidores: 10000  # seguidores da conta do TikTok; o YouTube fica sempre curto
 jitter_min: 12
 estruturas:
   - "Corte por dentro: abre o objeto no 1º segundo e mostra a peça que ninguém vê"

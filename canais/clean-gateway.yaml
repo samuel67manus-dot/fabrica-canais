@@ -9,6 +9,9 @@ cta: "Full case on the channel"
 formato: short
 duracao_alvo: [42, 55]   # segundos (19/12: era 62-80)
 duracao_minima: 30      # caso real precisa de um pouco mais de tempo, mas 62-80 s perdia metade do público
+duracao_completa: [62, 80]  # só TikTok: regra dele 19/12, curto até 10 mil seguidores lá, depois completo
+duracao_minima_completa: 61
+limite_seguidores: 10000  # seguidores da conta do TikTok; o YouTube fica sempre curto
 jitter_min: 15
 estruturas:
   - "O erro que entregou: abre no momento em que tudo deu errado, volta ao plano"

@@ -549,3 +549,52 @@ def test_sem_roteiro_no_meio_fica_com_a_melhor_volta(monkeypatch, tmp_path, rot)
         return rot, "claude-code"
     monkeypatch.setattr(m.roteiro, "gerar_roteiro", gerar)
     assert m.produzir("tiny-big-facts", date(2026, 12, 25))["status"] == "pronto"
+
+
+def test_versao_completa_so_pelo_tiktok():
+    canal = config.carregar_canal("tiny-big-facts")
+    assert config.versao_tiktok(canal, {"youtube": {"seguidores": 50_000}, "tiktok": {"seguidores": 80}}) == "curta"
+    assert config.versao_tiktok(canal, {"tiktok": {"seguidores": 10_000}}) == "completa"
+    assert config.versao_tiktok(canal, {"tiktok": {"seguidores": None}}) == "curta"
+    assert config.versao_tiktok(canal, None) == "curta"
+    c = config.canal_completo(canal)
+    assert c["duracao_alvo"] == [62, 80] and c["duracao_minima"] == 61
+    assert canal["duracao_alvo"] == [30, 42]  # o YouTube segue curto
+
+
+def test_produzir_dia_faz_completa_so_com_tiktok_grande(monkeypatch):
+    from fabrica import __main__ as m
+    chamadas = []
+    monkeypatch.setattr(m, "produzir", lambda s, d, rascunho=False, versao="curta": chamadas.append(versao) or {})
+    monkeypatch.setattr(analise, "carregar", lambda s: {"plataformas": {"youtube": {"seguidores": 20_000}, "tiktok": {"seguidores": 900}}})
+    m.produzir_dia("tiny-big-facts", date(2026, 12, 25))
+    assert chamadas == ["curta"]
+    monkeypatch.setattr(analise, "carregar", lambda s: {"plataformas": {"tiktok": {"seguidores": 12_000}}})
+    m.produzir_dia("tiny-big-facts", date(2026, 12, 25))
+    assert chamadas == ["curta", "curta", "completa"]
+
+
+def test_completa_tem_pasta_e_registro_proprios(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [8.5])
+    monkeypatch.setattr(m, "narrar", lambda cenas, canal, dest: ([{**x, "inicio": i * 5.0, "duracao": 5.0} for i, x in enumerate(cenas)], [], 70.0))
+    monkeypatch.setattr(m.roteiro, "validar_roteiro", lambda *a, **k: [])
+    res = m.produzir("tiny-big-facts", date(2026, 12, 25), versao="completa")
+    assert res["status"] == "pronto" and res["duracao"] == 70.0
+    assert (tmp_path / "tiny-big-facts" / "2026-12-25" / "completa" / "video.mp4").exists()
+
+
+def test_tiktok_publica_a_completa_e_youtube_a_curta(monkeypatch, tmp_path):
+    from fabrica import __main__ as m
+    pasta = tmp_path / "d"
+    (pasta / "completa").mkdir(parents=True)
+    for p, t in ((pasta, "curta"), (pasta / "completa", "completa")):
+        (p / "video.mp4").write_bytes(b"v")
+        (p / "meta.json").write_text(json.dumps({"titulo": t}))
+    monkeypatch.setattr(m, "pasta_video", lambda s, d: pasta)
+    monkeypatch.setattr(estado, "registro", lambda s, d: {"status": "pronto", "completa": {"status": "pronto", "duracao": 70.0}})
+    vistos = []
+    monkeypatch.setattr(m, "log", lambda txt: vistos.append(txt))
+    m.publicar("tiny-big-facts", date(2026, 12, 25), "tiktok", real=False)
+    m.publicar("tiny-big-facts", date(2026, 12, 25), "youtube", real=False)
+    ensaios = [v for v in vistos if v.startswith("[ensaio]")]
+    assert '"completa"' in ensaios[0] and '"curta"' in ensaios[1]

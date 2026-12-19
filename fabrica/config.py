@@ -65,6 +65,30 @@ def horario_canal(canal: dict, plataforma: str, dia: date) -> datetime:
     return base + timedelta(minutes=jitter_minutos(canal["slug"], dia, int(canal.get("jitter_min", 0))))
 
 
+# Regra dele (19/12/2026): "os shorts podem ser curtos sempre, no tik tok, eles sao curtos ate os 10k".
+# YouTube: sempre a versão curta. TikTok: a mesma curta até a conta do TikTok ter LIMITE_SEGUIDORES; daí
+# em diante a fábrica faz também uma versão completa (62-80 s) só para o TikTok (Creator Rewards: > 1 min).
+LIMITE_SEGUIDORES = 10_000
+DURACAO_COMPLETA = (62, 80)
+MINIMO_COMPLETO = 61
+
+
+def versao_tiktok(canal: dict, plataformas: dict | None) -> str:
+    """'curta' ou 'completa', pelos seguidores da conta do TikTok na análise. Sem dado fica curta."""
+    seg = ((plataformas or {}).get("tiktok") or {}).get("seguidores")
+    limite = canal.get("limite_seguidores", LIMITE_SEGUIDORES)
+    return "completa" if isinstance(seg, (int, float)) and seg >= limite else "curta"
+
+
+def canal_completo(canal: dict) -> dict:
+    """Cópia do canal com a duração da versão completa (não mexe no yaml)."""
+    c = dict(canal)
+    c["duracao_alvo"] = list(canal.get("duracao_completa", DURACAO_COMPLETA))
+    c["duracao_minima"] = canal.get("duracao_minima_completa", MINIMO_COMPLETO)
+    c["versao"] = "completa"
+    return c
+
+
 def pasta_video(slug: str, dia: date) -> Path:
     p = SAIDA / slug / dia.isoformat()
     p.mkdir(parents=True, exist_ok=True)
