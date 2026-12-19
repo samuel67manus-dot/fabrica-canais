@@ -146,5 +146,21 @@
     "corte-das-coisas": [],
     "clean-gateway": []
   },
-  "quais_entram": "Só Shorts agendados pela fábrica com as regras novas (campo estrutura no estado) e os ids de incluir_ids; o lote 3 do PC entra aqui só se for refeito nas regras novas."
+  "quais_entram": "Só Shorts agendados pela fábrica com as regras novas (campo estrutura no estado) e os ids de incluir_ids; o lote 3 do PC entra aqui só se for refeito nas regras novas.",
+  "ab": {
+    "ligado": true,
+    "nome": "gancho-voce-vs-contradicao",
+    "inicio": "2026-12-21",
+    "fim": "2027-01-10",
+    "variavel": "mecanismo do gancho (a 1ª frase); todo o resto segue as mesmas regras nos 2 braços",
+    "A": "contradição ou número (o jeito de hoje): 'O zíper tem 2 trilhos que nunca se tocam'",
+    "B": "cenário em 2ª pessoa (padrão de 69% dos explainers animados com 60M+ views): 'Quando você fecha o zíper...'",
+    "sorteio": "fabrica/pauta.py:braco_do_dia, alterna por dia e é defasado entre canais (Tiny e Corte num braço, Clean no outro); decidido antes de escrever o roteiro",
+    "metrica": "views na coleta mais perto de 40 h (30-60 h), divididas pela mediana do próprio canal no teste; guarda: % assistido",
+    "regra": "decide com 6 Shorts ou mais em cada braço (somando os 3 canais). Um braço ganha se a mediana relativa for >= 1,2x a do outro e o % assistido não cair mais de 5 pontos. Senão é empate e o próximo teste troca de variável (título com pergunta x afirmação). Regra fixada em 19/12/2026, antes do 1º post do teste.",
+    "n_minimo": 6,
+    "efeito_minimo": 1.2,
+    "queda_max_pct": 5,
+    "fonte_skill": "social-media-skills:experimentation-and-ab-testing (TEST: 1 variável, regra antes, >= 20% de efeito, guarda, repetir)"
+  }
 }

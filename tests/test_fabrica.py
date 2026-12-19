@@ -676,3 +676,95 @@ def test_mesclar_estado_junta_as_duas_rodadas(tmp_path, monkeypatch):
     d = json.loads((raiz / "estado" / "publicados.json").read_text())
     assert d["tiny"]["2026-12-20"] == {"status": "pronto", "youtube": {"id": "x"}} and "corte" in d
     assert (raiz / "estado" / "f.jsonl").read_text() == "a\nb\nc\n"
+
+
+# ---------- 19/12 noite: skills de redes sociais (palavra-chave tripla, ganchos, hashtags, A/B) ----------
+
+def test_palavra_chave_tripla(canal, rot):
+    ruim = rot.model_copy(deep=True)
+    ruim.cenas[0].fala, ruim.cenas[0].texto = "Three hearts, one quits mid-swim.", "3 HEARTS?!"
+    ruim.titulo = "Three hearts and one of them stops when it swims"
+    ruim.descricao = "A weird fact about blood."
+    erros = " | ".join(roteiro.validar_roteiro(ruim, canal))
+    for trecho in ("título sem a palavra_chave", "gancho não diz nem mostra", "1ª linha da descrição"):
+        assert trecho in erros, trecho
+    sem = rot.model_copy(deep=True)
+    sem.palavra_chave = ""
+    assert any("palavra_chave vazia" in e for e in roteiro.validar_roteiro(sem, canal))
+
+
+def test_chave_sem_acento_e_plural():
+    assert roteiro.tem_chave("zíper", "Por que o ZIPER nunca abre sozinho")
+    assert roteiro.tem_chave("octopus", "octopuses have three hearts")
+    assert not roteiro.tem_chave("zíper", "O botão da calça")
+
+
+def test_ganchos_hashtags_legenda_e_continuidade(canal, rot):
+    ruim = rot.model_copy(deep=True)
+    ruim.ganchos_alternativos = [ruim.cenas[0].fala, "outro"]
+    ruim.mecanismo_gancho = "isca"
+    ruim.hashtags = ["#fyp", "#viral"]
+    ruim.legenda_tiktok = "Watch this #octopus"
+    ruim.cenas[1].icone = "❤️"
+    erros = " | ".join(roteiro.validar_roteiro(ruim, canal))
+    for trecho in ("ganchos alternativos", "mecanismo_gancho", "hashtag genérica", "legenda_tiktok", "2ª cena troca de objeto"):
+        assert trecho in erros, trecho
+    assert roteiro.hashtags_txt({"hashtags": ["#fyp", "octopus", "#Octopus", "ocean facts"]}) == "#octopus #oceanfacts"
+
+
+def test_braco_do_teste_ab(canal, rot):
+    b = rot.model_copy(deep=True)
+    assert "braço B" in roteiro.braco_ok(b, "B")          # o exemplo abre com número
+    assert roteiro.braco_ok(b, "A") == ""
+    b.cenas[0].fala, b.mecanismo_gancho = "When you swim, your octopus heart...", "cenario_voce"
+    assert roteiro.braco_ok(b, "B") == ""
+    assert "braço A" in roteiro.braco_ok(b, "A")
+    assert roteiro.braco_ok(b, "") == ""
+
+
+def test_braco_do_dia_tem_os_dois_bracos(tmp_path, monkeypatch):
+    from fabrica import pauta
+    monkeypatch.setattr(config, "ESTADO", tmp_path)
+    c = lambda s: {"slug": s}
+    assert pauta.braco_do_dia(c("tiny-big-facts"), date(2026, 12, 22)) == ""   # sem experimento: desligado
+    (tmp_path / "experimento.json").write_text(json.dumps({"ab": {"ligado": True, "inicio": "2026-12-21", "fim": "2027-01-10"}}))
+    for d in (date(2026, 12, 21), date(2026, 12, 22), date(2027, 1, 10)):
+        bracos = {pauta.braco_do_dia(c(s), d) for s in config.todos_canais()}
+        assert bracos == {"A", "B"}, d
+    assert pauta.braco_do_dia(c("tiny-big-facts"), date(2027, 1, 11)) == ""
+    assert pauta.braco_do_dia(c("tiny-big-facts"), date(2026, 12, 21)) != pauta.braco_do_dia(c("tiny-big-facts"), date(2026, 12, 22))
+
+
+def test_youtube_tags_e_hashtags(canal, rot):
+    from datetime import datetime, timezone
+    meta = {**rot.model_dump(), "tags": ["shorts", "animal facts", "octopus"]}
+    corpo = publicar_youtube.corpo(canal, meta, datetime(2026, 12, 22, 23, tzinfo=timezone.utc))
+    assert corpo["snippet"]["tags"][0] == "octopus" and "shorts" not in corpo["snippet"]["tags"]
+    assert "#octopus #oceanfacts #marinebiology" in corpo["snippet"]["description"]
+
+
+def test_legenda_do_tiktok(canal, rot):
+    leg = publicar_tiktok.legenda(canal, rot.model_dump())
+    assert leg.startswith("Octopus hearts") and "#octopus" in leg and canal["rodape"] in leg
+
+
+def test_medir_ab_decide_pela_regra(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from fabrica import medir
+    monkeypatch.setattr(medir, "ESTADO", tmp_path)
+    regs, videos = {}, []
+    for i in range(12):
+        braco = "AB"[i % 2]
+        yid = f"v{i}"
+        regs[f"2026-12-{10 + i:02d}"] = {"braco": braco, "youtube": {"id": yid}}
+        videos.append({"id": yid, "titulo": yid, "publicado": "2026-12-21T22:00:00Z",
+                       "views": 300 if braco == "B" else 100, "pct_assistido": 60, "tipo": "short"})
+    monkeypatch.setattr(estado, "ler", lambda: {"tiny-big-facts": regs})
+    (tmp_path / "experimento.json").write_text(json.dumps({"nome": "t", "inicio": "2026-12-21", "base": {},
+        "ab": {"ligado": True, "inicio": "2026-12-21", "fim": "2027-01-10", "n_minimo": 6, "efeito_minimo": 1.2, "queda_max_pct": 5}}))
+    medir.guardar_fotos({"canais": [{"canal": "tiny-big-facts", "perfis": [{"plataforma": "youtube", "videos": videos}]}]},
+                        datetime(2026, 12, 23, 12, 5, tzinfo=timezone.utc))
+    ab = medir.medir()["ab"]
+    assert ab["bracos"]["A"]["n"] == 6 and ab["bracos"]["B"]["n"] == 6
+    assert ab["veredito"].startswith("B ganha")
+    assert "B ganha" in medir.linha_ab()

@@ -14,6 +14,7 @@ import requests
 
 from . import central
 from .config import ErroFabrica
+from .roteiro import hashtags_txt
 
 API = "https://open.tiktokapis.com/v2"
 PEDACO = 10 * 1024 * 1024
@@ -52,6 +53,15 @@ def _subir(url: str, video: Path, info: dict) -> None:
                 raise ErroFabrica(f"TikTok upload pedaço {i + 1}/{total} HTTP {r.status_code}")
 
 
+def legenda(canal: dict, meta: dict) -> str:
+    """Legenda pronta: frase de busca com a palavra-chave + 3 a 5 hashtags de nicho + aviso de voz sintética
+    (skills tiktok-script e hashtag-strategy). No modo inbox a API não leva legenda: ela fica no estado e no
+    log para colar no app ao publicar o rascunho."""
+    base = (meta.get("legenda_tiktok") or meta["titulo"]).strip()
+    return " ".join(x for x in (base, hashtags_txt(meta, 5), canal.get("rodape", ""),
+                                (canal.get("musica") or {}).get("credito", "")) if x)[:2200]
+
+
 def enviar(canal: dict, video: Path, meta: dict) -> dict:
     tok = central.token("tiktok", canal["slug"])["access_token"]
     info = _info_fonte(video.stat().st_size)
@@ -67,10 +77,7 @@ def enviar(canal: dict, video: Path, meta: dict) -> dict:
         nivel = "PUBLIC_TO_EVERYONE"
         dados = _post("/post/publish/video/init/", tok, {
             "post_info": {
-                "title": " ".join(x for x in (
-                    meta["titulo"], canal.get("rodape", ""), (canal.get("musica") or {}).get("credito", ""),
-                    " ".join("#" + t.replace(" ", "") for t in meta.get("tags", [])[:4]),
-                ) if x)[:2200],
+                "title": legenda(canal, meta),
                 "privacy_level": nivel,
                 "disable_comment": False,
                 "disable_duet": False,
@@ -83,4 +90,4 @@ def enviar(canal: dict, video: Path, meta: dict) -> dict:
         nivel = "rascunho"
         dados = _post("/post/publish/inbox/video/init/", tok, {"source_info": info})
     _subir(dados["upload_url"], video, info)
-    return {"publish_id": dados.get("publish_id"), "modo": modo, "privacidade": nivel}
+    return {"publish_id": dados.get("publish_id"), "modo": modo, "privacidade": nivel, "legenda": legenda(canal, meta)}

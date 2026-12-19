@@ -151,8 +151,65 @@ def medir() -> dict:
                                 + (f" ({item['fora_do_experimento']} de outro formato ficaram de fora)"
                                    if item["fora_do_experimento"] else ""))
         out["canais"][slug] = item
+    if exp.get("ab"):
+        out["ab"] = medir_ab(exp)
     (ESTADO / "medicao.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     return out
+
+
+def medir_ab(exp: dict) -> dict:
+    """Teste A/B do gancho (skill experimentation-and-ab-testing). Uma variável (o mecanismo do gancho), braço
+    sorteado por dia e canal antes de escrever (fabrica/pauta.py:braco_do_dia), regra de decisão fixada em
+    experimento.json ANTES do 1º post. Métrica principal: views em ~40 h relativas à mediana do próprio canal no
+    teste (assim os 3 canais somam sem o maior pesar mais). Guarda: % assistido do braço que ganha não pode cair
+    mais de `queda_max_pct` pontos. Orgânico não dá significância estatística: é direcional."""
+    from . import estado
+
+    ab = exp["ab"]
+    braco_de = {}
+    for slug, dias in estado.ler().items():
+        for r in dias.values():
+            yid = (r.get("youtube") or {}).get("id")
+            if yid and r.get("braco") in ("A", "B"):
+                braco_de[yid] = r["braco"]
+    grupos: dict[str, list[dict]] = {"A": [], "B": []}
+    for slug in (list(estado.ler()) if braco_de else []):
+        vids = [v for v in novos(slug, ab["inicio"]) if v["id"] in braco_de]
+        if not vids:
+            continue
+        med = median(v["views"] for v in vids) or 1
+        for v in vids:
+            grupos[braco_de[v["id"]]].append({**v, "canal": slug, "rel": round(v["views"] / max(med, 1), 2)})
+    res = {"variavel": ab.get("variavel"), "regra": ab.get("regra"), "bracos": {}}
+    for b, vs in grupos.items():
+        pcts = [v["pct"] for v in vs if isinstance(v.get("pct"), (int, float))]
+        res["bracos"][b] = {"n": len(vs), "mediana_rel": round(median(v["rel"] for v in vs), 2) if vs else None,
+                            "mediana_views": median(v["views"] for v in vs) if vs else None,
+                            "pct_mediano": round(median(pcts), 1) if pcts else None,
+                            "videos": [{k: v.get(k) for k in ("canal", "id", "titulo", "views", "pct", "rel")} for v in vs]}
+    a, bb = res["bracos"]["A"], res["bracos"]["B"]
+    n_min, efeito, guarda = int(ab.get("n_minimo", 6)), float(ab.get("efeito_minimo", 1.2)), float(ab.get("queda_max_pct", 5))
+    if min(a["n"], bb["n"]) < n_min:
+        res["veredito"] = f"parcial (A {a['n']}, B {bb['n']}; decide com {n_min} em cada)"
+        return res
+
+    def ganha(x: dict, y: dict) -> bool:
+        pct_ok = x["pct_mediano"] is None or y["pct_mediano"] is None or x["pct_mediano"] >= y["pct_mediano"] - guarda
+        return x["mediana_rel"] >= efeito * max(y["mediana_rel"], 0.01) and pct_ok
+
+    res["veredito"] = ("B ganha: gancho em cenário com 'você' vira padrão" if ganha(bb, a) else
+                       "A ganha: gancho de contradição/número segue padrão" if ganha(a, bb) else
+                       "empate: diferença menor que o limite; testar outra variável")
+    return res
+
+
+def linha_ab() -> str:
+    """Resultado do teste A/B para o brief (só quando decidido)."""
+    arq = ESTADO / "medicao.json"
+    ab = json.loads(arq.read_text(encoding="utf-8")).get("ab") if arq.exists() else None
+    if not ab or not ab.get("veredito") or ab["veredito"].startswith("parcial"):
+        return ""
+    return f"teste A/B do gancho: {ab['veredito']}."
 
 
 def linha_brief(slug: str) -> str:

@@ -1,12 +1,11 @@
 {
-  "titulo": "An octopus has 3 hearts, and one stops when it swims",
-  "descricao": "An octopus has three hearts, blue blood, and one heart that stops when it swims. Here's why.",
+  "titulo": "Octopus hearts: 3 of them, and one stops when it swims",
+  "descricao": "Why an octopus has three hearts, and why one of them stops when it swims.\nTwo pump blood through the gills, one feeds the body.",
   "tags": [
     "octopus",
+    "octopus hearts",
     "animal facts",
-    "science",
-    "ocean",
-    "shorts"
+    "ocean"
   ],
   "fontes": [
     "https://ocean.si.edu/ocean-life/invertebrates/how-many-hearts-does-octopus-have"
@@ -14,8 +13,8 @@
   "cenas": [
     {
       "tipo": "gancho",
-      "fala": "Three hearts, and one quits mid-swim.",
-      "texto": "3 HEARTS?!",
+      "fala": "Octopus: three hearts, one quits mid-swim.",
+      "texto": "OCTOPUS: 3 HEARTS?!",
       "destaque": "3",
       "icone": "🐙"
     },
@@ -23,7 +22,8 @@
       "tipo": "revelacao",
       "fala": "That's the octopus, and it needs all three.",
       "texto": "The octopus",
-      "destaque": "octopus"
+      "destaque": "octopus",
+      "icone": "🐙"
     },
     {
       "tipo": "numero",
@@ -92,5 +92,19 @@
       "destaque": "tired",
       "icone": "🐙"
     }
-  ]
+  ],
+  "palavra_chave": "octopus",
+  "mecanismo_gancho": "numero",
+  "ganchos_alternativos": [
+    "When you swim, one of your hearts doesn't stop. An octopus's does.",
+    "Octopus blood is blue, and that's the smaller weirdness.",
+    "Why does an octopus need three hearts?",
+    "One octopus heart gives up every time it swims."
+  ],
+  "hashtags": [
+    "#octopus",
+    "#oceanfacts",
+    "#marinebiology"
+  ],
+  "legenda_tiktok": "Octopus hearts: why it has three and one stops when it swims"
 }
