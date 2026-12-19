@@ -51,7 +51,8 @@ def quadros(video: Path, pasta: Path, duracao: float, n: int = QUADROS) -> list[
     return saida
 
 
-def julgar(canal: dict, roteiro: dict, cenas: list[dict], video: Path, duracao: float) -> tuple[Veredito, list[str]]:
+def julgar(canal: dict, roteiro: dict, cenas: list[dict], video: Path, duracao: float,
+           brief_dados: str = "") -> tuple[Veredito, list[str]]:
     """Devolve (veredito, skills usadas). Sem o token do plano, levanta ErroFabrica (quem chama decide)."""
     if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
         raise ErroFabrica("sem CLAUDE_CODE_OAUTH_TOKEN: juiz indisponível")
@@ -66,6 +67,9 @@ def julgar(canal: dict, roteiro: dict, cenas: list[dict], video: Path, duracao: 
         f"Canal: {canal['nome']} ({canal['idioma']}). Estilo: {canal['estilo'].strip()}\n"
         f"Quadros (abra todos): {', '.join(p.name for p in imgs)}\n"
         f"Título: {roteiro.get('titulo', '')}\n"
+        + (f"{brief_dados}\nUse esses dados: cobre do vídeo o que funcionou no canal e aponte se repete o que não funcionou.\n"
+           if brief_dados else "")
+        + 
         f"Cenas com tempos (s):\n{json.dumps(resumo_cenas, ensure_ascii=False)}\n"
         "Devolva o veredito no esquema pedido."
     )

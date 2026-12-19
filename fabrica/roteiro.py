@@ -88,7 +88,8 @@ def _pedido(canal: dict, pauta: str, contexto_analise: str, feedback: str) -> st
         f"Pauta: {pauta}\n"
     )
     if contexto_analise:
-        pedido += f"\nO que funcionou nos últimos vídeos (dados da central):\n{contexto_analise}\n"
+        pedido += (f"\nAntes de escrever, leia os dados e adapte o roteiro a eles (tema, gancho, ritmo):\n"
+                   f"{contexto_analise}\n")
     if feedback:
         pedido += f"\nA versão anterior foi reprovada pela checagem automática. Corrija: {feedback}\n"
     return pedido

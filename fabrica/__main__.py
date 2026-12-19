@@ -37,12 +37,19 @@ def cmd_analisar(args) -> int:
 
         dados = resumo()
     for slug in todos_canais():
-        a = analise.analisar_canal(dados, slug)
-        analise.salvar(a)
-        log(f"[analise] {slug}: " + (" | ".join(a["linhas"]) if a["linhas"] else "sem dados ainda"))
-        for av in a.get("avisos", []):
-            log(f"[aviso] {slug}: {av}")
+        _analisar_um(slug, dados)
     return 0
+
+
+def _analisar_um(slug: str, dados: dict) -> None:
+    analise.atualizar_tendencias(carregar_canal(slug))  # 1x por semana; sem token, segue sem
+    a = analise.analisar_canal(dados, slug)
+    novas = analise.salvar(a)
+    log(f"[analise] {slug}: " + (" | ".join(a["linhas"]) if a["linhas"] else "sem dados ainda"))
+    if novas:
+        log(f"[evolucao] {slug}: {len(novas)} linha(s) nova(s) no brief de dados")
+    for av in a.get("avisos", []):
+        log(f"[aviso] {slug}: {av}")
 
 
 def _avisar_central(slug: str, dia, status: str, motivo: str = "") -> None:
@@ -67,7 +74,15 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
         pronto = None
     tema = (pronto or {}).get("pauta") or reg.get("pauta") or pauta.escolher(canal)
     log(f"[produzir] {slug} {dia}: pauta = {tema}")
-    contexto = analise.contexto_para_roteiro(slug)
+    # 1º passo do ciclo: analisar os dados antes de escrever (refaz se a análise tiver mais de 20 h)
+    if not analise.recente(slug):
+        try:
+            from .central import resumo
+
+            _analisar_um(slug, resumo())
+        except ErroFabrica as e:
+            log(f"[analise] {slug}: não consegui atualizar ({e}); uso a última análise")
+    contexto = analise.brief(slug)
     skills_roteiro = skills.carregar(canal, "roteiro")
     skills_juiz = skills.carregar(canal, "julgamento")
     faltando = sorted(set(skills_roteiro.faltando + skills_juiz.faltando))
@@ -103,7 +118,7 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
                     break
                 else:
                     try:
-                        ver, _ = juiz.julgar(canal, rot.model_dump(), cenas, video, duracao)
+                        ver, _ = juiz.julgar(canal, rot.model_dump(), cenas, video, duracao, contexto)
                     except ErroFabrica as e:
                         log(f"[volta {volta}] juiz indisponível ({e}); o vídeo vai esperar sua aprovação")
                         if melhor is None:  # sem juiz não dá para comparar: fica a melhor já julgada, se houver
@@ -137,7 +152,7 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     capa(video, min(1.2, duracao / 2), pasta / "capa.jpg")
     meta = {**rot.model_dump(), "pauta": tema, "roteiro_por": origem, "nota_retencao": nota, "motivos": motivos,
             "duracao": duracao, "nota_juiz": nota_juiz, "juiz": d["juiz"], "voltas": historico,
-            "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando}
+            "brief_dados": contexto, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     # pedido dele (19/12): nota baixa, juiz fora do ar ou skill faltando não seguram o vídeo; segue o melhor
     # e fica registrado no meta.json. Só o canal com aprovacao_humana (casos reais) espera o ok.
@@ -151,7 +166,7 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     if rascunho:
         return {"status": status}
     return estado.atualizar(slug, dia.isoformat(), pauta=tema, status=status, titulo=rot.titulo, nota=nota,
-                            nota_juiz=nota_juiz, voltas=volta,
+                            nota_juiz=nota_juiz, voltas=volta, juiz_problemas=((d["juiz"] or {}).get("problemas") or [])[:3],
                             duracao=duracao, roteiro_por=origem, skills_faltando=faltando)
 
 

@@ -15,7 +15,10 @@ BASE = os.environ.get("CENTRAL_URL", "https://central-canais.canaisdark.workers.
 
 
 def resumo() -> dict:
-    r = requests.get(f"{BASE}/api/resumo", timeout=30)
+    try:
+        r = requests.get(f"{BASE}/api/resumo", timeout=30)
+    except requests.RequestException as e:
+        raise ErroFabrica(f"central /api/resumo sem conexão ({type(e).__name__})") from e
     if r.status_code != 200:
         raise ErroFabrica(f"central /api/resumo respondeu HTTP {r.status_code}")
     return r.json()

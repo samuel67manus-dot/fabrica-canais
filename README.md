@@ -22,6 +22,12 @@ duração, tela preta, imagem parada, silêncio, volume -14 LUFS) → juiz.
 
 Cada vídeo passa por até `FABRICA_ITERACOES` voltas (padrão 7):
 
+0. **Analisar os dados (antes de tudo):** a fábrica lê o resumo da central (views, retenção, tempo
+   assistido, engajamento por vídeo e plataforma), cruza com o que ela mesma produziu (nota do juiz, problemas
+   apontados) e, 1 vez por semana, pesquisa as tendências do nicho. Isso vira um "brief de dados" curto que entra
+   no pedido do roteiro e no juiz. Plataforma com todos os vídeos em 0 conta como dado real (não está entregando),
+   não como falta de coleta. Análise com mais de 20 h é refeita antes de produzir. O que muda no brief fica em
+   `estado/evolucao-<canal>.jsonl`, e o brief usado vai no `meta.json` de cada vídeo.
 1. **Fazer:** o roteiro é escrito com as skills de roteiro do canal carregadas no prompt (`skills/`).
 2. **Portões de código (barato):** regras do roteiro, duração da fala, nota de retenção calculada (mín. 6),
    render e checagem do vídeo (inclui imagem parada por mais de 2,5 s, o QA da claude-animated-shorts).

@@ -249,6 +249,9 @@ def _ciclo_falso(monkeypatch, tmp_path, rot, notas):
     monkeypatch.setattr(estado, "registro", lambda s, d: {})
     monkeypatch.setattr(estado, "atualizar", lambda s, d, **k: k)
     monkeypatch.setattr(central, "roteiro_pronto", lambda s, d: None)
+    monkeypatch.setattr(analise, "ESTADO", tmp_path / "estado")
+    monkeypatch.setattr(analise, "atualizar_tendencias", lambda c, forcar=False: {})
+    monkeypatch.setattr(central, "resumo", lambda: json.loads((DADOS / "resumo.json").read_text()))
     monkeypatch.setattr(central, "marcar_roteiro", lambda *a: None)
     feedbacks = []
     monkeypatch.setattr(m.roteiro, "gerar_roteiro", lambda c, p, ctx, fb, pr: (feedbacks.append(fb) or rot, "claude-code"))
@@ -259,7 +262,7 @@ def _ciclo_falso(monkeypatch, tmp_path, rot, notas):
     monkeypatch.setattr(m, "capa", lambda v, s, d: d)
     fila = list(notas)
 
-    def julgar(canal, r, cenas, video, dur):
+    def julgar(canal, r, cenas, video, dur, brief=""):
         n = fila.pop(0)
         if n is None:
             raise config.ErroFabrica("sem token")
@@ -307,6 +310,37 @@ def test_fontes_minimas_e_skill_nao_vence_o_canal(canal, rot):
     assert not any("URLs" in e for e in roteiro.validar_roteiro(r, c))
     pac = skills.carregar({**canal, "skills": {"roteiro": ["cartoon-3d-short"]}}, "roteiro")
     assert pac.usadas == ["cartoon-3d-short"] and "vencem quando houver conflito" in pac.texto
+
+
+def test_analise_vira_brief_e_registra_evolucao(monkeypatch, tmp_path):
+    monkeypatch.setattr(analise, "ESTADO", tmp_path)
+    dados = json.loads((DADOS / "resumo.json").read_text())
+    a = analise.analisar_canal(dados, "tiny-big-facts")
+    assert a["plataformas"]["tiktok"].get("zerado")  # 0 de verdade, não dado faltando
+    assert any("0 views de verdade" in l for l in a["linhas"])
+    assert analise.salvar(a) == a["linhas"]          # 1ª vez: tudo é novo
+    assert analise.salvar(a) == []                   # nada mudou: nada novo
+    dados["canais"][0]["perfis"][0]["videos"][0]["views"] = 9000
+    novas = analise.salvar(analise.analisar_canal(dados, "tiny-big-facts"))
+    assert novas and any("9000" in l for l in novas)
+    linhas = (tmp_path / "evolucao-tiny-big-facts.jsonl").read_text().splitlines()
+    assert len(linhas) == 2 and json.loads(linhas[1])["saiu"]
+    b = analise.brief("tiny-big-facts")
+    assert b.startswith("Dados do canal") and "9000" in b and analise.recente("tiny-big-facts")
+    assert analise.titulo_limpo("Why? Sources: x.org Synthetic voice #a #b") == "Why?"
+
+
+def test_brief_chega_ao_roteiro_e_ao_juiz(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [9.0])
+    from fabrica import juiz
+
+    visto = {}
+    orig = juiz.julgar
+    monkeypatch.setattr(juiz, "julgar", lambda *a: visto.setdefault("brief", a[5]) and orig(*a))
+    ctx = []
+    monkeypatch.setattr(m.roteiro, "gerar_roteiro", lambda c, p, contexto, fb, pr: (ctx.append(contexto) or rot, "claude-code"))
+    m.produzir("tiny-big-facts", date(2026, 12, 25))
+    assert ctx[0].startswith("Dados do canal") and visto["brief"] == ctx[0]
 
 
 def test_quadro_congelado_reprova(tmp_path, monkeypatch):
