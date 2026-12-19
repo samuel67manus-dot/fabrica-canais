@@ -40,8 +40,9 @@ Ver [skills/LEIA.md](skills/LEIA.md).
 2. Sem `--real`, todo envio vira ensaio.
 3. Variável `PUBLICAR` do repositório diferente de `sim`.
 4. Antes de subir no YouTube, confere que o token é do canal certo; se não for, para.
-5. Clean Gateway (casos reais) para em `aguardando_aprovacao`. Aprovar: Actions → fabrica → Run workflow
-   → comando `aprovar`, canal `clean-gateway`, data do vídeo.
+5. Canal com `aprovacao_humana: true` para em `aguardando_aprovacao` (hoje nenhum). Aprovar: Actions → fabrica
+   → Run workflow → comando `aprovar`, canal, data do vídeo. O Clean Gateway (casos reais) não espera mais:
+   exige 2 fontes diferentes por roteiro (`fontes_minimas`) e segue as regras do estilo (não nomear quem não foi condenado).
 
 ## Comandos
 

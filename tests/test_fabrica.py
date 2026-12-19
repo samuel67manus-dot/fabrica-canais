@@ -296,6 +296,19 @@ def test_caso_real_ainda_espera_ok(monkeypatch, tmp_path, rot):
     assert m.produzir("tiny-big-facts", date(2026, 12, 25))["status"] == "aguardando_aprovacao"
 
 
+def test_fontes_minimas_e_skill_nao_vence_o_canal(canal, rot):
+    from fabrica import skills
+
+    c = {**canal, "fontes_minimas": 2}
+    r = rot.model_copy(deep=True)
+    r.fontes = ["https://a.example/x"]
+    assert any("2 URLs" in e for e in roteiro.validar_roteiro(r, c))
+    r.fontes = ["https://a.example/x", "https://b.example/y"]
+    assert not any("URLs" in e for e in roteiro.validar_roteiro(r, c))
+    pac = skills.carregar({**canal, "skills": {"roteiro": ["cartoon-3d-short"]}}, "roteiro")
+    assert pac.usadas == ["cartoon-3d-short"] and "vencem quando houver conflito" in pac.texto
+
+
 def test_quadro_congelado_reprova(tmp_path, monkeypatch):
     import subprocess
 
