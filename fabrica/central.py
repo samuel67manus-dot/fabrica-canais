@@ -16,7 +16,10 @@ BASE = os.environ.get("CENTRAL_URL", "https://central-canais.canaisdark.workers.
 
 def resumo() -> dict:
     try:
-        r = requests.get(f"{BASE}/api/resumo", timeout=30)
+        # a central só entrega o resumo a quem manda o segredo (rota fechada ao público)
+        seg = os.environ.get("FABRICA_SEGREDO", "")
+        cab = {"authorization": f"Bearer {seg}"} if len(seg) >= 32 else {}
+        r = requests.get(f"{BASE}/api/resumo", headers=cab, timeout=30)
     except requests.RequestException as e:
         raise ErroFabrica(f"central /api/resumo sem conexão ({type(e).__name__})") from e
     if r.status_code != 200:
