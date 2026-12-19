@@ -11,8 +11,8 @@ Se uma skill listada no `canais/*.yaml` não estiver aqui, o vídeo sai, mas fic
 | Skill | Etapa | Está aqui? | Para quê |
 |---|---|---|---|
 | humanizer | roteiro | sim (MIT) | fala e descrição sem cara de texto de IA |
-| cartoon-3d-short (repositório claude-animated-shorts) | roteiro e julgamento | **falta copiar do PC** | fórmula de roteiro viral, regras de câmera viva e o QA |
-| animation-principles | julgamento | **falta copiar do PC** | princípios de animação para o juiz cobrar |
+| cartoon-3d-short (repositório claude-animated-shorts) | roteiro e julgamento | sim (MIT, sem os quadros .jpg) | fórmula de roteiro viral, regras de câmera viva e o QA |
+| animation-principles | julgamento | sim (MIT) | princípios de animação para o juiz cobrar |
 | explainer-video | — | fora, de propósito | combinado: só para cenas de mapa, e a fábrica ainda não tem cena de mapa |
 | remotion-best-practices | — | não usada em produção | serve para quem edita `render/src/Short.tsx`, não para cada vídeo |
 | checagem-total | antes de ligar | não roda no Actions | rodar no PC sobre a fábrica antes de `FABRICA_LIGADA=sim` |
