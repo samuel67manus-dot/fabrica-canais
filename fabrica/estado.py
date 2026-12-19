@@ -36,3 +36,21 @@ def atualizar(slug: str, dia: str, **campos) -> dict:
 
 def pautas_usadas(slug: str) -> set[str]:
     return {r.get("pauta", "").strip().lower() for r in ler().get(slug, {}).values() if r.get("pauta")}
+
+
+def ritmo_voz(slug: str) -> float | None:
+    """Palavras por segundo medidas na narração deste canal (média móvel), ou None se nunca mediu."""
+    arq = ESTADO / "ritmo_voz.json"
+    if not arq.exists():
+        return None
+    return json.loads(arq.read_text(encoding="utf-8")).get(slug)
+
+
+def guardar_ritmo_voz(slug: str, pps: float) -> float:
+    arq = ESTADO / "ritmo_voz.json"
+    dados = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+    antes = dados.get(slug)
+    dados[slug] = round(pps if antes is None else 0.5 * antes + 0.5 * pps, 3)
+    arq.parent.mkdir(parents=True, exist_ok=True)
+    arq.write_text(json.dumps(dados, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
+    return dados[slug]

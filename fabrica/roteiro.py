@@ -144,9 +144,17 @@ def versao_anterior(rot: Roteiro) -> str:
     return f"Título: {rot.titulo}\n" + "\n".join(linhas)
 
 
+def palavras_por_segundo(canal: dict) -> float:
+    """Ritmo da voz: o medido nas narrações do canal, senão a tabela ajustada pela velocidade (a tabela
+    é de 1,05). 19/12: o Clean (velocidade 1,0, nomes e anos) narrou 65-70 s com estimativa de 55 s."""
+    if canal.get("pps_medido"):
+        return float(canal["pps_medido"])
+    return PALAVRAS_POR_SEG.get(canal["idioma"], 2.6) * float(canal.get("velocidade", 1.05)) / 1.05
+
+
 def orcamento(canal: dict) -> dict:
     """Limites em PALAVRAS (o modelo conta palavras melhor do que segundos). Mesma conta da checagem."""
-    pps = PALAVRAS_POR_SEG.get(canal["idioma"], 2.6)
+    pps = palavras_por_segundo(canal)
     lo, hi = canal["duracao_alvo"]
     n_min, n_max = faixa_cenas(canal)
     n_med = (n_min + n_max) // 2
@@ -329,7 +337,7 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
         erros.append("a última cena precisa ser 'final'")
     if len(rot.titulo) > 70 or len(rot.titulo) < 10:
         erros.append("título com tamanho fora de 10 a 70 caracteres")
-    pps = PALAVRAS_POR_SEG.get(canal["idioma"], 2.6)
+    pps = palavras_por_segundo(canal)
     # fala + pausas entre cenas + silêncio de início e fim (fabrica/voz.py)
     total = sum(_palavras(c.fala) for c in rot.cenas) / pps + 0.18 * max(0, n - 1) + 0.35
     lo, hi = canal["duracao_alvo"]

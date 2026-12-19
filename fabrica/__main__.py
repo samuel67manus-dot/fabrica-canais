@@ -87,6 +87,9 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     completa = versao == "completa"
     if completa:
         canal = canal_completo(canal)
+    medido = estado.ritmo_voz(slug)
+    if medido:
+        canal = {**canal, "pps_medido": medido}
     reg_dia = estado.registro(slug, dia.isoformat())
     reg = reg_dia.get("completa", {}) if completa else reg_dia
     pasta = pasta_video(slug, dia)
@@ -176,9 +179,19 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             nota, motivos = nota_retencao(rot.model_dump(), cenas, duracao, canal["duracao_alvo"])
             log(f"[volta {volta}] retenção (código) {nota}/10" + (f" ({'; '.join(motivos)})" if motivos else ""))
             lo, hi = canal["duracao_alvo"]
+            n_pal = sum(roteiro._palavras(c.fala) for c in rot.cenas)
+            fala_s = duracao - 0.18 * max(0, len(rot.cenas) - 1) - 0.35
+            if n_pal and fala_s > 3:
+                # aprende o ritmo real da voz: a estimativa da próxima volta usa o medido
+                canal = {**canal, "pps_medido": estado.guardar_ritmo_voz(slug, n_pal / fala_s)}
             if duracao < minimo_do_canal(canal) or not lo * 0.85 <= duracao <= hi * 1.15:
-                feedback = (f"a fala narrada ficou com {duracao:.0f} s; o alvo é {lo} a {hi} s. "
-                            + ("Corte setup e repetição." if duracao > hi else "Escreva um pouco mais."))
+                orc = roteiro.orcamento(canal)
+                feedback = (f"a fala narrada ficou com {duracao:.0f} s com {n_pal} palavras (a voz faz "
+                            f"{n_pal / max(fala_s, 1):.1f} palavras/s); o alvo é {lo} a {hi} s, ou seja, "
+                            f"{orc['min']} a {orc['max']} palavras. "
+                            + (f"Corte {max(1, n_pal - orc['max'])} palavras ou mais." if duracao > hi
+                               else f"Escreva mais {max(1, orc['min'] - n_pal)} palavras.")
+                            + "\nVersão reprovada (edite esta):\n" + roteiro.versao_anterior(rot))
             elif nota < NOTA_MINIMA:
                 feedback = "nota de retenção baixa: " + "; ".join(motivos)
             else:
