@@ -169,7 +169,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         log(f"[volta {volta}/{ITERACOES}] roteiro escrito por {origem}")
         erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant)
         if erros:
-            feedback = "; ".join(erros)
+            feedback = ("; ".join(erros) + "\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o "
+                        "que já está certo):\n" + roteiro.versao_anterior(rot))
         else:
             cenas, palavras, duracao = narrar([c.model_dump() for c in rot.cenas], canal, pasta / "narracao.wav")
             nota, motivos = nota_retencao(rot.model_dump(), cenas, duracao, canal["duracao_alvo"])
@@ -206,7 +207,9 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                         shutil.copy(video, pasta / "melhor.mp4")
                     if ver.nota >= juiz.NOTA_APROVA:
                         break
-                    feedback = f"nota do juiz {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
+                    feedback = (f"nota do juiz {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
+                                "\nVersão julgada (edite esta e continue dentro do orçamento de palavras):\n"
+                                + roteiro.versao_anterior(rot))
         if feedback and origem == "central" and volta == 1:
             _avisar_central(slug, dia, "reprovado", feedback[:500])
         if feedback:

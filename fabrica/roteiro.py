@@ -133,6 +133,24 @@ def faixa_cenas(canal: dict) -> tuple[int, int]:
     return n_min, min(16, max(n_min + 3, round(hi / 2.6)))
 
 
+def versao_anterior(rot: Roteiro) -> str:
+    """A versão reprovada, compacta, para o próximo pedido editar em vez de recomeçar do zero."""
+    linhas = [f"{i}. [{c.tipo}] ({_palavras(c.fala)} palavras) fala: {c.fala} | tela: {c.texto}"
+              for i, c in enumerate(rot.cenas, 1)]
+    return f"Título: {rot.titulo}\n" + "\n".join(linhas)
+
+
+def orcamento(canal: dict) -> dict:
+    """Limites em PALAVRAS (o modelo conta palavras melhor do que segundos). Mesma conta da checagem."""
+    pps = PALAVRAS_POR_SEG.get(canal["idioma"], 2.6)
+    lo, hi = canal["duracao_alvo"]
+    n_min, n_max = faixa_cenas(canal)
+    n_med = (n_min + n_max) // 2
+    pausas = 0.18 * (n_med - 1) + 0.35
+    return {"min": int((lo - pausas) * pps) + 1, "max": int((hi - pausas) * pps),
+            "gancho": int(2.6 * pps), "cena": int(7 * pps), "pps": pps}
+
+
 def _chave_cache(canal: dict, pauta: str, feedback: str, contexto: str = "") -> str:
     base = json.dumps([MODELO, canal["slug"], pauta, feedback, contexto, canal.get("duracao_alvo"), INSTRUCOES,
                        skills.carregar(canal, "roteiro").texto],
@@ -146,6 +164,10 @@ def _pedido(canal: dict, pauta: str, contexto_analise: str, feedback: str) -> st
         f"Estilo: {canal['estilo'].strip()}\n"
         f"Duração alvo: {canal['duracao_alvo'][0]} a {canal['duracao_alvo'][1]} s de fala, "
         f"{faixa_cenas(canal)[0]} a {faixa_cenas(canal)[1]} cenas.\n"
+        f"ORÇAMENTO DE PALAVRAS (obrigatório; conte antes de devolver): somando a 'fala' de todas as cenas, "
+        f"entre {orcamento(canal)['min']} e {orcamento(canal)['max']} palavras. Gancho: até "
+        f"{orcamento(canal)['gancho']} palavras de fala. Cada cena: até {orcamento(canal)['cena']} palavras. "
+        f"Roteiro acima disso é reprovado sem leitura.\n"
         f"Pauta: {pauta}\n"
     )
     if contexto_analise:
@@ -171,7 +193,8 @@ def _via_claude_code(canal: dict, pedido: str) -> Roteiro:
         raise ErroFabrica("sem CLAUDE_CODE_OAUTH_TOKEN para o Claude Code")
     ferramentas = "WebSearch,WebFetch" if canal.get("checar_fatos") else ""
     cmd = [
-        "claude", "-p", pedido + "\nPesquise para confirmar cada fato e devolva o roteiro no esquema pedido.",
+        "claude", "-p", pedido + "\nPesquise para confirmar cada fato. Antes de devolver, conte as palavras da fala de cada cena e o total; "
+        "se passar do orçamento, corte até caber. Devolva o roteiro no esquema pedido.",
         "--output-format", "json",
         "--json-schema", json.dumps(Roteiro.model_json_schema(), ensure_ascii=False),
         "--append-system-prompt", _sistema(canal),
@@ -306,10 +329,16 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
     # fala + pausas entre cenas + silêncio de início e fim (fabrica/voz.py)
     total = sum(_palavras(c.fala) for c in rot.cenas) / pps + 0.18 * max(0, n - 1) + 0.35
     lo, hi = canal["duracao_alvo"]
+    orc = orcamento(canal)
+    soma = sum(_palavras(c.fala) for c in rot.cenas)
     if not lo * 0.95 <= total <= hi * 1.1:
-        erros.append(f"fala estimada em {total:.0f} s (alvo {lo} a {hi} s)")
+        if soma > orc["max"]:
+            dica = f"corte {soma - orc['max']} palavras ou mais (máximo {orc['max']})"
+        else:
+            dica = f"escreva mais {max(1, orc['min'] - soma)} palavras (mínimo {orc['min']})"
+        erros.append(f"fala estimada em {total:.0f} s (alvo {lo} a {hi} s): a fala tem {soma} palavras; {dica}")
     if n and _palavras(rot.cenas[0].fala) / pps > 3.0:
-        erros.append("gancho longo demais: precisa caber em ~2 s")
+        erros.append(f"gancho longo demais: {_palavras(rot.cenas[0].fala)} palavras de fala; use até {orc['gancho']}")
     if n:
         abre = rot.cenas[0].fala.strip().lower()
         for a in ABERTURAS_PROIBIDAS:
@@ -351,7 +380,7 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
             erros.append(f"cena {i}: canal sem mascote")
         dur = _palavras(c.fala) / pps
         if dur > 8:
-            erros.append(f"cena {i}: {dur:.0f} s de fala numa cena só (máx. ~7 s)")
+            erros.append(f"cena {i}: {dur:.0f} s de fala numa cena só ({_palavras(c.fala)} palavras; máx. {orc['cena']})")
         baixo = (c.fala + " " + c.texto).lower()
         for p in proibido:
             if p in baixo:

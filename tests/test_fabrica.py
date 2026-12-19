@@ -626,3 +626,13 @@ def test_video_de_rodada_anterior_recupera_estado_sem_refazer(monkeypatch, tmp_p
     (pasta / "meta.json").write_text(json.dumps({"pauta": "Archerfish", "titulo": "T", "duracao": 35.0, "cenas": [{"tipo": "gancho"}]}))
     res = m.produzir("tiny-big-facts", date(2026, 12, 20), pauta_forcada="Archerfish")
     assert res["status"] == "pronto" and res["recuperado_do_artefato"] and fbs == []
+
+
+def test_orcamento_em_palavras_bate_com_a_checagem(canal, rot):
+    orc = roteiro.orcamento(canal)
+    assert 60 < orc["min"] < orc["max"] < 115 and orc["gancho"] <= 8 and orc["cena"] == 18
+    longo = rot.model_copy(deep=True)
+    longo.cenas[1].fala = " ".join(["word"] * 60)
+    erros = roteiro.validar_roteiro(longo, canal)
+    assert any("corte" in e and "palavras" in e for e in erros)
+    assert "palavras" in roteiro.versao_anterior(rot)
