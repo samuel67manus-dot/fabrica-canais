@@ -10,16 +10,19 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import shutil
 import sys
 import traceback
 
-from . import analise, central, estado, pauta, roteiro
+from . import analise, central, estado, juiz, pauta, roteiro, skills
 from .config import ErroFabrica, carregar_canal, data_alvo, horario_publicacao, pasta_video, pode_publicar, todos_canais
 from .qualidade import DURACAO_MINIMA, checar_video, nota_retencao
 from .render import capa, montar_props, renderizar
 from .voz import narrar
 
-NOTA_MINIMA = 6.0
+NOTA_MINIMA = 6.0  # nota de retenção calculada em código (portão barato antes do render)
+ITERACOES = max(1, min(5, int(os.environ.get("FABRICA_ITERACOES", "5"))))  # combinado: até 5 voltas
 
 
 def log(msg: str) -> None:
@@ -65,56 +68,88 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     tema = (pronto or {}).get("pauta") or reg.get("pauta") or pauta.escolher(canal)
     log(f"[produzir] {slug} {dia}: pauta = {tema}")
     contexto = analise.contexto_para_roteiro(slug)
-    feedback = ""
-    origem = ""
-    for tentativa in (1, 2):
+    skills_roteiro = skills.carregar(canal, "roteiro")
+    skills_juiz = skills.carregar(canal, "julgamento")
+    faltando = sorted(set(skills_roteiro.faltando + skills_juiz.faltando))
+    log(f"[skills] roteiro: {', '.join(skills_roteiro.usadas) or 'nenhuma'} | julgamento: "
+        f"{', '.join(skills_juiz.usadas) or 'nenhuma'}" + (f" | FALTANDO: {', '.join(faltando)}" if faltando else ""))
+
+    # ciclo fazer -> julgar -> identificar -> melhorar, até ITERACOES voltas
+    feedback, origem = "", ""
+    melhor = None      # (nota_juiz, dados) da melhor volta que passou em todas as regras de código
+    historico = []
+    for volta in range(1, ITERACOES + 1):
         rot, origem = roteiro.gerar_roteiro(canal, tema, contexto, feedback, (pronto or {}).get("roteiro"))
-        log(f"[roteiro] tentativa {tentativa}: escrito por {origem}")
+        log(f"[volta {volta}/{ITERACOES}] roteiro escrito por {origem}")
         erros = roteiro.validar_roteiro(rot, canal)
         if erros:
-            log(f"[roteiro] tentativa {tentativa} reprovada: {'; '.join(erros)}")
-            if origem == "central":
-                _avisar_central(slug, dia, "reprovado", "; ".join(erros))
             feedback = "; ".join(erros)
-            continue
-        cenas_in = [c.model_dump() for c in rot.cenas]
-        cenas, palavras, duracao = narrar(cenas_in, canal, pasta / "narracao.wav")
-        if duracao < DURACAO_MINIMA:
-            log(f"[roteiro] tentativa {tentativa}: fala de {duracao:.1f} s, menos de 1 minuto")
-            if origem == "central":
-                _avisar_central(slug, dia, "reprovado", f"fala de {duracao:.0f} s; precisa passar de 1 minuto")
-            feedback = f"a fala narrada ficou com {duracao:.0f} s; escreva mais para chegar a 62 a 80 s (mais de 1 minuto)"
-            erros = [feedback]
-            continue
-        nota, motivos = nota_retencao(rot.model_dump(), cenas, duracao)
-        log(f"[retencao] nota {nota}/10" + (f" ({'; '.join(motivos)})" if motivos else ""))
-        if nota < NOTA_MINIMA and tentativa == 1:
-            if origem == "central":
-                _avisar_central(slug, dia, "reprovado", f"nota {nota}: " + "; ".join(motivos))
-            feedback = "nota de retenção baixa: " + "; ".join(motivos)
-            continue
-        break
-    else:
-        raise ErroFabrica(f"roteiro reprovado duas vezes: {feedback}")
-    if erros:
-        raise ErroFabrica(f"roteiro reprovado: {'; '.join(erros)}")
-
-    props = montar_props(canal, cenas, palavras, "narracao.wav", duracao)
-    renderizar(props, pasta / "narracao.wav", video, rascunho=rascunho)
-    problemas = [] if rascunho else checar_video(video, duracao, canal["duracao_alvo"])
-    if problemas:
-        raise ErroFabrica("vídeo reprovado: " + "; ".join(problemas))
+        else:
+            cenas, palavras, duracao = narrar([c.model_dump() for c in rot.cenas], canal, pasta / "narracao.wav")
+            nota, motivos = nota_retencao(rot.model_dump(), cenas, duracao)
+            log(f"[volta {volta}] retenção (código) {nota}/10" + (f" ({'; '.join(motivos)})" if motivos else ""))
+            if duracao < DURACAO_MINIMA:
+                feedback = f"a fala narrada ficou com {duracao:.0f} s; escreva mais para chegar a 62 a 80 s (mais de 1 minuto)"
+            elif nota < NOTA_MINIMA:
+                feedback = "nota de retenção baixa: " + "; ".join(motivos)
+            else:
+                props = montar_props(canal, cenas, palavras, "narracao.wav", duracao)
+                renderizar(props, pasta / "narracao.wav", video, rascunho=rascunho)
+                problemas = [] if rascunho else checar_video(video, duracao, canal["duracao_alvo"])
+                if problemas:
+                    feedback = "vídeo reprovado na checagem: " + "; ".join(problemas)
+                elif rascunho:
+                    melhor = (None, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None))
+                    break
+                else:
+                    try:
+                        ver, _ = juiz.julgar(canal, rot.model_dump(), cenas, video, duracao)
+                    except ErroFabrica as e:
+                        log(f"[volta {volta}] juiz indisponível ({e}); o vídeo vai esperar sua aprovação")
+                        if melhor is None:  # sem juiz não dá para comparar: fica a melhor já julgada, se houver
+                            melhor = (-1.0, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None))
+                        historico.append({"volta": volta, "juiz": "indisponivel"})
+                        break
+                    log(f"[volta {volta}] juiz {ver.nota}/10" + (f" ({'; '.join(ver.problemas)})" if ver.problemas else ""))
+                    historico.append({"volta": volta, "nota_juiz": ver.nota, "problemas": ver.problemas})
+                    dados = dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=ver.model_dump())
+                    if melhor is None or ver.nota > melhor[0]:
+                        melhor = (ver.nota, dados)
+                        shutil.copy(video, pasta / "melhor.mp4")
+                    if ver.nota >= juiz.NOTA_APROVA:
+                        break
+                    feedback = f"nota do juiz {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
+        if feedback and origem == "central" and volta == 1:
+            _avisar_central(slug, dia, "reprovado", feedback[:500])
+        if feedback:
+            log(f"[volta {volta}] reprovada: {feedback}")
+            historico.append({"volta": volta, "reprovado": feedback[:300]})
+        if melhor and melhor[0] is not None and melhor[0] >= juiz.NOTA_APROVA:
+            break
+    if melhor is None:
+        raise ErroFabrica(f"nenhuma das {ITERACOES} voltas passou nas regras: {feedback}")
+    nota_juiz, d = melhor
+    nota_juiz = None if nota_juiz is not None and nota_juiz < 0 else nota_juiz  # -1 = juiz indisponível
+    if (pasta / "melhor.mp4").exists():
+        shutil.move(pasta / "melhor.mp4", video)  # o vídeo final é o da melhor volta, não o da última
+    rot, cenas, duracao, nota, motivos = d["rot"], d["cenas"], d["duracao"], d["nota"], d["motivos"]
+    aprovado_juiz = nota_juiz is not None and nota_juiz >= juiz.NOTA_APROVA
     capa(video, min(1.2, duracao / 2), pasta / "capa.jpg")
-    meta = {**rot.model_dump(), "pauta": tema, "roteiro_por": origem, "nota_retencao": nota, "motivos": motivos, "duracao": duracao}
+    meta = {**rot.model_dump(), "pauta": tema, "roteiro_por": origem, "nota_retencao": nota, "motivos": motivos,
+            "duracao": duracao, "nota_juiz": nota_juiz, "juiz": d["juiz"], "voltas": historico,
+            "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    status = "rascunho" if rascunho else ("aguardando_aprovacao" if canal.get("aprovacao_humana") else "pronto")
+    # sem nota do juiz acima do corte, ou com skill faltando, o vídeo não sai sozinho: espera o seu ok
+    precisa_ok = canal.get("aprovacao_humana") or not aprovado_juiz or bool(faltando)
+    status = "rascunho" if rascunho else ("aguardando_aprovacao" if precisa_ok else "pronto")
     if not rascunho and origem == "central":
         _avisar_central(slug, dia, "usado")
-    log(f"[produzir] {slug} {dia}: {status}, {duracao:.1f} s, nota {nota}, título \"{rot.titulo}\"")
+    log(f"[produzir] {slug} {dia}: {status}, {duracao:.1f} s, retenção {nota}, juiz {nota_juiz}, título \"{rot.titulo}\"")
     if rascunho:
         return {"status": status}
     return estado.atualizar(slug, dia.isoformat(), pauta=tema, status=status, titulo=rot.titulo, nota=nota,
-                            duracao=duracao, roteiro_por=origem)
+                            nota_juiz=nota_juiz, voltas=volta,
+                            duracao=duracao, roteiro_por=origem, skills_faltando=faltando)
 
 
 def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:

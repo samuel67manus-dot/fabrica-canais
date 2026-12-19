@@ -16,7 +16,22 @@ Cada vídeo: roteiro em JSON escrito pela rotina do Claude Duet (com busca na we
 central; se não houver, ou se for reprovado, o Claude Code reescreve dentro do GitHub com o token do plano
 (`CLAUDE_CODE_OAUTH_TOKEN`, gerado com `claude setup-token`) → checagem do roteiro em código → voz Kokoro (a mesma
 `af_heart` do PC) → animação 2D em Remotion (`render/src/Short.tsx`) → checagem do vídeo (1080x1920,
-duração, tela preta, silêncio, volume -14 LUFS) → nota de retenção 0-10 (abaixo de 6 reescreve uma vez).
+duração, tela preta, imagem parada, silêncio, volume -14 LUFS) → juiz.
+
+## Ciclo de até 5 voltas (fazer, julgar, identificar, melhorar)
+
+Cada vídeo passa por até `FABRICA_ITERACOES` voltas (padrão 5):
+
+1. **Fazer:** o roteiro é escrito com as skills de roteiro do canal carregadas no prompt (`skills/`).
+2. **Portões de código (barato):** regras do roteiro, duração da fala, nota de retenção calculada (mín. 6),
+   render e checagem do vídeo (inclui imagem parada por mais de 2,5 s, o QA da claude-animated-shorts).
+3. **Julgar e identificar:** o juiz (Claude Code, com as skills de julgamento) abre 12 quadros reais do MP4
+   e devolve nota 0-10, problemas com o segundo e as correções.
+4. **Melhorar:** os problemas viram o pedido da volta seguinte.
+
+Para quando o juiz dá `FABRICA_NOTA_JUIZ` (padrão 8) ou mais. Se nenhuma volta chegar lá, fica o vídeo da
+melhor volta, em `aguardando_aprovacao`. O `meta.json` guarda a nota de cada volta e as skills usadas.
+Ver [skills/LEIA.md](skills/LEIA.md).
 
 ## Travas (nada sai sem você)
 
@@ -25,7 +40,8 @@ duração, tela preta, silêncio, volume -14 LUFS) → nota de retenção 0-10 (
 2. Sem `--real`, todo envio vira ensaio.
 3. Variável `PUBLICAR` do repositório diferente de `sim`.
 4. Antes de subir no YouTube, confere que o token é do canal certo; se não for, para.
-5. Clean Gateway (casos reais) para em `aguardando_aprovacao`. Aprovar: Actions → fabrica → Run workflow
+5. Vídeo sem nota do juiz acima do corte, ou com skill faltando, para em `aguardando_aprovacao`.
+6. Clean Gateway (casos reais) para em `aguardando_aprovacao`. Aprovar: Actions → fabrica → Run workflow
    → comando `aprovar`, canal `clean-gateway`, data do vídeo.
 
 ## Comandos
@@ -42,11 +58,12 @@ node central/teste/teste-fabrica.mjs
 
 Variáveis: `CLAUDE_CODE_OAUTH_TOKEN`, `FABRICA_SEGREDO`, `PUBLICAR`, `FABRICA_ROTEIRO` (padrão `central,claude-code`;
 `api` liga a API paga, desligada), `FABRICA_MODELO_CC` (padrão `opus`),
+`FABRICA_ITERACOES` (1 a 5, padrão 5), `FABRICA_NOTA_JUIZ` (padrão 8), `FABRICA_MODELO_JUIZ` (padrão o do Claude Code),
 `FABRICA_VOZ=teste` (tom no lugar da voz, para testes), `FABRICA_CHROME` (Chrome local, opcional).
 
 ## O que o modelo decide e o que é código
 
-- Modelo (créditos do plano Claude): escolher pautas novas e escrever o roteiro (com fontes).
+- Modelo (créditos do plano Claude): escolher pautas novas, escrever o roteiro (com fontes) e julgar os quadros do vídeo.
 - Código: todo o resto (validação, voz, animação, legendas, volume, checagens, nota, agenda, envio, análise).
 
 ## Divulgação de IA

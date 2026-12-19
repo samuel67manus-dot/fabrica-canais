@@ -45,6 +45,12 @@ na fala; só fatos verdadeiros e confirmados, com as URLs das fontes em 'fontes'
 título no idioma do canal. Escreva tudo no idioma do canal.
 Duração da fala: 62 a 80 s nos 3 canais (o TikTok só paga vídeos com mais de 1 minuto), cerca de 2,7 palavras por segundo em inglês e 2,5 em português.
 Gancho com no máximo 3 s de fala. Nada de pedir inscrição.
+Fórmula (claude-animated-shorts, medida em Shorts virais): 1) gancho com um fato absurdo;
+2) escalada: cada cena piora ou aumenta a situação, sem entregar a resposta cedo;
+3) virada com "You see," (em português: "Sabe por quê?") e uma comparação com algo do dia a dia;
+4) final irônico que volta ao gancho, para o vídeo dar vontade de rever. Nada de fim morto
+("e é isso", "agora você sabe"). Fala com cara de gente: sem "não é X, é Y" por enfeite, sem trios
+forçados, sem frase de efeito no fim de cada cena (regras da skill humanizer).
 
 Esquema JSON do roteiro (campo `roteiro`):
 ```json

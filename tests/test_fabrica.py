@@ -207,3 +207,101 @@ def test_claude_code_le_saida_json(canal, rot, monkeypatch):
     R.stdout = json.dumps({"type": "result", "subtype": "error_max_turns", "is_error": True, "result": "limite"})
     with pytest.raises(config.ErroFabrica, match="Claude Code falhou"):
         roteiro._via_claude_code(canal, "pedido")
+
+
+# ---------- skills carregadas de fato e ciclo de até 5 voltas ----------
+
+def test_skills_carrega_e_aponta_faltando(canal):
+    from fabrica import skills
+
+    c = {**canal, "skills": {"roteiro": ["humanizer", "nao-existe"], "julgamento": []}}
+    pac = skills.carregar(c, "roteiro")
+    assert pac.usadas == ["humanizer"] and pac.faltando == ["nao-existe"]
+    assert '<skill nome="humanizer">' in pac.texto and "name: humanizer" not in pac.texto  # sem o cabeçalho YAML
+    assert skills.carregar({**canal, "skills": {}}, "julgamento").texto == ""
+
+
+def test_skill_vai_no_prompt_do_claude_code(canal, rot, monkeypatch):
+    import subprocess
+
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "x")
+    visto = {}
+
+    class R:
+        returncode, stderr = 0, ""
+        stdout = json.dumps({"subtype": "success", "is_error": False, "structured_output": rot.model_dump()})
+
+    monkeypatch.setattr(subprocess, "run", lambda cmd, **k: visto.setdefault("cmd", cmd) and R())
+    roteiro._via_claude_code({**canal, "skills": {"roteiro": ["humanizer"]}}, "pedido")
+    sistema = visto["cmd"][visto["cmd"].index("--append-system-prompt") + 1]
+    assert "Fórmula" in sistema and '<skill nome="humanizer">' in sistema
+
+
+def _ciclo_falso(monkeypatch, tmp_path, rot, notas):
+    """Troca render, checagem e juiz por versões falsas; devolve a lista de feedbacks recebidos."""
+    from fabrica import __main__ as m
+    from fabrica import central, juiz
+
+    monkeypatch.setenv("FABRICA_VOZ", "teste")
+    monkeypatch.setattr(config, "SAIDA", tmp_path)
+    monkeypatch.setattr(estado, "ESTADO", tmp_path / "estado", raising=False)
+    monkeypatch.setattr(m, "pasta_video", lambda s, d: (tmp_path / s / str(d)).mkdir(parents=True, exist_ok=True) or tmp_path / s / str(d))
+    monkeypatch.setattr(estado, "registro", lambda s, d: {})
+    monkeypatch.setattr(estado, "atualizar", lambda s, d, **k: k)
+    monkeypatch.setattr(central, "roteiro_pronto", lambda s, d: None)
+    monkeypatch.setattr(central, "marcar_roteiro", lambda *a: None)
+    feedbacks = []
+    monkeypatch.setattr(m.roteiro, "gerar_roteiro", lambda c, p, ctx, fb, pr: (feedbacks.append(fb) or rot, "claude-code"))
+    monkeypatch.setattr(m, "nota_retencao", lambda r, c, d: (9.0, []))
+    monkeypatch.setattr(m, "narrar", lambda cenas, canal, dest: ([{**x, "inicio": i * 5.0, "duracao": 5.0} for i, x in enumerate(cenas)], [], 70.0))
+    monkeypatch.setattr(m, "renderizar", lambda props, wav, video, rascunho=False: Path(video).write_bytes(b"v%d" % len(feedbacks)))
+    monkeypatch.setattr(m, "checar_video", lambda v, d, a: [])
+    monkeypatch.setattr(m, "capa", lambda v, s, d: d)
+    fila = list(notas)
+
+    def julgar(canal, r, cenas, video, dur):
+        n = fila.pop(0)
+        if n is None:
+            raise config.ErroFabrica("sem token")
+        return juiz.Veredito(nota=n, problemas=[f"p{n}"], correcoes=f"c{n}"), []
+
+    monkeypatch.setattr(juiz, "julgar", julgar)
+    return m, feedbacks
+
+
+def test_ciclo_para_quando_o_juiz_aprova(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [6.0, 7.5, 8.5])
+    res = m.produzir("tiny-big-facts", date(2026, 12, 25))
+    assert len(fbs) == 3 and fbs[0] == "" and "c6.0" in fbs[1] and "c7.5" in fbs[2]
+    assert res["nota_juiz"] == 8.5 and res["voltas"] == 3
+
+
+def test_ciclo_no_maximo_5_e_guarda_a_melhor(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [5.0, 7.0, 6.0, 6.5, 4.0])
+    res = m.produzir("tiny-big-facts", date(2026, 12, 25))
+    assert len(fbs) == 5 and res["nota_juiz"] == 7.0
+    assert res["status"] == "aguardando_aprovacao"  # nenhuma volta chegou à nota: espera o seu ok
+    assert (tmp_path / "tiny-big-facts" / "2026-12-25" / "video.mp4").read_bytes() == b"v2"  # vídeo da volta 2
+
+
+def test_sem_juiz_espera_aprovacao(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [None])
+    res = m.produzir("tiny-big-facts", date(2026, 12, 25))
+    assert res["status"] == "aguardando_aprovacao" and res["nota_juiz"] is None and len(fbs) == 1
+
+
+def test_quadro_congelado_reprova(tmp_path, monkeypatch):
+    import subprocess
+
+    from fabrica import qualidade
+
+    monkeypatch.setattr(qualidade, "ffprobe_json", lambda v: {
+        "streams": [{"codec_type": "video", "width": 1080, "height": 1920}, {"codec_type": "audio"}],
+        "format": {"duration": "70.0"}})
+
+    class R:
+        stderr = "[freezedetect @ 0x1] lavfi.freezedetect.freeze_duration: 3.4\n"
+
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: R())
+    erros = qualidade.checar_video(tmp_path / "v.mp4", 70.0, [62, 80])
+    assert any("parada" in e for e in erros)

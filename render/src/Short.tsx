@@ -417,14 +417,33 @@ const RENDER: Record<Cena["tipo"], React.FC<{ c: Cena; canal: Canal }>> = {
   final: CenaFinal,
 };
 
-// ---------- câmera: zoom lento + "punch-in" a cada corte ----------
+// ---------- câmera: zoom lento + "punch-in" a cada corte + reenquadre a cada 2,5 s ----------
+// A auditoria pediu a tela mudando a cada 2 a 3 s; as cenas duram 3 a 6 s, então dentro de cada
+// cena a câmera troca de enquadramento (mais perto / mais longe / de lado) a cada BATIDA quadros.
+const BATIDA = 75; // 2,5 s a 30 fps
+const ENQUADRES = [
+  { s: 1, x: 0, y: 0 },
+  { s: 1.09, x: -28, y: -24 },
+  { s: 1.03, x: 26, y: 12 },
+  { s: 1.12, x: 0, y: -36 },
+];
 const Camera: React.FC<{ children: React.ReactNode; idx: number }> = ({ children, idx }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const zoom = interpolate(frame, [0, durationInFrames], [1, 1.07], clamp);
   const entrada = interpolate(frame, [0, 7], [idx % 2 ? 1.18 : 0.86, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
   const deriva = Math.sin(frame / 35 + idx) * 8;
-  return <AbsoluteFill style={{ transform: `scale(${zoom * entrada}) translateX(${deriva}px)` }}>{children}</AbsoluteFill>;
+  const b = Math.floor(frame / BATIDA);
+  const de = ENQUADRES[(b + idx + ENQUADRES.length - 1) % ENQUADRES.length];
+  const para = ENQUADRES[(b + idx) % ENQUADRES.length];
+  const k = b === 0 ? 1 : interpolate(frame - b * BATIDA, [0, 9], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const base = b === 0 ? ENQUADRES[idx % ENQUADRES.length] : para;
+  const s = b === 0 ? base.s : de.s + (para.s - de.s) * k;
+  const x = b === 0 ? base.x : de.x + (para.x - de.x) * k;
+  const y = b === 0 ? base.y : de.y + (para.y - de.y) * k;
+  return (
+    <AbsoluteFill style={{ transform: `scale(${zoom * entrada * s}) translate(${deriva + x}px, ${y}px)` }}>{children}</AbsoluteFill>
+  );
 };
 
 // ---------- legendas palavra a palavra ----------

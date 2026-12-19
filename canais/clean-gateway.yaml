@@ -17,6 +17,9 @@ estilo: >
   mistake. Neutral, factual tone. Never name private people who were not convicted.
   State disputed numbers as disputed.
 checar_fatos: true
+skills:                  # texto do SKILL.md entra no prompt da etapa; ver skills/LEIA.md
+  roteiro: [cartoon-3d-short, humanizer]
+  julgamento: [animation-principles]
 aprovacao_humana: true   # caso real com pessoas reais: fica parado esperando seu ok (ver README)
 publicar: false
 youtube:
