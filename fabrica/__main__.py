@@ -79,7 +79,7 @@ def _avisar_central(slug: str, dia, status: str, motivo: str = "") -> None:
         log(f"[central] não consegui marcar o roteiro como {status}: {e}")
 
 
-def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta") -> dict:
+def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", pauta_forcada: str | None = None) -> dict:
     """versao 'curta' serve YouTube e TikTok; 'completa' (62-80 s) é só do TikTok, quando a conta de lá
     passou de 10 mil seguidores (regra dele de 19/12). A completa fica em <pasta>/completa e no estado
     em reg['completa']."""
@@ -98,7 +98,9 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta") -> d
         log(f"[produzir] {slug} {dia} {versao}: já pronto, pulando")
         return reg
     pronto = None
-    if not completa:  # os roteiros da central são da duração curta
+    if pauta_forcada:
+        log(f"[produzir] {slug} {dia}: pauta pedida no lote, sem roteiro da central")
+    elif not completa:  # os roteiros da central são da duração curta
         try:
             pronto = central.roteiro_pronto(slug, dia.isoformat())
         except ErroFabrica as e:
@@ -106,7 +108,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta") -> d
     if pronto and pauta.repete_tema(pronto.get("pauta", ""), pauta._temas_dos_outros(slug), pauta.palavras_dos_outros(slug)):
         log(f"[produzir] {slug} {dia}: o roteiro da central repete tema de outro canal da conta; escolho outra pauta")
         pronto = None
-    tema = (pronto or {}).get("pauta") or reg.get("pauta") or reg_dia.get("pauta") or pauta.escolher(canal)
+    tema = pauta_forcada or (pronto or {}).get("pauta") or reg.get("pauta") or reg_dia.get("pauta") or pauta.escolher(canal)
     log(f"[produzir] {slug} {dia}: pauta = {tema}")
     # 1º passo do ciclo: analisar os dados antes de escrever (refaz se a análise tiver mais de 20 h)
     if not analise.recente(slug):
@@ -233,13 +235,13 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta") -> d
     return estado.atualizar(slug, dia.isoformat(), **campos)
 
 
-def produzir_dia(slug: str, dia, rascunho: bool = False) -> dict:
+def produzir_dia(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None = None) -> dict:
     """A curta sempre; a completa do TikTok só quando a conta de lá tem 10 mil+ seguidores."""
-    reg = produzir(slug, dia, rascunho=rascunho)
+    reg = produzir(slug, dia, rascunho=rascunho, pauta_forcada=pauta_forcada)
     canal = carregar_canal(slug)
     if versao_tiktok(canal, analise.carregar(slug).get("plataformas")) == "completa":
         try:
-            produzir(slug, dia, rascunho=rascunho, versao="completa")
+            produzir(slug, dia, rascunho=rascunho, versao="completa", pauta_forcada=pauta_forcada or reg.get("pauta"))
         except ErroFabrica as e:
             log(f"[aviso] {slug} {dia}: versão completa do TikTok não saiu ({e}); o TikTok fica com a curta")
     return reg
@@ -293,12 +295,46 @@ def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
     return estado.atualizar(slug, dia.isoformat(), **{plataforma: {"ok": True, **res}})
 
 
+def ler_lote(txt: str) -> list[tuple[str, object, str]]:
+    """'slug@AAAA-MM-DD=pauta | slug@AAAA-MM-DD=pauta' -> [(slug, data, pauta)]. Só produz, nunca publica."""
+    from datetime import date as _date
+
+    itens = []
+    for parte in (txt or "").split("|"):
+        parte = parte.strip()
+        if not parte:
+            continue
+        cab, sep, tema = parte.partition("=")
+        slug, arroba, dia = cab.strip().partition("@")
+        if not (sep and arroba and tema.strip()):
+            raise ErroFabrica(f"item do lote inválido: {parte!r} (use canal@AAAA-MM-DD=pauta)")
+        if slug not in todos_canais():
+            raise ErroFabrica(f"canal desconhecido no lote: {slug}")
+        itens.append((slug, _date.fromisoformat(dia.strip()), tema.strip()))
+    if not itens:
+        raise ErroFabrica("lote vazio")
+    return itens
+
+
+def cmd_lote(args) -> int:
+    falhas = 0
+    for slug, dia, tema in ler_lote(args.itens):
+        try:
+            produzir_dia(slug, dia, pauta_forcada=tema)
+        except ErroFabrica as e:
+            falhas += 1
+            log(f"[erro] {slug} {dia}: {e}")
+    return 1 if falhas else 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="fabrica")
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("analisar")
     a.add_argument("--arquivo")
     sub.add_parser("medir")
+    lo = sub.add_parser("lote")
+    lo.add_argument("--itens", required=True)
     for nome in ("produzir", "publicar", "aprovar", "ciclo"):
         p = sub.add_parser(nome)
         p.add_argument("--canal", default="todos")
@@ -311,6 +347,8 @@ def main(argv=None) -> int:
         return cmd_analisar(args)
     if args.cmd == "medir":
         return cmd_medir(args)
+    if args.cmd == "lote":
+        return cmd_lote(args)
     dia = data_alvo(args.data)
     canais = todos_canais() if args.canal == "todos" else [args.canal]
     falhas = 0
