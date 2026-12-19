@@ -659,3 +659,20 @@ def test_ritmo_da_voz_medido_muda_o_orcamento(monkeypatch, tmp_path):
     assert estado.guardar_ritmo_voz("clean-gateway", 2.1) == 2.1
     assert estado.guardar_ritmo_voz("clean-gateway", 2.3) == 2.2
     assert roteiro.orcamento({**clean, "pps_medido": 2.2})["max"] < base
+
+
+def test_mesclar_estado_junta_as_duas_rodadas(tmp_path, monkeypatch):
+    from fabrica import mesclar
+    raiz = tmp_path / "repo"
+    (raiz / "estado").mkdir(parents=True)
+    (raiz / "estado" / "publicados.json").write_text(json.dumps({"tiny": {"2026-12-20": {"status": "pronto"}}}))
+    (raiz / "estado" / "f.jsonl").write_text("a\nb\n")
+    copia = tmp_path / "copia"
+    (copia / "estado").mkdir(parents=True)
+    (copia / "estado" / "publicados.json").write_text(json.dumps({"tiny": {"2026-12-20": {"youtube": {"id": "x"}}}, "corte": {"2026-12-20": {}}}))
+    (copia / "estado" / "f.jsonl").write_text("b\nc\n")
+    monkeypatch.setattr(mesclar, "RAIZ", raiz)
+    mesclar.mesclar(copia)
+    d = json.loads((raiz / "estado" / "publicados.json").read_text())
+    assert d["tiny"]["2026-12-20"] == {"status": "pronto", "youtube": {"id": "x"}} and "corte" in d
+    assert (raiz / "estado" / "f.jsonl").read_text() == "a\nb\nc\n"

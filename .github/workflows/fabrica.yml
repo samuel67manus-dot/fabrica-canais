@@ -112,10 +112,17 @@ jobs:
         run: |
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
-          git add estado pautas
-          git diff --cached --quiet && exit 0
-          git commit -m "estado: ${{ github.run_id }}"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
+          # outra rodada pode ter gravado no meio tempo: junta chave a chave em vez de rebase (dava conflito)
+          for i in 1 2 3; do
+            rm -rf /tmp/estado-rodada && mkdir -p /tmp/estado-rodada && cp -r estado pautas /tmp/estado-rodada/
+            git fetch -q origin main && git reset -q --hard origin/main
+            python -m fabrica.mesclar /tmp/estado-rodada
+            git add estado pautas
+            git diff --cached --quiet && exit 0
+            git commit -q -m "estado: ${{ github.run_id }}"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
           exit 1
 
   tiktok:
@@ -140,8 +147,14 @@ jobs:
         run: |
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
-          git add estado
-          git diff --cached --quiet && exit 0
-          git commit -m "estado tiktok: ${{ github.run_id }}"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
+          for i in 1 2 3; do
+            rm -rf /tmp/estado-rodada && mkdir -p /tmp/estado-rodada && cp -r estado /tmp/estado-rodada/
+            git fetch -q origin main && git reset -q --hard origin/main
+            python -m fabrica.mesclar /tmp/estado-rodada
+            git add estado
+            git diff --cached --quiet && exit 0
+            git commit -q -m "estado tiktok: ${{ github.run_id }}"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
           exit 1
