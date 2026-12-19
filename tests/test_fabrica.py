@@ -636,3 +636,16 @@ def test_orcamento_em_palavras_bate_com_a_checagem(canal, rot):
     erros = roteiro.validar_roteiro(longo, canal)
     assert any("corte" in e and "palavras" in e for e in erros)
     assert "palavras" in roteiro.versao_anterior(rot)
+
+
+def test_icone_obrigatorio_no_gancho_e_so_emoji(canal, rot):
+    sem = rot.model_copy(deep=True)
+    for c in sem.cenas:
+        c.icone = ""
+    assert any("gancho sem 'icone'" in e for e in roteiro.validar_roteiro(sem, canal))
+    texto = rot.model_copy(deep=True)
+    texto.cenas[0].icone = "polvo"
+    assert any("só 1 emoji" in e for e in roteiro.validar_roteiro(texto, canal))
+    from fabrica.render import montar_props
+    cenas = [{**c.model_dump(), "inicio": 0.0, "duracao": 1.0} for c in rot.cenas]
+    assert montar_props(canal, cenas, [], "a.wav", 30.0)["cenas"][0]["icone"] == "🐙"

@@ -70,7 +70,8 @@ Duração da fala (mudou em 19/12/2026, os de 62-80 s seguravam só 19-40 s): ti
 30 a 42 s, clean-gateway 42 a 55 s; cerca de 2,7 palavras por segundo em inglês e 2,5 em português.
 Regra dele (19/12): Shorts sempre curtos. A versão completa (62 a 80 s) é só do TikTok, quando a conta de lá
 tiver 10 mil seguidores; a fábrica escreve essa versão sozinha, então os roteiros daqui ficam sempre curtos.
-Gancho com no máximo 2 s de fala. Estrutura do dia: leia `estruturas` em canais/<canal>.yaml do repositório
+Gancho com no máximo 2 s de fala. Campo 'icone' em cada cena: 1 emoji do objeto/animal da cena, obrigatório no gancho
+e em pelo menos metade das cenas (aparece grande e animado na tela). Estrutura do dia: leia `estruturas` em canais/<canal>.yaml do repositório
 fabrica-canais e use a de índice (dia em número ordinal) mod quantidade; se não conseguir ler, varie em
 relação ao último roteiro do canal na tabela roteiros. Nunca escolha um tema que já saiu em outro dos 3 canais
 (o velcro saiu no Corte e no Tiny em 12-13/12). A fábrica reprova em código roteiro fora dessas regras e

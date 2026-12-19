@@ -42,6 +42,8 @@ class CenaRoteiro(BaseModel):
     a: Optional[Barra] = None
     b: Optional[Barra] = None
     itens: list[str] = Field(default_factory=list)
+    icone: str = Field(default="", description="1 emoji do objeto, animal ou pessoa de que a cena fala (ex.: 🐟). "
+                       "Aparece grande e animado no topo da tela. Obrigatório no gancho.")
 
 
 class Roteiro(BaseModel):
@@ -86,6 +88,8 @@ sai nos primeiros segundos. Por isso:
 Fórmula (claude-animated-shorts, medida em Shorts virais): 1) gancho com um fato absurdo;
 2) escalada: cada cena piora ou aumenta a situação, sem entregar a resposta cedo;
 3) virada com uma comparação com algo do dia a dia; 4) final irônico que volta ao gancho.
+OBJETO NA TELA: preencha 'icone' com 1 emoji do objeto/animal/pessoa da cena (o zíper, o peixe, o banco)
+no gancho e em pelo menos metade das cenas. Sem isso a tela é só texto, e quem vê mudo não sabe do que é.
 Fala com cara de gente: sem "não é X, é Y" por enfeite, sem trios forçados, sem frase de efeito no fim de
 cada cena (regras da skill humanizer)."""
 
@@ -385,6 +389,15 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
         for p in proibido:
             if p in baixo:
                 erros.append(f"cena {i}: termo proibido '{p}'")
+    com_icone = [c for c in rot.cenas if c.icone.strip()]
+    if n and not rot.cenas[0].icone.strip():
+        erros.append("gancho sem 'icone': ponha 1 emoji do objeto/animal (aparece no quadro 0)")
+    elif n and len(com_icone) * 2 < n:
+        erros.append(f"só {len(com_icone)} de {n} cenas com 'icone': ponha o emoji do objeto em pelo menos metade")
+    for i, c in enumerate(com_icone, 1):
+        if len(c.icone.strip()) > 8 or re.search(r"[A-Za-z0-9À-ÿ]", c.icone):
+            erros.append(f"'icone' precisa ser só 1 emoji (veio {c.icone[:12]!r})")
+            break
     urls = {f.strip() for f in rot.fontes if f.strip().startswith("http")}
     if canal.get("checar_fatos") and not urls:
         erros.append("sem fontes: o fato precisa de pelo menos 1 URL")
