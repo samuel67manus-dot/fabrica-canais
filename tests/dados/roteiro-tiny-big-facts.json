@@ -16,7 +16,8 @@
       "tipo": "gancho",
       "fala": "Three hearts, and one quits mid-swim.",
       "texto": "3 HEARTS?!",
-      "destaque": "3"
+      "destaque": "3",
+      "icone": "🐙"
     },
     {
       "tipo": "revelacao",
@@ -32,7 +33,8 @@
       "numero": {
         "valor": 2,
         "unidade": "gill hearts"
-      }
+      },
+      "icone": "🐙"
     },
     {
       "tipo": "passos",
@@ -49,7 +51,8 @@
       "tipo": "mascote",
       "fala": "And the blood is blue.",
       "texto": "Wait... BLUE blood?",
-      "destaque": ""
+      "destaque": "",
+      "icone": "🐙"
     },
     {
       "tipo": "lista",
@@ -65,7 +68,8 @@
       "tipo": "revelacao",
       "fala": "Here's the weird part: when it swims, the big heart stops.",
       "texto": "It STOPS",
-      "destaque": "STOPS"
+      "destaque": "STOPS",
+      "icone": "🐙"
     },
     {
       "tipo": "comparacao",
@@ -85,7 +89,8 @@
       "tipo": "final",
       "fala": "It has three hearts, and still, when it swims, one of its hearts",
       "texto": "still tired",
-      "destaque": "tired"
+      "destaque": "tired",
+      "icone": "🐙"
     }
   ]
 }

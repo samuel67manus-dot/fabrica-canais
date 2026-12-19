@@ -203,8 +203,32 @@ const CenaGancho: React.FC<{ c: Cena; canal: Canal }> = ({ c, canal }) => {
   );
 };
 
-const formatar = (v: number, casas = 0) =>
-  v.toLocaleString("en-US", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+const formatar = (v: number, casas = 0, ano = false) =>
+  ano ? String(Math.round(v)) : v.toLocaleString("en-US", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+
+// 19/12: o juiz viu "1,893" para o ano 1893 (lê-se "um vírgula oito"). Ano: sem separador e contando só o fim.
+const ehAno = (n: { valor: number; unidade?: string; casas?: number }) =>
+  !n.casas && Number.isInteger(n.valor) && n.valor >= 1000 && n.valor <= 2100 &&
+  (!n.unidade || /^(ano|anos|year|years|ad|a\.?c\.?|d\.?c\.?)$/i.test(n.unidade.trim()));
+
+// Objeto da cena: emoji grande que entra, balança e respira. No gancho já aparece no quadro 0.
+const Icone: React.FC<{ icone?: string; imediato?: boolean; tamanho?: number }> = ({ icone, imediato = false, tamanho = 230 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (!icone) return null;
+  const s = imediato ? 1 : spring({ frame, fps, config: { damping: 8, stiffness: 160 } });
+  const bob = Math.sin(frame / 7) * 14;
+  const gira = Math.sin(frame / 11) * 8;
+  return (
+    <div style={{ position: "absolute", top: 150, left: 0, right: 0, display: "flex", justifyContent: "center", pointerEvents: "none" }}>
+      <div style={{ fontSize: tamanho, lineHeight: 1, transform: `translateY(${bob + (1 - s) * -260}px) rotate(${gira}deg) scale(${0.4 + 0.6 * s})`,
+        filter: "drop-shadow(0 16px 0 rgba(0,0,0,0.35))",
+        fontFamily: "'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif" }}>
+        {icone}
+      </div>
+    </div>
+  );
+};
 
 const CenaNumero: React.FC<{ c: Cena; canal: Canal }> = ({ c, canal }) => {
   const frame = useCurrentFrame();
@@ -214,7 +238,8 @@ const CenaNumero: React.FC<{ c: Cena; canal: Canal }> = ({ c, canal }) => {
     ...clamp,
     easing: Easing.out(Easing.cubic),
   });
-  const valor = n.valor * prog;
+  const ano = ehAno(n);
+  const valor = ano ? n.valor - 60 * (1 - prog) : n.valor * prog;
   const s = pulso(frame, fps);
   const R = 300;
   const circ = 2 * Math.PI * R;
@@ -240,13 +265,13 @@ const CenaNumero: React.FC<{ c: Cena; canal: Canal }> = ({ c, canal }) => {
             style={{
               fontFamily: FONTE,
               fontWeight: 900,
-              fontSize: String(formatar(n.valor, n.casas)).length > 6 ? 120 : 170,
+              fontSize: String(formatar(n.valor, n.casas, ano)).length > 6 ? 120 : 170,
               color: canal.paleta.texto,
               WebkitTextStroke: "7px #111",
               paintOrder: "stroke fill",
             }}
           >
-            {(n.prefixo || "") + formatar(valor, n.casas)}
+            {(n.prefixo || "") + formatar(valor, n.casas, ano)}
           </div>
           {n.unidade ? (
             <div style={{ fontFamily: FONTE, fontWeight: 800, fontSize: 64, color: canal.paleta.acento, WebkitTextStroke: "4px #111", paintOrder: "stroke fill", textTransform: "uppercase" }}>
@@ -390,7 +415,7 @@ const CenaRevelacao: React.FC<{ c: Cena; canal: Canal }> = ({ c, canal }) => {
   ));
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-      <svg width={width} height={1920} style={{ position: "absolute", opacity: s }}>
+      <svg width={width} height={1920} style={{ position: "absolute", top: "50%", marginTop: -960, opacity: s }}>
         {raios}
       </svg>
       {frame < virada ? (
@@ -540,7 +565,11 @@ const Corpo: React.FC<Props> = ({ canal, cenas, palavras }) => {
         return (
           <Sequence key={i} from={de} durationInFrames={Math.max(1, ate - de)}>
             <Camera idx={i} batida={(canal.visual?.batida_s ?? 2.5) * fps}>
-              <C c={c} canal={canal} />
+              {/* o conteúdo fica entre o objeto (topo) e a legenda (base), sem um cobrir o outro */}
+              <div style={{ position: "absolute", left: 0, right: 0, top: c.icone ? 380 : 120, bottom: 500 }}>
+                <C c={c} canal={canal} />
+              </div>
+              <Icone icone={c.icone} imediato={i === 0} tamanho={i === 0 ? 260 : 220} />
             </Camera>
           </Sequence>
         );

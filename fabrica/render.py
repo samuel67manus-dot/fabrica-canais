@@ -13,7 +13,7 @@ PASTA_RENDER = RAIZ / "render"
 
 
 def montar_props(canal: dict, cenas: list[dict], palavras: list[dict], audio_nome: str, duracao: float) -> dict:
-    campos = ("tipo", "texto", "destaque", "numero", "a", "b", "itens", "inicio", "duracao")
+    campos = ("tipo", "texto", "destaque", "numero", "a", "b", "itens", "icone", "inicio", "duracao")
     return {
         "canal": {
             "nome": canal["nome"],

@@ -7,6 +7,7 @@ export type Cena = {
   a?: { rotulo: string; valor: number };
   b?: { rotulo: string; valor: number };
   itens?: string[];
+  icone?: string; // emoji do objeto/animal da cena (19/12: o juiz viu vídeo inteiro sem o objeto na tela)
   inicio: number;
   duracao: number;
 };
