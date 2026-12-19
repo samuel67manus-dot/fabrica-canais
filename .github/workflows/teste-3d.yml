@@ -20,24 +20,36 @@ jobs:
       - run: nproc && free -g | head -2
       - run: npm ci
       - run: npx remotion browser ensure
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg xvfb mesa-utils libgl1-mesa-dri > /dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg xvfb mesa-utils libgl1-mesa-dri libegl1 libgles2 mesa-vulkan-drivers > /dev/null
+      - run: npx remotion browser ensure --chrome-mode=chrome-for-testing
       - name: Medir
         shell: bash {0}
         run: |
+          export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
+          mkdir -p /tmp/fotos
           medir() { # nome, argumentos extras do remotion
             nome=$1; shift
+            echo "== $nome: $(npx remotion gpu "$@" 2>&1 | grep -iE "GL_RENDERER|GL_VENDOR|Canvas:|WebGL:" | tr '\n' ' ' | cut -c1-300)"
             for n in 0 59; do
               t0=$(date +%s.%N)
-              timeout 900 npx remotion render src/index.ts ReefShort /tmp/$nome-$n.mp4 --muted --frames=300-$((300+n)) --log=error "$@" > /tmp/$nome-$n.log 2>&1; rc=$?
+              timeout 1200 npx remotion render src/index.ts ReefShort /tmp/$nome-$n.mp4 --muted --frames=300-$((300+n)) --log=error "$@" > /tmp/$nome-$n.log 2>&1; rc=$?
               t1=$(date +%s.%N)
               echo "$nome quadros=$((n+1)) rc=$rc seg=$(echo "$t1 - $t0" | bc)"
-              [ $rc != 0 ] && tail -c 600 /tmp/$nome-$n.log
+              [ $rc != 0 ] && tail -c 400 /tmp/$nome-$n.log && return
             done
-            [ -f /tmp/$nome-59.mp4 ] && ffmpeg -v error -i /tmp/$nome-59.mp4 -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null - | awk -F= '/YAVG/{n++;s+=$2} END{print "'$nome' quadros lidos",n,"brilho medio",(n?s/n:0)}'
+            ffmpeg -v error -i /tmp/$nome-59.mp4 -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null - | awk -F= '/YAVG/{n++;s+=$2} END{print "'$nome' quadros lidos",n,"brilho medio",(n?s/n:0)}'
+            ffmpeg -v error -y -i /tmp/$nome-59.mp4 -vf "select=eq(n\,30),scale=540:-1" -frames:v 1 /tmp/fotos/$nome.jpg
           }
-          medir swangle-c4 --gl=swangle --concurrency=4
-          medir swiftshader-c4 --gl=swiftshader --concurrency=4
-          medir egl-c4 --gl=egl --concurrency=4
-          medir angle-egl-c4 --gl=angle-egl --concurrency=4
-          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a bash -c "$(declare -f medir); medir angle-llvmpipe-c4 --gl=angle --concurrency=4" || true
+          CFT="--chrome-mode=chrome-for-testing"
+          medir swangle --gl=swangle
+          medir cft-angle-egl $CFT --gl=angle-egl
+          medir cft-egl $CFT --gl=egl
+          medir cft-vulkan $CFT --gl=vulkan
+          xvfb-run -a bash -c "$(declare -f medir); medir cft-xvfb-angle $CFT --gl=angle; medir cft-xvfb-egl $CFT --gl=egl; medir cft-xvfb-angle-c4 $CFT --gl=angle --concurrency=4"
           exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fotos
+          path: /tmp/fotos
+          retention-days: 3
