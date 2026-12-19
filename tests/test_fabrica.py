@@ -565,7 +565,7 @@ def test_versao_completa_so_pelo_tiktok():
 def test_produzir_dia_faz_completa_so_com_tiktok_grande(monkeypatch):
     from fabrica import __main__ as m
     chamadas = []
-    monkeypatch.setattr(m, "produzir", lambda s, d, rascunho=False, versao="curta": chamadas.append(versao) or {})
+    monkeypatch.setattr(m, "produzir", lambda s, d, rascunho=False, versao="curta", pauta_forcada=None: chamadas.append(versao) or {})
     monkeypatch.setattr(analise, "carregar", lambda s: {"plataformas": {"youtube": {"seguidores": 20_000}, "tiktok": {"seguidores": 900}}})
     m.produzir_dia("tiny-big-facts", date(2026, 12, 25))
     assert chamadas == ["curta"]
@@ -598,3 +598,21 @@ def test_tiktok_publica_a_completa_e_youtube_a_curta(monkeypatch, tmp_path):
     m.publicar("tiny-big-facts", date(2026, 12, 25), "youtube", real=False)
     ensaios = [v for v in vistos if v.startswith("[ensaio]")]
     assert '"completa"' in ensaios[0] and '"curta"' in ensaios[1]
+
+
+def test_lote_le_itens_e_recusa_canal_errado():
+    from fabrica import __main__ as m
+    itens = m.ler_lote("tiny-big-facts@2026-12-20=Archerfish spit | corte-das-coisas@2026-12-26=Como o zíper funciona")
+    assert itens[0] == ("tiny-big-facts", date(2026, 12, 20), "Archerfish spit") and itens[1][0] == "corte-das-coisas"
+    with pytest.raises(config.ErroFabrica):
+        m.ler_lote("canal-x@2026-12-20=algo")
+    with pytest.raises(config.ErroFabrica):
+        m.ler_lote("tiny-big-facts=sem data")
+
+
+def test_pauta_do_lote_passa_por_cima_da_central(monkeypatch, tmp_path, rot):
+    from fabrica import central
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [8.5])
+    monkeypatch.setattr(central, "roteiro_pronto", lambda s, d: {"pauta": "outra", "roteiro": {}})
+    res = m.produzir("tiny-big-facts", date(2026, 12, 20), pauta_forcada="Archerfish spit")
+    assert res["pauta"] == "Archerfish spit" and res["roteiro_por"] == "claude-code"
