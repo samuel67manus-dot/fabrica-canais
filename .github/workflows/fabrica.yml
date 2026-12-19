@@ -79,6 +79,12 @@ jobs:
           case "$D" in amanha) D=$(date -d tomorrow +%F);; hoje) D=$(date +%F);; esac
           [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "data inválida"; exit 1; }
           echo "dia=$D" >> "$GITHUB_OUTPUT"
+      - name: Vídeos já feitos para este dia (artefato de rodada anterior)
+        # se outra rodada (ex.: comando lote) já fez o vídeo, a fábrica usa e não refaz
+        env: { GH_TOKEN: "${{ github.token }}", DIA: "${{ steps.data.outputs.dia }}" }
+        run: |
+          ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=videos-$DIA&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id // empty' || true)
+          if [ -n "$ID" ]; then gh run download "$ID" -n "videos-$DIA" --dir saida || echo "não baixei o artefato"; else echo "sem artefato anterior para $DIA"; fi
       - name: Rodar a fábrica
         # entradas passam por variáveis de ambiente, nunca coladas no script (evita injeção de comando)
         env:
@@ -107,7 +113,10 @@ jobs:
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
           git add estado pautas
-          git diff --cached --quiet || (git commit -m "estado: ${{ github.run_id }}" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "estado: ${{ github.run_id }}"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
+          exit 1
 
   tiktok:
     if: vars.FABRICA_LIGADA == 'sim' && github.event.schedule == '45 21 * * *'
@@ -132,4 +141,7 @@ jobs:
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
           git add estado
-          git diff --cached --quiet || (git commit -m "estado tiktok: ${{ github.run_id }}" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "estado tiktok: ${{ github.run_id }}"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
+          exit 1
