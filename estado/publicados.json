@@ -49,6 +49,34 @@
       "status": "pronto",
       "titulo": "Why an octopus needs THREE hearts"
     },
+    "2026-12-18": {
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "mascote",
+        "lista",
+        "numero",
+        "revelacao",
+        "passos",
+        "lista",
+        "final"
+      ],
+      "duracao": 38.215,
+      "estrutura": "Contagem: 3 coisas sobre o tema, da menos à mais chocante; a última é a virada",
+      "juiz_problemas": [
+        "0 s (q00): o gancho funciona. 'ONE PUNCH, TWO HITS' já aparece inteiro e legível, com o camarão na tela. Mas o anel dourado ainda passa por trás de 'PUNCH,' e 'TWO', o mesmo defeito apontado no vídeo anterior.",
+        "0-3 s, fala: 'This shrimp punches twice with one swing' já é o fato, mas está em 3ª pessoa. O estilo do canal e a tendência pedem 2ª pessoa, e não há 'you' em nenhum ponto do roteiro.",
+        "0 s × título: o título promete 'water boils', mas o gancho fala de 'two hits'. A promessa do título só aparece aos 15,4 s, e quem veio pelo título espera 15 s."
+      ],
+      "nota": 8.5,
+      "nota_juiz": 6.5,
+      "pauta": "The mantis shrimp punches as fast as a bullet and makes the water around its claw boil",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "A shrimp punch so fast the water boils",
+      "voltas": 7
+    },
     "2026-12-20": {
       "cenas_tipos": [
         "gancho",
