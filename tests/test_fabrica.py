@@ -649,3 +649,13 @@ def test_icone_obrigatorio_no_gancho_e_so_emoji(canal, rot):
     from fabrica.render import montar_props
     cenas = [{**c.model_dump(), "inicio": 0.0, "duracao": 1.0} for c in rot.cenas]
     assert montar_props(canal, cenas, [], "a.wav", 30.0)["cenas"][0]["icone"] == "🐙"
+
+
+def test_ritmo_da_voz_medido_muda_o_orcamento(monkeypatch, tmp_path):
+    monkeypatch.setattr(estado, "ESTADO", tmp_path, raising=False)
+    clean = config.carregar_canal("clean-gateway")
+    base = roteiro.orcamento(clean)["max"]
+    assert estado.ritmo_voz("clean-gateway") is None
+    assert estado.guardar_ritmo_voz("clean-gateway", 2.1) == 2.1
+    assert estado.guardar_ritmo_voz("clean-gateway", 2.3) == 2.2
+    assert roteiro.orcamento({**clean, "pps_medido": 2.2})["max"] < base
