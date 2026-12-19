@@ -120,10 +120,12 @@ def medir() -> dict:
     out = {"experimento": exp.get("nome"), "inicio": inicio, "canais": {}, "em": datetime.now(timezone.utc).isoformat(timespec="minutes")}
     for slug, base in exp.get("base", {}).items():
         aceitos = ids_do_experimento(slug, exp)
-        vids = [v for v in novos(slug, inicio) if v["id"] in aceitos]
+        todos = novos(slug, inicio)
+        vids = [v for v in todos if v["id"] in aceitos]
         antes = median(base["antes_16_12"]["views_40h"])
         queda = median(base["queda_16_12"]["views_40h"])
-        item = {"n": len(vids), "base_antes": antes, "base_queda": queda, "videos": vids}
+        item = {"n": len(vids), "fora_do_experimento": len(todos) - len(vids), "base_antes": antes,
+                "base_queda": queda, "videos": vids}
         if vids:
             m = median(v["views"] for v in vids)
             pcts = [v["pct"] for v in vids if isinstance(v.get("pct"), (int, float))]
@@ -145,7 +147,9 @@ def medir() -> dict:
                                     "melhorou, ainda abaixo de antes da queda" if ok_queda else "não melhorou")
                 item["acao"] = ACOES[item["veredito"]]
         else:
-            item["veredito"] = "sem Short novo com 30-60 h de vida ainda"
+            item["veredito"] = ("sem Short das regras novas com 30-60 h de vida ainda"
+                                + (f" ({item['fora_do_experimento']} de outro formato ficaram de fora)"
+                                   if item["fora_do_experimento"] else ""))
         out["canais"][slug] = item
     (ESTADO / "medicao.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     return out

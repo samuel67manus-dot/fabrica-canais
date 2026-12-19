@@ -527,3 +527,25 @@ def test_foto_usa_hora_da_coleta(tmp_path, monkeypatch):
     assert medir.guardar_fotos(r) == 0   # a mesma coleta não entra duas vezes
     f = medir._fotos("tiny-big-facts")[0]
     assert f["em"].startswith("2026-12-22T12:05")
+
+
+def test_excluir_ids_tira_do_experimento(monkeypatch):
+    from fabrica import medir
+    monkeypatch.setattr(estado, "ler", lambda: {"tiny-big-facts": {"d1": {"estrutura": "x", "youtube": {"id": "a"}},
+                                                                   "d2": {"estrutura": "x", "youtube": {"id": "b"}}}})
+    exp = {"incluir_ids": {"tiny-big-facts": ["pc1"]}, "excluir_ids": {"tiny-big-facts": ["b"]}}
+    assert medir.ids_do_experimento("tiny-big-facts", exp) == {"a", "pc1"}
+
+
+def test_sem_roteiro_no_meio_fica_com_a_melhor_volta(monkeypatch, tmp_path, rot):
+    from fabrica import __main__ as m
+    _ciclo_falso(monkeypatch, tmp_path, rot, [6.0])
+    chamadas = {"n": 0}
+
+    def gerar(c, p, ctx, fb, pr):
+        chamadas["n"] += 1
+        if chamadas["n"] > 1:
+            raise config.ErroFabrica("cota acabou")
+        return rot, "claude-code"
+    monkeypatch.setattr(m.roteiro, "gerar_roteiro", gerar)
+    assert m.produzir("tiny-big-facts", date(2026, 12, 25))["status"] == "pronto"

@@ -71,7 +71,8 @@ def titulos_recentes(slug: str, antes_de: str | None = None) -> list[str]:
                   if r.get("titulo") and r.get("status") in FEITOS and (antes_de is None or d < antes_de)]
     yt = (carregar(slug).get("plataformas") or {}).get("youtube") or {}
     vistos, out = set(), []
-    for t in da_fabrica + list(yt.get("recentes") or []):
+    proprio = titulo_limpo(regs.get(antes_de, {}).get("titulo", "")).lower() if antes_de else ""
+    for t in da_fabrica + [x for x in (yt.get("recentes") or []) if titulo_limpo(x).lower() != proprio]:
         limpo = titulo_limpo(t)
         if limpo and limpo.lower() not in vistos:
             vistos.add(limpo.lower())

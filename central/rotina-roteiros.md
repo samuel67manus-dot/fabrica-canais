@@ -49,7 +49,7 @@ sai nos primeiros segundos. Por isso:
 1) GANCHO NO PRIMEIRO SEGUNDO: a primeira palavra falada já é o fato ou a pergunta. Proibido abrir com
    "Did you know", "Have you ever", "Today", "In this video", "Você sabia", "Hoje", "Neste vídeo",
    "Já parou pra pensar". O 'texto' do gancho tem que funcionar sem som (muita gente vê mudo): a contradição
-   ou o número escrito, até 5 palavras e 28 letras (números contam como palavra).
+   ou o número escrito, até 5 palavras e 28 caracteres contando espaços (números contam como palavra).
 2) CURTO: cumpra a duração alvo. Corte apresentação, repetição e explicação dupla. Entregue a resposta
    até 80% do vídeo e saia logo depois.
 3) LOOP: a última frase do final termina de um jeito que emenda na primeira frase do gancho, como se o
