@@ -26,7 +26,7 @@ def test_todos_os_canais_carregam():
     for slug in config.todos_canais():
         c = config.carregar_canal(slug)
         assert c["youtube"]["channel_id"].startswith("UC")
-        assert c["publicar"] is False  # nada liga sozinho
+        assert isinstance(c["publicar"], bool)  # 19/12: ele ligou os 3 canais (publicar: true)
 
 
 def test_roteiro_exemplo_passa(canal, rot):
@@ -616,3 +616,13 @@ def test_pauta_do_lote_passa_por_cima_da_central(monkeypatch, tmp_path, rot):
     monkeypatch.setattr(central, "roteiro_pronto", lambda s, d: {"pauta": "outra", "roteiro": {}})
     res = m.produzir("tiny-big-facts", date(2026, 12, 20), pauta_forcada="Archerfish spit")
     assert res["pauta"] == "Archerfish spit" and res["roteiro_por"] == "claude-code"
+
+
+def test_video_de_rodada_anterior_recupera_estado_sem_refazer(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [8.5])
+    pasta = tmp_path / "tiny-big-facts" / "2026-12-20"
+    pasta.mkdir(parents=True)
+    (pasta / "video.mp4").write_bytes(b"v")
+    (pasta / "meta.json").write_text(json.dumps({"pauta": "Archerfish", "titulo": "T", "duracao": 35.0, "cenas": [{"tipo": "gancho"}]}))
+    res = m.produzir("tiny-big-facts", date(2026, 12, 20), pauta_forcada="Archerfish")
+    assert res["status"] == "pronto" and res["recuperado_do_artefato"] and fbs == []

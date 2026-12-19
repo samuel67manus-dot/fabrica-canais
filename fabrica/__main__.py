@@ -97,6 +97,18 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     if reg.get("status") in ("pronto", "aguardando_aprovacao", "aprovado") and video.exists() and not rascunho:
         log(f"[produzir] {slug} {dia} {versao}: já pronto, pulando")
         return reg
+    if not rascunho and not reg.get("status") and video.exists() and (pasta / "meta.json").exists():
+        # vídeo de uma rodada anterior (baixado do artefato) cujo estado não chegou ao repositório
+        meta = json.loads((pasta / "meta.json").read_text(encoding="utf-8"))
+        if not pauta_forcada or meta.get("pauta") == pauta_forcada:
+            campos = dict(pauta=meta.get("pauta"), status="pronto", titulo=meta.get("titulo"),
+                          nota=meta.get("nota_retencao"), nota_juiz=meta.get("nota_juiz"), duracao=meta.get("duracao"),
+                          roteiro_por=meta.get("roteiro_por"), estrutura=meta.get("estrutura"),
+                          cenas_tipos=[c.get("tipo") for c in meta.get("cenas", [])], recuperado_do_artefato=True)
+            log(f"[produzir] {slug} {dia} {versao}: vídeo pronto de rodada anterior, estado recuperado do meta.json")
+            if completa:
+                return estado.atualizar(slug, dia.isoformat(), completa=campos)["completa"]
+            return estado.atualizar(slug, dia.isoformat(), **campos)
     pronto = None
     if pauta_forcada:
         log(f"[produzir] {slug} {dia}: pauta pedida no lote, sem roteiro da central")
