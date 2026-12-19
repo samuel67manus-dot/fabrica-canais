@@ -1,0 +1,31 @@
+{
+  "experimento": "engajamento-19-12",
+  "inicio": "2026-12-20",
+  "canais": {
+    "tiny-big-facts": {
+      "n": 0,
+      "fora_do_experimento": 0,
+      "base_antes": 502,
+      "base_queda": 4.0,
+      "videos": [],
+      "veredito": "sem Short das regras novas com 30-60 h de vida ainda"
+    },
+    "corte-das-coisas": {
+      "n": 0,
+      "fora_do_experimento": 0,
+      "base_antes": 229.0,
+      "base_queda": 65.0,
+      "videos": [],
+      "veredito": "sem Short das regras novas com 30-60 h de vida ainda"
+    },
+    "clean-gateway": {
+      "n": 0,
+      "fora_do_experimento": 0,
+      "base_antes": 122,
+      "base_queda": 19.5,
+      "videos": [],
+      "veredito": "sem Short das regras novas com 30-60 h de vida ainda"
+    }
+  },
+  "em": "2026-12-19T16:48+00:00"
+}
