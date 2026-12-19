@@ -472,6 +472,10 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
         for p in proibido:
             if p in baixo:
                 erros.append(f"cena {i}: termo proibido '{p}'")
+    if n and canal.get("gancho_segunda_pessoa"):
+        abertura = " ".join(c.fala for c in rot.cenas[:2]).lower()
+        if not re.search(r"\b(you|your|you're|você|voce|seu|sua|te)\b", abertura):
+            erros.append("gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena")
     com_icone = [c for c in rot.cenas if c.icone.strip()]
     if n and not rot.cenas[0].icone.strip():
         erros.append("gancho sem 'icone': ponha 1 emoji do objeto/animal (aparece no quadro 0)")

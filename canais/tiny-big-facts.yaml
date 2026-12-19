@@ -25,6 +25,7 @@ visual:                 # identidade própria do canal no render (não reaprovei
   legenda: contorno
   barra_progresso: false
   batida_s: 2.5           # ritmo da câmera, diferente em cada canal
+gancho_segunda_pessoa: true   # 19/12: o juiz cobrou 2ª pessoa em todos os vídeos do canal
 mascote: true
 paleta: {fundo1: "#1b1464", fundo2: "#6a1b9a", acento: "#ffd23f", acento2: "#3bceac", texto: "#ffffff"}
 rodape: "Synthetic voice. Animation made in code."

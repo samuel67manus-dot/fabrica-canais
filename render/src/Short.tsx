@@ -191,11 +191,13 @@ const CenaGancho: React.FC<{ c: Cena; canal: Canal }> = ({ c, canal }) => {
   const tremor = frame < 12 ? (ruido(frame, 2) - 0.5) * 24 : 0;
   // 19/12: antes o quadro 0 era um clarão branco com o texto 3x maior e invisível. Agora o gancho já
   // aparece inteiro no quadro 0 e só "assenta" (de 1,18x para 1x), com um anel de cor batendo atrás.
-  const anel = interpolate(frame, [0, 18], [0.6, 1.6], clamp);
+  // 19/12: o juiz viu o anel passando atrás das letras no quadro 0 em 3 vídeos. Ele agora nasce fora do texto
+  // (1.035 px, maior que o bloco de letras) e só cresce para fora.
+  const anel = interpolate(frame, [0, 18], [1.15, 1.9], clamp);
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
       <div style={{ position: "absolute", width: 900, height: 900, borderRadius: 999, border: `28px solid ${canal.paleta.acento}`,
-        opacity: interpolate(frame, [0, 18], [0.55, 0], clamp), transform: `scale(${anel})` }} />
+        opacity: interpolate(frame, [0, 18], [0.45, 0], clamp), transform: `scale(${anel})` }} />
       <div style={{ transform: `scale(${1.18 - s * 0.18}) translate(${tremor}px, ${tremor / 2}px)` }}>
         <TextoGrande texto={c.texto} destaque={c.destaque} canal={canal} tamanho={170} imediato />
       </div>

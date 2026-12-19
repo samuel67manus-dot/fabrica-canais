@@ -768,3 +768,12 @@ def test_medir_ab_decide_pela_regra(tmp_path, monkeypatch):
     assert ab["bracos"]["A"]["n"] == 6 and ab["bracos"]["B"]["n"] == 6
     assert ab["veredito"].startswith("B ganha")
     assert "B ganha" in medir.linha_ab()
+
+
+def test_gancho_em_segunda_pessoa_quando_o_canal_pede(canal, rot):
+    terceira = rot.model_copy(deep=True)
+    terceira.cenas[0].fala = "This octopus has three hearts."
+    terceira.cenas[1].fala = "One stops when it swims."
+    erros = roteiro.validar_roteiro(terceira, {**canal, "gancho_segunda_pessoa": True})
+    assert any("3ª pessoa" in e for e in erros)
+    assert not any("3ª pessoa" in e for e in roteiro.validar_roteiro(terceira, {**canal, "gancho_segunda_pessoa": False}))
