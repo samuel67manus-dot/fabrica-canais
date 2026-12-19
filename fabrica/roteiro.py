@@ -10,6 +10,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field, ValidationError
 
+from . import skills
 from .config import RAIZ, ErroFabrica
 
 MODELO = os.environ.get("FABRICA_MODELO", "claude-opus-5-5")
@@ -64,11 +65,18 @@ Cada cena vira uma animação de um tipo fixo:
 Regras: 10 a 16 cenas; primeira = gancho; última = final; troque de cena a cada 3 a 6 segundos;
 'texto' com no máximo 7 palavras e diferente da fala (é o resumo visual); nada de pedir inscrição
 na fala; só fatos verdadeiros e confirmados, com as URLs das fontes em 'fontes';
-título no idioma do canal. Escreva tudo no idioma do canal."""
+título no idioma do canal. Escreva tudo no idioma do canal.
+Fórmula (claude-animated-shorts, medida em Shorts virais): 1) gancho com um fato absurdo;
+2) escalada: cada cena piora ou aumenta a situação, sem entregar a resposta cedo;
+3) virada com "You see," (em português: "Sabe por quê?") e uma comparação com algo do dia a dia;
+4) final irônico que volta ao gancho, para o vídeo dar vontade de rever. Nada de fim morto
+("e é isso", "agora você sabe"). Fala com cara de gente: sem "não é X, é Y" por enfeite, sem trios
+forçados, sem frase de efeito no fim de cada cena (regras da skill humanizer)."""
 
 
 def _chave_cache(canal: dict, pauta: str, feedback: str) -> str:
-    base = json.dumps([MODELO, canal["slug"], pauta, feedback, INSTRUCOES], ensure_ascii=False)
+    base = json.dumps([MODELO, canal["slug"], pauta, feedback, INSTRUCOES, skills.carregar(canal, "roteiro").texto],
+                      ensure_ascii=False)
     return hashlib.sha256(base.encode()).hexdigest()[:16]
 
 
@@ -86,6 +94,12 @@ def _pedido(canal: dict, pauta: str, contexto_analise: str, feedback: str) -> st
     return pedido
 
 
+def _sistema(canal: dict) -> str:
+    """Instruções fixas + o texto das skills de roteiro do canal (carregadas de fato, não só citadas)."""
+    pac = skills.carregar(canal, "roteiro")
+    return INSTRUCOES + ("\n\n" + pac.texto if pac.texto else "")
+
+
 def _via_claude_code(canal: dict, pedido: str) -> Roteiro:
     """Claude Code em modo headless, pago com os créditos do plano Claude (CLAUDE_CODE_OAUTH_TOKEN,
     gerado com `claude setup-token`). Divide o limite de uso com as sessões do Claude Code do PC."""
@@ -98,7 +112,7 @@ def _via_claude_code(canal: dict, pedido: str) -> Roteiro:
         "claude", "-p", pedido + "\nPesquise para confirmar cada fato e devolva o roteiro no esquema pedido.",
         "--output-format", "json",
         "--json-schema", json.dumps(Roteiro.model_json_schema(), ensure_ascii=False),
-        "--append-system-prompt", INSTRUCOES,
+        "--append-system-prompt", _sistema(canal),
         "--model", os.environ.get("FABRICA_MODELO_CC", "opus"),
         "--max-turns", "12",
         "--tools", ferramentas,
@@ -136,7 +150,7 @@ def _via_api(canal: dict, pedido: str) -> Roteiro:
     import anthropic
 
     client = anthropic.Anthropic()
-    sistema = [{"type": "text", "text": INSTRUCOES, "cache_control": {"type": "ephemeral"}}]
+    sistema = [{"type": "text", "text": _sistema(canal), "cache_control": {"type": "ephemeral"}}]
     ferramentas = []
     if canal.get("checar_fatos"):
         ferramentas.append({"type": "web_search_20260318", "name": "web_search", "max_uses": 4})

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .voz import ffprobe_json
 
+CONGELADO_MAX = 2.5   # segundos de imagem quase igual antes de reprovar (o fundo vivo se mexe sempre)
 DURACAO_MINIMA = 61.0  # segundos: o TikTok (Creator Rewards) só paga vídeos com mais de 1 minuto
 
 GATILHOS = re.compile(
@@ -36,12 +37,17 @@ def checar_video(video: Path, duracao_esperada: float, alvo: list[int]) -> list[
         erros.append(f"duração {dur:.0f} s fora do alvo {alvo[0]}-{alvo[1]} s")
     # tela preta parada (erro de render) e silêncio longo (erro de voz)
     r = subprocess.run(
-        ["ffmpeg", "-v", "info", "-i", str(video), "-vf", "blackdetect=d=0.7:pix_th=0.06",
+        ["ffmpeg", "-v", "info", "-i", str(video), "-vf",
+         f"blackdetect=d=0.7:pix_th=0.06,freezedetect=n=0.001:d={CONGELADO_MAX}",
          "-af", "silencedetect=n=-45dB:d=1.6", "-f", "null", "-"],
         capture_output=True, text=True,
     )
     if "black_start" in r.stderr:
         erros.append("trecho de tela preta")
+    # QA da claude-animated-shorts: a câmera nunca fica parada; imagem igual por mais de 2,5 s reprova
+    congelados = re.findall(r"freeze_duration: ([\d.]+)", r.stderr)
+    if congelados:
+        erros.append(f"imagem parada por {max(float(x) for x in congelados):.1f} s (máx. {CONGELADO_MAX} s)")
     silencios = re.findall(r"silence_duration: ([\d.]+)", r.stderr)
     if any(float(s) > 1.6 for s in silencios[:-1] if s):
         erros.append("silêncio longo no meio do vídeo")
