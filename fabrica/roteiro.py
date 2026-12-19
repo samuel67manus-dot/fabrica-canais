@@ -72,7 +72,7 @@ sai nos primeiros segundos. Por isso:
 1) GANCHO NO PRIMEIRO SEGUNDO: a primeira palavra falada já é o fato ou a pergunta. Proibido abrir com
    "Did you know", "Have you ever", "Today", "In this video", "Você sabia", "Hoje", "Neste vídeo",
    "Já parou pra pensar". O 'texto' do gancho tem que funcionar sem som (muita gente vê mudo): a contradição
-   ou o número escrito, de 2 a 5 palavras.
+   ou o número escrito, até 5 palavras e 28 letras (números contam como palavra).
 2) CURTO: cumpra a duração alvo. Corte apresentação, repetição e explicação dupla. Entregue a resposta
    até 80% do vídeo e saia logo depois.
 3) LOOP: a última frase do final termina de um jeito que emenda na primeira frase do gancho, como se o
@@ -133,8 +133,9 @@ def faixa_cenas(canal: dict) -> tuple[int, int]:
     return n_min, min(16, max(n_min + 3, round(hi / 2.6)))
 
 
-def _chave_cache(canal: dict, pauta: str, feedback: str) -> str:
-    base = json.dumps([MODELO, canal["slug"], pauta, feedback, INSTRUCOES, skills.carregar(canal, "roteiro").texto],
+def _chave_cache(canal: dict, pauta: str, feedback: str, contexto: str = "") -> str:
+    base = json.dumps([MODELO, canal["slug"], pauta, feedback, contexto, canal.get("duracao_alvo"), INSTRUCOES,
+                       skills.carregar(canal, "roteiro").texto],
                       ensure_ascii=False)
     return hashlib.sha256(base.encode()).hexdigest()[:16]
 
@@ -248,7 +249,7 @@ def gerar_roteiro(canal: dict, pauta: str, contexto_analise: str = "", feedback:
     """Devolve (roteiro, origem). `pronto` é o roteiro que a rotina já escreveu para o dia.
     Se ele foi reprovado (há feedback), a reescrita vai para o Claude Code."""
     CACHE.mkdir(parents=True, exist_ok=True)
-    arq = CACHE / f"{_chave_cache(canal, pauta, feedback)}.json"
+    arq = CACHE / f"{_chave_cache(canal, pauta, feedback, contexto_analise)}.json"
     # com feedback, nunca usa cache: duas voltas com o mesmo motivo devolveriam o mesmo roteiro reprovado
     usar_cache = not feedback
     if usar_cache and arq.exists():

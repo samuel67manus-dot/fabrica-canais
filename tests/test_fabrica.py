@@ -455,12 +455,14 @@ def test_medir_compara_com_a_base(tmp_path, monkeypatch):
     from datetime import datetime, timezone
     from fabrica import medir
     monkeypatch.setattr(medir, "ESTADO", tmp_path)
+    monkeypatch.setattr(estado, "ler", lambda: {"tiny-big-facts": {"2026-12-20": {"estrutura": "x", "youtube": {"id": "a"}}}})
     (tmp_path / "experimento.json").write_text(json.dumps({
         "nome": "t", "inicio": "2026-12-20", "metas": {"views_40h_vs_queda": 5, "views_40h_vs_antes": 1, "pct_assistido_min": 60},
         "base": {"tiny-big-facts": {"antes_16_12": {"views_40h": [500, 100]}, "queda_16_12": {"views_40h": [3, 5]}}}}))
     resumo = {"canais": [{"canal": "tiny-big-facts", "perfis": [{"plataforma": "youtube", "videos": [
         {"id": "a", "titulo": "A", "publicado": "2026-12-20T23:00:00Z", "views": 400, "pct_assistido": 72, "tipo": "short"},
         {"id": "velho", "titulo": "V", "publicado": "2026-12-15T23:00:00Z", "views": 9, "tipo": "short"},
+        {"id": "antigo-formato", "titulo": "Z", "publicado": "2026-12-20T22:00:00Z", "views": 3, "tipo": "short"},
     ]}]}]}
     medir.guardar_fotos(resumo, datetime(2026, 12, 21, 12, 5, tzinfo=timezone.utc))   # 13 h: cedo demais
     resumo["canais"][0]["perfis"][0]["videos"][0]["views"] = 450

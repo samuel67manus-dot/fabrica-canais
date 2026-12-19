@@ -47,7 +47,7 @@ ficou todo em 0. O diagnóstico e as fontes estão em `canais-dark/engajamento/`
 - Shorts curtos: 30-42 s (Tiny, Corte) e 42-55 s (Clean). O mínimo de 61 s (TikTok Creator Rewards) saiu: o
   programa pede 10 mil seguidores e os Shorts longos seguravam só 19-40 s.
 - Gancho legível no quadro 0 (antes era um clarão branco) e a primeira palavra falada já é o fato.
-- Final em loop: sem cartão de "siga"; os últimos 0,4 s (silêncio) congelam no quadro 0, então o último quadro é igual ao primeiro; o código exige uma
+- Final em loop: sem cartão de "siga"; os últimos 0,2 s (silêncio) congelam no quadro 0, então o último quadro é igual ao primeiro; o código exige uma
   palavra-chave do gancho no final.
 - Estrutura de roteiro que gira por dia (`estruturas` no yaml) e visual próprio por canal (`visual`: fundo,
   caixa alta, legenda, barra de progresso).

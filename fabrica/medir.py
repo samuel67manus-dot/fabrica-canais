@@ -100,6 +100,18 @@ ACOES = {
 }
 
 
+def ids_do_experimento(slug: str, exp: dict) -> set[str]:
+    """Só entram Shorts feitos com as regras novas: os que a fábrica agendou com `estrutura` registrada, mais os
+    de `incluir_ids` (ex.: lote do PC refeito nas regras novas), menos os de `excluir_ids`."""
+    from . import estado
+
+    ids = {(r.get("youtube") or {}).get("id") for r in estado.ler().get(slug, {}).values() if r.get("estrutura")}
+    ids |= set((exp.get("incluir_ids") or {}).get(slug, []))
+    ids -= set((exp.get("excluir_ids") or {}).get(slug, []))
+    ids.discard(None)
+    return ids
+
+
 def medir() -> dict:
     exp = _exp()
     if not exp:
@@ -107,7 +119,8 @@ def medir() -> dict:
     inicio, metas = exp["inicio"], exp.get("metas", {})
     out = {"experimento": exp.get("nome"), "inicio": inicio, "canais": {}, "em": datetime.now(timezone.utc).isoformat(timespec="minutes")}
     for slug, base in exp.get("base", {}).items():
-        vids = novos(slug, inicio)
+        aceitos = ids_do_experimento(slug, exp)
+        vids = [v for v in novos(slug, inicio) if v["id"] in aceitos]
         antes = median(base["antes_16_12"]["views_40h"])
         queda = median(base["queda_16_12"]["views_40h"])
         item = {"n": len(vids), "base_antes": antes, "base_queda": queda, "videos": vids}

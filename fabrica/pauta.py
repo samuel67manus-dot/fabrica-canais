@@ -61,14 +61,14 @@ def estrutura_do_dia(canal: dict, dia) -> str:
 FEITOS = ("pronto", "aprovado", "aguardando_aprovacao")
 
 
-def titulos_recentes(slug: str) -> list[str]:
+def titulos_recentes(slug: str, antes_de: str | None = None) -> list[str]:
     """Até 5 títulos mais novos do canal (limpos de hashtag e fonte): os da fábrica que ficaram prontos e os
     que a central viu no YouTube, sem contar o mesmo vídeo duas vezes."""
     from .analise import titulo_limpo
 
     regs = estado.ler().get(slug, {})
-    da_fabrica = [r["titulo"] for _, r in sorted(regs.items(), reverse=True)
-                  if r.get("titulo") and r.get("status") in FEITOS]
+    da_fabrica = [r["titulo"] for d, r in sorted(regs.items(), reverse=True)
+                  if r.get("titulo") and r.get("status") in FEITOS and (antes_de is None or d < antes_de)]
     yt = (carregar(slug).get("plataformas") or {}).get("youtube") or {}
     vistos, out = set(), []
     for t in da_fabrica + list(yt.get("recentes") or []):
@@ -79,11 +79,11 @@ def titulos_recentes(slug: str) -> list[str]:
     return out[:5]
 
 
-def sequencia_anterior(slug: str) -> list[str]:
+def sequencia_anterior(slug: str, antes_de: str | None = None) -> list[str]:
     """Tipos de cena, em ordem, do último vídeo pronto do canal (para não repetir o molde)."""
     regs = estado.ler().get(slug, {})
-    for _, r in sorted(regs.items(), reverse=True):
-        if r.get("cenas_tipos") and r.get("status") in FEITOS:
+    for d, r in sorted(regs.items(), reverse=True):
+        if r.get("cenas_tipos") and r.get("status") in FEITOS and (antes_de is None or d < antes_de):
             return list(r["cenas_tipos"])
     return []
 

@@ -132,5 +132,16 @@
   },
   "fonte_da_base": "D1 da central (coletas diárias 13-18/12/2026). Fase da queda: só os Shorts de 16/12, que tinham 38-43 h na coleta de 18/12; os de 17/12 tinham 14-19 h e ficam como provisórios (fora da mediana).",
   "falta_medir": "'Exibido no feed' e 'Escolheram assistir' só aparecem no Studio (a API não dá): é o que separa corte de distribuição de falha de retenção.",
-  "leitura": "Veredito indicativo: todas as mudanças entram juntas e não há grupo de controle; o alcance pode voltar sozinho. Critério principal: mediana >= a de antes da queda. A fase da queda tem 1 vídeo por canal (os de 16/12)."
+  "leitura": "Veredito indicativo: todas as mudanças entram juntas e não há grupo de controle; o alcance pode voltar sozinho. Critério principal: mediana >= a de antes da queda. A fase da queda tem 1 vídeo por canal (os de 16/12).",
+  "incluir_ids": {
+    "tiny-big-facts": [],
+    "corte-das-coisas": [],
+    "clean-gateway": []
+  },
+  "excluir_ids": {
+    "tiny-big-facts": [],
+    "corte-das-coisas": [],
+    "clean-gateway": []
+  },
+  "quais_entram": "Só Shorts agendados pela fábrica com as regras novas (campo estrutura no estado) e os ids de incluir_ids; o lote 3 do PC entra aqui só se for refeito nas regras novas."
 }

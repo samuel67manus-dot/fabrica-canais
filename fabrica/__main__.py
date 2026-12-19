@@ -106,8 +106,8 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
         except ErroFabrica as e:
             log(f"[analise] {slug}: não consegui atualizar ({e}); uso a última análise")
     contexto = analise.brief(slug)
-    recentes = pauta.titulos_recentes(slug)
-    seq_ant = pauta.sequencia_anterior(slug)
+    recentes = pauta.titulos_recentes(slug, dia.isoformat())
+    seq_ant = pauta.sequencia_anterior(slug, dia.isoformat())
     estrutura = pauta.estrutura_do_dia(canal, dia)
     extra = []
     if estrutura:
@@ -129,7 +129,15 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     melhor = None      # (nota_juiz, dados) da melhor volta que passou em todas as regras de código
     historico = []
     for volta in range(1, ITERACOES + 1):
-        rot, origem = roteiro.gerar_roteiro(canal, tema, contexto, feedback, (pronto or {}).get("roteiro"))
+        try:
+            rot, origem = roteiro.gerar_roteiro(canal, tema, contexto, feedback, (pronto or {}).get("roteiro"))
+        except ErroFabrica as e:
+            # ex.: cota do Claude Code acabou no meio das voltas. Se já há uma volta boa, fica com ela.
+            log(f"[volta {volta}] sem roteiro novo ({e})")
+            historico.append({"volta": volta, "sem_roteiro": str(e)[:200]})
+            if melhor is not None:
+                break
+            raise
         log(f"[volta {volta}/{ITERACOES}] roteiro escrito por {origem}")
         erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant)
         if erros:

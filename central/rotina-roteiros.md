@@ -12,7 +12,7 @@ da Cloudflare, sempre com parâmetros (`{"sql": "...", "params": [...]}`), nunca
 
 1. Crie a tabela se faltar:
    `CREATE TABLE IF NOT EXISTS roteiros (canal TEXT NOT NULL, dia TEXT NOT NULL, pauta TEXT NOT NULL, roteiro TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pendente', motivo TEXT, criado_em INTEGER, atualizado_em INTEGER, PRIMARY KEY (canal, dia))`
-2. Canais: tiny-big-facts (inglês, mascote sim), corte-das-coisas (português do Brasil, mascote sim),
+2. Canais: tiny-big-facts (inglês, mascote sim), corte-das-coisas (português do Brasil, mascote não, desde 19/12),
    clean-gateway (inglês, mascote não; casos reais: nunca nomeie pessoa privada que não foi condenada, número
    disputado vai como disputado).
 3. Para cada canal e para os dias de amanhã e depois de amanhã (data de São Paulo): se não existe linha,
@@ -49,7 +49,7 @@ sai nos primeiros segundos. Por isso:
 1) GANCHO NO PRIMEIRO SEGUNDO: a primeira palavra falada já é o fato ou a pergunta. Proibido abrir com
    "Did you know", "Have you ever", "Today", "In this video", "Você sabia", "Hoje", "Neste vídeo",
    "Já parou pra pensar". O 'texto' do gancho tem que funcionar sem som (muita gente vê mudo): a contradição
-   ou o número escrito, de 2 a 5 palavras.
+   ou o número escrito, até 5 palavras e 28 letras (números contam como palavra).
 2) CURTO: cumpra a duração alvo. Corte apresentação, repetição e explicação dupla. Entregue a resposta
    até 80% do vídeo e saia logo depois.
 3) LOOP: a última frase do final termina de um jeito que emenda na primeira frase do gancho, como se o
@@ -65,6 +65,7 @@ Fórmula (claude-animated-shorts, medida em Shorts virais): 1) gancho com um fat
 3) virada com uma comparação com algo do dia a dia; 4) final irônico que volta ao gancho.
 Fala com cara de gente: sem "não é X, é Y" por enfeite, sem trios forçados, sem frase de efeito no fim de
 cada cena (regras da skill humanizer).
+
 Duração da fala (mudou em 19/12/2026, os de 62-80 s seguravam só 19-40 s): tiny-big-facts e corte-das-coisas
 30 a 42 s, clean-gateway 42 a 55 s; cerca de 2,7 palavras por segundo em inglês e 2,5 em português.
 Gancho com no máximo 2 s de fala. Estrutura do dia: leia `estruturas` em canais/<canal>.yaml do repositório
