@@ -1,0 +1,41 @@
+name: link-video
+
+# Manda o mp4 de um vídeo já feito (artefato videos-<data>) para um link temporário (Worker videos-temp na
+# Cloudflare dele). Uso: teste de postagem por outra ferramenta (ex.: Taisly). Não publica nada.
+on:
+  workflow_dispatch:
+    inputs:
+      canal:
+        description: "slug do canal"
+        required: true
+      data:
+        description: "AAAA-MM-DD do vídeo"
+        required: true
+      destino:
+        description: "URL de envio de uso único (https://videos-temp.canaisdark.workers.dev/u/<token>)"
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar e enviar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANAL: ${{ github.event.inputs.canal }}
+          DIA: ${{ github.event.inputs.data }}
+          DESTINO: ${{ github.event.inputs.destino }}
+        run: |
+          [[ "$CANAL" =~ ^[a-z-]+$ && "$DIA" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "entrada inválida"; exit 1; }
+          [[ "$DESTINO" =~ ^https://videos-temp\.canaisdark\.workers\.dev/u/[A-Za-z0-9]{24,64}$ ]] || { echo "destino inválido"; exit 1; }
+          ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=videos-$DIA&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id // empty')
+          [ -n "$ID" ] || { echo "sem artefato videos-$DIA"; exit 1; }
+          gh run download "$ID" -R "${{ github.repository }}" -n "videos-$DIA" --dir saida
+          V="saida/$CANAL/$DIA/video.mp4"
+          ls -la "$V"
+          curl -sS --fail -X PUT --data-binary "@$V" -H "content-type: video/mp4" "$DESTINO"
