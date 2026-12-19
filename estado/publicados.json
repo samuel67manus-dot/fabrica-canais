@@ -1,5 +1,23 @@
 {
   "corte-das-coisas": {
+    "2026-12-20": {
+      "duracao": 31.1,
+      "estrutura": "Corte por dentro: abre o objeto no 1º segundo e mostra a peça que ninguém vê",
+      "nota": 10.0,
+      "nota_juiz": 6.5,
+      "pauta": "Por que a panela de pressão cozinha mais rápido",
+      "recuperado_do_log": "run 50517275909",
+      "roteiro_por": "claude-code",
+      "status": "pronto",
+      "titulo": "A água passa dos 100 °C na panela de pressão",
+      "youtube": {
+        "agendado_para": "2026-12-20T21:45:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "nRcTwHtbrQs",
+        "ok": true,
+        "url": "https://youtube.com/shorts/nRcTwHtbrQs"
+      }
+    },
     "2026-12-26": {
       "cenas_tipos": [
         "gancho",
@@ -56,7 +74,14 @@
       "skills_faltando": [],
       "status": "pronto",
       "titulo": "A fish that spits bugs off leaves from 3 meters away",
-      "voltas": 7
+      "voltas": 7,
+      "youtube": {
+        "agendado_para": "2026-12-20T23:04:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "aUn2x-3ybnU",
+        "ok": true,
+        "url": "https://youtube.com/shorts/aUn2x-3ybnU"
+      }
     }
   }
 }
