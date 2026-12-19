@@ -20,7 +20,8 @@ checar_fatos: true
 skills:                  # texto do SKILL.md entra no prompt da etapa; ver skills/LEIA.md
   roteiro: [cartoon-3d-short, humanizer]
   julgamento: [animation-principles]
-aprovacao_humana: true   # caso real com pessoas reais: fica parado esperando seu ok (ver README)
+aprovacao_humana: false  # pedido dele (19/12): sem espera; a proteção vira fontes_minimas + checagem de fatos
+fontes_minimas: 2        # caso real: roteiro com menos de 2 URLs de fonte volta para reescrita
 publicar: false
 youtube:
   channel_id: UC0TZV_vRfe8oTr3HsGqJtfQ

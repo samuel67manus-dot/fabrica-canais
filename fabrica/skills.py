@@ -54,8 +54,10 @@ def carregar(canal: dict, etapa: str) -> Pacote:
         texto = texto[:LIMITE_CARACTERES] + "\n[skill cortada no limite de tamanho]"
     if texto:
         pac.texto = (
-            f"Siga as skills abaixo nesta etapa ({etapa}). Elas valem mais que o seu estilo padrão; "
-            "onde uma skill pedir ferramenta, 3D ou arquivo que esta fábrica não tem (animação 2D em "
-            "Remotion com tipos de cena fixos), aproveite a regra e adapte ao que existe.\n\n" + texto
+            f"Siga as skills abaixo nesta etapa ({etapa}). Elas valem mais que o seu estilo padrão, mas as "
+            "regras desta fábrica e do canal vencem quando houver conflito: idioma do canal, duração, palavras "
+            "por segundo, número e tipos de cena, legendas na tela (a fábrica usa) e fontes. Onde uma skill "
+            "pedir ferramenta, 3D, arquivo ou etapa que esta fábrica não tem (animação 2D em Remotion com tipos "
+            "de cena fixos), aproveite a regra e adapte ao que existe.\n\n" + texto
         )
     return pac

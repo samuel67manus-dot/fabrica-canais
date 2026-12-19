@@ -260,6 +260,9 @@ def validar_roteiro(rot: Roteiro, canal: dict) -> list[str]:
         for p in proibido:
             if p in baixo:
                 erros.append(f"cena {i}: termo proibido '{p}'")
-    if canal.get("checar_fatos") and not any(f.startswith("http") for f in rot.fontes):
+    urls = {f.strip() for f in rot.fontes if f.strip().startswith("http")}
+    if canal.get("checar_fatos") and not urls:
         erros.append("sem fontes: o fato precisa de pelo menos 1 URL")
+    elif len(urls) < int(canal.get("fontes_minimas", 1)):
+        erros.append(f"só {len(urls)} fonte(s); este canal pede {canal['fontes_minimas']} URLs diferentes")
     return erros
