@@ -38,7 +38,7 @@ skills:                  # texto do SKILL.md entra no prompt da etapa; ver skill
   roteiro: [cartoon-3d-short, humanizer]
   julgamento: [cartoon-3d-short, animation-principles]
 aprovacao_humana: false
-publicar: false
+publicar: true
 youtube:
   channel_id: UCfjiXG5Dxx3G3nAA3GV1-vQ
   horario: "18:35"
