@@ -38,7 +38,7 @@ skills:                  # texto do SKILL.md entra no prompt da etapa; ver skill
   julgamento: [animation-principles]
 aprovacao_humana: false  # pedido dele (19/12): sem espera; a proteção vira fontes_minimas + checagem de fatos
 fontes_minimas: 2        # caso real: roteiro com menos de 2 URLs de fonte volta para reescrita
-publicar: false
+publicar: true
 youtube:
   channel_id: UC0TZV_vRfe8oTr3HsGqJtfQ
   horario: "13:20"
