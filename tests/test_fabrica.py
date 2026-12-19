@@ -255,10 +255,10 @@ def _ciclo_falso(monkeypatch, tmp_path, rot, notas):
     monkeypatch.setattr(central, "marcar_roteiro", lambda *a: None)
     feedbacks = []
     monkeypatch.setattr(m.roteiro, "gerar_roteiro", lambda c, p, ctx, fb, pr: (feedbacks.append(fb) or rot, "claude-code"))
-    monkeypatch.setattr(m, "nota_retencao", lambda r, c, d: (9.0, []))
-    monkeypatch.setattr(m, "narrar", lambda cenas, canal, dest: ([{**x, "inicio": i * 5.0, "duracao": 5.0} for i, x in enumerate(cenas)], [], 70.0))
+    monkeypatch.setattr(m, "nota_retencao", lambda r, c, d, alvo=None: (9.0, []))
+    monkeypatch.setattr(m, "narrar", lambda cenas, canal, dest: ([{**x, "inicio": i * 5.0, "duracao": 5.0} for i, x in enumerate(cenas)], [], 36.0))
     monkeypatch.setattr(m, "renderizar", lambda props, wav, video, rascunho=False: Path(video).write_bytes(b"v%d" % len(feedbacks)))
-    monkeypatch.setattr(m, "checar_video", lambda v, d, a: [])
+    monkeypatch.setattr(m, "checar_video", lambda v, d, a, minimo=20: [])
     monkeypatch.setattr(m, "capa", lambda v, s, d: d)
     fila = list(notas)
 
@@ -358,3 +358,127 @@ def test_quadro_congelado_reprova(tmp_path, monkeypatch):
     monkeypatch.setattr(subprocess, "run", lambda *a, **k: R())
     erros = qualidade.checar_video(tmp_path / "v.mp4", 70.0, [62, 80])
     assert any("parada" in e for e in erros)
+
+
+# ---------- 19/12: engajamento (Shorts curtos, gancho no 1º segundo, loop, variação, medição) ----------
+
+def test_regras_novas_do_roteiro(canal, rot):
+    ruim = rot.model_copy(deep=True)
+    ruim.cenas[0].fala = "Did you know octopuses have hearts?"
+    ruim.cenas[-1].fala = "Follow for more facts every day, friends."
+    ruim.titulo = "Why #octopus #facts"
+    erros = " | ".join(roteiro.validar_roteiro(ruim, canal, ["Why does Velcro stick?", "Why do cats purr?"]))
+    for trecho in ("did you know", "não volta ao gancho", "follow for", "1 hashtag", "começa com 'why'"):
+        assert trecho in erros, trecho
+
+
+def test_loop_aceita_variacao_da_palavra(canal, rot):
+    ok = rot.model_copy(deep=True)
+    ok.cenas[0].fala, ok.cenas[0].texto = "O velcro gruda sem cola.", "GRUDA SEM COLA?"
+    ok.cenas[-1].fala = "e é por isso que nada mais precisa de cola para grudar"
+    assert not any("não volta ao gancho" in e for e in roteiro.validar_roteiro(ok, canal))
+
+
+def test_roteiro_longo_reprovado(canal, rot):
+    longo = rot.model_copy(deep=True)
+    for c in longo.cenas[1:-1]:
+        c.fala = c.fala + " " + c.fala + " " + c.fala
+    assert any("fala estimada" in e for e in roteiro.validar_roteiro(longo, canal))
+
+
+def test_faixa_de_cenas_segue_a_duracao():
+    assert roteiro.faixa_cenas({"duracao_alvo": [30, 42]}) == (6, 16)
+    lo, hi = roteiro.faixa_cenas({"duracao_alvo": [42, 55]})
+    assert lo == 8 and hi <= 16
+
+
+def test_horario_varia_por_canal_e_dia():
+    from fabrica import config as cfg
+    c = cfg.carregar_canal("tiny-big-facts")
+    d1, d2 = date(2026, 12, 20), date(2026, 12, 21)
+    assert cfg.horario_canal(c, "youtube", d1) == cfg.horario_canal(c, "youtube", d1)   # determinístico
+    base = cfg.horario_publicacao(d1, c["youtube"]["horario"])
+    assert abs((cfg.horario_canal(c, "youtube", d1) - base).total_seconds()) <= c["jitter_min"] * 60
+    desvios = {cfg.jitter_minutos("tiny-big-facts", date(2026, 12, 1 + i), 12) for i in range(10)}
+    assert len(desvios) > 3
+    horas = {cfg.carregar_canal(s)["youtube"]["horario"] for s in cfg.todos_canais()}
+    assert len(horas) == len(cfg.todos_canais())   # nada de 3 canais no mesmo minuto
+
+
+def test_canais_curtos_e_com_identidade_propria():
+    from fabrica import config as cfg
+    fundos = set()
+    for s in cfg.todos_canais():
+        c = cfg.carregar_canal(s)
+        assert c["duracao_alvo"][1] <= 55
+        assert len(c.get("estruturas", [])) >= 3
+        assert c["tiktok"]["modo"] == "inbox"
+        fundos.add(c["visual"]["fundo"])
+    assert len(fundos) == len(cfg.todos_canais())
+
+
+def test_estrutura_gira_por_dia(canal):
+    from fabrica import pauta
+    a = pauta.estrutura_do_dia(canal, date(2026, 12, 20))
+    b = pauta.estrutura_do_dia(canal, date(2026, 12, 21))
+    assert a and b and a != b
+
+
+def test_tema_de_outro_canal_e_pulado(monkeypatch):
+    from fabrica import pauta
+    c = config.carregar_canal("tiny-big-facts")
+    monkeypatch.setattr(pauta, "_banco", lambda s: ["Why Velcro sticks so well", "Sharks are older than trees"])
+    monkeypatch.setattr(pauta.estado, "pautas_usadas", lambda s: {"como o velcro gruda"} if s == "corte-das-coisas" else set())
+    monkeypatch.setattr(pauta, "titulos_recentes", lambda s: [])
+    monkeypatch.setattr(pauta, "carregar", lambda s: {})
+    assert pauta.escolher(c) == "Sharks are older than trees"
+
+
+def test_tiktok_direto_nao_posta_privado(tmp_path, monkeypatch):
+    v = tmp_path / "v.mp4"
+    v.write_bytes(b"x" * 10)
+    c = {**config.carregar_canal("tiny-big-facts")}
+    c["tiktok"] = {**c["tiktok"], "modo": "direto"}
+    monkeypatch.setattr(publicar_tiktok.central, "token", lambda p, s: {"access_token": "t"})
+    monkeypatch.setattr(publicar_tiktok, "_post", lambda caminho, tok, corpo: {"privacy_level_options": ["SELF_ONLY"]})
+    with pytest.raises(config.ErroFabrica, match="não pode postar público"):
+        publicar_tiktok.enviar(c, v, {"titulo": "t"})
+
+
+def test_props_levam_visual_do_canal(canal):
+    from fabrica.render import montar_props
+    p = montar_props(canal, [], [], "a.wav", 30.0)
+    assert p["canal"]["visual"]["fundo"] == canal["visual"]["fundo"]
+
+
+def test_medir_compara_com_a_base(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from fabrica import medir
+    monkeypatch.setattr(medir, "ESTADO", tmp_path)
+    (tmp_path / "experimento.json").write_text(json.dumps({
+        "nome": "t", "inicio": "2026-12-20", "metas": {"views_40h_vs_queda": 5, "views_40h_vs_antes": 1, "pct_assistido_min": 60},
+        "base": {"tiny-big-facts": {"antes_16_12": {"views_40h": [500, 100]}, "queda_16_12": {"views_40h": [3, 5]}}}}))
+    resumo = {"canais": [{"canal": "tiny-big-facts", "perfis": [{"plataforma": "youtube", "videos": [
+        {"id": "a", "titulo": "A", "publicado": "2026-12-20T23:00:00Z", "views": 400, "pct_assistido": 72, "tipo": "short"},
+        {"id": "velho", "titulo": "V", "publicado": "2026-12-15T23:00:00Z", "views": 9, "tipo": "short"},
+    ]}]}]}
+    medir.guardar_fotos(resumo, datetime(2026, 12, 21, 12, 5, tzinfo=timezone.utc))   # 13 h: cedo demais
+    resumo["canais"][0]["perfis"][0]["videos"][0]["views"] = 450
+    medir.guardar_fotos(resumo, datetime(2026, 12, 22, 12, 5, tzinfo=timezone.utc))   # 37 h: conta
+    m = medir.medir()["canais"]["tiny-big-facts"]
+    assert m["n"] == 1 and m["mediana_views_40h"] == 450 and m["veredito"].startswith("parcial (1 de 5)")
+    assert "experimento" in medir.linha_brief("tiny-big-facts")
+
+
+def test_nao_agenda_em_rajada(monkeypatch, tmp_path):
+    from fabrica import __main__ as m
+    monkeypatch.setattr(m, "pasta_video", lambda s, d: tmp_path)
+    (tmp_path / "video.mp4").write_bytes(b"v")
+    (tmp_path / "meta.json").write_text(json.dumps({"titulo": "t", "descricao": "d"}))
+    regs = {"tiny-big-facts": {"2026-12-20": {"status": "pronto"},
+                               "2026-12-21": {"youtube": {"ok": True, "agendado_para": "2026-12-20T23:30:00Z"}}}}
+    monkeypatch.setattr(m.estado, "ler", lambda: regs)
+    monkeypatch.setattr(m.estado, "registro", lambda s, d: regs[s].get(d, {}))
+    monkeypatch.setattr(m, "pode_publicar", lambda c, r: (True, "liberado"))
+    with pytest.raises(config.ErroFabrica, match="mínimo 4 h"):
+        m.publicar("tiny-big-facts", date(2026, 12, 20), "youtube", True)

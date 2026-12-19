@@ -1,5 +1,6 @@
 """Uso:
-  python -m fabrica analisar [--arquivo resumo.json]
+  python -m fabrica analisar [--arquivo resumo.json]   # também guarda a foto diária das views e mede
+  python -m fabrica medir                              # Shorts novos x base (estado/experimento.json)
   python -m fabrica produzir --canal tiny-big-facts --data amanha [--rascunho]
   python -m fabrica publicar --canal tiny-big-facts --data amanha --plataforma youtube [--real]
   python -m fabrica aprovar  --canal clean-gateway --data 2026-12-20
@@ -15,13 +16,14 @@ import shutil
 import sys
 import traceback
 
-from . import analise, central, estado, juiz, pauta, roteiro, skills
-from .config import ErroFabrica, carregar_canal, data_alvo, horario_publicacao, pasta_video, pode_publicar, todos_canais
-from .qualidade import DURACAO_MINIMA, checar_video, nota_retencao
+from . import analise, central, estado, juiz, medir, pauta, roteiro, skills
+from .config import ErroFabrica, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
+from .qualidade import checar_video, minimo_do_canal, nota_retencao
 from .render import capa, montar_props, renderizar
 from .voz import narrar
 
 NOTA_MINIMA = 6.0  # nota de retenção calculada em código (portão barato antes do render)
+INTERVALO_MIN_H = 4  # horas mínimas entre dois Shorts do mesmo canal
 ITERACOES = max(1, min(7, int(os.environ.get("FABRICA_ITERACOES", "7"))))  # pedido dele (19/12): até 7 voltas
 
 
@@ -36,8 +38,26 @@ def cmd_analisar(args) -> int:
         from .central import resumo
 
         dados = resumo()
+    if not args.arquivo:  # foto diária das views para medir o experimento (não grava ao reler um arquivo)
+        n = medir.guardar_fotos(dados)
+        log(f"[medir] {n} foto(s) de Shorts guardada(s)" + ("" if n else " -- [aviso] nenhuma: a central mudou os campos?"))
+    _log_medicao(medir.medir())
     for slug in todos_canais():
         _analisar_um(slug, dados)
+    return 0
+
+
+def _log_medicao(m: dict) -> None:
+    for slug, c in (m or {}).get("canais", {}).items():
+        if c.get("n"):
+            log(f"[medir] {slug}: {c['n']} Short(s) novo(s), mediana {c['mediana_views_40h']} views em ~40 h "
+                f"(base queda {c['base_queda']}, antes {c['base_antes']}) -> {c['veredito']}")
+        else:
+            log(f"[medir] {slug}: {c['veredito']}")
+
+
+def cmd_medir(args) -> int:
+    _log_medicao(medir.medir())
     return 0
 
 
@@ -72,6 +92,9 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     except ErroFabrica as e:
         log(f"[central] sem roteiro pronto ({e}); escrevo aqui")
         pronto = None
+    if pronto and pauta.repete_tema(pronto.get("pauta", ""), pauta._temas_dos_outros(slug)):
+        log(f"[produzir] {slug} {dia}: o roteiro da central repete tema de outro canal da conta; escolho outra pauta")
+        pronto = None
     tema = (pronto or {}).get("pauta") or reg.get("pauta") or pauta.escolher(canal)
     log(f"[produzir] {slug} {dia}: pauta = {tema}")
     # 1º passo do ciclo: analisar os dados antes de escrever (refaz se a análise tiver mais de 20 h)
@@ -83,6 +106,15 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
         except ErroFabrica as e:
             log(f"[analise] {slug}: não consegui atualizar ({e}); uso a última análise")
     contexto = analise.brief(slug)
+    recentes = pauta.titulos_recentes(slug)
+    estrutura = pauta.estrutura_do_dia(canal, dia)
+    extra = []
+    if estrutura:
+        extra.append(f"Estrutura de hoje (siga): {estrutura}")
+    if recentes:
+        extra.append("Títulos mais recentes do canal (não comece igual nem use o mesmo molde): " + " | ".join(recentes))
+    if extra:
+        contexto = (contexto + "\n" if contexto else "") + "\n".join(extra)
     skills_roteiro = skills.carregar(canal, "roteiro")
     skills_juiz = skills.carregar(canal, "julgamento")
     faltando = sorted(set(skills_roteiro.faltando + skills_juiz.faltando))
@@ -96,21 +128,23 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     for volta in range(1, ITERACOES + 1):
         rot, origem = roteiro.gerar_roteiro(canal, tema, contexto, feedback, (pronto or {}).get("roteiro"))
         log(f"[volta {volta}/{ITERACOES}] roteiro escrito por {origem}")
-        erros = roteiro.validar_roteiro(rot, canal)
+        erros = roteiro.validar_roteiro(rot, canal, recentes)
         if erros:
             feedback = "; ".join(erros)
         else:
             cenas, palavras, duracao = narrar([c.model_dump() for c in rot.cenas], canal, pasta / "narracao.wav")
-            nota, motivos = nota_retencao(rot.model_dump(), cenas, duracao)
+            nota, motivos = nota_retencao(rot.model_dump(), cenas, duracao, canal["duracao_alvo"])
             log(f"[volta {volta}] retenção (código) {nota}/10" + (f" ({'; '.join(motivos)})" if motivos else ""))
-            if duracao < DURACAO_MINIMA:
-                feedback = f"a fala narrada ficou com {duracao:.0f} s; escreva mais para chegar a 62 a 80 s (mais de 1 minuto)"
+            lo, hi = canal["duracao_alvo"]
+            if duracao < minimo_do_canal(canal) or not lo * 0.85 <= duracao <= hi * 1.15:
+                feedback = (f"a fala narrada ficou com {duracao:.0f} s; o alvo é {lo} a {hi} s. "
+                            + ("Corte setup e repetição." if duracao > hi else "Escreva um pouco mais."))
             elif nota < NOTA_MINIMA:
                 feedback = "nota de retenção baixa: " + "; ".join(motivos)
             else:
                 props = montar_props(canal, cenas, palavras, "narracao.wav", duracao)
                 renderizar(props, pasta / "narracao.wav", video, rascunho=rascunho)
-                problemas = [] if rascunho else checar_video(video, duracao, canal["duracao_alvo"])
+                problemas = [] if rascunho else checar_video(video, duracao, canal["duracao_alvo"], minimo_do_canal(canal))
                 if problemas:
                     feedback = "vídeo reprovado na checagem: " + "; ".join(problemas)
                 elif rascunho:
@@ -152,7 +186,7 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     capa(video, min(1.2, duracao / 2), pasta / "capa.jpg")
     meta = {**rot.model_dump(), "pauta": tema, "roteiro_por": origem, "nota_retencao": nota, "motivos": motivos,
             "duracao": duracao, "nota_juiz": nota_juiz, "juiz": d["juiz"], "voltas": historico,
-            "brief_dados": contexto, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando}
+            "brief_dados": contexto, "estrutura": estrutura, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     # pedido dele (19/12): nota baixa, juiz fora do ar ou skill faltando não seguram o vídeo; segue o melhor
     # e fica registrado no meta.json. Só o canal com aprovacao_humana (casos reais) espera o ok.
@@ -167,7 +201,8 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
         return {"status": status}
     return estado.atualizar(slug, dia.isoformat(), pauta=tema, status=status, titulo=rot.titulo, nota=nota,
                             nota_juiz=nota_juiz, voltas=volta, juiz_problemas=((d["juiz"] or {}).get("problemas") or [])[:3],
-                            duracao=duracao, roteiro_por=origem, skills_faltando=faltando)
+                            duracao=duracao, roteiro_por=origem, skills_faltando=faltando,
+                            estrutura=estrutura)
 
 
 def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
@@ -183,14 +218,24 @@ def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
     if reg.get("status") not in ("pronto", "aprovado") or not video.exists():
         raise ErroFabrica(f"{slug} {dia}: vídeo não está pronto")
     meta = json.loads(arq_meta.read_text(encoding="utf-8"))
-    cfg = canal[plataforma]
-    quando = horario_publicacao(dia, cfg.get("horario", "19:00"))
+    quando = horario_canal(canal, plataforma, dia)
     pode, motivo = pode_publicar(canal, real)
     if not pode:
         log(f"[ensaio] {slug} {plataforma}: enviaria \"{meta['titulo']}\" para {quando.isoformat()} ({motivo})")
         return {"ensaio": True, "motivo": motivo}
     if plataforma == "youtube":
         from .publicar_youtube import enviar
+
+        # 19/12: 8 Shorts do Corte saíram com ~2 min de intervalo e todos ficaram em 0. Nunca 2 no mesmo canal
+        # com menos de INTERVALO_MIN_H horas.
+        for outro_dia, r in estado.ler().get(slug, {}).items():
+            ag = (r.get("youtube") or {}).get("agendado_para")
+            if outro_dia != dia.isoformat() and ag:
+                from datetime import datetime as _dt
+
+                dif = abs((_dt.fromisoformat(ag.replace("Z", "+00:00")) - quando).total_seconds()) / 3600
+                if dif < INTERVALO_MIN_H:
+                    raise ErroFabrica(f"{slug}: já há Short agendado a {dif:.1f} h deste ({outro_dia}); mínimo {INTERVALO_MIN_H} h")
 
         res = enviar(canal, video, meta, quando)
         if res["ficou_sem_agendamento"]:
@@ -208,6 +253,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("analisar")
     a.add_argument("--arquivo")
+    sub.add_parser("medir")
     for nome in ("produzir", "publicar", "aprovar", "ciclo"):
         p = sub.add_parser(nome)
         p.add_argument("--canal", default="todos")
@@ -218,6 +264,8 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     if args.cmd == "analisar":
         return cmd_analisar(args)
+    if args.cmd == "medir":
+        return cmd_medir(args)
     dia = data_alvo(args.data)
     canais = todos_canais() if args.canal == "todos" else [args.canal]
     falhas = 0

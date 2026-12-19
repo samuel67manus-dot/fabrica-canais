@@ -7,7 +7,21 @@ velocidade: 1.05
 handle: "@cortedascoisas"
 cta: "Segue pra ver por dentro de mais coisas"
 formato: short
-duracao_alvo: [62, 80]
+duracao_alvo: [30, 42]   # segundos (19/12: era 62-80)
+duracao_minima: 20      # 19/12: curto e com loop; TikTok Creator Rewards só com 10 mil seguidores
+jitter_min: 12
+estruturas:
+  - "Corte por dentro: abre o objeto no 1º segundo e mostra a peça que ninguém vê"
+  - "Mito x verdade: o que todo mundo acha que acontece x o que acontece de verdade"
+  - "Teste em casa: 'faz isso agora' e o resultado estranho, depois a explicação"
+  - "Antes e depois: como era antes dessa invenção e o truque que mudou tudo"
+  - "Erro comum: o jeito que quase todo mundo usa errado e por quê"
+visual:
+  fundo: listras
+  caixa_alta: false
+  legenda: caixa
+  barra_progresso: false
+  batida_s: 2.0           # ritmo da câmera, diferente em cada canal
 mascote: true
 paleta: {fundo1: "#0b3d2e", fundo2: "#127a5a", acento: "#ff8c42", acento2: "#ffd166", texto: "#ffffff"}
 rodape: "Narração com voz sintética. Animação feita em código."
@@ -24,11 +38,11 @@ aprovacao_humana: false
 publicar: false
 youtube:
   channel_id: UCfjiXG5Dxx3G3nAA3GV1-vQ
-  horario: "19:00"
+  horario: "18:35"
   categoria: "27"
   idioma_audio: pt-BR
   conteudo_sintetico: false
 tiktok:
   handle: cortedascoisas7
-  horario: "19:00"
+  horario: "19:05"
   modo: inbox

@@ -49,6 +49,22 @@ def horario_publicacao(dia: date, hhmm: str) -> datetime:
     return datetime.combine(dia, time(h, m), tzinfo=SP).astimezone(timezone.utc)
 
 
+def jitter_minutos(slug: str, dia: date, maximo: int) -> int:
+    """Desvio fixo por canal e dia, entre -maximo e +maximo minutos (pesquisa 19/12: não postar no
+    mesmo minuto todo dia nem nos 3 canais juntos). Determinístico: rodar de novo dá o mesmo horário."""
+    if maximo <= 0:
+        return 0
+    import hashlib
+
+    h = int(hashlib.sha256(f"{slug}|{dia.isoformat()}".encode()).hexdigest()[:8], 16)
+    return h % (2 * maximo + 1) - maximo
+
+
+def horario_canal(canal: dict, plataforma: str, dia: date) -> datetime:
+    base = horario_publicacao(dia, canal[plataforma].get("horario", "19:00"))
+    return base + timedelta(minutes=jitter_minutos(canal["slug"], dia, int(canal.get("jitter_min", 0))))
+
+
 def pasta_video(slug: str, dia: date) -> Path:
     p = SAIDA / slug / dia.isoformat()
     p.mkdir(parents=True, exist_ok=True)

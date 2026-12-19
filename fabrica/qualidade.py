@@ -8,7 +8,14 @@ from pathlib import Path
 from .voz import ffprobe_json
 
 CONGELADO_MAX = 2.5   # segundos de imagem quase igual antes de reprovar (o fundo vivo se mexe sempre)
-DURACAO_MINIMA = 61.0  # segundos: o TikTok (Creator Rewards) só paga vídeos com mais de 1 minuto
+DURACAO_MINIMA = 20.0  # segundos. Era 61 (TikTok Creator Rewards só paga > 1 min), mas o programa pede
+# 10 mil seguidores e os Shorts de 62-74 s seguravam só 19-40 s (dados de 19/12): agora cada canal diz o
+# seu mínimo em `duracao_minima` e o alvo curto vem de `duracao_alvo`.
+ALVO_PADRAO = (30, 45)
+
+
+def minimo_do_canal(canal: dict) -> float:
+    return float(canal.get("duracao_minima", DURACAO_MINIMA))
 
 GATILHOS = re.compile(
     r"\d|\?|never|nobody|impossible|secret|actually|wrong|why|how|nunca|ninguém|impossível|segredo|"
@@ -17,7 +24,7 @@ GATILHOS = re.compile(
 )
 
 
-def checar_video(video: Path, duracao_esperada: float, alvo: list[int]) -> list[str]:
+def checar_video(video: Path, duracao_esperada: float, alvo: list[int], minimo: float = DURACAO_MINIMA) -> list[str]:
     erros: list[str] = []
     info = ffprobe_json(video)
     v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
@@ -29,8 +36,8 @@ def checar_video(video: Path, duracao_esperada: float, alvo: list[int]) -> list[
         erros.append("vídeo sem áudio")
     if abs(dur - duracao_esperada) > 1.5:
         erros.append(f"duração {dur:.1f} s diferente da esperada {duracao_esperada:.1f} s")
-    if dur < DURACAO_MINIMA:
-        erros.append(f"{dur:.1f} s: menos de 1 minuto, o TikTok não paga")
+    if dur < minimo:
+        erros.append(f"{dur:.1f} s: abaixo do mínimo do canal ({minimo:.0f} s)")
     if dur > 179:
         erros.append("mais de 3 min: não conta como Short")
     if not alvo[0] * 0.8 <= dur <= alvo[1] * 1.25:
@@ -54,7 +61,7 @@ def checar_video(video: Path, duracao_esperada: float, alvo: list[int]) -> list[
     return erros
 
 
-def nota_retencao(roteiro: dict, cenas: list[dict], duracao: float) -> tuple[float, list[str]]:
+def nota_retencao(roteiro: dict, cenas: list[dict], duracao: float, alvo=None) -> tuple[float, list[str]]:
     """Nota 0-10 com motivos. Regras tiradas do que segura Shorts: gancho rápido, cortes frequentes,
     duração curta, final que volta ao começo. Abaixo de 6 a fábrica reescreve o roteiro uma vez."""
     pontos, motivos = 0.0, []
@@ -77,10 +84,11 @@ def nota_retencao(roteiro: dict, cenas: list[dict], duracao: float) -> tuple[flo
         pontos += 1
     else:
         motivos.append("alguma cena passa de 8 s parada")
-    if 61 <= duracao <= 90:
+    lo, hi = alvo or ALVO_PADRAO
+    if lo * 0.9 <= duracao <= hi * 1.1:
         pontos += 1.5
     else:
-        motivos.append(f"duração {duracao:.0f} s (precisa passar de 1 minuto e o ideal vai até 90 s)")
+        motivos.append(f"duração {duracao:.0f} s fora do alvo {lo}-{hi} s (Short curto segura mais e dá loop)")
     tipos = {c["tipo"] for c in cenas}
     if len(tipos) >= 4:
         pontos += 1

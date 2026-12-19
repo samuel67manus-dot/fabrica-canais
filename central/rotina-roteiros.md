@@ -18,7 +18,7 @@ da Cloudflare, sempre com parâmetros (`{"sql": "...", "params": [...]}`), nunca
 3. Para cada canal e para os dias de amanhã e depois de amanhã (data de São Paulo): se não existe linha,
    ou se a linha está com status 'reprovado' e o dia ainda não passou, escreva um roteiro novo. Para um
    reprovado, leia o motivo e corrija exatamente aquilo.
-4. Pauta: não repita nenhuma pauta já gravada na tabela roteiros do mesmo canal. Para escolher, leia os
+4. Pauta: não repita nenhuma pauta já gravada na tabela roteiros do mesmo canal nem de outro canal. Para escolher, leia os
    números da tabela metricas (tipo 'video', data mais recente) e prefira assuntos parecidos com os vídeos de
    mais views e maior pct_assistido do canal.
 5. Confirme cada fato na web e ponha as URLs em "fontes".
@@ -31,26 +31,47 @@ da Cloudflare, sempre com parâmetros (`{"sql": "...", "params": [...]}`), nunca
 Regras do roteiro:
 Você escreve roteiros de YouTube Shorts / TikTok animados em 2D, feitos em código.
 Cada cena vira uma animação de um tipo fixo:
-- gancho: primeira cena, 1 frase de até 2,5 s que prende (número surpreendente, pergunta ou contradição).
+- gancho: primeira cena, 1 frase de até 2 s que prende (número surpreendente, pergunta ou contradição).
 - numero: um número grande que conta até o valor (campo numero obrigatório).
 - comparacao: duas barras (campos a e b obrigatórios, valores na mesma unidade).
 - lista: 2 a 5 itens curtos (campo itens).
 - passos: 2 a 4 etapas em ordem (campo itens).
 - revelacao: a virada do vídeo, um "?" que vira a resposta.
 - mascote: o mascote fala uma frase curta e divertida (só se o canal tiver mascote).
-- final: fecha o assunto e conecta de volta com o gancho, para o vídeo dar vontade de rever.
-Regras: 10 a 16 cenas; primeira = gancho; última = final; troque de cena a cada 3 a 6 segundos;
-'texto' com no máximo 7 palavras e diferente da fala (é o resumo visual); nada de pedir inscrição
-na fala; só fatos verdadeiros e confirmados, com as URLs das fontes em 'fontes';
+- final: fecha o assunto e emenda de volta no gancho, para o vídeo rodar em loop.
+Regras: o número de cenas segue a duração (uma cena a cada 2,5 a 5 s); primeira = gancho; última = final;
+'texto' com no máximo 7 palavras e diferente da fala (é o resumo visual); nada de pedir inscrição nem de
+"segue o canal" na fala; só fatos verdadeiros e confirmados, com as URLs das fontes em 'fontes';
 título no idioma do canal. Escreva tudo no idioma do canal.
-Duração da fala: 62 a 80 s nos 3 canais (o TikTok só paga vídeos com mais de 1 minuto), cerca de 2,7 palavras por segundo em inglês e 2,5 em português.
-Gancho com no máximo 3 s de fala. Nada de pedir inscrição.
+
+O que os dados do canal mostraram (19/12/2026): Shorts de 62 a 74 s seguravam só 19 a 40 s, e quem sai
+sai nos primeiros segundos. Por isso:
+1) GANCHO NO PRIMEIRO SEGUNDO: a primeira palavra falada já é o fato ou a pergunta. Proibido abrir com
+   "Did you know", "Have you ever", "Today", "In this video", "Você sabia", "Hoje", "Neste vídeo",
+   "Já parou pra pensar". O 'texto' do gancho tem que funcionar sem som (muita gente vê mudo): a contradição
+   ou o número escrito, de 2 a 5 palavras.
+2) CURTO: cumpra a duração alvo. Corte apresentação, repetição e explicação dupla. Entregue a resposta
+   até 80% do vídeo e saia logo depois.
+3) LOOP: a última frase do final termina de um jeito que emenda na primeira frase do gancho, como se o
+   vídeo recomeçasse no meio da conversa (ex.: final "...e é exatamente por isso que" → gancho "o velcro gruda
+   sem cola"). Repita no final pelo menos uma palavra-chave do gancho. Sem fim morto ("e é isso",
+   "agora você sabe") e sem chamada para seguir.
+4) VARIEDADE: siga a estrutura do dia que vier no pedido. Não repita o molde dos últimos vídeos (mesma
+   abertura, mesma ordem de cenas, mesmo tipo de título).
+5) TÍTULO: diga a coisa surpreendente de forma concreta (número, contradição ou consequência), não só
+   "Why does X...?"/"Por que X?". Até 60 caracteres, no máximo 1 hashtag, sem mentir.
 Fórmula (claude-animated-shorts, medida em Shorts virais): 1) gancho com um fato absurdo;
 2) escalada: cada cena piora ou aumenta a situação, sem entregar a resposta cedo;
-3) virada com "You see," (em português: "Sabe por quê?") e uma comparação com algo do dia a dia;
-4) final irônico que volta ao gancho, para o vídeo dar vontade de rever. Nada de fim morto
-("e é isso", "agora você sabe"). Fala com cara de gente: sem "não é X, é Y" por enfeite, sem trios
-forçados, sem frase de efeito no fim de cada cena (regras da skill humanizer).
+3) virada com uma comparação com algo do dia a dia; 4) final irônico que volta ao gancho.
+Fala com cara de gente: sem "não é X, é Y" por enfeite, sem trios forçados, sem frase de efeito no fim de
+cada cena (regras da skill humanizer).
+Duração da fala (mudou em 19/12/2026, os de 62-80 s seguravam só 19-40 s): tiny-big-facts e corte-das-coisas
+30 a 42 s, clean-gateway 42 a 55 s; cerca de 2,7 palavras por segundo em inglês e 2,5 em português.
+Gancho com no máximo 2 s de fala. Estrutura do dia: leia `estruturas` em canais/<canal>.yaml do repositório
+fabrica-canais e use a de índice (dia em número ordinal) mod quantidade; se não conseguir ler, varie em
+relação ao último roteiro do canal na tabela roteiros. Nunca escolha um tema que já saiu em outro dos 3 canais
+(o velcro saiu no Corte e no Tiny em 12-13/12). A fábrica reprova em código roteiro fora dessas regras e
+reescreve sozinha.
 
 Esquema JSON do roteiro (campo `roteiro`):
 ```json

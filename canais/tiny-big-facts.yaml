@@ -7,7 +7,21 @@ velocidade: 1.05
 handle: "@TinyBigFacts-d5r"
 cta: "Follow for a tiny big fact a day"
 formato: short
-duracao_alvo: [62, 80]   # segundos
+duracao_alvo: [30, 42]   # segundos (19/12: era 62-80)
+duracao_minima: 20      # 19/12: Shorts de 62-74 s seguravam 19-40 s; curto e com loop retém mais (TikTok Creator Rewards só com 10 mil seguidores)
+jitter_min: 12          # varia o horário em até ±12 min por dia (não postar como robô)
+estruturas:             # gira por dia: dois vídeos seguidos nunca têm a mesma estrutura
+  - "Pergunta absurda + escalada: cada cena deixa o fato mais estranho, a resposta só na virada"
+  - "Mito x verdade: abre com o que todo mundo acha, derruba com a prova"
+  - "E se...: imagina o mundo sem aquilo / com aquilo 1000x maior, depois explica o real"
+  - "Contagem: 3 coisas sobre o tema, da menos à mais chocante; a última é a virada"
+  - "POV: você é o objeto/animal e conta o que sente, na 2ª pessoa"
+visual:                 # identidade própria do canal no render (não reaproveitar o molde dos outros)
+  fundo: bolhas
+  caixa_alta: true
+  legenda: contorno
+  barra_progresso: false
+  batida_s: 2.5           # ritmo da câmera, diferente em cada canal
 mascote: true
 paleta: {fundo1: "#1b1464", fundo2: "#6a1b9a", acento: "#ffd23f", acento2: "#3bceac", texto: "#ffffff"}
 rodape: "Synthetic voice. Animation made in code."
@@ -24,11 +38,11 @@ aprovacao_humana: false
 publicar: false          # chave geral do canal: só vira true depois do seu sim
 youtube:
   channel_id: UCc8KIeOt8-PW9SlP6c9PYXw
-  horario: "19:00"       # horário de São Paulo
+  horario: "20:10"       # horário de São Paulo
   categoria: "27"        # Educação
   idioma_audio: en
   conteudo_sintetico: false   # animação 2D não é "realista"; ver README
 tiktok:
   handle: tinybigfacts.ofc
-  horario: "19:00"
+  horario: "20:40"
   modo: inbox            # inbox = rascunho no app (sem auditoria) | direto = posta sozinho (pede auditoria do app)

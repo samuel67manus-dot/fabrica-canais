@@ -1,0 +1,132 @@
+{
+  "nome": "engajamento-19-12",
+  "inicio": "2026-12-20",
+  "o_que_mudou": [
+    "Shorts curtos: 30-42 s (Tiny, Corte) e 42-55 s (Clean); antes 62-80 s",
+    "gancho legível no quadro 0 (sem clarão branco) e primeira palavra = o fato",
+    "final em loop (sem cartão de 'siga'; último quadro = primeiro)",
+    "estrutura de roteiro que gira por dia e identidade visual própria por canal",
+    "título sem molde repetido; nenhum tema repetido entre canais da conta",
+    "horários separados por canal com variação de até ±15 min",
+    "TikTok só por rascunho (inbox): post direto não auditado fica privado"
+  ],
+  "metrica": "views do Short na coleta mais perto de 40 h de vida (30-60 h). % assistido só informativo (Short curto tem % maior só pela duração).",
+  "base": {
+    "tiny-big-facts": {
+      "antes_16_12": {
+        "views_40h": [
+          558,
+          502,
+          110
+        ],
+        "pct": [
+          50.5,
+          45.0,
+          50.7
+        ],
+        "avd_s": [
+          36,
+          30,
+          34
+        ],
+        "duracao_s": [
+          72,
+          66,
+          67
+        ]
+      },
+      "queda_16_12": {
+        "views_40h": [
+          3
+        ],
+        "provisorio_14h": {
+          "golfe_17_12": 4
+        },
+        "duracao_s": [
+          67
+        ]
+      }
+    },
+    "corte-das-coisas": {
+      "antes_16_12": {
+        "views_40h": [
+          405,
+          248,
+          34,
+          210
+        ],
+        "pct": [
+          26.6,
+          33.4,
+          32.6,
+          42.7
+        ],
+        "avd_s": [
+          19,
+          24,
+          23,
+          29
+        ],
+        "duracao_s": [
+          71,
+          71,
+          71,
+          67
+        ]
+      },
+      "queda_16_12": {
+        "views_40h": [
+          30
+        ],
+        "provisorio_14h": {
+          "pipoca_17_12": 89
+        },
+        "duracao_s": [
+          71
+        ]
+      }
+    },
+    "clean-gateway": {
+      "antes_16_12": {
+        "views_40h": [
+          122,
+          135,
+          38
+        ],
+        "pct": [
+          35.7,
+          39.3,
+          59.3
+        ],
+        "avd_s": [
+          24,
+          28,
+          40
+        ],
+        "duracao_s": [
+          69,
+          71,
+          68
+        ]
+      },
+      "queda_16_12": {
+        "views_40h": [
+          17
+        ],
+        "provisorio_19h": {
+          "semana_antes_17_12": 21
+        },
+        "duracao_s": [
+          65
+        ]
+      }
+    }
+  },
+  "metas": {
+    "views_40h_vs_queda": 5,
+    "views_40h_vs_antes": 1,
+    "n_minimo": 5
+  },
+  "fonte_da_base": "D1 da central (coletas diárias 13-18/12/2026). Fase da queda: só os Shorts de 16/12, que tinham 38-43 h na coleta de 18/12; os de 17/12 tinham 14-19 h e ficam como provisórios (fora da mediana).",
+  "falta_medir": "'Exibido no feed' e 'Escolheram assistir' só aparecem no Studio (a API não dá): é o que separa corte de distribuição de falha de retenção."
+}

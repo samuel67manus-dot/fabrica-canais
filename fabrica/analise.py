@@ -42,7 +42,10 @@ def _media(xs):
 
 def _plataforma(p: dict) -> dict:
     vids = [v for v in p.get("videos", []) if _ok(v.get("views"))]
-    out = {"plataforma": p.get("plataforma"), "seguidores": p.get("seguidores"), "n": len(vids)}
+    out = {"plataforma": p.get("plataforma"), "seguidores": p.get("seguidores"), "n": len(vids),
+           # a central manda os vídeos do mais novo para o mais velho
+           "recentes": [titulo_limpo(v.get("titulo")) for v in sorted(
+               vids, key=lambda v: v.get("publicado") or "", reverse=True)[:5]]}
     if not vids:
         out["sem_dados"] = True
         return out
@@ -167,6 +170,11 @@ def analisar_canal(resumo: dict, slug: str) -> dict:
         linhas.append("evite o que o juiz apontou nos últimos vídeos: " + "; ".join(hist["problemas_recentes"][:3]))
     for l in tend.get("linhas", [])[:3]:
         linhas.append(f"tendência ({tend.get('data')}): {l}")
+    from .medir import linha_brief
+
+    exp = linha_brief(slug)
+    if exp:
+        linhas.insert(0, exp)
 
     return {"canal": slug, "tem_dados": bool(com) or any(p.get("zerado") for p in plats.values()), "plataformas": plats, "fabrica": hist,
             "tendencias": tend.get("linhas", []), "linhas": linhas[:10], "avisos": avisos,

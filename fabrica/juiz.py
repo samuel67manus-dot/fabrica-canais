@@ -30,15 +30,23 @@ INSTRUCOES = """Você é o juiz de qualidade de Shorts animados em 2D feitos em 
 Recebe quadros reais do vídeo, a lista de cenas com os tempos e o roteiro. Abra cada imagem com Read.
 Julgue como o público do canal: gancho dos 3 primeiros segundos, se a tela muda a cada 2 a 3 s, se o
 texto na tela se lê no celular sem cobrir o que importa, variedade de planos, se a virada surpreende e
-se o final volta ao gancho. Seja duro: 8 é bom de verdade, 6 é mediano. Só aponte o que viu nos quadros
+se o final volta ao gancho. Dados reais do canal (19/12/2026): Shorts longos (62-74 s) perdiam metade do
+público; quem sai, sai no começo. Cobre com rigor, nesta ordem:
+1) Quadro 0 (o primeiro): já tem movimento e o texto do gancho legível? Tela branca, vazia ou texto ainda
+   entrando no quadro 0 é problema grave (o feed mostra esse quadro antes do som).
+2) A fala do primeiro segundo já é o fato/pergunta? Abertura morna derruba a nota para no máximo 6.
+3) Duração dentro do alvo do canal e nenhuma cena enrolando.
+4) Loop: o último quadro e a última frase emendam no primeiro? Cartão de "siga" ou fim parado é problema.
+5) Parece molde repetido (mesma abertura e mesma sequência de cenas dos vídeos recentes citados no pedido)?
+Seja duro: 8 é bom de verdade, 6 é mediano. Só aponte o que viu nos quadros
 ou no roteiro; não invente. Em 'correcoes', escreva só o que o roteiro pode mudar (cenas, falas, textos,
 tipos de cena, ordem), porque o visual de cada tipo de cena é fixo no código."""
 
 
 def quadros(video: Path, pasta: Path, duracao: float, n: int = QUADROS) -> list[Path]:
-    """Tira n quadros espalhados pelo vídeo (o 1º no segundo 0,5, para julgar o gancho)."""
+    """Tira n quadros espalhados pelo vídeo (o 1º é o quadro 0, que o feed mostra antes do som)."""
     pasta.mkdir(parents=True, exist_ok=True)
-    tempos = [0.5] + [duracao * i / (n - 1) for i in range(1, n - 1)] + [max(0.0, duracao - 0.5)]
+    tempos = [0.0] + [duracao * i / (n - 1) for i in range(1, n - 1)] + [max(0.0, duracao - 0.5)]
     saida = []
     for i, t in enumerate(tempos):
         arq = pasta / f"q{i:02d}-{t:05.1f}s.jpg"

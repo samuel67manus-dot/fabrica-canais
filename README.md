@@ -39,6 +39,24 @@ Para quando o juiz dá `FABRICA_NOTA_JUIZ` (padrão 8) ou mais. Se nenhuma volta
 melhor volta, que segue para a agenda com a nota registrada. O `meta.json` guarda a nota de cada volta e as skills usadas.
 Ver [skills/LEIA.md](skills/LEIA.md).
 
+## Engajamento (mudança de 19/12/2026)
+
+As views caíram nos 3 canais a partir dos Shorts de 16/12 (de 100-580 para 3-30 nas primeiras 40 h) e o TikTok
+ficou todo em 0. O diagnóstico e as fontes estão em `canais-dark/engajamento/` na pasta do projeto. O que mudou aqui:
+
+- Shorts curtos: 30-42 s (Tiny, Corte) e 42-55 s (Clean). O mínimo de 61 s (TikTok Creator Rewards) saiu: o
+  programa pede 10 mil seguidores e os Shorts longos seguravam só 19-40 s.
+- Gancho legível no quadro 0 (antes era um clarão branco) e a primeira palavra falada já é o fato.
+- Final em loop: sem cartão de "siga"; os últimos 0,4 s (silêncio) congelam no quadro 0, então o último quadro é igual ao primeiro; o código exige uma
+  palavra-chave do gancho no final.
+- Estrutura de roteiro que gira por dia (`estruturas` no yaml) e visual próprio por canal (`visual`: fundo,
+  caixa alta, legenda, barra de progresso).
+- Título sem molde repetido (reprova se a 1ª palavra repete 2 dos últimos 5) e nenhum tema repetido entre canais.
+- Horários separados por canal com variação de até ±15 min por dia (`jitter_min`).
+- TikTok: modo direto não posta mais "só eu"; o padrão é rascunho (inbox), publicado por você no app.
+- Medição: cada `analisar` guarda a foto das views (`estado/fotos-<canal>.jsonl`); `python -m fabrica medir`
+  compara os Shorts novos (~40 h de vida) com a base de `estado/experimento.json` e o resultado entra no brief.
+
 ## Travas (nada sai sem você)
 
 0. Os horários do GitHub só rodam com a variável do repositório `FABRICA_LIGADA` = `sim`.

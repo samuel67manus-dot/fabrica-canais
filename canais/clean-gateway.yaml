@@ -7,7 +7,20 @@ velocidade: 1.0
 handle: "@cleangatewaymaps"
 cta: "Full case on the channel"
 formato: short
-duracao_alvo: [62, 80]
+duracao_alvo: [42, 55]   # segundos (19/12: era 62-80)
+duracao_minima: 30      # caso real precisa de um pouco mais de tempo, mas 62-80 s perdia metade do público
+jitter_min: 15
+estruturas:
+  - "O erro que entregou: abre no momento em que tudo deu errado, volta ao plano"
+  - "Contra o relógio: linha do tempo com horas e minutos até o golpe"
+  - "O número absurdo: abre com o valor/medida e explica como chegaram nele"
+  - "O plano em 3 passos no mapa, e o detalhe que ninguém previu"
+visual:
+  fundo: grade
+  caixa_alta: false
+  legenda: caixa
+  barra_progresso: false
+  batida_s: 3.0           # ritmo da câmera, diferente em cada canal
 mascote: false
 paleta: {fundo1: "#0d1b2a", fundo2: "#1b263b", acento: "#e63946", acento2: "#a8dadc", texto: "#f1faee"}
 rodape: "Synthetic voice. Animation made in code."
@@ -25,11 +38,11 @@ fontes_minimas: 2        # caso real: roteiro com menos de 2 URLs de fonte volta
 publicar: false
 youtube:
   channel_id: UC0TZV_vRfe8oTr3HsGqJtfQ
-  horario: "14:00"
+  horario: "13:20"
   categoria: "27"
   idioma_audio: en
   conteudo_sintetico: false
 tiktok:
   handle: cleangatewaymaps
-  horario: "14:00"
+  horario: "13:50"
   modo: inbox
