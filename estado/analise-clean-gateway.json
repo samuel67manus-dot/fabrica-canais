@@ -3,70 +3,87 @@
   "tem_dados": true,
   "plataformas": {
     "youtube": {
-      "mediana_views": 13.0,
+      "plataforma": "youtube",
       "seguidores": 0,
+      "n": 6,
+      "recentes": [
+        "They broke in a week early",
+        "They dug 80 metres under a city street",
+        "They stole millions, then bought cars",
+        "The cameras recorded nothing",
+        "They built a fake turf shop to rob a central bank"
+      ],
+      "mediana_views": 30.0,
       "top": [
         [
-          "The cameras recorded nothing #shorts",
-          135
+          "The cameras recorded nothing",
+          136,
+          39.32
         ],
         [
-          "They built a fake turf shop to rob a central bank #shorts",
-          125
+          "They built a fake turf shop to rob a central bank",
+          125,
+          35.67
         ],
         [
-          "They stole millions, then bought cars #shorts",
-          26
+          "They stole millions, then bought cars",
+          38,
+          51.46000000000001
         ]
       ],
       "fracos": [
+        [
+          "They dug 80 metres under a city street",
+          17,
+          47.2
+        ],
         [
           "They Dug an 80-Metre Tunnel to Brazil's Central Bank. No Alarm Went Off.",
-          0
-        ],
-        [
-          "They broke in a week early #shorts",
-          0
+          0,
+          null
         ]
       ],
-      "retencao_media": 50.5
+      "retencao_media": 43.4,
+      "retencao_top": 42.2,
+      "retencao_fracos": 47.2,
+      "assistido_s": 29.5,
+      "engajamento_mediano": 2.67
     },
     "tiktok": {
-      "mediana_views": 0,
+      "plataforma": "tiktok",
       "seguidores": 0,
-      "top": [
-        [
-          "Step one: rob a central bank. Step two: go car shopping with cash. Synthetic voice. #truecrime #heist #CleanGateway",
-          0
-        ],
-        [
-          "Eight hours inside a central bank vault. No recording. Synthetic voice. #truecrime #heist #CleanGateway",
-          0
-        ],
-        [
-          "They opened a turf shop. It never sold any turf. Synthetic voice. #truecrime #heist #CleanGateway",
-          0
-        ]
+      "n": 5,
+      "recentes": [
+        "Police say they were not supposed to break through for another week. Synthetic voice.",
+        "They dug eighty metres under a city street. Nobody noticed. Synthetic voice.",
+        "Step one: rob a central bank. Step two: go car shopping with cash. Synthetic voice.",
+        "Eight hours inside a central bank vault. No recording. Synthetic voice.",
+        "They opened a turf shop. It never sold any turf. Synthetic voice."
       ],
-      "fracos": [
-        [
-          "Step one: rob a central bank. Step two: go car shopping with cash. Synthetic voice. #truecrime #heist #CleanGateway",
-          0
-        ],
-        [
-          "Eight hours inside a central bank vault. No recording. Synthetic voice. #truecrime #heist #CleanGateway",
-          0
-        ]
-      ],
-      "retencao_media": null
+      "zerado": true
     }
   },
-  "linhas": [
-    "youtube: mediana 13 views; melhores: \"The cameras recorded nothing #shorts\" (135); \"They built a fake turf shop to rob a central bank #shorts\" (125); \"They stole millions, then bought cars #shorts\" (26)",
-    "youtube: retenção média 50.5%; pior: \"They built a fake turf shop to rob a central bank #shorts\" (50.49%)",
-    "tiktok: mediana 0 views; melhores: \"Step one: rob a central bank. Step two: go car shopping with cash. Synthetic voice. #truecrime #heist #CleanGateway\" (0); \"Eight hours inside a central bank vault. No recording. Synthetic voice. #truecrime #heist #CleanGateway\" (0); \"They opened a turf shop. It never sold any turf. Synthetic voice. #truecrime #heist #CleanGateway\" (0)"
+  "fabrica": {
+    "feitos": 0,
+    "problemas_recentes": []
+  },
+  "tendencias": [
+    "Tema da semana: o arrombamento do cofre da Sparkasse em Gelsenkirchen faz 1 ano entre 27 e 29/12. Os ladrões furaram o cofre a partir do estacionamento vizinho e abriram mais de 3.000 caixas. O valor ",
+    "Gancho: comece pelo detalhe estranho ou pelo clímax, não pelo contexto. Exemplo: 'A fire alarm went off at 3:58 a.m. The vault was already empty.' Depois volte e explique o plano e a rota. Escreva o g",
+    "Duração e ritmo: mire 30–45 s, cerca de 1 cena com 1 frase de narração por beat. Coloque um novo beat visual a cada 5–7 s e um corte a cada 2–4 s. Anime de verdade só a cena da pista ou do erro e deix",
+    "Final: guarde a revelação, ou seja, o único erro, para a última cena, e faça o último quadro voltar ao mapa do início para render replay. Se o caso for longo, divida em partes e termine a parte 1 numa",
+    "Tom e checagem: mantenha o tom de documentário calmo, sem sensacionalismo. No caso do Louvre (out/2025), o valor tem estimativas variadas (~€88 mi a US$100 mi) e já circulou um vídeo falso de 'CCTV' q"
   ],
-  "avisos": [
-    "\"The cameras recorded nothing #shorts\" ganhou 51 views em um dia; os outros ganharam 0"
-  ]
+  "linhas": [
+    "youtube: mediana 30 views. O que mais funcionou: \"The cameras recorded nothing\" (136 views, 39% assistido); \"They built a fake turf shop to rob a central bank\" (125 views, 36% assistido); \"They stole millions, then bought cars\" (38 views, 51% assistido).",
+    "youtube: o que menos funcionou: \"They dug 80 metres under a city street\" (17); \"They Dug an 80-Metre Tunnel to Brazil's Central Bank. No Alarm Went Off.\" (0).",
+    "youtube: os mais vistos seguram 42.2% do vídeo; os menos vistos, 47.2%. Gancho e ritmo pesam mais que o tema.",
+    "tiktok: os 5 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
+    "tendência (2026-12-19): Tema da semana: o arrombamento do cofre da Sparkasse em Gelsenkirchen faz 1 ano entre 27 e 29/12. Os ladrões furaram o cofre a partir do estacionamento vizinho e abriram mais de 3.000 caixas. O valor ",
+    "tendência (2026-12-19): Gancho: comece pelo detalhe estranho ou pelo clímax, não pelo contexto. Exemplo: 'A fire alarm went off at 3:58 a.m. The vault was already empty.' Depois volte e explique o plano e a rota. Escreva o g",
+    "tendência (2026-12-19): Duração e ritmo: mire 30–45 s, cerca de 1 cena com 1 frase de narração por beat. Coloque um novo beat visual a cada 5–7 s e um corte a cada 2–4 s. Anime de verdade só a cena da pista ou do erro e deix"
+  ],
+  "avisos": [],
+  "em": 1797699166,
+  "data": "2026-12-19"
 }

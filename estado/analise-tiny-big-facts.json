@@ -3,71 +3,87 @@
   "tem_dados": true,
   "plataformas": {
     "youtube": {
-      "mediana_views": 51,
-      "seguidores": 3,
+      "plataforma": "youtube",
+      "seguidores": 4,
+      "n": 5,
+      "recentes": [
+        "Why do golf balls have dimples?",
+        "Why can a gecko walk up glass?",
+        "How does an elephant move its trunk?",
+        "How does a cat's tongue clean its fur?",
+        "Why does Velcro stick without glue?"
+      ],
+      "mediana_views": 159,
       "top": [
         [
           "Why does Velcro stick without glue?",
-          577
+          577,
+          50.51
         ],
         [
           "How does a cat's tongue clean its fur?",
-          502
+          541,
+          44.1
         ],
         [
           "How does an elephant move its trunk?",
-          51
+          159,
+          30.25
         ]
       ],
       "fracos": [
         [
           "Why do golf balls have dimples?",
-          0
+          5,
+          null
         ],
         [
           "Why can a gecko walk up glass?",
-          0
+          3,
+          null
         ]
       ],
-      "retencao_media": 49.3
+      "retencao_media": 41.6,
+      "retencao_top": 47.3,
+      "retencao_fracos": null,
+      "assistido_s": 28.3,
+      "engajamento_mediano": 1.29
     },
     "tiktok": {
-      "mediana_views": 0,
+      "plataforma": "tiktok",
       "seguidores": 0,
-      "top": [
-        [
-          "How does an elephant move its trunk? Sources: en.wikipedia.org/wiki/Elephant Synthetic voice. Music: \"Pamgaea\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts",
-          0
-        ],
-        [
-          "How does a cat's tongue clean its fur? Sources: pubmed.ncbi.nlm.nih.gov/30455290 en.wikipedia.org/wiki/Cat_anatomy Synthetic voice. Music: \"Sneaky Snitch\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts",
-          0
-        ],
-        [
-          "Why does Velcro stick without glue? Sources: en.wikipedia.org/wiki/Velcro Synthetic voice. Music: \"Investigations\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts",
-          0
-        ]
+      "n": 5,
+      "recentes": [
+        "Why do golf balls have dimples?",
+        "Why can a gecko walk up glass?",
+        "How does an elephant move its trunk?",
+        "How does a cat's tongue clean its fur?",
+        "Why does Velcro stick without glue?"
       ],
-      "fracos": [
-        [
-          "How does an elephant move its trunk? Sources: en.wikipedia.org/wiki/Elephant Synthetic voice. Music: \"Pamgaea\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts",
-          0
-        ],
-        [
-          "How does a cat's tongue clean its fur? Sources: pubmed.ncbi.nlm.nih.gov/30455290 en.wikipedia.org/wiki/Cat_anatomy Synthetic voice. Music: \"Sneaky Snitch\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts",
-          0
-        ]
-      ],
-      "retencao_media": null
+      "zerado": true
     }
   },
-  "linhas": [
-    "youtube: mediana 51 views; melhores: \"Why does Velcro stick without glue?\" (577); \"How does a cat's tongue clean its fur?\" (502); \"How does an elephant move its trunk?\" (51)",
-    "youtube: retenção média 49.3%; pior: \"Why does Velcro stick without glue?\" (49.27%)",
-    "tiktok: mediana 0 views; melhores: \"How does an elephant move its trunk? Sources: en.wikipedia.org/wiki/Elephant Synthetic voice. Music: \"Pamgaea\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts\" (0); \"How does a cat's tongue clean its fur? Sources: pubmed.ncbi.nlm.nih.gov/30455290 en.wikipedia.org/wiki/Cat_anatomy Synthetic voice. Music: \"Sneaky Snitch\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts\" (0); \"Why does Velcro stick without glue? Sources: en.wikipedia.org/wiki/Velcro Synthetic voice. Music: \"Investigations\" Kevin MacLeod (incompetech.com), CC BY 4.0 #science #TinyBigFacts #facts\" (0)"
+  "fabrica": {
+    "feitos": 1,
+    "problemas_recentes": []
+  },
+  "tendencias": [
+    "Duração: mire em 25–35 s (faixa de muitos Shorts de melhor desempenho; quase metade dos virais fica entre 20–40 s). Corte qualquer segundo morto no final, porque num Short de 30 s cada segundo pesa ce",
+    "Gancho em 0–3 s: diga o número ou o detalhe mais concreto e surpreendente logo na primeira frase, em 2ª pessoa (ex.: 'Your nose can remember 50,000 smells'). Deixe também uma promessa aberta ('wait un",
+    "Primeiro quadro: coloque a primeira frase em legenda grande e de alto contraste em até 0,5 s, porque cerca de 40% das primeiras exibições no TikTok rodam sem som. Tenha movimento na animação já no 1º ",
+    "Formato em alta para corpo humano: 'What happens to your body if...' com escalada por marcos de tempo (1 minuto → 1 dia → 1 semana), em que cada etapa traz uma surpresa nova. Use só cenários lúdicos e",
+    "Uma ideia por vídeo, com o fato logo de cara e a explicação rápida depois. Animais são um tema perene em Shorts. Se o roteiro tiver fatos demais, divida em dois Shorts. Termine a frase final num ponto"
   ],
-  "avisos": [
-    "\"How does an elephant move its trunk?\" ganhou 51 views em um dia; os outros ganharam 10",
-    "\"How does a cat's tongue clean its fur?\" ganhou 152 views em um dia; os outros ganharam 10"
-  ]
+  "linhas": [
+    "youtube: mediana 159 views. O que mais funcionou: \"Why does Velcro stick without glue?\" (577 views, 51% assistido); \"How does a cat's tongue clean its fur?\" (541 views, 44% assistido); \"How does an elephant move its trunk?\" (159 views, 30% assistido).",
+    "youtube: o que menos funcionou: \"Why do golf balls have dimples?\" (5); \"Why can a gecko walk up glass?\" (3).",
+    "youtube: retenção média 41.6%, 28.3 s assistidos em média.",
+    "tiktok: os 5 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
+    "tendência (2026-12-19): Duração: mire em 25–35 s (faixa de muitos Shorts de melhor desempenho; quase metade dos virais fica entre 20–40 s). Corte qualquer segundo morto no final, porque num Short de 30 s cada segundo pesa ce",
+    "tendência (2026-12-19): Gancho em 0–3 s: diga o número ou o detalhe mais concreto e surpreendente logo na primeira frase, em 2ª pessoa (ex.: 'Your nose can remember 50,000 smells'). Deixe também uma promessa aberta ('wait un",
+    "tendência (2026-12-19): Primeiro quadro: coloque a primeira frase em legenda grande e de alto contraste em até 0,5 s, porque cerca de 40% das primeiras exibições no TikTok rodam sem som. Tenha movimento na animação já no 1º "
+  ],
+  "avisos": [],
+  "em": 1797699250,
+  "data": "2026-12-19"
 }

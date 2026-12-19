@@ -1,4 +1,27 @@
 {
+  "corte-das-coisas": {
+    "2026-12-26": {
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "comparacao",
+        "lista",
+        "revelacao",
+        "passos",
+        "lista",
+        "final"
+      ],
+      "duracao": 34.81,
+      "estrutura": "Mito x verdade: o que todo mundo acha que acontece x o que acontece de verdade",
+      "nota": 10.0,
+      "nota_juiz": 6.0,
+      "pauta": "Como o zíper foi inventado e por que ele nunca solta",
+      "recuperado_do_artefato": true,
+      "roteiro_por": "claude-code",
+      "status": "pronto",
+      "titulo": "O primeiro zíper abria sozinho. O de hoje não solta"
+    }
+  },
   "tiny-big-facts": {
     "2026-12-17": {
       "duracao": 39.22,
@@ -7,6 +30,33 @@
       "roteiro_por": "central",
       "status": "pronto",
       "titulo": "Why an octopus needs THREE hearts"
+    },
+    "2026-12-20": {
+      "cenas_tipos": [
+        "gancho",
+        "mascote",
+        "numero",
+        "lista",
+        "revelacao",
+        "mascote",
+        "passos",
+        "final"
+      ],
+      "duracao": 33.61,
+      "estrutura": "Pergunta absurda + escalada: cada cena deixa o fato mais estranho, a resposta só na virada",
+      "juiz_problemas": [
+        "0 s (q00): o gancho está bom. O texto 'SPITS 3 METERS. YOU CAN'T' já aparece inteiro e legível, com o peixe na tela, e a fala do 1º segundo já é o fato. Só um detalhe: o anel dourado passa por trás das letras e suja a leitura.",
+        "0-3 s, fala: a frase 'You can't' é contestável. Gente comum consegue cuspir água a mais de 3 m, e o canal vende fatos 'impossíveis mas verdadeiros'. O contraste em 2ª pessoa que de fato vale é atirar DE DENTRO D'ÁGUA e acertar.",
+        "3,1 s e 24,4 s: o quadro mascote aparece duas vezes, com o mesmo layout (balão branco, carinha de espanto grande e emoji em cima). Fica cara de repetição."
+      ],
+      "nota": 10.0,
+      "nota_juiz": 6.5,
+      "pauta": "The archerfish shoots insects off leaves with a jet of water",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "A fish that spits bugs off leaves from 3 meters away",
+      "voltas": 7
     }
   }
 }
