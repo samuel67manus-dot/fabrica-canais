@@ -58,6 +58,20 @@ def estrutura_do_dia(canal: dict, dia) -> str:
     return lista[dia.toordinal() % len(lista)] if lista else ""
 
 
+def braco_do_dia(canal: dict, dia) -> str:
+    """Teste A/B do gancho (estado/experimento.json, campo 'ab'): 'A' ou 'B', alternando por dia e defasado
+    entre canais, para que todo dia haja os 2 braços na conta. '' se o teste não está ligado ou acabou."""
+    import json
+
+    from .config import ESTADO
+
+    arq = ESTADO / "experimento.json"
+    ab = (json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}).get("ab") or {}
+    if not ab.get("ligado") or dia.isoformat() < ab.get("inicio", "9999") or dia.isoformat() > ab.get("fim", "0000"):
+        return ""
+    return "AB"[(dia.toordinal() + sum(map(ord, canal["slug"]))) % 2]
+
+
 FEITOS = ("pronto", "aprovado", "aguardando_aprovacao")
 
 

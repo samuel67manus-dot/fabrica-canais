@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import unicodedata
 from pathlib import Path
 from typing import Literal, Optional
 
@@ -46,12 +47,27 @@ class CenaRoteiro(BaseModel):
                        "Aparece grande e animado no topo da tela. Obrigatório no gancho.")
 
 
+MECANISMOS = ("contradicao", "numero", "cenario_voce", "pergunta", "consequencia", "erro_comum", "historia")
+
+
 class Roteiro(BaseModel):
-    titulo: str = Field(description="Título do Short, até 60 caracteres, com curiosidade, sem clickbait mentiroso.")
-    descricao: str
-    tags: list[str]
+    titulo: str = Field(description="Título do Short, até 60 caracteres, com curiosidade, sem clickbait mentiroso. "
+                        "A palavra_chave nos primeiros 40 caracteres.")
+    descricao: str = Field(description="1ª linha: o valor do vídeo com a palavra_chave (até 120 caracteres). "
+                           "Depois 1 a 2 frases naturais. Sem hashtags (vão em 'hashtags').")
+    tags: list[str] = Field(description="3 a 8 tags; a 1ª é a palavra_chave exata.")
     cenas: list[CenaRoteiro]
     fontes: list[str] = Field(default_factory=list, description="URLs que confirmam cada fato.")
+    palavra_chave: str = Field(default="", description="O nome do objeto/animal/caso como o público digita na busca "
+                               "(1 a 3 palavras: 'zíper', 'octopus', 'Antwerp heist'). Tem que aparecer no título "
+                               "(primeiros 40 caracteres), no gancho (fala ou texto) e na 1ª linha da descrição.")
+    mecanismo_gancho: str = Field(default="", description="Mecanismo do gancho escolhido: " + ", ".join(MECANISMOS) + ".")
+    ganchos_alternativos: list[str] = Field(default_factory=list, description="As outras 4 aberturas que você "
+                                            "escreveu antes de escolher, cada uma com outro mecanismo (hook-writer).")
+    hashtags: list[str] = Field(default_factory=list, description="2 a 4 hashtags de nicho (#zíper, #comofunciona), "
+                                "nunca genéricas (#fyp, #viral, #foryou, #shorts, #trending).")
+    legenda_tiktok: str = Field(default="", description="Legenda do TikTok (sem hashtags): começa pela palavra_chave, "
+                                "até 150 caracteres, frase de busca ('como o zíper fecha sem...').")
 
 
 INSTRUCOES = """Você escreve roteiros de YouTube Shorts / TikTok animados em 2D, feitos em código.
@@ -91,7 +107,28 @@ Fórmula (claude-animated-shorts, medida em Shorts virais): 1) gancho com um fat
 OBJETO NA TELA: preencha 'icone' com 1 emoji do objeto/animal/pessoa da cena (o zíper, o peixe, o banco)
 no gancho e em pelo menos metade das cenas. Sem isso a tela é só texto, e quem vê mudo não sabe do que é.
 Fala com cara de gente: sem "não é X, é Y" por enfeite, sem trios forçados, sem frase de efeito no fim de
-cada cena (regras da skill humanizer)."""
+cada cena (regras da skill humanizer).
+
+Regras das skills de redes sociais (youtube-shorts, tiktok-script, hook-writer, hashtag-strategy, 19/12/2026):
+6) PALAVRA-CHAVE TRIPLA: escolha a 'palavra_chave' (o nome do objeto/animal/caso como alguém busca) e ponha
+   nos 3 lugares que as plataformas leem: dita ou escrita no gancho, no título (primeiros 40 caracteres) e na
+   1ª linha da descrição. Quem vê mudo precisa saber DO QUE é o vídeo no primeiro segundo.
+7) VÁRIOS GANCHOS, ESCOLHA UM: escreva 5 aberturas com mecanismos diferentes (contradição, número, cenário
+   com "você", pergunta, consequência, erro comum, história), escolha a que abre a maior lacuna e que o vídeo
+   paga de verdade; ponha o mecanismo em 'mecanismo_gancho' e as outras 4 em 'ganchos_alternativos'.
+   A promessa do gancho tem que ser paga no vídeo (isca sem resposta derruba a retenção no meio).
+8) CONTINUIDADE NOS PRIMEIROS 6 s: a 2ª cena continua no mesmo objeto do gancho (mesmo 'icone'), sem trocar de
+   assunto. 89% dos explainers animados com mais de 60 milhões de views não cortam nos 6 s iniciais.
+9) ÂNGULO: escolha o detalhe que quase ninguém conta sobre o tema, não o fato mais repetido do nicho.
+10) HASHTAGS E LEGENDA: 2 a 4 hashtags de nicho em 'hashtags' (nada de #fyp, #viral, #foryou, #shorts);
+   'legenda_tiktok' começa pela palavra_chave, como frase de busca, até 150 caracteres.
+O que os Shorts animados mais vistos fazem (estudo de 46 Shorts com 60 milhões+ de views, nov/2026):
+a imagem já se mexe no 1º segundo; a voz abre com "If/When you..." ("Se você/Quando você...") em 69% dos
+explainers e diz "you/você" nos 3 primeiros segundos; pergunta pura só em 17%; mediana de 30 s. Títulos que
+funcionam dizem o objeto de forma concreta: "How Stitches Work", "The Reason The McFlurry Spoon Looks Weird",
+"Saws That Stop For Fingers (How?)". Em casos reais: contraste entre o plano gigante e a causa banal que derrubou
+tudo ("pegos por um sanduíche"), valor + tempo ("$136 milhões em 60 segundos") e a pergunta "então como
+pegaram eles?" no meio, antes da resposta."""
 
 ABERTURAS_PROIBIDAS = ["did you know", "have you ever", "ever wondered", "today", "in this video", "hey guys",
                        "você sabia", "voce sabia", "hoje", "neste vídeo", "nesse vídeo", "já parou pra pensar",
@@ -128,6 +165,44 @@ def primeira_palavra(titulo: str) -> str:
     while ws and ws[0] in ARTIGOS:
         ws = ws[1:]
     return ws[0] if ws else ""
+
+
+def _sem_acento(t: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def tem_chave(chave: str, texto: str) -> bool:
+    """A palavra-chave está no texto? Compara sem acento e pela raiz (5 letras), pela palavra mais longa da chave,
+    para 'zíper'/'zíperes' ou 'octopus'/'octopuses' contarem."""
+    ws = [w for w in re.findall(r"[\w'’]+", _sem_acento(chave)) if len(w) >= 3 and w not in ARTIGOS]
+    if not ws:
+        return False
+    alvo = max(ws, key=len)
+    raiz = alvo[: min(5, len(alvo))]
+    return any(w.startswith(raiz) for w in re.findall(r"[\w'’]+", _sem_acento(texto)))
+
+
+HASHTAGS_GENERICAS = {"fyp", "foryou", "foryoupage", "fy", "viral", "viralvideo", "trending", "shorts", "short",
+                      "explore", "parati", "paravoce", "tiktok", "youtube", "youtubeshorts", "reels", "fypシ"}
+
+ABERTURA_CENARIO = re.compile(r"^(if|when|imagine|se|quando|imagina)\b", re.I)
+SEGUNDA_PESSOA = re.compile(r"\b(you|your|você|voce|seu|sua|te|teu|tua)\b", re.I)
+
+
+def braco_ok(rot: "Roteiro", braco: str) -> str:
+    """Teste A/B do gancho (estado/experimento.json, 'ab'). Devolve o problema ou ''.
+    A = gancho de contradição/número (o jeito de antes); B = cenário em 2ª pessoa ("Se você..."/"When you...")."""
+    if not braco or not rot.cenas:
+        return ""
+    fala = rot.cenas[0].fala.strip()
+    cenario = bool(ABERTURA_CENARIO.match(fala)) and bool(SEGUNDA_PESSOA.search(" ".join(fala.split()[:8])))
+    if braco == "B" and not cenario:
+        return ("teste A/B de hoje = braço B: o gancho abre com um cenário na 2ª pessoa ('Se você...'/'Quando você...'/"
+                "'If you...'/'When you...') e mecanismo_gancho 'cenario_voce'")
+    if braco == "A" and (cenario or rot.mecanismo_gancho == "cenario_voce"):
+        return ("teste A/B de hoje = braço A: gancho de contradição ou número, sem abrir com 'Se você'/'Quando você'/"
+                "'If you'/'When you'")
+    return ""
 
 
 def faixa_cenas(canal: dict) -> tuple[int, int]:
@@ -323,7 +398,7 @@ def _palavras(t: str) -> int:
 
 
 def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
-                    seq_anterior: list[str] | tuple = ()) -> list[str]:
+                    seq_anterior: list[str] | tuple = (), braco: str = "") -> list[str]:
     """Regras em código. Devolve a lista de problemas (vazia = aprovado).
     `recentes`: títulos mais novos do canal, para não repetir o mesmo molde de título."""
     erros: list[str] = []
@@ -406,9 +481,66 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
         if len(c.icone.strip()) > 8 or re.search(r"[A-Za-z0-9À-ÿ]", c.icone):
             erros.append(f"'icone' precisa ser só 1 emoji (veio {c.icone[:12]!r})")
             break
+    erros += validar_redes(rot, braco)
     urls = {f.strip() for f in rot.fontes if f.strip().startswith("http")}
     if canal.get("checar_fatos") and not urls:
         erros.append("sem fontes: o fato precisa de pelo menos 1 URL")
     elif len(urls) < int(canal.get("fontes_minimas", 1)):
         erros.append(f"só {len(urls)} fonte(s); este canal pede {canal['fontes_minimas']} URLs diferentes")
     return erros
+
+
+def validar_redes(rot: Roteiro, braco: str = "") -> list[str]:
+    """Regras das skills de redes sociais (19/12/2026): palavra-chave tripla, vários ganchos, continuidade nos
+    6 s iniciais, hashtags de nicho, legenda do TikTok e o braço do teste A/B."""
+    erros: list[str] = []
+    chave = rot.palavra_chave.strip()
+    if not chave or len(chave) > 30 or len(chave.split()) > 3:
+        erros.append("palavra_chave vazia ou longa: ponha o nome do objeto/animal/caso como se busca (1 a 3 palavras)")
+    else:
+        if not tem_chave(chave, rot.titulo[:45]):
+            erros.append(f"título sem a palavra_chave '{chave}' nos primeiros 40 caracteres (busca de Shorts)")
+        if rot.cenas and not tem_chave(chave, rot.cenas[0].fala + " " + rot.cenas[0].texto):
+            erros.append(f"gancho não diz nem mostra '{chave}': quem vê mudo não sabe do que é o vídeo")
+        if not tem_chave(chave, rot.descricao.strip().split("\n")[0][:120]):
+            erros.append(f"1ª linha da descrição sem '{chave}'")
+        if rot.tags and not tem_chave(chave, rot.tags[0]):
+            erros.append(f"a 1ª tag tem que ser a palavra_chave ('{chave}')")
+    alts = {a.strip().lower() for a in rot.ganchos_alternativos if a.strip()}
+    if rot.cenas:
+        alts.discard(rot.cenas[0].fala.strip().lower())
+    if len(alts) < 3:
+        erros.append("escreva pelo menos 4 ganchos alternativos com mecanismos diferentes em 'ganchos_alternativos' "
+                     "e escolha o melhor para a 1ª cena")
+    if rot.mecanismo_gancho not in MECANISMOS:
+        erros.append(f"mecanismo_gancho precisa ser um de: {', '.join(MECANISMOS)}")
+    if len(rot.cenas) >= 2 and rot.cenas[0].icone.strip() and rot.cenas[1].icone.strip() != rot.cenas[0].icone.strip():
+        erros.append("2ª cena troca de objeto: repita o 'icone' do gancho na 2ª cena (sem corte de assunto nos 6 s iniciais)")
+    tags_h = [h.strip().lstrip("#") for h in rot.hashtags if h.strip()]
+    if not 2 <= len(tags_h) <= 4:
+        erros.append("use 2 a 4 hashtags de nicho em 'hashtags'")
+    genericas = [h for h in tags_h if _sem_acento(h) in HASHTAGS_GENERICAS]
+    if genericas:
+        erros.append(f"hashtag genérica ({', '.join('#' + g for g in genericas)}): troque por uma do nicho")
+    if any(" " in h for h in tags_h):
+        erros.append("hashtag com espaço")
+    leg = rot.legenda_tiktok.strip()
+    if not leg or len(leg) > 150 or "#" in leg:
+        erros.append("legenda_tiktok vazia, com hashtag ou com mais de 150 caracteres")
+    elif chave and not tem_chave(chave, leg[:60]):
+        erros.append(f"legenda_tiktok não começa pela palavra_chave '{chave}'")
+    prob = braco_ok(rot, braco)
+    if prob:
+        erros.append(prob)
+    return erros
+
+
+def hashtags_txt(meta: dict, n: int = 4) -> str:
+    """'#zíper #comofunciona' a partir do roteiro, sem as genéricas e sem repetir."""
+    vistos, out = set(), []
+    for h in meta.get("hashtags") or []:
+        h = h.strip().lstrip("#").replace(" ", "")
+        if h and _sem_acento(h) not in HASHTAGS_GENERICAS and h.lower() not in vistos:
+            vistos.add(h.lower())
+            out.append("#" + h)
+    return " ".join(out[:n])

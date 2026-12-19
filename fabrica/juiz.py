@@ -24,6 +24,10 @@ class Veredito(BaseModel):
     nota: float = Field(ge=0, le=10, description="0 a 10: chance de segurar o público do canal até o fim.")
     problemas: list[str] = Field(description="Cada problema visto, com o segundo e o quadro (ex.: '12 s: texto cobre o objeto').")
     correcoes: str = Field(description="O que mudar no roteiro na próxima volta, em instruções curtas e concretas.")
+    parar: float | None = Field(default=None, ge=0, le=10, description="Degrau 1 (0-3 s): para o dedo de quem vê mudo?")
+    segurar: float | None = Field(default=None, ge=0, le=10, description="Degrau 2: segura até o fim (ritmo, 1 ideia)?")
+    angulo: float | None = Field(default=None, ge=0, le=10, description="Degrau 3: traz um detalhe novo, não o fato batido?")
+    loop: float | None = Field(default=None, ge=0, le=10, description="Degrau 4: o fim emenda no começo e dá vontade de rever?")
 
 
 INSTRUCOES = """Você é o juiz de qualidade de Shorts animados em 2D feitos em código (Remotion).
@@ -40,6 +44,17 @@ público; quem sai, sai no começo. A duração alvo vem no pedido (curta; a com
 4) Loop: o último quadro e a última frase emendam no primeiro? Cartão de "siga" ou fim parado é problema.
 5) Parece molde repetido? Compare só com o que o pedido trouxer (títulos recentes e sequência de cenas do
    último vídeo); se o pedido não trouxer, não julgue este item.
+6) Escada de retenção (skill youtube-shorts): dê também as notas 'parar' (0-3 s), 'segurar' (ritmo até o
+   fim), 'angulo' (informação nova) e 'loop'. A nota geral não passa de 7 se 'parar' for menor que 7.
+7) Regras tiradas de 46 Shorts animados com 60 milhões+ de views (nov/2026), cobre cada uma:
+   a) o quadro 0 mostra O OBJETO (ou a mão/o corpo usando o objeto) e não só texto; quem vê mudo tem que saber
+      do que é o vídeo; a palavra-chave do título tem que estar dita ou escrita no 1º segundo;
+   b) nos 6 s iniciais o assunto não troca: o mesmo objeto segue na tela (89% dos explainers não cortam);
+   c) o gancho fala com o espectador ("you/você", "When you...") ou mostra algo que ele faz ou sente;
+   d) a promessa do gancho é paga no vídeo: gancho que promete e não entrega é problema grave (isca);
+   e) o ângulo é o detalhe que quase ninguém conta, não o fato mais repetido do nicho;
+   f) em casos reais (golpes, crimes): contraste entre o plano enorme e a causa banal que derrubou tudo, e uma
+      pergunta no meio ("então como pegaram eles?") antes da resposta.
 Seja duro: 8 é bom de verdade, 6 é mediano. Só aponte o que viu nos quadros
 ou no roteiro; não invente. Em 'correcoes', escreva só o que o roteiro pode mudar (cenas, falas, textos,
 tipos de cena, ordem), porque o visual de cada tipo de cena é fixo no código."""
@@ -77,6 +92,7 @@ def julgar(canal: dict, roteiro: dict, cenas: list[dict], video: Path, duracao: 
         f"Canal: {canal['nome']} ({canal['idioma']}). Estilo: {canal['estilo'].strip()}\n"
         f"Quadros (abra todos): {', '.join(p.name for p in imgs)}\n"
         f"Título: {roteiro.get('titulo', '')}\n"
+        f"Palavra-chave: {roteiro.get('palavra_chave', '')} | mecanismo do gancho: {roteiro.get('mecanismo_gancho', '')}\n"
         f"Duração alvo: {canal['duracao_alvo'][0]} a {canal['duracao_alvo'][1]} s (versão {canal.get('versao', 'curta')}); "
         f"este vídeo tem {duracao:.0f} s.\n"
         + (f"{brief_dados}\nUse esses dados: cobre do vídeo o que funcionou no canal e aponte se repete o que não funcionou.\n"

@@ -54,6 +54,11 @@ def _log_medicao(m: dict) -> None:
                 f"(base queda {c['base_queda']}, antes {c['base_antes']}) -> {c['veredito']}")
         else:
             log(f"[medir] {slug}: {c['veredito']}")
+    ab = (m or {}).get("ab")
+    if ab:
+        b = ab["bracos"]
+        log(f"[medir] teste A/B do gancho: A n={b['A']['n']} rel={b['A']['mediana_rel']} pct={b['A']['pct_mediano']} | "
+            f"B n={b['B']['n']} rel={b['B']['mediana_rel']} pct={b['B']['pct_mediano']} -> {ab['veredito']}")
 
 
 def cmd_medir(args) -> int:
@@ -106,7 +111,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         if not pauta_forcada or meta.get("pauta") == pauta_forcada:
             campos = dict(pauta=meta.get("pauta"), status="pronto", titulo=meta.get("titulo"),
                           nota=meta.get("nota_retencao"), nota_juiz=meta.get("nota_juiz"), duracao=meta.get("duracao"),
-                          roteiro_por=meta.get("roteiro_por"), estrutura=meta.get("estrutura"),
+                          roteiro_por=meta.get("roteiro_por"), estrutura=meta.get("estrutura"), braco=meta.get("braco", ""),
                           cenas_tipos=[c.get("tipo") for c in meta.get("cenas", [])], recuperado_do_artefato=True)
             log(f"[produzir] {slug} {dia} {versao}: vídeo pronto de rodada anterior, estado recuperado do meta.json")
             if completa:
@@ -137,9 +142,16 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     recentes = pauta.titulos_recentes(slug, dia.isoformat())
     seq_ant = pauta.sequencia_anterior(slug, dia.isoformat())
     estrutura = pauta.estrutura_do_dia(canal, dia)
+    braco = "" if completa else pauta.braco_do_dia(canal, dia)
     extra = []
     if estrutura:
         extra.append(f"Estrutura de hoje (siga): {estrutura}")
+    if braco == "B":
+        extra.append("Teste A/B do gancho, braço B: abra com um cenário na 2ª pessoa ('Se você...'/'Quando você...'/"
+                     "'If you...'/'When you...'), mecanismo_gancho 'cenario_voce'. O resto do vídeo segue as regras.")
+    elif braco == "A":
+        extra.append("Teste A/B do gancho, braço A: abra com contradição ou número (não comece com 'Se você'/"
+                     "'Quando você'/'If you'/'When you').")
     if recentes:
         extra.append("Títulos mais recentes do canal (não comece igual nem use o mesmo molde): " + " | ".join(recentes))
     if seq_ant:
@@ -170,7 +182,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                 break
             raise
         log(f"[volta {volta}/{ITERACOES}] roteiro escrito por {origem}")
-        erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant)
+        erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant, braco)
         if erros:
             feedback = ("; ".join(erros) + "\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o "
                         "que já está certo):\n" + roteiro.versao_anterior(rot))
@@ -241,7 +253,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     capa(video, min(1.2, duracao / 2), pasta / "capa.jpg")
     meta = {**rot.model_dump(), "pauta": tema, "roteiro_por": origem, "nota_retencao": nota, "motivos": motivos,
             "duracao": duracao, "nota_juiz": nota_juiz, "juiz": d["juiz"], "voltas": historico,
-            "brief_dados": contexto, "estrutura": estrutura, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando}
+            "brief_dados": contexto, "estrutura": estrutura, "braco": braco, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     # pedido dele (19/12): nota baixa, juiz fora do ar ou skill faltando não seguram o vídeo; segue o melhor
     # e fica registrado no meta.json. Só o canal com aprovacao_humana (casos reais) espera o ok.
@@ -257,7 +269,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     campos = dict(pauta=tema, status=status, titulo=rot.titulo, nota=nota,
                   nota_juiz=nota_juiz, voltas=volta, juiz_problemas=((d["juiz"] or {}).get("problemas") or [])[:3],
                   duracao=duracao, roteiro_por=origem, skills_faltando=faltando,
-                  estrutura=estrutura, cenas_tipos=[c.tipo for c in rot.cenas])
+                  estrutura=estrutura, cenas_tipos=[c.tipo for c in rot.cenas], braco=braco,
+                  mecanismo_gancho=rot.mecanismo_gancho, palavra_chave=rot.palavra_chave)
     if completa:
         return estado.atualizar(slug, dia.isoformat(), completa=campos)["completa"]
     return estado.atualizar(slug, dia.isoformat(), **campos)
@@ -319,6 +332,8 @@ def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
         from .publicar_tiktok import enviar
 
         res = enviar(canal, video, meta)
+        if res.get("modo") != "direto":
+            log(f"[tiktok] rascunho no app de {canal['tiktok'].get('handle')}: cole esta legenda ao publicar -> {res['legenda']}")
     log(f"[publicar] {slug} {plataforma}: {res}")
     return estado.atualizar(slug, dia.isoformat(), **{plataforma: {"ok": True, **res}})
 

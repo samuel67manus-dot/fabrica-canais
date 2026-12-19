@@ -15,6 +15,7 @@ import requests
 
 from . import central
 from .config import ErroFabrica
+from .roteiro import HASHTAGS_GENERICAS, _sem_acento, hashtags_txt
 
 API = "https://www.googleapis.com/youtube/v3"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
@@ -30,9 +31,23 @@ def _canal_do_token(tok: str) -> str:
     return itens[0]["id"] if itens else ""
 
 
+def tags_youtube(meta: dict) -> list[str]:
+    """1ª tag = a palavra-chave exata (skill youtube-publishing-and-metadata); sem genéricas, sem repetir."""
+    vistos, out = set(), []
+    for t in [meta.get("palavra_chave", "")] + list(meta.get("tags", [])):
+        t = (t or "").strip().lstrip("#")
+        if t and len(t) < 40 and t.lower() not in vistos and _sem_acento(t).replace(" ", "") not in HASHTAGS_GENERICAS:
+            vistos.add(t.lower())
+            out.append(t)
+    return out[:15]
+
+
 def corpo(canal: dict, meta: dict, quando: datetime) -> dict:
     yt = canal["youtube"]
     descricao = meta["descricao"].strip()
+    tags_h = hashtags_txt(meta, 3)  # o YouTube mostra até 3 hashtags acima do título; só de nicho
+    if tags_h:
+        descricao += "\n\n" + tags_h
     if meta.get("fontes"):
         descricao += "\n\nSources:\n" + "\n".join(meta["fontes"][:5])
     for extra in (canal.get("rodape"), (canal.get("musica") or {}).get("credito")):
@@ -42,7 +57,7 @@ def corpo(canal: dict, meta: dict, quando: datetime) -> dict:
         "snippet": {
             "title": meta["titulo"][:100],
             "description": descricao[:4900],
-            "tags": [t for t in meta.get("tags", []) if len(t) < 40][:15],
+            "tags": tags_youtube(meta),
             "categoryId": yt.get("categoria", "27"),
             "defaultLanguage": canal["idioma"],
             "defaultAudioLanguage": yt.get("idioma_audio", canal["idioma"]),

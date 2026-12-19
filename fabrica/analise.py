@@ -170,11 +170,14 @@ def analisar_canal(resumo: dict, slug: str) -> dict:
         linhas.append("evite o que o juiz apontou nos últimos vídeos: " + "; ".join(hist["problemas_recentes"][:3]))
     for l in tend.get("linhas", [])[:3]:
         linhas.append(f"tendência ({tend.get('data')}): {l}")
-    from .medir import linha_brief
+    from .medir import linha_ab, linha_brief
 
     exp = linha_brief(slug)
     if exp:
         linhas.insert(0, exp)
+    ab = linha_ab()
+    if ab:
+        linhas.insert(0, ab)
 
     return {"canal": slug, "tem_dados": bool(com) or any(p.get("zerado") for p in plats.values()), "plataformas": plats, "fabrica": hist,
             "tendencias": tend.get("linhas", []), "linhas": linhas[:10], "avisos": avisos,

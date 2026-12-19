@@ -65,6 +65,26 @@ ficou todo em 0. O diagnóstico e as fontes estão em `canais-dark/engajamento/`
 - Medição: cada `analisar` guarda a foto das views (`estado/fotos-<canal>.jsonl`); `python -m fabrica medir`
   compara os Shorts novos (~40 h de vida) com a base de `estado/experimento.json` e o resultado entra no brief.
 
+## Skills de redes sociais (19/12/2026, noite)
+
+Plugin Social Media Skills (youtube-shorts, tiktok-script, hook-writer, short-form-video-script, hashtag-strategy,
+youtube-publishing-and-metadata, viral-reverse-engineering, experimentation-and-ab-testing) aplicado em código:
+
+- **Palavra-chave tripla:** `palavra_chave` no gancho, nos primeiros 40 caracteres do título, na 1ª linha da
+  descrição e como 1ª tag (busca de Shorts e TikTok lê fala, tela e legenda).
+- **5 ganchos, escolhe 1:** o roteiro traz `ganchos_alternativos` (4) e `mecanismo_gancho`; a promessa tem que ser paga.
+- **Continuidade nos 6 s iniciais:** a 2ª cena mantém o objeto do gancho (89% dos explainers animados com 60M+
+  views não cortam nos 6 s iniciais; estudo de 46 Shorts, cleancapture.co.uk, nov/2026).
+- **Hashtags de nicho:** 2 a 4, sem #fyp/#viral/#shorts; até 3 vão na descrição do YouTube; tags sem genéricas.
+- **Legenda do TikTok:** `legenda_tiktok` + hashtags + aviso de voz sintética. No modo inbox a API não leva legenda:
+  ela sai no log (`[tiktok] ... cole esta legenda`) e no estado (`tiktok.legenda`) para colar ao publicar.
+- **Juiz com a escada de retenção:** notas `parar`, `segurar`, `angulo`, `loop`; geral no máximo 7 se `parar` < 7;
+  regras tiradas dos virais (objeto no quadro 0, "você" no gancho, sem isca, ângulo novo, contraste plano x causa
+  banal nos casos reais).
+- **Teste A/B do gancho** (`ab` em `estado/experimento.json`, 21/12/2026 a 10/01/2027): braço A contradição/número x
+  braço B cenário com "você". Sorteio por dia e canal antes do roteiro; `medir` compara views em ~40 h relativas à
+  mediana do canal, com guarda de % assistido; decide com 6 em cada braço e efeito de 1,2x.
+
 ## Travas (nada sai sem você)
 
 0. Os horários do GitHub só rodam com a variável do repositório `FABRICA_LIGADA` = `sim`.
