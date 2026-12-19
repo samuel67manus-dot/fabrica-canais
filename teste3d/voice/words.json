@@ -1,0 +1,1256 @@
+[
+{
+"id": "s01",
+"word": "This",
+"start": 0.0,
+"end": 0.76
+},
+{
+"id": "s01",
+"word": "shrimp",
+"start": 0.76,
+"end": 1.06
+},
+{
+"id": "s01",
+"word": "just",
+"start": 1.06,
+"end": 1.32
+},
+{
+"id": "s01",
+"word": "knocked",
+"start": 1.32,
+"end": 1.6
+},
+{
+"id": "s01",
+"word": "out",
+"start": 1.6,
+"end": 1.76
+},
+{
+"id": "s01",
+"word": "a",
+"start": 1.76,
+"end": 1.88
+},
+{
+"id": "s01",
+"word": "fish.",
+"start": 1.88,
+"end": 2.2
+},
+{
+"id": "s01",
+"word": "And",
+"start": 2.36,
+"end": 2.68
+},
+{
+"id": "s01",
+"word": "it",
+"start": 2.68,
+"end": 2.8
+},
+{
+"id": "s01",
+"word": "never",
+"start": 2.8,
+"end": 3.0
+},
+{
+"id": "s01",
+"word": "touched",
+"start": 3.0,
+"end": 3.32
+},
+{
+"id": "s01",
+"word": "it.",
+"start": 3.32,
+"end": 3.58
+},
+{
+"id": "s02",
+"word": "No",
+"start": 4.28,
+"end": 4.76
+},
+{
+"id": "s02",
+"word": "bite.",
+"start": 4.76,
+"end": 5.02
+},
+{
+"id": "s02",
+"word": "No",
+"start": 5.16,
+"end": 5.28
+},
+{
+"id": "s02",
+"word": "sting.",
+"start": 5.28,
+"end": 5.58
+},
+{
+"id": "s02",
+"word": "All",
+"start": 5.82,
+"end": 6.08
+},
+{
+"id": "s02",
+"word": "it",
+"start": 6.08,
+"end": 6.18
+},
+{
+"id": "s02",
+"word": "did",
+"start": 6.18,
+"end": 6.32
+},
+{
+"id": "s02",
+"word": "was",
+"start": 6.32,
+"end": 6.46
+},
+{
+"id": "s02",
+"word": "close",
+"start": 6.46,
+"end": 6.68
+},
+{
+"id": "s02",
+"word": "one",
+"start": 6.68,
+"end": 6.94
+},
+{
+"id": "s02",
+"word": "claw.",
+"start": 6.94,
+"end": 7.26
+},
+{
+"id": "s02",
+"word": "So",
+"start": 7.5,
+"end": 7.72
+},
+{
+"id": "s02",
+"word": "what",
+"start": 7.72,
+"end": 7.88
+},
+{
+"id": "s02",
+"word": "hit",
+"start": 7.88,
+"end": 8.02
+},
+{
+"id": "s02",
+"word": "the",
+"start": 8.02,
+"end": 8.14
+},
+{
+"id": "s02",
+"word": "fish?",
+"start": 8.14,
+"end": 8.46
+},
+{
+"id": "s03",
+"word": "Go",
+"start": 9.18,
+"end": 9.66
+},
+{
+"id": "s03",
+"word": "back.",
+"start": 9.66,
+"end": 9.96
+},
+{
+"id": "s03",
+"word": "Watch",
+"start": 10.04,
+"end": 10.24
+},
+{
+"id": "s03",
+"word": "the",
+"start": 10.24,
+"end": 10.38
+},
+{
+"id": "s03",
+"word": "claw.",
+"start": 10.38,
+"end": 10.68
+},
+{
+"id": "s03",
+"word": "It",
+"start": 10.84,
+"end": 11.0
+},
+{
+"id": "s03",
+"word": "cocks",
+"start": 11.0,
+"end": 11.28
+},
+{
+"id": "s03",
+"word": "open,",
+"start": 11.28,
+"end": 11.56
+},
+{
+"id": "s03",
+"word": "like",
+"start": 11.56,
+"end": 11.7
+},
+{
+"id": "s03",
+"word": "a",
+"start": 11.7,
+"end": 11.8
+},
+{
+"id": "s03",
+"word": "hammer.",
+"start": 11.8,
+"end": 12.08
+},
+{
+"id": "s03",
+"word": "The",
+"start": 12.4,
+"end": 12.64
+},
+{
+"id": "s03",
+"word": "fish",
+"start": 12.64,
+"end": 12.86
+},
+{
+"id": "s03",
+"word": "swims",
+"start": 12.86,
+"end": 13.2
+},
+{
+"id": "s03",
+"word": "closer.",
+"start": 13.2,
+"end": 13.62
+},
+{
+"id": "s04",
+"word": "Snap.",
+"start": 14.68,
+"end": 15.04
+},
+{
+"id": "s04",
+"word": "It",
+"start": 15.18,
+"end": 15.34
+},
+{
+"id": "s04",
+"word": "shuts",
+"start": 15.34,
+"end": 15.6
+},
+{
+"id": "s04",
+"word": "in",
+"start": 15.6,
+"end": 15.78
+},
+{
+"id": "s04",
+"word": "under",
+"start": 15.78,
+"end": 15.94
+},
+{
+"id": "s04",
+"word": "a",
+"start": 15.94,
+"end": 16.04
+},
+{
+"id": "s04",
+"word": "millisecond.",
+"start": 16.04,
+"end": 16.62
+},
+{
+"id": "s04",
+"word": "You",
+"start": 16.84,
+"end": 17.18
+},
+{
+"id": "s04",
+"word": "blink",
+"start": 17.18,
+"end": 17.38
+},
+{
+"id": "s04",
+"word": "a",
+"start": 17.38,
+"end": 17.52
+},
+{
+"id": "s04",
+"word": "hundred",
+"start": 17.52,
+"end": 17.74
+},
+{
+"id": "s04",
+"word": "times",
+"start": 17.74,
+"end": 18.14
+},
+{
+"id": "s04",
+"word": "slower",
+"start": 18.14,
+"end": 18.5
+},
+{
+"id": "s04",
+"word": "than",
+"start": 18.5,
+"end": 18.72
+},
+{
+"id": "s04",
+"word": "that.",
+"start": 18.72,
+"end": 19.02
+},
+{
+"id": "s05",
+"word": "But",
+"start": 19.64,
+"end": 20.12
+},
+{
+"id": "s05",
+"word": "look.",
+"start": 20.12,
+"end": 20.38
+},
+{
+"id": "s05",
+"word": "The",
+"start": 20.5,
+"end": 20.62
+},
+{
+"id": "s05",
+"word": "claw",
+"start": 20.62,
+"end": 20.84
+},
+{
+"id": "s05",
+"word": "missed.",
+"start": 20.84,
+"end": 21.24
+},
+{
+"id": "s05",
+"word": "It",
+"start": 21.42,
+"end": 21.66
+},
+{
+"id": "s05",
+"word": "was",
+"start": 21.66,
+"end": 21.8
+},
+{
+"id": "s05",
+"word": "never",
+"start": 21.8,
+"end": 22.0
+},
+{
+"id": "s05",
+"word": "aiming",
+"start": 22.0,
+"end": 22.28
+},
+{
+"id": "s05",
+"word": "the",
+"start": 22.28,
+"end": 22.44
+},
+{
+"id": "s05",
+"word": "claw.",
+"start": 22.44,
+"end": 22.72
+},
+{
+"id": "s06",
+"word": "It",
+"start": 23.44,
+"end": 23.92
+},
+{
+"id": "s06",
+"word": "was",
+"start": 23.92,
+"end": 24.06
+},
+{
+"id": "s06",
+"word": "aiming",
+"start": 24.06,
+"end": 24.34
+},
+{
+"id": "s06",
+"word": "the",
+"start": 24.34,
+"end": 24.52
+},
+{
+"id": "s06",
+"word": "water.",
+"start": 24.52,
+"end": 24.8
+},
+{
+"id": "s06",
+"word": "A",
+"start": 25.1,
+"end": 25.46
+},
+{
+"id": "s06",
+"word": "jet",
+"start": 25.46,
+"end": 25.68
+},
+{
+"id": "s06",
+"word": "shoots",
+"start": 25.68,
+"end": 26.02
+},
+{
+"id": "s06",
+"word": "out",
+"start": 26.02,
+"end": 26.2
+},
+{
+"id": "s06",
+"word": "at",
+"start": 26.2,
+"end": 26.34
+},
+{
+"id": "s06",
+"word": "ninety",
+"start": 26.34,
+"end": 26.64
+},
+{
+"id": "s06",
+"word": "kilometers",
+"start": 26.64,
+"end": 27.1
+},
+{
+"id": "s06",
+"word": "an",
+"start": 27.1,
+"end": 27.38
+},
+{
+"id": "s06",
+"word": "hour.",
+"start": 27.38,
+"end": 27.6
+},
+{
+"id": "s07",
+"word": "So",
+"start": 28.3,
+"end": 28.86
+},
+{
+"id": "s07",
+"word": "fast,",
+"start": 28.86,
+"end": 29.32
+},
+{
+"id": "s07",
+"word": "the",
+"start": 29.52,
+"end": 29.54
+},
+{
+"id": "s07",
+"word": "water",
+"start": 29.54,
+"end": 29.84
+},
+{
+"id": "s07",
+"word": "rips",
+"start": 29.84,
+"end": 30.14
+},
+{
+"id": "s07",
+"word": "open,",
+"start": 30.14,
+"end": 30.46
+},
+{
+"id": "s07",
+"word": "and",
+"start": 30.46,
+"end": 30.92
+},
+{
+"id": "s07",
+"word": "leaves",
+"start": 30.92,
+"end": 31.16
+},
+{
+"id": "s07",
+"word": "a",
+"start": 31.16,
+"end": 31.28
+},
+{
+"id": "s07",
+"word": "bubble",
+"start": 31.28,
+"end": 31.52
+},
+{
+"id": "s07",
+"word": "of",
+"start": 31.52,
+"end": 31.68
+},
+{
+"id": "s07",
+"word": "almost",
+"start": 31.68,
+"end": 31.98
+},
+{
+"id": "s07",
+"word": "nothing.",
+"start": 31.98,
+"end": 32.32
+},
+{
+"id": "s08",
+"word": "But",
+"start": 33.02,
+"end": 33.58
+},
+{
+"id": "s08",
+"word": "the",
+"start": 33.58,
+"end": 33.72
+},
+{
+"id": "s08",
+"word": "ocean",
+"start": 33.72,
+"end": 34.08
+},
+{
+"id": "s08",
+"word": "hates",
+"start": 34.08,
+"end": 34.38
+},
+{
+"id": "s08",
+"word": "nothing.",
+"start": 34.38,
+"end": 34.76
+},
+{
+"id": "s08",
+"word": "It",
+"start": 35.08,
+"end": 35.52
+},
+{
+"id": "s08",
+"word": "slams",
+"start": 35.52,
+"end": 35.98
+},
+{
+"id": "s08",
+"word": "that",
+"start": 35.98,
+"end": 36.16
+},
+{
+"id": "s08",
+"word": "bubble",
+"start": 36.16,
+"end": 36.46
+},
+{
+"id": "s08",
+"word": "shut,",
+"start": 36.46,
+"end": 36.84
+},
+{
+"id": "s08",
+"word": "from",
+"start": 36.84,
+"end": 37.16
+},
+{
+"id": "s08",
+"word": "every",
+"start": 37.16,
+"end": 37.5
+},
+{
+"id": "s08",
+"word": "side",
+"start": 37.5,
+"end": 37.82
+},
+{
+"id": "s08",
+"word": "at",
+"start": 37.82,
+"end": 37.96
+},
+{
+"id": "s08",
+"word": "once.",
+"start": 37.96,
+"end": 38.3
+},
+{
+"id": "s09",
+"word": "Boom.",
+"start": 39.04,
+"end": 39.6
+},
+{
+"id": "s09",
+"word": "That",
+"start": 39.82,
+"end": 40.0
+},
+{
+"id": "s09",
+"word": "is",
+"start": 40.0,
+"end": 40.12
+},
+{
+"id": "s09",
+"word": "what",
+"start": 40.12,
+"end": 40.24
+},
+{
+"id": "s09",
+"word": "hit",
+"start": 40.24,
+"end": 40.4
+},
+{
+"id": "s09",
+"word": "the",
+"start": 40.4,
+"end": 40.5
+},
+{
+"id": "s09",
+"word": "fish.",
+"start": 40.5,
+"end": 40.82
+},
+{
+"id": "s09",
+"word": "A",
+"start": 41.06,
+"end": 41.36
+},
+{
+"id": "s09",
+"word": "hole",
+"start": 41.36,
+"end": 41.56
+},
+{
+"id": "s09",
+"word": "in",
+"start": 41.56,
+"end": 41.7
+},
+{
+"id": "s09",
+"word": "the",
+"start": 41.7,
+"end": 41.78
+},
+{
+"id": "s09",
+"word": "water,",
+"start": 41.78,
+"end": 42.06
+},
+{
+"id": "s09",
+"word": "closing.",
+"start": 42.06,
+"end": 42.5
+},
+{
+"id": "s10",
+"word": "For",
+"start": 43.26,
+"end": 43.82
+},
+{
+"id": "s10",
+"word": "an",
+"start": 43.82,
+"end": 43.94
+},
+{
+"id": "s10",
+"word": "instant,",
+"start": 43.94,
+"end": 44.34
+},
+{
+"id": "s10",
+"word": "the",
+"start": 44.68,
+"end": 44.76
+},
+{
+"id": "s10",
+"word": "inside",
+"start": 44.76,
+"end": 45.12
+},
+{
+"id": "s10",
+"word": "gets",
+"start": 45.12,
+"end": 45.5
+},
+{
+"id": "s10",
+"word": "nearly",
+"start": 45.5,
+"end": 45.84
+},
+{
+"id": "s10",
+"word": "as",
+"start": 45.84,
+"end": 46.08
+},
+{
+"id": "s10",
+"word": "hot",
+"start": 46.08,
+"end": 46.36
+},
+{
+"id": "s10",
+"word": "as",
+"start": 46.36,
+"end": 46.58
+},
+{
+"id": "s10",
+"word": "the",
+"start": 46.58,
+"end": 46.7
+},
+{
+"id": "s10",
+"word": "surface",
+"start": 46.7,
+"end": 46.98
+},
+{
+"id": "s10",
+"word": "of",
+"start": 46.98,
+"end": 47.14
+},
+{
+"id": "s10",
+"word": "the",
+"start": 47.14,
+"end": 47.24
+},
+{
+"id": "s10",
+"word": "Sun.",
+"start": 47.24,
+"end": 47.5
+},
+{
+"id": "s10",
+"word": "It",
+"start": 47.76,
+"end": 48.14
+},
+{
+"id": "s10",
+"word": "even",
+"start": 48.14,
+"end": 48.38
+},
+{
+"id": "s10",
+"word": "flashes.",
+"start": 48.38,
+"end": 48.8
+},
+{
+"id": "s11",
+"word": "So",
+"start": 49.58,
+"end": 50.14
+},
+{
+"id": "s11",
+"word": "this",
+"start": 50.14,
+"end": 50.34
+},
+{
+"id": "s11",
+"word": "little",
+"start": 50.34,
+"end": 50.54
+},
+{
+"id": "s11",
+"word": "guy",
+"start": 50.54,
+"end": 50.8
+},
+{
+"id": "s11",
+"word": "carries",
+"start": 50.8,
+"end": 51.22
+},
+{
+"id": "s11",
+"word": "a",
+"start": 51.22,
+"end": 51.38
+},
+{
+"id": "s11",
+"word": "hammer",
+"start": 51.38,
+"end": 51.72
+},
+{
+"id": "s11",
+"word": "made",
+"start": 51.72,
+"end": 51.94
+},
+{
+"id": "s11",
+"word": "of",
+"start": 51.94,
+"end": 52.08
+},
+{
+"id": "s11",
+"word": "nothing.",
+"start": 52.08,
+"end": 52.34
+},
+{
+"id": "s11",
+"word": "And",
+"start": 52.58,
+"end": 53.0
+},
+{
+"id": "s11",
+"word": "he",
+"start": 53.0,
+"end": 53.1
+},
+{
+"id": "s11",
+"word": "still",
+"start": 53.1,
+"end": 53.32
+},
+{
+"id": "s11",
+"word": "spends",
+"start": 53.32,
+"end": 53.62
+},
+{
+"id": "s11",
+"word": "his",
+"start": 53.62,
+"end": 53.84
+},
+{
+"id": "s11",
+"word": "life",
+"start": 53.84,
+"end": 54.08
+},
+{
+"id": "s11",
+"word": "hiding",
+"start": 54.08,
+"end": 54.44
+},
+{
+"id": "s11",
+"word": "in",
+"start": 54.44,
+"end": 54.58
+},
+{
+"id": "s11",
+"word": "a",
+"start": 54.58,
+"end": 54.66
+},
+{
+"id": "s11",
+"word": "hole.",
+"start": 54.66,
+"end": 54.9
+},
+{
+"id": "s11",
+"word": "Why?",
+"start": 55.28,
+"end": 55.7
+},
+{
+"id": "s12",
+"word": "Because",
+"start": 56.46,
+"end": 56.98
+},
+{
+"id": "s12",
+"word": "he",
+"start": 56.98,
+"end": 57.18
+},
+{
+"id": "s12",
+"word": "can",
+"start": 57.18,
+"end": 57.36
+},
+{
+"id": "s12",
+"word": "barely",
+"start": 57.36,
+"end": 57.66
+},
+{
+"id": "s12",
+"word": "see",
+"start": 57.66,
+"end": 57.92
+},
+{
+"id": "s12",
+"word": "who",
+"start": 57.92,
+"end": 58.1
+},
+{
+"id": "s12",
+"word": "is",
+"start": 58.1,
+"end": 58.26
+},
+{
+"id": "s12",
+"word": "coming.",
+"start": 58.26,
+"end": 58.54
+},
+{
+"id": "s13",
+"word": "So",
+"start": 59.24,
+"end": 59.76
+},
+{
+"id": "s13",
+"word": "he",
+"start": 59.76,
+"end": 59.86
+},
+{
+"id": "s13",
+"word": "got",
+"start": 59.86,
+"end": 59.98
+},
+{
+"id": "s13",
+"word": "a",
+"start": 59.98,
+"end": 60.1
+},
+{
+"id": "s13",
+"word": "roommate.",
+"start": 60.1,
+"end": 60.44
+},
+{
+"id": "s13",
+"word": "A",
+"start": 60.74,
+"end": 61.06
+},
+{
+"id": "s13",
+"word": "goby",
+"start": 61.06,
+"end": 61.38
+},
+{
+"id": "s13",
+"word": "fish,",
+"start": 61.38,
+"end": 61.74
+},
+{
+"id": "s13",
+"word": "with",
+"start": 61.74,
+"end": 61.96
+},
+{
+"id": "s13",
+"word": "better",
+"start": 61.96,
+"end": 62.22
+},
+{
+"id": "s13",
+"word": "eyes,",
+"start": 62.22,
+"end": 62.62
+},
+{
+"id": "s13",
+"word": "guards",
+"start": 62.62,
+"end": 62.98
+},
+{
+"id": "s13",
+"word": "the",
+"start": 62.98,
+"end": 63.16
+},
+{
+"id": "s13",
+"word": "door.",
+"start": 63.16,
+"end": 63.4
+},
+{
+"id": "s14",
+"word": "One",
+"start": 64.18,
+"end": 64.7
+},
+{
+"id": "s14",
+"word": "flick",
+"start": 64.7,
+"end": 64.94
+},
+{
+"id": "s14",
+"word": "of",
+"start": 64.94,
+"end": 65.04
+},
+{
+"id": "s14",
+"word": "the",
+"start": 65.04,
+"end": 65.12
+},
+{
+"id": "s14",
+"word": "tail",
+"start": 65.12,
+"end": 65.36
+},
+{
+"id": "s14",
+"word": "means:",
+"start": 65.36,
+"end": 65.7
+},
+{
+"id": "s14",
+"word": "run.",
+"start": 65.96,
+"end": 66.36
+},
+{
+"id": "s15",
+"word": "Outside,",
+"start": 67.4,
+"end": 67.92
+},
+{
+"id": "s15",
+"word": "he",
+"start": 68.08,
+"end": 68.14
+},
+{
+"id": "s15",
+"word": "keeps",
+"start": 68.14,
+"end": 68.38
+},
+{
+"id": "s15",
+"word": "one",
+"start": 68.38,
+"end": 68.62
+},
+{
+"id": "s15",
+"word": "feeler",
+"start": 68.62,
+"end": 68.98
+},
+{
+"id": "s15",
+"word": "on",
+"start": 68.98,
+"end": 69.08
+},
+{
+"id": "s15",
+"word": "that",
+"start": 69.08,
+"end": 69.24
+},
+{
+"id": "s15",
+"word": "fish.",
+"start": 69.24,
+"end": 69.62
+},
+{
+"id": "s15",
+"word": "Always.",
+"start": 69.98,
+"end": 70.46
+},
+{
+"id": "s15",
+"word": "The",
+"start": 70.74,
+"end": 71.04
+},
+{
+"id": "s15",
+"word": "only",
+"start": 71.04,
+"end": 71.28
+},
+{
+"id": "s15",
+"word": "fish",
+"start": 71.28,
+"end": 71.62
+},
+{
+"id": "s15",
+"word": "he",
+"start": 71.62,
+"end": 71.78
+},
+{
+"id": "s15",
+"word": "ever",
+"start": 71.78,
+"end": 72.02
+},
+{
+"id": "s15",
+"word": "needs",
+"start": 72.02,
+"end": 72.28
+},
+{
+"id": "s15",
+"word": "to",
+"start": 72.28,
+"end": 72.44
+},
+{
+"id": "s15",
+"word": "touch.",
+"start": 72.44,
+"end": 72.7
+}
+]

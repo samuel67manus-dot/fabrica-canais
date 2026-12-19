@@ -1,0 +1,41 @@
+# Mede o render 3D (three.js no Remotion) só com CPU. Não toca na produção.
+name: teste-3d
+on:
+  push:
+    branches: [teste-3d]
+permissions:
+  contents: read
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: teste3d
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: nproc && free -g | head -2
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: Medir
+        run: |
+          medir() { # nome, argumentos extras do remotion
+            nome=$1; shift
+            for n in 0 59; do
+              t0=$(date +%s.%N)
+              timeout 900 npx remotion render src/index.ts ReefShort /tmp/$nome-$n.mp4 --muted --frames=300-$((300+n)) --log=error "$@" > /tmp/$nome-$n.log 2>&1; rc=$?
+              t1=$(date +%s.%N)
+              echo "$nome quadros=$((n+1)) rc=$rc seg=$(echo "$t1 - $t0" | bc)"
+              [ $rc != 0 ] && tail -c 600 /tmp/$nome-$n.log
+            done
+            [ -f /tmp/$nome-59.mp4 ] && ffmpeg -v error -i /tmp/$nome-59.mp4 -vf "signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null - | awk -F= '/YAVG/{n++;s+=$2} END{print "'$nome' quadros lidos",n,"brilho medio",(n?s/n:0)}'
+          }
+          npx remotion gpu --gl=swangle 2>&1 | grep -iE "renderer|vendor|webgl|canvas" | head -8 || true
+          medir swangle --gl=swangle
+          medir swangle-meia --gl=swangle --scale=0.5
+          medir swiftshader --gl=swiftshader
+          medir egl --gl=egl
+          medir angle-egl --gl=angle-egl
