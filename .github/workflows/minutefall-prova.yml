@@ -1,0 +1,56 @@
+# Renderiza a prova Minutefall só com CPU, em blocos com troca de renderizador se um travar. Não toca na produção.
+name: minutefall-prova
+on:
+  push:
+    branches: [minutefall-prova]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: minutefall
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg xvfb libgl1-mesa-dri libegl1 libgles2 mesa-vulkan-drivers > /dev/null
+      - run: npm ci
+      - run: npx remotion browser ensure --chrome-mode=chrome-for-testing
+      - name: Renderizar em blocos
+        shell: bash {0}
+        run: |
+          export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
+          mkdir -p /tmp/out; : > /tmp/out/lista.txt; : > /tmp/out/tempos.txt
+          CFT="--chrome-mode=chrome-for-testing"
+          for a in 0 100 200; do
+            b=$((a + 99)); p=/tmp/out/p$a.mp4
+            for modo in "vulkan" "angle" "swangle"; do
+              t0=$(date +%s)
+              case $modo in
+                vulkan) timeout 420 npx remotion render src/index.ts Prova $p --muted --frames=$a-$b --log=error $CFT --gl=vulkan > /tmp/out/p$a-$modo.log 2>&1 ;;
+                angle) timeout 420 xvfb-run -a npx remotion render src/index.ts Prova $p --muted --frames=$a-$b --log=error $CFT --gl=angle > /tmp/out/p$a-$modo.log 2>&1 ;;
+                swangle) timeout 900 npx remotion render src/index.ts Prova $p --muted --frames=$a-$b --log=error --gl=swangle > /tmp/out/p$a-$modo.log 2>&1 ;;
+              esac
+              rc=$?; s=$(( $(date +%s) - t0 ))
+              echo "bloco $a-$b $modo rc=$rc seg=$s" | tee -a /tmp/out/tempos.txt
+              [ $rc = 0 ] && [ -s $p ] && break
+              tail -c 300 /tmp/out/p$a-$modo.log
+            done
+            echo "file 'p$a.mp4'" >> /tmp/out/lista.txt
+          done
+          ffmpeg -v error -y -f concat -safe 0 -i /tmp/out/lista.txt -c copy /tmp/out/minutefall_prova.mp4
+          ffmpeg -v error -y -i /tmp/out/minutefall_prova.mp4 -vf "select='eq(n\,5)+eq(n\,60)+eq(n\,120)+eq(n\,220)+eq(n\,256)+eq(n\,292)',scale=270:-1,tile=6x1" -frames:v 1 /tmp/out/folha.png
+          cat /tmp/out/tempos.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minutefall-prova
+          path: |
+            /tmp/out/minutefall_prova.mp4
+            /tmp/out/folha.png
+            /tmp/out/tempos.txt
+          retention-days: 7
