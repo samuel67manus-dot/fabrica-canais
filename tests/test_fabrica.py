@@ -412,10 +412,12 @@ def test_canais_curtos_e_com_identidade_propria():
     for s in cfg.todos_canais():
         c = cfg.carregar_canal(s)
         assert c["duracao_alvo"][1] <= 55
+        if c.get("metodo") == "orbita-2d":  # Lenda Viva / Living Legend Tales: visual e roteiro próprios (fabrica/lenda.py)
+            continue
         assert len(c.get("estruturas", [])) >= 3
         assert c["tiktok"]["modo"] == "inbox"
         fundos.add(c["visual"]["fundo"])
-    assert len(fundos) == len(cfg.todos_canais())
+    assert len(fundos) == len([s for s in cfg.todos_canais() if cfg.carregar_canal(s).get("metodo") != "orbita-2d"])
 
 
 def test_estrutura_gira_por_dia(canal):
@@ -803,3 +805,44 @@ def test_volta_sem_erro_de_fato_ganha_de_nota_maior(monkeypatch, tmp_path, rot):
     assert res["status"] == "pronto" and res["nota_juiz"] == 6.0
     assert (tmp_path / "tiny-big-facts" / "2026-12-25" / "video.mp4").read_bytes() == b"v2"
 
+
+
+def _lenda_ok():
+    from fabrica import lenda
+    b = lambda pt, en, p, **k: dict(fala_pt=pt, fala_en=en, gesto="conta", plano=p, outro="nenhum", **k)
+    planos = ["close", "corpo", "geral", "close", "baixo", "corpo", "geral", "close"]
+    bats = [b("Eu tenho uma perna só e ninguém me alcança mais", "I have only one leg and nobody catches me now", p) for p in planos]
+    bats[2]["numero"] = {"valor": 1918, "rotulo_pt": "pesquisa", "rotulo_en": "survey"}
+    bats[2]["fala_pt"], bats[2]["fala_en"] = "Em 1918 fizeram uma pesquisa só sobre mim aqui", "In 1918 they ran a whole survey about me here"
+    pac = dict(titulo="t", descricao="d", tags=["a"], hashtags=["a"])
+    return dict(lenda="Saci", origem="folclore", cenario="mata", outro="nenhum", batidas=bats, pt=pac, en=pac,
+                fontes=["x"], palavra_chave="Saci", mecanismo_gancho="fato",
+                personagem=dict(pele="#6B3F24", cabelo="gorro", corCabelo="#D62828", roupa="folhas", corRoupa="#B3261E",
+                                porte="crianca", olhos="#F2C14E", aura="#9FD8E8", pernas=1))
+
+
+def test_lenda_valida_roteiro_bom():
+    from fabrica import lenda
+    assert lenda.validar(lenda.RoteiroLenda.model_validate(_lenda_ok())) == []
+
+
+def test_lenda_barra_religiao_viva_e_plano_repetido():
+    from fabrica import lenda
+    d = _lenda_ok()
+    d["batidas"][4]["fala_pt"] = "Dizem que Iemanjá me deu este gorro no mar"
+    d["batidas"][1]["plano"] = "close"
+    erros = " | ".join(lenda.validar(lenda.RoteiroLenda.model_validate(d)))
+    assert "religião viva (iemanja)" in erros and "batida 1 tem" not in erros and "plano repetido" in erros
+
+
+def test_lenda_legenda_quebra_na_batida_e_na_pontuacao():
+    from fabrica import lenda
+    pal = [(0.1, 0.2, "Eu"), (0.3, 0.2, "sou"), (0.5, 0.3, "o"), (0.8, 0.3, "Saci."), (1.5, 0.2, "Em"), (1.7, 0.3, "1918")]
+    leg = lenda.legendas(pal, [{"t": 0.1, "d": 1.0}, {"t": 1.5, "d": 0.5}])
+    assert [l[2] for l in leg] == ["Eu sou o Saci.", "Em 1918"]
+    assert leg[0][3] == [0.1, 0.3, 0.5, 0.8]
+
+
+def test_canal_sem_tiktok_pula_publicacao(monkeypatch):
+    from fabrica import __main__ as m
+    assert m.publicar("lenda-viva", date(2026, 12, 21), "tiktok", real=True) == {}

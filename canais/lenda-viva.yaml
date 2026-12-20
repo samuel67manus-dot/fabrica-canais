@@ -1,0 +1,34 @@
+# Lenda Viva (dono, 20/12/2026): o personagem da lenda conta a própria história em 1ª pessoa, estilo "Órbita".
+# Método orbita-2d (fabrica/lenda.py + render/src/Lenda.tsx). Escreve o roteiro bilíngue do dia; o
+# living-legend-tales (par) reaproveita. Regra aprovada pelo dono: folclore e mitos antigos sem culto vivo;
+# religião viva fora; luta sem sangue nem morte.
+slug: lenda-viva
+nome: Lenda Viva
+idioma: pt-BR
+metodo: orbita-2d
+voz_edge: pt-BR-AntonioNeural   # venceu Piper/Kokoro no ep01
+taxa_edge: "-4%"
+voz: pm_alex                    # Kokoro, só se o edge cair
+lang_code: p
+velocidade: 1.0
+handle: "@LendaVivaAnimada"
+duracao_alvo: [28, 45]
+duracao_minima: 20
+jitter_min: 10
+paleta: {fundo1: "#0E2A38", fundo2: "#163B4D", acento: "#C98B3A", acento2: "#3FA7A0", texto: "#EAD9B5"}
+rodape: "Narração com voz sintética. Animação feita por código."
+musica: {arquivo: Sneaky_Snitch.mp3, volume: 0.1, credito: "Música: \"Sneaky Snitch\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/"}
+estilo: >
+  Lenda contada pelo próprio personagem em 1ª pessoa, desenho 2D com câmera 3D, noite, legenda karaokê
+  amarela. Gancho = fato estranho do personagem no 1º segundo; número grande com ano/quantidade; virada;
+  final que emenda no começo. Público: curiosos de folclore e mitologia, 13-35 anos.
+checar_fatos: true
+aprovacao_humana: false
+publicar: false
+youtube:
+  channel_id: UCaM3kYup_UTi6cwvNWe0i9g
+  horario: "19:00"
+  categoria: "24"        # Entretenimento
+  idioma_audio: pt-BR
+  conteudo_sintetico: true
+tiktok: null             # conta ainda não criada
