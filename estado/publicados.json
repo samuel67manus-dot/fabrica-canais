@@ -40,6 +40,19 @@
       "titulo": "O primeiro zíper abria sozinho. O de hoje não solta"
     }
   },
+  "lenda-viva": {
+    "2026-12-21": {
+      "duracao": 36.766041666666666,
+      "metodo": "orbita-2d",
+      "motor_voz": "edge",
+      "nota_juiz": 7.5,
+      "pauta": "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho",
+      "roteiro_por": "claude-code",
+      "status": "pronto",
+      "titulo": "Saci-Pererê: por que uma perna só e o gorro vermelho?",
+      "voltas": 3
+    }
+  },
   "tiny-big-facts": {
     "2026-12-17": {
       "duracao": 39.22,

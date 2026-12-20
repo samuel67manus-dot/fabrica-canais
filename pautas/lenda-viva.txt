@@ -1,0 +1,28 @@
+# Banco de lendas (Lenda Viva + Living Legend Tales). Uma por dia, o personagem conta a própria lenda.
+# Regra do dono (20/12/2026): folclore e mitos antigos sem culto vivo; nada de religião viva; sem sangue nem morte.
+# O ep01 (Curupira) já saiu.
+Saci-Pererê: por que ele tem uma perna só e o gorro vermelho
+Iara, a mãe-d'água: o canto que atrai os pescadores para o rio
+Caipora: a protetora que pede fumo para deixar o caçador passar
+Mapinguari: o gigante de um olho da Amazônia que dizem ser uma preguiça gigante
+Matinta Pereira: a velha que vira pássaro e assobia de madrugada
+Mãe-do-Ouro: a bola de fogo que mostra onde há ouro
+Ciclope Polifemo: como Ulisses o enganou dizendo que se chamava "Ninguém"
+Rei Midas: tudo que ele tocava virava ouro, até a comida
+Atlas: o titã condenado a segurar o céu nos ombros
+Minotauro: o labirinto que nem o próprio construtor conseguia sair
+Pandora: a caixa que soltou todos os problemas do mundo, menos um
+Narciso e Eco: a ninfa que só podia repetir as últimas palavras
+Kappa: o duende do rio japonês que perde a força se derramar a água da cabeça
+Momotarō: o menino que nasceu de um pêssego gigante
+Urashima Tarō: o pescador que passou 3 dias no palácio do mar e voltou 300 anos depois
+Leprechaun: o duende irlandês e o pote de ouro no fim do arco-íris
+Selkie: a mulher-foca escocesa que perde a pele no mar
+Troll da ponte: o gigante nórdico que vira pedra com a luz do sol
+Rei Arthur: a espada na pedra que só ele conseguiu tirar
+Robin Hood: o arqueiro que tirava dos ricos e dava aos pobres
+Mulan: a lenda chinesa da moça que foi à guerra no lugar do pai
+Paul Bunyan: o lenhador gigante que cavou o Grand Canyon arrastando o machado
+El Dorado: o rei coberto de pó de ouro no lago Guatavita
+Teseu: o fio vermelho que o tirou do labirinto
+# Fora de propósito: lendas de bicho sem corpo humano (o boneco é humanoide), morte do herói ou tema adulto.
