@@ -306,7 +306,7 @@ const Legenda = ({ s, legendas }: { s: number; legendas: LendaProps["legendas"] 
   const f = legendas.find(([a, z], i) => (i === 0 ? s >= 0 : s >= a) && s < z);
   if (!f) return null;
   const ws = f[2].split(" ");
-  const pop = interpolate(s - f[0], [0, 0.1], [0.82, 1], { ...C, easing: Easing.out(Easing.back(3)) });
+  const pop = f[0] < 0.3 ? 1 : interpolate(s - f[0], [0, 0.1], [0.82, 1], { ...C, easing: Easing.out(Easing.back(3)) }); // 1ª linha já inteira no quadro 0
   // no alto (copa/céu): embaixo cobria cabeça, gorro e pernas (juiz, 20/12); o número grande fica acima, até ~560 px
   return <div style={{ position: "absolute", top: 600, left: 60, width: 960, textAlign: "center", transform: `scale(${pop})`,
     fontFamily: FONTE, fontWeight: 900, fontSize: 72, lineHeight: 1.15, color: "#fff", WebkitTextStroke: "9px #000", paintOrder: "stroke fill", textShadow: "0 4px 0 #000" }}>
@@ -361,8 +361,9 @@ export const Lenda: React.FC<LendaProps> = (props) => {
   if (bt.gesto === "some") op = interpolate(s, [bt.t + bt.d * 0.4, bt.t + bt.d * 0.85], [1, 0], C);
   if (bt.gesto === "aparece" && bt.plano === "outro") { px = 860; vira = true; }
   if (bt.gesto === "aparece") pesc = interpolate(s, [bt.t, bt.t + 0.25], [0.2, 1], { ...C, easing: Easing.out(Easing.back(2.5)) });
-  const pisca = (o: Olho): Olho => (f % 61 < 3 ? "fechado" : o);
-  const olhos: Olho = bt.gesto === "bravo" ? "bravo" : bt.gesto === "susto" ? "susto" : pisca(rindo && !fala ? "fechado" : "normal");
+  // quadro 0 (o feed mostra antes do som) sempre de olhos abertos
+  const pisca = (o: Olho): Olho => (f > 12 && f % 61 < 3 ? "fechado" : o);
+  const olhos: Olho = bt.gesto === "bravo" ? "bravo" : bt.gesto === "susto" ? "susto" : pisca(rindo && !fala && s > 0.6 ? "fechado" : "normal");
   const semFala: Boca = bt.gesto === "assobia" ? "assobio" : bt.gesto === "susto" ? "grito" : bt.gesto === "bravo" ? "seria" : "sorriso";
   const bocaP: Boca = fala ? "fala" : semFala;
   const fogo = bt.efeito === "fogo" && s < bt.t + 0.8 ? 1.35 : 1;
