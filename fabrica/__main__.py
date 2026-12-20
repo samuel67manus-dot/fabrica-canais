@@ -24,7 +24,7 @@ from .voz import narrar
 
 NOTA_MINIMA = 6.0  # nota de retenção calculada em código (portão barato antes do render)
 INTERVALO_MIN_H = 4  # horas mínimas entre dois Shorts do mesmo canal
-ITERACOES = max(1, min(7, int(os.environ.get("FABRICA_ITERACOES", "7"))))  # pedido dele (19/12): até 7 voltas
+ITERACOES = max(1, min(7, int(os.environ.get("FABRICA_ITERACOES", "3"))))  # pedido dele (19/12): até 3 voltas (poupa o plano)
 
 
 def log(msg: str) -> None:
@@ -84,6 +84,15 @@ def _avisar_central(slug: str, dia, status: str, motivo: str = "") -> None:
         log(f"[central] não consegui marcar o roteiro como {status}: {e}")
 
 
+def tem_erro_de_fato(dados: dict) -> bool:
+    return bool((dados.get("juiz") or {}).get("erro_de_fato"))
+
+
+def melhor_que(nota: float, erro: bool, melhor) -> bool:
+    """Volta sem erro de fato sempre ganha de volta com erro; entre iguais, vale a nota do juiz."""
+    return melhor is None or (not erro, nota) > (not tem_erro_de_fato(melhor[1]), melhor[0])
+
+
 def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", pauta_forcada: str | None = None) -> dict:
     """versao 'curta' serve YouTube e TikTok; 'completa' (62-80 s) é só do TikTok, quando a conta de lá
     passou de 10 mil seguidores (regra dele de 19/12). A completa fica em <pasta>/completa e no estado
@@ -109,7 +118,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         # vídeo de uma rodada anterior (baixado do artefato) cujo estado não chegou ao repositório
         meta = json.loads((pasta / "meta.json").read_text(encoding="utf-8"))
         if not pauta_forcada or meta.get("pauta") == pauta_forcada:
-            campos = dict(pauta=meta.get("pauta"), status="pronto", titulo=meta.get("titulo"),
+            campos = dict(pauta=meta.get("pauta"), status="bloqueado_fato" if tem_erro_de_fato(meta) else "pronto",
+                          titulo=meta.get("titulo"),
                           nota=meta.get("nota_retencao"), nota_juiz=meta.get("nota_juiz"), duracao=meta.get("duracao"),
                           roteiro_por=meta.get("roteiro_por"), estrutura=meta.get("estrutura"), braco=meta.get("braco", ""),
                           cenas_tipos=[c.get("tipo") for c in meta.get("cenas", [])], recuperado_do_artefato=True)
@@ -219,7 +229,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                     try:
                         ver, _ = juiz.julgar(canal, rot.model_dump(), cenas, video, duracao, contexto)
                     except ErroFabrica as e:
-                        log(f"[volta {volta}] juiz indisponível ({e}); o vídeo vai esperar sua aprovação")
+                        log(f"[volta {volta}] juiz indisponível ({e}); segue sem a nota dele")
                         if melhor is None:  # sem juiz não dá para comparar: fica a melhor já julgada, se houver
                             melhor = (-1.0, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None))
                         historico.append({"volta": volta, "juiz": "indisponivel"})
@@ -227,12 +237,13 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                     log(f"[volta {volta}] juiz {ver.nota}/10" + (f" ({'; '.join(ver.problemas)})" if ver.problemas else ""))
                     historico.append({"volta": volta, "nota_juiz": ver.nota, "problemas": ver.problemas})
                     dados = dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=ver.model_dump())
-                    if melhor is None or ver.nota > melhor[0]:
+                    if melhor_que(ver.nota, ver.erro_de_fato, melhor):
                         melhor = (ver.nota, dados)
                         shutil.copy(video, pasta / "melhor.mp4")
-                    if ver.nota >= juiz.NOTA_APROVA:
+                    if ver.nota >= juiz.NOTA_APROVA and not ver.erro_de_fato:
                         break
-                    feedback = (f"nota do juiz {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
+                    fato = f"ERRO DE FATO: {ver.erro_de_fato_qual}. " if ver.erro_de_fato else ""
+                    feedback = (f"{fato}nota do juiz {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
                                 "\nVersão julgada (edite esta e continue dentro do orçamento de palavras):\n"
                                 + roteiro.versao_anterior(rot))
         if feedback and origem == "central" and volta == 1:
@@ -240,7 +251,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         if feedback:
             log(f"[volta {volta}] reprovada: {feedback}")
             historico.append({"volta": volta, "reprovado": feedback[:300]})
-        if melhor and melhor[0] is not None and melhor[0] >= juiz.NOTA_APROVA:
+        if melhor and melhor[0] is not None and melhor[0] >= juiz.NOTA_APROVA and not tem_erro_de_fato(melhor[1]):
             break
     if melhor is None:
         raise ErroFabrica(f"nenhuma das {ITERACOES} voltas passou nas regras: {feedback}")
@@ -261,8 +272,11 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         log(f"[aviso] {slug} {dia}: nenhuma volta chegou à nota {juiz.NOTA_APROVA}; segue o melhor vídeo (juiz {nota_juiz})")
     precisa_ok = bool(canal.get("aprovacao_humana"))
     status = "rascunho" if rascunho else ("aguardando_aprovacao" if precisa_ok else "pronto")
+    if not rascunho and tem_erro_de_fato(d):
+        status = "bloqueado_fato"  # pedido dele (19/12): erro de fato não publica; o dia é pulado
+        log(f"[bloqueado] {slug} {dia}: erro de fato em todas as voltas julgadas: {d['juiz'].get('erro_de_fato_qual', '')}")
     if not rascunho and origem == "central" and not completa:
-        _avisar_central(slug, dia, "usado")
+        _avisar_central(slug, dia, "reprovado" if status == "bloqueado_fato" else "usado")
     log(f"[produzir] {slug} {dia} {versao}: {status}, {duracao:.1f} s, retenção {nota}, juiz {nota_juiz}, título \"{rot.titulo}\"")
     if rascunho:
         return {"status": status}

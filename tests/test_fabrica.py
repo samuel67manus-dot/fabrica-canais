@@ -209,7 +209,7 @@ def test_claude_code_le_saida_json(canal, rot, monkeypatch):
         roteiro._via_claude_code(canal, "pedido")
 
 
-# ---------- skills carregadas de fato e ciclo de até 7 voltas ----------
+# ---------- skills carregadas de fato e ciclo de até 3 voltas ----------
 
 def test_skills_carrega_e_aponta_faltando(canal):
     from fabrica import skills
@@ -266,7 +266,8 @@ def _ciclo_falso(monkeypatch, tmp_path, rot, notas):
         n = fila.pop(0)
         if n is None:
             raise config.ErroFabrica("sem token")
-        return juiz.Veredito(nota=n, problemas=[f"p{n}"], correcoes=f"c{n}"), []
+        n, erro = n if isinstance(n, tuple) else (n, False)
+        return juiz.Veredito(nota=n, problemas=[f"p{n}"], correcoes=f"c{n}", erro_de_fato=erro), []
 
     monkeypatch.setattr(juiz, "julgar", julgar)
     return m, feedbacks
@@ -279,10 +280,10 @@ def test_ciclo_para_quando_o_juiz_aprova(monkeypatch, tmp_path, rot):
     assert res["nota_juiz"] == 8.5 and res["voltas"] == 3
 
 
-def test_ciclo_no_maximo_7_e_guarda_a_melhor(monkeypatch, tmp_path, rot):
-    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [5.0, 7.0, 6.0, 6.5, 4.0, 5.5, 6.0])
+def test_ciclo_no_maximo_3_e_guarda_a_melhor(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [5.0, 7.0, 6.0])
     res = m.produzir("tiny-big-facts", date(2026, 12, 25))
-    assert len(fbs) == 7 and res["nota_juiz"] == 7.0
+    assert len(fbs) == 3 and res["nota_juiz"] == 7.0
     assert res["status"] == "pronto"  # nenhuma volta chegou à nota: segue o melhor, sem esperar ok
     assert (tmp_path / "tiny-big-facts" / "2026-12-25" / "video.mp4").read_bytes() == b"v2"  # vídeo da volta 2
 
@@ -777,3 +778,28 @@ def test_gancho_em_segunda_pessoa_quando_o_canal_pede(canal, rot):
     erros = roteiro.validar_roteiro(terceira, {**canal, "gancho_segunda_pessoa": True})
     assert any("3ª pessoa" in e for e in erros)
     assert not any("3ª pessoa" in e for e in roteiro.validar_roteiro(terceira, {**canal, "gancho_segunda_pessoa": False}))
+
+
+def test_erro_de_fato_perde_e_bloqueia():
+    from fabrica.__main__ import melhor_que, tem_erro_de_fato
+    falsa = {"juiz": {"erro_de_fato": True}}
+    limpa = {"juiz": {"erro_de_fato": False}}
+    assert tem_erro_de_fato(falsa) and not tem_erro_de_fato(limpa) and not tem_erro_de_fato({"juiz": None})
+    assert melhor_que(5.0, False, (9.0, falsa))        # limpa com nota menor ganha
+    assert not melhor_que(9.5, True, (5.0, limpa))     # com erro nunca toma o lugar de limpa
+    assert melhor_que(7.0, False, (6.0, limpa))
+    assert melhor_que(7.0, True, None)
+
+
+def test_erro_de_fato_em_todas_as_voltas_nao_publica(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [(9.0, True), (9.0, True), (9.0, True)])
+    res = m.produzir("tiny-big-facts", date(2026, 12, 25))
+    assert res["status"] == "bloqueado_fato" and len(fbs) == 3 and "ERRO DE FATO" in fbs[1]
+
+
+def test_volta_sem_erro_de_fato_ganha_de_nota_maior(monkeypatch, tmp_path, rot):
+    m, _ = _ciclo_falso(monkeypatch, tmp_path, rot, [(9.5, True), 6.0, (9.0, True)])
+    res = m.produzir("tiny-big-facts", date(2026, 12, 25))
+    assert res["status"] == "pronto" and res["nota_juiz"] == 6.0
+    assert (tmp_path / "tiny-big-facts" / "2026-12-25" / "video.mp4").read_bytes() == b"v2"
+

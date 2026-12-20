@@ -41,7 +41,7 @@ env:
   FABRICA_ROTEIRO: central,claude-code
   FABRICA_SEGREDO: ${{ secrets.FABRICA_SEGREDO }}
   FABRICA_SAIDA: saida
-  FABRICA_ITERACOES: "7"        # fazer, julgar, identificar e melhorar até 7 voltas
+  FABRICA_ITERACOES: "3"        # fazer, julgar, identificar e melhorar até 3 voltas
   FABRICA_NOTA_JUIZ: "8"        # abaixo disso o vídeo espera o seu ok
 
 jobs:

@@ -18,9 +18,10 @@ central; se não houver, ou se for reprovado, o Claude Code reescreve dentro do 
 `af_heart` do PC) → animação 2D em Remotion (`render/src/Short.tsx`) → checagem do vídeo (1080x1920,
 duração, tela preta, imagem parada, silêncio, volume -14 LUFS) → juiz.
 
-## Ciclo de até 7 voltas (fazer, julgar, identificar, melhorar)
+## Ciclo de até 3 voltas (fazer, julgar, identificar, melhorar)
 
-Cada vídeo passa por até `FABRICA_ITERACOES` voltas (padrão 7):
+Cada vídeo passa por até `FABRICA_ITERACOES` voltas (padrão 3). Erro de fato apontado pelo juiz não publica (o juiz não tem busca
+na web: usa o conhecimento do modelo):
 
 0. **Analisar os dados (antes de tudo):** a fábrica lê o resumo da central (views, retenção, tempo
    assistido, engajamento por vídeo e plataforma), cruza com o que ela mesma produziu (nota do juiz, problemas
@@ -110,7 +111,7 @@ node central/teste/teste-fabrica.mjs
 
 Variáveis: `CLAUDE_CODE_OAUTH_TOKEN`, `FABRICA_SEGREDO`, `PUBLICAR`, `FABRICA_ROTEIRO` (padrão `central,claude-code`;
 `api` liga a API paga, desligada), `FABRICA_MODELO_CC` (padrão `opus`),
-`FABRICA_ITERACOES` (1 a 7, padrão 7), `FABRICA_NOTA_JUIZ` (padrão 8), `FABRICA_MODELO_JUIZ` (padrão o do Claude Code),
+`FABRICA_ITERACOES` (1 a 7, padrão 3), `FABRICA_NOTA_JUIZ` (padrão 8), `FABRICA_MODELO_JUIZ` (padrão o do Claude Code),
 `FABRICA_VOZ=teste` (tom no lugar da voz, para testes), `FABRICA_CHROME` (Chrome local, opcional).
 
 ## O que o modelo decide e o que é código

@@ -1,6 +1,6 @@
 """Julgar o vídeo pronto: o Claude Code olha quadros de verdade do MP4 e dá nota com as skills de julgamento.
 
-É o passo "julgar e identificar" do ciclo fazer → julgar → identificar → melhorar (até 7 voltas).
+É o passo "julgar e identificar" do ciclo fazer → julgar → identificar → melhorar (até 3 voltas).
 O código já reprovou o que tem regra (duração, cortes, tela preta, quadro congelado, volume);
 o juiz só entra no que pede olho: o gancho prende? a tela muda o tempo todo? dá vontade de rever?
 """
@@ -24,6 +24,8 @@ class Veredito(BaseModel):
     nota: float = Field(ge=0, le=10, description="0 a 10: chance de segurar o público do canal até o fim.")
     problemas: list[str] = Field(description="Cada problema visto, com o segundo e o quadro (ex.: '12 s: texto cobre o objeto').")
     correcoes: str = Field(description="O que mudar no roteiro na próxima volta, em instruções curtas e concretas.")
+    erro_de_fato: bool = Field(description="true só se uma fala ou texto afirma algo concreto que é falso.")
+    erro_de_fato_qual: str = Field(default="", description="A afirmação falsa e o correto, se houver.")
     parar: float | None = Field(default=None, ge=0, le=10, description="Degrau 1 (0-3 s): para o dedo de quem vê mudo?")
     segurar: float | None = Field(default=None, ge=0, le=10, description="Degrau 2: segura até o fim (ritmo, 1 ideia)?")
     angulo: float | None = Field(default=None, ge=0, le=10, description="Degrau 3: traz um detalhe novo, não o fato batido?")
@@ -55,6 +57,8 @@ público; quem sai, sai no começo. A duração alvo vem no pedido (curta; a com
    e) o ângulo é o detalhe que quase ninguém conta, não o fato mais repetido do nicho;
    f) em casos reais (golpes, crimes): contraste entre o plano enorme e a causa banal que derrubou tudo, e uma
       pergunta no meio ("então como pegaram eles?") antes da resposta.
+8) Fatos: confira cada afirmação das falas e dos textos. Marque erro_de_fato=true só para afirmação concreta
+   e falsa (número, causa, nome, data); exagero de gancho e opinião não contam. Este vídeo não será publicado.
 Seja duro: 8 é bom de verdade, 6 é mediano. Só aponte o que viu nos quadros
 ou no roteiro; não invente. Em 'correcoes', escreva só o que o roteiro pode mudar (cenas, falas, textos,
 tipos de cena, ordem), porque o visual de cada tipo de cena é fixo no código."""
