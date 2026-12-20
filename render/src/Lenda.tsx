@@ -3,7 +3,7 @@
 // (batida) escolhe um gesto, um plano de câmera, a ação da 2ª figura e um efeito. Base: o ep01 (Curupira) feito à mão
 // em engine/remotion-teste/src/LendaEp01.tsx. Kit: kit/Toon2.tsx (palco 2.5D, peças com sombra em faixa).
 import React from "react";
-import { AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import {
   Cacador, POSE, Pose, poseEm, anda, respira, Mundo, Pintor, Obj, Deitado, camEm, ChaveCam, Cam, Defs2, Luz, Peca,
@@ -21,11 +21,13 @@ export const PLANOS = ["close", "corpo", "geral", "dois", "outro", "baixo"] as c
 export const ACOES = ["nenhum", "parado", "entra", "procura", "susto", "foge"] as const;
 export const EFEITOS = ["nenhum", "fogo", "brilho", "fumaca", "agua"] as const;
 export const CENARIOS = ["mata", "mar", "montanha", "templo"] as const;
+export const OBJETOS = ["nenhum", "redemoinho", "pegadas", "fogueira", "tesouro", "peneira"] as const;
 type Gesto = (typeof GESTOS)[number];
 type Plano = (typeof PLANOS)[number];
 type Acao = (typeof ACOES)[number];
 type Efeito = (typeof EFEITOS)[number];
 type Cenario = (typeof CENARIOS)[number];
+type Objeto = (typeof OBJETOS)[number];
 
 export type Personagem = {
   pele: string;
@@ -41,7 +43,7 @@ export type Personagem = {
   pernas?: 1 | 2;
   ciclope?: boolean;
 };
-export type Batida = { t: number; d: number; gesto: Gesto; plano: Plano; outro: Acao; efeito: Efeito; numero?: { valor: number; de?: number; rotulo: string } | null };
+export type Batida = { t: number; d: number; gesto: Gesto; plano: Plano; outro: Acao; efeito: Efeito; objeto?: Objeto; numero?: { valor: number; de?: number; rotulo: string } | null };
 export type LendaProps = {
   lang: "pt" | "en";
   duracao: number;
@@ -152,7 +154,26 @@ const BocaD = ({ C2, boca, ab }: { C2: P; boca: Boca; ab: number }) => {
   return <path d={`M${C2[0] + 18} ${C2[1] + 34} q14 8 30 -2`} stroke={K} strokeWidth={4} fill="none" />;
 };
 type Olho = "normal" | "bravo" | "fechado" | "susto";
-const Persona = ({ cfg, p, s, olhos, boca, ab, fogo }: { cfg: Personagem; p: Pose; s: number; olhos: Olho; boca: Boca; ab: number; fogo: number }) => {
+// rosto 3/4 (v4): dois olhos grandes com pupila que mira, brilho e sobrancelha que atua (a referência vive disso)
+const Olhos3 = ({ C2, o, iris, mira }: { C2: P; o: Olho; iris: string; mira: P }) => (<g>
+  {([[add(C2, [12, -14]), 17, 22, 0], [add(C2, [48, -16]), 13, 20, 1]] as [P, number, number, number][]).map(([c, rx, ry0, i]) => {
+    const ry = o === "susto" ? ry0 * 1.12 : o === "bravo" ? ry0 * 0.78 : ry0;
+    const sob = o === "susto" ? -14 : 0, top = c[1] - ry - 13 + sob, dentro = i === 0 ? 1 : -1; // ponta de dentro: perto do nariz
+    const ya = o === "bravo" ? (dentro > 0 ? -6 : 10) : 3, yb = o === "bravo" ? (dentro > 0 ? 10 : -6) : 3;
+    const brow = `M${c[0] - rx - 3} ${top + ya} Q${c[0]} ${top - (o === "bravo" ? 0 : 9)} ${c[0] + rx + 3} ${top + yb}`;
+    if (o === "fechado") return <g key={i}><path d={`M${c[0] - rx} ${c[1] - 2} Q${c[0]} ${c[1] - ry * 0.75} ${c[0] + rx} ${c[1] - 2}`} stroke={K} strokeWidth={6} fill="none" strokeLinecap="round" />
+      <path d={brow} stroke={K} strokeWidth={8} fill="none" strokeLinecap="round" /></g>;
+    const r = rx * (o === "susto" ? 0.5 : 0.66), pc: P = [c[0] + mira[0] * (rx - r) * 0.9, c[1] + mira[1] * (ry - r) * 0.8 + 2];
+    return <g key={i}>
+      <ellipse cx={c[0]} cy={c[1]} rx={rx} ry={ry} fill="#FFFDF4" stroke={K} strokeWidth={5} />
+      <circle cx={pc[0]} cy={pc[1]} r={r} fill={iris} />
+      <circle cx={pc[0]} cy={pc[1]} r={r * 0.52} fill={K} />
+      <circle cx={pc[0] - r * 0.32} cy={pc[1] - r * 0.38} r={r * 0.3} fill="#fff" />
+      <path d={brow} stroke={K} strokeWidth={8} fill="none" strokeLinecap="round" />
+    </g>;
+  })}
+</g>);
+const Persona = ({ cfg, p, s, olhos, boca, ab, fogo, mira = [0, 0] }: { cfg: Personagem; p: Pose; s: number; olhos: Olho; boca: Boca; ab: number; fogo: number; mira?: P }) => {
   const q = PORTE[cfg.porte], { H, S, Cb, BT, BF, PT, PF } = juntas(p, q.magro, q.pl);
   const pele = cfg.pele, ps = escuro(pele), pss = escuro(pele, 0.5), C2: P = add(Cb, [0, -6]);
   const semPernas = cfg.roupa === "cauda", umaPerna = cfg.pernas === 1;
@@ -162,11 +183,11 @@ const Persona = ({ cfg, p, s, olhos, boca, ab, fogo }: { cfg: Personagem; p: Pos
   return (<g>
     {capa && <Peca d={capa} cor={escuro(cfg.corRoupa, 0.75)} sombra={escuro(cfg.corRoupa, 0.5)} k={K} />}
     {cfg.cabelo === "longo" && <Cabelo cfg={cfg} C2={C2} s={s} fogo={fogo} />}
-    <Peca d={tubo(BT, [20, 18, 15])} cor={roupaNoBraco ? escuro(cfg.corRoupa) : ps} sombra={pss} k={K} semRim />
+    <Peca d={tubo(BT, [25, 22, 18])} cor={roupaNoBraco ? escuro(cfg.corRoupa) : ps} sombra={pss} k={K} semRim />
     {cfg.acessorio === "escudo" ? <Peca d={elipse(BT[2], 62, 62)} cor={claro(cfg.corRoupa)} sombra={cfg.corRoupa} k={K} /> : <Peca d={elipse(BT[2], 15, 13)} cor={ps} sombra={pss} k={K} semRim />}
-    {!semPernas && !umaPerna && <Peca d={tubo(PT, [27, 24, 20])} cor={ps} sombra={pss} k={K} semRim />}
+    {!semPernas && !umaPerna && <Peca d={tubo(PT, [33, 29, 24])} cor={ps} sombra={pss} k={K} semRim />}
     {!semPernas && !umaPerna && (cfg.roupa === "armadura" ? <Bota a={PT} cor="#3A261A" sombra="#231610" k={K} /> : <Pe a={PT} tras={cfg.pes === "tras"} pele={ps} />)}
-    {!semPernas && <Peca d={tubo(umaPerna ? [H, add(H, [4, 124 * PORTE[cfg.porte].pl]), add(H, [6, 244 * PORTE[cfg.porte].pl])] : PF, [28, 25, 21])} cor={pele} sombra={ps} k={K} />}
+    {!semPernas && <Peca d={tubo(umaPerna ? [H, add(H, [4, 124 * PORTE[cfg.porte].pl]), add(H, [6, 244 * PORTE[cfg.porte].pl])] : PF, [34, 30, 25])} cor={pele} sombra={ps} k={K} />}
     {!semPernas && (cfg.roupa === "armadura" ? <Bota a={PF} cor="#4A3322" sombra="#2E1E12" k={K} /> : <Pe a={umaPerna ? [H, add(H, [4, 124 * PORTE[cfg.porte].pl]), add(H, [6, 244 * PORTE[cfg.porte].pl])] : PF} tras={cfg.pes === "tras"} pele={pele} />)}
     <Peca d={tubo([H, fim(H, 180 + p.t, 60), S], [50, 46, 56])} cor={corTronco} sombra={escuro(corTronco)} k={K} />
     <Roupa cfg={cfg} H={H} S={S} p={p} s={s} />
@@ -179,11 +200,11 @@ const Persona = ({ cfg, p, s, olhos, boca, ab, fogo }: { cfg: Personagem; p: Pos
       <ellipse cx={C2[0] + 26} cy={C2[1] - 12} rx={22} ry={olhos === "fechado" ? 3 : olhos === "susto" ? 26 : 22} fill={olhos === "fechado" ? K : "#fff"} stroke={K} strokeWidth={5} />
       {olhos !== "fechado" && <circle cx={C2[0] + 32} cy={C2[1] - 10} r={10} fill={cfg.olhos} />}
       {olhos === "bravo" && <path d={`M${C2[0] + 2} ${C2[1] - 40} L${C2[0] + 50} ${C2[1] - 30}`} stroke={K} strokeWidth={7} strokeLinecap="round" />}
-    </g> : <Olhos Cb={C2} rosto={{ olhos }} k={K} iris={cfg.olhos} dx={10} />}
+    </g> : <Olhos3 C2={C2} o={olhos} iris={cfg.olhos} mira={mira} />}
     <Peca d={elipse(add(C2, [58, 10]), 13, 11)} cor={pele} sombra={ps} k={K} semRim />
     <BocaD C2={C2} boca={boca} ab={ab} />
     <Acessorio cfg={cfg} mao={BF[2]} ang={p.bf1 + p.bf2 + p.t} s={s} />
-    <Peca d={tubo(BF, [21, 19, 16])} cor={roupaNoBraco ? cfg.corRoupa : pele} sombra={roupaNoBraco ? escuro(cfg.corRoupa) : ps} k={K} />
+    <Peca d={tubo(BF, [26, 23, 19])} cor={roupaNoBraco ? cfg.corRoupa : pele} sombra={roupaNoBraco ? escuro(cfg.corRoupa) : ps} k={K} />
     <Luva c={BF[2]} ang={p.bf1 + p.bf2 + p.t} cor={pele} k={K} />
   </g>);
 };
@@ -217,20 +238,21 @@ const CORES_OUTRO: Record<string, Record<string, string>> = {
 
 // ---------- cenários ----------
 const PAL: Record<Cenario, { ceu: [string, string, string]; chao: [string, string, string, string]; lua: string; brilho: string }> = {
-  mata: { ceu: ["#06141B", "#0E2A38", "#1D4A5C"], chao: ["#4E6A5A", "#1F4D5A", "#163B4D", "#081A23"], lua: "#EAD9B5", brilho: "#E9F27A" },
+  mata: { ceu: ["#080A22", "#17204C", "#33407E"], chao: ["#4C5E6E", "#22344E", "#18243E", "#070C1C"], lua: "#F2E3BC", brilho: "#E9F27A" },
   mar: { ceu: ["#06101F", "#0E2A4A", "#1F5A7A"], chao: ["#C9B48A", "#8A7A5A", "#2A4A5A", "#0A1A2A"], lua: "#EAE2C8", brilho: "#9FE7FF" },
   montanha: { ceu: ["#0A0E1F", "#1E2A48", "#3A4E72"], chao: ["#8A96A8", "#4E5A70", "#2A3248", "#0E1220"], lua: "#F0E8D0", brilho: "#DDEBFF" },
   templo: { ceu: ["#120A18", "#2E1A2E", "#5A3A3A"], chao: ["#B89A6A", "#7A6244", "#3E3024", "#140E0A"], lua: "#F2D9A8", brilho: "#FFD27A" },
 };
-const Ceu = ({ cam, s, pal }: { cam: Cam; s: number; pal: (typeof PAL)[Cenario] }) => {
-  const lx = 700 - cam.yaw * 9, ly = 520 + cam.pitch * 18;
+const LUA: Record<Plano, [number, number, number]> = { close: [600, 980, 330], corpo: [590, 850, 300], baixo: [560, 760, 380], geral: [760, 470, 210], dois: [800, 450, 200], outro: [300, 470, 200] };
+const Ceu = ({ cam, s, pal, plano }: { cam: Cam; s: number; pal: (typeof PAL)[Cenario]; plano: Plano }) => {
+  const [x0, y0, R] = LUA[plano] ?? LUA.geral, lx = x0 - cam.yaw * 3, ly = y0 + cam.pitch * 4, e = R / 220;
   return (<svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
     <defs><linearGradient id="ceuL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={pal.ceu[0]} /><stop offset="0.6" stopColor={pal.ceu[1]} /><stop offset="1" stopColor={pal.ceu[2]} /></linearGradient></defs>
     <rect width={1080} height={1920} fill="url(#ceuL)" />
     {[...Array(70)].map((_, i) => <circle key={i} cx={(rnd(i) * 2400 - cam.yaw * 6) % 1300 - 100} cy={rnd(i + 50) * 1100 + cam.pitch * 10} r={0.8 + rnd(i + 9) * 2} fill="#fff" opacity={(0.3 + rnd(i + 3) * 0.5) * (0.7 + 0.3 * Math.sin(s * 3 + i))} />)}
-    <circle cx={lx} cy={ly} r={480} fill="url(#haloL)" />
-    <circle cx={lx} cy={ly} r={220} fill={pal.lua} />
-    {[[-60, -40, 34], [60, 70, 24], [30, -90, 16]].map(([x, y, r], k) => <circle key={k} cx={lx + x} cy={ly + y} r={r} fill={escuro(pal.lua, 0.88)} />)}
+    <circle cx={lx} cy={ly} r={480 * e} fill="url(#haloL)" />
+    <circle cx={lx} cy={ly} r={R} fill={pal.lua} />
+    {[[-60, -40, 34], [60, 70, 24], [30, -90, 16], [-90, 60, 20], [90, -20, 12]].map(([x, y, r], k) => <circle key={k} cx={lx + x * e} cy={ly + y * e} r={r * e} fill={escuro(pal.lua, 0.88)} />)}
   </svg>);
 };
 const Chao = ({ pal, calor, cenario, s }: { pal: (typeof PAL)[Cenario]; calor: number; cenario: Cenario; s: number }) => (
@@ -238,7 +260,7 @@ const Chao = ({ pal, calor, cenario, s }: { pal: (typeof PAL)[Cenario]; calor: n
     background: `radial-gradient(circle at 50% 85.7%, ${pal.chao[0]} 0%, ${pal.chao[1]} 14%, ${pal.chao[2]} 32%, ${pal.chao[3]} 62%)` }}>
     <svg width={6000} height={3500} viewBox="-3000 -3000 6000 3500" style={{ position: "absolute", inset: 0 }}>
       {cenario === "mata" && [...Array(160)].map((_, i) => { const x = rnd(i) * 3600 - 1800, z = rnd(i + 77) * 3000 - 2200;
-        return <path key={i} d={`M${x} ${z} l6 -16 l6 16 M${x + 14} ${z} l5 -12 l5 12 M${x - 10} ${z} l4 -9 l4 9`} stroke="#0E3238" strokeWidth={4} fill="none" opacity={0.8} />; })}
+        return <path key={i} d={`M${x} ${z} l6 -16 l6 16 M${x + 14} ${z} l5 -12 l5 12 M${x - 10} ${z} l4 -9 l4 9`} stroke="#101C38" strokeWidth={4} fill="none" opacity={0.8} />; })}
       {cenario === "mar" && [...Array(9)].map((_, i) => <path key={i} d={`M-3000 ${-1300 - i * 160 + Math.sin(s * 1.5 + i) * 20} q300 -40 600 0 t600 0 t600 0 t600 0 t600 0 t600 0 t600 0 t600 0 t600 0 t600 0`} stroke="#7FC4D8" strokeWidth={10} fill="none" opacity={0.35} />)}
       {cenario === "mar" && <rect x={-3000} y={-3000} width={6000} height={1700} fill="#123A5A" opacity={0.75} />}
       {cenario === "templo" && [...Array(40)].map((_, i) => <rect key={i} x={-1800 + (i % 8) * 450} y={-2200 + Math.floor(i / 8) * 450} width={440} height={440} fill="none" stroke="#2A2018" strokeWidth={6} opacity={0.5} />)}
@@ -249,9 +271,9 @@ const Chao = ({ pal, calor, cenario, s }: { pal: (typeof PAL)[Cenario]; calor: n
 );
 const Arvore = ({ e = 1, v = 0 }: { e?: number; v?: number }) => (
   <g transform={`scale(${e})`}>
-    <path d="M-34 0 C-30 -300 -20 -600 -16 -900 L16 -900 C20 -600 30 -300 34 0 Z" fill="#0F2C38" stroke="#06141B" strokeWidth={6} />
+    <path d="M-34 0 C-30 -300 -20 -600 -16 -900 L16 -900 C20 -600 30 -300 34 0 Z" fill="#101A34" stroke="#05081A" strokeWidth={6} />
     {[[-150, -900, 190], [130, -960, 200], [0, -1100, 230], [-60, -780, 150], [120, -760, 140]].map(([x, y, r], i) =>
-      <ellipse key={i} cx={x + v * 4} cy={y} rx={r} ry={r * 0.72} fill={i % 2 ? "#123A40" : "#0F3238"} stroke="#06141B" strokeWidth={6} />)}
+      <ellipse key={i} cx={x + v * 4} cy={y} rx={r} ry={r * 0.72} fill={i % 2 ? "#16294A" : "#122240"} stroke="#05081A" strokeWidth={6} />)}
   </g>
 );
 const Pinheiro = ({ e = 1 }: { e?: number }) => (
@@ -275,9 +297,44 @@ const Onda = ({ s, i }: { s: number; i: number }) => (
   <path d={`M-1800 ${-40 + Math.sin(s * 1.2 + i) * 18} ${[...Array(12)].map((_, k) => `q150 ${k % 2 ? 60 : -60} 300 0`).join(" ")} V80 H-1800 Z`} fill={i % 2 ? "#1F5A7A" : "#174A68"} stroke="#0A1A2A" strokeWidth={6} opacity={0.9} />
 );
 type Item = { x: number; z: number; el: React.ReactNode };
-const props3D = (cen: Cenario, s: number, topo: number): Item[] => {
-  const T: [number, number, number][] = [[-1300, -700, 1], [-650, -330, 0.85], [1150, -650, 1.1], [800, -1100, 0.95], [-300, -1300, 1.15], [350, -1500, 1],
+// o que a fala cita aparece na tela (juiz 20/12: "fala do redemoinho e da peneira, nada disso aparece")
+const objetoCena = (b: Batida, s: number): Item[] => {
+  const o = b.objeto ?? "nenhum";
+  if (o === "nenhum") return [];
+  const u = interpolate(s, [b.t, b.t + 0.35], [0, 1], { ...C, easing: Easing.out(Easing.back(2.2)) }), x = -150, z = -120;
+  if (o === "pegadas") return [{ x: 0, z: 80, el: <Deitado x={-120} z={80} w={1400}>{[...Array(7)].map((_, i) => {
+    const v = interpolate(s, [b.t + i * 0.16, b.t + i * 0.16 + 0.12], [0, 1], C);
+    return <g key={i} transform={`translate(${-560 + i * 150} ${i % 2 ? 40 : -40}) rotate(${i % 2 ? 8 : -8}) scale(${1.5 * v})`} opacity={0.9}>
+      <ellipse rx={34} ry={16} fill="#CFE0FF" filter="url(#brilho)" opacity={0.6} /><ellipse rx={30} ry={13} fill="#EAF2FF" />{[0, 1, 2, 3].map((k) => <circle key={k} cx={-40} cy={-12 + k * 8} r={5} fill="#EAF2FF" />)}</g>; })}</Deitado> }];
+  const el = (() => {
+    switch (o) {
+      case "redemoinho": return <g transform={`scale(${u})`}>{[...Array(9)].map((_, i) => { const y = -40 - i * 70, w = 50 + i * 26, f = s * 7 + i * 0.6;
+        return <ellipse key={i} cx={Math.sin(f) * 18} cy={y} rx={w} ry={16 + i * 2} fill="none" stroke={i % 2 ? "#D8DEFF" : "#9AA6E0"} strokeWidth={10} strokeDasharray={`${w * 2} ${w}`} strokeDashoffset={-s * 400} opacity={0.75} />; })}
+        {[...Array(10)].map((_, i) => <circle key={i} cx={Math.sin(s * 5 + i) * (40 + i * 18)} cy={-60 - ((s * 300 + i * 70) % 640)} r={7} fill="#4E3A22" />)}</g>;
+      case "fogueira": return <g transform={`scale(${u})`}><circle cy={-60} r={240} fill="#FF8A2A" opacity={0.25} filter="url(#brilhoG)" style={{ mixBlendMode: "screen" }} />
+        {[-24, 24].map((a) => <Peca key={a} d={tubo([[-90, -4], [0, -14], [90, -4]], [17, 18, 16], 3)} cor="#6A4426" sombra="#3E2614" k={K} semRim />)}
+        {[-46, -16, 14, 42, 0].map((x, i) => { const h = (i === 4 ? 230 : 130 + (i % 2) * 40) * (1 + 0.14 * Math.sin(s * 11 + i * 2)), w = i === 4 ? 54 : 34, sw = 10 * Math.sin(s * 7 + i);
+          return <g key={i}><Peca d={suave([[x - w, -10], [x - w * 0.6, -h * 0.45], [x + sw, -h], [x + w * 0.6, -h * 0.45], [x + w, -10]])} cor="#FF8A2A" sombra="#C84A18" k={K} semRim />
+            <path d={suave([[x - w * 0.45, -12], [x + sw * 0.6, -h * 0.6], [x + w * 0.45, -12]])} fill="#FFE7A6" /></g>; })}</g>;
+      case "tesouro": return <g transform={`scale(${u})`}><circle cy={-120} r={200} fill="#FFD27A" opacity={0.3} filter="url(#brilhoG)" style={{ mixBlendMode: "screen" }} />
+        <Peca d={poli([[-110, 0], [110, 0], [110, -110], [-110, -110]])} cor="#7A4E26" sombra="#4E3014" k={K} />
+        <Peca d={suave([[-116, -110], [-110, -170], [0, -196], [110, -170], [116, -110]])} cor="#8A5A2C" sombra="#5A3818" k={K} />
+        {[...Array(8)].map((_, i) => <Peca key={i} d={elipse([-80 + i * 23, -118 - (i % 3) * 10], 16, 9)} cor="#F2C24A" sombra="#B08420" k={K} semRim />)}
+        {[0, 1, 2].map((i) => { const v = (s * 1.3 + i / 3) % 1; return <path key={i} d="M0 -22 L6 -6 L22 0 L6 6 L0 22 L-6 6 L-22 0 L-6 -6 Z" transform={`translate(${-70 + i * 70} ${-200 - v * 80}) scale(${Math.sin(v * Math.PI)})`} fill="#FFF4C8" />; })}</g>;
+      case "peneira": return <g transform={`translate(0 ${-160 - 20 * Math.sin(s * 2)}) rotate(${-18 + 6 * Math.sin(s * 1.7)}) scale(${u})`}>
+        <ellipse rx={130} ry={120} fill="#C9A060" stroke={K} strokeWidth={7} />
+        {[...Array(9)].map((_, i) => <line key={i} x1={-110 + i * 27} y1={-90} x2={-110 + i * 27} y2={90} stroke="#7A5A2C" strokeWidth={6} />)}
+        {[...Array(9)].map((_, i) => <line key={`h${i}`} x1={-100} y1={-100 + i * 25} x2={100} y2={-100 + i * 25} stroke="#7A5A2C" strokeWidth={6} />)}
+        <ellipse rx={130} ry={120} fill="none" stroke="#8A6234" strokeWidth={22} /><ellipse rx={130} ry={120} fill="none" stroke={K} strokeWidth={6} /></g>;
+      default: return null;
+    }
+  })();
+  return [{ x, z, el: <Obj x={x} z={z} w={900} h={900} ate={10}><g transform="scale(0.72)">{el}</g></Obj> }];
+};
+const props3D = (cen: Cenario, s: number, topo: number, perto = false): Item[] => {
+  const T0: [number, number, number][] = [[-1300, -700, 1], [-650, -330, 0.85], [1150, -650, 1.1], [800, -1100, 0.95], [-300, -1300, 1.15], [350, -1500, 1],
     [-1700, -1500, 1.2], [1700, -1300, 1.1], [-1150, 300, 0.9], [1250, 250, 0.95], [-2100, -500, 1], [2100, -700, 1], [0, -2300, 1.3]];
+  const T = perto ? T0.filter(([x]) => Math.abs(x) >= 1100) : T0;
   if (cen === "mata") return T.map(([x, z, e], i) => ({ x, z, el: <Obj x={x} z={z} w={900} h={1500} ate={0} op={1 - topo * 0.6}><Arvore e={e} v={Math.sin(s * 0.8 + i)} /></Obj> }));
   if (cen === "montanha") return T.map(([x, z, e], i) => ({ x, z, el: <Obj x={x} z={z} w={700} h={1100} ate={0} op={1 - topo * 0.6}>{i % 3 === 0 ? <Rocha e={e * 1.6} /> : <Pinheiro e={e} />}</Obj> }));
   if (cen === "templo") return T.slice(0, 10).map(([x, z, e], i) => ({ x, z, el: <Obj x={x} z={z} w={500} h={1000} ate={0} op={1 - topo * 0.6}><Coluna e={e} quebrada={i % 3 === 1} /></Obj> }));
@@ -291,12 +348,12 @@ const props3D = (cen: Cenario, s: number, topo: number): Item[] => {
 const planoCam = (pl: Plano, cab: number, sg: number): Omit<ChaveCam, "t"> => {
   const k = 263 / Math.abs(cab); // a câmera do ep01 foi feita para a cabeça a 263 px do chão
   switch (pl) {
-    case "close": return { tx: 5, ty: cab * 0.95, tz: 0, pitch: -7, yaw: -6 * sg, zoom: 2.3 * k };
-    case "corpo": return { tx: 0, ty: cab * 0.72, tz: 0, pitch: -12, yaw: 24 * sg, zoom: 1.5 * k };
-    case "geral": return { tx: 0, ty: -420, tz: -200, pitch: 5, yaw: -26 * sg, zoom: 0.8 };
-    case "dois": return { tx: 260, ty: -360, tz: -80, pitch: 4, yaw: -10, zoom: 0.95 };
-    case "outro": return { tx: 680, ty: -320, tz: -150, pitch: 3, yaw: -12, zoom: 1.5 };
-    case "baixo": return { tx: 0, ty: cab * 0.7, tz: 0, pitch: -22, yaw: 18 * sg, zoom: 1.3 * k };
+    case "close": return { tx: 30, ty: cab * 0.88, tz: 0, pitch: -6, yaw: -6 * sg, zoom: 2.8 * k };
+    case "corpo": return { tx: 0, ty: cab * 0.55, tz: 0, pitch: -10, yaw: 22 * sg, zoom: 2.3 * k };
+    case "geral": return { tx: -60, ty: cab * 0.5, tz: 0, pitch: 2, yaw: -24 * sg, zoom: 1.7 * k };
+    case "dois": return { tx: 150, ty: cab * 0.55, tz: -80, pitch: 3, yaw: 0, zoom: 1.05 * k };
+    case "outro": return { tx: 680, ty: -150, tz: -150, pitch: 3, yaw: -12, zoom: 1.9 };
+    case "baixo": return { tx: 0, ty: cab * 0.6, tz: 0, pitch: -24, yaw: 18 * sg, zoom: 2.1 * k };
   }
 };
 const deriva = (c: Omit<ChaveCam, "t">): Omit<ChaveCam, "t"> => ({ ...c, yaw: c.yaw + 6, zoom: c.zoom * 1.07 });
@@ -327,6 +384,27 @@ const Numero = ({ s, b, lang }: { s: number; b: Batida; lang: string }) => {
   </div>;
 };
 const COR_EFEITO: Record<Efeito, string> = { nenhum: "#fff", fogo: "#FF8A3A", brilho: "#E9F27A", fumaca: "#B8B8C8", agua: "#7FD8F0" };
+
+// efeitos sintetizados (render/public/sfx, mesmas receitas do ep01); o loudnorm final acerta o volume total
+const Sons = ({ B, fps, tot, cenario }: { B: Batida[]; fps: number; tot: number; cenario: Cenario }) => {
+  const ev: [number, string, number][] = [];
+  B.forEach((b, i) => {
+    if (i > 0) ev.push([b.t - 0.12, "corte", 0.35]);
+    if (b.numero) ev.push([b.t - 0.15, "numero", 0.6]);
+    if ((b.objeto ?? "nenhum") !== "nenhum") ev.push([b.t, "pop", 0.45]);
+    if (b.efeito === "fogo" || b.objeto === "fogueira") ev.push([b.t, "fogo", 0.7]);
+    if (b.efeito === "brilho") ev.push([b.t, "brilho", 0.8]);
+    if (b.gesto === "assobia") ev.push([b.t + 0.1, "assobio", 0.7]);
+    if (b.gesto === "aparece") ev.push([b.t, "pop", 0.8], [b.t + 0.05, "susto", 0.8]);
+    if (b.outro === "susto") ev.push([b.t + 0.05, "susto", 0.6]);
+    if (b.gesto === "anda" || b.outro === "entra" || b.outro === "foge") for (let k = b.t + 0.2; k < b.t + b.d - 0.2; k += 0.47) ev.push([k, "passo", 0.5]);
+  });
+  return <>
+    <Audio src={staticFile("sfx/amb_mata.mp3")} loop volume={0.5} />
+    {cenario === "mata" && <Audio src={staticFile("sfx/grilo.mp3")} loop volume={0.6} />}
+    {ev.filter(([t]) => t >= 0 && t < tot - 0.2).map(([t, n, v], i) => <Sequence key={i} from={Math.round(t * fps)} durationInFrames={Math.round(1.2 * fps)}><Audio src={staticFile(`sfx/${n}.mp3`)} volume={v} /></Sequence>)}
+  </>;
+};
 
 export const Lenda: React.FC<LendaProps> = (props) => {
   const { batidas: B, personagem: cfg, boca, cenario } = props;
@@ -367,6 +445,8 @@ export const Lenda: React.FC<LendaProps> = (props) => {
   const semFala: Boca = bt.gesto === "assobia" ? "assobio" : bt.gesto === "susto" ? "grito" : bt.gesto === "bravo" ? "seria" : "sorriso";
   const bocaP: Boca = fala ? "fala" : semFala;
   const fogo = bt.efeito === "fogo" && s < bt.t + 0.8 ? 1.35 : 1;
+  // o objeto citado fica à esquerda: o personagem olha para ele quando não há 2ª figura agindo
+  const mira: P = bt.gesto === "olhaPe" ? [0.3, 0.9] : (bt.objeto ?? "nenhum") !== "nenhum" && bt.objeto !== "pegadas" ? [-0.9, 0.15] : bt.gesto === "aponta" || (bt.outro !== "nenhum" && bt.outro !== "parado") ? [0.9, 0] : [-0.15 + 0.15 * Math.sin(s * 0.7), 0.1];
 
   // 2ª figura (sem arma): x = 520, olha para o personagem
   let hun: { x: number; y: number; vira: boolean; p: Pose; olhos: Olho; grito: boolean } | null = null;
@@ -387,22 +467,25 @@ export const Lenda: React.FC<LendaProps> = (props) => {
     <AbsoluteFill style={{ background: pal.ceu[0] }}>
       <Audio src={staticFile(props.audio)} />
       {props.musica && <Audio src={staticFile(props.musica.arquivo)} volume={(fr) => (props.musica?.volume ?? 0.12) * interpolate(fr / fps, [0, 0.4, TOT - 1.2, TOT], [0, 1, 1, 0.3], C)} />}
+      <Sons B={B} fps={fps} tot={TOT} cenario={cenario} />
       <Defs2 />
-      <Luz.Provider value={{ sx: 9, sy: -4, rim: 4, corRim: "#FFE2C4", sil: "", k: 7 }}>
-        <Ceu cam={cam} s={s} pal={pal} />
+      <Luz.Provider value={{ sx: 9, sy: -4, rim: 7, corRim: "#FFEBC8", sil: "", k: 7 }}>
+        <Ceu cam={cam} s={s} pal={pal} plano={bt.plano} />
         <Mundo cam={cam}>
           <Chao pal={pal} calor={bt.efeito === "fogo" ? 1 : 0.4} cenario={cenario} s={s} />
-          {op > 0 && <Deitado x={px} z={0} w={400}><ellipse rx={80 * esc / 0.75} ry={40} fill="#000" opacity={0.4 * op} /></Deitado>}
+          {op > 0 && <Deitado x={px} z={0} w={900}><ellipse rx={80 * esc / 0.75} ry={40} fill="#000" opacity={0.45 * op} /><ellipse cx={0} cy={190} rx={62 * esc / 0.75} ry={200} fill="#000" opacity={0.28 * op} filter="url(#brilho)" /></Deitado>}
           {hun && <Deitado x={hun.x} z={-150} w={400}><ellipse rx={110} ry={55} fill="#000" opacity={0.42} /></Deitado>}
         </Mundo>
         <Pintor cam={cam} itens={[
-          ...props3D(cenario, s, topo),
+          ...props3D(cenario, s, topo, ["close", "corpo", "baixo"].includes(bt.plano)),
+          ...objetoCena(bt, s),
           ...[-1100, -750, -380].map((z, i) => { const x = ((s * 26 * (i + 1)) % 600) - 300; return { x: 0, z, el: <Obj x={x} z={z} w={3600} h={300} ate={0} op={0.4}>
-            <g filter="url(#brilhoG)">{[-1200, -400, 400, 1200].map((ex) => <ellipse key={ex} cx={ex + rnd(ex + i) * 200} cy={-40} rx={420} ry={45} fill="#7FC4BE" opacity={0.5} />)}</g></Obj> }; }),
+            <g filter="url(#brilhoG)">{[-1200, -400, 400, 1200].map((ex) => <ellipse key={ex} cx={ex + rnd(ex + i) * 200} cy={-40} rx={420} ry={45} fill="#8E9CD8" opacity={0.45} />)}</g></Obj> }; }),
           { x: px, z: 0, el: <Obj x={px} z={0} w={1000} h={1300} op={op}>
+            <ellipse cx={0} cy={cab * 0.6} rx={190} ry={300} fill={pal.lua} opacity={0.16} filter="url(#brilhoG)" style={{ mixBlendMode: "screen" }} />
             {bt.efeito !== "nenhum" && <circle cx={0} cy={cab / esc * 0.75 * esc} r={260} fill={cfg.aura} opacity={0.18} filter="url(#brilhoG)" style={{ mixBlendMode: "screen" }} />}
             <g transform={`scale(${(vira ? -1 : 1) * esc * pesc} ${esc * pesc})`}>
-              <Persona cfg={cfg} p={pose} s={s} olhos={olhos} boca={bocaP} ab={ab} fogo={fogo} />
+              <Persona cfg={cfg} p={pose} s={s} olhos={olhos} boca={bocaP} ab={ab} fogo={fogo} mira={mira} />
             </g>
             {bt.gesto === "assobia" && !fala && [0, 1, 2].map((i) => { const u = ((s - bt.t) * 0.9 + i / 3) % 1;
               return <text key={i} x={70 + u * 160} y={cab * 1.25 - u * 160} fontSize={70} fill="#EAD9B5" stroke="#06141B" strokeWidth={4} opacity={1 - u} style={{ paintOrder: "stroke" }}>♪</text>; })}
