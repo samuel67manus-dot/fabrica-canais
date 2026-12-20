@@ -24,7 +24,7 @@ estilo: >
   final que emenda no começo. Público: curiosos de folclore e mitologia, 13-35 anos.
 checar_fatos: true
 aprovacao_humana: false
-publicar: false
+publicar: true             # dono, 20/12/2026: "retire o bloqueio de publicacao" (sem a porta dos 20 primeiros aprovados)
 youtube:
   channel_id: UCaM3kYup_UTi6cwvNWe0i9g
   horario: "19:00"

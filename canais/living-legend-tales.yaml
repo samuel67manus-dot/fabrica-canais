@@ -24,7 +24,7 @@ estilo: >
   ending that loops into the start. Audience: folklore and mythology fans, 13-35.
 checar_fatos: true
 aprovacao_humana: false
-publicar: false
+publicar: true             # dono, 20/12/2026: "retire o bloqueio de publicacao" (sem a porta dos 20 primeiros aprovados)
 youtube:
   channel_id: UCs9kyH1OB3ljM4OB4GsQbgg
   horario: "21:00"        # 19:00 em Nova York; o PT sai 19:00 SP
