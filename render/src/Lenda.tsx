@@ -312,7 +312,8 @@ const Legenda = ({ s, legendas }: { s: number; legendas: LendaProps["legendas"] 
     {ws.map((w, i) => { const on = s >= (f[3][i] ?? 99) && (i === ws.length - 1 || s < (f[3][i + 1] ?? 99));
       return <span key={i} style={{ color: on ? "#FFC85A" : "#fff", display: "inline-block", marginRight: i < ws.length - 1 ? "0.28em" : 0, transform: `scale(${on ? 1.08 : 1})` }}>{w}</span>; })}</div>;
 };
-const fmt = (v: number, lang: string) => (v >= 1000 && v <= 2100 && Number.isInteger(v) ? String(v) : Math.round(v).toLocaleString(lang === "pt" ? "pt-BR" : "en-US"));
+// ano (1000-2100) sem separador de milhar; o formato vem do valor final, não do valor no meio da contagem
+const fmt = (v: number, alvo: number, lang: string) => (alvo >= 1000 && alvo <= 2100 && Number.isInteger(alvo) ? String(Math.round(v)) : Math.round(v).toLocaleString(lang === "pt" ? "pt-BR" : "en-US"));
 const Numero = ({ s, b, lang }: { s: number; b: Batida; lang: string }) => {
   if (!b.numero) return null;
   const n = b.numero, de = n.de ?? (n.valor >= 1000 && n.valor <= 2100 ? n.valor - 160 : 0);
@@ -320,7 +321,7 @@ const Numero = ({ s, b, lang }: { s: number; b: Batida; lang: string }) => {
   const vis = interpolate(s, [b.t, b.t + 0.15, b.t + b.d - 0.25, b.t + b.d], [0, 1, 1, 0], C);
   if (vis <= 0) return null;
   return <div style={{ position: "absolute", top: 250, left: 40, width: 1000, textAlign: "center", opacity: vis, transform: `scale(${0.85 + 0.15 * vis})` }}>
-    <div style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 230, color: "#E9B45A", WebkitTextStroke: "12px #06141B", paintOrder: "stroke fill", lineHeight: 1 }}>{fmt(lerp(de, n.valor, u), lang)}</div>
+    <div style={{ fontFamily: FONTE, fontWeight: 900, fontSize: 230, color: "#E9B45A", WebkitTextStroke: "12px #06141B", paintOrder: "stroke fill", lineHeight: 1 }}>{fmt(lerp(de, n.valor, u), n.valor, lang)}</div>
     <div style={{ fontFamily: FONTE, fontWeight: 800, fontSize: 54, lineHeight: 1.15, color: "#EAD9B5", WebkitTextStroke: "7px #06141B", paintOrder: "stroke fill", marginTop: 10 }}>{n.rotulo}</div>
   </div>;
 };

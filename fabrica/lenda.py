@@ -41,10 +41,11 @@ Acao = Literal["nenhum", "parado", "entra", "procura", "susto", "foge"]
 Efeito = Literal["nenhum", "fogo", "brilho", "fumaca", "agua"]
 Hex = Field(pattern=r"^#[0-9A-Fa-f]{6}$")
 
-# religião viva fora (regra do dono). Minúsculas e sem acento; casa palavra inteira.
+# religião viva fora (regra do dono). Minúsculas e sem acento; casa palavra inteira. Sem "deus"/"god"/"santo":
+# mito grego pode falar dos deuses dele (aprovado); os nomes de religião viva ficam aqui e o prompt cobre o resto.
 RELIGIAO_VIVA = ["iemanja", "oxum", "orixa", "orixas", "exu", "ogum", "xango", "oxossi", "iansa", "oxala", "nana",
-                 "jesus", "cristo", "deus", "nossa senhora", "santo", "santa", "virgem maria", "anjo", "diabo", "demonio",
-                 "god", "saint", "angel", "devil", "satan", "allah", "ala", "maome", "muhammad", "buda", "buddha",
+                 "jesus", "cristo", "nossa senhora", "virgem maria", "anjo", "diabo", "demonio",
+                 "angel", "devil", "satan", "allah", "maome", "muhammad", "buda", "buddha",
                  "shiva", "vishnu", "krishna", "ganesha", "kali", "brahma", "inari", "amaterasu", "biblia", "bible",
                  "alcorao", "quran", "igreja", "church", "templo de", "umbanda", "candomble", "macumba"]
 
@@ -89,7 +90,8 @@ class Pacote(BaseModel):
 
 class RoteiroLenda(BaseModel):
     lenda: str
-    origem: str = Field(description="Povo/região e de onde vem o registro (ex.: 'Tupi; carta de Anchieta, 1560').")
+    origem_pt: str = Field(description="Povo/região e de onde vem o registro, em PT (ex.: 'Tupi; carta de Anchieta, 1560').")
+    origem_en: str = Field(description="O mesmo em inglês (ex.: 'Tupi; letter by José de Anchieta, 1560').")
     cenario: Literal["mata", "mar", "montanha", "templo"]
     personagem: Personagem
     outro: Literal["cacador", "pescador", "viajante", "guerreiro", "nenhum"]
@@ -404,6 +406,11 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         contexto = analise.brief(slug)
     except Exception:
         pass
+    # o juiz foi escrito para explainers de objeto; este formato é outro
+    contexto = (contexto + "\n" if contexto else "") + (
+        "Formato deste canal: o personagem da lenda conta a própria história em 1ª pessoa. O gancho em 1ª pessoa "
+        "sobre o fato mais estranho dele vale como o item 7c (mostra algo que o espectador sente: estranheza). "
+        "O 'objeto' do item 7a é o personagem na tela. É folclore/mito: 'dizem'/'contam' não é erro de fato.")
 
     melhor, historico, feedback, rot = None, [], "", None
     for volta in range(1, (1 if fixo else ITERACOES) + 1):
@@ -446,7 +453,7 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
     arq_rot.write_text(rot.model_dump_json(indent=1), encoding="utf-8")
     capa(video, min(1.2, res["duracao"] / 2), pasta / "capa.jpg")
     pac = getattr(rot, lang)
-    meta = {"titulo": pac.titulo, "descricao": pac.descricao + "\n\n" + rot.origem, "tags": pac.tags,
+    meta = {"titulo": pac.titulo, "descricao": pac.descricao + "\n\n" + getattr(rot, f"origem_{lang}"), "tags": pac.tags,
             "hashtags": pac.hashtags, "fontes": rot.fontes, "legenda_tiktok": pac.titulo,
             "palavra_chave": rot.palavra_chave, "mecanismo_gancho": rot.mecanismo_gancho,
             "pauta": tema, "roteiro_por": "par" if fixo else "claude-code", "metodo": "orbita-2d",

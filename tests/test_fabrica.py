@@ -815,7 +815,7 @@ def _lenda_ok():
     bats[2]["numero"] = {"valor": 1918, "rotulo_pt": "pesquisa", "rotulo_en": "survey"}
     bats[2]["fala_pt"], bats[2]["fala_en"] = "Em 1918 fizeram uma pesquisa só sobre mim aqui", "In 1918 they ran a whole survey about me here"
     pac = dict(titulo="t", descricao="d", tags=["a"], hashtags=["a"])
-    return dict(lenda="Saci", origem="folclore", cenario="mata", outro="nenhum", batidas=bats, pt=pac, en=pac,
+    return dict(lenda="Saci", origem_pt="folclore", origem_en="folklore", cenario="mata", outro="nenhum", batidas=bats, pt=pac, en=pac,
                 fontes=["x"], palavra_chave="Saci", mecanismo_gancho="fato",
                 personagem=dict(pele="#6B3F24", cabelo="gorro", corCabelo="#D62828", roupa="folhas", corRoupa="#B3261E",
                                 porte="crianca", olhos="#F2C14E", aura="#9FD8E8", pernas=1))
