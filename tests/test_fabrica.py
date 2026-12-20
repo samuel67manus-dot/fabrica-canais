@@ -826,6 +826,19 @@ def test_lenda_valida_roteiro_bom():
     assert lenda.validar(lenda.RoteiroLenda.model_validate(_lenda_ok())) == []
 
 
+def test_lenda_objeto_da_fala_vai_para_a_cena():
+    from fabrica import lenda
+    import pytest
+    d = _lenda_ok()
+    d["batidas"][3]["objeto"] = "peneira"
+    rot = lenda.RoteiroLenda.model_validate(d)
+    assert rot.batidas[3].objeto == "peneira" and rot.batidas[0].objeto == "nenhum"
+    assert any("objeto em plano 'close'" in e for e in lenda.validar(rot))  # batida 4 é close
+    d["batidas"][3]["objeto"] = "espada"
+    with pytest.raises(Exception):
+        lenda.RoteiroLenda.model_validate(d)
+
+
 def test_lenda_barra_religiao_viva_e_plano_repetido():
     from fabrica import lenda
     d = _lenda_ok()

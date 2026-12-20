@@ -39,6 +39,7 @@ Gesto = Literal["parado", "olhaPe", "riso", "orgulho", "conta", "abre", "assobia
 Plano = Literal["close", "corpo", "geral", "dois", "outro", "baixo"]
 Acao = Literal["nenhum", "parado", "entra", "procura", "susto", "foge"]
 Efeito = Literal["nenhum", "fogo", "brilho", "fumaca", "agua"]
+Objeto = Literal["nenhum", "redemoinho", "pegadas", "fogueira", "tesouro", "peneira"]
 Hex = Field(pattern=r"^#[0-9A-Fa-f]{6}$")
 
 # religião viva fora (regra do dono). Minúsculas e sem acento; casa palavra inteira. Sem "deus"/"god"/"santo":
@@ -63,6 +64,7 @@ class Batida(BaseModel):
     plano: Plano
     outro: Acao = Field(description="O que a 2ª figura faz nesta frase ('nenhum' se ela não aparece).")
     efeito: Efeito = "nenhum"
+    objeto: Objeto = Field("nenhum", description="Objeto citado na fala que aparece na cena nesta batida ('nenhum' se nada).")
     numero: Numero | None = None
 
 
@@ -125,6 +127,11 @@ Regras:
    Planos: a batida 1 é 'close'; nunca o mesmo plano em duas batidas seguidas; use 'geral' na batida do número;
    'outro' e 'dois' só com a 2ª figura em cena. Gestos combinam com a fala (riso, orgulho, conta, aponta, susto...).
    'some' = o personagem desaparece; 'aparece' = surge de repente (com 'outro' faz o susto na 2ª figura).
+   `objeto`: quando a fala cita uma coisa que existe no vocabulário (redemoinho, pegadas, fogueira, tesouro, peneira),
+   ponha o objeto na batida em que ela é dita (plano corpo, geral, baixo ou dois; em 'close' ele não cabe):
+   o público tem que VER o que ouve. Fora disso, 'nenhum'.
+   Loops de curiosidade: a batida 1 levanta uma pergunta concreta; cada batida seguinte responde a uma pergunta em
+   aberto com algo que se vê ou ouve, e só abre outra se ela nasce da resposta; a última fecha o que a 1ª prometeu.
 8) Títulos: PT para o canal Lenda Viva, EN para Living Legend Tales. Hashtags de nicho, sem #.
 """
 
@@ -164,6 +171,9 @@ def validar(rot: RoteiroLenda) -> list[str]:
     for i, b in enumerate(rot.batidas):
         if b.numero and not re.search(r"\d", b.fala_pt + b.fala_en):
             erros.append(f"batida {i + 1}: o número da tela não está dito com algarismos na fala")
+    perto = [i + 1 for i, b in enumerate(rot.batidas) if b.objeto != "nenhum" and b.plano == "close"]
+    if perto:
+        erros.append(f"batidas {perto}: objeto em plano 'close' não aparece; use corpo, geral, baixo ou dois")
     if rot.outro == "nenhum" and any(b.outro != "nenhum" or b.plano in ("outro", "dois") for b in rot.batidas):
         erros.append("sem 2ª figura ('outro' = nenhum), mas há batida com ação dela ou plano 'outro'/'dois'")
     return erros
@@ -327,7 +337,7 @@ def legendas(palavras: list, batidas: list[dict]) -> list:
 def montar_props(rot: RoteiroLenda, lang: str, canal: dict, batidas: list[dict], palavras: list, wav: Path, total: float) -> dict:
     bats = []
     for b, tm in zip(rot.batidas, batidas):
-        d = {"t": tm["t"], "d": tm["d"], "gesto": b.gesto, "plano": b.plano, "outro": b.outro, "efeito": b.efeito}
+        d = {"t": tm["t"], "d": tm["d"], "gesto": b.gesto, "plano": b.plano, "outro": b.outro, "efeito": b.efeito, "objeto": b.objeto}
         if b.numero:
             d["numero"] = {"valor": b.numero.valor, "rotulo": getattr(b.numero, f"rotulo_{lang}")}
         bats.append(d)
