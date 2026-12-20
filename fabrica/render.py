@@ -31,7 +31,7 @@ def montar_props(canal: dict, cenas: list[dict], palavras: list[dict], audio_nom
     }
 
 
-def renderizar(props: dict, wav: Path, destino: Path, rascunho: bool = False) -> Path:
+def renderizar(props: dict, wav: Path, destino: Path, rascunho: bool = False, composicao: str = "Short") -> Path:
     """Copia o áudio para render/public, roda o Remotion e devolve o MP4 final (com loudnorm)."""
     destino = Path(destino).resolve()  # o Remotion roda dentro de render/, então caminhos relativos quebram
     publico = PASTA_RENDER / "public"
@@ -45,7 +45,7 @@ def renderizar(props: dict, wav: Path, destino: Path, rascunho: bool = False) ->
     arq_props.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
     bruto = destino.with_name("bruto.mp4")
     cmd = [
-        "npx", "remotion", "render", "src/index.ts", "Short", str(bruto),
+        "npx", "remotion", "render", "src/index.ts", composicao, str(bruto),
         f"--props={arq_props}", "--codec=h264", "--crf=20", "--audio-bitrate=192k",
         f"--concurrency={os.environ.get('FABRICA_CONCORRENCIA', '100%')}", "--log=error",
     ]

@@ -292,6 +292,10 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
 
 def produzir_dia(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None = None) -> dict:
     """A curta sempre; a completa do TikTok só quando a conta de lá tem 10 mil+ seguidores."""
+    if carregar_canal(slug).get("metodo") == "orbita-2d":  # Lenda Viva / Living Legend Tales: fabrica/lenda.py
+        from . import lenda
+
+        return lenda.produzir(slug, dia, rascunho=rascunho, pauta_forcada=pauta_forcada)
     reg = produzir(slug, dia, rascunho=rascunho, pauta_forcada=pauta_forcada)
     canal = carregar_canal(slug)
     if versao_tiktok(canal, analise.carregar(slug).get("plataformas")) == "completa":
@@ -304,6 +308,9 @@ def produzir_dia(slug: str, dia, rascunho: bool = False, pauta_forcada: str | No
 
 def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
     canal = carregar_canal(slug)
+    if not canal.get(plataforma):
+        log(f"[publicar] {slug} {plataforma}: canal sem conta nessa plataforma, pulando")
+        return {}
     reg = estado.registro(slug, dia.isoformat())
     pasta = pasta_video(slug, dia)
     video, arq_meta = pasta / "video.mp4", pasta / "meta.json"

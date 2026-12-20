@@ -1,0 +1,470 @@
+"""Método "orbita-2d" (Lenda Viva / Living Legend Tales): o personagem da lenda conta a própria história em 1ª pessoa.
+
+Um roteiro bilíngue por dia serve os dois canais: o canal principal (PT) escreve, narra, renderiza e julga até
+ITERACOES voltas; o canal par (EN, yaml `par: lenda-viva`) reaproveita o roteiro final do mesmo dia.
+O visual é a composição `Lenda` (render/src/Lenda.tsx): o roteiro só escolhe dentro de vocabulários fechados
+(personagem, gesto, plano, ação da 2ª figura, efeito). Base: o ep01 Curupira feito à mão no PC (20/12/2026).
+
+Regra do dono (aprovada 20/12): mitos antigos sem culto vivo e folclore podem; religião viva não; lutas sem
+sangue e sem morte. O prompt pede isso e o código barra as palavras de religião viva (RELIGIAO_VIVA).
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Literal
+
+import numpy as np
+import soundfile as sf
+from pydantic import BaseModel, Field, ValidationError
+
+from . import estado, juiz, pauta
+from .config import ErroFabrica, carregar_canal, pasta_video
+from .qualidade import checar_video
+from .render import capa, renderizar
+
+ITERACOES = max(1, min(7, int(os.environ.get("FABRICA_ITERACOES", "3"))))
+FPS = 30
+TAXA = 24000
+INICIO, PAUSA, CAUDA = 0.15, 0.28, 0.7
+PALAVRAS = {"pt": (68, 95), "en": (68, 98)}  # ep01: 87 palavras PT = 40 s no edge (2,2 palavras/s)
+
+Gesto = Literal["parado", "olhaPe", "riso", "orgulho", "conta", "abre", "assobia", "tcharam", "aponta", "tras",
+                "bravo", "susto", "anda", "some", "aparece"]
+Plano = Literal["close", "corpo", "geral", "dois", "outro", "baixo"]
+Acao = Literal["nenhum", "parado", "entra", "procura", "susto", "foge"]
+Efeito = Literal["nenhum", "fogo", "brilho", "fumaca", "agua"]
+Hex = Field(pattern=r"^#[0-9A-Fa-f]{6}$")
+
+# religião viva fora (regra do dono). Minúsculas e sem acento; casa palavra inteira. Sem "deus"/"god"/"santo":
+# mito grego pode falar dos deuses dele (aprovado); os nomes de religião viva ficam aqui e o prompt cobre o resto.
+RELIGIAO_VIVA = ["iemanja", "oxum", "orixa", "orixas", "exu", "ogum", "xango", "oxossi", "iansa", "oxala", "nana",
+                 "jesus", "cristo", "nossa senhora", "virgem maria", "anjo", "diabo", "demonio",
+                 "angel", "devil", "satan", "allah", "maome", "muhammad", "buda", "buddha",
+                 "shiva", "vishnu", "krishna", "ganesha", "kali", "brahma", "inari", "amaterasu", "biblia", "bible",
+                 "alcorao", "quran", "igreja", "church", "templo de", "umbanda", "candomble", "macumba"]
+
+
+class Numero(BaseModel):
+    valor: float = Field(description="Número dito na fala (ano, quantidade). Vira número grande na tela.")
+    rotulo_pt: str = Field(description="Explicação curta em PT, até 6 palavras (ex.: '1º registro escrito do Curupira').")
+    rotulo_en: str = Field(description="A mesma explicação em inglês, até 6 palavras.")
+
+
+class Batida(BaseModel):
+    fala_pt: str = Field(description="Uma frase dita pelo personagem em 1ª pessoa, PT-BR falado, 4 a 14 palavras.")
+    fala_en: str = Field(description="A mesma frase em inglês natural (não literal), 4 a 14 palavras.")
+    gesto: Gesto
+    plano: Plano
+    outro: Acao = Field(description="O que a 2ª figura faz nesta frase ('nenhum' se ela não aparece).")
+    efeito: Efeito = "nenhum"
+    numero: Numero | None = None
+
+
+class Personagem(BaseModel):
+    pele: str = Hex
+    cabelo: Literal["fogo", "longo", "curto", "capacete", "coroa", "chifres", "careca", "gorro", "chapeu"]
+    corCabelo: str = Hex
+    roupa: Literal["folhas", "tunica", "armadura", "vestido", "manto", "cauda"]
+    corRoupa: str = Hex
+    pes: Literal["normal", "tras"] = "normal"
+    porte: Literal["crianca", "adulto", "gigante"]
+    acessorio: Literal["nenhum", "lanca", "tridente", "cajado", "escudo", "tocha"] = "nenhum"
+    olhos: str = Hex
+    aura: str = Hex
+    pernas: Literal[1, 2] = 2
+    ciclope: bool = False
+
+
+class Pacote(BaseModel):
+    titulo: str = Field(description="Título do Short, até 70 caracteres, com o nome da lenda.")
+    descricao: str = Field(description="2 a 3 frases sobre a lenda e a origem dela.")
+    tags: list[str]
+    hashtags: list[str] = Field(description="3 a 5, sem #; a 1ª é o nome da lenda.")
+
+
+class RoteiroLenda(BaseModel):
+    lenda: str
+    origem_pt: str = Field(description="Povo/região e de onde vem o registro, em PT (ex.: 'Tupi; carta de Anchieta, 1560').")
+    origem_en: str = Field(description="O mesmo em inglês (ex.: 'Tupi; letter by José de Anchieta, 1560').")
+    cenario: Literal["mata", "mar", "montanha", "templo"]
+    personagem: Personagem
+    outro: Literal["cacador", "pescador", "viajante", "guerreiro", "nenhum"]
+    batidas: list[Batida] = Field(min_length=8, max_length=14)
+    pt: Pacote
+    en: Pacote
+    fontes: list[str] = Field(description="Links ou referências que confirmam os fatos.")
+    palavra_chave: str
+    mecanismo_gancho: str
+
+
+SISTEMA = """Você escreve Shorts de 30 a 42 s em que o PRÓPRIO personagem de uma lenda conta a lenda dele em 1ª pessoa,
+animado em 2D por código. Referência aprovada pelo dono (ep01, Curupira, PT):
+"Meus pés são virados pra trás. Nenhum caçador me acha. | Eu sou o Curupira. | Em 1560 já escreviam sobre mim. |
+Eu protejo os bichos desta floresta. | Quem entra na mata pra matar... | segue minhas pegadas e elas apontam pro lado
+errado. | Eu assobio de um lado. | E apareço do outro. | O caçador anda em círculo até desistir. | Então, se você achar
+pegadas na mata, olha pra onde elas apontam..."
+Regras:
+1) Batida 1 = gancho: o fato mais estranho do personagem, dito por ele, em até 1,5 s. Sem apresentação antes.
+2) Uma frase por batida, 4 a 14 palavras, fácil de falar. Total PT entre {pmin} e {pmax} palavras; EN parecido.
+3) Um número verdadeiro (ano do 1º registro, tamanho, quantidade) com `numero` preenchido na batida em que é dito.
+   No máximo 2 números. O número tem que estar escrito com algarismos na fala (ex.: "Em 1560").
+4) Uma virada no meio (o truque, o segredo, o que quase ninguém sabe) e um final que emenda no começo (loop).
+5) Fatos de folclore verificáveis: diga "dizem", "contam" quando for crença. Fontes reais em `fontes`.
+6) PODE: folclore (Saci, Iara, Curupira, Caipora, Mapinguari, Boitatá contado pelo personagem humano que o vê etc.) e mitos
+   antigos sem culto vivo (gregos, nórdicos antigos como personagens de história). NÃO PODE: religião viva (orixás como
+   Iemanjá, Oxum, Exu; santos, Jesus, anjos, demônios; deuses hindus; Buda; Inari), política, crimes reais, saúde.
+   Luta só sem sangue e sem morte: o adversário foge, se perde, desiste.
+7) Visual: escolha o personagem no vocabulário (pele, cabelo, roupa, cores hex). 'cauda' = sereia; pernas 1 = Saci;
+   ciclope = um olho. A 2ª figura (`outro`) é um humano sem arma (caçador, pescador, viajante, guerreiro) ou 'nenhum'.
+   Planos: a batida 1 é 'close'; nunca o mesmo plano em duas batidas seguidas; use 'geral' na batida do número;
+   'outro' e 'dois' só com a 2ª figura em cena. Gestos combinam com a fala (riso, orgulho, conta, aponta, susto...).
+   'some' = o personagem desaparece; 'aparece' = surge de repente (com 'outro' faz o susto na 2ª figura).
+8) Títulos: PT para o canal Lenda Viva, EN para Living Legend Tales. Hashtags de nicho, sem #.
+"""
+
+
+def _sem_acento(t: str) -> str:
+    import unicodedata
+
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def _n(t: str) -> int:
+    return len(re.findall(r"\w+", t))
+
+
+def validar(rot: RoteiroLenda) -> list[str]:
+    erros = []
+    texto = " ".join([b.fala_pt + " " + b.fala_en for b in rot.batidas] + [rot.pt.titulo, rot.en.titulo, rot.lenda])
+    limpo = " " + re.sub(r"[^a-z0-9 ]", " ", _sem_acento(texto)) + " "
+    proibidas = [p for p in RELIGIAO_VIVA if f" {p} " in limpo]
+    if proibidas:
+        erros.append(f"cita religião viva ({', '.join(proibidas)}): troque de lenda ou tire a menção")
+    for lang in ("pt", "en"):
+        tot = sum(_n(getattr(b, f"fala_{lang}")) for b in rot.batidas)
+        lo, hi = PALAVRAS[lang]
+        if not lo <= tot <= hi:
+            erros.append(f"fala {lang.upper()} com {tot} palavras; o alvo é {lo} a {hi}")
+    longas = [i + 1 for i, b in enumerate(rot.batidas) if _n(b.fala_pt) > 16 or _n(b.fala_en) > 16]
+    if longas:
+        erros.append(f"batidas {longas} passam de 16 palavras: divida em duas")
+    if rot.batidas[0].plano != "close":
+        erros.append("a batida 1 tem que ser plano 'close'")
+    seguidos = [i + 1 for i in range(1, len(rot.batidas)) if rot.batidas[i].plano == rot.batidas[i - 1].plano]
+    if seguidos:
+        erros.append(f"plano repetido em seguida nas batidas {seguidos}")
+    if sum(1 for b in rot.batidas if b.numero) > 2:
+        erros.append("mais de 2 números na tela")
+    for i, b in enumerate(rot.batidas):
+        if b.numero and not re.search(r"\d", b.fala_pt + b.fala_en):
+            erros.append(f"batida {i + 1}: o número da tela não está dito com algarismos na fala")
+    if rot.outro == "nenhum" and any(b.outro != "nenhum" or b.plano in ("outro", "dois") for b in rot.batidas):
+        erros.append("sem 2ª figura ('outro' = nenhum), mas há batida com ação dela ou plano 'outro'/'dois'")
+    return erros
+
+
+def gerar(canal: dict, tema: str, feedback: str = "", anterior: RoteiroLenda | None = None) -> RoteiroLenda:
+    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        raise ErroFabrica("sem CLAUDE_CODE_OAUTH_TOKEN para o Claude Code")
+    pmin, pmax = PALAVRAS["pt"]
+    pedido = f"Lenda de hoje: {tema}\n"
+    if feedback:
+        pedido += f"A versão anterior foi reprovada. Corrija: {feedback}\n"
+    if anterior:
+        pedido += "Versão anterior (edite esta, mantenha o que está certo):\n" + anterior.model_dump_json() + "\n"
+    pedido += ("Pesquise para confirmar cada fato e o ano do registro. Conte as palavras de PT e EN antes de devolver. "
+               "Devolva no esquema pedido.")
+    ferramentas = "WebSearch,WebFetch"
+    cmd = ["claude", "-p", pedido, "--output-format", "json",
+           "--json-schema", json.dumps(RoteiroLenda.model_json_schema(), ensure_ascii=False),
+           "--append-system-prompt", SISTEMA.format(pmin=pmin, pmax=pmax) + "\n" + canal.get("estilo", ""),
+           "--model", os.environ.get("FABRICA_MODELO_CC", "opus"), "--max-turns", "14",
+           "--tools", ferramentas, "--allowedTools", ferramentas]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, stdin=subprocess.DEVNULL, encoding="utf-8")
+    except FileNotFoundError as e:
+        raise ErroFabrica("Claude Code não instalado") from e
+    except subprocess.TimeoutExpired as e:
+        raise ErroFabrica("Claude Code passou de 15 min (roteiro da lenda)") from e
+    try:
+        saida = json.loads(r.stdout)
+    except json.JSONDecodeError:
+        raise ErroFabrica(f"Claude Code sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
+    if saida.get("is_error") or saida.get("subtype") not in (None, "success"):
+        raise ErroFabrica(f"Claude Code falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
+    try:
+        return RoteiroLenda.model_validate(saida.get("structured_output"))
+    except ValidationError as e:
+        raise ErroFabrica(f"roteiro da lenda fora do esquema: {e.errors()[0]['loc']} {e.errors()[0]['msg']}") from e
+
+
+# ---------- voz ----------
+def _decodificar(mp3: bytes) -> np.ndarray:
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-f", "f32le", "-ac", "1", "-ar", str(TAXA), "pipe:1"],
+                       input=mp3, capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.float32)
+
+
+async def _edge_uma(texto: str, voz: str, taxa: str) -> tuple[bytes, list[tuple[float, float, str]]]:
+    import edge_tts
+
+    com = edge_tts.Communicate(texto, voz, rate=taxa, boundary="WordBoundary")
+    audio, palavras = bytearray(), []
+    async for ch in com.stream():
+        if ch["type"] == "audio":
+            audio += ch["data"]
+        elif ch["type"] == "WordBoundary":
+            palavras.append((ch["offset"] / 1e7, ch["duration"] / 1e7, ch["text"]))
+    if not audio:
+        raise ErroFabrica("edge-tts sem áudio")
+    return bytes(audio), palavras
+
+
+def _edge(falas: list[str], voz: str, taxa: str) -> list[tuple[np.ndarray, list]]:
+    import time
+
+    saida = []
+    for f in falas:
+        for espera in (0, 10, 20, 40):
+            time.sleep(espera)
+            try:
+                mp3, pal = asyncio.run(_edge_uma(f, voz, taxa))
+                saida.append((_decodificar(mp3), pal))
+                break
+            except Exception as e:  # rede/limite do serviço (1006): tenta de novo
+                erro = e
+        else:
+            raise ErroFabrica(f"edge-tts falhou: {erro}")
+    return saida
+
+
+def _kokoro(falas: list[str], canal: dict) -> list[tuple[np.ndarray, list]]:
+    from .voz import Voz, _tempos_proporcionais
+
+    voz = Voz(canal["lang_code"], canal["voz"], float(canal.get("velocidade", 1.0)))
+    saida = []
+    for f in falas:
+        audio, tempos = voz.falar(f)
+        tempos = tempos or _tempos_proporcionais(f, 0.0, len(audio) / TAXA)
+        saida.append((audio, [(x["t"], x["d"], x["w"]) for x in tempos]))
+    return saida
+
+
+def narrar(falas: list[str], canal: dict, destino: Path) -> tuple[list[dict], list[tuple[float, float, str]], float, str]:
+    """Uma frase por vez (o tempo de cada batida sai exato). Edge com espera; se cair, Kokoro em tudo (voz única)."""
+    motor = "edge"
+    try:
+        clipes = _edge(falas, canal["voz_edge"], canal.get("taxa_edge", "-4%"))
+    except Exception as e:
+        print(f"[voz] edge indisponível ({e}); uso Kokoro", flush=True)
+        clipes, motor = _kokoro(falas, canal), "kokoro"
+    blocos, batidas, palavras, t = [np.zeros(int(INICIO * TAXA), np.float32)], [], [], INICIO
+    for fala, (audio, pal) in zip(falas, clipes):
+        toks = fala.split()
+        if len(toks) == len(pal):  # o edge tira a pontuação; a legenda usa as palavras do roteiro
+            pal = [(x[0], x[1], w) for x, w in zip(pal, toks)]
+        on = np.flatnonzero(np.abs(audio) > 0.012)
+        a0, a1 = (on[0], on[-1] + 1) if len(on) else (0, len(audio))
+        a0 = max(0, a0 - int(0.03 * TAXA))
+        trecho = audio[a0:a1]
+        corte = a0 / TAXA
+        batidas.append({"t": round(t, 3), "d": round(len(trecho) / TAXA, 3)})
+        for (pt, pd, w) in pal:
+            palavras.append((round(t + max(0.0, pt - corte), 3), round(pd, 3), w))
+        blocos += [trecho, np.zeros(int(PAUSA * TAXA), np.float32)]
+        t += len(trecho) / TAXA + PAUSA
+    blocos[-1] = np.zeros(int(CAUDA * TAXA), np.float32)
+    voz = np.concatenate(blocos)
+    voz = voz / max(1e-6, float(np.abs(voz).max())) * 0.89
+    sf.write(destino, voz, TAXA)
+    return batidas, palavras, len(voz) / TAXA, motor
+
+
+def boca(wav: Path, total: float) -> list[float]:
+    """Abertura da boca por quadro (30 fps) pelo volume da voz."""
+    a, taxa = sf.read(wav)
+    n = int(total * FPS) + 2
+    jan = taxa // FPS
+    rms = np.array([np.sqrt(np.mean(a[i * jan:(i + 1) * jan] ** 2)) if i * jan < len(a) else 0.0 for i in range(n)])
+    ref = np.percentile(rms[rms > 0], 95) if (rms > 0).any() else 1.0
+    v = np.clip(rms / ref, 0, 1) ** 0.8
+    v[v < 0.12] = 0
+    return [round(float(x), 3) for x in v]
+
+
+def legendas(palavras: list, batidas: list[dict]) -> list:
+    """Linhas de até 4 palavras / 18 letras; quebra na pontuação e na troca de batida."""
+    inicios = [b["t"] for b in batidas]
+    linhas, atual = [], []
+
+    def fecha():
+        if atual:
+            linhas.append(list(atual))
+            atual.clear()
+    for i, p in enumerate(palavras):
+        if atual and any(atual[0][0] < t0 <= p[0] for t0 in inicios):
+            fecha()
+        atual.append(p)
+        texto = " ".join(w for _, _, w in atual)
+        if len(atual) >= 4 or len(texto) >= 18 or re.search(r"[.,!?…;:]$", p[2]):
+            fecha()
+    fecha()
+    saida = []
+    for j, ln in enumerate(linhas):
+        a = ln[0][0]
+        z = linhas[j + 1][0][0] if j + 1 < len(linhas) else ln[-1][0] + ln[-1][1] + 0.4
+        z = min(z, ln[-1][0] + ln[-1][1] + 0.6)
+        saida.append([round(a, 3), round(z, 3), " ".join(w for _, _, w in ln), [w[0] for w in ln]])
+    return saida
+
+
+def montar_props(rot: RoteiroLenda, lang: str, canal: dict, batidas: list[dict], palavras: list, wav: Path, total: float) -> dict:
+    bats = []
+    for b, tm in zip(rot.batidas, batidas):
+        d = {"t": tm["t"], "d": tm["d"], "gesto": b.gesto, "plano": b.plano, "outro": b.outro, "efeito": b.efeito}
+        if b.numero:
+            d["numero"] = {"valor": b.numero.valor, "rotulo": getattr(b.numero, f"rotulo_{lang}")}
+        bats.append(d)
+    bats[0]["t"] = 0.0
+    mus = canal.get("musica")
+    return {"lang": lang, "duracao": round(total, 3), "audio": wav.name, "cenario": rot.cenario,
+            "musica": {"arquivo": mus["arquivo"], "volume": mus.get("volume", 0.1)} if mus else None,
+            "personagem": rot.personagem.model_dump(), "outro": rot.outro, "batidas": bats,
+            "legendas": legendas(palavras, batidas), "boca": boca(wav, total)}
+
+
+# ---------- produção ----------
+def _uma_volta(rot: RoteiroLenda, lang: str, canal: dict, pasta: Path, rascunho: bool, contexto: str) -> dict:
+    """Narra, renderiza, checa e julga. Devolve o resultado da volta (reprovacao = motivo, ou None)."""
+    falas = [getattr(b, f"fala_{lang}") for b in rot.batidas]
+    wav = pasta / "narracao.wav"
+    batidas, palavras, total, motor = narrar(falas, canal, wav)
+    lo, hi = canal["duracao_alvo"]
+    res = {"duracao": total, "motor_voz": motor, "juiz": None, "reprovacao": None}
+    print(f"[lenda] {canal['slug']}: voz {motor}, {total:.1f} s, {sum(_n(f) for f in falas)} palavras", flush=True)
+    if not lo * 0.85 <= total <= hi * 1.1:
+        res["reprovacao"] = f"a fala {lang.upper()} ficou com {total:.0f} s; o alvo é {lo} a {hi} s: " + (
+            "corte palavras" if total > hi else "escreva mais")
+        return res
+    video = pasta / "video.mp4"
+    props = montar_props(rot, lang, canal, batidas, palavras, wav, total)
+    renderizar(props, wav, video, rascunho=rascunho, composicao="Lenda")
+    if rascunho:
+        return res
+    problemas = checar_video(video, total, canal["duracao_alvo"], canal.get("duracao_minima", 20))
+    if problemas:
+        res["reprovacao"] = "vídeo reprovado na checagem: " + "; ".join(problemas)
+        return res
+    cenas = [{"tipo": f"{b.gesto}/{b.plano}", "inicio": tm["t"], "duracao": tm["d"],
+              "texto": getattr(b.numero, f"rotulo_{lang}") if b.numero else "", "fala": getattr(b, f"fala_{lang}")}
+             for b, tm in zip(rot.batidas, batidas)]
+    pac = getattr(rot, lang)
+    try:
+        ver, _ = juiz.julgar(canal, {"titulo": pac.titulo, "palavra_chave": rot.palavra_chave,
+                                     "mecanismo_gancho": rot.mecanismo_gancho}, cenas, video, total, contexto)
+        res["juiz"] = ver.model_dump()
+        print(f"[lenda] juiz {ver.nota}/10" + (f" ({'; '.join(ver.problemas)})" if ver.problemas else ""), flush=True)
+        if ver.erro_de_fato or ver.nota < juiz.NOTA_APROVA:
+            res["reprovacao"] = (f"ERRO DE FATO: {ver.erro_de_fato_qual}. " if ver.erro_de_fato else "") + \
+                f"nota do juiz {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
+    except ErroFabrica as e:
+        print(f"[lenda] juiz indisponível ({e}); segue sem a nota", flush=True)
+    return res
+
+
+def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None = None) -> dict:
+    canal = carregar_canal(slug)
+    lang = "pt" if canal["idioma"].lower().startswith("pt") else "en"
+    reg = estado.registro(slug, dia.isoformat())
+    pasta = pasta_video(slug, dia)
+    video = pasta / "video.mp4"
+    if reg.get("status") in ("pronto", "aguardando_aprovacao", "aprovado") and video.exists() and not rascunho:
+        print(f"[produzir] {slug} {dia}: já pronto, pulando", flush=True)
+        return reg
+    arq_rot = pasta / "roteiro_lenda.json"
+    fixo = None
+    par = canal.get("par")
+    if par:
+        arq_par = pasta_video(par, dia) / "roteiro_lenda.json"
+        if arq_par.exists():
+            fixo = RoteiroLenda.model_validate_json(arq_par.read_text(encoding="utf-8"))
+            tema = estado.registro(par, dia.isoformat()).get("pauta") or fixo.lenda
+            print(f"[produzir] {slug} {dia}: uso o roteiro de {par} ({fixo.lenda})", flush=True)
+    if fixo is None:
+        tema = pauta_forcada or reg.get("pauta") or pauta.escolher({**canal, "slug": canal.get("pautas", slug)})
+    print(f"[produzir] {slug} {dia}: pauta = {tema}", flush=True)
+    contexto = ""
+    try:
+        from . import analise
+
+        contexto = analise.brief(slug)
+    except Exception:
+        pass
+    # o juiz foi escrito para explainers de objeto; este formato é outro
+    contexto = (contexto + "\n" if contexto else "") + (
+        "Formato deste canal: o personagem da lenda conta a própria história em 1ª pessoa. O gancho em 1ª pessoa "
+        "sobre o fato mais estranho dele vale como o item 7c (mostra algo que o espectador sente: estranheza). "
+        "O 'objeto' do item 7a é o personagem na tela. É folclore/mito: 'dizem'/'contam' não é erro de fato.")
+
+    melhor, historico, feedback, rot = None, [], "", None
+    for volta in range(1, (1 if fixo else ITERACOES) + 1):
+        if fixo:
+            rot = fixo
+        else:
+            try:
+                rot = gerar(canal, tema, feedback, rot)
+            except ErroFabrica as e:
+                historico.append({"volta": volta, "sem_roteiro": str(e)[:200]})
+                if melhor:
+                    break
+                raise
+            erros = validar(rot)
+            if erros:
+                feedback = "; ".join(erros)
+                print(f"[volta {volta}] reprovada no código: {feedback}", flush=True)
+                historico.append({"volta": volta, "reprovado": feedback[:300]})
+                continue
+        res = _uma_volta(rot, lang, canal, pasta, rascunho, contexto)
+        if rascunho:
+            return {"status": "rascunho"}
+        nota = (res["juiz"] or {}).get("nota", -1)
+        erro_fato = bool((res["juiz"] or {}).get("erro_de_fato"))
+        historico.append({"volta": volta, "nota_juiz": nota if nota >= 0 else None, "reprovado": (res["reprovacao"] or "")[:300]})
+        so_juiz = res["reprovacao"] is None or res["reprovacao"].startswith(("nota do juiz", "ERRO DE FATO"))
+        if video.exists() and so_juiz and (melhor is None or (not erro_fato and nota > melhor[0])):
+            melhor = (nota, rot, res)
+            shutil.copy(video, pasta / "melhor.mp4")
+            shutil.copy(pasta / "narracao.wav", pasta / "melhor.wav")
+        if res["reprovacao"] is None:
+            break
+        feedback = res["reprovacao"]
+        print(f"[volta {volta}] reprovada: {feedback}", flush=True)
+    if melhor is None:
+        raise ErroFabrica(f"nenhuma volta da lenda passou: {feedback}")
+    nota, rot, res = melhor
+    shutil.move(pasta / "melhor.mp4", video)
+    (pasta / "melhor.wav").unlink(missing_ok=True)
+    arq_rot.write_text(rot.model_dump_json(indent=1), encoding="utf-8")
+    capa(video, min(1.2, res["duracao"] / 2), pasta / "capa.jpg")
+    pac = getattr(rot, lang)
+    meta = {"titulo": pac.titulo, "descricao": pac.descricao + "\n\n" + getattr(rot, f"origem_{lang}"), "tags": pac.tags,
+            "hashtags": pac.hashtags, "fontes": rot.fontes, "legenda_tiktok": pac.titulo,
+            "palavra_chave": rot.palavra_chave, "mecanismo_gancho": rot.mecanismo_gancho,
+            "pauta": tema, "roteiro_por": "par" if fixo else "claude-code", "metodo": "orbita-2d",
+            "duracao": res["duracao"], "motor_voz": res["motor_voz"], "nota_juiz": nota if nota >= 0 else None,
+            "juiz": res["juiz"], "voltas": historico, "lenda": rot.lenda,
+            "falas": [getattr(b, f"fala_{lang}") for b in rot.batidas]}
+    (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    status = "aguardando_aprovacao" if canal.get("aprovacao_humana") else "pronto"
+    if (res["juiz"] or {}).get("erro_de_fato"):
+        status = "bloqueado_fato"
+    print(f"[produzir] {slug} {dia}: {status}, {res['duracao']:.1f} s, juiz {meta['nota_juiz']}, \"{pac.titulo}\"", flush=True)
+    return estado.atualizar(slug, dia.isoformat(), pauta=tema, status=status, titulo=pac.titulo,
+                            nota_juiz=meta["nota_juiz"], duracao=res["duracao"], roteiro_por=meta["roteiro_por"],
+                            voltas=len(historico), metodo="orbita-2d", motor_voz=res["motor_voz"])
