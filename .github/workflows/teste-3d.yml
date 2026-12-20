@@ -41,11 +41,17 @@ jobs:
             ffmpeg -v error -y -i /tmp/$nome-59.mp4 -vf "select=eq(n\,30),scale=540:-1" -frames:v 1 /tmp/fotos/$nome.jpg
           }
           CFT="--chrome-mode=chrome-for-testing"
-          medir swangle --gl=swangle
-          medir cft-angle-egl $CFT --gl=angle-egl
-          medir cft-egl $CFT --gl=egl
-          medir cft-vulkan $CFT --gl=vulkan
-          xvfb-run -a bash -c "$(declare -f medir); medir cft-xvfb-angle $CFT --gl=angle; medir cft-xvfb-egl $CFT --gl=egl; medir cft-xvfb-angle-c4 $CFT --gl=angle --concurrency=4"
+          for ini in 60 1300 1900; do
+            for modo in "swangle --gl=swangle" "vulkan $CFT --gl=vulkan"; do
+              set -- $modo; nome=$1-$ini; shift
+              t0=$(date +%s.%N)
+              timeout 1200 npx remotion render src/index.ts ReefShort /tmp/$nome.mp4 --muted --frames=$ini-$((ini+59)) --log=error "$@" > /tmp/$nome.log 2>&1; rc=$?
+              echo "$nome rc=$rc seg=$(echo "$(date +%s.%N) - $t0" | bc)"
+              [ $rc != 0 ] && tail -c 400 /tmp/$nome.log && continue
+              ffmpeg -v error -y -i /tmp/$nome.mp4 -vf "select=eq(n\,30),scale=540:-1" -frames:v 1 /tmp/fotos/$nome.jpg
+            done
+            ffmpeg -i /tmp/swangle-$ini.mp4 -i /tmp/vulkan-$ini.mp4 -lavfi ssim -f null - 2>&1 | grep -o "SSIM.*" | sed "s/^/trecho $ini: /"
+          done
           exit 0
       - uses: actions/upload-artifact@v4
         if: always()
