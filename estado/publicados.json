@@ -107,6 +107,19 @@
       "voltas": 3
     }
   },
+  "living-legend-tales": {
+    "2026-12-22": {
+      "duracao": 33.519958333333335,
+      "metodo": "orbita-2d",
+      "motor_voz": "edge",
+      "nota_juiz": 7.0,
+      "pauta": "Saci-Pererê",
+      "roteiro_por": "par",
+      "status": "pronto",
+      "titulo": "Saci-Pererê: Why Brazil's Trickster Has One Leg and a Red Cap",
+      "voltas": 1
+    }
+  },
   "tiny-big-facts": {
     "2026-12-17": {
       "duracao": 39.22,
