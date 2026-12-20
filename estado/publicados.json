@@ -1,4 +1,47 @@
 {
+  "clean-gateway": {
+    "2026-12-21": {
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "passos",
+        "passos",
+        "passos",
+        "revelacao",
+        "lista",
+        "lista",
+        "lista",
+        "numero",
+        "passos",
+        "final"
+      ],
+      "duracao": 58.08,
+      "estrutura": "O plano em 3 passos no mapa, e o detalhe que ninguém previu",
+      "juiz_problemas": [
+        "Duração: 58 s, acima do alvo de 42-55 s. Os vídeos mais vistos do canal estão na faixa curta, e quem sai, sai no começo.",
+        "0,0 s: o texto do gancho já está legível (ok), mas o objeto é um ícone genérico de quadro com paisagem, não a Mona Lisa. Sem som, não dá para saber que o vídeo é sobre a Mona Lisa sem ler.",
+        "0-6 s: aos 2,7 s o assunto já sai do quadro e vai para um anel com '1911'. O quadro só sobrevive como ícone pequeno no topo."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 8.5,
+      "nota_juiz": 6.5,
+      "palavra_chave": "Mona Lisa",
+      "pauta": "Mona Lisa theft from the Louvre 1911",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "The Mona Lisa got famous by being stolen",
+      "voltas": 3,
+      "youtube": {
+        "agendado_para": "2026-12-21T16:25:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "3BElnbY3RxE",
+        "ok": true,
+        "url": "https://youtube.com/shorts/3BElnbY3RxE"
+      }
+    }
+  },
   "corte-das-coisas": {
     "2026-12-20": {
       "duracao": 31.1,
@@ -122,6 +165,44 @@
         "id": "aUn2x-3ybnU",
         "ok": true,
         "url": "https://youtube.com/shorts/aUn2x-3ybnU"
+      }
+    },
+    "2026-12-21": {
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "passos",
+        "passos",
+        "comparacao",
+        "revelacao",
+        "mascote",
+        "numero",
+        "final"
+      ],
+      "duracao": 38.54,
+      "estrutura": "Mito x verdade: abre com o que todo mundo acha, derruba com a prova",
+      "juiz_problemas": [
+        "0 s (q00): o texto 'FLIPS WITH NOTHING TO PUSH' está inteiro e legível, mas o objeto é só um rosto de gato parado no alto do anel. Não há gato caindo nem virando. Quem vê mudo lê 'flips' sem ver nada virar, e nem 'cat' nem 'falling' aparecem escritos (só falados).",
+        "0 s (q00): o anel dourado passa por trás do queixo do emoji do gato, a mesma sobreposição de anel já apontada nos vídeos anteriores.",
+        "0-3 s, fala: 'Your falling cat turns without pushing' está em 2ª pessoa e é contradição (cumpre o braço A), mas 'turns' é mais fraco que o 'flips' do título e do texto. Falta um detalhe concreto ou número no gancho (o 90 vs 10 só vem aos 15 s)."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 6.0,
+      "palavra_chave": "falling cat",
+      "pauta": "How cats always land on their feet (righting reflex)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "A falling cat flips with nothing to push on",
+      "voltas": 3,
+      "youtube": {
+        "agendado_para": "2026-12-21T23:08:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "5xo8WhC-RV0",
+        "ok": true,
+        "url": "https://youtube.com/shorts/5xo8WhC-RV0"
       }
     }
   }
