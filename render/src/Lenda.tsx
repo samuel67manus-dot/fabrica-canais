@@ -307,7 +307,8 @@ const Legenda = ({ s, legendas }: { s: number; legendas: LendaProps["legendas"] 
   if (!f) return null;
   const ws = f[2].split(" ");
   const pop = interpolate(s - f[0], [0, 0.1], [0.82, 1], { ...C, easing: Easing.out(Easing.back(3)) });
-  return <div style={{ position: "absolute", top: 1330, left: 60, width: 960, textAlign: "center", transform: `scale(${pop})`,
+  // no alto (copa/céu): embaixo cobria cabeça, gorro e pernas (juiz, 20/12); o número grande fica acima, até ~560 px
+  return <div style={{ position: "absolute", top: 600, left: 60, width: 960, textAlign: "center", transform: `scale(${pop})`,
     fontFamily: FONTE, fontWeight: 900, fontSize: 72, lineHeight: 1.15, color: "#fff", WebkitTextStroke: "9px #000", paintOrder: "stroke fill", textShadow: "0 4px 0 #000" }}>
     {ws.map((w, i) => { const on = s >= (f[3][i] ?? 99) && (i === ws.length - 1 || s < (f[3][i + 1] ?? 99));
       return <span key={i} style={{ color: on ? "#FFC85A" : "#fff", display: "inline-block", marginRight: i < ws.length - 1 ? "0.28em" : 0, transform: `scale(${on ? 1.08 : 1})` }}>{w}</span>; })}</div>;
