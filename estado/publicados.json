@@ -206,11 +206,12 @@
       "metodo": "orbita-2d",
       "motor_voz": "edge",
       "nota_juiz": 7.5,
-      "pauta": "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho",
       "roteiro_por": "claude-code",
-      "status": "pronto",
-      "titulo": "Saci-Pererê: por que uma perna só e o gorro vermelho?",
-      "voltas": 3
+      "status": "substituido",
+      "voltas": 3,
+      "pauta_anterior": "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho",
+      "titulo_anterior": "Saci-Pererê: por que uma perna só e o gorro vermelho?",
+      "motivo": "mesmo Saci já agendado em 22/12; refeito com outra lenda (21/12 à noite)"
     },
     "2026-12-22": {
       "duracao": 37.44795833333333,

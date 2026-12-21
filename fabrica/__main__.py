@@ -438,7 +438,11 @@ def main(argv=None) -> int:
     if args.cmd == "lote":
         return cmd_lote(args)
     dia = data_alvo(args.data)
-    canais = todos_canais() if args.canal == "todos" else [args.canal]
+    canais = todos_canais() if args.canal == "todos" else [c.strip() for c in args.canal.split(",") if c.strip()]
+    desconhecidos = [c for c in canais if c not in todos_canais()]
+    if desconhecidos:
+        log(f"[ERRO] canal desconhecido: {', '.join(desconhecidos)}")
+        return 1
     falhas = 0
     for slug in canais:
         try:
