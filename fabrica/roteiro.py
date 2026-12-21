@@ -9,7 +9,7 @@ import unicodedata
 from pathlib import Path
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from . import skills
 from .config import RAIZ, ErroFabrica
@@ -68,6 +68,22 @@ class Roteiro(BaseModel):
                                 "nunca genéricas (#fyp, #viral, #foryou, #shorts, #trending).")
     legenda_tiktok: str = Field(default="", description="Legenda do TikTok (sem hashtags): começa pela palavra_chave, "
                                 "até 150 caracteres, frase de busca ('como o zíper fecha sem...').")
+
+    @field_validator("ganchos_alternativos", mode="before")
+    @classmethod
+    def _ganchos_como_texto(cls, v):
+        # 21/12: a rotina da central mandou {"texto": ..., "mecanismo": ...}; aceita e vira texto
+        if not isinstance(v, list):
+            return v
+        out = []
+        for a in v:
+            if isinstance(a, dict):
+                txt = str(a.get("texto") or a.get("gancho") or "").strip()
+                mec = str(a.get("mecanismo") or "").strip()
+                out.append(f"{txt} ({mec})" if mec else txt)
+            else:
+                out.append(a)
+        return out
 
 
 INSTRUCOES = """Você escreve roteiros de YouTube Shorts / TikTok animados em 2D, feitos em código.
@@ -548,3 +564,21 @@ def hashtags_txt(meta: dict, n: int = 4) -> str:
             vistos.add(h.lower())
             out.append("#" + h)
     return " ".join(out[:n])
+
+
+# Regras de forma/SEO: melhoram o vídeo, mas não valem um dia sem post. Só seguram enquanto ainda há volta
+# para reescrever; na última volta (ou com o escritor fora do ar) o vídeo sai e o aviso fica no log/meta.
+_LEVES = ("final não volta ao gancho", "final com chamada", "mesma sequência de tipos", "título começa com",
+          "gancho em 3ª pessoa", "gancho sem 'icone'", "só ", "'icone' precisa", "palavra_chave", "título sem a palavra_chave",
+          "gancho não diz nem mostra", "1ª linha da descrição", "a 1ª tag", "escreva pelo menos 4 ganchos",
+          "mecanismo_gancho", "2ª cena troca", "use 2 a 4 hashtags", "hashtag", "legenda_tiktok", "título com mais de 1 hashtag")
+
+
+def erro_leve(e: str) -> bool:
+    if e.startswith("só ") and "fonte" in e:
+        return False  # fontes mínimas é regra dura
+    return e.startswith(_LEVES)
+
+
+def erros_duros(erros: list[str]) -> list[str]:
+    return [e for e in erros if not erro_leve(e)]

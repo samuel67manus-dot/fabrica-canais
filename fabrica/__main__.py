@@ -181,7 +181,10 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     feedback, origem = "", ""
     melhor = None      # (nota_juiz, dados) da melhor volta que passou em todas as regras de código
     historico = []
+    reserva = None     # roteiro que só falhou em regras leves: usado se o escritor sair do ar
+    avisos_leves = []
     for volta in range(1, ITERACOES + 1):
+        ultima = volta == ITERACOES
         try:
             rot, origem = roteiro.gerar_roteiro(canal, tema, contexto, feedback, (pronto or {}).get("roteiro"))
         except ErroFabrica as e:
@@ -190,9 +193,20 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             historico.append({"volta": volta, "sem_roteiro": str(e)[:200]})
             if melhor is not None:
                 break
-            raise
-        log(f"[volta {volta}/{ITERACOES}] roteiro escrito por {origem}")
+            if reserva is None:
+                raise
+            rot, origem = reserva
+            ultima = True
+            log(f"[volta {volta}] uso o roteiro de {origem} que só falhou em regras leves")
+        else:
+            log(f"[volta {volta}/{ITERACOES}] roteiro escrito por {origem}")
         erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant, braco)
+        if erros and not roteiro.erros_duros(erros):
+            reserva = (rot, origem)
+            if ultima:
+                log(f"[volta {volta}] segue com avisos leves: {'; '.join(erros)}")
+                avisos_leves = erros
+                erros = []
         if erros:
             feedback = ("; ".join(erros) + "\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o "
                         "que já está certo):\n" + roteiro.versao_anterior(rot))
@@ -253,6 +267,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             historico.append({"volta": volta, "reprovado": feedback[:300]})
         if melhor and melhor[0] is not None and melhor[0] >= juiz.NOTA_APROVA and not tem_erro_de_fato(melhor[1]):
             break
+        if ultima:
+            break
     if melhor is None:
         raise ErroFabrica(f"nenhuma das {ITERACOES} voltas passou nas regras: {feedback}")
     nota_juiz, d = melhor
@@ -264,7 +280,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     capa(video, min(1.2, duracao / 2), pasta / "capa.jpg")
     meta = {**rot.model_dump(), "pauta": tema, "roteiro_por": origem, "nota_retencao": nota, "motivos": motivos,
             "duracao": duracao, "nota_juiz": nota_juiz, "juiz": d["juiz"], "voltas": historico,
-            "brief_dados": contexto, "estrutura": estrutura, "braco": braco, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando}
+            "brief_dados": contexto, "estrutura": estrutura, "braco": braco, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando, "avisos_leves": avisos_leves}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     # pedido dele (19/12): nota baixa, juiz fora do ar ou skill faltando não seguram o vídeo; segue o melhor
     # e fica registrado no meta.json. Só o canal com aprovacao_humana (casos reais) espera o ok.
@@ -328,6 +344,14 @@ def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
         raise ErroFabrica(f"{slug} {dia}: vídeo não está pronto")
     meta = json.loads(arq_meta.read_text(encoding="utf-8"))
     quando = horario_canal(canal, plataforma, dia)
+    if plataforma == "youtube":
+        from datetime import datetime as _agora_dt, timedelta as _td, timezone as _tz
+
+        agora = _agora_dt.now(_tz.utc)
+        if quando < agora + _td(minutes=10):
+            # rodada atrasada ou reenvio no mesmo dia: o horário já passou; publica daqui a 15 min
+            quando = (agora + _td(minutes=15)).replace(second=0, microsecond=0)
+            log(f"[publicar] {slug} {dia}: horário do canal já passou; agendo para {quando.isoformat()}")
     pode, motivo = pode_publicar(canal, real)
     if not pode:
         log(f"[ensaio] {slug} {plataforma}: enviaria \"{meta['titulo']}\" para {quando.isoformat()} ({motivo})")
@@ -431,6 +455,9 @@ def main(argv=None) -> int:
                     continue
                 publicar(slug, dia, args.plataforma, args.real)
         except ErroFabrica as e:
+            if args.cmd == "publicar" and args.plataforma == "tiktok" and "não está pronto" in str(e):
+                log(f"[tiktok] {slug} {dia}: sem vídeo pronto do dia")  # dia sem Short não é falha do TikTok
+                continue
             falhas += 1
             log(f"[ERRO] {slug} {dia}: {e}")
         except Exception:  # erro inesperado: mostra o rastro, segue para o próximo canal
