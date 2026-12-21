@@ -61,6 +61,43 @@
         "url": "https://youtube.com/shorts/nRcTwHtbrQs"
       }
     },
+    "2026-12-21": {
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "comparacao",
+        "revelacao",
+        "lista",
+        "passos",
+        "numero",
+        "final"
+      ],
+      "duracao": 33.985,
+      "estrutura": "Mito x verdade: o que todo mundo acha que acontece x o que acontece de verdade",
+      "juiz_problemas": [
+        "0,0 s (q00): o objeto está errado. Aparece um copo vazio com canudo, pequeno no topo, e não uma lata ou garrafa de refrigerante. Quem vê mudo lê 'Sacudir não aumenta pressão' sem saber do quê; a palavra 'refrigerante' não está escrita.",
+        "0-3 s: o gancho é só texto e afirmação técnica. Não mostra espuma nem jato, não fala com o espectador e não diz o que ele ganha ficando.",
+        "3,1 s (q01): na troca do gancho para a lista, a tela fica praticamente vazia (fundo verde, um pontinho e a legenda), bem no ponto em que o público decide sair."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 5.0,
+      "palavra_chave": "refrigerante",
+      "pauta": "Por que o refrigerante espuma quando você sacode",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Refrigerante sacudido espuma, mas a pressão não sobe",
+      "voltas": 3,
+      "youtube": {
+        "agendado_para": "2026-12-21T23:36:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "TCwhe0MG_i4",
+        "ok": true,
+        "url": "https://youtube.com/shorts/TCwhe0MG_i4"
+      }
+    },
     "2026-12-26": {
       "cenas_tipos": [
         "gancho",
