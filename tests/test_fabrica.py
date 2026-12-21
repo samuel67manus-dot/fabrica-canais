@@ -480,13 +480,13 @@ def test_nao_agenda_em_rajada(monkeypatch, tmp_path):
     monkeypatch.setattr(m, "pasta_video", lambda s, d: tmp_path)
     (tmp_path / "video.mp4").write_bytes(b"v")
     (tmp_path / "meta.json").write_text(json.dumps({"titulo": "t", "descricao": "d"}))
-    regs = {"tiny-big-facts": {"2026-12-20": {"status": "pronto"},
-                               "2026-12-21": {"youtube": {"ok": True, "agendado_para": "2026-12-20T23:30:00Z"}}}}
+    regs = {"tiny-big-facts": {"2030-12-20": {"status": "pronto"},
+                               "2030-12-21": {"youtube": {"ok": True, "agendado_para": "2030-12-20T23:30:00Z"}}}}
     monkeypatch.setattr(m.estado, "ler", lambda: regs)
     monkeypatch.setattr(m.estado, "registro", lambda s, d: regs[s].get(d, {}))
     monkeypatch.setattr(m, "pode_publicar", lambda c, r: (True, "liberado"))
     with pytest.raises(config.ErroFabrica, match="mínimo 4 h"):
-        m.publicar("tiny-big-facts", date(2026, 12, 20), "youtube", True)
+        m.publicar("tiny-big-facts", date(2030, 12, 20), "youtube", True)
 
 
 def test_mesma_sequencia_de_cenas_reprova(canal, rot):
@@ -859,3 +859,45 @@ def test_lenda_legenda_quebra_na_batida_e_na_pontuacao():
 def test_canal_sem_tiktok_pula_publicacao(monkeypatch):
     from fabrica import __main__ as m
     assert m.publicar("lenda-viva", date(2026, 12, 21), "tiktok", real=True) == {}
+
+
+def test_ganchos_alternativos_em_dict_viram_texto(rot):
+    d = rot.model_dump()
+    d["ganchos_alternativos"] = [{"texto": "Your cat lies", "mecanismo": "contradicao"}, "plain"]
+    r = roteiro.Roteiro.model_validate(d)
+    assert r.ganchos_alternativos == ["Your cat lies (contradicao)", "plain"]
+
+
+def test_regras_leves_e_duras():
+    assert roteiro.erros_duros(["final não volta ao gancho: x", "use 2 a 4 hashtags de nicho em 'hashtags'",
+                                "só 2 de 6 cenas com 'icone': x"]) == []
+    duros = ["só 1 fonte(s); este canal pede 2 URLs diferentes", "fala estimada em 70 s (alvo 30 a 40 s): x",
+             "a primeira cena precisa ser 'gancho'"]
+    assert roteiro.erros_duros(duros) == duros
+
+
+def test_horario_passado_vira_daqui_a_15_min(monkeypatch, tmp_path):
+    from datetime import datetime, timezone
+    from fabrica import __main__ as m
+    monkeypatch.setattr(m, "pasta_video", lambda s, d: tmp_path)
+    (tmp_path / "video.mp4").write_bytes(b"v")
+    (tmp_path / "meta.json").write_text(json.dumps({"titulo": "t", "descricao": "d"}))
+    monkeypatch.setattr(m.estado, "ler", lambda: {})
+    monkeypatch.setattr(m.estado, "registro", lambda s, d: {"status": "pronto"})
+    monkeypatch.setattr(m, "pode_publicar", lambda c, r: (False, "ensaio"))
+    visto = []
+    monkeypatch.setattr(m, "log", lambda t: visto.append(t))
+    m.publicar("tiny-big-facts", date(2020, 1, 1), "youtube", False)
+    assert any("já passou" in t for t in visto)
+    quando = [t for t in visto if t.startswith("[ensaio]")][0].split(" para ")[1].split(" ")[0]
+    assert datetime.fromisoformat(quando) > datetime.now(timezone.utc)
+
+
+def test_tiktok_sem_video_do_dia_nao_e_falha(monkeypatch):
+    from fabrica import __main__ as m
+
+    def sem_video(*a, **k):
+        raise config.ErroFabrica("x 2030-01-01: vídeo não está pronto")
+    monkeypatch.setattr(m, "publicar", sem_video)
+    assert m.main(["publicar", "--canal", "tiny-big-facts", "--data", "hoje", "--plataforma", "tiktok", "--real"]) == 0
+    assert m.main(["publicar", "--canal", "tiny-big-facts", "--data", "hoje", "--plataforma", "youtube", "--real"]) == 1

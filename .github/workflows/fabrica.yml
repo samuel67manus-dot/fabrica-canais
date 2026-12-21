@@ -135,13 +135,16 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - run: pip install pyyaml requests pydantic numpy
       - name: Baixar os vídeos de hoje (produzidos ontem)
+        id: baixar
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           NOME="videos-$(date +%F)"
-          ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$NOME" --jq '.artifacts[0].workflow_run.id // empty')
-          if [ -z "$ID" ]; then echo "sem $NOME: nada para o TikTok hoje"; exit 0; fi
+          ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$NOME&per_page=1" --jq '[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty')
+          if [ -z "$ID" ]; then echo "sem $NOME: nada para o TikTok hoje"; echo "tem=nao" >> "$GITHUB_OUTPUT"; exit 0; fi
           gh run download "$ID" -n "$NOME" --dir saida
-      - run: python -m fabrica publicar --canal todos --data hoje --plataforma tiktok --real
+          echo "tem=sim" >> "$GITHUB_OUTPUT"
+      - if: steps.baixar.outputs.tem == 'sim'
+        run: python -m fabrica publicar --canal todos --data hoje --plataforma tiktok --real
       - name: Gravar estado no repositório
         if: always()
         run: |
