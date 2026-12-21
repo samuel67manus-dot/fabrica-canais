@@ -1,0 +1,39 @@
+{
+  "canal": "lenda-viva",
+  "tem_dados": true,
+  "plataformas": {
+    "youtube": {
+      "plataforma": "youtube",
+      "seguidores": 3,
+      "n": 1,
+      "recentes": [
+        "O Curupira: por que nenhum caçador me acha"
+      ],
+      "mediana_views": 1085,
+      "top": [
+        [
+          "O Curupira: por que nenhum caçador me acha",
+          1085,
+          null
+        ]
+      ],
+      "fracos": [],
+      "retencao_media": null,
+      "retencao_top": null,
+      "retencao_fracos": null,
+      "assistido_s": null,
+      "engajamento_mediano": 1.75
+    }
+  },
+  "fabrica": {
+    "feitos": 2,
+    "problemas_recentes": []
+  },
+  "tendencias": [],
+  "linhas": [
+    "youtube: mediana 1085 views. O que mais funcionou: \"O Curupira: por que nenhum caçador me acha\" (1085 views)."
+  ],
+  "avisos": [],
+  "em": 1797888477,
+  "data": "2026-12-21"
+}

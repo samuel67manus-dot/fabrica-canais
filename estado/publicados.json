@@ -104,20 +104,34 @@
       "roteiro_por": "claude-code",
       "status": "pronto",
       "titulo": "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?",
-      "voltas": 3
+      "voltas": 3,
+      "youtube": {
+        "agendado_para": "2026-12-22T22:09:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "dz2visNt1O0",
+        "ok": true,
+        "url": "https://youtube.com/shorts/dz2visNt1O0"
+      }
     }
   },
   "living-legend-tales": {
     "2026-12-22": {
-      "duracao": 33.519958333333335,
+      "duracao": 33.519875,
       "metodo": "orbita-2d",
       "motor_voz": "edge",
-      "nota_juiz": 7.0,
-      "pauta": "Saci-Pererê",
+      "nota_juiz": null,
+      "pauta": "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho",
       "roteiro_por": "par",
       "status": "pronto",
       "titulo": "Saci-Pererê: Why Brazil's Trickster Has One Leg and a Red Cap",
-      "voltas": 1
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2026-12-22T23:58:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "Bh0cddfxXpA",
+        "ok": true,
+        "url": "https://youtube.com/shorts/Bh0cddfxXpA"
+      }
     }
   },
   "tiny-big-facts": {

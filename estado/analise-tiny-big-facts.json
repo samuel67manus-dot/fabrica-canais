@@ -4,67 +4,67 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 4,
-      "n": 5,
+      "seguidores": 3,
+      "n": 7,
       "recentes": [
+        "A fish that spits bugs off leaves from 3 meters away",
+        "A falling cat flips with nothing to push on",
         "Why do golf balls have dimples?",
         "Why can a gecko walk up glass?",
-        "How does an elephant move its trunk?",
-        "How does a cat's tongue clean its fur?",
-        "Why does Velcro stick without glue?"
+        "How does an elephant move its trunk?"
       ],
-      "mediana_views": 159,
+      "mediana_views": 157,
       "top": [
         [
           "Why does Velcro stick without glue?",
           577,
-          50.51
+          50.5
         ],
         [
           "How does a cat's tongue clean its fur?",
           541,
-          44.1
+          43.72
         ],
         [
-          "How does an elephant move its trunk?",
-          159,
-          30.25
+          "A fish that spits bugs off leaves from 3 meters away",
+          444,
+          null
         ]
       ],
       "fracos": [
         [
-          "Why do golf balls have dimples?",
-          5,
-          null
-        ],
-        [
           "Why can a gecko walk up glass?",
           3,
+          10.84
+        ],
+        [
+          "A falling cat flips with nothing to push on",
+          0,
           null
         ]
       ],
-      "retencao_media": 41.6,
-      "retencao_top": 47.3,
-      "retencao_fracos": null,
-      "assistido_s": 28.3,
-      "engajamento_mediano": 1.29
+      "retencao_media": 45.5,
+      "retencao_top": 47.1,
+      "retencao_fracos": 45.5,
+      "assistido_s": 31.8,
+      "engajamento_mediano": 0.97
     },
     "tiktok": {
       "plataforma": "tiktok",
       "seguidores": 0,
-      "n": 5,
+      "n": 6,
       "recentes": [
+        "A shrimp punch so fast the water boils 🦐💥 Synthetic voice, animation made in code.",
         "Why do golf balls have dimples?",
         "Why can a gecko walk up glass?",
         "How does an elephant move its trunk?",
-        "How does a cat's tongue clean its fur?",
-        "Why does Velcro stick without glue?"
+        "How does a cat's tongue clean its fur?"
       ],
       "zerado": true
     }
   },
   "fabrica": {
-    "feitos": 3,
+    "feitos": 4,
     "problemas_recentes": [
       "0 s (q00): o gancho funciona. 'ONE PUNCH, TWO HITS' já aparece inteiro e legível, com o camarão na tela. Mas o anel dourado ainda passa por trás de 'PUNCH,' e 'TWO', o mesmo defeito apontado no vídeo anterior.",
       "0-3 s, fala: 'This shrimp punches twice with one swing' já é o fato, mas está em 3ª pessoa. O estilo do canal e a tendência pedem 2ª pessoa, e não há 'you' em nenhum ponto do roteiro.",
@@ -81,16 +81,19 @@
     "Uma ideia por vídeo, com o fato logo de cara e a explicação rápida depois. Animais são um tema perene em Shorts. Se o roteiro tiver fatos demais, divida em dois Shorts. Termine a frase final num ponto"
   ],
   "linhas": [
-    "youtube: mediana 159 views. O que mais funcionou: \"Why does Velcro stick without glue?\" (577 views, 51% assistido); \"How does a cat's tongue clean its fur?\" (541 views, 44% assistido); \"How does an elephant move its trunk?\" (159 views, 30% assistido).",
-    "youtube: o que menos funcionou: \"Why do golf balls have dimples?\" (5); \"Why can a gecko walk up glass?\" (3).",
-    "youtube: retenção média 41.6%, 28.3 s assistidos em média.",
-    "tiktok: os 5 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
+    "youtube: mediana 157 views. O que mais funcionou: \"Why does Velcro stick without glue?\" (577 views, 50% assistido); \"How does a cat's tongue clean its fur?\" (541 views, 44% assistido); \"A fish that spits bugs off leaves from 3 meters away\" (444 views).",
+    "youtube: o que menos funcionou: \"Why can a gecko walk up glass?\" (3); \"A falling cat flips with nothing to push on\" (0).",
+    "youtube: os mais vistos seguram 47.1% do vídeo; os menos vistos, 45.5%. Gancho e ritmo pesam mais que o tema.",
+    "tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 0 s (q00): o gancho funciona. 'ONE PUNCH, TWO HITS' já aparece inteiro e legível, com o camarão na tela. Mas o anel dourado ainda passa por trás de 'PUNCH,' e 'TWO', o mesmo defeito apontado no vídeo anterior.; 0-3 s, fala: 'This shrimp punches twice with one swing' já é o fato, mas está em 3ª pessoa. O estilo do canal e a tendência pedem 2ª pessoa, e não há 'you' em nenhum ponto do roteiro.; 0 s × título: o título promete 'water boils', mas o gancho fala de 'two hits'. A promessa do título só aparece aos 15,4 s, e quem veio pelo título espera 15 s.",
     "tendência (2026-12-19): Duração: mire em 25–35 s (faixa de muitos Shorts de melhor desempenho; quase metade dos virais fica entre 20–40 s). Corte qualquer segundo morto no final, porque num Short de 30 s cada segundo pesa ce",
     "tendência (2026-12-19): Gancho em 0–3 s: diga o número ou o detalhe mais concreto e surpreendente logo na primeira frase, em 2ª pessoa (ex.: 'Your nose can remember 50,000 smells'). Deixe também uma promessa aberta ('wait un",
     "tendência (2026-12-19): Primeiro quadro: coloque a primeira frase em legenda grande e de alto contraste em até 0,5 s, porque cerca de 40% das primeiras exibições no TikTok rodam sem som. Tenha movimento na animação já no 1º "
   ],
-  "avisos": [],
-  "em": 1797714723,
-  "data": "2026-12-19"
+  "avisos": [
+    "\"A fish that spits bugs off leaves from 3 meters away\" ganhou 444 views em um dia; os outros ganharam 0",
+    "2 dias abaixo de metade da média (175 views por dia)"
+  ],
+  "em": 1797888478,
+  "data": "2026-12-21"
 }

@@ -4,61 +4,61 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 2,
-      "n": 14,
+      "seguidores": 3,
+      "n": 15,
       "recentes": [
+        "Por que cortar cebola faz chorar?",
+        "A água passa dos 100 °C na panela de pressão",
+        "Como o micro-ondas esquenta a comida?",
         "Como uma bolinha faz a caneta escrever?",
-        "Por que a pipoca estoura?",
-        "O que o código de barras diz?",
-        "Por que o ímã só gruda de um lado?",
-        "Como a garrafa térmica funciona?"
+        "Por que a pipoca estoura?"
       ],
-      "mediana_views": 15.0,
+      "mediana_views": 78,
       "top": [
         [
-          "Como o velcro gruda sem cola?",
-          417,
-          26.58
+          "A água passa dos 100 °C na panela de pressão",
+          1056,
+          null
         ],
         [
-          "Por que o gelo boia na água?",
-          250,
-          33.35
+          "Como uma bolinha faz a caneta escrever?",
+          996,
+          22.91
         ],
         [
-          "Por que o ímã só gruda de um lado?",
-          214,
-          41.77
+          "Como o micro-ondas esquenta a comida?",
+          463,
+          null
         ]
       ],
       "fracos": [
         [
-          "Por que cortar cebola faz chorar?",
+          "Como a geladeira gela?",
           0,
           null
         ],
         [
-          "Como o micro-ondas esquenta a comida?",
+          "Como a chave abre a fechadura?",
           0,
           null
         ]
       ],
-      "retencao_media": 32.2,
-      "retencao_top": 32.2,
-      "retencao_fracos": null,
-      "assistido_s": 22.6,
-      "engajamento_mediano": 2.8
+      "retencao_media": 30.5,
+      "retencao_top": 30.0,
+      "retencao_fracos": 31.7,
+      "assistido_s": 21.1,
+      "engajamento_mediano": 2.22
     },
     "tiktok": {
       "plataforma": "tiktok",
       "seguidores": 0,
-      "n": 7,
+      "n": 9,
       "recentes": [
+        "Por que cortar cebola faz chorar? A cebola não te faz chorar por acaso. É uma defesa da planta. Mas como um legume consegue atacar o seu olho? Narração com voz sintética e imagens geradas por IA.",
+        "Como o micro-ondas esquenta a comida? O micro-ondas esquenta a comida sem fogo e sem chapa quente. O calor nasce dentro da própria comida. O que, afinal, esquenta o prato? Narração com voz sintética e imagens geradas por IA.",
         "Como uma bolinha faz a caneta escrever? Na ponta da sua caneta tem uma bolinha. É por causa dela que a caneta escreve. Mas como uma bolinha escreve? Narração com voz sintética e imagens geradas por IA.",
         "Por que a pipoca estoura? Um grão de milho duro vira uma nuvem branca em segundos, e ninguém abre o grão. Então, o que faz a pipoca estourar? Narração com voz sintética e imagens geradas por IA.",
-        "O que o código de barras diz? O caixa passa o produto e o preço aparece na hora. Mas as listras não têm o preço escrito. Então, o que elas dizem? Narração com voz sintética e imagens geradas por IA.",
-        "Por que o ímã só gruda de um lado? Pega um desses ímãs de geladeira flexíveis e vira ao contrário. Ele quase não gruda. Por que só um lado funciona? Narração com voz sintética e imagens geradas por IA.",
-        "Como a garrafa térmica funciona? A mesma garrafa mantém o café quente e a água gelada. Ela não liga na tomada. Então, como ela sabe o que fazer? Narração com voz sintética e imagens geradas por IA."
+        "O que o código de barras diz? O caixa passa o produto e o preço aparece na hora. Mas as listras não têm o preço escrito. Então, o que elas dizem? Narração com voz sintética e imagens geradas por IA."
       ],
       "zerado": true
     }
@@ -75,17 +75,18 @@
     "Ritmo de publicação: cada Short rende mais com 2 a 4 por semana. Não use hashtags no Short, porque elas estão associadas a cerca de 10% menos views."
   ],
   "linhas": [
-    "youtube: mediana 15 views. O que mais funcionou: \"Como o velcro gruda sem cola?\" (417 views, 27% assistido); \"Por que o gelo boia na água?\" (250 views, 33% assistido); \"Por que o ímã só gruda de um lado?\" (214 views, 42% assistido).",
-    "youtube: o que menos funcionou: \"Por que cortar cebola faz chorar?\" (0); \"Como o micro-ondas esquenta a comida?\" (0).",
-    "youtube: retenção média 32.2%, 22.6 s assistidos em média.",
-    "tiktok: os 7 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
+    "youtube: mediana 78 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1056 views); \"Como uma bolinha faz a caneta escrever?\" (996 views, 23% assistido); \"Como o micro-ondas esquenta a comida?\" (463 views).",
+    "youtube: o que menos funcionou: \"Como a geladeira gela?\" (0); \"Como a chave abre a fechadura?\" (0).",
+    "youtube: os mais vistos seguram 30.0% do vídeo; os menos vistos, 31.7%. Gancho e ritmo pesam mais que o tema.",
+    "tiktok: os 9 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "tendência (2026-12-19): Duração: mire em 20–35 s. Quase metade dos Shorts virais fica entre 20 e 40 s, e abaixo de 30 s o replay faz a retenção passar de 100%. Corte qualquer segundo final fraco, porque um único segundo mort",
     "tendência (2026-12-19): Gancho no primeiro segundo: abra mostrando o resultado (o objeto já aberto por dentro), não a preparação. Use texto na tela de 3 a 7 palavras e uma fala de 5 a 10 palavras com a promessa. Entregue a p",
     "tendência (2026-12-19): Formatos de gancho de curiosidade que funcionam: fato surpreendente ('Você sabia que...'), revelação ('Descobri hoje que...'), 'X vs. Y' para testar uma crença comum ('Qual dura mais: ...?') e uma per"
   ],
   "avisos": [
-    "\"Como uma bolinha faz a caneta escrever? #shorts\" ganhou 143 views em um dia; os outros ganharam 0"
+    "\"Por que cortar cebola faz chorar? #shorts\" ganhou 78 views em um dia; os outros ganharam 0",
+    "\"A água passa dos 100 °C na panela de pressão\" ganhou 1056 views em um dia; os outros ganharam 0"
   ],
-  "em": 1797714723,
-  "data": "2026-12-19"
+  "em": 1797888476,
+  "data": "2026-12-21"
 }

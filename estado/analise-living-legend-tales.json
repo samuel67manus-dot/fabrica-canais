@@ -1,0 +1,39 @@
+{
+  "canal": "living-legend-tales",
+  "tem_dados": true,
+  "plataformas": {
+    "youtube": {
+      "plataforma": "youtube",
+      "seguidores": 0,
+      "n": 1,
+      "recentes": [
+        "The Curupira: why no hunter can find me"
+      ],
+      "mediana_views": 861,
+      "top": [
+        [
+          "The Curupira: why no hunter can find me",
+          861,
+          null
+        ]
+      ],
+      "fracos": [],
+      "retencao_media": null,
+      "retencao_top": null,
+      "retencao_fracos": null,
+      "assistido_s": null,
+      "engajamento_mediano": 1.28
+    }
+  },
+  "fabrica": {
+    "feitos": 1,
+    "problemas_recentes": []
+  },
+  "tendencias": [],
+  "linhas": [
+    "youtube: mediana 861 views. O que mais funcionou: \"The Curupira: why no hunter can find me\" (861 views)."
+  ],
+  "avisos": [],
+  "em": 1797888478,
+  "data": "2026-12-21"
+}
