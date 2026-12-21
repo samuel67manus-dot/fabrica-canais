@@ -24,6 +24,10 @@ export type Canal = {
     legenda?: "contorno" | "caixa";
     barra_progresso?: boolean;
     batida_s?: number; // a câmera troca de enquadramento a cada batida_s segundos (ritmo do canal)
+    zoom_total?: number; // zoom lento da cena (1 = parado); ajustado por fabrica/ajuste.py
+    entrada?: number; // força do "soco" de câmera na entrada da cena
+    deriva_px?: number; // balanço lateral da câmera
+    legenda_px?: number; // tamanho da legenda palavra a palavra
   };
 };
 export type Props = {
