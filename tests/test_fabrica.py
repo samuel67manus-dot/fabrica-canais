@@ -901,3 +901,60 @@ def test_tiktok_sem_video_do_dia_nao_e_falha(monkeypatch):
     monkeypatch.setattr(m, "publicar", sem_video)
     assert m.main(["publicar", "--canal", "tiny-big-facts", "--data", "hoje", "--plataforma", "tiktok", "--real"]) == 0
     assert m.main(["publicar", "--canal", "tiny-big-facts", "--data", "hoje", "--plataforma", "youtube", "--real"]) == 1
+
+
+def test_ajuste_braco_do_dia_e_limites(monkeypatch, tmp_path):
+    from fabrica import ajuste
+    monkeypatch.setattr(ajuste, "ESTADO", tmp_path)
+    canal = {"visual": {"fundo": "bolhas", "batida_s": 2.5}}
+    vis, reg = ajuste.visual_do_dia("x", canal, date(2026, 12, 22))
+    assert vis["fundo"] == "bolhas" and reg["botao"] == "batida_s"
+    assert vis["batida_s"] in (2.1, 2.9)
+    for k, (_, _, lo, hi) in ajuste.BOTOES.items():
+        assert lo <= vis[k] <= hi
+
+
+def test_ajuste_move_centro_e_reverte(monkeypatch, tmp_path):
+    from fabrica import ajuste
+    monkeypatch.setattr(ajuste, "ESTADO", tmp_path)
+    med = [{"versao": 1, "botao": "batida_s", "braco": "+", "nota": 6.0}] * 3 + \
+          [{"versao": 1, "botao": "batida_s", "braco": "-", "nota": 4.0}] * 3
+    msg = ajuste.atualizar("x", {}, med)
+    st = ajuste.ler("x")
+    assert "batida_s -> 2.9" in msg and st["centro"]["batida_s"] == 2.9 and st["vez"] == "zoom_total"
+    pior = [{"versao": 2, "botao": "zoom_total", "braco": "+", "nota": 2.0}] * 4
+    msg = ajuste.atualizar("x", {}, pior)
+    st = ajuste.ler("x")
+    assert msg.startswith("x: reverti batida_s") and st["centro"]["batida_s"] == 2.5 and st["passo"]["batida_s"] == 0.2
+
+
+def test_ajuste_espera_amostra(monkeypatch, tmp_path):
+    from fabrica import ajuste
+    monkeypatch.setattr(ajuste, "ESTADO", tmp_path)
+    assert "medindo" in ajuste.atualizar("x", {}, [{"versao": 1, "botao": "batida_s", "braco": "+", "nota": 5}])
+
+
+def test_nao_publica_pauta_repetida(monkeypatch, tmp_path):
+    from fabrica import __main__ as m
+    monkeypatch.setattr(m, "pasta_video", lambda s, d: tmp_path)
+    (tmp_path / "video.mp4").write_bytes(b"v")
+    (tmp_path / "meta.json").write_text(json.dumps({"titulo": "t", "descricao": "d"}))
+    regs = {"tiny-big-facts": {"2030-12-21": {"status": "pronto", "pauta": "Saci"},
+                               "2030-12-22": {"pauta": "saci", "youtube": {"ok": True}}}}
+    monkeypatch.setattr(m.estado, "ler", lambda: regs)
+    monkeypatch.setattr(m.estado, "registro", lambda s, d: regs[s].get(d, {}))
+    with pytest.raises(config.ErroFabrica, match="pauta repetida"):
+        m.publicar("tiny-big-facts", date(2030, 12, 21), "youtube", True)
+
+
+def test_conferir_pula_quem_ja_tem_post_e_refaz_quem_falta(monkeypatch):
+    from fabrica import __main__ as m
+    regs = {"2030-01-01": {"youtube": {"ok": True}}, "2030-01-02": {"status": "reprovado"}}
+    feitos = []
+    monkeypatch.setattr(m.estado, "registro", lambda s, d: regs.get(d, {}))
+    monkeypatch.setattr(m.estado, "atualizar", lambda s, d, **c: regs.setdefault(d, {}).update(c) or regs[d])
+    monkeypatch.setattr(m, "produzir_dia", lambda s, d, **k: feitos.append(("p", d)))
+    monkeypatch.setattr(m, "publicar", lambda s, d, p, r: feitos.append(("pub", d)))
+    assert m.conferir("tiny-big-facts", date(2030, 1, 1), True) == "ok"
+    assert m.conferir("tiny-big-facts", date(2030, 1, 2), True) == "refeito (reprovado)"
+    assert feitos == [("p", date(2030, 1, 2)), ("pub", date(2030, 1, 2))]

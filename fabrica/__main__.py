@@ -15,6 +15,7 @@ import os
 import shutil
 import sys
 import traceback
+from datetime import timedelta
 
 from . import analise, central, estado, juiz, medir, pauta, roteiro, skills
 from .config import ErroFabrica, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
@@ -148,6 +149,18 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             _analisar_um(slug, resumo())
         except ErroFabrica as e:
             log(f"[analise] {slug}: não consegui atualizar ({e}); uso a última análise")
+    animacao = None
+    if not completa:
+        # animação que se ajusta sozinha pelas métricas (fabrica/ajuste.py)
+        from . import ajuste
+
+        try:
+            log("[animacao] " + ajuste.atualizar(slug, canal))
+        except Exception as e:  # nunca segura o vídeo do dia
+            log(f"[animacao] sem ajuste hoje ({e})")
+        vis, animacao = ajuste.visual_do_dia(slug, canal, dia)
+        canal = {**canal, "visual": vis}
+        log(f"[animacao] {animacao['botao']} {animacao['braco']} = {animacao['valor']}")
     contexto = analise.brief(slug)
     recentes = pauta.titulos_recentes(slug, dia.isoformat())
     seq_ant = pauta.sequencia_anterior(slug, dia.isoformat())
@@ -301,6 +314,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                   duracao=duracao, roteiro_por=origem, skills_faltando=faltando,
                   estrutura=estrutura, cenas_tipos=[c.tipo for c in rot.cenas], braco=braco,
                   mecanismo_gancho=rot.mecanismo_gancho, palavra_chave=rot.palavra_chave)
+    if animacao:
+        campos["animacao"] = animacao
     if completa:
         return estado.atualizar(slug, dia.isoformat(), completa=campos)["completa"]
     return estado.atualizar(slug, dia.isoformat(), **campos)
@@ -338,6 +353,11 @@ def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
     if reg.get(plataforma, {}).get("ok"):
         log(f"[publicar] {slug} {dia} {plataforma}: já enviado")
         return reg
+    tema_dia = (reg.get("pauta") or "").strip().lower()
+    for outro_dia, r in estado.ler().get(slug, {}).items():
+        if outro_dia != dia.isoformat() and tema_dia and (r.get("pauta") or "").strip().lower() == tema_dia \
+                and (r.get(plataforma) or {}).get("ok"):
+            raise ErroFabrica(f"{slug} {dia}: pauta repetida (já enviada em {outro_dia}): não publico duas vezes")
     if reg.get("status") == "aguardando_aprovacao":
         raise ErroFabrica(f"{slug} {dia}: esperando sua aprovação (python -m fabrica aprovar ...)")
     if reg.get("status") not in ("pronto", "aprovado") or not video.exists():
@@ -415,6 +435,42 @@ def cmd_lote(args) -> int:
     return 1 if falhas else 0
 
 
+def conferir(slug: str, dia, real: bool) -> str:
+    """Conferência automática: o canal tem post neste dia? Se não, refaz o que faltar e registra o motivo."""
+    reg = estado.registro(slug, dia.isoformat())
+    if (reg.get("youtube") or {}).get("ok"):
+        return "ok"
+    if not carregar_canal(slug).get("youtube"):
+        return "sem youtube"
+    motivo = reg.get("status") or "sem vídeo"
+    tentativas = int((reg.get("conferencia") or {}).get("tentativas", 0)) + 1
+    if tentativas > 3:
+        return f"desisti depois de 3 conferências ({motivo})"
+    for tentativa in range(2):
+        try:
+            produzir_dia(slug, dia)
+            reg = estado.registro(slug, dia.isoformat())
+            if reg.get("status") == "aguardando_aprovacao":
+                return "pronto, esperando aprovação"
+            publicar(slug, dia, "youtube", real)
+            estado.atualizar(slug, dia.isoformat(), conferencia={"tentativas": tentativas, "motivo": motivo, "refeito": True})
+            return f"refeito ({motivo})"
+        except ErroFabrica as e:
+            if "pauta repetida" in str(e) and tentativa == 0:
+                # o tema já saiu em outro dia: guarda o antigo e faz outro vídeo com outra pauta
+                r = estado.registro(slug, dia.isoformat())
+                estado.atualizar(slug, dia.isoformat(), status="substituido", pauta=None,
+                                 pauta_anterior=r.get("pauta"), titulo_anterior=r.get("titulo"))
+                pasta = pasta_video(slug, dia)
+                if (pasta / "video.mp4").exists():
+                    (pasta / "video.mp4").rename(pasta / "video-substituido.mp4")
+                continue
+            estado.atualizar(slug, dia.isoformat(), conferencia={"tentativas": tentativas, "motivo": motivo,
+                                                                  "erro": str(e)[:300]})
+            raise
+    return "sem saída"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="fabrica")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -423,7 +479,7 @@ def main(argv=None) -> int:
     sub.add_parser("medir")
     lo = sub.add_parser("lote")
     lo.add_argument("--itens", required=True)
-    for nome in ("produzir", "publicar", "aprovar", "ciclo"):
+    for nome in ("produzir", "publicar", "aprovar", "ciclo", "conferir"):
         p = sub.add_parser(nome)
         p.add_argument("--canal", default="todos")
         p.add_argument("--data", default="amanha")
@@ -446,6 +502,10 @@ def main(argv=None) -> int:
     falhas = 0
     for slug in canais:
         try:
+            if args.cmd == "conferir":
+                for d in (dia, dia + timedelta(days=1)):  # hoje e o agendamento de amanhã
+                    log(f"[conferir] {slug} {d}: {conferir(slug, d, args.real)}")
+                continue
             if args.cmd == "aprovar":
                 estado.atualizar(slug, dia.isoformat(), status="aprovado")
                 log(f"[aprovar] {slug} {dia}: aprovado")

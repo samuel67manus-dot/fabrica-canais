@@ -478,13 +478,16 @@ const ENQUADRES = [
   { s: 1.03, x: 26, y: 12 },
   { s: 1.12, x: 0, y: -36 },
 ];
-const Camera: React.FC<{ children: React.ReactNode; idx: number; batida?: number }> = ({ children, idx, batida = BATIDA }) => {
+// zoom, entrada e deriva vêm de canal.visual (fabrica/ajuste.py ajusta pelas métricas); sem valor, o padrão
+const Camera: React.FC<{ children: React.ReactNode; idx: number; batida?: number; zoomTotal?: number; forca?: number; derivaPx?: number }> = ({
+  children, idx, batida = BATIDA, zoomTotal = 1.07, forca = 0.16, derivaPx = 8,
+}) => {
   const BATIDA_C = Math.max(30, Math.round(batida));
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
-  const zoom = interpolate(frame, [0, durationInFrames], [1, 1.07], clamp);
-  const entrada = interpolate(frame, [0, 7], [idx % 2 ? 1.18 : 0.86, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
-  const deriva = Math.sin(frame / 35 + idx) * 8;
+  const zoom = interpolate(frame, [0, durationInFrames], [1, zoomTotal], clamp);
+  const entrada = interpolate(frame, [0, 7], [idx % 2 ? 1 + forca : 1 - forca, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
+  const deriva = Math.sin(frame / 35 + idx) * derivaPx;
   const b = Math.floor(frame / BATIDA_C);
   const de = ENQUADRES[(b + idx + ENQUADRES.length - 1) % ENQUADRES.length];
   const para = ENQUADRES[(b + idx) % ENQUADRES.length];
@@ -521,7 +524,7 @@ const Legendas: React.FC<{ palavras: Palavra[]; canal: Canal }> = ({ palavras, c
               style={{
                 fontFamily: FONTE,
                 fontWeight: 900,
-                fontSize: caixa ? 70 : 82,
+                fontSize: Math.round((canal.visual?.legenda_px ?? 82) * (caixa ? 70 / 82 : 1)),
                 textTransform: canal.visual?.caixa_alta === false ? "none" : "uppercase",
                 color: ativo ? canal.paleta.acento : "#fff",
                 WebkitTextStroke: caixa ? "0px #000" : "8px #000",
@@ -566,7 +569,8 @@ const Corpo: React.FC<Props> = ({ canal, cenas, palavras }) => {
         const ate = Math.round((c.inicio + c.duracao) * fps);
         return (
           <Sequence key={i} from={de} durationInFrames={Math.max(1, ate - de)}>
-            <Camera idx={i} batida={(canal.visual?.batida_s ?? 2.5) * fps}>
+            <Camera idx={i} batida={(canal.visual?.batida_s ?? 2.5) * fps} zoomTotal={canal.visual?.zoom_total}
+              forca={canal.visual?.entrada} derivaPx={canal.visual?.deriva_px}>
               {/* o conteúdo fica entre o objeto (topo) e a legenda (base), sem um cobrir o outro */}
               <div style={{ position: "absolute", left: 0, right: 0, top: c.icone ? 380 : 120, bottom: 500 }}>
                 <C c={c} canal={canal} />

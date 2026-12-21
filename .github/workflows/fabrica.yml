@@ -3,14 +3,18 @@ name: fabrica
 # Horários em UTC (São Paulo = UTC-3):
 #  13:00 UTC = 10:00 SP  -> analisa a central, produz os vídeos de AMANHÃ e agenda no YouTube (publishAt)
 #  21:45 UTC = 18:45 SP  -> manda o vídeo de HOJE para o TikTok (a API não agenda)
+#  19:00 UTC = 16:00 SP e 22:30 UTC = 19:30 SP -> conferência: cada canal tem post hoje e agendamento amanhã?
+#                         se faltar, refaz e agenda sozinha e grava o motivo (21/12: o Corte ficou sem post)
 on:
   schedule:
     - cron: "0 13 * * *"
     - cron: "45 21 * * *"
+    - cron: "0 19 * * *"
+    - cron: "30 22 * * *"
   workflow_dispatch:
     inputs:
       comando:
-        description: "ciclo | produzir | publicar | aprovar | analisar | medir | lote"
+        description: "ciclo | produzir | publicar | aprovar | analisar | medir | lote | conferir"
         default: ciclo
       canal:
         description: "todos ou o slug do canal"
@@ -47,7 +51,7 @@ env:
 jobs:
   produzir:
     # os horários só rodam com a variável do repositório FABRICA_LIGADA = sim (desligada até o seu sim)
-    if: github.event_name == 'workflow_dispatch' || (vars.FABRICA_LIGADA == 'sim' && github.event.schedule == '0 13 * * *')
+    if: github.event_name == 'workflow_dispatch' || (vars.FABRICA_LIGADA == 'sim' && github.event_name == 'schedule' && github.event.schedule != '45 21 * * *')
     runs-on: ubuntu-latest
     timeout-minutes: 355   # até 7 voltas (render + juiz) por canal; o GitHub para em 360
     steps:
@@ -73,7 +77,7 @@ jobs:
         run: python -m pytest -q tests
       - name: Data alvo
         id: data
-        env: { ENTRADA_DATA: "${{ github.event.inputs.data || 'amanha' }}" }
+        env: { ENTRADA_DATA: "${{ github.event.inputs.data || (github.event.schedule == '0 13 * * *' && 'amanha' || 'hoje') }}" }
         run: |
           D="$ENTRADA_DATA"
           case "$D" in amanha) D=$(date -d tomorrow +%F);; hoje) D=$(date +%F);; esac
@@ -88,16 +92,16 @@ jobs:
       - name: Rodar a fábrica
         # entradas passam por variáveis de ambiente, nunca coladas no script (evita injeção de comando)
         env:
-          CMD: ${{ github.event.inputs.comando || 'ciclo' }}
+          CMD: ${{ github.event.inputs.comando || (github.event.schedule == '0 13 * * *' && 'ciclo' || 'conferir') }}
           ITENS: ${{ github.event.inputs.itens || '' }}
           CANAL: ${{ github.event.inputs.canal || 'todos' }}
           PLATAFORMA: ${{ github.event.inputs.plataforma || 'youtube' }}
           DIA: ${{ steps.data.outputs.dia }}
         run: |
-          case "$CMD" in ciclo|produzir|publicar|aprovar|analisar|medir|lote) ;; *) echo "comando inválido"; exit 1;; esac
+          case "$CMD" in ciclo|produzir|publicar|aprovar|analisar|medir|lote|conferir) ;; *) echo "comando inválido"; exit 1;; esac
           if [ "$CMD" = "analisar" ] || [ "$CMD" = "medir" ]; then python -m fabrica "$CMD"; exit $?; fi
           if [ "$CMD" = "lote" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; python -m fabrica lote --itens "$ITENS"; exit $?; fi
-          if [ "$CMD" = "ciclo" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; fi
+          if [ "$CMD" = "ciclo" ] || [ "$CMD" = "conferir" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; fi
           python -m fabrica "$CMD" --canal "$CANAL" --data "$DIA" --plataforma "$PLATAFORMA" --real
       - name: Guardar vídeos (3 dias)
         if: always()
