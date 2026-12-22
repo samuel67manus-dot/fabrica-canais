@@ -323,6 +323,49 @@
       "status": "pronto",
       "titulo": "Baarle: one house, two countries. Which one wins?",
       "voltas": 3
+    },
+    "2026-12-02": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 3.2,
+        "valores": {
+          "batida_s": 3.2,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "mapa",
+        "passos",
+        "numero",
+        "comparacao",
+        "personagem",
+        "revelacao",
+        "final"
+      ],
+      "duracao": 36.46,
+      "estrutura": "Fronteira bizarra: um lugar, a história curta de por que a linha ficou assim",
+      "juiz_problemas": [
+        "0 s (q00): o quadro 0 tem porta, Baarle e bandeiras legíveis, mas o texto 'Baarle: 🇧🇪 or 🇳🇱?' não diz que a porta decide o país. Quem vê mudo e não conhece Baarle vê uma porta solta e duas bandeiras; a consequência prometida no título não está na tela.",
+        "0 s: o texto do gancho pergunta 'qual dos dois países?', o mesmo ângulo do título recente 'one house, two countries. Which one wins?'. Fica com cara de repetição do vídeo anterior.",
+        "3,3 s (q01): a cena do mapa abre no mapa-múndi inteiro, sem Baarle visível, enquanto a fala é sobre sofá e cozinha. Imagem e fala não combinam logo no trecho em que o público mais sai."
+      ],
+      "mecanismo_gancho": "consequencia",
+      "nota": 10.0,
+      "nota_juiz": 6.4,
+      "palavra_chave": "Baarle",
+      "pauta": "Baarle: the town where your front door decides your country",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "In Baarle, moving a door changes your country",
+      "voltas": 3
     }
   },
   "mind-bugs": {
@@ -369,6 +412,48 @@
       "status": "pronto",
       "titulo": "Spotlight Effect: 77% Missed the Embarrassing Shirt",
       "voltas": 3
+    },
+    "2026-12-02": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 3.4,
+        "valores": {
+          "batida_s": 3.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "passos",
+        "corrida",
+        "revelacao",
+        "personagem",
+        "final"
+      ],
+      "duracao": 38.63,
+      "estrutura": "Mito x verdade: a frase de psicologia que todo mundo repete e o que a pesquisa diz",
+      "juiz_problemas": [
+        "Repetição do canal: o título recente 'Spotlight Effect: 77% Missed the Embarrassing Shirt' já usa o mesmo efeito, o mesmo estudo e o mesmo número (77% não viram = 23% viram). Para quem segue o canal, é o mesmo vídeo pelo avesso.",
+        "0 s (q00): a camiseta e o texto já estão legíveis, mas a camiseta é lisa e genérica, sem pessoa nem olhares. Quem vê mudo não entende que é uma camiseta constrangedora.",
+        "0 a 3,5 s (q00, q01): 'Spotlight effect: they saw' é críptico (quem viu o quê?). O texto é o mesmo nos dois quadros, 3,5 s sem informação nova."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 6.0,
+      "nota_juiz": 5.5,
+      "palavra_chave": "spotlight effect",
+      "pauta": "The spotlight effect: the embarrassing T-shirt experiment",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "\"Nobody Noticed\"? Spotlight Effect Study: 23% Did",
+      "voltas": 3
     }
   },
   "price-time-machine": {
@@ -414,6 +499,48 @@
       "status": "pronto",
       "titulo": "Rule of 72: How $100 Groceries Become $200",
       "voltas": 3
+    },
+    "2026-12-02": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.8,
+        "valores": {
+          "batida_s": 2.8,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "grafico",
+        "numero",
+        "revelacao",
+        "corrida",
+        "final"
+      ],
+      "duracao": 34.355,
+      "estrutura": "Regra de bolso: uma regra de dinheiro (regra de 72, juros compostos) explicada com um exemplo",
+      "juiz_problemas": [
+        "0 s (q00): o quadro 0 tem objeto e texto legível, mas 'RULE OF 72: CASH HALVED' soa como título de aula. Falta o número chocante ($100 -> $49) e não há 'you'; quem vê mudo não entende que o dinheiro parado perde valor.",
+        "2,4-8,8 s (q01, q02): a pergunta do gancho é respondida logo na segunda cena ('about twenty four years') e a fórmula vem em seguida. Aos 7 s a curiosidade acabou.",
+        "2,4-8,8 s (q01, q02): cena de 6,4 s com o mesmo anel, maço e texto; o contador já mostra 24 aos 6,2 s e nada novo entra. Passa do ritmo de 2 a 3 s."
+      ],
+      "mecanismo_gancho": "pergunta",
+      "nota": 10.0,
+      "nota_juiz": 5.8,
+      "palavra_chave": "rule of 72",
+      "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "When $100 Buys $49: Rule of 72 for Cash",
+      "voltas": 3
     }
   },
   "scale-shock": {
@@ -458,6 +585,50 @@
       "skills_faltando": [],
       "status": "pronto",
       "titulo": "Trillion Seconds vs Billion: One Outlived Mammoths",
+      "voltas": 3
+    },
+    "2026-12-02": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.6,
+        "valores": {
+          "batida_s": 2.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "personagem",
+        "passos",
+        "numero",
+        "corrida",
+        "personagem",
+        "revelacao",
+        "final"
+      ],
+      "duracao": 39.065,
+      "estrutura": "Empilhar: quantos X cabem em Y, contando em voz alta até o número final",
+      "juiz_problemas": [
+        "0 s (q00): o texto está inteiro e legível e a palavra-chave aparece, mas a imagem é só uma ampulheta genérica com texto. Não há pessoa nem pilha de vidas; quem vê mudo não enxerga as '400 vidas'.",
+        "0-11 s: o objeto troca cedo, da ampulheta (q01) para o bolo e o personagem (q02, 7,1 s). A cena do milhão e do bilhão atrasa a contagem, que só começa aos 11,5 s.",
+        "14,2 s (q04): a legenda 'TEN AT FIFTY' cobre o cartão '10 lives', e nenhum dos dois se lê bem. É o momento central da contagem."
+      ],
+      "mecanismo_gancho": "numero",
+      "nota": 10.0,
+      "nota_juiz": 5.5,
+      "palavra_chave": "trillion seconds",
+      "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "400 Lifetimes Fit in a Trillion Seconds",
       "voltas": 3
     }
   },

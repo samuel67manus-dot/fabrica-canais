@@ -1,88 +1,112 @@
 {
-  "titulo": "Spotlight Effect: 77% Missed the Embarrassing Shirt",
+  "titulo": "\"Nobody Noticed\"? Spotlight Effect Study: 23% Did",
   "pauta": "The spotlight effect: the embarrassing T-shirt experiment",
-  "duracao": 39.715,
-  "nota_retencao": 8.0,
+  "duracao": 38.63,
+  "nota_retencao": 6.0,
   "motivos": [
-    "gancho passa de 3 s"
+    "gancho passa de 3 s",
+    "cenas longas (média 5.9 s)"
   ],
-  "nota_juiz": 6.0,
+  "nota_juiz": 5.5,
   "voltas": [
     {
       "volta": 1,
-      "nota_juiz": 5.0,
-      "problemas": [
-        "0 s (q00): o texto está legível e a palavra-chave aparece, mas é só um rótulo de termo ('Spotlight effect') com uma lanterna pequena. Ninguém tropeça e não há plateia: quem vê mudo não entende a situação nem se reconhece nela.",
-        "0-3,7 s: 'You tripped?' fala com o espectador, mas a frase seguinte já entrega a resposta ('few noticed'). Sobra pouca curiosidade para os 38 s restantes.",
-        "3,8 s (q01): a tela fica só com um '?' genérico e a lanterna cortada no topo, sem texto nem legenda no quadro. É um vazio na zona em que o público mais sai.",
-        "3,7-9,2 s: 'Your spotlight is fake' repete a conclusão do gancho antes do experimento. O estudo só começa aos 9,2 s.",
-        "9,2-15,8 s: o detalhe mais engraçado do estudo ficou de fora: a camiseta tinha o rosto do Barry Manilow. O vídeo mostra uma camiseta azul lisa (q03, q04), que não tem nada de embaraçosa.",
-        "11,4 s (q03): a legenda 'Cornell researchers' encosta na caixa 'Walk into a room'. Aos 15,2 s (q04) a legenda fica em cima da linha entre os passos 2 e 3, e o passo 3 vai para o rodapé, zona da interface do Shorts.",
-        "15,2 s (q04) e 34,2 s (q09): a legenda junta o fim de uma frase com o começo da outra ('a room Then', 'phones So next').",
-        "19 s (q05): o anel aparece quase completo em volta de '~50 %'. O desenho sugere cerca de 95% e contradiz o número.",
-        "21-28,9 s: a virada é dita duas vezes seguidas ('half of their guess' e 'double the attention'). O número concreto (cerca de 25%) nunca é falado, só aparece como '25' sem % no gráfico (q07).",
-        "22,8 s (q06): a virada chega depois dos 21 s, contra a meta do canal de antes dos 15 s. O visual é um emoji dando de ombros com texto, sem surpresa.",
-        "28,9-35,1 s (q08, q09): lista explicativa de 6,3 s que repete a ideia dos 3,7 s. 'Then they forget' não é dito na fala nem foi medido no experimento contado.",
-        "35,1-41,8 s (q10, q11): conselho genérico com cartão de texto quase parado por 6,6 s. 'Only in your head' exagera, porque cerca de 1 em 4 pessoas notou a camiseta.",
-        "Loop: a lanterna volta e o termo é repetido, mas a frase final fecha o assunto e não emenda em 'You tripped?'.",
-        "Variedade: quase todos os quadros têm o mesmo fundo roxo com rede de pontos, um emoji no topo e texto no centro. Não há personagem nem cena.",
-        "Duração de 42 s, no teto do alvo e bem acima da faixa de 16-30 s indicada nos dados do canal."
-      ]
-    },
-    {
-      "volta": 1,
-      "reprovado": "nota do juiz 5.0/10. Problemas: 0 s (q00): o texto está legível e a palavra-chave aparece, mas é só um rótulo de termo ('Spotlight effect') com uma lanterna pequena. Ninguém tropeça e não há plateia: quem vê mudo não entende a situação nem se reconhece nela.; 0-3,7 s: 'You tripped?' fala com o espec"
+      "reprovado": "gancho longo demais: 8 palavras de fala; use até 6\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Spotlight effect: they guessed 50%, only 23% noticed\n1. [gancho] (8 palavras) fala: Everyone saw you trip? Spotlight effect: they didn't. | tela: Who "
     },
     {
       "volta": 2,
-      "nota_juiz": 5.4,
+      "nota_juiz": 5.5,
       "problemas": [
-        "0 s (q00): o texto 'Who saw you trip?' já está legível, mas o quadro só tem um emoji de vergonha e um círculo. Não há tropeço, camiseta nem plateia. Quem vê mudo não sabe que é sobre o spotlight effect, e a palavra-chave não está escrita na tela.",
-        "0-3,4 s: a fala 'You trip. Spotlight effect: who noticed?' é picotada. O nome do efeito entra como rótulo no meio da pergunta e quebra a frase.",
-        "3,4 s: o assunto troca de tropeço para camiseta do Barry Manilow dentro dos 6 s iniciais. O tropeço não volta nas falas do meio, e o gancho fica desligado do experimento.",
-        "0-3,2 s (q00 e q01): mesma composição, mesmo emoji e mesmo texto por mais de 3 s, sem evento novo além do zoom.",
-        "3,5-10,9 s (q02 e q03): a cena de passos dura 7,4 s, a mais longa do vídeo. Aos 6,4 s só há um cartão e uma haste vazia. Aos 9,5 s o segundo cartão, 'Walk into the room', aparece cortado na borda de baixo.",
-        "6,4 s (q02): a fala é sobre a camiseta, mas o emoji continua sendo o rosto envergonhado. A camiseta só aparece nos quadros a partir de 12,7 s, e sem o rosto do Barry, então a graça não se vê.",
-        "12,7 s (q04): o anel aparece quase todo preenchido com '~50%' no centro, e o desenho contradiz o número.",
-        "15,9 s (q05): a legenda 'Barry The real' cobre a base das barras e encosta nos rótulos GUESSED e NOTICED, e o '52' encosta no título. É a cena da virada e a mais poluída.",
-        "15,9 s (q05): a barra mostra 52 enquanto a fala diz 'about half' e a cena anterior mostra ~50. Pode ser a animação passando do valor; conferir o número final.",
-        "15,2 s: o título 'Half the crowd they feared' entrega o resultado antes de a fala dizer 'one in four' e obriga a fazer conta.",
-        "18,6-24 s (q06 e q07): a explicação repete em fala e texto a mesma ideia, com só a camiseta genérica e raios de fundo. O ritmo cai logo depois da virada.",
-        "24-29,3 s (q08 e q09): o dado dos 15 minutos é o detalhe menos batido, mas sai sem o motivo (a pessoa se acostuma com a camiseta) e sem número. 'Stranger still' promete mais do que entrega.",
-        "28,6 s (q09): a legenda em duas linhas ('wearers guessed / lower') cobre a parte de baixo de 'panic'.",
-        "31,8 e 34,5 s (q10 e q11): '3 in 4 missed it' deixa o 'it' sozinho na segunda linha, e o texto chega à borda esquerda no fim.",
-        "29,3 s: 'That's one campus, sure' é uma ressalva solta, que esfria o final e não diz com clareza que é um estudo pequeno.",
-        "Vídeo inteiro: os 12 quadros usam o mesmo fundo roxo com rede de pontos e um emoji no topo. Nenhuma cena mostra uma pessoa, uma sala ou a plateia, e a variedade de planos é baixa."
+        "Repetição do canal: o título recente 'Spotlight Effect: 77% Missed the Embarrassing Shirt' já usa o mesmo efeito, o mesmo estudo e o mesmo número (77% não viram = 23% viram). Para quem segue o canal, é o mesmo vídeo pelo avesso.",
+        "0 s (q00): a camiseta e o texto já estão legíveis, mas a camiseta é lisa e genérica, sem pessoa nem olhares. Quem vê mudo não entende que é uma camiseta constrangedora.",
+        "0 a 3,5 s (q00, q01): 'Spotlight effect: they saw' é críptico (quem viu o quê?). O texto é o mesmo nos dois quadros, 3,5 s sem informação nova.",
+        "0 a 3,5 s: a fala '\"Nobody noticed\" is a comforting myth' é uma tese abstrata, sem 'you' nem situação concreta. O espectador só entra na cena aos 3,6 s.",
+        "9,2 a 15,4 s (q03, q04): 6 s de caixas de texto ('Put on the shirt', 'Walk into the room') que repetem a fala, sem gente nem sala. É o trecho mais parado, logo antes do dado.",
+        "14 s (q04): a legenda 'room of students' fica colada sob a caixa 'Walk into the room' e a linha preta passa por trás dela; a leitura embola.",
+        "12 a 21 s: a fala cita Barry Manilow, mas nenhum texto na tela explica por que a camiseta era embaraçosa. Quem não conhece o cantor perde a graça e não entende 'name the face'.",
+        "17,6 s (q05): os rótulos 'REALLY NOTICED' e 'WEARERS' GUESS' encostam na borda esquerda, e 'zooming out: 1 bar = 31 %' confunde.",
+        "17,6 s (q05): o 23% já aparece enquanto a voz ainda diz 'forty-six percent'. A tela entrega a virada antes da fala.",
+        "21,9 s: a voz só diz 'spotlight effect' aqui, e o número da virada só é falado perto dos 20 s. O dado do canal pede nome do efeito e virada antes dos 15 s.",
+        "28,1 s (q08): na troca de cena, o microfone sai cortado no topo, sem balão nem legenda, com a maior parte da tela vazia.",
+        "28 a 32,9 s: a ressalva 'one campus and one singer' chega sem tensão e esfria o vídeo. Também é incompleta: o mesmo artigo de 2000 teve um segundo teste com outros rostos famosos, em que bem menos gente notou (cerca de 8%).",
+        "21,9 a 38,6 s: 'the audience exists', 'Smaller crowd, still a crowd' e 'Fewer than you think. Not zero.' dizem a mesma ideia; o último terço não traz informação nova.",
+        "39 s: dentro do alvo de 30 a 42 s, mas acima da faixa de 16 a 30 s que os dados do canal apontam como a de maior mediana."
       ]
     },
     {
       "volta": 2,
-      "reprovado": "nota do juiz 5.4/10. Problemas: 0 s (q00): o texto 'Who saw you trip?' já está legível, mas o quadro só tem um emoji de vergonha e um círculo. Não há tropeço, camiseta nem plateia. Quem vê mudo não sabe que é sobre o spotlight effect, e a palavra-chave não está escrita na tela.; 0-3,4 s: a fala 'You"
+      "reprovado": "nota do juiz 5.5/10. Problemas: Repetição do canal: o título recente 'Spotlight Effect: 77% Missed the Embarrassing Shirt' já usa o mesmo efeito, o mesmo estudo e o mesmo número (77% não viram = 23% viram). Para quem segue o canal, é o mesmo vídeo pelo avesso.; 0 s (q00): a camiseta e o texto já est"
     },
     {
       "volta": 3,
-      "nota_juiz": 6.0,
+      "nota_juiz": 5.5,
       "problemas": [
-        "0 s (q00): o texto está legível e há uma camiseta, mas ela é lisa, azul-clara e pequena no topo. Nada mostra vergonha nem gente olhando, então quem vê mudo não entende o conflito. 'Spotlight effect: who saw?' soa como rótulo de aula.",
-        "3,6 s (q01): a troca de cena deixa a tela quase vazia, só com um '?' rosa. A camiseta some dentro dos 6 s iniciais, justo onde o público costuma sair.",
-        "10,8 s (q03): a legenda 'shirt into a' cai sobre a linha dos passos, a terceira caixa ('Guess who saw') está cortada na borda de baixo e a camiseta está cortada no topo.",
-        "18,1 s (q05): a legenda 'percent Not even' cobre os rótulos das duas barras ('GUESSED' e 'NOTICED'), que ficam ilegíveis no momento da virada.",
-        "18,1 s (q05): a barra mostra 24 enquanto a voz diz 'Twenty-three percent'. Pode ser só o quadro da animação passando do valor, mas, se 24 for o valor final, contradiz a fala e o título (77%).",
-        "17 a 20 s: a virada só chega aos 17 s, depois da meta de 15 s da tendência do canal. 23% aparece como barra pequena, sem impacto próprio.",
-        "21,7 s (q06): o título 'Inside each head' e a caixa da lista encostam na borda esquerda. Só o item 1 está visível nesse quadro, com um grande vazio embaixo.",
-        "24,3 a 29 s (q07, q08): a cena repete o anel com número já usado aos 13 s. '15 MIN / A little wait' não mostra o resultado, que é a queda dos palpites e só existe na fala.",
-        "33 a 39,7 s (q10, q11): o final dura 6,65 s com a mesma camiseta e o mesmo '3 in 4 missed', que repete o dado dos 17 s. É a cena mais longa e a mais parada. O texto encosta na borda esquerda em q10 e na direita em q11.",
-        "Variedade de planos fraca: em todos os quadros o fundo é o mesmo roxo com linhas, com um emoji no topo e texto no centro. Nenhuma pessoa, sala ou plateia aparece, embora a história seja sobre ser olhado.",
-        "7,7 s: Barry Manilow é o detalhe engraçado do estudo e passa sem piada nem explicação. Quem é jovem pode não entender por que a camiseta dá vergonha. O estudo aparece só como 'At Cornell', sem autor nem ano.",
-        "Duração: 40 s fica no limite alto do alvo (30 a 42 s) e longe da faixa de 16 a 30 s indicada pela tendência. O trecho de 20 a 24 s só reexplica a virada."
+        "0 s (q00): o texto está legível e a camiseta aparece, mas é uma camiseta lisa e genérica, sem ninguém usando. Quem vê mudo não entende que é uma camisa com um rosto nem que há plateia. 'Spotlight effect' não está escrito, só dito.",
+        "0-3 s: a fala 'The spotlight effect fools you' dá o nome do efeito antes de criar situação ou tensão. É abstrata e não mostra algo que a pessoa sente.",
+        "3,5 s (q01): 'They all see Barry Manilow!' surge sem explicar que o rosto dele está na camisa. A camiseta desenhada é lisa e a fala só diz 'Embarrassing shirt', então a piada se perde.",
+        "3,5 s (q01): o balão de pensamento sai pela borda direita e a legenda 'fools you / Embarrassing' mistura duas frases e encosta na base do personagem.",
+        "6,9 s (q02): tela quase vazia, só um '?' e um emoji pequeno. A camiseta some logo depois dos 6 s, bem quando o assunto deveria seguir na tela.",
+        "6,9-10,5 s: o mito 'it only happens when you're embarrassed' não é uma frase que todo mundo repete. A estrutura mito x verdade fica fraca, e a fala só enuncia o mito; a verdade aparece apenas no texto.",
+        "17,3 s (q05): o anel do '~50%' está quase todo preenchido, então o desenho contradiz o número.",
+        "20,7 s (q06): os rótulos 'REAL: UNDER' e 'GUESS: ABOUT' estão cortados na borda esquerda e separados dos números. 'zooming out: 1 bar = 24 %' confunde, e a barra de menos de 10% parece ter uns 40% da outra, o que esconde o tamanho da diferença.",
+        "18,8-23,7 s: a virada principal (menos de 10%) só chega perto dos 19 s, depois dos 15 s recomendados pelos dados do canal. A ressalva 'Small study, one campus, big gap' vem colada e tira o impacto.",
+        "27,7 s (q08): 'Your biggest audience is you' encosta nas duas bordas, com o 't' de 'biggest' no limite da tela.",
+        "27,9-33,4 s: o teste dos 15 minutos é a cena mais longa (5,6 s) e abre uma segunda ideia depois da conclusão. 'Their guesses dropped' não traz número nem diz por que isso importa para quem vê.",
+        "37,5 s (q11): o 'P' de 'Probably' está cortado na borda esquerda.",
+        "Variedade baixa: a maioria das cenas é emoji no topo com texto grande no mesmo fundo roxo. Só as duas cenas de personagem têm ação, e elas são quase iguais.",
+        "Repetição: o último vídeo do canal já foi sobre o spotlight effect e a camisa constrangedora, e as cenas revelacao, numero e final voltam aqui. O ângulo da camisa de que a pessoa gosta é novo, mas o público vê o mesmo tema duas vezes seguidas."
       ]
     },
     {
       "volta": 3,
-      "reprovado": "nota do juiz 6.0/10. Problemas: 0 s (q00): o texto está legível e há uma camiseta, mas ela é lisa, azul-clara e pequena no topo. Nada mostra vergonha nem gente olhando, então quem vê mudo não entende o conflito. 'Spotlight effect: who saw?' soa como rótulo de aula.; 3,6 s (q01): a troca de cena deix"
+      "reprovado": "nota do juiz 5.5/10. Problemas: 0 s (q00): o texto está legível e a camiseta aparece, mas é uma camiseta lisa e genérica, sem ninguém usando. Quem vê mudo não entende que é uma camisa com um rosto nem que há plateia. 'Spotlight effect' não está escrito, só dito.; 0-3 s: a fala 'The spotlight effect "
     }
   ],
   "avisos_leves": [],
   "roteiro_por": "claude-code",
-  "status": "pronto"
+  "status": "pronto",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "fala": "\"Nobody noticed\" is a comforting myth.",
+      "texto": "Spotlight effect: they saw"
+    },
+    {
+      "tipo": "personagem",
+      "fala": "You walk in wearing an embarrassing shirt, and your brain says everyone's staring.",
+      "texto": "Everyone's staring at me!"
+    },
+    {
+      "tipo": "passos",
+      "fala": "Cornell psychologists tested that with a Barry Manilow T-shirt and a room of students.",
+      "texto": "The T-shirt test"
+    },
+    {
+      "tipo": "corrida",
+      "fala": "Wearers guessed about forty-six percent could name the face. Only twenty-three percent could.",
+      "texto": "Guess vs reality"
+    },
+    {
+      "tipo": "revelacao",
+      "fala": "That's the spotlight effect: you overestimate your audience, but the audience exists.",
+      "texto": "Smaller crowd, still a crowd"
+    },
+    {
+      "tipo": "personagem",
+      "fala": "It's one campus and one singer, so your own number could differ.",
+      "texto": "So what would my shirt score?"
+    },
+    {
+      "tipo": "final",
+      "fala": "Blushing? Fewer people probably noticed than you think. But zero? That's why...",
+      "texto": "Fewer than you think. Not zero."
+    }
+  ],
+  "fontes": [
+    "https://pubmed.ncbi.nlm.nih.gov/10707330/",
+    "https://atticusli.com/replication-crisis/spotlight-effect/",
+    "https://www.psychologytoday.com/us/blog/are-we-born-racist/201206/the-spotlight-effect",
+    "https://yukaichou.com/behavioral-analysis/spotlight-effect-gilovich-overestimating-attention/",
+    "https://en.wikipedia.org/wiki/Spotlight_effect"
+  ]
 }

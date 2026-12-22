@@ -1,82 +1,121 @@
 {
-  "titulo": "Trillion Seconds vs Billion: One Outlived Mammoths",
+  "titulo": "400 Lifetimes Fit in a Trillion Seconds",
   "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
-  "duracao": 35.685,
+  "duracao": 39.065,
   "nota_retencao": 10.0,
   "motivos": [],
-  "nota_juiz": 6.8,
+  "nota_juiz": 5.5,
   "voltas": [
     {
       "volta": 1,
-      "nota_juiz": 5.0,
+      "nota_juiz": 4.5,
       "problemas": [
-        "0 s (q00): o texto '1 BILLION SECONDS' está legível e há um cronômetro, mas ele é pequeno e genérico. Quem vê mudo lê só a quantidade: o choque (31 anos) não está na tela, e nada fala com o espectador.",
-        "0-2,9 s: a primeira fala já entrega 'thirty one years', que é a resposta da cena de 11-20 s. O trilhão, que é a promessa do título, não é citado no gancho, então falta pergunta aberta para segurar.",
-        "Ângulo: milhão = 11 dias e bilhão = 31 anos é a comparação mais repetida do nicho. O vídeo não traz nenhum detalhe novo além dela.",
-        "2,9 s: 'Start small' esfria o ritmo logo depois do gancho, no trecho em que o canal mais perde público.",
-        "5,9-11 s (q02 e q03): 5,1 s com o mesmo guarda-sol e o mesmo 'JUST 11.6 DAYS'. A fala diz a mesma coisa três vezes (menos de duas semanas, onze dias e meio, férias curtas).",
-        "11-19,7 s (q04 e q05): 8,7 s para reapresentar os 31 anos já ditos no segundo 1. Não há surpresa no meio do vídeo.",
-        "16,8 s (q05): o título diz 'DAYS VS YEARS', mas as duas barras estão em dias (11,6 e 11.574). O número 11,574 não é falado e não bate com o 'thirty one years' da voz.",
-        "16,8 s (q05): a barra de 11,6 aparece com cerca de 5% da altura da outra, quando o real é 0,1%. O gráfico encolhe justamente o salto de mil vezes que deveria chocar.",
-        "20,2 s (q06): '1 TRILLION?' aparece pequeno no centro de uma tela quase vazia, com o ícone de templo encostado na barra do topo. A pergunta mais forte do vídeo tem o quadro mais fraco.",
-        "23,6 e 27 s (q07 e q08): '31,700 YEARS' aparece duas vezes no mesmo quadro, no anel e logo abaixo, e a legenda ainda soma 'SEVEN HUNDRED YEARS'. O número quase encosta no anel. São 5,5 s no mesmo plano.",
-        "30,3 s (q09): o cartão diz 'Billion: half a life' e a voz diz 'a billion is a life'. Texto e fala se contradizem.",
-        "27,1-33,1 s (q09): a lista leva 6 s só recapitulando o que já foi dito, depois do clímax do trilhão.",
-        "33,1-37,1 s (q10 e q11): 'Which is why you blink when someone says a billion seconds' não decorre do que foi mostrado, e 'NOW PICTURE IT' é genérico. O vídeo acaba sem frase forte.",
-        "36,6 s (q11): o 'N' de 'NOW' sai cortado na borda esquerda e o cronômetro encosta na barra do topo.",
-        "Variedade: quase todas as cenas repetem um ícone pequeno no topo e um texto grande no centro sobre o mesmo fundo azul. Três cenas usam o mesmo anel com número.",
-        "Estrutura pedida (corrida): não há dois competidores nem vencedor surpreendente. É uma escada milhão, bilhão, trilhão."
+        "Tema e título repetidos: 'Trillion seconds: the timer that outlived mammoths' é quase igual ao título recente 'Trillion Seconds vs Billion: One Outlived Mammoths' (mesmo número, mesmo mamute, mesma virada).",
+        "Ângulo batido: milhão = 11 dias, bilhão = 31 anos, trilhão = 31.700 anos é a comparação mais repetida do nicho; falta um detalhe novo.",
+        "Estrutura do dia não seguida: o pedido era empilhar 'quantos X cabem em Y' contando em voz alta até o número final. O roteiro só compara três cronômetros e nunca conta.",
+        "0 s (q00): cronômetro e '1 TRILLION SECONDS?' legíveis, mas é ícone parado sobre fundo azul, sem consequência visível. Quem vê mudo não recebe o choque (31.700 anos, mamute).",
+        "0-2,7 s: 'You will never live a trillion seconds' fala com o espectador, mas é uma negação previsível, sem número absurdo em escala cotidiana, que é o que a tendência do canal recomenda.",
+        "3,1 s (q01): a legenda 'SECONDS START THREE' cobre a nota de escala da corrida, e os rótulos 'MILLION/BILLION/TRILLION' encostam na borda esquerda.",
+        "6,2 s (q02): a legenda 'TRILLION SECONDS THE' cobre a nota 'zooming out' e encosta na barra do trilhão; título, três rótulos, três valores, nota e legenda disputam a tela.",
+        "2,7-7,6 s: cena de 5 s que só monta a premissa e já mostra a barra do trilhão dominando, o que entrega a virada cedo.",
+        "15,5 s (q05): barras vazias e mais da metade da tela sem nada; é a segunda 'corrida' do vídeo e repete a ideia da primeira.",
+        "15,5 e 18,6 s (q05, q06): '31,700 YEARS' já aparece na tela cerca de 4 s antes da revelação de 19,95 s, que perde a surpresa.",
+        "18,6 s (q06): título cortado no topo e rótulos 'BILLION' e 'TRILLION' cortados na borda esquerda; a nota '1 bar = 32,926 years' é um número quebrado que não ajuda.",
+        "11,7-19,9 s: a fala e o balão dizem 31 anos, mas a corrida mostra '32 YEARS'. O valor é 31,7 anos, então os dois arredondamentos se contradizem na tela.",
+        "9,3 s (q03): guarda-sol de praia sem ligação com a fala; o cronômetro some e '11.6 DAYS' aparece junto de 'eleven and a half'.",
+        "27,9 s (q09): a legenda 'HAD WRITTEN A' cobre o item 3 'Writing: not yet', justo o texto que ela repete.",
+        "19,95-29,5 s: revelação e lista mostram o mesmo mamute no topo e o mesmo número 31.700 por quase 10 s, com pouca mudança de imagem.",
+        "31-33,6 s (q10, q11): 'NOT EVEN CLOSE' e o cronômetro ficam praticamente iguais até o fim, sem imagem nova; o final só reafirma o gancho."
       ]
     },
     {
       "volta": 1,
-      "reprovado": "nota do juiz 5.0/10. Problemas: 0 s (q00): o texto '1 BILLION SECONDS' está legível e há um cronômetro, mas ele é pequeno e genérico. Quem vê mudo lê só a quantidade: o choque (31 anos) não está na tela, e nada fala com o espectador.; 0-2,9 s: a primeira fala já entrega 'thirty one years', que é a r"
+      "reprovado": "nota do juiz 4.5/10. Problemas: Tema e título repetidos: 'Trillion seconds: the timer that outlived mammoths' é quase igual ao título recente 'Trillion Seconds vs Billion: One Outlived Mammoths' (mesmo número, mesmo mamute, mesma virada).; Ângulo batido: milhão = 11 dias, bilhão = 31 anos, trilhão ="
     },
     {
       "volta": 2,
-      "nota_juiz": 6.3,
-      "problemas": [
-        "0 s (q00): o texto está legível e o cronômetro aparece, mas o objeto é um emoji pequeno no topo. '1 TRILLION SECONDS? NEVER' não diz no mudo o que nunca acontece.",
-        "0-2,5 s: 'You'll never live a trillion seconds' fala com o espectador e traz a palavra-chave, mas é uma negação previsível. Falta o número ou a imagem absurda, como o timer ligado na Era do Gelo que ainda corre.",
-        "2,5-6 s (q01, 3,6 s): a cena só anuncia a corrida e não entrega fato novo na zona de maior abandono. A lista mostra '1,000,000' sem unidade, com mais de metade da tela vazia.",
-        "7,2 s (q02): aos 6 s o cronômetro dá lugar a um guarda-sol. O objeto do gancho some e só volta no final.",
-        "10,9 s (q03): a tela tem só um '?' no fundo azul, sem objeto nem legenda. É um quadro morto no meio da corrida.",
-        "14,5 s (q04): 'BABY TO AGE' encosta na borda esquerda e passa por cima da régua. O emoji do bebê está quase colado no topo.",
-        "18,1 s (q05): o anel aparece quase cheio em volta de '0.1 %', com o texto 'BARELY STARTED'. O desenho diz o contrário do fato, justo na melhor virada da corrida.",
-        "18,3-23,1 s (q06, 21,7 s): a legenda 'MEANS TURNING NINETY' cobre as duas barras. A cena traz dois números (2,3 e 3 bilhões) e uma conta de idade que desviam da corrida e freiam o ritmo.",
-        "25,3 s (q07): 'THE ICE AGE' quase toca a borda direita. Um cubo de gelo cortado no topo representa mal um humano da Era do Gelo.",
-        "23-36 s: a melhor ideia do vídeo (timer da Era do Gelo ainda correndo) só chega aos 23 s, quando boa parte do público já saiu.",
-        "36,2 s (q10): a tela fica praticamente vazia, com 'START' quase invisível, na troca para o final.",
-        "Variedade: quase todos os planos repetem emoji no topo, texto grande no centro e fundo azul. As três cenas 'revelacao' usam a mesma composição.",
-        "Ângulo: milhão = 11,5 dias e bilhão = 31 anos é a comparação mais repetida do nicho e ocupa os primeiros 15 s. O detalhe novo fica só na segunda metade."
-      ]
-    },
-    {
-      "volta": 2,
-      "reprovado": "nota do juiz 6.3/10. Problemas: 0 s (q00): o texto está legível e o cronômetro aparece, mas o objeto é um emoji pequeno no topo. '1 TRILLION SECONDS? NEVER' não diz no mudo o que nunca acontece.; 0-2,5 s: 'You'll never live a trillion seconds' fala com o espectador e traz a palavra-chave, mas é uma "
+      "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: 400 Lifetimes Fit in a Trillion Seconds\n1. [gancho] (7 palavras) fala: A trillion seconds takes 400 o"
     },
     {
       "volta": 3,
-      "nota_juiz": 6.8,
+      "nota_juiz": 5.5,
       "problemas": [
-        "0 s (q00): o quadro abre com mamute e texto legíveis, mas '1 TRILLION SECONDS: ICE AGE' é um rótulo que já entrega a resposta. Quem vê mudo não entende que é uma corrida de três cronômetros nem que fala com 'você'. O anel vazio não parece um relógio.",
-        "3 a 6,5 s (q01, q02): 'Start three timers there' promete três cronômetros, mas a tela mostra um só anel, com o mamute em cima. A corrida, que é a estrutura do dia, nunca aparece com os competidores lado a lado no começo.",
-        "3 a 12,5 s e 25,4 a 31 s (q01, q02, q03, q08, q09): três cenas 'numero' com o mesmo layout (ícone no topo, anel amarelo, número no centro, título embaixo). Milhão e bilhão vêm em sequência e parecem a mesma tela por mais de 9 s, justo onde o canal perde público.",
-        "9,7 s (q03): o título 'Billion: second to ring' quebra em duas linhas e encosta na legenda 'ALMOST THIRTY-TWO YEARS'. São três blocos de texto colados. Além disso, 'second' se confunde com a unidade segundo.",
-        "13 s (q04): o título 'Percent done' é frio, de planilha. A barra do trilhão aparece bem mais alta que 0,1% da outra, o que enfraquece o choque da proporção. O rótulo 'TRILLION' fica colado na legenda.",
-        "19,5 s (q06): a legenda 'PYRAMIDS THEN THE' encosta na caixa 'First writing' e cruza a linha dos passos. A terceira caixa aparece cortada na borda de baixo, então as pirâmides não se leem na lista.",
-        "16 a 19,5 s (q05, q06): a planta fica no topo a cena toda, mesmo quando a fala já está em escrita e pirâmides. Só mudam caixas de texto.",
-        "22,7 s (q07): a virada 'It outlived the mammoths' já está no título do vídeo e o mamute já está no quadro 0, então surpreende pouco.",
-        "26 a 29 s (q08, q09): '~31,700' é largo demais e cobre o anel. O título 'Trillion: rings today' cola na legenda. O número final já está na tela enquanto a fala ainda o diz.",
-        "31 a 35 s (q10, q11): fim só com texto e um cronômetro pequeno cortado no topo. Fica quase 5 s sem mudança visual, e em q11 o 'TOO' encosta na borda esquerda. O mamute não volta, então a emenda com o quadro 0 funciona na fala, mas não na imagem."
+        "0 s (q00): o texto está inteiro e legível e a palavra-chave aparece, mas a imagem é só uma ampulheta genérica com texto. Não há pessoa nem pilha de vidas; quem vê mudo não enxerga as '400 vidas'.",
+        "0-11 s: o objeto troca cedo, da ampulheta (q01) para o bolo e o personagem (q02, 7,1 s). A cena do milhão e do bilhão atrasa a contagem, que só começa aos 11,5 s.",
+        "14,2 s (q04): a legenda 'TEN AT FIFTY' cobre o cartão '10 lives', e nenhum dos dois se lê bem. É o momento central da contagem.",
+        "14,2 s (q04): a Grande Pirâmide é representada por um triângulo vermelho, que parece uma seta ou um ícone de interface.",
+        "21,3 s (q06): o anel está quase cheio em 150 enquanto a fala e a legenda dizem 'Not even halfway'. A imagem contradiz a frase.",
+        "24,9 s e 28,4 s (q07, q08): a cena 'corrida' está poluída. O título de 3 linhas encosta nas bordas, os rótulos à esquerda e 'YEARS' à direita saem cortados, e a legenda cobre a barra do trilhão e a nota de zoom.",
+        "24,9 s (q07): a tela mostra 'MILLION SECONDS: 0 YEARS'. É arredondamento de 0,03 ano, mas parece erro, contradiz os 'eleven days' da fala aos 6-11 s e fere a regra do canal de arredondar com honestidade.",
+        "24,9 s (q07): as barras do bilhão (32 anos) e do trilhão (31.688 anos) aparecem com o mesmo comprimento, o que anula o choque de escala nesse instante.",
+        "22,6-28,7 s: a fala conta vidas ('Two hundred. Three hundred... 396') e a tela mostra anos de milhão, bilhão e trilhão. O clímax da estrutura 'Empilhar' nunca aparece: não se vê a contagem chegar a 396.",
+        "28,7-35,8 s (q09, q10): a virada é fraca. O '31,688 YEARS' já está na tela desde cerca de 25 s, então a pergunta 'when was that last one born?' chega respondida.",
+        "Repetição: o tema e a comparação milhão/bilhão/trilhão são os do título recente 'Trillion Seconds vs Billion: One Outlived Mammoths', e o mamute volta na revelação (q09, q10).",
+        "Plano pouco variado: quase todos os quadros têm um emoji no topo, texto no centro e o mesmo fundo azul."
       ]
     },
     {
       "volta": 3,
-      "reprovado": "nota do juiz 6.8/10. Problemas: 0 s (q00): o quadro abre com mamute e texto legíveis, mas '1 TRILLION SECONDS: ICE AGE' é um rótulo que já entrega a resposta. Quem vê mudo não entende que é uma corrida de três cronômetros nem que fala com 'você'. O anel vazio não parece um relógio.; 3 a 6,5 s (q01, "
+      "reprovado": "nota do juiz 5.5/10. Problemas: 0 s (q00): o texto está inteiro e legível e a palavra-chave aparece, mas a imagem é só uma ampulheta genérica com texto. Não há pessoa nem pilha de vidas; quem vê mudo não enxerga as '400 vidas'.; 0-11 s: o objeto troca cedo, da ampulheta (q01) para o bolo e o persona"
     }
   ],
   "avisos_leves": [],
   "roteiro_por": "claude-code",
-  "status": "pronto"
+  "status": "pronto",
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "fala": "A trillion seconds takes 400 of you.",
+      "texto": "TRILLION SECONDS: 400 LIVES"
+    },
+    {
+      "tipo": "numero",
+      "fala": "Live to eighty: that's two and a half billion seconds.",
+      "texto": "One 80-year life"
+    },
+    {
+      "tipo": "personagem",
+      "fala": "You hit a million at eleven days old, and a billion just before thirty two.",
+      "texto": "My billionth second? No cake?"
+    },
+    {
+      "tipo": "passos",
+      "fala": "Now stack lives back from today. One. Ten. At fifty eight, the Great Pyramid is going up.",
+      "texto": "Stacking lives backward"
+    },
+    {
+      "tipo": "numero",
+      "fala": "At a hundred and fifty, people are just starting to farm. Not even halfway.",
+      "texto": "Farming begins"
+    },
+    {
+      "tipo": "corrida",
+      "fala": "Two hundred. Three hundred. Life number three hundred ninety six just about hits a trillion.",
+      "texto": "Million vs billion vs trillion seconds"
+    },
+    {
+      "tipo": "personagem",
+      "fala": "So when was that last one born?",
+      "texto": "Life #396 started when?"
+    },
+    {
+      "tipo": "revelacao",
+      "fala": "Around thirty one thousand, seven hundred years ago, deep in an ice age.",
+      "texto": "31,700 YEARS AGO"
+    },
+    {
+      "tipo": "final",
+      "fala": "You'll never see a trillion seconds alone, because",
+      "texto": "Trillion seconds: you're 1 of 396"
+    }
+  ],
+  "fontes": [
+    "https://danielmiessler.com/blog/million-billion-trillion",
+    "https://simple.wikipedia.com/wiki/Orders_of_magnitude_(time)",
+    "https://omnicalculator.com/conversion/seconds-to-years-conversion",
+    "https://www.worldhistory.org/image/15685/the-great-pyramid-of-giza-c-2560-bce/",
+    "https://www.history.com/news/how-long-did-it-take-to-build-the-great-pyramid",
+    "https://www.nationalgeographic.com/culture/topics/reference/neolithic-agricultural-revolution/",
+    "https://open.oregonstate.education/cultivatedplants/chapter/agriculture/"
+  ]
 }
