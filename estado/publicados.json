@@ -831,6 +831,24 @@
         "ok": true,
         "url": "https://youtube.com/shorts/JvVIfsBFfWw"
       }
+    },
+    "2026-12-24": {
+      "duracao": 32.383,
+      "episodio": 3,
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "os-sem-manual episódio 03",
+      "roteiro_por": "serie",
+      "status": "pronto",
+      "titulo": "Ela correu tão rápido que bateu em SI MESMA | Os Sem-Manual #3",
+      "youtube": {
+        "agendado_para": "2026-12-24T22:39:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "xLCfkGuZI-w",
+        "ok": true,
+        "url": "https://youtube.com/shorts/xLCfkGuZI-w"
+      }
     }
   },
   "price-time-machine": {
