@@ -5,15 +5,15 @@
     "youtube": {
       "plataforma": "youtube",
       "seguidores": 3,
-      "n": 7,
+      "n": 8,
       "recentes": [
-        "A fish that spits bugs off leaves from 3 meters away",
+        "Chameleons fake their green with crystals",
         "A falling cat flips with nothing to push on",
+        "A fish that spits bugs off leaves from 3 meters away",
         "Why do golf balls have dimples?",
-        "Why can a gecko walk up glass?",
-        "How does an elephant move its trunk?"
+        "Why can a gecko walk up glass?"
       ],
-      "mediana_views": 157,
+      "mediana_views": 172.5,
       "top": [
         [
           "Why does Velcro stick without glue?",
@@ -22,12 +22,12 @@
         ],
         [
           "How does a cat's tongue clean its fur?",
-          541,
+          542,
           43.72
         ],
         [
           "A fish that spits bugs off leaves from 3 meters away",
-          444,
+          446,
           null
         ]
       ],
@@ -38,16 +38,16 @@
           10.84
         ],
         [
-          "A falling cat flips with nothing to push on",
+          "Chameleons fake their green with crystals",
           0,
           null
         ]
       ],
       "retencao_media": 45.5,
       "retencao_top": 47.1,
-      "retencao_fracos": 45.5,
+      "retencao_fracos": 44.5,
       "assistido_s": 31.8,
-      "engajamento_mediano": 0.97
+      "engajamento_mediano": 0.64
     },
     "tiktok": {
       "plataforma": "tiktok",
@@ -81,9 +81,10 @@
     "Uma ideia por vídeo, com o fato logo de cara e a explicação rápida depois. Animais são um tema perene em Shorts. Se o roteiro tiver fatos demais, divida em dois Shorts. Termine a frase final num ponto"
   ],
   "linhas": [
-    "youtube: mediana 157 views. O que mais funcionou: \"Why does Velcro stick without glue?\" (577 views, 50% assistido); \"How does a cat's tongue clean its fur?\" (541 views, 44% assistido); \"A fish that spits bugs off leaves from 3 meters away\" (444 views).",
-    "youtube: o que menos funcionou: \"Why can a gecko walk up glass?\" (3); \"A falling cat flips with nothing to push on\" (0).",
-    "youtube: os mais vistos seguram 47.1% do vídeo; os menos vistos, 45.5%. Gancho e ritmo pesam mais que o tema.",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 1 Shorts novos, mediana 446 views em ~40 h (111.5x a fase da queda, 0.89x a de antes); parcial (1 de 5): acima da queda.",
+    "youtube: mediana 172 views. O que mais funcionou: \"Why does Velcro stick without glue?\" (577 views, 50% assistido); \"How does a cat's tongue clean its fur?\" (542 views, 44% assistido); \"A fish that spits bugs off leaves from 3 meters away\" (446 views).",
+    "youtube: o que menos funcionou: \"Why can a gecko walk up glass?\" (3); \"Chameleons fake their green with crystals\" (0).",
+    "youtube: os mais vistos seguram 47.1% do vídeo; os menos vistos, 44.5%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 0 s (q00): o gancho está bom. O texto 'SPITS 3 METERS. YOU CAN'T' já aparece inteiro e legível, com o peixe na tela, e a fala do 1º segundo já é o fato. Só um detalhe: o anel dourado passa por trás das letras e suja a leitura.; 0-3 s, fala: a frase 'You can't' é contestável. Gente comum consegue cuspir água a mais de 3 m, e o canal vende fatos 'impossíveis mas verdadeiros'. O contraste em 2ª pessoa que de fato vale é atirar DE DENTRO D'ÁGUA e acertar.; 3,1 s e 24,4 s: o quadro mascote aparece duas vezes, com o mesmo layout (balão branco, carinha de espanto grande e emoji em cima). Fica cara de repetição.",
     "tendência (2026-12-19): Duração: mire em 25–35 s (faixa de muitos Shorts de melhor desempenho; quase metade dos virais fica entre 20–40 s). Corte qualquer segundo morto no final, porque num Short de 30 s cada segundo pesa ce",
@@ -91,9 +92,9 @@
     "tendência (2026-12-19): Primeiro quadro: coloque a primeira frase em legenda grande e de alto contraste em até 0,5 s, porque cerca de 40% das primeiras exibições no TikTok rodam sem som. Tenha movimento na animação já no 1º "
   ],
   "avisos": [
-    "\"A fish that spits bugs off leaves from 3 meters away\" ganhou 444 views em um dia; os outros ganharam 0",
-    "2 dias abaixo de metade da média (175 views por dia)"
+    "\"A falling cat flips with nothing to push on\" ganhou 188 views em um dia; os outros ganharam 0",
+    "2 dias abaixo de metade da média (183 views por dia)"
   ],
-  "em": 1797897115,
-  "data": "2026-12-21"
+  "em": 1797959588,
+  "data": "2026-12-22"
 }
