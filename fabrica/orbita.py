@@ -21,6 +21,10 @@ from . import skills
 from .config import RAIZ, ErroFabrica
 
 FUNDOS = json.loads((Path(__file__).parent / "orbita_fundos.json").read_text(encoding="utf-8"))
+# objeto pintado que passa na frente de quem está atrás dele (recortes em fundos/orbita/frente)
+FRENTE = {"biblioteca": " [mesa na frente à direita: o ator sai atrás dela, da cintura para cima; objeto só em cima dela: x 520 a 950, y 1330]",
+          "redacao": " [mesa à esquerda: quem tem prof 0.2 ou mais fica atrás dela]", "mata": " [tronco grande à direita: prof 0.6 em x 950 fica atrás dele]",
+          "floresta_russa": " [troncos em x 150 e x 920: prof 0.6 ali fica meio escondido atrás deles]"}
 PASTA_FUNDOS = RAIZ / "render" / "public" / "fundos" / "orbita"
 PLANOS = (18, 30)
 PALAVRAS_PLANO = 6  # a 2,3 palavras por segundo dá até 2,6 s; a mediana da referência é 1,3 a 1,5 s
@@ -88,7 +92,8 @@ class Ator(BaseModel):
     dy: int = Field(0, ge=-900, le=500, description="Sobe (negativo) ou desce o ator em px.")
     tam: float = Field(1.0, ge=0.3, le=1.8)
     mov: Literal["fica", "anda_dir", "anda_esq", "corre_dir", "corre_esq", "entra_dir", "entra_esq", "sobe", "cai",
-                 "sai_dir", "sai_esq", "sai_cima", "flutua"] = "fica"
+                 "sai_dir", "sai_esq", "sai_cima", "vem", "vai", "flutua"] = "fica"
+    prof: float = Field(0, ge=0, le=0.9, description="Distância no cenário: 0 = junto da câmera, 0.9 = quase no horizonte. O motor encolhe e sobe o pé.")
     caido: bool = False
     costas: bool = False
     mao_esq: str | None = None
@@ -107,6 +112,8 @@ class Coisa(BaseModel):
     ate: float = Field(1, ge=0.05, le=1)
     mov: Literal["fica", "surge", "cai", "voa_camera", "gira", "flutua", "cruza_dir", "cruza_esq", "sobe", "cresce",
                  "treme", "balanca", "chove"] = "fica"
+    prof: float | None = Field(None, ge=0, le=0.9, description="Preenchido = pousado no chão a essa distância (0 perto, 0.9 longe); o motor calcula y e escala. "
+                               "null = solto na tela, em x e y.")
     atras: bool = Field(False, description="true = atrás dos atores.")
     cor: str | None = Field(None, pattern=COR)
 
@@ -197,6 +204,28 @@ def _texto_direcao(dr: dict) -> str:
 
 
 # ---------- validação ----------
+# o que pode ficar parado no ar sem parecer erro
+NO_AR = {"sol", "nuvem", "estrela", "tonto", "fumaca", "chama", "passaro", "mao_gigante", "redemoinho"}
+
+
+def profundidade(P: list[Plano]) -> list[str]:
+    """Cenário usado como lugar, não como papel de parede."""
+    erros = []
+    for n, p in enumerate(P, 1):
+        for c in p.coisas:
+            chao = 1400 if p.quadro in ("geral", "corpo") else 1500
+            if (c.prof is None and not c.atras and c.mov in ("fica", "cai", "surge") and c.obj not in NO_AR and c.y + 190 * c.tam < chao
+                    and p.fundo not in ("biblioteca", "redacao", "ceu", "nuvens", "fundo_mar")):
+                erros.append(f"plano {n}: '{c.obj}' fica parado no ar; ponha na mão (mao_dir), no chão (prof) ou em movimento")
+    abertos = [p for p in P if p.quadro != "close"]
+    fundos = sum(1 for p in abertos if any(a.prof >= 0.2 or a.mov in ("vem", "vai") for a in p.atores) or any((c.prof or 0) >= 0.2 for c in p.coisas))
+    if fundos < 0.4 * len(abertos):
+        erros.append(f"só {fundos} de {len(abertos)} planos abertos usam a profundidade do cenário; o alvo é 40%: alguém ou algo com prof de 0.3 a 0.7, 'vem' ou 'vai'")
+    if not any(a.mov in ("vem", "vai") for p in P for a in p.atores):
+        erros.append("falta alguém andando pelo cenário em direção à câmera ou para longe ('vem' ou 'vai') em pelo menos 1 plano")
+    return erros
+
+
 def _apoiado(a: Ator, p: Plano) -> bool:
     if a.dy >= -(1 - a.tam) * 900:  # menor e mais alto na tela = mais longe, com o pé no chão
         return True
@@ -301,12 +330,12 @@ def validar(pr: Prancheta, rot, dr: dict | None = None) -> list[str]:
     com_troca = sum(1 for p in P if any(len(a.chaves) > 1 for a in p.atores) or any(c.mov not in ("fica", "flutua") for c in p.coisas))
     if com_troca < 0.6 * len(P):
         erros.append(f"só {com_troca} de {len(P)} planos têm troca de pose ou objeto agindo; o alvo é 60%")
-    return erros + (variedade(pr, dr) if dr else [])
+    return erros + (variedade(pr, dr) + profundidade(P) if dr else [])
 
 
 # ---------- roteiro -> prancheta ----------
 def _catalogo() -> str:
-    return "\n".join(f"- {n}: {t}" for n, t in FUNDOS.items() if (PASTA_FUNDOS / f"{n}.jpg").exists())
+    return "\n".join(f"- {n}: {t}{FRENTE.get(n, '')}" for n, t in FUNDOS.items() if (PASTA_FUNDOS / f"{n}.jpg").exists())
 
 
 def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None, dr: dict | None = None) -> Prancheta:

@@ -1160,9 +1160,10 @@ def test_direcao_muda_todo_dia_e_e_cobrada():
     assert len({str(x) for x in dias}) == 30
     d["planos"][4]["atores"][0]["dy"] = -300
     d["planos"][5] |= {"fundo": "penhasco", "luz": "dia"}
+    d["planos"][6]["coisas"] = [{"obj": "livro", "x": 300, "y": 700}]
     pr = orbita.Prancheta.model_validate(d)
     erros = " | ".join(orbita.validar(pr, rot, dias[0]))
-    for trecho in ("pose 'cintura'", "poses do dia", "câmera 'aproxima'", "câmera do dia", "no ar", "pintado de noite"):
+    for trecho in ("pose 'cintura'", "poses do dia", "câmera 'aproxima'", "câmera do dia", "no ar", "pintado de noite", "parado no ar", "profundidade do cenário", "'vem' ou 'vai'"):
         assert trecho in erros, trecho
 
 
@@ -1177,6 +1178,10 @@ def test_vocabulario_da_prancheta_existe_no_desenho():
     motor, mov = ((base / n).read_text(encoding="utf-8") for n in ("Orbita.tsx", "movimento.tsx"))
     for nome in get_args(orbita.Camera)[5:] + orbita.TRANSICOES + orbita.NUMEROS:
         assert f'"{nome}"' in motor, nome
+    fichas = json.loads((base / "cenarios.json").read_text(encoding="utf-8"))
+    assert set(orbita.FUNDOS) <= set(fichas), "fundo sem ficha de horizonte e luz: rode a medição"
+    for f in fichas.values():
+        assert all((base.parents[1] / "public/fundos/orbita/frente" / f"{c['img']}.webp").exists() for c in f.get("frente", []))
     for nome in orbita.PALETAS:
         assert re.search(rf"^  {nome}: ", motor, re.M), nome
     for nome in get_args(orbita.Jeito):

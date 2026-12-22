@@ -54,6 +54,21 @@ reprova quem ignora. Além dela:
 - Número: o cenário dele é o lugar do fato (o navio, a aldeia, a biblioteca), com um objeto da história. Nada de livro caindo em mesa.
 - Os planos de exemplo lá embaixo ensinam o **formato**. Não copie as piadas, os cenários nem a ordem deles.
 
+## O cenário é um lugar, não papel de parede
+
+O motor conhece o horizonte, a luz e os objetos de cada pintura. Use o eixo `prof` (0 = junto da câmera, 0.9 = quase no horizonte):
+ele encolhe a figura, sobe o pé, tinge com o ar da distância e a esconde atrás do tronco ou da mesa. Não mexa em `dy` nem `tam` para isso.
+
+- **Três distâncias por plano aberto:** algo perto, quem fala no meio, algo longe. Herói em `prof` 0 e a vítima em 0.5 atrás dele, ou o contrário.
+  Pelo menos 40% dos planos abertos têm alguém ou algo com `prof` de 0.3 a 0.7.
+- **Entrar pelo fundo vale mais que entrar de lado:** `mov: vem` traz do fundo até a câmera, `mov: vai` leva embora (`prof` diz até onde).
+  Bom para ameaça chegando, fuga, viajante perdido. Um a três por vídeo, em plano de 1 s ou mais.
+- **Objeto grande mora no cenário:** casa, árvore, barco usam `prof` de 0.4 a 0.7 e `tam` 4 a 6. Casa é maior que gente.
+- **Objeto pequeno tem dono ou chão:** na mão (`mao_dir`), pousado (`prof`), ou passando. Nada parado no ar ao lado da cabeça.
+- **A ação usa o que está pintado:** espiar de trás do tronco, falar atrás da mesa, sumir na rua. Se a mesma cena caberia em qualquer
+  fundo, reescreva a `piada`.
+- A `luz` combina com a pintura: lampião e janela acesa pedem `lampiao`.
+
 ## Ninguém voa sem motivo
 
 - Pé no chão é o padrão: `dy: 0`. `dy` negativo só com algo embaixo (pedra, telhado, alguém caído) ou com `tam` menor, para ficar longe.

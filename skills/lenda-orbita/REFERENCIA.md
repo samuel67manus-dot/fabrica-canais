@@ -39,3 +39,9 @@ A fábrica na nuvem não tem placa de vídeo. O cenário é pintado no PC do don
 - Olhe a folha de quadros de todos os planos (0,1 / 0,5 / 0,95 de cada um), o quadro 0 e a emenda do fim com o começo.
 - Meça: mediana do plano entre 1,1 e 1,7 s, nenhum acima de 2,8 s, volume em −14 LUFS.
 - O padrão é o Saci v6 lado a lado, não "funciona".
+
+## Fundo novo: ficha obrigatória
+
+Todo fundo precisa de ficha em `render/src/orbita/cenarios.json` (horizonte, lado e cor da luz, recortes da frente). Acrescente o horizonte
+em `render/cenarios.py`, rode `python cenarios.py` dentro de `render/` e confira. Sem ficha, o teste do vocabulário falha.
+Tronco, coluna ou mesa perto da câmera pode virar recorte (`R` no mesmo arquivo): quem pisa atrás da base dele passa por trás.
