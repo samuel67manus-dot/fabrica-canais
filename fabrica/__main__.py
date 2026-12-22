@@ -465,6 +465,9 @@ def piloto(slug: str, dia) -> dict:
     import tempfile
 
     reg = produzir(slug, dia, roteiro_piloto=carregar_piloto(slug))
+    # 22/12: o 2º piloto levou nota menor porque o juiz viu o 1º como "título recente" e cobrou tema repetido.
+    # Piloto não é vídeo do canal: status próprio, fora dos títulos recentes e da sequência anterior.
+    reg = estado.atualizar(slug, dia.isoformat(), status="piloto", status_producao=reg.get("status"))
     pasta = pasta_video(slug, dia)
     video = pasta / "video.mp4"
     destino = PILOTOS / "previas"
@@ -482,7 +485,7 @@ def piloto(slug: str, dia) -> dict:
                             "-q:v", "4", str(destino / f"{slug}.jpg")], check=True)
     resumo = {k: meta.get(k) for k in ("titulo", "pauta", "duracao", "nota_retencao", "motivos", "nota_juiz",
                                          "voltas", "avisos_leves", "roteiro_por")}
-    resumo["status"] = reg.get("status")
+    resumo["status"] = reg.get("status_producao") or reg.get("status")
     # o roteiro final (a fábrica reescreve nas voltas): para conferir os fatos sem baixar o artefato
     resumo["cenas"] = [{k: c.get(k) for k in ("tipo", "fala", "texto") if c.get(k)} for c in meta.get("cenas", [])]
     resumo["fontes"] = meta.get("fontes", [])
