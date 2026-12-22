@@ -213,6 +213,8 @@ def profundidade(P: list[Plano]) -> list[str]:
     erros = []
     for n, p in enumerate(P, 1):
         for c in p.coisas:
+            if c.obj == "fumaca" and c.tam > 2.5:
+                erros.append(f"plano {n}: fumaça com tam {c.tam} vira macarrão; use até 2.5, e para sumir use o efeito 'poeira'")
             chao = 1400 if p.quadro in ("geral", "corpo") else 1500
             if (c.prof is None and not c.atras and c.mov in ("fica", "cai", "surge") and c.obj not in NO_AR and c.y + 190 * c.tam < chao
                     and p.fundo not in ("biblioteca", "redacao", "ceu", "nuvens", "fundo_mar")):

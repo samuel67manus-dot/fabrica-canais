@@ -85,7 +85,7 @@ ele encolhe a figura, sobe o pé, tinge com o ar da distância e a esconde atrá
 - `gira` com `prof` faz o objeto virar de costas em pé, aos pulinhos (casa, estátua); sem `prof`, roda no ar como moeda.
 - Plano com `numero` fica em `parada` ou `aproxima`: o texto já ocupa a tela.
 - `coisas` com `mov: "voa_camera"` cresce até tomar a tela: ótimo para arremesso e para sair do plano.
-- `fumaca` (3 fios ondulados, cor livre) serve para cheiro, vapor e feitiço; em pé, `tam` 1.5 a 2.5. Não desenhe nuvem de cheiro.
+- `fumaca` (3 fios ondulados, cor livre) serve para cheiro, vapor e feitiço; em pé, `tam` 1.5 a 2.5. Não desenhe nuvem de cheiro. Personagem que some: efeito `poeira` e ele fora do plano seguinte, nunca `fumaca`.
 - `efeitos`: `poeira` na aterrissagem (y do chão, 1660), `impacto` (2 quadros em silhueta) no golpe mais forte do vídeo, só 1 ou
   2 vezes; `exclama` ao lado da cabeça na ideia ou no susto (y 480); `respingo` na água.
 - `quadro: medio/close` desfoca o fundo sozinho e mostra só da cintura para cima: não ponha ação de pé ali.
