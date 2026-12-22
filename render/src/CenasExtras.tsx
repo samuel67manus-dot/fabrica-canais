@@ -116,12 +116,12 @@ export const CenaCorrida: React.FC<{ c: Cena; canal: Canal }> = ({ c, canal }) =
   // a régua começa do tamanho do menor e "afasta a câmera" até caber o maior (em escala log, para o salto aparecer)
   const k = interpolate(frame, [8, Math.max(20, durationInFrames * 0.75)], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const teto = Math.exp(Math.log(menor * 1.15) + (Math.log(maior * 1.05) - Math.log(menor * 1.15)) * k);
-  const L = 820;
+  const L = 700; // 22/12: com 820 o rótulo da barra saía cortado na borda esquerda quando a câmera reenquadrava
   const cores = [canal.paleta.acento2, canal.paleta.acento, "#ff6b6b", "#ffffff"];
   return (
     <AbsoluteFill style={{ alignItems: "center", gap: 46 }}>
       <Titulo texto={c.texto} destaque={c.destaque} canal={canal} />
-      <div style={{ display: "flex", flexDirection: "column", gap: 44, width: 940 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 44, width: 840 }}>
         {barras.map((b, i) => {
           const s = spring({ frame: frame - i * 6, fps, config: { damping: 14, stiffness: 120 } });
           const larg = Math.min(L, (Math.abs(b.valor) / teto) * L) * s;
