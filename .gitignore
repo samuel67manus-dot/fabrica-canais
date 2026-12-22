@@ -5,3 +5,7 @@ __pycache__/
 render/public/narracao-*.wav
 checagem-total/
 render/public/lottie/
+saida-longo/
+render/public/icones/
+render/public/fotos/
+render/public/longo/

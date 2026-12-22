@@ -1,0 +1,3 @@
+{"canal": {"nome": "Collapse Files", "handle": "@CollapseFiles", "paleta": {"fundo1": "#101622", "fundo2": "#1c2536", "acento": "#ff5a36", "acento2": "#ffd166", "texto": "#f4f1ea"}},
+ "modo": "longo", "titulo": "Exemplo", "capitulos": ["Exemplo"],
+ "cenas": [{"tipo": "frase", "texto": "Exemplo", "inicio": 0, "duracao": 2}], "palavras": [], "audio": "", "duracao": 2}

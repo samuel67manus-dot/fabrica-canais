@@ -1,0 +1,62 @@
+name: longo
+
+# Vídeo longo 16:9 + cortes 9:16 de um piloto em longos/<piloto>/ (22/12). Só produz: nada é enviado ao YouTube.
+# As fotos vêm do Wikimedia Commons aqui no GitHub (só domínio público e CC; autor e licença na tela e na
+# descrição; sem foto livre a cena segue como texto). O resultado fica no artefato longo-<piloto> (7 dias).
+on:
+  workflow_dispatch:
+    inputs:
+      piloto:
+        description: "pasta em longos/ (ex.: toys-r-us)"
+        default: toys-r-us
+
+permissions:
+  contents: read
+
+concurrency:
+  group: longo-${{ github.event.inputs.piloto }}
+  cancel-in-progress: false
+
+jobs:
+  longo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Piloto válido
+        env: { PILOTO: "${{ github.event.inputs.piloto }}" }
+        run: |
+          [[ "$PILOTO" =~ ^[a-z0-9-]+$ ]] && [ -f "longos/$PILOTO/roteiro.json" ] || { echo "piloto inválido"; exit 1; }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: render/package-lock.json }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+      - run: pip install kokoro-onnx soundfile numpy
+      - name: Modelo da voz (Kokoro ONNX)
+        uses: actions/cache@v4
+        with: { path: ~/tts, key: kokoro-onnx-v1.0 }
+      - name: Baixar o modelo da voz se não estiver em cache
+        run: |
+          mkdir -p ~/tts && cd ~/tts
+          B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f kokoro-v1.0.onnx ] || curl -fsSL -o kokoro-v1.0.onnx $B/kokoro-v1.0.onnx
+          [ -f voices-v1.0.bin ] || curl -fsSL -o voices-v1.0.bin $B/voices-v1.0.bin
+      - run: npm ci
+        working-directory: render
+      - name: Ícones Fluent Emoji (Microsoft, MIT)
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/microsoft/fluentui-emoji /tmp/fluent
+          cd /tmp/fluent && git sparse-checkout set --no-cone '/assets/*/Color/*.svg' '/assets/*/Default/Color/*.svg' '/assets/*/metadata.json'
+          python3 "$GITHUB_WORKSPACE/longos/icones_fluent.py" /tmp/fluent "$GITHUB_WORKSPACE/render/public/icones"
+      - name: Fotos, voz, render e cortes
+        env: { MODELO_TTS: "/home/runner/tts", PILOTO: "${{ github.event.inputs.piloto }}" }
+        run: bash longos/montar.sh "$PILOTO"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: longo-${{ github.event.inputs.piloto }}
+          path: |
+            saida-longo/${{ github.event.inputs.piloto }}/final/
+            saida-longo/${{ github.event.inputs.piloto }}/creditos.json
+            saida-longo/${{ github.event.inputs.piloto }}/vozes.log
+          retention-days: 7

@@ -1,0 +1,572 @@
+{
+ "canal": {
+  "slug": "collapse-files",
+  "nome": "Collapse Files",
+  "handle": "@CollapseFiles",
+  "paleta": {
+   "fundo1": "#101622",
+   "fundo2": "#1c2536",
+   "acento": "#ff5a36",
+   "acento2": "#ffd166",
+   "texto": "#f4f1ea"
+  }
+ },
+ "titulo": "Toys R Us Didn't Die From Amazon. It Died From a Loan.",
+ "capitulos": [
+  {
+   "titulo": "Cold open",
+   "cenas": [
+    {
+     "tipo": "frase",
+     "icone": "🧸",
+     "texto": "Every Toys R Us in America closed",
+     "destaque": "every",
+     "fala": "In June 2018, every single Toys R Us store in America shut its doors.",
+     "imagem_busca": "Toys R Us store"
+    },
+    {
+     "tipo": "numero",
+     "icone": "👷",
+     "numero": {
+      "valor": 30000,
+      "prefixo": "~"
+     },
+     "texto": "jobs gone",
+     "fala": "About thirty thousand people lost their jobs."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🛒",
+     "texto": "Kids never stopped buying toys",
+     "destaque": "never",
+     "fala": "And here's the strange part. Kids never stopped buying toys. Parents never stopped shopping for birthdays and Christmas."
+    },
+    {
+     "tipo": "frase",
+     "icone": "📄",
+     "texto": "Killed by a deal from 2005",
+     "destaque": "2005",
+     "fala": "Toys R Us was killed by a deal made thirteen years earlier. A deal that made the company pay for its own sale."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🔍",
+     "texto": "How a giant pays for its own sale",
+     "destaque": "own",
+     "fala": "To see how that works, we have to start at the very beginning, in a baby furniture store."
+    }
+   ]
+  },
+  {
+   "titulo": "The toy supermarket",
+   "cenas": [
+    {
+     "tipo": "mapa",
+     "icone": "🍼",
+     "pinos": [
+      {
+       "lat": 38.9072,
+       "lon": -77.0369,
+       "rotulo": "Washington, D.C. · 1948"
+      }
+     ],
+     "texto": "A baby furniture store",
+     "destaque": "baby",
+     "fala": "In 1948, Charles Lazarus opened a baby furniture store in Washington, D.C."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🪀",
+     "texto": "Parents kept asking for toys",
+     "destaque": "toys",
+     "fala": "Parents kept coming back and asking for toys. Furniture you buy once. Toys you buy every birthday."
+    },
+    {
+     "tipo": "mapa",
+     "icone": "🏬",
+     "pinos": [
+      {
+       "lat": 38.9072,
+       "lon": -77.0369,
+       "rotulo": "D.C. · 1948"
+      },
+      {
+       "lat": 39.084,
+       "lon": -77.1528,
+       "rotulo": "Rockville · 1957"
+      }
+     ],
+     "texto": "The first Toys R Us",
+     "destaque": "first",
+     "fala": "So in 1957, he opened the first Toys R Us, in Rockville, Maryland."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🛍️",
+     "texto": "A supermarket, but for toys",
+     "destaque": "supermarket",
+     "fala": "The idea was simple. A supermarket, but for toys. Huge stores, every brand under one roof, and low prices."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🦒",
+     "texto": "Geoffrey the giraffe",
+     "destaque": "Geoffrey",
+     "fala": "It even had a mascot kids recognized, Geoffrey the giraffe, on TV since 1973. The brand was everywhere.",
+     "imagem_busca": "Geoffrey giraffe Toys R Us"
+    },
+    {
+     "tipo": "frase",
+     "icone": "👑",
+     "texto": "America's biggest toy seller",
+     "destaque": "biggest",
+     "fala": "For decades it worked. Toys R Us became the biggest toy seller in the United States. If you wanted a toy, you went there."
+    },
+    {
+     "tipo": "frase",
+     "icone": "⚠️",
+     "texto": "Then two warning signs",
+     "destaque": "warning",
+     "fala": "But in just two years, two warning signs showed up. One of them even looked like good news."
+    }
+   ]
+  },
+  {
+   "titulo": "Two warning signs",
+   "cenas": [
+    {
+     "tipo": "barras",
+     "icone": "🏷️",
+     "barras": [
+      {
+       "rotulo": "Walmart",
+       "valor": 17.4
+      },
+      {
+       "rotulo": "Toys R Us",
+       "valor": 16.8
+      }
+     ],
+     "unidade": "%",
+     "texto": "US toy market, 1998",
+     "fala": "The first warning came in 1998. That year, Walmart sold more toys than Toys R Us for the first time. Seventeen point four percent of the market, against sixteen point eight."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🧲",
+     "texto": "Toys as bait",
+     "destaque": "bait",
+     "fala": "Walmart didn't need toys to make money. It could sell them cheap, just to bring families into the store, and make its profit on everything else.",
+     "imagem_busca": "Walmart store exterior"
+    },
+    {
+     "tipo": "frase",
+     "icone": "🤝",
+     "texto": "The only toy seller on Amazon",
+     "destaque": "only",
+     "fala": "The second warning looked like a win. In 2000, Toys R Us signed a ten year deal to be the only toy seller on Amazon."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🌐",
+     "texto": "Its website lived inside Amazon",
+     "destaque": "inside",
+     "fala": "Instead of building its own online store, its website lived inside Amazon. Amazon ran the shop. Toys R Us supplied the toys."
+    },
+    {
+     "tipo": "frase",
+     "icone": "⚖️",
+     "texto": "Then it sued",
+     "destaque": "sued",
+     "fala": "Then Amazon started letting other sellers list toys too. So in 2004, Toys R Us sued."
+    },
+    {
+     "tipo": "linha",
+     "icone": "🏛️",
+     "marcos": [
+      {
+       "ano": "2000",
+       "rotulo": "Amazon deal"
+      },
+      {
+       "ano": "2004",
+       "rotulo": "Lawsuit"
+      },
+      {
+       "ano": "2006",
+       "rotulo": "Deal ends"
+      },
+      {
+       "ano": "2009",
+       "rotulo": "$51M won"
+      }
+     ],
+     "ativo": 3,
+     "texto": "Won in court",
+     "fala": "In 2006, a court let it walk away from the deal. And in 2009, it was awarded fifty one million dollars."
+    },
+    {
+     "tipo": "frase",
+     "icone": "⏳",
+     "texto": "Six years in someone else's store",
+     "destaque": "six",
+     "fala": "It won in court. But it had spent six of the most important years of online shopping inside someone else's store."
+    }
+   ]
+  },
+  {
+   "titulo": "The deal",
+   "cenas": [
+    {
+     "tipo": "numero",
+     "icone": "💼",
+     "numero": {
+      "valor": 6.6,
+      "prefixo": "$",
+      "unidade": "B",
+      "casas": 1
+     },
+     "texto": "buyout, 2005",
+     "fala": "Then came the deal. In 2005, three investment firms bought Toys R Us for six point six billion dollars."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🏦",
+     "texto": "Bain, KKR and Vornado",
+     "destaque": "KKR",
+     "fala": "Bain Capital, KKR, and the real estate company Vornado. But they didn't pay most of that price with their own money."
+    },
+    {
+     "tipo": "fluxo",
+     "icone": "🔁",
+     "passos": [
+      "Buyers borrow",
+      "They buy the company",
+      "The company owes the debt"
+     ],
+     "texto": "Leveraged buyout",
+     "fala": "This is called a leveraged buyout. The buyers borrow most of the price. Then the debt is moved onto the company they just bought."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🏠",
+     "texto": "The house pays its own mortgage",
+     "destaque": "own",
+     "fala": "Imagine buying a house with a huge loan, and then making the house pay its own mortgage. That's the trick."
+    },
+    {
+     "tipo": "numero",
+     "icone": "⛓️",
+     "numero": {
+      "valor": 5,
+      "prefixo": "$",
+      "unidade": "B"
+     },
+     "texto": "debt on the company",
+     "fala": "After the buyout, Toys R Us carried about five billion dollars of debt. The store didn't just get new owners. It got a bill."
+    },
+    {
+     "tipo": "documento",
+     "icone": "📰",
+     "fonte": "Fortune · March 2018",
+     "texto": "“a $5.2 billion albatross of debt”",
+     "destaque": "albatross",
+     "fala": "Fortune later called it a five point two billion dollar albatross of debt."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🍼",
+     "texto": "Babies R Us: 15% of sales",
+     "destaque": "15%",
+     "fala": "And there was a hidden detail. Around the time of the deal, Babies R Us made only about fifteen percent of sales."
+    },
+    {
+     "tipo": "numero",
+     "icone": "💰",
+     "numero": {
+      "valor": 75,
+      "unidade": "%"
+     },
+     "texto": "of operating income",
+     "fala": "But it brought in roughly seventy five percent of the operating income. The toys were the famous part. The baby aisle was paying the bills."
+    }
+   ]
+  },
+  {
+   "titulo": "400 million a year",
+   "cenas": [
+    {
+     "tipo": "numero",
+     "icone": "💸",
+     "numero": {
+      "valor": 400,
+      "prefixo": "$",
+      "unidade": "M"
+     },
+     "texto": "interest, every year",
+     "fala": "Now the bill. Interest on that debt cost about four hundred million dollars a year."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🧱",
+     "texto": "Money that never reached the stores",
+     "destaque": "never",
+     "fala": "That's money that could have rebuilt old stores, paid more staff, or built a real online shop."
+    },
+    {
+     "tipo": "frase",
+     "icone": "📉",
+     "texto": "It went to lenders",
+     "destaque": "lenders",
+     "fala": "Instead, it went to lenders. Year after year."
+    },
+    {
+     "tipo": "documento",
+     "icone": "📰",
+     "fonte": "Retail Dive · 2018",
+     "texto": "Payroll hours in one district: down about 75% from the early 2000s",
+     "destaque": "75%",
+     "fala": "Inside the stores, it showed. In one district, payroll hours fell about seventy five percent compared with the early two thousands."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🥊",
+     "texto": "Lenders got paid first",
+     "destaque": "first",
+     "fala": "Meanwhile, Amazon and Walmart could keep cutting prices. Toys R Us had to send its money to its lenders first, and compete with whatever was left."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🧾",
+     "texto": "No yearly profit in its last years",
+     "destaque": "profit",
+     "fala": "In its last years, Toys R Us never reported a yearly profit. Sales kept sliding."
+    },
+    {
+     "tipo": "numero",
+     "icone": "🩸",
+     "numero": {
+      "valor": 164,
+      "prefixo": "-$",
+      "unidade": "M"
+     },
+     "texto": "loss in 3 months, 2017",
+     "fala": "In the first three months of 2017 alone, it lost one hundred sixty four million dollars."
+    },
+    {
+     "tipo": "numero",
+     "icone": "📅",
+     "numero": {
+      "valor": 2.6,
+      "prefixo": "$",
+      "unidade": "B",
+      "casas": 1
+     },
+     "texto": "debt due in 2019",
+     "fala": "And there was a deadline. About two point six billion dollars of that debt was due in 2019."
+    }
+   ]
+  },
+  {
+   "titulo": "The end",
+   "cenas": [
+    {
+     "tipo": "linha",
+     "icone": "🚨",
+     "marcos": [
+      {
+       "ano": "Sep 2017",
+       "rotulo": "Bankruptcy"
+      },
+      {
+       "ano": "Mar 2018",
+       "rotulo": "Liquidation"
+      },
+      {
+       "ano": "Jun 2018",
+       "rotulo": "Last stores"
+      }
+     ],
+     "ativo": 0,
+     "texto": "Chapter 11",
+     "fala": "On September eighteenth, 2017, Toys R Us filed for bankruptcy."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🎄",
+     "texto": "Borrow 2 billion, survive Christmas",
+     "destaque": "Christmas",
+     "fala": "The plan was to borrow two billion dollars more, pay its suppliers, and survive one more holiday season."
+    },
+    {
+     "tipo": "linha",
+     "icone": "🔨",
+     "marcos": [
+      {
+       "ano": "Sep 2017",
+       "rotulo": "Bankruptcy"
+      },
+      {
+       "ano": "Mar 2018",
+       "rotulo": "Liquidation"
+      },
+      {
+       "ano": "Jun 2018",
+       "rotulo": "Last stores"
+      }
+     ],
+     "ativo": 1,
+     "texto": "Close every U.S. store",
+     "fala": "It didn't work. In March 2018, a court approved closing every Toys R Us store in the United States."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🕯️",
+     "texto": "The founder died a week later",
+     "destaque": "week",
+     "fala": "About a week after the closing plan was announced, the founder, Charles Lazarus, died. He was ninety four.",
+     "imagem_busca": "Charles Lazarus Toys R Us founder"
+    },
+    {
+     "tipo": "linha",
+     "icone": "🔒",
+     "marcos": [
+      {
+       "ano": "Sep 2017",
+       "rotulo": "Bankruptcy"
+      },
+      {
+       "ano": "Mar 2018",
+       "rotulo": "Liquidation"
+      },
+      {
+       "ano": "Jun 2018",
+       "rotulo": "Last stores"
+      }
+     ],
+     "ativo": 2,
+     "texto": "70 years, gone in 9 months",
+     "fala": "By June twenty ninth, the last stores were closed. Seventy years of history, gone in nine months.",
+     "imagem_busca": "Toys R Us closed store"
+    }
+   ]
+  },
+  {
+   "titulo": "The lesson",
+   "cenas": [
+    {
+     "tipo": "frase",
+     "icone": "🧩",
+     "texto": "Problems a company can survive",
+     "destaque": "survive",
+     "fala": "Toys R Us had real problems. Walmart. Amazon. Old stores. But lots of companies survive problems like that."
+    },
+    {
+     "tipo": "frase",
+     "icone": "⛓️",
+     "texto": "The debt took the second chances",
+     "destaque": "second",
+     "fala": "What made it fatal was the debt. It took away the money, and the time, to fix anything."
+    },
+    {
+     "tipo": "linha",
+     "icone": "🔄",
+     "marcos": [
+      {
+       "ano": "2019",
+       "rotulo": "Tru Kids"
+      },
+      {
+       "ano": "2021",
+       "rotulo": "WHP Global"
+      },
+      {
+       "ano": "2022",
+       "rotulo": "Inside Macy's"
+      }
+     ],
+     "ativo": 2,
+     "texto": "The name survived",
+     "fala": "The name survived without the stores. It became a brand company called Tru Kids, was bought by WHP Global in 2021, and found a new home."
+    },
+    {
+     "tipo": "frase",
+     "icone": "🏪",
+     "texto": "Back, inside Macy's",
+     "destaque": "Macy's",
+     "fala": "Since 2022, small Toys R Us shops live inside Macy's stores. The giraffe is back. The giant stores are not.",
+     "imagem_busca": "Toys R Us Macy's"
+    },
+    {
+     "tipo": "frase",
+     "icone": "🦒",
+     "texto": "Debt doesn't kill. It removes second chances.",
+     "destaque": "second",
+     "fala": "But the giant toy supermarket is gone. Debt rarely kills a company on its own. It just takes away every second chance."
+    },
+    {
+     "tipo": "final",
+     "icone": "📷",
+     "texto": "Next: the company that invented the digital camera",
+     "destaque": "digital",
+     "fala": "Next, the company that invented the digital camera, and still went bankrupt."
+    }
+   ]
+  }
+ ],
+ "cortes": [
+  {
+   "slug": "comprada-com-a-propria-divida",
+   "gancho": {
+    "icone": "🏠",
+    "texto": "Bought with its own money",
+    "destaque": "own",
+    "fala": "Toys R Us was bought with a loan that Toys R Us had to pay back."
+   },
+   "de": "The deal",
+   "cenas": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "final": "Full story: tap the related video"
+  },
+  {
+   "slug": "amazon",
+   "gancho": {
+    "icone": "🤝",
+    "texto": "The only toy store on Amazon",
+    "destaque": "Amazon",
+    "fala": "Toys R Us was once the only toy store on Amazon. Then it sued Amazon."
+   },
+   "de": "Two warning signs",
+   "cenas": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "final": "Full story: tap the related video"
+  },
+  {
+   "slug": "400-milhoes",
+   "gancho": {
+    "icone": "🏦",
+    "texto": "Paid lenders before its own stores",
+    "destaque": "lenders",
+    "fala": "Toys R Us had to pay its lenders before it could spend a dollar on its own stores."
+   },
+   "de": "400 million a year",
+   "cenas": [
+    1,
+    2,
+    3,
+    4,
+    7
+   ],
+   "final": "Full story: tap the related video"
+  }
+ ]
+}
