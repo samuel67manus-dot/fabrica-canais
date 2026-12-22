@@ -37,7 +37,8 @@ export const LegendaV6 = ({ s, W }: { s: number; W: ReturnType<typeof palavras> 
     const b: { txt: string; t: number; fim: number; cor: boolean }[] = [];
     let aberto = false;
     W.forEach((w, i) => {
-      if (aberto && b.length) { const u = b[b.length - 1]; u.txt += ` ${w.w}`; u.cor = /[.]$/.test(w.w); aberto = false; if (w.ult) u.fim = w.fim; }
+      if (aberto && b.length) { const u = b[b.length - 1]; u.txt += ` ${w.w}`; u.cor = /[.]$/.test(w.w); if (w.ult) u.fim = w.fim;
+        aberto = b.length === 1 && i === 1 && !w.ult && !/[.,]$/.test(w.w) && u.txt.length + (W[2]?.w.length ?? 99) <= 18; } // o quadro 0 já lê o gancho: 3 palavras
       else { b.push({ txt: w.w, t: w.t, fim: w.fim, cor: /[.]$/.test(w.w) }); aberto = !/[.,]$/.test(w.w) && !w.ult && w.w.length + (W[i + 1]?.w.length ?? 0) <= 14; }
     });
     return b;

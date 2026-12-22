@@ -162,7 +162,7 @@ const VesteL = ({ L, fig, lat, ag, v, costas }: { L: Livre; fig: Fig; lat: numbe
     default: return null;
   }
 };
-const BocaBarriga = ({ fig, lat, ab }: { fig: Fig; lat: number; ab: number }) => { const w = fig.lt * 0.66, y = -fig.tr * 0.3, h = 34 + 44 * ab; return (<g transform={`translate(${lat} ${y})`}>
+const BocaBarriga = ({ fig, lat, ab }: { fig: Fig; lat: number; ab: number }) => { const w = fig.lt * 0.66, y = -fig.tr * 0.1, h = 34 + 44 * ab; return (<g transform={`translate(${lat} ${y})`}>
   <path d={`M${-w} -14 Q0 ${-h * 0.7} ${w} -14 Q${w * 0.8} ${h} 0 ${h * 1.15} Q${-w * 0.8} ${h} ${-w} -14 Z`} fill="#3A0D16" stroke={K} strokeWidth={9} strokeLinejoin="round" />
   {[-0.6, -0.2, 0.2, 0.6].map((u) => <path key={u} d={`M${u * w - 15} ${-h * 0.36} h30 l-15 30 Z M${u * w - 14} ${h * 0.86 - Math.abs(u) * 22} h28 l-14 -28 Z`} fill="#FFFDF6" stroke={K} strokeWidth={5} strokeLinejoin="round" />)}</g>); };
 const ToucaL = ({ L, fig, sw }: { L: Livre; fig: Fig; sw: number }) => {
@@ -243,7 +243,7 @@ export const Boneco = ({ fig, p, ab = 0, dt = 9, costas = false, semChapeu = fal
           </g>)}
           {L && (L.barba === "cheia" || L.barba === "longa") && <Pc d={suave([[-122, -10], [-96, 44], [vx * 0.5 - 40, 40], [vx * 0.5 + 40, 40], [96, 44], [122, -10], [112, 90], [L.barba === "longa" ? 74 : 70, L.barba === "longa" ? 230 : 150], [0, L.barba === "longa" ? 330 : 178], [L.barba === "longa" ? -74 : -70, L.barba === "longa" ? 230 : 150], [-112, 90]])} cor={fig.cabelo} w={220} />}
           {(fig.tipo === "escritor" || (L && ["curto", "coque", "coroa", "chifres", "longo"].includes(L.cabelo))) && <Pc d={suave([[-124, -40], [-120, -110], [-40, -150], [60, -148], [122, -104], [124, -40], [96, -82], [20, -104], [-60, -92]])} cor={fig.cabelo} w={200} />}
-          {!(L && (L.barba === "cheia" || L.barba === "longa")) && <g><ellipse cx={vx - 74} cy={44} rx={26} ry={15} fill="#E8604A" opacity={0.28} /><ellipse cx={vx + 74} cy={44} rx={26} ry={15} fill="#E8604A" opacity={0.28} /></g>}
+          {!(L && (L.barba === "cheia" || L.barba === "longa" || L.garras || L.bocaBarriga)) && <g><ellipse cx={vx - 74} cy={44} rx={26} ry={15} fill="#E8604A" opacity={0.28} /><ellipse cx={vx + 74} cy={44} rx={26} ry={15} fill="#E8604A" opacity={0.28} /></g>}
           {L?.ciclope ? <g><Olho x={vx} y={-22} r={58} p={p} pal={Math.min(p.pal, p.pal2 < 0.95 ? p.pal2 : p.pal)} lado={1} pele={fig.pele} /><Traco d={`M${vx - 70} ${-98 - p.sob + p.raiva * 10} Q${vx} ${-122 - p.sob + p.raiva * 34} ${vx + 70} ${-98 - p.sob + p.raiva * 10}`} w={20} cor={fig.cabelo} /></g> : <g>
           <Olho x={vx - 45} y={-14} r={37 + Math.min(0, p.v) * -2 - Math.max(0, -p.v) * 6} p={p} pal={p.pal} lado={1} pele={fig.pele} />
           <Olho x={vx + 45} y={-14} r={37 - Math.max(0, p.v) * 5} p={p} pal={p.pal2} lado={-1} pele={fig.pele} />

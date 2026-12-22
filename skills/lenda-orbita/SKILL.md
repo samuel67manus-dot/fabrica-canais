@@ -68,6 +68,11 @@ Aprovado pelo dono em 22/12/2026 ("agora sim, muito bom"). Medidas do vídeo apr
   herói, nada de roupa verde em pele verde.
 - **Monstro tem corpo de monstro:** `roupa: "pelo"` (peludo: `cor_roupa` é o pelo, `pele` é o rosto, `cor_detalhe` a barriga),
   `garras`, `boca_na_barriga`, `ciclope`, `orelhas_pontudas`, `chifres`. Túnica em monstro vira gente fantasiada.
+- **Olho do herói é o olho do herói:** para mostrar o olhar dele, `close` no rosto. O objeto `olho` é de outro bicho.
+- **Gigante segura coisa de gigante:** objeto na mão dele com `tam` 2 ou mais; tronco pequeno vira pirulito. Do lado, alguém ou algo pequeno para dar escala.
+- **Hora do dia não pula:** planos seguidos da mesma ação ficam na mesma hora (noite segue noite). Cenário de pôr do sol (`estrada`, `savana`, `canion`) só em cena nova.
+- **O rosto reage na hora da palavra:** quem "ouve" leva a mão ao ouvido já em `q: 0`; quem ameaça não sorri de lado.
+- O `rotulo` do número diz de onde ele vem, nunca entrega a revelação que a fala ainda vai dar.
 - Chapéu `palha` é o cônico da Ásia; no Brasil e nas Américas use `chapeu`. Cenário também é do lugar.
 - Pele respeitosa e plausível para o povo da lenda. Sem caricatura.
 - 1 a 3 figuras além dele, cada uma com cor e cabeça bem diferentes. A mesma figura mantém o visual no vídeo inteiro.
