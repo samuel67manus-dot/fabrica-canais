@@ -7,58 +7,58 @@
       "seguidores": 3,
       "n": 15,
       "recentes": [
+        "Refrigerante sacudido espuma, mas a pressão não sobe",
+        "O palito de fósforo não tem fósforo",
+        "Como a chave abre a fechadura?",
         "Por que cortar cebola faz chorar?",
-        "A água passa dos 100 °C na panela de pressão",
-        "Como o micro-ondas esquenta a comida?",
-        "Como uma bolinha faz a caneta escrever?",
-        "Por que a pipoca estoura?"
+        "A água passa dos 100 °C na panela de pressão"
       ],
-      "mediana_views": 78,
+      "mediana_views": 41,
       "top": [
         [
           "A água passa dos 100 °C na panela de pressão",
-          1056,
+          1067,
           null
         ],
         [
           "Como uma bolinha faz a caneta escrever?",
-          996,
-          22.91
+          995,
+          23.32
         ],
         [
           "Como o micro-ondas esquenta a comida?",
           463,
-          null
+          24.81
         ]
       ],
       "fracos": [
         [
-          "Como a geladeira gela?",
+          "Como a tela sabe onde você tocou?",
           0,
           null
         ],
         [
-          "Como a chave abre a fechadura?",
+          "Por que o pão cresce?",
           0,
           null
         ]
       ],
-      "retencao_media": 30.5,
-      "retencao_top": 30.0,
-      "retencao_fracos": 31.7,
-      "assistido_s": 21.1,
-      "engajamento_mediano": 2.22
+      "retencao_media": 29.4,
+      "retencao_top": 28.9,
+      "retencao_fracos": 25.7,
+      "assistido_s": 20.6,
+      "engajamento_mediano": 2.44
     },
     "tiktok": {
       "plataforma": "tiktok",
       "seguidores": 0,
-      "n": 9,
+      "n": 10,
       "recentes": [
+        "Como a chave abre a fechadura? Cada chave tem dentes de um jeito. Uma chave errada até entra na fechadura, mas não gira. O que lá dentro sabe a diferença? Narração com voz sintética e imagens geradas por IA.",
         "Por que cortar cebola faz chorar? A cebola não te faz chorar por acaso. É uma defesa da planta. Mas como um legume consegue atacar o seu olho? Narração com voz sintética e imagens geradas por IA.",
         "Como o micro-ondas esquenta a comida? O micro-ondas esquenta a comida sem fogo e sem chapa quente. O calor nasce dentro da própria comida. O que, afinal, esquenta o prato? Narração com voz sintética e imagens geradas por IA.",
         "Como uma bolinha faz a caneta escrever? Na ponta da sua caneta tem uma bolinha. É por causa dela que a caneta escreve. Mas como uma bolinha escreve? Narração com voz sintética e imagens geradas por IA.",
-        "Por que a pipoca estoura? Um grão de milho duro vira uma nuvem branca em segundos, e ninguém abre o grão. Então, o que faz a pipoca estourar? Narração com voz sintética e imagens geradas por IA.",
-        "O que o código de barras diz? O caixa passa o produto e o preço aparece na hora. Mas as listras não têm o preço escrito. Então, o que elas dizem? Narração com voz sintética e imagens geradas por IA."
+        "Por que a pipoca estoura? Um grão de milho duro vira uma nuvem branca em segundos, e ninguém abre o grão. Então, o que faz a pipoca estourar? Narração com voz sintética e imagens geradas por IA."
       ],
       "zerado": true
     }
@@ -81,19 +81,17 @@
     "Ritmo de publicação: cada Short rende mais com 2 a 4 por semana. Não use hashtags no Short, porque elas estão associadas a cerca de 10% menos views."
   ],
   "linhas": [
-    "youtube: mediana 78 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1056 views); \"Como uma bolinha faz a caneta escrever?\" (996 views, 23% assistido); \"Como o micro-ondas esquenta a comida?\" (463 views).",
-    "youtube: o que menos funcionou: \"Como a geladeira gela?\" (0); \"Como a chave abre a fechadura?\" (0).",
-    "youtube: os mais vistos seguram 30.0% do vídeo; os menos vistos, 31.7%. Gancho e ritmo pesam mais que o tema.",
-    "tiktok: os 9 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 1 Shorts novos, mediana 1067 views em ~40 h (16.4x a fase da queda, 4.66x a de antes); parcial (1 de 5): acima da base de antes.",
+    "youtube: mediana 41 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1067 views); \"Como uma bolinha faz a caneta escrever?\" (995 views, 23% assistido); \"Como o micro-ondas esquenta a comida?\" (463 views, 25% assistido).",
+    "youtube: o que menos funcionou: \"Como a tela sabe onde você tocou?\" (0); \"Por que o pão cresce?\" (0).",
+    "youtube: os mais vistos seguram 28.9% do vídeo; os menos vistos, 25.7%. Gancho e ritmo pesam mais que o tema.",
+    "tiktok: os 10 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 0,0 s (q00): o objeto está errado. Aparece um copo vazio com canudo, pequeno no topo, e não uma lata ou garrafa de refrigerante. Quem vê mudo lê 'Sacudir não aumenta pressão' sem saber do quê; a palavra 'refrigerante' não está escrita.; 0-3 s: o gancho é só texto e afirmação técnica. Não mostra espuma nem jato, não fala com o espectador e não diz o que ele ganha ficando.; 3,1 s (q01): na troca do gancho para a lista, a tela fica praticamente vazia (fundo verde, um pontinho e a legenda), bem no ponto em que o público decide sair.",
     "tendência (2026-12-19): Duração: mire em 20–35 s. Quase metade dos Shorts virais fica entre 20 e 40 s, e abaixo de 30 s o replay faz a retenção passar de 100%. Corte qualquer segundo final fraco, porque um único segundo mort",
     "tendência (2026-12-19): Gancho no primeiro segundo: abra mostrando o resultado (o objeto já aberto por dentro), não a preparação. Use texto na tela de 3 a 7 palavras e uma fala de 5 a 10 palavras com a promessa. Entregue a p",
     "tendência (2026-12-19): Formatos de gancho de curiosidade que funcionam: fato surpreendente ('Você sabia que...'), revelação ('Descobri hoje que...'), 'X vs. Y' para testar uma crença comum ('Qual dura mais: ...?') e uma per"
   ],
-  "avisos": [
-    "\"Por que cortar cebola faz chorar? #shorts\" ganhou 78 views em um dia; os outros ganharam 0",
-    "\"A água passa dos 100 °C na panela de pressão\" ganhou 1056 views em um dia; os outros ganharam 0"
-  ],
-  "em": 1797897115,
-  "data": "2026-12-21"
+  "avisos": [],
+  "em": 1797959588,
+  "data": "2026-12-22"
 }

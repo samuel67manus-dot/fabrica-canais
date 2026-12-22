@@ -414,6 +414,49 @@
       "status_producao": "pronto",
       "titulo": "Baarle: the border runs through a front door",
       "voltas": 3
+    },
+    "2026-12-23": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.4,
+        "valores": {
+          "batida_s": 2.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "mapa",
+        "comparacao",
+        "numero",
+        "personagem",
+        "numero",
+        "mapa",
+        "final"
+      ],
+      "duracao": 38.31,
+      "estrutura": "Contagem: 3 lugares do mapa, do estranho ao mais estranho",
+      "juiz_problemas": [
+        "9a 0 s (q00): o quadro 0 traz só a bandeira da Groenlândia, texto e um globo pequeno. O objeto do assunto é o mapa com a Groenlândia inchada ao lado da África, e ele só aparece aos 3,5 s. A tendência do canal pede mapa já no primeiro quadro.",
+        "9b 0 s (q00): 'Greenland = Africa? 🌍' é legível, mas não diz que se trata de tamanho nem de mapa. Quem vê mudo pode não entender a comparação.",
+        "3,5 s (q01): o mapa destaca só a Argélia e a África do Sul em creme, e não a África. A fala diz 'they match', mas a tela compara a Groenlândia com dois países soltos (9e)."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 7.5,
+      "nota_juiz": 6.2,
+      "palavra_chave": "Greenland",
+      "pauta": "Why Greenland looks as big as Africa on most maps (Mercator)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Greenland's Fake Size Is Only Map Lie #2",
+      "voltas": 6
     }
   },
   "mind-bugs": {
@@ -548,6 +591,49 @@
       "status_producao": "pronto",
       "titulo": "Spotlight effect: they guessed 46%, reality was 23%",
       "voltas": 3
+    },
+    "2026-12-23": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.6,
+        "valores": {
+          "batida_s": 2.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "revelacao",
+        "numero",
+        "corrida",
+        "lista",
+        "personagem",
+        "final"
+      ],
+      "duracao": 38.71,
+      "estrutura": "Por que você faz isso: um hábito comum e o mecanismo por trás",
+      "juiz_problemas": [
+        "9a 0 s (q00): o texto é legível, mas o objeto é uma cama pequena no topo com alguém dormindo em paz. Nada mostra a tarefa inacabada (e-mail, lista) nem insônia; a imagem contradiz 'YELL' e 'you're awake'. Quem vê mudo só entende pelo texto.",
+        "9b 0 s: as camadas não dizem a mesma coisa. O texto diz 'unfinished tasks YELL', a fala diz 'If it's unfinished, you're awake' e a imagem mostra sono tranquilo. A palavra-chave 'unfinished tasks' só é dita inteira aos 34 s; no gancho o 'it' é vago.",
+        "9e 3,5 s e 7 s (q01, q02): a fala é sobre reescrever um e-mail na cama, mas não há e-mail na tela. O boneco aparece em pé sob um holofote, e a pessoa da cama continua dormindo logo acima."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 6.7,
+      "palavra_chave": "unfinished tasks",
+      "pauta": "Zeigarnik effect: why unfinished tasks stick in your head",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Unfinished Tasks Nag You at 3 AM. A Plan Can Hush Them",
+      "voltas": 6
     }
   },
   "price-time-machine": {
@@ -681,6 +767,50 @@
       "status_producao": "pronto",
       "titulo": "Rule of 72: at 3%, a $100 cart hits $203 in 24 years",
       "voltas": 3
+    },
+    "2026-12-23": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.0,
+        "valores": {
+          "batida_s": 2.0,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "comparacao",
+        "corrida",
+        "revelacao",
+        "numero",
+        "passos",
+        "numero",
+        "grafico",
+        "final"
+      ],
+      "duracao": 41.015,
+      "estrutura": "Por que ficou caro: a história curta de por que o preço de uma coisa mudou tanto",
+      "juiz_problemas": [
+        "9a 0 s (q00): o objeto é um copo azul vazio com canudo, que parece água. O assunto é Coca (garrafa em 1950, lata hoje) e uma nota de 1 dólar. Mudo, só o texto conta que é Coca. O copo errado volta em q01, q02, q05, q06 e q11.",
+        "9b 0 s (q00): o texto '1950: $1 = 20 COKES' é legível e bate com a fala, mas mostra só metade da surpresa. O contraste '1 can now', que está no título, não aparece no quadro 0 e só é dito perto dos 7 s.",
+        "9d 18,6 s (q05): tela praticamente vazia na troca para a cena do 7,5¢, só fundo e um copo minúsculo, sem texto nem legenda."
+      ],
+      "mecanismo_gancho": "numero",
+      "nota": 8.0,
+      "nota_juiz": 5.8,
+      "palavra_chave": "1950 dollar",
+      "pauta": "What $1 in 1950 buys today, using the official US CPI calculator",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "A 1950 Dollar Bought 20 Cokes. Now It Buys 1 Can",
+      "voltas": 6
     }
   },
   "scale-shock": {
@@ -817,6 +947,51 @@
       "status_producao": "pronto",
       "titulo": "A Trillion Seconds, Shrunk to Credit Cards",
       "voltas": 3
+    },
+    "2026-12-23": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 1.8,
+        "valores": {
+          "batida_s": 1.8,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "passos",
+        "numero",
+        "personagem",
+        "corrida",
+        "numero",
+        "comparacao",
+        "personagem",
+        "revelacao",
+        "final"
+      ],
+      "duracao": 32.42,
+      "estrutura": "Se o mundo fosse pequeno: encolhe a Terra/o Sol/a história para o tamanho de algo da mão",
+      "juiz_problemas": [
+        "9b 0 s (q00): o texto 'YOU CAN OUTWALK LIGHT' é forte e legível, mas a imagem é só a Terra sobre um anel vazio. Nada mostra alguém andando nem a luz, então quem vê mudo não liga a imagem à frase.",
+        "9e 2,9 s (q01): a fala diz 'shrink your Earth to a one-inch marble', mas a Terra aparece maior que no quadro 0 e sem nada que dê escala de bolinha. O único cartão visível diz 'Real: 7,900 miles', o oposto do encolhimento. A premissa do vídeo não é vista.",
+        "2,9 s (q01): metade de baixo quase vazia, com um só cartão, o título e a legenda."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 6.8,
+      "palavra_chave": "Earth",
+      "pauta": "If Earth were a marble, the Moon would be a peppercorn about 75 cm away",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Shrink Earth to a Marble and You Can Outwalk Light",
+      "voltas": 6
     }
   },
   "tiny-big-facts": {
