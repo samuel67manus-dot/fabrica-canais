@@ -2,11 +2,12 @@
 slug: price-time-machine
 nome: Price Time Machine
 idioma: en
-ativo: false
+ativo: true            # 22/12: canal criado no YouTube; roda no ciclo, publicar segue false até o sim dele
+grupo: novos            # roda na rodada das 12:00 SP (fábrica.yml), separada dos canais no ar
 voz: af_bella           # Kokoro, voz própria
 lang_code: a
 velocidade: 1.05
-handle: "@PriceTimeMachine"
+handle: "@PriceTimeMachine-w3u"
 cta: ""
 formato: short
 duracao_alvo: [30, 42]
@@ -48,7 +49,7 @@ skills:
 aprovacao_humana: false
 publicar: false
 youtube:
-  channel_id: ""
+  channel_id: UCtwOcoKuuQ0Gl0s6bXiSoZw
   horario: "12:30"
   categoria: "27"
   idioma_audio: en

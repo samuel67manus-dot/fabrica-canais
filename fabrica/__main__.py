@@ -20,7 +20,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from . import analise, central, estado, juiz, medir, pauta, roteiro, skills
-from .config import ErroFabrica, canais_cadastrados, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
+from .config import ErroFabrica, canais_ativos, canais_cadastrados, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
 from .render import capa, lottie_do_emoji, montar_props, renderizar
 from .voz import narrar
@@ -45,7 +45,7 @@ def cmd_analisar(args) -> int:
         n = medir.guardar_fotos(dados)
         log(f"[medir] {n} foto(s) de Shorts guardada(s)" + ("" if n else " -- [aviso] nenhuma: a central mudou os campos?"))
     _log_medicao(medir.medir())
-    for slug in todos_canais():
+    for slug in canais_ativos():
         _analisar_um(slug, dados)
     return 0
 
@@ -573,7 +573,10 @@ def main(argv=None) -> int:
     if args.cmd == "lote":
         return cmd_lote(args)
     dia = data_alvo(args.data)
-    canais = todos_canais() if args.canal == "todos" else [c.strip() for c in args.canal.split(",") if c.strip()]
+    if args.canal in ("todos", "novos"):
+        canais = todos_canais("principal" if args.canal == "todos" else "novos")
+    else:
+        canais = [c.strip() for c in args.canal.split(",") if c.strip()]
     desconhecidos = [c for c in canais if c not in canais_cadastrados()]
     if desconhecidos:
         log(f"[ERRO] canal desconhecido: {', '.join(desconhecidos)}")

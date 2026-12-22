@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from . import estado
 from .analise import carregar
-from .config import todos_canais
+from .config import canais_ativos
 from .config import RAIZ, ErroFabrica
 
 
@@ -116,7 +116,7 @@ def _temas_dos_outros(slug: str) -> set[str]:
     from .roteiro import _raizes
 
     raizes: set[str] = set()
-    for outro in todos_canais():
+    for outro in canais_ativos():
         if outro == slug:
             continue
         for p in estado.pautas_usadas(outro):
@@ -153,7 +153,7 @@ def palavras_dos_outros(slug: str) -> set[str]:
     from .roteiro import _chaves
 
     ps: set[str] = set()
-    for outro in todos_canais():
+    for outro in canais_ativos():
         if outro == slug:
             continue
         for p in estado.pautas_usadas(outro):
