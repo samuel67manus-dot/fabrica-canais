@@ -998,19 +998,29 @@ def test_banco_de_lendas_tem_regiao_em_todas_as_linhas():
 NOVOS = ["map-twist", "mind-bugs", "price-time-machine", "scale-shock"]
 
 
-def test_canal_novo_fica_fora_do_ciclo_e_nao_publica():
+def test_canal_novo_roda_no_ciclo_mas_nao_publica():
+    # 22/12: os 4 canais existem no YouTube (ele criou). Entram no ciclo; publicar segue false até o sim dele.
     from fabrica import config as cfg
     for s in NOVOS:
-        assert s in cfg.canais_cadastrados()
-        assert s not in cfg.todos_canais()          # o ciclo diário, a conferência e a análise não rodam
+        assert s in cfg.canais_cadastrados() and s in cfg.todos_canais("novos") and s in cfg.canais_ativos()
+        assert s not in cfg.todos_canais()          # a rodada das 10:00 (canais no ar) não cresce
         c = cfg.carregar_canal(s)
-        assert c["publicar"] is False and c["ativo"] is False
+        assert c["ativo"] is True and c["publicar"] is False
+        assert c["youtube"]["channel_id"].startswith("UC") and len(c["youtube"]["channel_id"]) == 24
         os.environ["PUBLICAR"] = "sim"
         try:
-            pode, motivo = cfg.pode_publicar({**c, "publicar": True}, real=True)
+            pode, _ = cfg.pode_publicar(c, real=True)
         finally:
             os.environ.pop("PUBLICAR", None)
-        assert not pode and "ativo" in motivo        # mesmo com publicar: true, canal inexistente não envia
+        assert not pode
+
+
+def test_canal_inativo_nunca_publica(monkeypatch):
+    from fabrica import config as cfg
+    c = cfg.carregar_canal("scale-shock")
+    monkeypatch.setenv("PUBLICAR", "sim")
+    pode, motivo = cfg.pode_publicar({**c, "publicar": True, "ativo": False}, real=True)
+    assert not pode and "ativo" in motivo
 
 
 def test_lote_e_canal_pelo_nome_aceitam_canal_novo():

@@ -2,11 +2,12 @@
 slug: mind-bugs
 nome: Mind Bugs
 idioma: en
-ativo: false
+ativo: true            # 22/12: canal criado no YouTube; roda no ciclo, publicar segue false até o sim dele
+grupo: novos            # roda na rodada das 12:00 SP (fábrica.yml), separada dos canais no ar
 voz: bm_george          # Kokoro, inglês britânico grave e calmo (lang_code b)
 lang_code: b
 velocidade: 1.05
-handle: "@MindBugs"
+handle: "@MindBugs-p8g"
 cta: ""
 formato: short
 duracao_alvo: [30, 42]
@@ -48,7 +49,7 @@ skills:
 aprovacao_humana: false
 publicar: false
 youtube:
-  channel_id: ""
+  channel_id: UCweoDPBHjQ9DHt4ZETx9PbQ
   horario: "22:10"
   categoria: "27"
   idioma_audio: en

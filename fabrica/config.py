@@ -43,9 +43,21 @@ def canal_ativo(slug: str) -> bool:
     return c.get("ativo", True) is not False
 
 
-def todos_canais() -> list[str]:
-    """Canais que rodam sozinhos todo dia ("todos")."""
+def grupo_canal(slug: str) -> str:
+    """grupo: novos (22/12/2026) = canais novos que rodam numa rodada própria (12:00 SP), para a rodada das 10:00
+    dos canais no ar não passar do limite de 6 h do GitHub com 9 canais e até 6 voltas cada."""
+    c = yaml.safe_load((RAIZ / "canais" / f"{slug}.yaml").read_text(encoding="utf-8")) or {}
+    return str(c.get("grupo") or "principal")
+
+
+def canais_ativos() -> list[str]:
+    """Todos os canais que existem no YouTube, de qualquer grupo (análise e temas repetidos entre canais)."""
     return [s for s in canais_cadastrados() if canal_ativo(s)]
+
+
+def todos_canais(grupo: str = "principal") -> list[str]:
+    """Canais que rodam sozinhos todo dia ("todos" = grupo principal; "novos" = grupo novos)."""
+    return [s for s in canais_ativos() if grupo_canal(s) == grupo]
 
 
 def data_alvo(txt: str | None) -> date:
