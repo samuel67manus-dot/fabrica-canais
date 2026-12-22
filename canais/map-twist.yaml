@@ -57,3 +57,14 @@ tiktok:
   handle: ""
   horario: "16:10"
   modo: inbox
+motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orbita_fatos.py, receita Órbita)
+  ligado: true
+  paleta: map
+  numero: placa
+  quem: "Pina, cartógrafa aventureira de chapéu de explorador e colete laranja: aponta, mede no mapa e pisa nas fronteiras."
+  apresentador: {porte: adulto, jeito: malandro, pele: "#C68A5E", cabelo: chapeu, cor_cabelo: "#2A1A12", cor_cabeca: "#C9A24A", barba: nenhuma, roupa: colete, cor_roupa: "#FF6B35", cor_detalhe: "#0F5C57"}
+  cenarios: [mt_sala_mapas, mt_fronteira, mt_vila, mt_ilha, mt_montanha]
+  direcao: >
+    O mapa ganha corpo: a fronteira é uma linha no chão que a Pina cruza, pula ou pisa em cima (um pé em cada país).
+    Mostre o lugar com 'mapa', 'globo', 'pino' e 'bandeira' (cor do país). A sala de mapas explica; a estrada,
+    a vila, a ilha e a montanha mostram o lugar de verdade. Ninguém vira caricatura de país.

@@ -1,0 +1,22 @@
+{
+ "ss_laboratorio": "laboratório de escala: régua gigante na parede (1 a 100K), prateleiras com potes de tamanhos diferentes nas bordas, piso de ladrilho azul, fita métrica no chão à direita; luz fria de dentro",
+ "ss_espaco": "superfície da Lua com crateras, a Terra no canto de cima à direita, céu preto com estrelas (é noite)",
+ "ss_salar": "salar infinito ao pôr do sol, chão de sal que espelha o céu, horizonte reto até perder de vista: bom para tamanho e distância",
+ "ss_estadio": "campo de futebol à noite com refletores e arquibancada cheia, linhas do campo no gramado (é noite)",
+ "ss_cidade": "telhado de prédio no fim de tarde, arranha-céus com janelas acesas atrás, caixa d'água à direita",
+ "mt_sala_mapas": "sala de mapas: mapa-múndi enorme na parede com pinos, globo numa mesa à esquerda, estante à direita, rosa dos ventos no tapete; luz de lampião",
+ "mt_fronteira": "estrada no campo cortada por uma linha de fronteira pintada, placa azul de um país à esquerda e vermelha do outro à direita, campos de cores diferentes dos dois lados; dia claro",
+ "mt_vila": "rua de vila europeia de casas de tijolo com empena escalonada, cruzes brancas no calçamento marcando a fronteira; fim de tarde",
+ "mt_ilha": "mar aberto até o horizonte com uma ilhota de uma palmeira só à direita; dia de sol",
+ "mt_montanha": "passo de montanha com neve, picos ao fundo, marco de fronteira de pedra 'A|B' à esquerda; manhã fria",
+ "ptm_maquina": "laboratório da máquina do tempo: portal de anéis dourados com relógio no topo, engrenagens nas bordas, brilho verde; luz de dentro",
+ "ptm_armazem": "armazém de 1900 com prateleiras de madeira cheias de latas e sacos, placa GENERAL STORE, barril à direita; luz de lampião",
+ "ptm_lanchonete": "lanchonete dos anos 1950: letreiro DINER de néon, janela grande, balcão cromado com bancos vermelhos, piso xadrez",
+ "ptm_mercado": "corredor de supermercado de hoje: gôndolas coloridas fugindo para o fundo, placa SALE pendurada; luz branca de dia",
+ "ptm_cofre": "cofre de banco: porta redonda aberta à direita com barras de ouro dentro, parede de aço à esquerda; luz dourada",
+ "mb_quarto": "quarto à noite: janela com lua e cidade, cama à esquerda, abajur aceso à direita (é noite)",
+ "mb_auditorio": "auditório de faculdade: lousa com gráfico no fundo, fileiras de cadeiras roxas dos dois lados; luz baixa",
+ "mb_palco": "palco com cortinas vermelhas e um holofote que cai no centro do chão; plateia em silhueta embaixo (é noite)",
+ "mb_cerebro": "dentro do cérebro: dobras rosadas, neurônios acesos ligados por fios no céu, chão ondulado rosa",
+ "mb_rua": "rua da cidade à noite com néons rosa e ciano nas fachadas laterais e asfalto molhado (é noite)"
+}

@@ -19,7 +19,7 @@ import traceback
 from datetime import timedelta
 from pathlib import Path
 
-from . import analise, central, estado, juiz, medir, pauta, roteiro, skills
+from . import analise, central, estado, juiz, medir, orbita_fatos, pauta, roteiro, skills
 from .config import ErroFabrica, canais_ativos, canais_cadastrados, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
 from .serie import SemEpisodio
@@ -198,6 +198,12 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     log(f"[skills] roteiro: {', '.join(skills_roteiro.usadas) or 'nenhuma'} | julgamento: "
         f"{', '.join(skills_juiz.usadas) or 'nenhuma'}" + (f" | FALTANDO: {', '.join(faltando)}" if faltando else ""))
 
+    # motor 2.5D do canal (22/12): prancheta de planos no estilo Órbita em vez dos tipos de cena fixos do Short
+    motor_25d = bool((canal.get("motor_25d") or {}).get("ligado")) and not completa
+    prancheta, feedback_visual, dr25 = None, "", orbita_fatos.direcao(dia) if motor_25d else None
+    if motor_25d:
+        log(f"[2.5D] motor do canal ligado: cenários {', '.join(orbita_fatos.cenarios(canal))}")
+
     # ciclo fazer -> julgar -> identificar -> melhorar, até ITERACOES voltas
     feedback, origem = "", ""
     melhor = None      # (nota_juiz, dados) da melhor volta que passou em todas as regras de código
@@ -258,29 +264,47 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             elif nota < NOTA_MINIMA:
                 feedback = "nota de retenção baixa: " + "; ".join(motivos)
             else:
-                props = montar_props(canal, cenas, palavras, "narracao.wav", duracao)
-                renderizar(props, pasta / "narracao.wav", video, rascunho=rascunho)
+                pr25, cenas_vis = None, cenas
+                if motor_25d:  # motor 2.5D do canal (fabrica/orbita_fatos.py); se falhar, o visual antigo com o mesmo roteiro
+                    try:
+                        pr25 = orbita_fatos.montar(canal, rot.model_dump(), cenas, feedback_visual, prancheta, dr25)
+                        p25 = orbita_fatos.props(pr25, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
+                        log(f"[2.5D] prancheta: {orbita_fatos.ritmo(p25['planos'])}")
+                        renderizar(p25, pasta / "narracao.wav", video, rascunho=rascunho, composicao="Orbita")
+                        prancheta, cenas_vis = pr25, orbita_fatos.cenas_juiz(pr25, p25["planos"])
+                    except ErroFabrica as e:
+                        log(f"[2.5D] sem o motor nesta volta ({str(e)[:200]}); uso o visual antigo")
+                        pr25 = None
+                if pr25 is None:
+                    props = montar_props(canal, cenas, palavras, "narracao.wav", duracao)
+                    renderizar(props, pasta / "narracao.wav", video, rascunho=rascunho)
                 problemas = [] if rascunho else checar_video(video, duracao, canal["duracao_alvo"], minimo_do_canal(canal))
                 if problemas:
                     feedback = "vídeo reprovado na checagem: " + "; ".join(problemas)
                 elif rascunho:
-                    melhor = (None, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None))
+                    melhor = (None, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo="orbita-25d" if pr25 else "short"))
                     break
                 else:
                     try:
-                        ver, _ = juiz.julgar(canal, rot.model_dump(), cenas, video, duracao, contexto)
+                        ver, _ = juiz.julgar(canal, rot.model_dump(), cenas_vis, video, duracao,
+                                             contexto + ("\n" + orbita_fatos.CONTEXTO_JUIZ if pr25 else ""))
                     except ErroFabrica as e:
                         log(f"[volta {volta}] juiz indisponível ({e}); segue sem a nota dele")
                         if melhor is None:  # sem juiz não dá para comparar: fica a melhor já julgada, se houver
-                            melhor = (-1.0, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None))
+                            melhor = (-1.0, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo="orbita-25d" if pr25 else "short"))
                         historico.append({"volta": volta, "juiz": "indisponivel"})
                         break
                     log(f"[volta {volta}] juiz {ver.nota}/10" + (f" ({'; '.join(ver.problemas)})" if ver.problemas else ""))
                     historico.append({"volta": volta, "nota_juiz": ver.nota, "problemas": ver.problemas})
-                    dados = dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=ver.model_dump())
+                    dados = dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=ver.model_dump(),
+                                 metodo="orbita-25d" if pr25 else "short")
                     if melhor_que(ver.nota, ver.erro_de_fato, melhor):
                         melhor = (ver.nota, dados)
                         shutil.copy(video, pasta / "melhor.mp4")
+                        if pr25:
+                            (pasta / "prancheta.json").write_text(pr25.model_dump_json(indent=1, exclude_defaults=True), encoding="utf-8")
+                    if pr25:  # a próxima prancheta corrige o que o juiz viu no visual
+                        feedback_visual = f"o juiz deu {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
                     if ver.nota >= juiz.NOTA_APROVA and not ver.erro_de_fato:
                         break
                     fato = f"ERRO DE FATO: {ver.erro_de_fato_qual}. " if ver.erro_de_fato else ""
@@ -308,7 +332,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     meta = {**rot.model_dump(), "pauta": tema, "roteiro_por": origem, "nota_retencao": nota, "motivos": motivos,
             "duracao": duracao, "nota_juiz": nota_juiz, "juiz": d["juiz"], "voltas": historico,
             "brief_dados": contexto, "estrutura": estrutura, "braco": braco, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando, "avisos_leves": avisos_leves,
-            "emoji_animado": any(lottie_do_emoji(c.icone) for c in rot.cenas)}
+            "emoji_animado": any(lottie_do_emoji(c.icone) for c in rot.cenas), "metodo": d.get("metodo", "short")}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     # pedido dele (19/12): nota baixa, juiz fora do ar ou skill faltando não seguram o vídeo; segue o melhor
     # e fica registrado no meta.json. Só o canal com aprovacao_humana (casos reais) espera o ok.

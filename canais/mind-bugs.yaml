@@ -58,3 +58,14 @@ tiktok:
   handle: ""
   horario: "22:40"
   modo: inbox
+motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orbita_fatos.py, receita Órbita)
+  ligado: true
+  paleta: mind
+  numero: blocos
+  quem: "Nox, moço ansioso de coque e jaqueta rosa: é a cobaia dos próprios vieses, cai em cada armadilha da mente e depois descobre."
+  apresentador: {porte: adulto, jeito: nervoso, pele: "#9A6440", cabelo: coque, cor_cabelo: "#21142E", cor_cabeca: "#21142E", barba: nenhuma, roupa: colete, cor_roupa: "#FF4F8B", cor_detalhe: "#3A1E5E"}
+  cenarios: [mb_quarto, mb_auditorio, mb_palco, mb_cerebro, mb_rua]
+  direcao: >
+    A mente vira lugar: o erro acontece primeiro na vida (rua, quarto, palco) e a explicação dentro do cérebro
+    ('mb_cerebro', com 'cerebro' e 'lampada_ideia'). O Nox sente na pele (esconde_rosto, encolhe, mao_testa) e no fim
+    entende (pensa, aponta_voce). O experimento citado aparece com gente de verdade em 'extras', sem rosto famoso.

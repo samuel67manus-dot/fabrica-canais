@@ -9,6 +9,7 @@ import { Orbita, OrbitaProps } from "./orbita/Orbita";
 import exemploLenda from "./exemplo-lenda.json";
 import { Longo, LongoProps } from "./Longo";
 import exemploLongo from "./exemplo-longo.json";
+import { PintaCenario } from "./canais25d/PintaCenario";
 
 export const FPS = 30;
 export const Root: React.FC = () => (
@@ -57,6 +58,8 @@ export const Root: React.FC = () => (
     defaultProps={exemploLenda as unknown as Record<string, unknown>}
     calculateMetadata={({ props }) => ({ durationInFrames: Math.max(30, Math.ceil(((props as unknown as OrbitaProps).duracao || 1) * FPS)) })}
   />
+  {/* pintura dos cenários 2.5D dos canais de fatos (render/pintar_cenarios.mjs) */}
+  <Composition id="PintaCenario" component={PintaCenario as unknown as React.FC<Record<string, unknown>>} width={1296} height={2268} fps={FPS} durationInFrames={1} defaultProps={{ id: "ss_laboratorio" }} />
   {/* vídeo longo 16:9 e cortes 9:16 (longos/montar.sh, workflow longo.yml) */}
   <Composition id="Longo" component={Longo as unknown as React.FC<Record<string, unknown>>} width={1920} height={1080} fps={FPS}
     durationInFrames={Math.ceil((exemploLongo as unknown as LongoProps).duracao * FPS)} defaultProps={exemploLongo as unknown as Record<string, unknown>}

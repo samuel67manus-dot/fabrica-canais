@@ -297,6 +297,46 @@
 }
 ]
 },
+"mb_auditorio": {
+"h": 0.7,
+"lado": 0,
+"chao": "#231538",
+"longe": "#3A1E55",
+"luz": "#C9BDAD",
+"sombra": "#150C23"
+},
+"mb_cerebro": {
+"h": 0.66,
+"lado": 0,
+"chao": "#96426D",
+"longe": "#B5467F",
+"luz": "#ECC3C7",
+"sombra": "#371A32"
+},
+"mb_palco": {
+"h": 0.68,
+"lado": 0,
+"chao": "#28191F",
+"longe": "#5F343E",
+"luz": "#D2ACA2",
+"sombra": "#160E1B"
+},
+"mb_quarto": {
+"h": 0.72,
+"lado": 1,
+"chao": "#33214C",
+"longe": "#563265",
+"luz": "#E8D5CA",
+"sombra": "#191029"
+},
+"mb_rua": {
+"h": 0.66,
+"lado": 0,
+"chao": "#231935",
+"longe": "#2B1A44",
+"luz": "#C8B3B7",
+"sombra": "#150D22"
+},
 "morro": {
 "h": 0.62,
 "lado": 0,
@@ -304,6 +344,46 @@
 "longe": "#2F3155",
 "luz": "#C2B592",
 "sombra": "#1E1920"
+},
+"mt_fronteira": {
+"h": 0.62,
+"lado": 0,
+"chao": "#90985D",
+"longe": "#89AD9F",
+"luz": "#FAF4E7",
+"sombra": "#35342E"
+},
+"mt_ilha": {
+"h": 0.58,
+"lado": -1,
+"chao": "#287B9D",
+"longe": "#C5E4DE",
+"luz": "#F8F2E3",
+"sombra": "#162B41"
+},
+"mt_montanha": {
+"h": 0.62,
+"lado": 0,
+"chao": "#B3BEC9",
+"longe": "#93A5B7",
+"luz": "#F3EDE3",
+"sombra": "#403F4E"
+},
+"mt_sala_mapas": {
+"h": 0.72,
+"lado": 0,
+"chao": "#533421",
+"longe": "#1A4C45",
+"luz": "#FBECCF",
+"sombra": "#23161C"
+},
+"mt_vila": {
+"h": 0.66,
+"lado": 1,
+"chao": "#877362",
+"longe": "#B37958",
+"luz": "#FAE9CB",
+"sombra": "#33282F"
 },
 "navio": {
 "h": 0.58,
@@ -385,6 +465,46 @@
 "luz": "#D7CFBD",
 "sombra": "#35303C"
 },
+"ptm_armazem": {
+"h": 0.72,
+"lado": 0,
+"chao": "#543920",
+"longe": "#5C3D23",
+"luz": "#F7E5C5",
+"sombra": "#23171C"
+},
+"ptm_cofre": {
+"h": 0.7,
+"lado": 1,
+"chao": "#273128",
+"longe": "#303F2D",
+"luz": "#D5C9A6",
+"sombra": "#16151E"
+},
+"ptm_lanchonete": {
+"h": 0.7,
+"lado": 0,
+"chao": "#3F554B",
+"longe": "#907F76",
+"luz": "#F9F1E6",
+"sombra": "#1D1F28"
+},
+"ptm_maquina": {
+"h": 0.7,
+"lado": 0,
+"chao": "#1F3528",
+"longe": "#2B4E32",
+"luz": "#F9E4B5",
+"sombra": "#13161E"
+},
+"ptm_mercado": {
+"h": 0.66,
+"lado": 0,
+"chao": "#B8BEC1",
+"longe": "#D3D2CE",
+"luz": "#FEF6E8",
+"sombra": "#413F4C"
+},
 "quarto": {
 "h": 0.74,
 "lado": -1,
@@ -441,6 +561,46 @@
 "longe": "#734A42",
 "luz": "#E9CCAD",
 "sombra": "#29181C"
+},
+"ss_cidade": {
+"h": 0.7,
+"lado": -1,
+"chao": "#39405C",
+"longe": "#595166",
+"luz": "#DBC5A9",
+"sombra": "#1B192E"
+},
+"ss_espaco": {
+"h": 0.64,
+"lado": 0,
+"chao": "#565969",
+"longe": "#252A3A",
+"luz": "#C6C1BD",
+"sombra": "#242131"
+},
+"ss_estadio": {
+"h": 0.62,
+"lado": 0,
+"chao": "#2C6C3E",
+"longe": "#334353",
+"luz": "#E9E9DA",
+"sombra": "#172624"
+},
+"ss_laboratorio": {
+"h": 0.68,
+"lado": 0,
+"chao": "#264165",
+"longe": "#1A4886",
+"luz": "#F9EBCE",
+"sombra": "#161A30"
+},
+"ss_salar": {
+"h": 0.6,
+"lado": 0,
+"chao": "#7B6381",
+"longe": "#DBA37C",
+"luz": "#FBDDBA",
+"sombra": "#2F2438"
 },
 "templo_egito": {
 "h": 0.75,

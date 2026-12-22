@@ -58,3 +58,15 @@ tiktok:
   handle: ""              # conta do TikTok: passo dele
   horario: "17:50"
   modo: inbox
+motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orbita_fatos.py, receita Órbita)
+  ligado: true
+  paleta: scale
+  numero: contador
+  quem: "Dr. Zoom, cientista medroso e animado, de capacete amarelo e colete verde-água: ele mede tudo e se assusta com o tamanho das coisas."
+  apresentador: {porte: adulto, jeito: nervoso, pele: "#E8B48A", cabelo: capacete, cor_cabelo: "#3A2A1E", cor_cabeca: "#FFB400", barba: nenhuma, roupa: colete, cor_roupa: "#00C8B0", cor_detalhe: "#0A1F44"}
+  cenarios: [ss_laboratorio, ss_espaco, ss_salar, ss_estadio, ss_cidade]
+  direcao: >
+    Escala é o assunto: sempre ponha algo pequeno ao lado de algo enorme no mesmo plano (o Dr. Zoom minúsculo perto do
+    objeto gigante, o objeto minúsculo na mão dele). Use 'prof' para mostrar distância e 'cresce' para o número que
+    explode. O salar e o espaço servem para "longe" e "tamanho"; o laboratório para medir; o estádio para multidão e
+    campo; o telhado para cidade e altura. Ele reage com o corpo inteiro (susto, coca_cabeca, mao_testa) a cada virada.

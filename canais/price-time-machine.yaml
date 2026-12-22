@@ -58,3 +58,14 @@ tiktok:
   handle: ""
   horario: "13:00"
   modo: inbox
+motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orbita_fatos.py, receita Órbita)
+  ligado: true
+  paleta: price
+  numero: carimbo
+  quem: "Barão Tic, viajante do tempo de cartola e casaco verde: compra a mesma coisa em épocas diferentes e se espanta com o preço."
+  apresentador: {porte: adulto, jeito: sereno, pele: "#F0C8A0", cabelo: cartola, cor_cabelo: "#5A3A22", cor_cabeca: "#1F5135", barba: bigode, roupa: manto, cor_roupa: "#2E7A4E", cor_detalhe: "#F2C14E"}
+  cenarios: [ptm_maquina, ptm_armazem, ptm_lanchonete, ptm_mercado, ptm_cofre]
+  direcao: >
+    Cada época é um cenário: armazém (por volta de 1900), lanchonete (anos 50), mercado (hoje), máquina do tempo para
+    viajar entre eles (use 'fumaca' e câmera 'chicote' na viagem) e cofre para guardar ou perder dinheiro. O mesmo
+    objeto (carrinho, moedas, dinheiro) atravessa as épocas: é a piada que se repete. O preço dito vira número na tela.
