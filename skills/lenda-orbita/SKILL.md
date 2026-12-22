@@ -5,8 +5,8 @@ description: Dirige e anima lendas em 1ª pessoa no estilo aprovado do Saci v6 (
 
 # Lenda no estilo Órbita (Saci v6)
 
-O estilo em uma frase: **cada pedaço da fala vira uma piada visual literal, com o personagem travado numa pose forte que
-troca rápido e assenta com peso, sobre um cenário pintado, com luz dura e uma lua gigante.**
+O estilo em uma frase: **cada pedaço da fala vira uma piada visual literal, com o personagem numa pose forte que
+troca rápido e assenta com peso, dentro de um cenário pintado que tem perto, meio e longe, com luz dura.**
 
 Aprovado pelo dono em 22/12/2026 ("agora sim, muito bom"). Medidas do vídeo aprovado, que são a régua:
 
@@ -71,7 +71,7 @@ ele encolhe a figura, sobe o pé, tinge com o ar da distância e a esconde atrá
 
 ## Ninguém voa sem motivo
 
-- Pé no chão é o padrão: `dy: 0`. `dy` negativo só com algo embaixo (pedra, telhado, alguém caído) ou com `tam` menor, para ficar longe.
+- Pé no chão é o padrão: `dy: 0`. `dy` negativo só com algo embaixo (pedra, telhado, alguém caído) Longe é `prof`, nunca `dy`.
 - `salto` e `voa` sobem e descem sozinhos, em arco; use com 0,5 s livre depois. Não use `dy` para pular.
 - A fala diz "de manhã"? O cenário é de dia: `luz: dia` em fundo pintado de noite é reprovado.
 - Quem se desloca usa `anda_*`, `corre_*`, `entra_*` ou `sai_*`: as pernas acompanham o caminho. `flutua` e `jeito: fantasma` são só para quem
@@ -81,7 +81,9 @@ ele encolhe a figura, sobe o pé, tinge com o ar da distância e a esconde atrá
 
 - Chão do ator já vem certo por quadro. `x`: 540 centro; dupla em 320 e 770; gigante com outro em 280 e 820, em `corpo` (em `medio` o gigante tapa o outro). `dy` negativo só com apoio (veja acima).
 - **A legenda ocupa a faixa y 970 a 1090, no centro.** Não ponha ali objeto pequeno, mão que importa nem janela laranja.
-- Objeto pronto tem uns 300 px com `tam: 1`. Em destaque, sozinho: `tam` 2 a 3, em y 650. No chão: y 1600 em `corpo`, y 1780 em `geral` (ali o ator fica pequeno, embaixo da legenda, e sobra o alto da tela). Na mão: `mao_dir`/`mao_esq`.
+- Objeto pronto tem uns 300 px com `tam: 1`. Em destaque, sozinho: `tam` 2 a 3, em y 650. No chão: preencha `prof` e o motor acha o y (0 ao lado do herói). Na mão: `mao_dir`/`mao_esq`.
+- `gira` com `prof` faz o objeto virar de costas em pé, aos pulinhos (casa, estátua); sem `prof`, roda no ar como moeda.
+- Plano com `numero` fica em `parada` ou `aproxima`: o texto já ocupa a tela.
 - `coisas` com `mov: "voa_camera"` cresce até tomar a tela: ótimo para arremesso e para sair do plano.
 - `fumaca` (3 fios ondulados, cor livre) serve para cheiro, vapor e feitiço; em pé, `tam` 1.5 a 2.5. Não desenhe nuvem de cheiro.
 - `efeitos`: `poeira` na aterrissagem (y do chão, 1660), `impacto` (2 quadros em silhueta) no golpe mais forte do vídeo, só 1 ou
@@ -126,9 +128,10 @@ Para o objeto que só existe nesta lenda (casa com pés de galinha, cavalo, harp
 ```json
 [
 {"batida":1,"trecho_pt":"Eu tenho uma perna só","trecho_en":"I only have one leg","piada":"salta numa perna contra a lua e pousa todo orgulhoso","fundo":"morro","luz":"noite","quadro":"corpo","ceu":["estrelas","lua"],"moldura":true,"atores":[{"fig":"heroi","chaves":[{"q":0,"corpo":"cintura","rosto":"fala_malandro","vira":0.5,"olha_x":0.7},{"q":0.45,"corpo":"salto","rosto":"fala","vira":-0.3},{"q":0.62,"corpo":"agacha","rosto":"fala","vira":-0.3},{"q":0.8,"corpo":"cintura","rosto":"fala_malandro","vira":-0.45}]}],"efeitos":[{"tipo":"poeira","q":0.62}],"sons":[{"nome":"pop","q":0.45},{"nome":"passo","q":0.62}]},
-{"batida":1,"trecho_pt":"e mesmo assim ninguém","trecho_en":"and still nobody","piada":"ele foge pulando, o homem corre atrás com a rede","fundo":"vila","luz":"lampiao","quadro":"corpo","camera":"segue_dir","atores":[{"fig":"viajante","x":230,"tam":0.75,"dy":-180,"mov":"corre_dir","mao_dir":"peneira","chaves":[{"q":0,"corpo":"segura_dir","rosto":"grito","vira":0.6,"olha_x":0.8}]},{"fig":"heroi","x":760,"mov":"corre_dir","chaves":[{"q":0,"corpo":"vitoria","rosto":"maroto","vira":0.5,"olha_x":-0.9},{"q":0.5,"corpo":"vitoria","rosto":"gargalha","vira":0.5}]}],"efeitos":[{"tipo":"velocidade"}]},
+{"batida":1,"trecho_pt":"e mesmo assim ninguém","trecho_en":"and still nobody","piada":"ele foge pulando, o homem corre atrás com a rede","fundo":"vila","luz":"lampiao","quadro":"corpo","camera":"segue_dir","atores":[{"fig":"viajante","x":230,"prof":0.35,"mov":"corre_dir","mao_dir":"peneira","chaves":[{"q":0,"corpo":"segura_dir","rosto":"grito","vira":0.6,"olha_x":0.8}]},{"fig":"heroi","x":760,"mov":"corre_dir","chaves":[{"q":0,"corpo":"vitoria","rosto":"maroto","vira":0.5,"olha_x":-0.9},{"q":0.5,"corpo":"vitoria","rosto":"gargalha","vira":0.5}]}],"efeitos":[{"tipo":"velocidade"}]},
 {"batida":1,"trecho_pt":"me alcança.","trecho_en":"can catch me.","piada":"o homem de cara no chão, tonto; o Saci aponta e ri","fundo":"cerca","luz":"lampiao","quadro":"corpo","atores":[{"fig":"viajante","x":480,"dy":40,"caido":true,"costas":true,"chaves":[{"q":0,"corpo":"assusta","rosto":"medo"}]},{"fig":"heroi","x":720,"dy":-190,"tam":0.9,"chaves":[{"q":0,"corpo":"agacha","rosto":"susto","vira":-0.4,"olha_x":-0.7,"olha_y":0.8},{"q":0.4,"corpo":"aponta_esq","rosto":"gargalha","vira":-0.3}]}],"efeitos":[{"tipo":"poeira","y":1680},{"tipo":"tonto","x":860,"y":1560}],"sons":[{"nome":"passo","q":0}]},
-{"batida":7,"trecho_pt":"no redemoinho,","trecho_en":"over the whirlwind,","piada":"a peneira cai e esmaga o redemoinho","fundo":"rio","luz":"noite","quadro":"corpo","ceu":["lua_canto"],"coisas":[{"obj":"redemoinho","x":540,"y":1500,"tam":1.7,"ate":0.5},{"obj":"peneira","x":540,"y":1560,"tam":1.7,"mov":"cai","q":0.35}],"efeitos":[{"tipo":"impacto","q":0.5},{"tipo":"poeira","q":0.55}],"sons":[{"nome":"numero","q":0.5}]}
+{"batida":7,"trecho_pt":"no redemoinho,","trecho_en":"over the whirlwind,","piada":"a peneira cai e esmaga o redemoinho","fundo":"rio","luz":"noite","quadro":"corpo","ceu":["lua_canto"],"coisas":[{"obj":"redemoinho","x":540,"y":1500,"tam":1.7,"ate":0.5},{"obj":"peneira","x":540,"y":1560,"tam":1.7,"mov":"cai","q":0.35}],"efeitos":[{"tipo":"impacto","q":0.5},{"tipo":"poeira","q":0.55}],"sons":[{"nome":"numero","q":0.5}]},
+{"batida":4,"trecho_pt":"Um viajante chega","trecho_en":"A traveler shows up","piada":"ele sai de trás da casa, lá no fundo, e vem até a câmera sem ver que ela o espia","fundo":"clareira","luz":"noite","quadro":"corpo","camera":"parada","atores":[{"fig":"viajante","x":430,"mov":"vem","prof":0.7,"mao_dir":"tocha","chaves":[{"q":0,"corpo":"espreita","rosto":"medo","vira":0.3},{"q":0.6,"corpo":"segura_alto","rosto":"susto","vira":-0.2}]}],"coisas":[{"obj":"casa","x":760,"y":1500,"tam":5,"prof":0.6}]}
 ]
 ```
 
@@ -137,7 +140,8 @@ Para o objeto que só existe nesta lenda (casa com pés de galinha, cavalo, harp
 - Trechos de cada batida, juntos, iguais à fala (PT e EN)? Número só na batida que tem número?
 - Sem som, dá para entender a história só pelas piadas, na ordem?
 - Cada objeto citado na fala aparece no plano em que é dito?
-- A direção do dia foi cumprida? Alguém no ar sem apoio?
+- A direção do dia foi cumprida? Alguém ou algo no ar sem apoio?
+- Quais planos têm alguém longe? Algum "vem" ou "vai"? A ação usa o cenário?
 - Duas poses vizinhas iguais? Dois planos seguidos com o mesmo enquadramento? Troque.
 - Fim emenda no começo?
 
