@@ -4,7 +4,7 @@ import type { Plano } from "../LendaV6";
 import { Palco } from "../LendaV6";
 import { Amb, AmbCtx, Chapeu, Chave, ESCRITOR, Gorro, K, NOITE, Pc, SACI, VIAJANTE, PoseB } from "../kit/Boneco";
 import { poli, rnd, tubo } from "../kit/Toon2";
-import { Ator, Brilhos, Carta, Estrela, Estrelas, Galinha, Impacto, Lua, Mato, Peneira, Poeira, Raios, Redemoinho, Velocidade } from "./coisas";
+import { Ator, Brilhos, Carta, Estrela, Estrelas, Galinha, Impacto, Lua, Mato, Peneira, Poeira, Raios, Redemoinho, Tonto, Velocidade } from "./coisas";
 
 const LAMPIAO: Amb = { ...NOITE, rim: "#FFD08A", tinta: "#B0603A", forca: 0.12, sombra: "#2A1440" };
 const POR: Amb = { lado: 1, rim: "#FFE2A8", sombra: "#46205A", tinta: "#E87A4A", forca: 0.12 };
@@ -22,7 +22,7 @@ const treme = (t: number, a: number, dur = 0.25) => (t < 0 || t > dur ? 0 : Math
 export const PLANOS_SACI: Plano[] = [
   // 1 "Eu tenho uma perna só": herói contra a lua; em "perna" salta e mostra
   { em: 0, render: ({ t, ab, quando }) => { const p = quando(3); return (
-    <Palco img="clareira" t={t} foco={[540, 1200]} ceu={<g><Estrelas /><Lua y={800} r={450} /></g>} frente={<g><Mato x={-20} y={1960} e={1} /><Mato x={1110} y={1990} e={1.1} /></g>}>
+    <Palco img="morro" t={t} foco={[540, 1200]} ceu={<g><Estrelas /><Lua y={800} r={450} /></g>} frente={<g><Mato x={-20} y={1960} e={1} /><Mato x={1110} y={1990} e={1.1} /></g>}>
       <Ator fig={SACI} t={t} x={540} y={1590} e={1.22} ab={ab} sombra={[0.05, 0.5]} ch={[[0, { ...cintura, v: 0.5, mx: 0.7, pal: 0.42, pal2: 0.42, boca: "fala", cab: 4 }], [p, { v: -0.35, mx: 0.1, my: 0.5, boca: "fala", ...alerta, y: -120, ey: 1.05, ex: 0.97, p1y: -20, ex1: -150, ey1: 10, b1: 40, ex2: 60, ey2: 215, b2: -40, h2: "aponta", cab: -8 }], [p + 0.17, { v: -0.35, mx: 0.1, my: 0.6, boca: "fala", ey: 0.94, ex: 1.05, ag: 40, ex1: -150, ey1: 60, b1: 40, ex2: 30, ey2: 210, b2: -50, h2: "aponta", cab: -4 }], [p + 0.36, { ...cintura, v: -0.45, mx: -0.2, boca: "fala", pal: 0.3, pal2: 0.3, cab: -9, inc: -4 }]]} />
       <Poeira t={t - p - 0.17} x={540} y={1590} e={0.9} />
     </Palco>); } },
@@ -41,10 +41,11 @@ export const PLANOS_SACI: Plano[] = [
       <ellipse cx={520} cy={1748} rx={560} ry={34} fill="#1B1038" opacity={0.5} />
       <Poeira t={t} x={560} y={1740} e={1.5} n={11} />
       <Ator fig={SACI} t={t} x={650} y={1490} e={1.05} sombra={null} ch={[[0, { v: -0.4, mx: -0.7, my: 0.8, ...alerta, boca: "bico", ag: 20 }], [0.3, { ...gargalha, v: -0.3, ex1: 40, ey1: 130, b1: 90, ex2: 170, ey2: -20, b2: 40, h2: "aponta" }]]} />
+      <Tonto t={t} x={850} y={1600} />
     </Palco></Luz>) },
   // 4 "Eu sou o Saci-Pererê.": rosto enorme; no nome, pisca e toca o gorro
   { em: 11, render: ({ t, ab, quando }) => { const p = quando(14); return (
-    <Palco img="morro" t={t} foco={[540, 900]} z={1.7} dy={-260} blur={3} push={0.035} ceu={<Lua x={760} y={620} r={520} />}>
+    <Palco img="capim" t={t} foco={[540, 900]} z={1.7} dy={-260} blur={3} push={0.035} ceu={<Lua x={760} y={620} r={520} />}>
       <Ator fig={SACI} t={t} x={510} y={2340} e={2.7} ab={ab} sombra={null} ch={[[0, { v: 0.7, mx: 1, pal: 0.5, pal2: 0.5, boca: "fala", cab: 6 }], [p, { v: -0.3, mx: 0.1, pal: 0.15, pal2: 1, boca: "maroto", cab: -10, ex2: 96, ey2: -250, b2: 80, h2: "aponta", sob: 12 }]]} />
       {t > p + 0.1 && <Estrela x={700} y={770} r={90 * back(t - p - 0.1) * Math.max(0, 1 - (t - p - 0.1) * 1.6)} s={t} />}
     </Palco>); } },
@@ -91,7 +92,7 @@ export const PLANOS_SACI: Plano[] = [
     <Palco img="capim" t={t} foco={[540, 1300]} z={1.05} ceu={<Lua x={300} y={560} r={230} />}>
       {t < g ? <Ator fig={SACI} t={t} x={540} y={1600} e={1.25} ab={ab} ch={[[0, { ...cintura, v: 0.3, mx: 0, boca: "fala", pal: 0.3, pal2: 0.3 }], [a - 0.3, { v: 0.2, mx: 0, my: -0.8, ag: 95, ey: 0.82, ex: 1.12, boca: "maroto", ex1: -150, ey1: 130, ex2: 150, ey2: 130 }], [a, { ...vitoria, y: -330, ey: 1.2, ex: 0.88, v: 0.1, my: -1, ...alerta, boca: "riso", p1y: 40 }]]} />
         : (<g transform="translate(540 1640)"><g opacity={0.9}><Redemoinho s={s} atras h={860 * back(t - g)} /></g><Redemoinho s={s} h={860 * back(t - g)} /></g>)}
-      <Poeira t={t - a} x={540} y={1600} e={1.3} /><Poeira t={t - g} x={540} y={1640} e={1.8} n={12} />
+      <Poeira t={t - a} x={540} y={1600} e={0.8} /><Poeira t={t - g} x={540} y={1640} e={1.1} n={11} />
       {t > g && <Velocidade s={s} op={0.4} />}
     </Palco>); } },
   // 11 "redemoinhos de vento.": passa pelo terreiro de dia levando galinha e lençol
@@ -124,7 +125,7 @@ export const PLANOS_SACI: Plano[] = [
     </Palco>); } },
   // 14 "Ele jogou a peneira": arma e lança para a câmera
   { em: 46, render: ({ t, s, d }) => { const p = d * 0.45, u = Math.max(0, (t - p) / (d - p)); return (
-    <Luz a={POR}><Palco img="estrada" t={t} foco={[540, 1000]} z={1.15} push={0.05}>
+    <Luz a={NOITE}><Palco img="rio" ceu={<Lua x={330} y={640} r={215} />} t={t} foco={[540, 1000]} z={1.15} push={0.05}>
       <Ator fig={VIAJANTE} t={t} x={520} y={1660} e={1.15} sombra={[0.55, 0.3]} ch={[[0, { v: -0.6, inc: -20, mx: 0.8, raiva: 1, pal: 0.2, pal2: 0.2, boca: "seria", ex1: -190, ey1: -120, b1: -30, h1: "punho", ex2: 150, ey2: 40, p1x: -140, p2x: 90, p2y: -70 }], [p, { v: 0.4, inc: 24, mx: 0.6, raiva: 1, pal: 0, pal2: 0, boca: "grito", ex1: 200, ey1: 40, b1: 30, ex2: -120, ey2: 160, p1x: -150, p2x: 190, ey: 1.05 }]]} naMao1={t < p ? <Peneira r={130} /> : undefined} />
       {t >= p && <g transform={`translate(${620 - u * 80} ${1050 - Math.sin(u * 3) * 260 + u * 120}) scale(${0.6 + u * u * 5} ${(0.6 + u * u * 5) * (0.55 + 0.45 * Math.abs(Math.cos(t * 14)))}) rotate(${t * 500})`}><Peneira r={150} /></g>}
       {t >= p && <Velocidade s={s} n={12} op={0.45} />}
@@ -134,7 +135,7 @@ export const PLANOS_SACI: Plano[] = [
       <g transform={`translate(${540 + treme(t - p, 26)} 1660)`}><g opacity={0.95}><Redemoinho s={s} atras h={t < p ? 900 : 900 - 640 * Math.min(1, (t - p) * 9)} /></g><Redemoinho s={s} h={t < p ? 900 : 900 - 640 * Math.min(1, (t - p) * 9)} /></g>
       <g transform={`translate(540 ${t < p ? lerpc(-300, 640, t / p) : 1330 + treme(t - p, 24)}) scale(1.1 ${t < p ? 0.4 : 0.34})`}><Peneira r={360} /></g></g>); return t >= p && t < p + 0.07
       ? <Palco t={t}><Impacto>{cena}</Impacto></Palco>
-      : (<Palco img="rio" t={t} foco={[540, 1300]} ceu={<Lua x={330} y={700} r={215} />}>{cena}<Poeira t={t - p - 0.05} x={540} y={1660} e={1.6} n={11} /></Palco>); } },
+      : (<Palco img="rio" t={t} foco={[540, 1300]} ceu={<Lua x={330} y={700} r={215} />}>{cena}<Poeira t={t - p - 0.05} x={540} y={1660} e={1} n={11} /></Palco>); } },
   // 16 "e eu sumi.": levanta a peneira e não há nada
   { em: 52, render: ({ t, quando }) => { const p = quando(54) - 0.1; return (
     <Palco img="rio" t={t} foco={[540, 1300]} z={1.15} push={0.04} ceu={<Lua x={290} y={640} r={215} />}>
@@ -180,6 +181,7 @@ export const PLANOS_SACI: Plano[] = [
     <Palco img="morro" t={t} foco={[540, 1100]} z={1.05} ceu={<g><Estrelas /><Lua x={540} y={760} r={430} /></g>} push={0.03}>
       <ellipse cx={540} cy={1740} rx={560} ry={60} fill="#1B1038" opacity={0.6} />
       {([[210, 1700, 82, "#4F7A78"], [850, 1690, -78, "#8A4A4A"], [360, 1590, 96, "#6A5A9A"], [730, 1580, -98, "#7A6A3A"], [540, 1500, 88, "#4F7A78"]] as const).map(([x, y, r, c], i) => <g key={i} transform={`translate(${x + (r > 0 ? -250 : 250)} ${y}) rotate(${r})`}><Ator fig={{ ...VIAJANTE, corpo: c, cabelo: i % 2 ? "#8A5A2A" : "#3A241C" }} t={9} x={0} y={0} e={0.72} sombra={null} semChapeu={i % 2 === 0} ch={[[0, { v: i % 2 ? 0.4 : -0.4, pal: i % 3 ? 1 : 0.4, pal2: i % 3 ? 1 : 0.4, boca: "tremida", ex1: -160, ey1: -60, ex2: 150, ey2: -100 }]]} /></g>)}
+      <Tonto t={t} x={690} y={1440} e={0.8} /><Tonto t={t + 1} x={350} y={1620} e={0.8} />
       <Ator fig={SACI} t={t} x={540} y={1410} e={1.12} sombra={null} ch={[[0, { ...cintura, v: 0.5, mx: 0.8, pal: 0.45, pal2: 0.45, boca: "seria" }], [p * 0.5, { v: -0.5, mx: -0.2, pal: 0.3, pal2: 0.3, boca: "seria", ex2: 90, ey2: -110, b2: 60, h2: "aponta", ex1: -26, ey1: 176, b1: 78, h1: "punho", cab: -6 }], [p, { ...gargalha, ...vitoria, y: -60, ey: 1.06, v: 0.2 }], [p + 0.2, { ...gargalha, v: 0.2, ex1: 60, ey1: 120, b1: 90, ex2: -60, ey2: 120, b2: -90 }]]} />
     </Palco>); } },
   // 23 "Então, se um redemoinho passar": rua de hoje, ele vem vindo
@@ -189,12 +191,10 @@ export const PLANOS_SACI: Plano[] = [
         {t > d * 0.4 && [-1, 1].map((l) => <g key={l} transform={`translate(${l * 58 + Math.sin(Math.floor(s * 15) / 15 * 9) * 20} -640)`}><circle r={44} fill="#FFFDF6" stroke={K} strokeWidth={10} /><circle cy={6} r={19} fill={K} /><path d={`M${-l * -48} -52 L${-l * 48} -22`} stroke={K} strokeWidth={18} strokeLinecap="round" /></g>)}</g>
       {u > 0.6 && <Velocidade s={s} n={9} op={0.4} />}
     </Palco></Luz>); } },
-  // 24 "por você,": sai de dentro e aponta para quem assiste
+  // 24 "por você,": sai de dentro e estende a mão para quem assiste
   { em: 81, render: ({ t, ab }) => (
     <Luz a={POR}><Palco img="rua" t={t} foco={[540, 900]} z={1.4} blur={4} push={0.05}>
-      <Ator fig={SACI} t={t + 0.04} x={540} y={1990} e={2.05} ab={ab} sombra={null} semBraco2 ch={[[0, { y: 300, ey: 0.8 }], [0.05, { v: 0, mx: 0, my: 0, ...alerta, boca: "fala", inc: 5, ex1: -80, ey1: 150, b1: 60, cab: 5 }]]} />
-      {t > 0.04 && <g><Pc d={tubo([[694, 1100], [760, 1210], [800, 1310]], [96, 128, 170])} cor={SACI.pele} w={120} /><g transform={`translate(810 1320) scale(${back(t - 0.05) * 1.7})`}><circle r={92} fill="#7E4B34" stroke={K} strokeWidth={6} />
-        {[-60, -20, 20, 60].map((x) => <Pc key={x} d={tubo([[x, 20], [x * 1.02, 78]], [40, 38], 2)} cor={SACI.pele} w={34} rim={0} k={6} />)}<Pc d={tubo([[-74, 34], [-96, -40]], [40, 34], 2)} cor={SACI.pele} w={30} rim={0} k={6} /><Pc d={dedoFrente} cor={SACI.pele} w={80} k={6} /><ellipse cx={8} cy={-40} rx={22} ry={16} fill="#D9A078" opacity={0.7} /></g></g>}
+      <Ator fig={SACI} t={t + 0.04} x={540} y={1990} e={2.05} ab={ab} sombra={null} ch={[[0, { y: 300, ey: 0.8 }], [0.05, { v: 0, mx: 0, my: 0, ...alerta, boca: "fala", inc: 5, ex1: -26, ey1: 176, b1: 78, h1: "punho", ex2: 60, ey2: 150, b2: -40, cab: 5 }], [0.3, { v: 0, mx: 0, my: 0, ...alerta, boca: "fala", inc: -4, ex: 1.04, ey: 1.04, ex1: -26, ey1: 176, b1: 78, h1: "punho", ex2: 150, ey2: -70, b2: 46, h2: "aberta", cab: -6 }]]} />
     </Palco></Luz>) },
   // 25 "segura bem o chapéu...": já está com ele; o chapéu voa na câmera e fecha o ciclo
   { em: 83, render: ({ t, ab, d, quando }) => { const p = quando(86), z = d - 0.3, u = Math.max(0, (t - z) / 0.3); return (
@@ -206,7 +206,6 @@ export const PLANOS_SACI: Plano[] = [
 ];
 function lerpc(a: number, b: number, u: number) { const v = Math.max(0, Math.min(1, u)); return a + (b - a) * v * v; }
 // dedo apontado de frente (encurtado): ponta em primeiro plano
-const dedoFrente = "M-50 -10 A50 56 0 1 1 50 -10 A50 56 0 1 1 -50 -10 Z";
 
 
 export const SONS_SACI = (w: (n: number) => number): [number, string, number][] => [

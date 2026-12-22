@@ -47,7 +47,7 @@ export const Raios = ({ s, cor = "#FFD27A", n = 14, op = 0.5 }: { s: number; cor
 // nuvem de poeira que nasce de uma vez e some
 export const Poeira = ({ t, x, y, e = 1, cor = "#CDBCE6", n = 9 }: { t: number; x: number; y: number; e?: number; cor?: string; n?: number }) => {
   if (t < 0 || t > 0.3) return null; const u = 1 - Math.pow(1 - t / 0.6, 3);
-  const bolas = [...Array(n * 2)].map((_, j) => { const i = j % n, dentro = j < n ? 0.5 : 1, a = Math.PI * (1.02 + (0.96 * i) / (n - 1)), d = dentro * (70 + 150 * u * (0.6 + 0.6 * rnd(i))); return [Math.cos(a) * d * 1.35, Math.sin(a) * d * 0.55, (72 + 36 * rnd(i + 5)) * (1 - Math.pow(t / 0.4, 2.2)) + 2]; });
+  const bolas = [...Array(n * 2)].map((_, j) => { const i = j % n, dentro = j < n ? 0.5 : 1, a = Math.PI * (1.02 + (0.96 * i) / (n - 1)), d = dentro * (70 + 150 * u * (0.6 + 0.6 * rnd(i))); return [Math.cos(a) * d * 1.35, Math.sin(a) * d * 0.55, (40 + 80 * rnd(i + 5)) * (1 - Math.pow(t / 0.4, 2.2)) + 2]; });
   return <g transform={`translate(${x} ${y}) scale(${e})`}>{bolas.map(([a, b, r], i) => <circle key={i} cx={a} cy={b} r={r + 7} fill={K} />)}{bolas.map(([a, b, r], i) => <circle key={i} cx={a} cy={b} r={r} fill="#8F7FB8" />)}{bolas.map(([a, b, r], i) => <circle key={i} cx={a - r * 0.14} cy={b - r * 0.16} r={r * 0.82} fill={cor} />)}</g>;
 };
 export const Velocidade = ({ s, n = 16, cor = "#fff", op = 0.55 }: { s: number; n?: number; cor?: string; op?: number }) => { const q = Math.floor(s * 15); return <g opacity={op}>{[...Array(n)].map((_, i) => { const y = rnd(i + q * 3) * 1920, x = rnd(i * 7 + q) * 1080, l = 200 + rnd(i + q) * 500; return <line key={i} x1={x - l} x2={x + l} y1={y} y2={y} stroke={cor} strokeWidth={4 + rnd(i) * 10} strokeLinecap="round" />; })}</g>; };
@@ -62,3 +62,7 @@ export const Galinha = ({ susto = false }: { susto?: boolean }) => (<g>
 </g>);
 export const Mato = ({ x, y, e = 1, cor = "#170F33" }: { x: number; y: number; e?: number; cor?: string }) => <g transform={`translate(${x} ${y}) scale(${e})`}>{[-64, -40, -18, 4, 26, 48, 70].map((g, i) => <path key={g} d={`M-26 40 Q-30 -180 0 ${-380 - rnd(i) * 160} Q34 -170 26 40 Z`} transform={`rotate(${g})`} fill={cor} stroke="#2E2260" strokeWidth={5} />)}</g>;
 export const Impacto = ({ cor = "#FFD23A", children }: { cor?: string; children: React.ReactNode }) => (<g><rect x={-200} y={-200} width={1480} height={2320} fill="#120A22" /><g transform="translate(540 900)"><Raios s={0} cor={cor} n={22} op={1} /></g><AmbCtx.Provider value={{ lado: -1, rim: "#fff", sombra: K, tinta: K, forca: 0, sil: "#120A22" } as Amb}>{children}</AmbCtx.Provider></g>);
+// estrelas girando em volta da cabeça: quem caiu está tonto, não morto
+export const Tonto = ({ t, x, y, e = 1 }: { t: number; x: number; y: number; e?: number }) => (<g transform={`translate(${x} ${y}) scale(${e})`}>
+  {[0, 1, 2, 3].map((i) => { const a = t * 6 + (i * Math.PI) / 2; return <Estrela key={i} x={Math.cos(a) * 170} y={Math.sin(a) * 50} r={34 + 10 * Math.sin(a)} s={t * 3} cor="#FFD84A" />; })}
+</g>);
