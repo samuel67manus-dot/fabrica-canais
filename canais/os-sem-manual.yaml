@@ -1,0 +1,33 @@
+# Os Sem-Manual (dono, 22/12/2026: "jogue esse canal na fabrica"): minissérie original em ordem, elenco fixo.
+# Método serie (fabrica/serie.py): cada episódio é um arquivo em series/os-sem-manual/. Fila vazia = dia sem vídeo.
+# Regra: ninguém morre nem sangra; vence quem usa o próprio defeito.
+slug: os-sem-manual
+nome: Os Sem-Manual
+idioma: pt-BR
+metodo: serie
+visual: orbita-v6
+voz_edge: pt-BR-AntonioNeural   # a mesma dos episódios 1 e 2
+taxa_edge: "-4%"
+voz: pm_alex                    # Kokoro, só se o edge cair
+lang_code: p
+velocidade: 1.0
+handle: "@OsSemManual"
+duracao_alvo: [28, 45]
+duracao_minima: 20
+jitter_min: 10
+paleta: {fundo1: "#1B1038", fundo2: "#3A2A5A", acento: "#E8501A", acento2: "#8CFFE1", texto: "#FFFFFF"}
+rodape: "Minissérie original: personagens e história próprios. Narração com voz sintética. Animação feita por código."
+musica: {arquivo: Sneaky_Snitch.mp3, volume: 0.1, credito: "Música: \"Sneaky Snitch\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/"}
+estilo: >
+  Minissérie animada original de humor e ação: cada herói ganhou o poder de um botão do controle remoto do universo, e um
+  defeito junto. Luta com regra própria, sem sangue nem morte; a última frase muda o que se viu e puxa o próximo episódio.
+checar_fatos: false        # ficção
+aprovacao_humana: false
+publicar: false            # vira true com o sim do dono
+youtube:
+  channel_id: UCygJi0-xaoETaN-inQ1iv1Q
+  horario: "19:30"
+  categoria: "24"          # Entretenimento
+  idioma_audio: pt-BR
+  conteudo_sintetico: true
+tiktok: null               # conta ainda não criada

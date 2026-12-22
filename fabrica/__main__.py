@@ -22,6 +22,7 @@ from pathlib import Path
 from . import analise, central, estado, juiz, medir, pauta, roteiro, skills
 from .config import ErroFabrica, canais_ativos, canais_cadastrados, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
+from .serie import SemEpisodio
 from .render import capa, lottie_do_emoji, montar_props, renderizar
 from .voz import narrar
 
@@ -337,6 +338,10 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
 
 def produzir_dia(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None = None) -> dict:
     """A curta sempre; a completa do TikTok só quando a conta de lá tem 10 mil+ seguidores."""
+    if carregar_canal(slug).get("metodo") == "serie":  # Os Sem-Manual: fabrica/serie.py
+        from . import serie
+
+        return serie.produzir(slug, dia, rascunho=rascunho)
     if carregar_canal(slug).get("metodo") == "orbita-2d":  # Lenda Viva / Living Legend Tales: fabrica/lenda.py
         from . import lenda
 
@@ -529,6 +534,8 @@ def conferir(slug: str, dia, real: bool) -> str:
             publicar(slug, dia, "youtube", real)
             estado.atualizar(slug, dia.isoformat(), conferencia={"tentativas": tentativas, "motivo": motivo, "refeito": True})
             return f"refeito ({motivo})"
+        except SemEpisodio as e:
+            return str(e)
         except ErroFabrica as e:
             if "pauta repetida" in str(e) and tentativa == 0:
                 # o tema já saiu em outro dia: guarda o antigo e faz outro vídeo com outra pauta
@@ -603,6 +610,8 @@ def main(argv=None) -> int:
                     log(f"[ciclo] {slug} {dia}: pronto, esperando sua aprovação antes de agendar")
                     continue
                 publicar(slug, dia, args.plataforma, args.real)
+        except SemEpisodio as e:
+            log(f"[aviso] {e}")  # minissérie sem episódio na fila: dia sem post, não é falha
         except ErroFabrica as e:
             if args.cmd == "publicar" and args.plataforma == "tiktok" and "não está pronto" in str(e):
                 log(f"[tiktok] {slug} {dia}: sem vídeo pronto do dia")  # dia sem Short não é falha do TikTok
