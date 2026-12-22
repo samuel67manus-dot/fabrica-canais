@@ -461,7 +461,8 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
     v6, pr, arq_pr, inicio = canal.get("visual") == "orbita-v6", None, pasta / "prancheta.json", time.time()
     if v6:
         contexto += (" Visual: um plano por pedaço de fala (1 a 2 s), pose parada que troca num estalo, legenda de 1 ou 2 "
-                     "palavras no centro. Isso é o estilo aprovado, não defeito: cobre se cada plano MOSTRA o que a fala diz.")
+                     "palavras no centro. Isso é o estilo aprovado, não defeito: cobre se cada plano MOSTRA o que a fala diz. "
+                     "Não peça texto fixo de gancho, emoji nem cartela: a legenda e o número são o único texto deste estilo.")
     melhor, historico, feedback, rot = None, [], "", None
     for volta in range(1, (1 if fixo else ITERACOES) + 1):
         if fixo:

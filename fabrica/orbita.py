@@ -33,7 +33,7 @@ Rosto = Literal["fala", "fala_malandro", "fala_bravo", "riso", "gargalha", "maro
 OBJETOS = ("redemoinho", "peneira", "carta", "galinha", "gorro", "chapeu", "estrela", "tonto", "fogueira", "chama", "tocha",
            "espada", "lanca", "escudo", "martelo", "machado", "bastao", "arco", "flecha", "coroa", "bau", "pote_ouro",
            "moeda", "lampada", "barco", "pergaminho", "livro", "pedra", "arvore", "casa", "peixe", "cobra", "passaro",
-           "sol", "nuvem", "fruta", "planta", "corda", "gema", "osso", "cajado", "tridente", "mao_gigante")
+           "sol", "nuvem", "fruta", "planta", "corda", "gema", "osso", "cajado", "tridente", "fumaca", "mao_gigante")
 COR = r"^#[0-9A-Fa-f]{6}$"
 Fundo = Literal[tuple(sorted(FUNDOS))]  # type: ignore[valid-type]
 
@@ -47,13 +47,15 @@ class Figura(BaseModel):
     cor_cabelo: str = Field(pattern=COR)
     cor_cabeca: str = Field(pattern=COR, description="Cor do que vai na cabeça (coroa, capacete, chapéu, chifres...).")
     barba: Literal["nenhuma", "bigode", "cheia", "longa"] = "nenhuma"
-    roupa: Literal["colete", "tunica", "quimono", "manto", "vestido", "armadura", "folhas", "cauda"]
+    roupa: Literal["colete", "tunica", "quimono", "manto", "vestido", "armadura", "folhas", "cauda", "pelo"]
     cor_roupa: str = Field(pattern=COR)
     cor_detalhe: str = Field(pattern=COR, description="Cinto, gola, calça ou nadadeira.")
     capa: str | None = Field(None, pattern=COR)
     ciclope: bool = False
     orelhas_pontudas: bool = False
     uma_perna: bool = False
+    garras: bool = False
+    boca_na_barriga: bool = False
 
 
 class Peca(BaseModel):

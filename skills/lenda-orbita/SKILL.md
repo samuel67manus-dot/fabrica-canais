@@ -35,7 +35,8 @@ Aprovado pelo dono em 22/12/2026 ("agora sim, muito bom"). Medidas do vídeo apr
    Mude de lugar quando a história muda. 6 a 10 cenários no vídeo, todos do lugar da lenda. Saci não anda entre pinheiros.
 7. **Luz muda com o lugar:** noite roxa é a base; `lampiao` dentro de casa; `por_do_sol` e `dia` para quebrar a noite
    (2 a 4 planos claros no vídeo); `agua` no fundo do mar.
-8. **O plano 1 é o herói inteiro ou em close na frente da lua gigante** (`ceu: ["estrelas","lua"]`), já fazendo a coisa
+8. **O quadro 0 é a vitrine:** a pose de `q: 0` do plano 1 já é a mais estranha e aberta do herói (nada de mão na cintura
+   com cara calma), com o objeto do gancho grande e já na tela (`mov: "fica"`). **O plano 1 é o herói inteiro ou em close na frente da lua gigante** (`ceu: ["estrelas","lua"]`), já fazendo a coisa
    estranha. O último volta ao mesmo cenário e à mesma lua, e a última pose lembra a primeira: o vídeo emenda.
 9. **Número dito vira número na tela,** num plano só dele, com o rótulo curto. Sem rosto atrás (o texto cobre a parte de cima).
 10. **Ninguém morre nem sangra.** Quem cai fica `caido` com efeito `tonto` (estrelas girando). Perseguidor desiste, foge ou é
@@ -47,6 +48,7 @@ Aprovado pelo dono em 22/12/2026 ("agora sim, muito bom"). Medidas do vídeo apr
 - **A legenda ocupa a faixa y 970 a 1090, no centro.** Não ponha ali objeto pequeno, mão que importa nem janela laranja.
 - Objeto pronto tem uns 300 px com `tam: 1`. Em destaque, sozinho: `tam` 2 a 3, em y 650. No chão: y 1600 em `corpo`, y 1780 em `geral` (ali o ator fica pequeno, embaixo da legenda, e sobra o alto da tela). Na mão: `mao_dir`/`mao_esq`.
 - `coisas` com `mov: "voa_camera"` cresce até tomar a tela: ótimo para arremesso e para sair do plano.
+- `fumaca` (3 fios ondulados, cor livre) serve para cheiro, vapor e feitiço; em pé, `tam` 1.5 a 2.5. Não desenhe nuvem de cheiro.
 - `efeitos`: `poeira` na aterrissagem (y do chão, 1660), `impacto` (2 quadros em silhueta) no golpe mais forte do vídeo, só 1 ou
   2 vezes; `exclama` ao lado da cabeça na ideia ou no susto (y 480); `respingo` na água.
 - `quadro: medio/close` desfoca o fundo sozinho e mostra só da cintura para cima: não ponha ação de pé ali.
@@ -64,6 +66,9 @@ Aprovado pelo dono em 22/12/2026 ("agora sim, muito bom"). Medidas do vídeo apr
 - `heroi` com o visual da cultura de origem, reconhecível só pela silhueta (coisa na cabeça, roupa, porte). Cor da roupa
   contrasta com o roxo da noite e **com a pele**: vermelho, laranja, amarelo, verde-água, branco. Nada de roxo escuro no
   herói, nada de roupa verde em pele verde.
+- **Monstro tem corpo de monstro:** `roupa: "pelo"` (peludo: `cor_roupa` é o pelo, `pele` é o rosto, `cor_detalhe` a barriga),
+  `garras`, `boca_na_barriga`, `ciclope`, `orelhas_pontudas`, `chifres`. Túnica em monstro vira gente fantasiada.
+- Chapéu `palha` é o cônico da Ásia; no Brasil e nas Américas use `chapeu`. Cenário também é do lugar.
 - Pele respeitosa e plausível para o povo da lenda. Sem caricatura.
 - 1 a 3 figuras além dele, cada uma com cor e cabeça bem diferentes. A mesma figura mantém o visual no vídeo inteiro.
 

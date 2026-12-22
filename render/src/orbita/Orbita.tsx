@@ -13,7 +13,7 @@ import { Desenho, Livre, OBJETOS } from "./objetos";
 
 for (const peso of [800, 900] as const) loadFont({ family: "Poppins", url: staticFile(`fontes/poppins-${peso}.woff2`), weight: String(peso) });
 
-type Figura = { id: string; porte: "crianca" | "adulto" | "gigante"; pele: string; cabelo: FigLivre["cabelo"]; cor_cabelo: string; cor_cabeca: string; barba: FigLivre["barba"]; roupa: FigLivre["roupa"]; cor_roupa: string; cor_detalhe: string; capa?: string | null; ciclope?: boolean; orelhas_pontudas?: boolean; uma_perna?: boolean };
+type Figura = { id: string; porte: "crianca" | "adulto" | "gigante"; pele: string; cabelo: FigLivre["cabelo"]; cor_cabelo: string; cor_cabeca: string; barba: FigLivre["barba"]; roupa: FigLivre["roupa"]; cor_roupa: string; cor_detalhe: string; capa?: string | null; ciclope?: boolean; orelhas_pontudas?: boolean; uma_perna?: boolean; garras?: boolean; boca_na_barriga?: boolean };
 type ChaveO = { q: number; corpo: string; rosto: string; vira: number; olha_x: number; olha_y: number };
 type AtorO = { fig: string; x: number; dy: number; tam: number; mov: string; caido: boolean; costas: boolean; mao_esq?: string | null; mao_dir?: string | null; sem_cabeca?: boolean; chaves: ChaveO[] };
 type CoisaO = { obj: string; x: number; y: number; tam: number; gira: number; q: number; ate: number; mov: string; atras: boolean; cor?: string | null };
@@ -31,8 +31,8 @@ export const LUZES: Record<string, Amb> = {
 const back = (t: number) => { const f = Math.floor(t * 30 + 0.01); return f < 0 ? 0 : [0.55, 0.95, 1.14, 1.06][f] ?? 1; };
 const treme = (t: number, a: number, dur = 0.25) => (t < 0 || t > dur ? 0 : Math.sin(Math.floor(t * 30) * 2.4) * a * (1 - t / dur));
 const PORTE = { crianca: { perna: 220, tr: 200, lt: 86, bw: 44 }, adulto: { perna: 325, tr: 290, lt: 116, bw: 54 }, gigante: { perna: 400, tr: 400, lt: 190, bw: 88 } } as const;
-export const figura = (f: Figura): Fig => ({ tipo: "livre", pele: f.pele, cabelo: f.cor_cabelo, corpo: f.cor_roupa, camisa: "#EADFC6", calca: ["folhas", "cauda"].includes(f.roupa) ? f.pele : f.roupa === "armadura" ? "#4A4458" : f.roupa === "tunica" ? f.pele : f.cor_detalhe, pe: ["folhas"].includes(f.roupa) ? f.pele : "#4A2E22", chapeu: f.cor_cabeca, ...PORTE[f.porte],
-  l: { cabelo: f.cabelo, roupa: f.roupa, barba: f.barba, cor2: f.cor_detalhe, capa: f.capa, ciclope: f.ciclope, orelhas: f.orelhas_pontudas, umaPerna: f.uma_perna } });
+export const figura = (f: Figura): Fig => ({ tipo: "livre", pele: f.pele, cabelo: f.cor_cabelo, corpo: f.cor_roupa, camisa: "#EADFC6", calca: ["folhas", "cauda"].includes(f.roupa) ? f.pele : f.roupa === "armadura" ? "#4A4458" : f.roupa === "tunica" ? f.pele : f.roupa === "pelo" ? f.cor_roupa : f.cor_detalhe, pe: f.roupa === "folhas" ? f.pele : f.roupa === "pelo" ? f.cor_roupa : "#4A2E22", chapeu: f.cor_cabeca, ...PORTE[f.porte],
+  l: { cabelo: f.cabelo, roupa: f.roupa, barba: f.barba, cor2: f.cor_detalhe, capa: f.capa, ciclope: f.ciclope, orelhas: f.orelhas_pontudas, umaPerna: f.uma_perna, garras: f.garras, bocaBarriga: f.boca_na_barriga } });
 const rostoAlt = (f: Fig) => f.perna + f.tr + 148; // do chão ao centro do rosto
 const ESC = { geral: 0.74, corpo: 1.14, medio: 1.62, close: 2.25 }, BORRA = { geral: 0, corpo: 0, medio: 1.6, close: 3 }, ZOOM = { geral: 1, corpo: 1.05, medio: 1.28, close: 1.55 };
 // ponto da mão em objetos compridos; o resto vai reduzido

@@ -74,17 +74,18 @@ export const VIAJANTE: Fig = { tipo: "viajante", pele: "#D39A6A", cabelo: "#3A24
 export const ESCRITOR: Fig = { ...VIAJANTE, tipo: "escritor", pele: "#DDAA80", corpo: "#4A4458", camisa: "#F2EBDD", cabelo: "#1C141C" };
 
 export type CabeloL = "curto" | "longo" | "coque" | "careca" | "fogo" | "coroa" | "capacete" | "chifres" | "gorro" | "chapeu" | "turbante" | "palha" | "lenco" | "cartola" | "prato";
-export type RoupaL = "colete" | "tunica" | "quimono" | "manto" | "vestido" | "armadura" | "folhas" | "cauda";
-export type Livre = { cabelo: CabeloL; roupa: RoupaL; barba: "nenhuma" | "bigode" | "cheia" | "longa"; cor2: string; capa?: string | null; ciclope?: boolean; orelhas?: boolean; umaPerna?: boolean };
+export type RoupaL = "colete" | "tunica" | "quimono" | "manto" | "vestido" | "armadura" | "folhas" | "cauda" | "pelo";
+export type Livre = { cabelo: CabeloL; roupa: RoupaL; barba: "nenhuma" | "bigode" | "cheia" | "longa"; cor2: string; capa?: string | null; ciclope?: boolean; orelhas?: boolean; umaPerna?: boolean; garras?: boolean; bocaBarriga?: boolean };
 
 const curva = (a: P, m: P, b: P): P[] => { const c: P = [2 * m[0] - (a[0] + b[0]) / 2, 2 * m[1] - (a[1] + b[1]) / 2];
   return [...Array(7)].map((_, i) => { const u = i / 6, v = 1 - u; return [v * v * a[0] + 2 * u * v * c[0] + u * u * b[0], v * v * a[1] + 2 * u * v * c[1] + u * u * b[1]] as P; }); };
-const MaoD = ({ de, em, t, cor, h, lado }: { de: P; em: P; t: Mao; cor: string; h: number; lado: 1 | -1 }) => {
+const MaoD = ({ de, em, t, cor, h, lado, garras }: { de: P; em: P; t: Mao; cor: string; h: number; lado: 1 | -1; garras?: boolean }) => {
   const a = (Math.atan2(em[1] - de[1], em[0] - de[0]) * 180) / Math.PI;
   const dedo = (g: number, l: number, w = 0.66) => { const r = (g * Math.PI) / 180; return tubo([[Math.cos(r) * h * 0.4, Math.sin(r) * h * 0.4], [Math.cos(r) * h * l, Math.sin(r) * h * l]], [h * w, h * w * 0.86], 3); };
   return (<g transform={`translate(${em[0]} ${em[1]}) rotate(${a}) scale(1 ${lado})`}>
     {t === "aberta" && [-40, -8, 24].map((g) => <Pc key={g} d={dedo(g, 2)} cor={cor} w={12} rim={0} k={6} />)}
     {t === "aberta" && <Pc d={dedo(82, 1.6)} cor={cor} w={12} rim={0} k={6} />}
+    {garras && t !== "punho" && (t === "aberta" ? [-40, -8, 24] : [-6]).map((g) => <g key={`g${g}`} transform={`rotate(${g}) translate(${h * (t === "aberta" ? 1.9 : 2.5)} 0)`}><Pc d={poli([[-4, -h * 0.34], [h * 1.05, 0], [-4, h * 0.34]])} cor="#F3E7CF" w={12} rim={0} k={6} /></g>)}
     {t === "aponta" && <Pc d={dedo(-6, 2.6, 0.7)} cor={cor} w={12} rim={0} k={6} />}
     <Pc d={elipse([h * 0.35, 0], h * 0.98, h * 0.86)} cor={cor} w={h} rim={5} k={7} />
     {t !== "aberta" && <Traco d={`M${h * 0.9} ${-h * 0.35} q${h * 0.3} ${h * 0.16} 0 ${h * 0.34} M${h * 0.95} ${h * 0.1} q${h * 0.26} ${h * 0.16} 0 ${h * 0.32}`} w={5} />}
@@ -154,9 +155,16 @@ const VesteL = ({ L, fig, lat, ag, v, costas }: { L: Livre; fig: Fig; lat: numbe
     case "armadura": return (<g>{[-0.72, -0.24, 0.24, 0.72].map((g) => <Pc key={g} d={poli([[g * lt - lt * 0.27, -34], [g * lt + lt * 0.27, -34], [g * lt * 1.16 + lt * 0.26, 86], [g * lt * 1.16 - lt * 0.26, 86]])} cor={L.cor2} w={50} rim={5} k={6} />)}{cinto}
       {!costas && <Traco d={`M${lat} ${-tr + 20} V-66 M${lat - lt * 0.6} ${-tr + 74} q${lt * 0.3} 40 ${lt * 0.6} 6 q${lt * 0.3} 34 ${lt * 0.6} -6`} w={6} op={0.5} />}
       {[-1, 1].map((l) => <Pc key={l} d={elipse([l * lt * 0.9, -tr + 20], lt * 0.38, lt * 0.32)} cor={L.cor2} w={70} rim={8} />)}</g>);
+    case "pelo": { const n = 11, franja = (y: number, larg: number, alt: number, cor: string) => <Pc d={poli([[-larg, y], [larg, y], ...[...Array(n * 2 + 1)].map((_, i): P => [larg * 1.08 - (i / (n * 2)) * larg * 2.16, y + (i % 2 ? alt : alt * 0.45)])])} cor={cor} w={larg * 2} rim={8} />;
+      return (<g>{franja(-60, lt * 1.02, perna * 0.42, fig.corpo)}{franja(-tr * 0.62, lt * 1.06, 74, fig.corpo)}{franja(-tr + 6, lt * 1.0, 62, fig.corpo)}
+        {[-1, 1].map((l) => <Pc key={l} d={poli([[l * lt * 0.5, -tr - 14], [l * lt * 1.3, -tr - 4], [l * lt * 1.12, -tr + 34], [l * lt * 1.34, -tr + 66], [l * lt * 0.9, -tr + 60]])} cor={fig.corpo} w={70} rim={8} />)}
+        {!costas && !L.bocaBarriga && <Pc d={suave([[lat - lt * 0.5, -tr * 0.62], [lat, -tr * 0.74], [lat + lt * 0.5, -tr * 0.62], [lat + lt * 0.52, -20], [lat, 24], [lat - lt * 0.52, -20]])} cor={L.cor2} w={lt} rim={0} />}</g>); }
     default: return null;
   }
 };
+const BocaBarriga = ({ fig, lat, ab }: { fig: Fig; lat: number; ab: number }) => { const w = fig.lt * 0.66, y = -fig.tr * 0.3, h = 34 + 44 * ab; return (<g transform={`translate(${lat} ${y})`}>
+  <path d={`M${-w} -14 Q0 ${-h * 0.7} ${w} -14 Q${w * 0.8} ${h} 0 ${h * 1.15} Q${-w * 0.8} ${h} ${-w} -14 Z`} fill="#3A0D16" stroke={K} strokeWidth={9} strokeLinejoin="round" />
+  {[-0.6, -0.2, 0.2, 0.6].map((u) => <path key={u} d={`M${u * w - 15} ${-h * 0.36} h30 l-15 30 Z M${u * w - 14} ${h * 0.86 - Math.abs(u) * 22} h28 l-14 -28 Z`} fill="#FFFDF6" stroke={K} strokeWidth={5} strokeLinejoin="round" />)}</g>); };
 const ToucaL = ({ L, fig, sw }: { L: Livre; fig: Fig; sw: number }) => {
   const c = fig.cabelo, h = fig.chapeu;
   switch (L.cabelo) {
@@ -192,9 +200,9 @@ export const Boneco = ({ fig, p, ab = 0, dt = 9, costas = false, semChapeu = fal
     return (<g>
       {na && <g transform={`translate(${m[0]} ${m[1]})`}>{na}</g>}
       <Pc d={tubo(curva(o, meio, m), [1.06, 1.04, 1.02, 1, 0.96, 0.9, 0.82].map((x) => x * bw), 3)} cor={manga} w={bw} rim={9} />
-      {!nu && L?.roupa !== "tunica" && <Pc d={tubo([pu(0.86), pu(1)], [bw * 0.98, bw * 0.98], 2)} cor={L ? L.cor2 : fig.camisa} w={bw} rim={0} k={6} />}
+      {!nu && L?.roupa !== "tunica" && L?.roupa !== "pelo" && <Pc d={tubo([pu(0.86), pu(1)], [bw * 0.98, bw * 0.98], 2)} cor={L ? L.cor2 : fig.camisa} w={bw} rim={0} k={6} />}
       {L?.roupa === "tunica" && <Pc d={tubo(curva(o, meio, m).slice(0, 4), [1.18, 1.2, 1.24, 1.3].map((x) => x * bw), 3)} cor={fig.corpo} w={bw} rim={9} />}
-      <MaoD de={meio} em={m} lado={lado} t={lado < 0 ? p.h1 : p.h2} cor={fig.pele} h={bw * 0.66} />
+      <MaoD de={meio} em={m} lado={lado} t={lado < 0 ? p.h1 : p.h2} cor={L?.roupa === "pelo" ? fig.corpo : fig.pele} h={bw * 0.66} garras={L?.garras} />
     </g>);
   };
   const alto1 = p.ey1 < 40, alto2 = p.ey2 < 40, vx = p.v * 40;
@@ -213,6 +221,7 @@ export const Boneco = ({ fig, p, ab = 0, dt = 9, costas = false, semChapeu = fal
       {saci && <Pc d={suave([[-lt * 0.98, -44], [lt * 0.98, -44], [lt * 0.96, 40], [62, 92], [58, 150], [-58, 150], [-62, 92], [-lt * 0.96, 40]])} cor={fig.calca} w={lt * 2} />}
       <Pc d={tronco} cor={nu ? fig.pele : L && L.roupa !== "colete" ? fig.corpo : fig.camisa} w={lt * 2} />
       {L && <VesteL L={L} fig={fig} lat={lat} ag={p.ag} v={p.v} costas={costas} />}
+      {L?.bocaBarriga && !costas && !sil && <BocaBarriga fig={fig} lat={lat} ab={ab} />}
       {!costas && saci && <Traco d={`M${lat - 6} -58 q8 8 14 0 M${lat - 46} ${-tr + 84} q22 14 40 2 M${lat + 12} ${-tr + 86} q20 12 38 -2`} w={5} op={0.55} />}
       {/* colete ou paletó aberto: duas abas que acompanham o giro */}
       {L && L.roupa !== "colete" ? null : costas ? <Pc d={tronco} cor={fig.corpo} w={lt * 2} /> : (<g>
