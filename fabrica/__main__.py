@@ -607,6 +607,11 @@ def main(argv=None) -> int:
             if args.cmd == "publicar" and args.plataforma == "tiktok" and "não está pronto" in str(e):
                 log(f"[tiktok] {slug} {dia}: sem vídeo pronto do dia")  # dia sem Short não é falha do TikTok
                 continue
+            if args.plataforma == "tiktok" and "scope_not_authorized" in str(e):
+                # bloqueio conhecido: o app do TikTok ainda não tem a permissão de envio; registra e não marca falha
+                log(f"[tiktok] {slug} {dia}: bloqueado, falta a permissão de envio de vídeos no app do TikTok")
+                estado.atualizar(slug, dia.isoformat(), tiktok_bloqueado="scope_not_authorized")
+                continue
             falhas += 1
             log(f"[ERRO] {slug} {dia}: {e}")
         except Exception:  # erro inesperado: mostra o rastro, segue para o próximo canal

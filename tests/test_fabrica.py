@@ -1101,3 +1101,22 @@ def test_gancho_com_frase_cortada(canal, rot):
     r = rot.model_copy(deep=True)
     r.cenas[0].fala = "If you strike a match on the wall,"
     assert any("frase cortada" in e for e in roteiro.validar_roteiro(r, canal))
+
+
+def test_tiktok_sem_permissao_registra_e_nao_falha(monkeypatch):
+    from fabrica import __main__ as m
+
+    def sem_escopo(*a, **k):
+        raise config.ErroFabrica("TikTok /post/publish/inbox/video/init/ HTTP 401 scope_not_authorized")
+    visto = []
+    monkeypatch.setattr(m, "publicar", sem_escopo)
+    monkeypatch.setattr(m.estado, "atualizar", lambda s, d, **c: visto.append(c) or c)
+    assert m.main(["publicar", "--canal", "tiny-big-facts", "--data", "hoje", "--plataforma", "tiktok", "--real"]) == 0
+    assert visto == [{"tiktok_bloqueado": "scope_not_authorized"}]
+
+
+def test_cron_fora_da_hora_cheia():
+    import yaml
+    wf = yaml.safe_load((Path(__file__).parent.parent / ".github/workflows/fabrica.yml").read_text())
+    crons = [c["cron"] for c in wf[True]["schedule"]]
+    assert crons and all(c.split()[0] not in ("0", "30", "45", "15") for c in crons)
