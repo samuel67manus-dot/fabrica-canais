@@ -234,7 +234,7 @@ export const Boneco = ({ fig, p, ab = 0, dt = 9, costas = false, semChapeu = fal
           </g>)}
           {L && (L.barba === "cheia" || L.barba === "longa") && <Pc d={suave([[-122, -10], [-96, 44], [vx * 0.5 - 40, 40], [vx * 0.5 + 40, 40], [96, 44], [122, -10], [112, 90], [L.barba === "longa" ? 74 : 70, L.barba === "longa" ? 230 : 150], [0, L.barba === "longa" ? 330 : 178], [L.barba === "longa" ? -74 : -70, L.barba === "longa" ? 230 : 150], [-112, 90]])} cor={fig.cabelo} w={220} />}
           {(fig.tipo === "escritor" || (L && ["curto", "coque", "coroa", "chifres", "longo"].includes(L.cabelo))) && <Pc d={suave([[-124, -40], [-120, -110], [-40, -150], [60, -148], [122, -104], [124, -40], [96, -82], [20, -104], [-60, -92]])} cor={fig.cabelo} w={200} />}
-          <ellipse cx={vx - 74} cy={44} rx={26} ry={15} fill="#E8604A" opacity={0.28} /><ellipse cx={vx + 74} cy={44} rx={26} ry={15} fill="#E8604A" opacity={0.28} />
+          {!(L && (L.barba === "cheia" || L.barba === "longa")) && <g><ellipse cx={vx - 74} cy={44} rx={26} ry={15} fill="#E8604A" opacity={0.28} /><ellipse cx={vx + 74} cy={44} rx={26} ry={15} fill="#E8604A" opacity={0.28} /></g>}
           {L?.ciclope ? <g><Olho x={vx} y={-22} r={58} p={p} pal={Math.min(p.pal, p.pal2 < 0.95 ? p.pal2 : p.pal)} lado={1} pele={fig.pele} /><Traco d={`M${vx - 70} ${-98 - p.sob + p.raiva * 10} Q${vx} ${-122 - p.sob + p.raiva * 34} ${vx + 70} ${-98 - p.sob + p.raiva * 10}`} w={20} cor={fig.cabelo} /></g> : <g>
           <Olho x={vx - 45} y={-14} r={37 + Math.min(0, p.v) * -2 - Math.max(0, -p.v) * 6} p={p} pal={p.pal} lado={1} pele={fig.pele} />
           <Olho x={vx + 45} y={-14} r={37 - Math.max(0, p.v) * 5} p={p} pal={p.pal2} lado={-1} pele={fig.pele} />

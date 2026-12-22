@@ -43,9 +43,9 @@ Aprovado pelo dono em 22/12/2026 ("agora sim, muito bom"). Medidas do vídeo apr
 
 ## Quadro e posição (tela 1080 x 1920)
 
-- Chão do ator já vem certo por quadro. `x`: 540 centro; dupla em 320 e 770. `dy` negativo levanta (galho, topo de monte, voo).
+- Chão do ator já vem certo por quadro. `x`: 540 centro; dupla em 320 e 770; gigante com outro em 280 e 820, em `corpo` (em `medio` o gigante tapa o outro). `dy` negativo levanta (galho, topo de monte, voo).
 - **A legenda ocupa a faixa y 970 a 1090, no centro.** Não ponha ali objeto pequeno, mão que importa nem janela laranja.
-- Objeto pronto tem uns 300 px com `tam: 1`. Em destaque, sozinho: `tam` 2 a 3, em y 650. No chão: y 1600. Na mão: `mao_dir`/`mao_esq`.
+- Objeto pronto tem uns 300 px com `tam: 1`. Em destaque, sozinho: `tam` 2 a 3, em y 650. No chão: y 1600 em `corpo`, y 1780 em `geral` (ali o ator fica pequeno, embaixo da legenda, e sobra o alto da tela). Na mão: `mao_dir`/`mao_esq`.
 - `coisas` com `mov: "voa_camera"` cresce até tomar a tela: ótimo para arremesso e para sair do plano.
 - `efeitos`: `poeira` na aterrissagem (y do chão, 1660), `impacto` (2 quadros em silhueta) no golpe mais forte do vídeo, só 1 ou
   2 vezes; `exclama` ao lado da cabeça na ideia ou no susto (y 480); `respingo` na água.
@@ -62,7 +62,8 @@ Aprovado pelo dono em 22/12/2026 ("agora sim, muito bom"). Medidas do vídeo apr
 ## Elenco
 
 - `heroi` com o visual da cultura de origem, reconhecível só pela silhueta (coisa na cabeça, roupa, porte). Cor da roupa
-  contrasta com o roxo da noite: vermelho, laranja, amarelo, verde-água, branco. Nada de roxo escuro no herói.
+  contrasta com o roxo da noite e **com a pele**: vermelho, laranja, amarelo, verde-água, branco. Nada de roxo escuro no
+  herói, nada de roupa verde em pele verde.
 - Pele respeitosa e plausível para o povo da lenda. Sem caricatura.
 - 1 a 3 figuras além dele, cada uma com cor e cabeça bem diferentes. A mesma figura mantém o visual no vídeo inteiro.
 

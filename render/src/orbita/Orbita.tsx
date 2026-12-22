@@ -39,11 +39,14 @@ const ESC = { geral: 0.74, corpo: 1.14, medio: 1.62, close: 2.25 }, BORRA = { ge
 const PEGA: Record<string, [number, number, number]> = { espada: [0, -115, 0.95], lanca: [0, -30, 1], tridente: [0, -30, 1], cajado: [0, -30, 1], bastao: [0, -20, 0.9], martelo: [0, -130, 0.85], machado: [0, -130, 0.85], tocha: [0, -110, 0.8], escudo: [0, 0, 0.9], arco: [0, 0, 0.85] };
 
 export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos }: { p: PlanoO; t: number; s: number; ab: number; elenco: Record<string, Fig>; desenhos: Record<string, Desenho> }) => {
-  const d = p.d, amb = LUZES[p.luz] ?? NOITE, e0 = ESC[p.quadro], figs = p.atores.map((a) => elenco[a.fig]);
+  const d = p.d, amb = LUZES[p.luz] ?? NOITE, figs = p.atores.map((a) => elenco[a.fig]);
+  // no quadro "corpo" a escala sobe até o rosto do mais baixo ficar acima da faixa da legenda, sem cortar o mais alto
+  const alts = p.atores.flatMap((a, i) => (a.caido || Math.abs(a.dy) > 120 ? [] : [rostoAlt(figs[i]) * a.tam]));
+  const e0 = p.quadro === "corpo" && alts.length ? Math.max(0.6, Math.min(1.45, 1240 / Math.max(...alts), Math.max(ESC.corpo, 800 / Math.min(...alts)))) : p.quadro === "geral" && alts.length ? Math.min(ESC.geral, 610 / Math.max(...alts)) : ESC[p.quadro];
   const desenha = (nome: string, cor?: string | null, t0 = t) => (desenhos[nome] ? <Livre pecas={desenhos[nome]} /> : OBJETOS[nome]?.({ s, t: t0, c: cor ?? undefined }) ?? null);
   const naMao = (nome: string | null | undefined, lado: 1 | -1) => { if (!nome) return undefined; const [x, y, e] = PEGA[nome] ?? [0, -40, 0.62]; return <g transform={`rotate(${lado * 10}) translate(${x} ${y * e}) scale(${e})`}>{desenha(nome)}</g>; };
   const media = figs.length ? figs.reduce((a, f) => a + rostoAlt(f), 0) / figs.length : 0;
-  const chao = p.quadro === "geral" ? 1570 : p.quadro === "corpo" ? 1670 : (p.quadro === "medio" ? 800 : 730) + media * e0;
+  const chao = p.quadro === "geral" ? 1820 : p.quadro === "corpo" ? 1670 : Math.min((p.quadro === "medio" ? 800 : 730) + media * e0, 880 + Math.min(...alts, 2000) * e0);
   const imp = p.efeitos.find((x) => x.tipo === "impacto"), noImp = imp && t >= imp.q * d && t < imp.q * d + 0.07;
   const tremor = p.efeitos.filter((x) => ["treme", "impacto", "poeira"].includes(x.tipo)).reduce((a, x) => a + treme(t - x.q * d, x.tipo === "poeira" ? 8 : 22), 0);
   const ator = (a: AtorO, i: number) => {
@@ -54,6 +57,8 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos }: { p: PlanoO; t: n
     if (a.mov === "sai_esq") x -= sai * sai * 1100; if (a.mov === "sai_dir") x += sai * sai * 1100;
     if (a.mov === "sobe") y += (1 - back(t)) * 760; if (a.mov === "cai") y -= (1 - u * u) * 1500; if (a.mov === "sai_cima") y -= sai * sai * 1900;
     if (a.mov === "flutua") { y += Math.sin(t * 4.2) * 26; x += Math.sin(t * 2.3) * 14; }
+    const k0 = [...a.chaves].reverse().find((k) => t >= k.q * d) ?? a.chaves[0], incl = (CORPOS[k0.corpo]?.inc ?? 0) + (corre ? 13 * dir : 0);
+    if (!a.caido) x -= Math.sin((incl * Math.PI) / 180) * (fig.tr + 150) * e * (p.quadro === "close" || p.quadro === "medio" ? 0.75 : 0.45); // inclinado continua no quadro
     const solta = fig.l?.umaPerna || fig.l?.roupa === "cauda";
     const ch: Chave[] = a.chaves.map((k) => { const cp = CORPOS[k.corpo] ?? {}, r = ROSTOS[k.rosto] ?? {};
       const o: Partial<PoseB> = { ...cp, ...r, cab: (cp.cab ?? 0) + (r.cab ?? 0), v: passo ? dir * Math.max(0.5, Math.abs(k.vira)) : k.vira, mx: k.olha_x, my: k.olha_y };

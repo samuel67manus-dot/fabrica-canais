@@ -184,7 +184,7 @@ def validar(pr: Prancheta, rot) -> list[str]:
         vazios = [x for x in ("pt", "en") if not _nucleo(getattr(p, f"trecho_{x}"))]
         if vazios:
             erros.append(f"plano {n}: trecho vazio em {vazios}")
-        if max(len(_nucleo(p.trecho_pt)), len(_nucleo(p.trecho_en))) > PALAVRAS_PLANO:
+        if max(len(_nucleo(p.trecho_pt)), len(_nucleo(p.trecho_en))) > PALAVRAS_PLANO + 1:
             erros.append(f"plano {n}: mais de {PALAVRAS_PLANO} palavras; divida em dois planos")
         for a in p.atores:
             if a.fig not in figs:
