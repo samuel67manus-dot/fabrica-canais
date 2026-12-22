@@ -1,5 +1,8 @@
 import React from "react";
+import { Lottie, LottieAnimationData } from "@remotion/lottie";
 import {
+  continueRender,
+  delayRender,
   AbsoluteFill,
   Audio,
   Easing,
@@ -306,7 +309,21 @@ const ehAno = (n: { valor: number; unidade?: string; casas?: number }) =>
   (!n.unidade || /^(ano|anos|year|years|ad|a\.?c\.?|d\.?c\.?)$/i.test(n.unidade.trim()));
 
 // Objeto da cena: emoji grande que entra, balança e respira. No gancho já aparece no quadro 0.
-const Icone: React.FC<{ icone?: string; imediato?: boolean; tamanho?: number }> = ({ icone, imediato = false, tamanho = 230 }) => {
+// 22/12: emoji animado (Noto, CC BY 4.0) quando existe; o juiz cobrava objeto parado e genérico no quadro 0
+const EmojiAnimado: React.FC<{ arquivo: string; tamanho: number }> = ({ arquivo, tamanho }) => {
+  const [dados, setDados] = React.useState<LottieAnimationData | null>(null);
+  const [handle] = React.useState(() => delayRender("lottie " + arquivo));
+  React.useEffect(() => {
+    fetch(staticFile(arquivo))
+      .then((r) => r.json())
+      .then((j) => { setDados(j); continueRender(handle); })
+      .catch(() => continueRender(handle));
+  }, [arquivo, handle]);
+  if (!dados) return null;
+  return <Lottie animationData={dados} loop style={{ width: tamanho * 1.15, height: tamanho * 1.15 }} />;
+};
+
+const Icone: React.FC<{ icone?: string; lottie?: string; imediato?: boolean; tamanho?: number }> = ({ icone, lottie, imediato = false, tamanho = 230 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (!icone) return null;
@@ -318,7 +335,7 @@ const Icone: React.FC<{ icone?: string; imediato?: boolean; tamanho?: number }> 
       <div style={{ fontSize: tamanho, lineHeight: 1, transform: `translateY(${bob + (1 - s) * -260}px) rotate(${gira}deg) scale(${0.4 + 0.6 * s})`,
         filter: "drop-shadow(0 16px 0 rgba(0,0,0,0.35))",
         fontFamily: "'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif" }}>
-        {icone}
+        {lottie ? <EmojiAnimado arquivo={lottie} tamanho={tamanho} /> : icone}
       </div>
     </div>
   );
@@ -672,7 +689,7 @@ const Corpo: React.FC<Props> = ({ canal, cenas, palavras }) => {
               <div style={{ position: "absolute", left: 0, right: 0, top: c.icone ? 160 + (canal.visual?.icone_px ?? 220) : 120, bottom: 500 }}>
                 <C c={c} canal={canal} />
               </div>
-              <Icone icone={c.icone} imediato={i === 0} tamanho={(canal.visual?.icone_px ?? 220) + (i === 0 ? 40 : 0)} />
+              <Icone icone={c.icone} lottie={c.lottie} imediato={i === 0} tamanho={(canal.visual?.icone_px ?? 220) + (i === 0 ? 40 : 0)} />
             </Camera>
           </Sequence>
         );

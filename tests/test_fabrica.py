@@ -244,6 +244,7 @@ def _ciclo_falso(monkeypatch, tmp_path, rot, notas):
     from fabrica import central, juiz
 
     monkeypatch.setenv("FABRICA_VOZ", "teste")
+    monkeypatch.setattr(m, "ITERACOES", 3)  # os testes do ciclo contam 3 voltas; o workflow usa 6
     monkeypatch.setattr(config, "SAIDA", tmp_path)
     monkeypatch.setattr(estado, "ESTADO", tmp_path / "estado", raising=False)
     monkeypatch.setattr(m, "pasta_video", lambda s, d: (tmp_path / s / str(d)).mkdir(parents=True, exist_ok=True) or tmp_path / s / str(d))
@@ -1063,3 +1064,30 @@ def test_piloto_nao_conta_como_titulo_recente():
     for s in NOVOS:
         assert pauta.titulos_recentes(s) == [] or all("piloto" not in t for t in pauta.titulos_recentes(s))
         assert pauta.sequencia_anterior(s) == []
+
+
+def test_emoji_animado_usa_cache_e_lembra_quem_nao_tem(monkeypatch, tmp_path):
+    from fabrica import render
+    monkeypatch.delenv("FABRICA_SEM_LOTTIE")
+    monkeypatch.setattr(render, "PASTA_RENDER", tmp_path)
+    (tmp_path / "public" / "lottie").mkdir(parents=True)
+    (tmp_path / "public" / "lottie" / "1f525.json").write_text("{}")
+    (tmp_path / "public" / "lottie" / "1f964.sem").write_text("")
+    import requests
+    monkeypatch.setattr(requests, "get", lambda *a, **k: (_ for _ in ()).throw(AssertionError("sem rede")))
+    assert render.lottie_do_emoji("🔥") == "lottie/1f525.json"
+    assert render.lottie_do_emoji("🥤") is None
+    props = render.montar_props(config.carregar_canal("tiny-big-facts"), [{"tipo": "gancho", "texto": "x", "icone": "🔥",
+                                "inicio": 0, "duracao": 1}], [], "a.wav", 1.0)
+    assert props["cenas"][0]["lottie"] == "lottie/1f525.json"
+
+
+def test_juiz_tem_sarrafo_novo():
+    from fabrica import juiz
+    assert "9) Sarrafo novo" in juiz.INSTRUCOES and "8,5 é o mínimo" in juiz.INSTRUCOES
+
+
+def test_gancho_com_frase_cortada(canal, rot):
+    r = rot.model_copy(deep=True)
+    r.cenas[0].fala = "If you strike a match on the wall,"
+    assert any("frase cortada" in e for e in roteiro.validar_roteiro(r, canal))

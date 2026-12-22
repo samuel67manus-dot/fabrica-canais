@@ -22,12 +22,12 @@ from pathlib import Path
 from . import analise, central, estado, juiz, medir, pauta, roteiro, skills
 from .config import ErroFabrica, canais_cadastrados, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
-from .render import capa, montar_props, renderizar
+from .render import capa, lottie_do_emoji, montar_props, renderizar
 from .voz import narrar
 
 NOTA_MINIMA = 6.0  # nota de retenção calculada em código (portão barato antes do render)
 INTERVALO_MIN_H = 4  # horas mínimas entre dois Shorts do mesmo canal
-ITERACOES = max(1, min(7, int(os.environ.get("FABRICA_ITERACOES", "3"))))  # pedido dele (19/12): até 3 voltas (poupa o plano)
+ITERACOES = max(1, min(9, int(os.environ.get("FABRICA_ITERACOES", "6"))))  # pedido dele (22/12): mais voltas (era 3)
 
 
 def log(msg: str) -> None:
@@ -205,6 +205,9 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     avisos_leves = []
     for volta in range(1, ITERACOES + 1):
         ultima = volta == ITERACOES
+        if volta > 1 and melhor is not None and _passou_do_prazo():
+            log(f"[volta {volta}] rodada perto do limite de tempo do GitHub; fico com a melhor volta")
+            break
         try:
             rot, origem = roteiro.gerar_roteiro(canal, tema, contexto, feedback, (pronto or {}).get("roteiro"))
         except ErroFabrica as e:
@@ -242,7 +245,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             if n_pal and fala_s > 3:
                 # aprende o ritmo real da voz: a estimativa da próxima volta usa o medido
                 canal = {**canal, "pps_medido": estado.guardar_ritmo_voz(slug, n_pal / fala_s)}
-            if duracao < minimo_do_canal(canal) or not lo * 0.85 <= duracao <= hi * 1.15:
+            # 22/12: o juiz cobrou 2 Clean de 58 s com alvo até 55 s; a folga para cima caiu de 15% para 5%
+            if duracao < minimo_do_canal(canal) or not lo * 0.85 <= duracao <= hi * 1.05:
                 orc = roteiro.orcamento(canal)
                 feedback = (f"a fala narrada ficou com {duracao:.0f} s com {n_pal} palavras (a voz faz "
                             f"{n_pal / max(fala_s, 1):.1f} palavras/s); o alvo é {lo} a {hi} s, ou seja, "
@@ -302,7 +306,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     capa(video, min(1.2, duracao / 2), pasta / "capa.jpg")
     meta = {**rot.model_dump(), "pauta": tema, "roteiro_por": origem, "nota_retencao": nota, "motivos": motivos,
             "duracao": duracao, "nota_juiz": nota_juiz, "juiz": d["juiz"], "voltas": historico,
-            "brief_dados": contexto, "estrutura": estrutura, "braco": braco, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando, "avisos_leves": avisos_leves}
+            "brief_dados": contexto, "estrutura": estrutura, "braco": braco, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando, "avisos_leves": avisos_leves,
+            "emoji_animado": any(lottie_do_emoji(c.icone) for c in rot.cenas)}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     # pedido dele (19/12): nota baixa, juiz fora do ar ou skill faltando não seguram o vídeo; segue o melhor
     # e fica registrado no meta.json. Só o canal com aprovacao_humana (casos reais) espera o ok.
@@ -494,6 +499,16 @@ def piloto(slug: str, dia) -> dict:
     return resumo
 
 
+_INICIO = __import__("time").time()
+PRAZO_MIN = float(os.environ.get("FABRICA_PRAZO_MIN", "300"))  # o job do GitHub para em 355 min
+
+
+def _passou_do_prazo() -> bool:
+    import time
+
+    return (time.time() - _INICIO) / 60 > PRAZO_MIN
+
+
 def conferir(slug: str, dia, real: bool) -> str:
     """Conferência automática: o canal tem post neste dia? Se não, refaz o que faltar e registra o motivo."""
     reg = estado.registro(slug, dia.isoformat())
@@ -536,6 +551,7 @@ def main(argv=None) -> int:
     a = sub.add_parser("analisar")
     a.add_argument("--arquivo")
     sub.add_parser("medir")
+    sub.add_parser("amostra")
     lo = sub.add_parser("lote")
     lo.add_argument("--itens", required=True)
     for nome in ("produzir", "publicar", "aprovar", "ciclo", "conferir", "piloto"):
@@ -550,6 +566,10 @@ def main(argv=None) -> int:
         return cmd_analisar(args)
     if args.cmd == "medir":
         return cmd_medir(args)
+    if args.cmd == "amostra":
+        from .amostra import main as amostra
+
+        return amostra()
     if args.cmd == "lote":
         return cmd_lote(args)
     dia = data_alvo(args.data)

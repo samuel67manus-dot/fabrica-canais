@@ -17,7 +17,7 @@ from . import skills
 from .config import ErroFabrica
 
 QUADROS = 12
-NOTA_APROVA = float(os.environ.get("FABRICA_NOTA_JUIZ", "8"))
+NOTA_APROVA = float(os.environ.get("FABRICA_NOTA_JUIZ", "8.5"))
 
 
 class Veredito(BaseModel):
@@ -59,9 +59,25 @@ público; quem sai, sai no começo. A duração alvo vem no pedido (curta; a com
       pergunta no meio ("então como pegaram eles?") antes da resposta.
 8) Fatos: confira cada afirmação das falas e dos textos. Marque erro_de_fato=true só para afirmação concreta
    e falsa (número, causa, nome, data); exagero de gancho e opinião não contam. Este vídeo não será publicado.
-Seja duro: 8 é bom de verdade, 6 é mediano. Só aponte o que viu nos quadros
+9) Sarrafo novo (22/12, skills youtube-shorts / short-form-video-script / hook-writer: método WATCH e Escada de
+   Retenção). Cobre também, com o teto da nota geral entre parênteses:
+   a) quadro 0 com O OBJETO EXATO do assunto, grande e reconhecível (lata de refrigerante, não copo; palito de
+      fósforo, não só a chama); emoji genérico ou objeto errado (máx. 6); 
+   b) gancho em camadas: visual + texto na tela + fala dizem a MESMA coisa forte no 1º segundo; a palavra que
+      cria a surpresa está escrita no quadro 0, não cortada no meio da frase (máx. 7);
+   c) a fala do gancho é uma frase inteira até ~2,5 s; frase cortada no meio ("Se você riscar fósforo na
+      parede,") sem o resultado (máx. 6);
+   d) a tela muda a cada 2 s no máximo e nunca fica vazia (fundo + legenda só) nas trocas de cena (máx. 7);
+   e) o que a fala diz a tela mostra ao mesmo tempo (fala "fica amarelo" com o bicho verde é problema) (máx. 7);
+   f) a virada/resposta chega antes de 70% do vídeo e paga exatamente o que o gancho prometeu (máx. 7);
+   g) duração dentro do alvo do canal (máx. 7 se passar);
+   h) último quadro e última frase emendam no quadro 0 sem cartão nem fim parado (máx. 7).
+   Liste em 'problemas' cada item que falhou com a letra (ex.: '9a 0 s: ...').
+Seja duro: 8,5 é o mínimo para publicar sem ressalva; 9+ é o nível dos 46 Shorts de referência; 7 é mediano;
+6 é fraco. Só aponte o que viu nos quadros
 ou no roteiro; não invente. Em 'correcoes', escreva só o que o roteiro pode mudar (cenas, falas, textos,
-tipos de cena, ordem), porque o visual de cada tipo de cena é fixo no código."""
+tipos de cena, ordem, e o 'icone' de cada cena: diga qual emoji exato usar, ex.: 🥫 para lata), porque o
+visual de cada tipo de cena é fixo no código."""
 
 
 def quadros(video: Path, pasta: Path, duracao: float, n: int = QUADROS) -> list[Path]:
