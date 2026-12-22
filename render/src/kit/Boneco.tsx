@@ -186,9 +186,9 @@ const ToucaL = ({ L, fig, sw }: { L: Livre; fig: Fig; sw: number }) => {
 };
 
 // origem no chão entre os pés. ab = abertura da boca (só vale com boca "fala")
-export const Boneco = ({ fig, p, ab = 0, dt = 9, costas = false, semChapeu = false, semBraco2 = false, naMao1, naMao2 }: { fig: Fig; p: PoseB; ab?: number; dt?: number; costas?: boolean; semChapeu?: boolean; semBraco2?: boolean; naMao1?: React.ReactNode; naMao2?: React.ReactNode }) => {
+export const Boneco = ({ fig, p, ab = 0, dt = 9, sw: sw0, costas = false, semChapeu = false, semBraco2 = false, naMao1, naMao2 }: { fig: Fig; p: PoseB; ab?: number; dt?: number; sw?: number; costas?: boolean; semChapeu?: boolean; semBraco2?: boolean; naMao1?: React.ReactNode; naMao2?: React.ReactNode }) => {
   const sil = React.useContext(AmbCtx).sil, { tr, lt, bw, l: L } = fig, saci = fig.tipo === "saci", nu = saci || L?.roupa === "folhas" || L?.roupa === "cauda", umaPerna = saci || !!L?.umaPerna;
-  const hy = -fig.perna + p.ag, sw = 46 * Math.exp(-6 * dt) * Math.cos(dt * 24); // ponta do gorro segue depois
+  const hy = -fig.perna + p.ag, sw = sw0 ?? 46 * Math.exp(-6 * dt) * Math.cos(dt * 24); // ponta do gorro segue depois
   const perna = (hx: number, px: number, py: number, w: number, cor: string): string => { const dobra = p.ag * 0.55 + Math.max(0, -py) * 0.5;
     return tubo([[hx, hy], [(hx + px) / 2 + (px >= 0 ? 1 : -1) * dobra, (hy + py) / 2], [px, py - 24]], [w * 1.12, w, w * 0.86]); };
   const sapato = (px: number, py: number) => <Pc d={suave([[px - 66 + p.v * 26, py - 8], [px - 52 + p.v * 26, py - 50], [px + 6 + p.v * 20, py - 60], [px + 62 + p.v * 34, py - 42], [px + 76 + p.v * 34, py - 6], [px + p.v * 26, py + 8]])} cor={fig.pe} w={110} />;

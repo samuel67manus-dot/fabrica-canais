@@ -6,7 +6,7 @@ description: Dirige e anima lendas em 1ª pessoa no estilo aprovado do Saci v6 (
 # Lenda no estilo Órbita (Saci v6)
 
 O estilo em uma frase: **cada pedaço da fala vira uma piada visual literal, com o personagem travado numa pose forte que
-troca num estalo, sobre um cenário pintado, com luz dura e uma lua gigante.**
+troca rápido e assenta com peso, sobre um cenário pintado, com luz dura e uma lua gigante.**
 
 Aprovado pelo dono em 22/12/2026 ("agora sim, muito bom"). Medidas do vídeo aprovado, que são a régua:
 
@@ -27,7 +27,7 @@ Aprovado pelo dono em 22/12/2026 ("agora sim, muito bom"). Medidas do vídeo apr
    Personagem parado falando não é plano; no máximo 4 no vídeo, sempre em close, com troca de rosto.
 3. **Pelo menos 3 piadas que a fala não conta** (a galinha com o chapéu, o ladrão sonhando, a pilha de gente tonta).
 4. **Ação em dois tempos dentro do plano:** pose de preparo em `q: 0`, estalo na palavra forte (`q: 0.3` a `0.6`), às vezes
-   uma reação no fim. A pose fica parada entre os estalos; quem dá vida é a câmera, que nunca para de avançar.
+   uma reação no fim. O motor cuida do preparo, do arco do braço, do peso ao assentar e da respiração.
    60% dos planos ou mais têm troca de pose ou objeto agindo.
 5. **Alterne o quadro:** `corpo` para ação, `medio` para dois personagens ou reação, `close` para rosto e segredo, `geral`
    para tamanho, multidão ou número. Nunca o mesmo fundo com o mesmo quadro em dois planos seguidos.
@@ -35,16 +35,35 @@ Aprovado pelo dono em 22/12/2026 ("agora sim, muito bom"). Medidas do vídeo apr
    Mude de lugar quando a história muda. 6 a 10 cenários no vídeo, todos do lugar da lenda. Saci não anda entre pinheiros.
 7. **Luz muda com o lugar:** noite roxa é a base; `lampiao` dentro de casa; `por_do_sol` e `dia` para quebrar a noite
    (2 a 4 planos claros no vídeo); `agua` no fundo do mar.
-8. **O quadro 0 é a vitrine:** a pose de `q: 0` do plano 1 já é a mais estranha e aberta do herói (nada de mão na cintura
-   com cara calma), com o objeto do gancho grande e já na tela (`mov: "fica"`). **O plano 1 é o herói inteiro ou em close na frente da lua gigante** (`ceu: ["estrelas","lua"]`), já fazendo a coisa
-   estranha. O último volta ao mesmo cenário e à mesma lua, e a última pose lembra a primeira: o vídeo emenda.
+8. **O quadro 0 é a vitrine:** a pose de `q: 0` do plano 1 já é a mais estranha e aberta do herói, na situação que a abertura do dia
+   pede. O último plano volta ao mesmo cenário e à mesma situação: o vídeo emenda.
 9. **Número dito vira número na tela,** num plano só dele, com o rótulo curto. Sem rosto atrás (o texto cobre a parte de cima).
 10. **Ninguém morre nem sangra.** Quem cai fica `caido` com efeito `tonto` (estrelas girando). Perseguidor desiste, foge ou é
     enganado. Sem símbolo de religião viva.
 
+## Direção de hoje: por que este short não pode parecer com o de ontem
+
+O pedido traz uma **direção do dia** (abertura, cor, câmeras e poses). Ela manda sobre qualquer costume deste guia e o código
+reprova quem ignora. Além dela:
+
+- **O jeito de se mexer é do personagem** (`jeito`, obrigatório pensar): gigante e bicho grande `pesado`; ladino `malandro`; medroso ou
+  pequeno `nervoso`; deusa, sábio e sereia `sereno`; assombração `fantasma`; fera `bicho`. Figuras do mesmo vídeo têm jeitos diferentes.
+- **Uma gag que só esta lenda tem**, repetida 3 vezes com variação (a casa que anda, o prato que derrama). É o que se lembra depois.
+- Cada pose do herói aparece em no máximo 3 planos. Prefira o gesto que conta a ação (`rema`, `espreita`, `mao_orelha`, `chuta`,
+  `danca`) à pose de exibição (`cintura`, `vitoria`).
+- Número: o cenário dele é o lugar do fato (o navio, a aldeia, a biblioteca), com um objeto da história. Nada de livro caindo em mesa.
+- Os planos de exemplo lá embaixo ensinam o **formato**. Não copie as piadas, os cenários nem a ordem deles.
+
+## Ninguém voa sem motivo
+
+- Pé no chão é o padrão: `dy: 0`. `dy` negativo só com algo embaixo (pedra, telhado, alguém caído) ou com `tam` menor, para ficar longe.
+- `salto` e `voa` sobem e descem sozinhos, em arco; use com 0,5 s livre depois. Não use `dy` para pular.
+- Quem se desloca usa `anda_*`, `corre_*`, `entra_*` ou `sai_*`: as pernas acompanham o caminho. `flutua` e `jeito: fantasma` são só para quem
+  paira na lenda.
+
 ## Quadro e posição (tela 1080 x 1920)
 
-- Chão do ator já vem certo por quadro. `x`: 540 centro; dupla em 320 e 770; gigante com outro em 280 e 820, em `corpo` (em `medio` o gigante tapa o outro). `dy` negativo levanta (galho, topo de monte, voo).
+- Chão do ator já vem certo por quadro. `x`: 540 centro; dupla em 320 e 770; gigante com outro em 280 e 820, em `corpo` (em `medio` o gigante tapa o outro). `dy` negativo só com apoio (veja acima).
 - **A legenda ocupa a faixa y 970 a 1090, no centro.** Não ponha ali objeto pequeno, mão que importa nem janela laranja.
 - Objeto pronto tem uns 300 px com `tam: 1`. Em destaque, sozinho: `tam` 2 a 3, em y 650. No chão: y 1600 em `corpo`, y 1780 em `geral` (ali o ator fica pequeno, embaixo da legenda, e sobra o alto da tela). Na mão: `mao_dir`/`mao_esq`.
 - `coisas` com `mov: "voa_camera"` cresce até tomar a tela: ótimo para arremesso e para sair do plano.
@@ -93,7 +112,6 @@ Para o objeto que só existe nesta lenda (casa com pés de galinha, cavalo, harp
 {"batida":1,"trecho_pt":"Eu tenho uma perna só","trecho_en":"I only have one leg","piada":"salta numa perna contra a lua e pousa todo orgulhoso","fundo":"morro","luz":"noite","quadro":"corpo","ceu":["estrelas","lua"],"moldura":true,"atores":[{"fig":"heroi","chaves":[{"q":0,"corpo":"cintura","rosto":"fala_malandro","vira":0.5,"olha_x":0.7},{"q":0.45,"corpo":"salto","rosto":"fala","vira":-0.3},{"q":0.62,"corpo":"agacha","rosto":"fala","vira":-0.3},{"q":0.8,"corpo":"cintura","rosto":"fala_malandro","vira":-0.45}]}],"efeitos":[{"tipo":"poeira","q":0.62}],"sons":[{"nome":"pop","q":0.45},{"nome":"passo","q":0.62}]},
 {"batida":1,"trecho_pt":"e mesmo assim ninguém","trecho_en":"and still nobody","piada":"ele foge pulando, o homem corre atrás com a rede","fundo":"vila","luz":"lampiao","quadro":"corpo","camera":"segue_dir","atores":[{"fig":"viajante","x":230,"tam":0.75,"dy":-180,"mov":"corre_dir","mao_dir":"peneira","chaves":[{"q":0,"corpo":"segura_dir","rosto":"grito","vira":0.6,"olha_x":0.8}]},{"fig":"heroi","x":760,"mov":"corre_dir","chaves":[{"q":0,"corpo":"vitoria","rosto":"maroto","vira":0.5,"olha_x":-0.9},{"q":0.5,"corpo":"vitoria","rosto":"gargalha","vira":0.5}]}],"efeitos":[{"tipo":"velocidade"}]},
 {"batida":1,"trecho_pt":"me alcança.","trecho_en":"can catch me.","piada":"o homem de cara no chão, tonto; o Saci aponta e ri","fundo":"cerca","luz":"lampiao","quadro":"corpo","atores":[{"fig":"viajante","x":480,"dy":40,"caido":true,"costas":true,"chaves":[{"q":0,"corpo":"assusta","rosto":"medo"}]},{"fig":"heroi","x":720,"dy":-190,"tam":0.9,"chaves":[{"q":0,"corpo":"agacha","rosto":"susto","vira":-0.4,"olha_x":-0.7,"olha_y":0.8},{"q":0.4,"corpo":"aponta_esq","rosto":"gargalha","vira":-0.3}]}],"efeitos":[{"tipo":"poeira","y":1680},{"tipo":"tonto","x":860,"y":1560}],"sons":[{"nome":"passo","q":0}]},
-{"batida":3,"trecho_pt":"Em 1917,","trecho_en":"In 1917,","piada":"o ano cai em cima da mesa do jornal","fundo":"redacao","luz":"lampiao","quadro":"geral","coisas":[{"obj":"livro","x":540,"y":1480,"tam":1.5,"gira":-6,"mov":"cai"}],"efeitos":[{"tipo":"treme","q":0.3}],"numero":{"texto":"1917","rotulo_pt":"a pesquisa no jornal","rotulo_en":"the newspaper survey"}},
 {"batida":7,"trecho_pt":"no redemoinho,","trecho_en":"over the whirlwind,","piada":"a peneira cai e esmaga o redemoinho","fundo":"rio","luz":"noite","quadro":"corpo","ceu":["lua_canto"],"coisas":[{"obj":"redemoinho","x":540,"y":1500,"tam":1.7,"ate":0.5},{"obj":"peneira","x":540,"y":1560,"tam":1.7,"mov":"cai","q":0.35}],"efeitos":[{"tipo":"impacto","q":0.5},{"tipo":"poeira","q":0.55}],"sons":[{"nome":"numero","q":0.5}]}
 ]
 ```
@@ -103,6 +121,7 @@ Para o objeto que só existe nesta lenda (casa com pés de galinha, cavalo, harp
 - Trechos de cada batida, juntos, iguais à fala (PT e EN)? Número só na batida que tem número?
 - Sem som, dá para entender a história só pelas piadas, na ordem?
 - Cada objeto citado na fala aparece no plano em que é dito?
+- A direção do dia foi cumprida? Alguém no ar sem apoio?
 - Duas poses vizinhas iguais? Dois planos seguidos com o mesmo enquadramento? Troque.
 - Fim emenda no começo?
 

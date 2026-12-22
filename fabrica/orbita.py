@@ -6,6 +6,7 @@ o segundo de cada plano pela palavra falada e entrega para render/src/orbita/Orb
 fabrica/lenda.py usa o visual antigo com o mesmo roteiro (o dia não fica sem vídeo)."""
 from __future__ import annotations
 
+import collections
 import json
 import os
 import re
@@ -27,7 +28,9 @@ PALAVRAS_PLANO = 6  # a 2,3 palavras por segundo dá até 2,6 s; a mediana da re
 Corpo = Literal["parado", "cintura", "vitoria", "aponta_dir", "aponta_esq", "aponta_cima", "mao_peito", "bracos_cruzados",
                 "cochicha", "coca_cabeca", "mao_testa", "agacha", "salto", "segura_alto", "segura_frente", "segura_dir",
                 "oferece", "encolhe", "assusta", "empurra", "puxa", "prepara", "golpeia", "voa", "forca", "da_ombros",
-                "curva", "sentado", "dorme_em_pe", "carrega"]
+                "curva", "sentado", "dorme_em_pe", "carrega", "mao_orelha", "aponta_voce", "chama", "pensa", "espreita",
+                "bate_palma", "danca", "chuta", "equilibra", "esconde_rosto", "reverencia", "espreguica", "rema", "conta_segredo"]
+Jeito = Literal["malandro", "pesado", "nervoso", "sereno", "fantasma", "bicho"]
 Rosto = Literal["fala", "fala_malandro", "fala_bravo", "riso", "gargalha", "maroto", "piscada", "serio", "bravo", "grito",
                 "susto", "medo", "triste", "dorme", "desconfia", "admirado", "esforco"]
 OBJETOS = ("redemoinho", "peneira", "carta", "galinha", "gorro", "chapeu", "estrela", "tonto", "fogueira", "chama", "tocha",
@@ -41,6 +44,8 @@ Fundo = Literal[tuple(sorted(FUNDOS))]  # type: ignore[valid-type]
 class Figura(BaseModel):
     id: str = Field(pattern=r"^[a-z0-9_]{2,20}$", description="'heroi' é quem narra; os outros têm nome próprio curto.")
     porte: Literal["crianca", "adulto", "gigante"]
+    jeito: Jeito = Field("malandro", description="Como o corpo se mexe: malandro (solto, ginga), pesado (lento, o chão sente), "
+                         "nervoso (rápido, treme), sereno (calmo, solene), fantasma (paira), bicho (curvado, anda aos pulos).")
     pele: str = Field(pattern=COR)
     cabelo: Literal["curto", "longo", "coque", "careca", "fogo", "coroa", "capacete", "chifres", "gorro", "chapeu",
                     "turbante", "palha", "lenco", "cartola", "prato"]
@@ -124,6 +129,10 @@ class Som(BaseModel):
     q: float = Field(0, ge=0, le=0.95)
 
 
+Camera = Literal["aproxima", "afasta", "parada", "segue_dir", "segue_esq", "orbita", "mergulho", "inclina", "sobe", "desce",
+                 "chicote", "mao"]
+
+
 class Plano(BaseModel):
     batida: int = Field(ge=1, description="Número da frase do roteiro (começa em 1).")
     trecho_pt: str = Field(description="Pedaço exato da fala PT desta batida que toca neste plano.")
@@ -132,7 +141,7 @@ class Plano(BaseModel):
     fundo: Fundo  # type: ignore[valid-type]
     luz: Literal["noite", "lampiao", "por_do_sol", "dia", "agua"]
     quadro: Literal["geral", "corpo", "medio", "close"]
-    camera: Literal["aproxima", "afasta", "parada", "segue_dir", "segue_esq"] = "aproxima"
+    camera: Camera = "aproxima"
     ceu: list[Literal["lua", "lua_canto", "estrelas", "raios", "brilho"]] = []
     moldura: bool = Field(False, description="Capim escuro desfocado na frente, nos dois cantos de baixo.")
     atores: list[Ator] = Field(default=[], max_length=4)
@@ -149,7 +158,51 @@ class Prancheta(BaseModel):
     planos: list[Plano] = Field(min_length=12, max_length=34)
 
 
+# ---------- direção do dia ----------
+# Cada eixo tem um tamanho diferente, então dois dias seguidos nunca repetem nenhum e a combinação inteira só volta depois de meses.
+MAX_POSE = 3
+ABERTURAS = {
+    "lua": "o herói inteiro na frente da lua gigante, já fazendo a coisa estranha dele",
+    "olho": "começa colado no rosto do herói (`close`, câmera `afasta`), encarando quem assiste; nada de lua",
+    "queda": "cenário vazio por um instante e o herói despenca do alto (`mov: cai`) no meio da tela, o chão treme; nada de lua",
+    "objeto": "a coisa mais estranha da lenda enorme na tela, sozinha, e o herói brota de trás dela (`mov: sobe`); nada de lua",
+    "perseguicao": "já no meio de uma correria: a vítima foge para a câmera seguir e o herói vem atrás (`corre_dir`, `segue_dir`); nada de lua",
+    "multidao": "`geral`: duas ou três pessoas pequenas olham para cima, de queixo caído, e o herói enorme ocupa a tela; nada de lua",
+    "invasao": "alguém faz uma coisa comum do dia a dia (come, dorme, pesca) e o herói entra de lado e estraga (`entra_esq`); nada de lua",
+}
+PALETAS = {"roxa": "noite roxa", "azul": "noite azul fria", "brasa": "noite vermelha, de brasa", "esmeralda": "noite verde, de mata",
+           "dourada": "história de dia e de fim de tarde: metade dos planos com `por_do_sol` ou `dia`"}
+TRANSICOES = ("corte", "iris", "empurra", "cortina")
+NUMEROS = ("carimbo", "blocos", "placa", "contador")
+CAMERAS = (("orbita", "mergulho"), ("inclina", "chicote"), ("sobe", "mao"), ("orbita", "inclina"), ("mergulho", "desce"),
+           ("chicote", "mao"), ("sobe", "inclina"), ("desce", "orbita"), ("mao", "mergulho"))
+RARAS = ("mao_orelha", "aponta_voce", "chama", "pensa", "espreita", "bate_palma", "danca", "chuta", "equilibra", "esconde_rosto",
+         "reverencia", "espreguica", "rema", "conta_segredo", "forca", "da_ombros", "golpeia", "voa", "empurra", "puxa", "sentado",
+         "carrega", "oferece")
+
+
+def direcao(dia) -> dict:
+    """Pacote de direção do dia, sempre igual para a mesma data (PT e EN saem com a mesma)."""
+    n = dia.toordinal()
+    roda = lambda t, passo=1: list(t)[n * passo % len(t)]
+    return {"abertura": roda(ABERTURAS, 3), "paleta": roda(PALETAS, 2), "transicao": roda(TRANSICOES), "numero": roda(NUMEROS, 3),
+            "cameras": roda(CAMERAS, 2), "poses": [RARAS[(n * 8 + k) % len(RARAS)] for k in range(8)]}
+
+
+def _texto_direcao(dr: dict) -> str:
+    return (f"DIREÇÃO DE HOJE (obrigatória; é ela que faz este short não parecer com o de ontem):\n"
+            f"- Abertura '{dr['abertura']}': {ABERTURAS[dr['abertura']]}. O último plano volta a esta mesma situação.\n"
+            f"- Cor: {PALETAS[dr['paleta']]}.\n- Câmeras do dia, use cada uma 2 a 4 vezes: {', '.join(dr['cameras'])}.\n"
+            f"- Poses do dia, use pelo menos 4 no herói: {', '.join(dr['poses'])}.\n")
+
+
 # ---------- validação ----------
+def _apoiado(a: Ator, p: Plano) -> bool:
+    if a.dy >= -(1 - a.tam) * 900:  # menor e mais alto na tela = mais longe, com o pé no chão
+        return True
+    return any(abs(c.x - a.x) < 260 and not c.atras for c in p.coisas) or any(o.caido and abs(o.x - a.x) < 420 for o in p.atores)
+
+
 def _nucleo(t: str) -> list[str]:
     return [p for p in (re.sub(r"[^\w%º°]", "", w.lower()) for w in t.split()) if p]
 
@@ -163,7 +216,34 @@ def _caminho_ruim(d: str) -> str | None:
     return None
 
 
-def validar(pr: Prancheta, rot) -> list[str]:
+def _conta(valores) -> list[tuple[str, int]]:
+    return collections.Counter(valores).most_common()
+
+
+def variedade(pr: Prancheta, dr: dict) -> list[str]:
+    """O que impede um short de sair com a cara do anterior: teto de repetição dentro do vídeo e a direção do dia."""
+    erros, P = [], pr.planos
+    poses = _conta(c for p in P for c in {c.corpo for a in p.atores if a.fig == "heroi" for c in a.chaves})
+    erros += [f"o herói usa a pose '{n}' em {q} planos; o máximo é {MAX_POSE}, troque por outra da lista" for n, q in poses if q > MAX_POSE]
+    usadas = {n for n, _ in poses} & set(dr["poses"])
+    if len(usadas) < 4:
+        erros.append(f"use pelo menos 4 das poses do dia no herói ({', '.join(dr['poses'])}); usou {sorted(usadas)}")
+    cams = dict(_conta(p.camera for p in P))
+    if cams.get("aproxima", 0) > 0.4 * len(P):
+        erros.append(f"câmera 'aproxima' em {cams['aproxima']} de {len(P)} planos; o máximo é 40%. Use também {', '.join(dr['cameras'])}")
+    if faltam := [c for c in dr["cameras"] if not cams.get(c)]:
+        erros.append(f"faltou usar a câmera do dia: {', '.join(faltam)}")
+    luas = [n for n, p in enumerate(P, 1) if "lua" in p.ceu]
+    if dr["abertura"] != "lua" and (1 in luas or len(P) in luas):
+        erros.append(f"a abertura de hoje é '{dr['abertura']}': o 1º e o último plano não levam a lua gigante")
+    if len(luas) > 3:
+        erros.append(f"lua gigante em {len(luas)} planos; o máximo é 3")
+    if dr["paleta"] == "dourada" and sum(p.luz in ("por_do_sol", "dia") for p in P) < 0.45 * len(P):
+        erros.append("a cor de hoje é dourada: pelo menos 45% dos planos com luz 'por_do_sol' ou 'dia'")
+    return erros
+
+
+def validar(pr: Prancheta, rot, dr: dict | None = None) -> list[str]:
     erros: list[str] = []
     P, figs, des = pr.planos, {f.id for f in pr.elenco}, {d.id for d in pr.desenhos}
     if "heroi" not in figs:
@@ -196,6 +276,10 @@ def validar(pr: Prancheta, rot) -> list[str]:
         for o in [c.obj for c in p.coisas] + [m for a in p.atores for m in (a.mao_esq, a.mao_dir) if m]:
             if o not in des and o not in OBJETOS:
                 erros.append(f"plano {n}: objeto '{o}' não existe; use a lista ou desenhe em 'desenhos'")
+        for a in p.atores:
+            if a.dy < -40 and a.mov != "flutua" and not _apoiado(a, p):
+                erros.append(f"plano {n}: '{a.fig}' está no ar (dy {a.dy}) sem apoio; ponha um objeto ou alguém caído embaixo dele, "
+                             "use dy 0, mov 'flutua', a pose 'salto', ou tam menor se ele está mais longe")
         if not p.atores and not p.coisas and not p.numero:
             erros.append(f"plano {n}: vazio, sem ator nem objeto")
         if p.numero and any(a.dy <= 0 and p.quadro != "geral" for a in p.atores):
@@ -215,7 +299,7 @@ def validar(pr: Prancheta, rot) -> list[str]:
     com_troca = sum(1 for p in P if any(len(a.chaves) > 1 for a in p.atores) or any(c.mov not in ("fica", "flutua") for c in p.coisas))
     if com_troca < 0.6 * len(P):
         erros.append(f"só {com_troca} de {len(P)} planos têm troca de pose ou objeto agindo; o alvo é 60%")
-    return erros
+    return erros + (variedade(pr, dr) if dr else [])
 
 
 # ---------- roteiro -> prancheta ----------
@@ -223,7 +307,7 @@ def _catalogo() -> str:
     return "\n".join(f"- {n}: {t}" for n, t in FUNDOS.items() if (PASTA_FUNDOS / f"{n}.jpg").exists())
 
 
-def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None) -> Prancheta:
+def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None, dr: dict | None = None) -> Prancheta:
     pac = skills.carregar({"skills": {"roteiro": ["lenda-orbita"]}}, "roteiro")
     if pac.faltando:
         raise ErroFabrica("falta skills/lenda-orbita/SKILL.md")
@@ -232,6 +316,8 @@ def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None) -> Pranc
     pedido = (f"Lenda: {rot.lenda}. Origem: {rot.origem_pt}.\nPersonagem no roteiro: {rot.personagem.model_dump_json()}\n"
               f"Segunda figura no roteiro: {rot.outro}\n\nFala, uma frase por batida:\n{falas}\n\n"
               f"Cenários que existem (use só estes nomes):\n{_catalogo()}\n\nObjetos prontos: {', '.join(OBJETOS)}.\n")
+    if dr:
+        pedido += "\n" + _texto_direcao(dr)
     if anterior:
         pedido += "\nPrancheta anterior (edite esta, mantenha o que está certo):\n" + anterior.model_dump_json(exclude_defaults=True) + "\n"
     if feedback:
@@ -257,15 +343,15 @@ def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None) -> Pranc
         raise ErroFabrica(f"prancheta fora do esquema: {e.errors()[0]['loc']} {e.errors()[0]['msg']}") from e
 
 
-def montar(rot, feedback: str = "", anterior: Prancheta | None = None, tentativas: int = 3) -> Prancheta:
+def montar(rot, feedback: str = "", anterior: Prancheta | None = None, tentativas: int = 4, dr: dict | None = None) -> Prancheta:
     """Pede a prancheta e devolve só a que passa na validação; cada erro volta como correção."""
     for n in range(1, tentativas + 1):
         try:
-            pr = dirigir(rot, feedback, anterior)
+            pr = dirigir(rot, feedback, anterior, dr)
         except ErroFabrica as e:
             print(f"[prancheta {n}] {e}", flush=True)
             continue
-        erros = validar(pr, rot)
+        erros = validar(pr, rot, dr)
         if not erros:
             return pr
         feedback, anterior = "; ".join(erros[:14]), pr
@@ -290,13 +376,14 @@ def tempos(pr: Prancheta, rot, lang: str, palavras: list, total: float) -> list[
     return [(round(a, 3), round(z - a, 3)) for a, z in zip(ini, fim)]
 
 
-def props(pr: Prancheta, rot, lang: str, palavras: list, total: float) -> dict:
+def props(pr: Prancheta, rot, lang: str, palavras: list, total: float, dr: dict | None = None) -> dict:
     planos = []
     for p, (t, d) in zip(pr.planos, tempos(pr, rot, lang, palavras, total)):
         x = p.model_dump(exclude={"batida", "trecho_pt", "trecho_en", "piada", "numero"})
         x |= {"t": t, "d": d, "numero": {"texto": p.numero.texto, "rotulo": getattr(p.numero, f"rotulo_{lang}")} if p.numero else None}
         planos.append(x)
     return {"elenco": [f.model_dump() for f in pr.elenco], "desenhos": [d.model_dump() for d in pr.desenhos],
+            "direcao": {k: dr[k] for k in ("paleta", "transicao", "numero")} if dr else None,
             "ambiente": None if pr.ambiente == "nenhum" else pr.ambiente, "planos": planos}
 
 

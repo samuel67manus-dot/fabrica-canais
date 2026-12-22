@@ -372,7 +372,7 @@ def montar_props(rot: RoteiroLenda, lang: str, canal: dict, batidas: list[dict],
 
 # ---------- produção ----------
 def _uma_volta(rot: RoteiroLenda, lang: str, canal: dict, pasta: Path, rascunho: bool, contexto: str,
-               pr: "orbita.Prancheta | None" = None) -> dict:
+               pr: "orbita.Prancheta | None" = None, dr: dict | None = None) -> dict:
     """Narra, renderiza, checa e julga. Devolve o resultado da volta (reprovacao = motivo, ou None)."""
     falas = [getattr(b, f"fala_{lang}") for b in rot.batidas]
     wav = pasta / "narracao.wav"
@@ -387,7 +387,7 @@ def _uma_volta(rot: RoteiroLenda, lang: str, canal: dict, pasta: Path, rascunho:
     video = pasta / "video.mp4"
     props = montar_props(rot, lang, canal, batidas, palavras, wav, total)
     if pr:
-        novos = orbita.props(pr, rot, lang, palavras, total)
+        novos = orbita.props(pr, rot, lang, palavras, total, dr)
         base = {k: props[k] for k in ("lang", "duracao", "audio", "musica", "legendas", "boca")}
         print(f"[lenda] prancheta: {orbita.ritmo(novos['planos'])}", flush=True)
         try:
@@ -458,9 +458,10 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         "sobre o fato mais estranho dele vale como o item 7c (mostra algo que o espectador sente: estranheza). "
         "O 'objeto' do item 7a é o personagem na tela. É folclore/mito: 'dizem'/'contam' não é erro de fato.")
 
+    dr = orbita.direcao(dia)
     v6, pr, arq_pr, inicio = canal.get("visual") == "orbita-v6", None, pasta / "prancheta.json", time.time()
     if v6:
-        contexto += (" Visual: um plano por pedaço de fala (1 a 2 s), pose parada que troca num estalo, legenda de 1 ou 2 "
+        contexto += (" Visual: um plano por pedaço de fala (1 a 2 s), pose que troca rápido e assenta, legenda de 1 ou 2 "
                      "palavras no centro. Isso é o estilo aprovado, não defeito: cobre se cada plano MOSTRA o que a fala diz. "
                      "Não peça texto fixo de gancho, emoji nem cartela: a legenda e o número são o único texto deste estilo.")
     melhor, historico, feedback, rot = None, [], "", None
@@ -487,13 +488,13 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
                 if par_pr and par_pr.exists():
                     pr = orbita.Prancheta.model_validate_json(par_pr.read_text(encoding="utf-8"))
                     if orbita.validar(pr, rot):
-                        pr = orbita.montar(rot)
+                        pr = orbita.montar(rot, dr=dr)
                 else:
-                    pr = orbita.montar(rot, feedback if pr else "", pr)
+                    pr = orbita.montar(rot, feedback if pr else "", pr, dr=dr)
             except (ErroFabrica, ValidationError) as e:
                 print(f"[lenda] sem prancheta ({str(e)[:200]}); uso o visual antigo nesta volta", flush=True)
                 pr = None
-        res = _uma_volta(rot, lang, canal, pasta, rascunho, contexto, pr)
+        res = _uma_volta(rot, lang, canal, pasta, rascunho, contexto, pr, dr)
         if rascunho:
             return {"status": "rascunho"}
         nota = (res["juiz"] or {}).get("nota", -1)

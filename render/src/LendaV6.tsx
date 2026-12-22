@@ -21,17 +21,17 @@ export const palavras = (l: V6Props["legendas"]) => l.flatMap(([, fim, txt, ts])
 });
 
 // camadas: fundo, personagens e frente aproximam em ritmos diferentes (profundidade sem 3D)
-export const Palco = ({ img, t, foco = [540, 1100], z = 1, push = 0.026, dx = 0, dy = 0, blur = 0, ceu, entre, frente, children }: {
-  img?: string; t: number; foco?: P; z?: number; push?: number; dx?: number; dy?: number; blur?: number; ceu?: React.ReactNode; entre?: React.ReactNode; frente?: React.ReactNode; children?: React.ReactNode }) => {
+export const Palco = ({ img, t, foco = [540, 1100], z = 1, push = 0.026, dx = 0, dy = 0, blur = 0, filtro, ceu, entre, frente, children }: {
+  img?: string; t: number; foco?: P; z?: number; push?: number; dx?: number; dy?: number; blur?: number; filtro?: string; ceu?: React.ReactNode; entre?: React.ReactNode; frente?: React.ReactNode; children?: React.ReactNode }) => {
   const cam = (k: number, base = 1): React.CSSProperties => ({ position: "absolute", inset: 0, transformOrigin: `${foco[0]}px ${foco[1]}px`, transform: `scale(${base * (1 + push * k * t)})` });
   const svg = (n: React.ReactNode, k: number) => n && <div style={cam(k)}><svg width={1080} height={1920} style={{ overflow: "visible" }}>{n}</svg></div>;
   return (<AbsoluteFill style={{ background: "#1B1236", overflow: "hidden" }}>
-    {img && <div style={cam(1)}><Img src={staticFile(`fundos/orbita/${img}.jpg`)} style={{ position: "absolute", width: 1080, height: 1920, objectFit: "cover", transformOrigin: "50% 50%", transform: `translate(${dx}px, ${dy}px) scale(${z})`, filter: blur ? `blur(${blur}px)` : undefined }} /></div>}
+    {img && <div style={cam(1)}><Img src={staticFile(`fundos/orbita/${img}.jpg`)} style={{ position: "absolute", width: 1080, height: 1920, objectFit: "cover", transformOrigin: "50% 50%", transform: `translate(${dx}px, ${dy}px) scale(${z})`, filter: [blur ? `blur(${blur}px)` : "", filtro ?? ""].join(" ").trim() || undefined }} /></div>}
     {svg(ceu, 0.8)}{svg(entre, 1.1)}{svg(children, 1.35)}{svg(frente, 2.4)}
   </AbsoluteFill>);
 };
 
-export const LegendaV6 = ({ s, W }: { s: number; W: ReturnType<typeof palavras> }) => {
+export const LegendaV6 = ({ s, W, destaque = "#E8501A" }: { s: number; W: ReturnType<typeof palavras>; destaque?: string }) => {
   const { fps } = useVideoConfig();
   const blocos = React.useMemo(() => { // 1 ou 2 palavras; pontuação fecha o bloco
     const b: { txt: string; t: number; fim: number; cor: boolean }[] = [];
@@ -47,7 +47,7 @@ export const LegendaV6 = ({ s, W }: { s: number; W: ReturnType<typeof palavras> 
   if (s > b.fim + 0.25) return null;
   const f = Math.floor((s - b.t) * fps + 0.01), pop = i === 0 ? 1 : [0.84, 0.94, 1.03][Math.max(0, f)] ?? 1;
   return <div style={{ position: "absolute", top: 1030, left: 0, width: 1080, textAlign: "center", transform: `translateY(-50%) scale(${pop})`, fontFamily: "Poppins", fontWeight: 800, fontSize: 68, lineHeight: 1,
-    color: b.cor ? "#E8501A" : "#fff", WebkitTextStroke: `${b.cor ? 13 : 15}px ${b.cor ? "#fff" : "#180F21"}`, paintOrder: "stroke fill", filter: `drop-shadow(0 5px 0 ${b.cor ? "rgba(24,15,33,.55)" : "rgba(24,15,33,.8)"})` }}>{b.txt}</div>;
+    color: b.cor ? destaque : "#fff", WebkitTextStroke: `${b.cor ? 13 : 15}px ${b.cor ? "#fff" : "#180F21"}`, paintOrder: "stroke fill", filter: `drop-shadow(0 5px 0 ${b.cor ? "rgba(24,15,33,.55)" : "rgba(24,15,33,.8)"})` }}>{b.txt}</div>;
 };
 
 export const LendaV6: React.FC<V6Props> = (props) => {

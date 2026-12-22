@@ -4,22 +4,25 @@ import React from "react";
 import { AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import { C, elipse, P } from "../kit/Toon2";
-import { Amb, AmbCtx, Chave, Fig, K, Livre as FigLivre, NOITE, Pc, PoseB } from "../kit/Boneco";
-import { Ator, Brilhos, Estrela, Estrelas, Impacto, Lua, Mato, Poeira, Raios, Tonto, Velocidade } from "../saci/coisas";
+import { Amb, AmbCtx, Fig, K, Livre as FigLivre, NOITE, Pc } from "../kit/Boneco";
+import { Brilhos, Estrela, Estrelas, Impacto, Lua, Mato, Poeira, Raios, Tonto, Velocidade } from "../saci/coisas";
 import { LegendaV6, Palco, palavras, V6Props } from "../LendaV6";
 import { Vinheta } from "../kit/Efeitos";
-import { CORPOS, ROSTOS } from "./poses";
+import { AtorVivo, JEITOS, pose } from "./movimento";
+import { CORPOS } from "./poses";
 import { Desenho, Livre, OBJETOS } from "./objetos";
 
 for (const peso of [800, 900] as const) loadFont({ family: "Poppins", url: staticFile(`fontes/poppins-${peso}.woff2`), weight: String(peso) });
 
-type Figura = { id: string; porte: "crianca" | "adulto" | "gigante"; pele: string; cabelo: FigLivre["cabelo"]; cor_cabelo: string; cor_cabeca: string; barba: FigLivre["barba"]; roupa: FigLivre["roupa"]; cor_roupa: string; cor_detalhe: string; capa?: string | null; ciclope?: boolean; orelhas_pontudas?: boolean; uma_perna?: boolean; garras?: boolean; boca_na_barriga?: boolean };
+type Figura = { id: string; jeito?: string; porte: "crianca" | "adulto" | "gigante"; pele: string; cabelo: FigLivre["cabelo"]; cor_cabelo: string; cor_cabeca: string; barba: FigLivre["barba"]; roupa: FigLivre["roupa"]; cor_roupa: string; cor_detalhe: string; capa?: string | null; ciclope?: boolean; orelhas_pontudas?: boolean; uma_perna?: boolean; garras?: boolean; boca_na_barriga?: boolean };
 type ChaveO = { q: number; corpo: string; rosto: string; vira: number; olha_x: number; olha_y: number };
 type AtorO = { fig: string; x: number; dy: number; tam: number; mov: string; caido: boolean; costas: boolean; mao_esq?: string | null; mao_dir?: string | null; sem_cabeca?: boolean; chaves: ChaveO[] };
 type CoisaO = { obj: string; x: number; y: number; tam: number; gira: number; q: number; ate: number; mov: string; atras: boolean; cor?: string | null };
 type EfeitoO = { tipo: string; q: number; x: number; y: number };
 export type PlanoO = { t: number; d: number; fundo: string; luz: string; quadro: "geral" | "corpo" | "medio" | "close"; camera: string; ceu: string[]; moldura: boolean; atores: AtorO[]; coisas: CoisaO[]; efeitos: EfeitoO[]; numero?: { texto: string; rotulo: string } | null; sons: { nome: string; q: number }[] };
-export type OrbitaProps = V6Props & { ambiente?: string; elenco: Figura[]; desenhos: { id: string; pecas: Desenho }[]; planos: PlanoO[] };
+export type Direcao = { paleta: string; transicao: string; numero: string };
+type FigO = Fig & { jeito?: string };
+export type OrbitaProps = V6Props & { direcao?: Direcao | null; ambiente?: string; elenco: Figura[]; desenhos: { id: string; pecas: Desenho }[]; planos: PlanoO[] };
 
 export const LUZES: Record<string, Amb> = {
   noite: NOITE,
@@ -28,18 +31,40 @@ export const LUZES: Record<string, Amb> = {
   dia: { lado: -1, rim: "#FFFBEA", sombra: "#4B3A86", tinta: "#FFFFFF", forca: 0.02 },
   agua: { lado: -1, rim: "#C8F6FF", sombra: "#16285E", tinta: "#2E8AB8", forca: 0.2 },
 };
-const back = (t: number) => { const f = Math.floor(t * 30 + 0.01); return f < 0 ? 0 : [0.55, 0.95, 1.14, 1.06][f] ?? 1; };
+// cor do dia: gira o cenário da noite e troca lua, destaque e luz do boneco. Dia, pôr do sol e lampião ficam como pintados
+export const PALETAS: Record<string, { filtro?: string; lua: string; destaque: string; numero: string; amb?: Partial<Amb> }> = {
+  roxa: { lua: "#FFEBCB", destaque: "#E8501A", numero: "#FFC23A" },
+  azul: { filtro: "hue-rotate(-42deg) saturate(1.05) brightness(1.08)", lua: "#DDF1FF", destaque: "#0B74B8", numero: "#8FE6FF", amb: { tinta: "#2E5FA8", sombra: "#10264E", rim: "#E2F4FF" } },
+  esmeralda: { filtro: "hue-rotate(-92deg) saturate(0.7) brightness(1.1)", lua: "#EEF8C6", destaque: "#0F8A55", numero: "#C6F56E", amb: { tinta: "#2A7A68", sombra: "#0E302E", rim: "#F3FFD2" } },
+  brasa: { filtro: "hue-rotate(68deg) saturate(1.05)", lua: "#FFB27A", destaque: "#C2264A", numero: "#FF9A66", amb: { tinta: "#9A2E48", sombra: "#3A0F2C", rim: "#FFD9B0" } },
+  dourada: { lua: "#FFE08A", destaque: "#D26A08", numero: "#FFD84A" },
+};
+// cenários de céu roxo: a noite inteira troca de cor junto, seja qual for a luz do boneco
+const CEU_NOITE = new Set("arena babilonia bazar biblioteca capim castelo cerca ceu chao clareira deserto floresta_russa forja japao_rio japao_sala japao_vila labirinto mar morro navio nevada nilo nuvens palacio_grego pampa penhasco pinheiros ponte praia quarto redacao rio rua vila".split(" "));
+const suaviza = (u: number) => { const x = Math.max(0, Math.min(1, u)); return x * x * (3 - 2 * x); };
+const mola = (t: number) => (t <= 0 ? 0 : 1 - Math.exp(-13 * t) * (Math.cos(20 * t) + 0.65 * Math.sin(20 * t)));
+const back = (t: number) => (t < 0 ? 0 : 0.35 + 0.65 * mola(t + 0.02));
 const treme = (t: number, a: number, dur = 0.25) => (t < 0 || t > dur ? 0 : Math.sin(Math.floor(t * 30) * 2.4) * a * (1 - t / dur));
 const PORTE = { crianca: { perna: 220, tr: 200, lt: 86, bw: 44 }, adulto: { perna: 325, tr: 290, lt: 116, bw: 54 }, gigante: { perna: 400, tr: 400, lt: 190, bw: 88 } } as const;
-export const figura = (f: Figura): Fig => ({ tipo: "livre", pele: f.pele, cabelo: f.cor_cabelo, corpo: f.cor_roupa, camisa: "#EADFC6", calca: ["folhas", "cauda"].includes(f.roupa) ? f.pele : f.roupa === "armadura" ? "#4A4458" : f.roupa === "tunica" ? f.pele : f.roupa === "pelo" ? f.cor_roupa : f.cor_detalhe, pe: f.roupa === "folhas" ? f.pele : f.roupa === "pelo" ? f.cor_roupa : "#4A2E22", chapeu: f.cor_cabeca, ...PORTE[f.porte],
+export const figura = (f: Figura): FigO => ({ jeito: f.jeito, tipo: "livre", pele: f.pele, cabelo: f.cor_cabelo, corpo: f.cor_roupa, camisa: "#EADFC6", calca: ["folhas", "cauda"].includes(f.roupa) ? f.pele : f.roupa === "armadura" ? "#4A4458" : f.roupa === "tunica" ? f.pele : f.roupa === "pelo" ? f.cor_roupa : f.cor_detalhe, pe: f.roupa === "folhas" ? f.pele : f.roupa === "pelo" ? f.cor_roupa : "#4A2E22", chapeu: f.cor_cabeca, ...PORTE[f.porte],
   l: { cabelo: f.cabelo, roupa: f.roupa, barba: f.barba, cor2: f.cor_detalhe, capa: f.capa, ciclope: f.ciclope, orelhas: f.orelhas_pontudas, umaPerna: f.uma_perna, garras: f.garras, bocaBarriga: f.boca_na_barriga } });
 const rostoAlt = (f: Fig) => f.perna + f.tr + 148; // do chão ao centro do rosto
 const ESC = { geral: 0.74, corpo: 1.14, medio: 1.62, close: 2.25 }, BORRA = { geral: 0, corpo: 0, medio: 1.6, close: 3 }, ZOOM = { geral: 1, corpo: 1.05, medio: 1.28, close: 1.55 };
 // ponto da mão em objetos compridos; o resto vai reduzido
 const PEGA: Record<string, [number, number, number]> = { espada: [0, -115, 0.95], lanca: [0, -30, 1], tridente: [0, -30, 1], cajado: [0, -30, 1], bastao: [0, -20, 0.9], martelo: [0, -130, 0.85], machado: [0, -130, 0.85], tocha: [0, -110, 0.8], escudo: [0, 0, 0.9], arco: [0, 0, 0.85] };
 
-export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos }: { p: PlanoO; t: number; s: number; ab: number; elenco: Record<string, Fig>; desenhos: Record<string, Desenho> }) => {
-  const d = p.d, amb = LUZES[p.luz] ?? NOITE, figs = p.atores.map((a) => elenco[a.fig]);
+const Numero = ({ texto, rotulo, t, estilo, cor, w }: { texto: string; rotulo: string; t: number; estilo: string; cor: string; w: number }) => {
+  const T = { textAnchor: "middle" as const, fontFamily: "Poppins", stroke: K, paintOrder: "stroke", strokeLinejoin: "round" as const }, n = Number(texto.replace(/\D/g, "")), L = [...texto];
+  const rot = <text {...T} y={112} fontWeight={800} fontSize={Math.min(62, 1500 / Math.max(1, rotulo.length))} fill="#fff" strokeWidth={15} opacity={suaviza((t - 0.18) / 0.15)}>{rotulo}</text>;
+  if (estilo === "blocos") return <g transform="translate(540 640)">{L.map((c, i) => { const q = t - i * 0.07, u = Math.min(1, q / 0.2), r = Math.max(0, q - 0.2); return q < 0 ? null : <text key={i} {...T} transform={`translate(${(i - (L.length - 1) / 2) * w * 0.63} ${-(1 - u * u) * 900 - Math.abs(Math.sin(r * 14)) * 60 * Math.exp(-7 * r)}) rotate(${(i % 2 ? 7 : -6) * Math.exp(-3 * r)})`} fontWeight={900} fontSize={w} fill={cor} strokeWidth={34}>{c}</text>; })}{rot}</g>;
+  if (estilo === "placa") { const g = 16 * Math.exp(-3.2 * t) * Math.cos(t * 9), lg = Math.min(930, Math.max(560, L.length * w * 0.66 + 120)); return <g transform={`translate(540 ${-60 - (1 - mola(t)) * 700}) rotate(${g})`}>{[-1, 1].map((l) => <path key={l} d={`M${l * lg * 0.34} 0 V420`} stroke={K} strokeWidth={26} />)}{[-1, 1].map((l) => <path key={`c${l}`} d={`M${l * lg * 0.34} 0 V420`} stroke="#C99A5B" strokeWidth={12} />)}
+    <Pc d={`M${-lg / 2} 410 L${lg / 2} 396 L${lg / 2 - 10} 850 L${-lg / 2 + 14} 838 Z`} cor="#8A5A34" w={lg} /><g transform="translate(0 720)"><text {...T} fontWeight={900} fontSize={w * 0.9} fill={cor} strokeWidth={30}>{texto}</text><g transform="translate(0 -24)">{rot}</g></g></g>; }
+  const cont = estilo === "contador" && n > 9 && t < 0.42, val = cont ? texto.replace(/\d+/g, () => "") + String(Math.round(n * (0.35 + 0.65 * suaviza(t / 0.42)))).padStart(String(n).length, "0") : texto;
+  return <g transform={`translate(540 640) scale(${estilo === "contador" ? 1 + 0.12 * Math.exp(-10 * Math.max(0, t - 0.42)) * (cont ? 0 : 1) : 1 + 1.1 * Math.exp(-17 * t)}) rotate(-3)`}><text {...T} fontWeight={900} fontSize={w} fill={cor} strokeWidth={34} letterSpacing={-w * 0.035}>{val}</text>{rot}</g>;
+};
+
+export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: PlanoO; t: number; s: number; ab: number; elenco: Record<string, FigO>; desenhos: Record<string, Desenho>; dir?: Direcao }) => {
+  const d = p.d, cor = PALETAS[D?.paleta ?? "roxa"] ?? PALETAS.roxa, noite = p.luz === "noite", tinge = CEU_NOITE.has(p.fundo), amb = { ...(LUZES[p.luz] ?? NOITE), ...(noite ? cor.amb : {}) }, figs = p.atores.map((a) => elenco[a.fig]);
   // no quadro "corpo" a escala sobe até o rosto do mais baixo ficar acima da faixa da legenda, sem cortar o mais alto
   const alts = p.atores.flatMap((a, i) => (a.caido || Math.abs(a.dy) > 120 ? [] : [rostoAlt(figs[i]) * a.tam]));
   const e0 = p.quadro === "corpo" && alts.length ? Math.max(0.6, Math.min(1.45, 1240 / Math.max(...alts), Math.max(ESC.corpo, 800 / Math.min(...alts)))) : p.quadro === "geral" && alts.length ? Math.min(ESC.geral, 610 / Math.max(...alts)) : ESC[p.quadro];
@@ -50,37 +75,40 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos }: { p: PlanoO; t: n
   const imp = p.efeitos.find((x) => x.tipo === "impacto"), noImp = imp && t >= imp.q * d && t < imp.q * d + 0.07;
   const tremor = p.efeitos.filter((x) => ["treme", "impacto", "poeira"].includes(x.tipo)).reduce((a, x) => a + treme(t - x.q * d, x.tipo === "poeira" ? 8 : 22), 0);
   const ator = (a: AtorO, i: number) => {
-    const fig = figs[i], e = e0 * a.tam, dir = a.mov.endsWith("_esq") ? -1 : 1, passo = a.mov.startsWith("anda") || a.mov.startsWith("corre"), corre = a.mov.startsWith("corre"), c = Math.floor(t * (corre ? 12 : 8)) % 2;
-    let x = a.x, y = chao + a.dy; const u = Math.min(1, t / 0.2), sai = Math.max(0, (t - (d - 0.24)) / 0.24);
-    if (passo) x += (t - d / 2) * (corre ? 380 : 190) * dir;
-    if (a.mov === "entra_esq") x -= (1 - u) * (1 - u) * 900; if (a.mov === "entra_dir") x += (1 - u) * (1 - u) * 900;
-    if (a.mov === "sai_esq") x -= sai * sai * 1100; if (a.mov === "sai_dir") x += sai * sai * 1100;
-    if (a.mov === "sobe") y += (1 - back(t)) * 760; if (a.mov === "cai") y -= (1 - u * u) * 1500; if (a.mov === "sai_cima") y -= sai * sai * 1900;
-    if (a.mov === "flutua") { y += Math.sin(t * 4.2) * 26; x += Math.sin(t * 2.3) * 14; }
-    const k0 = [...a.chaves].reverse().find((k) => t >= k.q * d) ?? a.chaves[0], incl = (CORPOS[k0.corpo]?.inc ?? 0) + (corre ? 13 * dir : 0);
-    if (!a.caido) x -= Math.sin((incl * Math.PI) / 180) * (fig.tr + 150) * e * (p.quadro === "close" || p.quadro === "medio" ? 0.75 : 0.45); // inclinado continua no quadro
-    const solta = fig.l?.umaPerna || fig.l?.roupa === "cauda";
-    const ch: Chave[] = a.chaves.map((k) => { const cp = CORPOS[k.corpo] ?? {}, r = ROSTOS[k.rosto] ?? {};
-      const o: Partial<PoseB> = { ...cp, ...r, cab: (cp.cab ?? 0) + (r.cab ?? 0), v: passo ? dir * Math.max(0.5, Math.abs(k.vira)) : k.vira, mx: k.olha_x, my: k.olha_y };
-      if (passo) { const g = corre ? 1.3 : 1; if (solta) o.y = (o.y ?? 0) - Math.abs(Math.sin(t * 9)) * 90; else { o.p1x = (c ? -110 : 50) * g; o.p1y = c ? -56 * g : 0; o.p2x = (c ? 100 : -50) * g; o.p2y = c ? 0 : -56 * g; } if (corre) o.inc = (o.inc ?? 0) + 13 * dir; o.y = (o.y ?? 0) - (c ? 14 : 0); }
-      return [k.q * d, o]; });
-    const ar = p.quadro === "medio" || p.quadro === "close" || a.mov === "flutua" || a.dy < -120;
-    const no = <Ator key={i} fig={fig} ch={ch} t={t} x={a.caido ? 0 : x} y={a.caido ? 0 : y} e={e} ab={ab} costas={a.costas} semChapeu={a.sem_cabeca} sombra={ar || a.caido ? null : amb.lado > 0 ? [0.5, 0.3] : [-0.3, 0.4]} naMao1={naMao(a.mao_esq, -1)} naMao2={naMao(a.mao_dir, 1)} />;
-    if (!a.caido) return no; const h = rostoAlt(fig) * e * 0.55;
-    return <g key={i}><ellipse cx={x} cy={y + 14} rx={h * 1.05} ry={30} fill="#1B1038" opacity={0.5} /><g transform={`translate(${x + (i % 2 ? h : -h)} ${y - fig.lt * e * 0.7}) rotate(${i % 2 ? -90 : 90})`}>{no}</g></g>;
+    const fig = figs[i], e = e0 * a.tam, J = JEITOS[fig.jeito ?? "malandro"] ?? JEITOS.malandro, dir = a.mov.endsWith("_esq") ? -1 : 1, corre = !a.mov.startsWith("anda");
+    const flutua = a.mov === "flutua" || (fig.jeito === "fantasma" && !a.caido), viaja = /^(anda|corre|entra|sai)_(dir|esq)$/.test(a.mov) && !a.caido, V = Math.min(a.mov.startsWith("corre") ? 620 : 300, 640 / d);
+    const posX = (q: number) => { if (a.mov.startsWith("anda") || a.mov.startsWith("corre")) return a.x + (q - d / 2) * V * dir;
+      if (a.mov.startsWith("entra_")) { const u = 1 - Math.min(1, q / Math.min(0.6, d * 0.6)); return a.x + (a.mov === "entra_esq" ? -1 : 1) * u * u * 900; }
+      if (a.mov === "sai_dir" || a.mov === "sai_esq") { const u = Math.max(0, (q - Math.max(0, d - 0.5)) / Math.min(0.5, d)); return a.x + dir * u * u * 1100; } return a.x; };
+    // recuo da câmera que segue também conta como chão passando
+    const pan = p.camera === "segue_dir" ? 70 : p.camera === "segue_esq" ? -70 : 0, dist = posX(t) - posX(0) + pan * t, vel = (posX(t + 0.017) - posX(Math.max(0, t - 0.017))) / (0.017 + Math.min(0.017, t)) + pan;
+    let x = posX(t), y = chao + a.dy, voo = 0;
+    if (a.mov === "sobe") y += (1 - mola(t)) * 760;
+    if (a.mov === "cai") voo = (1 - Math.min(1, (t + 0.33) / 0.5) ** 2) * 1500; // já entra caindo: o quadro 0 não fica vazio
+    if (a.mov === "sai_cima") voo = Math.max(0, (t - (d - 0.34)) / 0.34) ** 2 * 1900;
+    if (flutua) { voo += 70 + Math.sin(t * 2.6) * 24; x += Math.sin(t * 1.7) * 18; }
+    const k0 = [...a.chaves].reverse().find((k) => t >= k.q * d) ?? a.chaves[0], alvo = (CORPOS[k0.corpo]?.inc ?? 0) + (viaja && corre ? 13 * dir : 0);
+    const q = pose(fig, viaja ? a.chaves.map((k) => ({ ...k, vira: dir * Math.max(0.5, Math.abs(k.vira)) })) : a.chaves, d, t, J, ab, a.caido, viaja ? { dist: dist / e, v: flutua ? 0 : suaviza(Math.abs(vel) / 240), corre, livre: !!fig.l?.umaPerna || fig.l?.roupa === "cauda" || fig.jeito === "bicho" } : undefined);
+    if (!a.caido && Math.abs(alvo) > 1) x -= Math.sin((q.p.inc * Math.PI) / 180) * (fig.tr + 150) * e * (p.quadro === "close" || p.quadro === "medio" ? 0.75 : 0.45); // inclinado continua no quadro
+    if (a.mov === "cai" && !a.caido) { const c = t - 0.17; if (c > 0) { q.p.ey -= 0.16 * Math.exp(-9 * c) * Math.cos(c * 20); q.p.ag += 80 * Math.exp(-8 * c); } else q.p.ey += 0.1; }
+    if (a.mov === "sai_cima") q.p.ag += 80 * suaviza((t - (d - 0.5)) / 0.12) * (voo > 0 ? 0 : 1);
+    const pes = p.quadro === "corpo" || p.quadro === "geral", some = Math.max(0, 1 - voo / 700);
+    const no = <AtorVivo key={i} fig={fig} q={{ ...q, p: { ...q.p, y: q.p.y - voo / e }, ar: q.ar + voo / e }} x={a.caido ? 0 : x} y={a.caido ? 0 : y} e={e} ab={ab} costas={a.costas} semChapeu={a.sem_cabeca} chao={pes && !a.caido && some > 0} sombra={!pes || a.caido || some < 0.4 ? null : amb.lado > 0 ? [0.5, 0.3] : [-0.3, 0.4]} naMao1={naMao(a.mao_esq, -1)} naMao2={naMao(a.mao_dir, 1)} />;
+    if (!a.caido) return no; const h = rostoAlt(fig) * e * 0.55, cai = 1 - Math.min(1, t / 0.2) ** 2, lado = i % 2 ? -1 : 1; // tomba no começo do plano em vez de já nascer deitado
+    return <g key={i}><ellipse cx={x} cy={y + 14} rx={h * 1.05} ry={30} fill="#1B1038" opacity={0.5} /><g transform={`translate(${x - lado * h * (1 - cai * 0.35)} ${y - fig.lt * e * 0.7 * (1 - cai)}) rotate(${lado * (90 - cai * 38 - 5 * Math.exp(-9 * Math.max(0, t - 0.2)) * Math.sin(Math.max(0, t - 0.2) * 22))})`}>{no}</g></g>;
   };
   const coisa = (o: CoisaO, i: number) => {
     const t0 = o.q * d, dt = t - t0, fim = o.ate * d; if (dt < -0.001 || (o.ate < 1 && t > fim)) return null;
     const du = Math.max(0.1, fim - t0), u = Math.min(1, dt / du); let { x, y, tam, gira } = o;
     switch (o.mov) {
       case "surge": tam *= back(dt); break;
-      case "cai": { const c = Math.min(1, dt / 0.22); y -= (1 - c * c) * 1300; gira += treme(dt - 0.22, 10); break; }
+      case "cai": { const c = Math.min(1, dt / 0.26), r = dt - 0.26; y -= (1 - c * c) * 1300; if (r > 0) { y -= Math.abs(Math.sin(r * 15)) * 70 * Math.exp(-7 * r); gira += Math.sin(r * 18) * 9 * Math.exp(-6 * r); } break; }
       case "voa_camera": tam *= 0.5 + u * u * 6; gira += dt * 420; break;
       case "gira": gira += dt * 260; break;
       case "flutua": y += Math.sin(dt * 4) * 26; gira += Math.sin(dt * 3) * 5; break;
       case "cruza_dir": x = -250 + u * 1580; break;
       case "cruza_esq": x = 1330 - u * 1580; break;
-      case "sobe": y += (1 - u) * 900; break;
+      case "sobe": y += (1 - mola(dt)) * 900; break;
       case "cresce": tam *= 0.3 + 0.9 * u * u + 0.1; break;
       case "treme": x += Math.sin(Math.floor(s * 24) * 2.4) * 9; break;
       case "balanca": gira += Math.sin(dt * 9) * 14; break;
@@ -100,32 +128,43 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos }: { p: PlanoO; t: n
       default: return null;
     } };
   const cena = <>{p.coisas.filter((o) => o.atras).map(coisa)}{p.atores.map(ator)}{p.coisas.filter((o) => !o.atras).map(coisa)}</>;
-  const foco: P = [540, p.quadro === "medio" || p.quadro === "close" ? 850 : 1250], push = p.camera === "afasta" ? -0.03 : p.camera === "parada" ? 0.012 : p.quadro === "close" ? 0.04 : 0.028;
-  const dx = p.camera === "segue_dir" ? -t * 70 : p.camera === "segue_esq" ? t * 70 : 0, nl = p.numero?.texto.length ?? 1, corpoN = Math.min(390, 1560 / nl), bn = back(t - 0.12);
-  return (<AmbCtx.Provider value={amb}><div style={{ position: "absolute", inset: 0, transform: `translate(${tremor}px, ${tremor * 0.6}px) scale(${1 + Math.abs(tremor) / 500})` }}>
-    <Palco img={noImp ? undefined : p.fundo} t={t} foco={foco} z={ZOOM[p.quadro] + (p.camera.startsWith("segue") ? 0.06 + 0.13 * d : 0) + (tremor ? 0.03 : 0) + (p.camera === "afasta" ? 0.045 * d : 0)} dx={dx} blur={BORRA[p.quadro]} push={push}
-      ceu={noImp || !p.ceu.length ? undefined : <g><Brilhos />{p.ceu.includes("estrelas") && <Estrelas />}{p.ceu.includes("lua") && <Lua y={780} r={440} />}{p.ceu.includes("lua_canto") && <Lua x={300} y={560} r={215} />}
+  const foco: P = [540, p.quadro === "medio" || p.quadro === "close" ? 850 : 1250], push = p.camera === "afasta" ? -0.03 : ["parada", "sobe", "desce", "orbita"].includes(p.camera) ? 0.012 : p.quadro === "close" ? 0.04 : 0.028;
+  const dx = p.camera === "segue_dir" ? -t * 70 : p.camera === "segue_esq" ? t * 70 : p.camera === "orbita" ? (suaviza(t / d) - 0.5) * 90 : 0, nl = p.numero?.texto.length ?? 1, corpoN = Math.min(390, 1560 / nl), bn = back(t - 0.12);
+  // o mergulho entra no rosto de quem fala, sem perder o corpo por baixo
+  const alvoM = p.atores.findIndex((a) => !a.caido), aM = p.atores[alvoM], pivo: P = p.camera === "mergulho" && aM ? [aM.x, Math.min(1500, chao + aM.dy - rostoAlt(figs[alvoM]) * e0 * aM.tam * 0.45)] : [540, 960];
+  // câmera em volta de tudo: [escala, x, y, giro]. A escala cobre a borda que o giro e o passeio abririam
+  const uc = suaviza(t / d), chic = Math.exp(-13 * t);
+  const cam: [number, number, number, number] = p.camera === "mergulho" ? [1 + 0.34 * suaviza((t - d * 0.3) / 0.3), 0, 0, 0] : p.camera === "inclina" ? [1.13, 0, 0, -3.6 + 5.4 * uc] : p.camera === "sobe" ? [1.12, 0, -90 + 180 * uc, 0] : p.camera === "desce" ? [1.12, 0, 90 - 180 * uc, 0]
+    : p.camera === "chicote" ? [1.02 + 0.75 * chic, 380 * chic, 0, 0] : p.camera === "orbita" ? [1.1, (0.5 - uc) * 70, 0, 0] : p.camera === "mao" ? [1.045, Math.sin(t * 3.1) * 12, Math.sin(t * 4.3 + 1) * 13, Math.sin(t * 2.3) * 0.7] : [1, 0, 0, 0];
+  return (<AmbCtx.Provider value={amb}><div style={{ position: "absolute", inset: 0, transformOrigin: `${pivo[0]}px ${pivo[1]}px`, transform: `translate(${tremor + cam[1]}px, ${tremor * 0.6 + cam[2]}px) rotate(${cam[3]}deg) scale(${cam[0] + Math.abs(tremor) / 500})`, filter: p.camera === "chicote" && chic > 0.12 ? `blur(${chic * 12}px)` : undefined }}>
+    <Palco img={noImp ? undefined : p.fundo} t={t} foco={foco} z={ZOOM[p.quadro] + (p.camera === "orbita" ? 0.1 : 0) + (p.camera.startsWith("segue") ? 0.06 + 0.13 * d : 0) + (tremor ? 0.03 : 0) + (p.camera === "afasta" ? 0.045 * d : 0)} dx={dx} blur={BORRA[p.quadro]} push={push} filtro={tinge ? cor.filtro : undefined}
+      ceu={noImp || !p.ceu.length ? undefined : <g><Brilhos />{p.ceu.includes("estrelas") && <Estrelas />}{p.ceu.includes("lua") && <Lua y={780} r={440} cor={cor.lua} />}{p.ceu.includes("lua_canto") && <Lua x={300} y={560} r={215} cor={cor.lua} />}
         {p.ceu.includes("raios") && <g><rect x={-200} y={-200} width={1500} height={2400} fill={amb.sombra} opacity={0.62} /><g transform="translate(540 800)"><Raios s={s} op={0.42} /></g></g>}{p.ceu.includes("brilho") && <circle cx={540} cy={780} r={400} fill="#FFB84A" opacity={0.5} filter="url(#b30)" />}</g>}
       frente={p.moldura && !noImp ? <g><Mato x={-20} y={1970} e={1} /><Mato x={1110} y={1990} e={1.1} /></g> : undefined}>
       {noImp ? <Impacto>{cena}</Impacto> : cena}{p.efeitos.map(efeito)}
-      {p.numero && t > 0.1 && <g transform={`translate(${540 + treme(t - 0.2, 14)} 640) scale(${bn}) rotate(-3)`}><text textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={corpoN} fill="#FFC23A" stroke={K} strokeWidth={34} paintOrder="stroke" strokeLinejoin="round" letterSpacing={-corpoN * 0.035}>{p.numero.texto}</text>
-        <text y={112} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={Math.min(62, 1500 / Math.max(1, p.numero.rotulo.length))} fill="#fff" stroke={K} strokeWidth={15} paintOrder="stroke" strokeLinejoin="round">{p.numero.rotulo}</text></g>}
+      {p.numero && t > 0.1 && <Numero {...p.numero} t={t - 0.1} estilo={D?.numero ?? "carimbo"} cor={cor.numero} w={corpoN} />}
     </Palco></div></AmbCtx.Provider>);
 };
+
+const entra = (tr: string, u: number): React.CSSProperties => tr === "iris" ? { clipPath: `circle(${u * 118}% at 50% 50%)` } : tr === "cortina" ? { clipPath: `polygon(0 0, ${u * 150}% 0, ${u * 150 - 50}% 100%, 0 100%)` } : { transform: `translateX(${(1 - u) * 100}%)` };
 
 export const Orbita: React.FC<OrbitaProps> = (props) => {
   const f = useCurrentFrame(), { fps } = useVideoConfig(), s = f / fps, b = props.boca, fb = Math.round(s * 30);
   const W = React.useMemo(() => palavras(props.legendas), [props.legendas]);
   const elenco = React.useMemo(() => Object.fromEntries(props.elenco.map((x) => [x.id, figura(x)])), [props.elenco]), desenhos = React.useMemo(() => Object.fromEntries(props.desenhos.map((x) => [x.id, x.pecas])), [props.desenhos]);
   const PL = props.planos, i = PL.reduce((a, p, k) => (s >= p.t - 0.001 ? k : a), 0), ab = Math.max(b[fb] ?? 0, 0.6 * (b[fb - 1] ?? 0));
+  // passagem do dia: só quando o cenário muda e com 2,5 s de folga da anterior; o resto é corte seco
+  const tr = props.direcao?.transicao ?? "corte", passa = React.useMemo(() => { const o = new Set<number>(); let u = -9; if (tr !== "corte") PL.forEach((p, k) => { if (k && p.fundo !== PL[k - 1].fundo && p.d > 0.7 && !p.numero && p.t - u > 2.5) { o.add(k); u = p.t; } }); return o; }, [PL, tr]);
+  const ut = passa.has(i) ? suaviza((s - PL[i].t + 0.034) / 0.24) : 1;
   const sons: [number, string, number][] = PL.flatMap((p, k) => [...(k ? [[p.t - 0.1, "corte", 0.28] as [number, string, number]] : []), ...(p.numero ? [[p.t + 0.12, "numero", 0.85] as [number, string, number]] : []), ...p.sons.map((x): [number, string, number] => [p.t + x.q * p.d, x.nome, x.nome === "assobio" ? 0.4 : 0.65])]);
   return (<AbsoluteFill style={{ background: "#1B1236" }}>
     <Audio src={staticFile(props.audio)} />
     {props.musica && <Audio src={staticFile(props.musica.arquivo)} volume={(q) => (props.musica?.volume ?? 0.1) * interpolate(q / fps, [0, 0.3, props.duracao - 1, props.duracao], [0.4, 1, 1, 0.4], C)} />}
     {props.ambiente && <Audio src={staticFile(`sfx/${props.ambiente}.mp3`)} loop volume={0.3} />}
     {sons.filter(([t]) => t >= 0 && t < props.duracao - 0.2).map(([t, n, v], k) => <Sequence key={k} from={Math.round(t * fps)} durationInFrames={36}><Audio src={staticFile(`sfx/${n}.mp3`)} volume={v} /></Sequence>)}
-    <React.Fragment key={i}><PlanoOrbita p={PL[i]} t={s - PL[i].t} s={s} ab={ab} elenco={elenco} desenhos={desenhos} /></React.Fragment>
+    {ut < 1 && <div key={i - 1} style={{ position: "absolute", inset: 0, transform: tr === "empurra" ? `translateX(${-ut * 100}%)` : undefined }}><PlanoOrbita p={PL[i - 1]} t={PL[i - 1].d} s={s} ab={0} elenco={elenco} desenhos={desenhos} dir={props.direcao ?? undefined} /></div>}
+    <div key={i} style={{ position: "absolute", inset: 0, ...(ut < 1 ? entra(tr, ut) : {}) }}><PlanoOrbita p={PL[i]} t={s - PL[i].t} s={s} ab={ab} elenco={elenco} desenhos={desenhos} dir={props.direcao ?? undefined} /></div>
     <div style={{ position: "absolute", inset: 0, opacity: 0.4 }}><Vinheta /></div>
-    <LegendaV6 s={s} W={W} />
+    <LegendaV6 s={s} W={W} destaque={(PALETAS[props.direcao?.paleta ?? "roxa"] ?? PALETAS.roxa).destaque} />
   </AbsoluteFill>);
 };

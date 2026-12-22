@@ -1151,6 +1151,20 @@ def test_prancheta_ruim_diz_o_que_corrigir():
         assert trecho in erros
 
 
+def test_direcao_muda_todo_dia_e_e_cobrada():
+    from datetime import date, timedelta
+    orbita, rot, d = _prancheta_ok()
+    dias = [orbita.direcao(date(2026, 12, 23) + timedelta(k)) for k in range(30)]
+    for a, b in zip(dias, dias[1:]):
+        assert all(a[k] != b[k] for k in ("abertura", "paleta", "transicao", "numero", "cameras", "poses")), (a, b)
+    assert len({str(x) for x in dias}) == 30
+    d["planos"][4]["atores"][0]["dy"] = -300
+    pr = orbita.Prancheta.model_validate(d)
+    erros = " | ".join(orbita.validar(pr, rot, dias[0]))
+    for trecho in ("pose 'cintura'", "poses do dia", "câmera 'aproxima'", "câmera do dia", "no ar"):
+        assert trecho in erros, trecho
+
+
 def test_vocabulario_da_prancheta_existe_no_desenho():
     import re
     from typing import get_args
@@ -1159,6 +1173,13 @@ def test_vocabulario_da_prancheta_existe_no_desenho():
     poses, objs = (base / "poses.ts").read_text(encoding="utf-8"), (base / "objetos.tsx").read_text(encoding="utf-8")
     for nome in get_args(orbita.Corpo) + get_args(orbita.Rosto):
         assert re.search(rf"^  {nome}: ", poses, re.M), nome
+    motor, mov = ((base / n).read_text(encoding="utf-8") for n in ("Orbita.tsx", "movimento.tsx"))
+    for nome in get_args(orbita.Camera)[5:] + orbita.TRANSICOES + orbita.NUMEROS:
+        assert f'"{nome}"' in motor, nome
+    for nome in orbita.PALETAS:
+        assert re.search(rf"^  {nome}: ", motor, re.M), nome
+    for nome in get_args(orbita.Jeito):
+        assert re.search(rf"^  {nome}: ", mov, re.M), nome
     for nome in orbita.OBJETOS:
         assert re.search(rf"\b{nome}: \(", objs), nome
     assert [n for n in orbita.FUNDOS if not (orbita.PASTA_FUNDOS / f"{n}.jpg").exists()] == []
