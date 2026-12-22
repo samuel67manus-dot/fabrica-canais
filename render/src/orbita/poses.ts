@@ -45,6 +45,21 @@ export const CORPOS: Record<string, Pz> = {
   espreguica: { inc: -7, ex1: -120, ey1: -330, b1: -40, h1: "punho", ex2: 90, ey2: -350, b2: 40, h2: "punho", ey: 1.05, cab: -10 },
   rema: { ag: 90, ex1: 90, ey1: 80, b1: 50, h1: "punho", ex2: 60, ey2: 120, b2: -40, h2: "punho", p1x: -90, p2x: 90 },
   conta_segredo: { inc: 14, ag: 20, ex1: -40, ey1: 200, ex2: -20, ey2: -96, b2: 74, cab: 6 },
+  // luta: todas olham para a direita; o adversário usa `espelho`
+  guarda: { inc: 9, ag: 55, ex1: 60, ey1: -40, b1: 62, h1: "punho", ex2: 120, ey2: -30, b2: 58, h2: "punho", p1x: -120, p2x: 90 },
+  soco_prep: { inc: -26, ag: 50, ex1: 110, ey1: 10, b1: 50, h1: "punho", ex2: -120, ey2: 10, b2: -70, h2: "punho", p1x: -130, p2x: 80, cab: -6 },
+  soco: { inc: 30, ag: 40, ex1: -150, ey1: 90, b1: 40, h1: "punho", ex2: 268, ey2: -36, b2: 4, h2: "punho", p1x: -210, p2x: 150, ex: 1.06, ey: 0.96 },
+  arma: { inc: -9, ag: 70, ex1: 120, ey1: 20, b1: 50, h1: "punho", ex2: -150, ey2: -30, b2: -80, h2: "punho", p1x: -140, p2x: 90, cab: -4 },
+  tomba: { inc: -20, ag: 40, ex1: 120, ey1: 30, b1: -30, ex2: 180, ey2: -10, b2: 40, p1x: -60, p2x: 150, p2y: -30, cab: -20, ex: 1.05 },
+  soco_baixo: { inc: 26, ag: 130, ex1: -170, ey1: 60, b1: 40, h1: "punho", ex2: 262, ey2: 120, b2: 8, h2: "punho", p1x: -230, p2x: 170, ex: 1.05, ey: 0.96, cab: 8 },
+  jab: { inc: 16, ag: 40, ex1: 262, ey1: -10, b1: 4, h1: "punho", ex2: -60, ey2: 40, b2: -60, h2: "punho", p1x: -150, p2x: 110 },
+  gancho: { inc: -10, ex1: -110, ey1: 120, b1: 40, h1: "punho", ex2: 120, ey2: -270, b2: 12, h2: "punho", p1x: -60, p2x: 40, p2y: -110, ey: 1.12, ex: 0.92 },
+  chute_alto: { inc: -30, ex1: -200, ey1: 30, b1: -20, h1: "punho", ex2: 90, ey2: 90, b2: -40, h2: "punho", p1x: -40, p2x: 300, p2y: -330 },
+  abaixa: { ag: 150, inc: 26, ey: 0.86, ex: 1.12, ex1: -120, ey1: 120, b1: 40, ex2: 130, ey2: 60, b2: 50, h2: "punho", p1x: -170, p2x: 130 },
+  desvia: { inc: -40, ag: 50, ex1: -150, ey1: -30, b1: -30, ex2: 100, ey2: 40, b2: 60, p1x: -120, p2x: 100, cab: -10 },
+  bloqueia: { inc: -8, ag: 60, ex1: 96, ey1: -120, b1: 66, h1: "punho", ex2: 70, ey2: -110, b2: 74, h2: "punho", p1x: -150, p2x: 90 },
+  atingido: { inc: -36, ex1: 130, ey1: 10, b1: -30, ex2: 190, ey2: -20, b2: 40, p1x: -30, p2x: 170, p2y: -60, cab: -26, ex: 1.05 },
+  arremessado: { inc: -20, ex1: 170, ey1: -60, b1: 20, ex2: 210, ey2: 10, b2: 30, p1x: 120, p1y: -120, p2x: 210, p2y: -60, cab: 18 },
   carrega: { inc: 10, ag: 50, ex1: -10, ey1: -390, b1: -50, h1: "punho", ex2: 10, ey2: -390, b2: 50, h2: "punho" },
 };
 export const ROSTOS: Record<string, Pz> = {

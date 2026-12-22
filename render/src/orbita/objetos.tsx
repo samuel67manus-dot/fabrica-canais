@@ -2,6 +2,7 @@
 import React from "react";
 import { elipse, poli, suave, tubo, P } from "../kit/Toon2";
 import { Chapeu, Gorro, K, Pc } from "../kit/Boneco";
+import { Aperta, Controle, Caixa, GalinhaDe, Senta, Trico } from "../kit/Trajes";
 import { Brilhos, Carta, Estrela, Galinha, Peneira, Redemoinho, Tonto } from "../saci/coisas";
 
 const M = "#9A6B3C", FERRO = "#B9C2D6", OURO = "#FFC93A";
@@ -17,6 +18,10 @@ const Fumaca = ({ s, c = "#D8CFE6", some = 1 }: { s: number; c?: string; some?: 
   return (<g>{b.map((q) => <circle key={q.i} cx={q.x} cy={q.y} r={q.r + 8} fill={K} />)}{b.map((q) => <g key={q.i}><circle cx={q.x} cy={q.y} r={q.r} fill={c} /><circle cx={q.x} cy={q.y} r={q.r} fill={K} opacity={0.24} /><circle cx={q.x - q.r * 0.1} cy={q.y - q.r * 0.12} r={q.r * 0.84} fill={c} /></g>)}</g>); };
 type Pr = { s: number; t: number; c?: string; some?: number };
 export const OBJETOS: Record<string, (p: Pr) => React.ReactNode> = {
+  galinha_grandao: ({ s }) => <GalinhaDe tj="bigorna" s={s} cor="#6F7688" cor2="#7B4A2E" />, galinha_lata: ({ s }) => <GalinhaDe tj="escotilha" s={s + 0.2} cor="#7FA6C9" cor2="#F2EBDD" />, galinha_faisca: ({ s }) => <GalinhaDe tj="faisca" s={s + 0.45} cor="#D6337C" cor2="#D9F24A" />,
+  trico: ({ t }) => <Trico t={t} />, caixa: ({ s }) => <Caixa s={s} />, caixa_muda: ({ s }) => <Caixa s={s} mudo />,
+  galinha_panela: ({ s }) => <GalinhaDe tj="panela" s={s} cor="#EDE6F4" cor2="#A9B2C6" />,
+  senta: ({ s, t }) => <Senta t={t} s={s} />, controle: ({ s }) => <Controle s={s} />, aperta: ({ s, t, c }) => <Aperta t={t} s={s} c={c ?? "#E08A6A"} />,
   redemoinho: ({ s }) => <g transform="translate(0 150) scale(.45)"><Redemoinho s={s} atras h={1000} /><Redemoinho s={s} h={1000} /></g>,
   peneira: () => <Peneira r={150} />, carta: () => <g transform="scale(1.7)"><Carta /></g>, galinha: () => <g transform="scale(.8)"><Galinha /></g>,
   gorro: ({ c }) => <g transform="translate(-20 130)"><Gorro cor={c ?? "#E0312C"} /></g>, chapeu: ({ c }) => <g transform="translate(0 120)"><Chapeu cor={c ?? "#A48A5C"} /></g>,
