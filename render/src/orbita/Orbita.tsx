@@ -102,8 +102,8 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos }: { p: PlanoO; t: n
   const cena = <>{p.coisas.filter((o) => o.atras).map(coisa)}{p.atores.map(ator)}{p.coisas.filter((o) => !o.atras).map(coisa)}</>;
   const foco: P = [540, p.quadro === "medio" || p.quadro === "close" ? 850 : 1250], push = p.camera === "afasta" ? -0.03 : p.camera === "parada" ? 0.012 : p.quadro === "close" ? 0.04 : 0.028;
   const dx = p.camera === "segue_dir" ? -t * 70 : p.camera === "segue_esq" ? t * 70 : 0, nl = p.numero?.texto.length ?? 1, corpoN = Math.min(390, 1560 / nl), bn = back(t - 0.12);
-  return (<AmbCtx.Provider value={amb}><div style={{ position: "absolute", inset: 0, transform: `translate(${tremor}px, ${tremor * 0.6}px)` }}>
-    <Palco img={noImp ? undefined : p.fundo} t={t} foco={foco} z={ZOOM[p.quadro] + (dx ? 0.12 : 0) + (tremor ? 0.03 : 0) + (p.camera === "afasta" ? 0.045 * d : 0)} dx={dx} blur={BORRA[p.quadro]} push={push}
+  return (<AmbCtx.Provider value={amb}><div style={{ position: "absolute", inset: 0, transform: `translate(${tremor}px, ${tremor * 0.6}px) scale(${1 + Math.abs(tremor) / 500})` }}>
+    <Palco img={noImp ? undefined : p.fundo} t={t} foco={foco} z={ZOOM[p.quadro] + (p.camera.startsWith("segue") ? 0.06 + 0.13 * d : 0) + (tremor ? 0.03 : 0) + (p.camera === "afasta" ? 0.045 * d : 0)} dx={dx} blur={BORRA[p.quadro]} push={push}
       ceu={noImp || !p.ceu.length ? undefined : <g><Brilhos />{p.ceu.includes("estrelas") && <Estrelas />}{p.ceu.includes("lua") && <Lua y={780} r={440} />}{p.ceu.includes("lua_canto") && <Lua x={300} y={560} r={215} />}
         {p.ceu.includes("raios") && <g><rect x={-200} y={-200} width={1500} height={2400} fill={amb.sombra} opacity={0.62} /><g transform="translate(540 800)"><Raios s={s} op={0.42} /></g></g>}{p.ceu.includes("brilho") && <circle cx={540} cy={780} r={400} fill="#FFB84A" opacity={0.5} filter="url(#b30)" />}</g>}
       frente={p.moldura && !noImp ? <g><Mato x={-20} y={1970} e={1} /><Mato x={1110} y={1990} e={1.1} /></g> : undefined}>
