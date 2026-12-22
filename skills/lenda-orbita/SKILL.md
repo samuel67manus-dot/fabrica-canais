@@ -58,6 +58,7 @@ reprova quem ignora. Além dela:
 
 - Pé no chão é o padrão: `dy: 0`. `dy` negativo só com algo embaixo (pedra, telhado, alguém caído) ou com `tam` menor, para ficar longe.
 - `salto` e `voa` sobem e descem sozinhos, em arco; use com 0,5 s livre depois. Não use `dy` para pular.
+- A fala diz "de manhã"? O cenário é de dia: `luz: dia` em fundo pintado de noite é reprovado.
 - Quem se desloca usa `anda_*`, `corre_*`, `entra_*` ou `sai_*`: as pernas acompanham o caminho. `flutua` e `jeito: fantasma` são só para quem
   paira na lenda.
 

@@ -34,8 +34,8 @@ export const LUZES: Record<string, Amb> = {
 // cor do dia: gira o cenário da noite e troca lua, destaque e luz do boneco. Dia, pôr do sol e lampião ficam como pintados
 export const PALETAS: Record<string, { filtro?: string; lua: string; destaque: string; numero: string; amb?: Partial<Amb> }> = {
   roxa: { lua: "#FFEBCB", destaque: "#E8501A", numero: "#FFC23A" },
-  azul: { filtro: "hue-rotate(-42deg) saturate(1.05) brightness(1.08)", lua: "#DDF1FF", destaque: "#0B74B8", numero: "#8FE6FF", amb: { tinta: "#2E5FA8", sombra: "#10264E", rim: "#E2F4FF" } },
-  esmeralda: { filtro: "hue-rotate(-92deg) saturate(0.7) brightness(1.1)", lua: "#EEF8C6", destaque: "#0F8A55", numero: "#C6F56E", amb: { tinta: "#2A7A68", sombra: "#0E302E", rim: "#F3FFD2" } },
+  azul: { filtro: "hue-rotate(-42deg) saturate(1.05) brightness(1.08)", lua: "#DDF1FF", destaque: "#D21F4B", numero: "#8FE6FF", amb: { tinta: "#2E5FA8", sombra: "#10264E", rim: "#E2F4FF" } },
+  esmeralda: { filtro: "hue-rotate(-92deg) saturate(0.7) brightness(1.1)", lua: "#EEF8C6", destaque: "#C2185B", numero: "#C6F56E", amb: { tinta: "#2A7A68", sombra: "#0E302E", rim: "#F3FFD2" } },
   brasa: { filtro: "hue-rotate(68deg) saturate(1.05)", lua: "#FFB27A", destaque: "#C2264A", numero: "#FF9A66", amb: { tinta: "#9A2E48", sombra: "#3A0F2C", rim: "#FFD9B0" } },
   dourada: { lua: "#FFE08A", destaque: "#D26A08", numero: "#FFD84A" },
 };
@@ -88,8 +88,9 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: Plan
     if (a.mov === "sai_cima") voo = Math.max(0, (t - (d - 0.34)) / 0.34) ** 2 * 1900;
     if (flutua) { voo += 70 + Math.sin(t * 2.6) * 24; x += Math.sin(t * 1.7) * 18; }
     const k0 = [...a.chaves].reverse().find((k) => t >= k.q * d) ?? a.chaves[0], alvo = (CORPOS[k0.corpo]?.inc ?? 0) + (viaja && corre ? 13 * dir : 0);
-    const q = pose(fig, viaja ? a.chaves.map((k) => ({ ...k, vira: dir * Math.max(0.5, Math.abs(k.vira)) })) : a.chaves, d, t, J, ab, a.caido, viaja ? { dist: dist / e, v: flutua ? 0 : suaviza(Math.abs(vel) / 240), corre, livre: !!fig.l?.umaPerna || fig.l?.roupa === "cauda" || fig.jeito === "bicho" } : undefined);
+    const q = pose(fig, viaja ? a.chaves.map((k) => ({ ...k, vira: dir * Math.max(0.5, Math.abs(k.vira)) })) : a.chaves, d, t, J, ab, a.caido ? 99 : a.mov === "cai" ? 1 : 0, viaja ? { dist: dist / e, v: flutua ? 0 : suaviza(Math.abs(vel) / 240), corre, livre: !!fig.l?.umaPerna || fig.l?.roupa === "cauda" || fig.jeito === "bicho" } : undefined);
     if (!a.caido && Math.abs(alvo) > 1) x -= Math.sin((q.p.inc * Math.PI) / 180) * (fig.tr + 150) * e * (p.quadro === "close" || p.quadro === "medio" ? 0.75 : 0.45); // inclinado continua no quadro
+    // quem despenca não pula de novo ao tocar o chão (semPulo = 1)
     if (a.mov === "cai" && !a.caido) { const c = t - 0.17; if (c > 0) { q.p.ey -= 0.16 * Math.exp(-9 * c) * Math.cos(c * 20); q.p.ag += 80 * Math.exp(-8 * c); } else q.p.ey += 0.1; }
     if (a.mov === "sai_cima") q.p.ag += 80 * suaviza((t - (d - 0.5)) / 0.12) * (voo > 0 ? 0 : 1);
     const pes = p.quadro === "corpo" || p.quadro === "geral", some = Math.max(0, 1 - voo / 700);
@@ -127,7 +128,7 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: Plan
       case "respingo": return dt < 0.45 ? <g key={k}>{[...Array(9)].map((_, j) => { const a = Math.PI * (1.1 + 0.1 * j), v = 520 + (j % 3) * 160; return <Pc key={j} d={elipse([f.x + Math.cos(a) * v * dt, f.y + Math.sin(a) * v * dt * 1.5 + 1500 * dt * dt], 22 + (j % 3) * 9, 28 + (j % 3) * 10)} cor="#8FE0F0" w={40} rim={4} k={6} />; })}</g> : null;
       default: return null;
     } };
-  const cena = <>{p.coisas.filter((o) => o.atras).map(coisa)}{p.atores.map(ator)}{p.coisas.filter((o) => !o.atras).map(coisa)}</>;
+  const cena = <>{p.coisas.filter((o) => o.atras).map(coisa)}{p.efeitos.map((f, i) => (f.tipo === "poeira" ? efeito(f, i) : null))}{p.atores.map(ator)}{p.coisas.filter((o) => !o.atras).map(coisa)}</>;
   const foco: P = [540, p.quadro === "medio" || p.quadro === "close" ? 850 : 1250], push = p.camera === "afasta" ? -0.03 : ["parada", "sobe", "desce", "orbita"].includes(p.camera) ? 0.012 : p.quadro === "close" ? 0.04 : 0.028;
   const dx = p.camera === "segue_dir" ? -t * 70 : p.camera === "segue_esq" ? t * 70 : p.camera === "orbita" ? (suaviza(t / d) - 0.5) * 90 : 0, nl = p.numero?.texto.length ?? 1, corpoN = Math.min(390, 1560 / nl), bn = back(t - 0.12);
   // o mergulho entra no rosto de quem fala, sem perder o corpo por baixo
@@ -141,7 +142,7 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: Plan
       ceu={noImp || !p.ceu.length ? undefined : <g><Brilhos />{p.ceu.includes("estrelas") && <Estrelas />}{p.ceu.includes("lua") && <Lua y={780} r={440} cor={cor.lua} />}{p.ceu.includes("lua_canto") && <Lua x={300} y={560} r={215} cor={cor.lua} />}
         {p.ceu.includes("raios") && <g><rect x={-200} y={-200} width={1500} height={2400} fill={amb.sombra} opacity={0.62} /><g transform="translate(540 800)"><Raios s={s} op={0.42} /></g></g>}{p.ceu.includes("brilho") && <circle cx={540} cy={780} r={400} fill="#FFB84A" opacity={0.5} filter="url(#b30)" />}</g>}
       frente={p.moldura && !noImp ? <g><Mato x={-20} y={1970} e={1} /><Mato x={1110} y={1990} e={1.1} /></g> : undefined}>
-      {noImp ? <Impacto>{cena}</Impacto> : cena}{p.efeitos.map(efeito)}
+      {noImp ? <Impacto>{cena}</Impacto> : cena}{p.efeitos.map((f, i) => (f.tipo === "poeira" ? null : efeito(f, i)))}
       {p.numero && t > 0.1 && <Numero {...p.numero} t={t - 0.1} estilo={D?.numero ?? "carimbo"} cor={cor.numero} w={corpoN} />}
     </Palco></div></AmbCtx.Provider>);
 };

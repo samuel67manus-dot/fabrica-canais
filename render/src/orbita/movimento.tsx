@@ -28,8 +28,8 @@ const ATRASO: Partial<Record<keyof PoseB, number>> = { mx: -0.05, my: -0.05, pal
 const polar = (x: number, y: number, lado: 1 | -1): [number, number] => { let g = Math.atan2(lado * x, y); if (g < -1.75) g += Math.PI * 2; return [g, Math.hypot(x, y)]; };
 
 export type Quadro = { p: PoseB; ar: number; sw: number };
-/** Pose no instante t. `anda` = distância andada (px locais, com sinal) e rapidez 0..1; `ab` = voz. */
-export const pose = (fig: Fig, chaves: CP[], d: number, t: number, J: Jeito, ab: number, deitado = false, anda?: { dist: number; v: number; corre: boolean; livre: boolean }): Quadro => {
+/** Pose no instante t. `anda` = distância andada (px locais, com sinal) e rapidez 0..1; `ab` = voz; `semPulo` = quantas das primeiras poses não pulam. */
+export const pose = (fig: Fig, chaves: CP[], d: number, t: number, J: Jeito, ab: number, semPulo = 0, anda?: { dist: number; v: number; corre: boolean; livre: boolean }): Quadro => {
   const ks = chaves.map((k) => { const c = CORPOS[k.corpo] ?? {}, r = ROSTOS[k.rosto] ?? {}; return { T: k.q * d, k, P: { ...BASE, ...c, ...r, cab: (c.cab ?? 0) + (r.cab ?? 0), v: k.vira, mx: k.olha_x, my: k.olha_y } as PoseB }; });
   const g = (i: number, at: number) => (i === 0 ? 1 : i >= ks.length ? 0 : degrau(t - ks[i].T - at, J));
   const soma = (val: (p: PoseB) => number, at: number) => ks.reduce((a, k, i) => (i ? a + (val(k.P) - val(ks[i - 1].P)) * g(i, at) : val(k.P)), 0);
@@ -42,7 +42,7 @@ export const pose = (fig: Fig, chaves: CP[], d: number, t: number, J: Jeito, ab:
   });
   // pulo de verdade: agacha antes, sobe e desce em parábola, amassa ao cair. Pose no ar nunca fica pendurada
   let ar = 0;
-  ks.forEach(({ T, k }, i) => { const alt = NO_AR[k.corpo]; if (!alt || deitado) return; const T0 = i ? T : T + 0.1, livre = (ks[i + 1]?.T ?? d) - T0, dur = Math.max(0.36, Math.min(0.62, livre)) * Math.sqrt(alt), u = (t - T0) / dur;
+  ks.forEach(({ T, k }, i) => { const alt = NO_AR[k.corpo]; if (!alt || i < semPulo) return; const T0 = i ? T : T + 0.1, livre = (ks[i + 1]?.T ?? d) - T0, dur = Math.max(0.36, Math.min(0.62, livre)) * Math.sqrt(alt), u = (t - T0) / dur;
     if (u < 0) n.ag += 70 * pulso(t - T0 + 0.16, 0.24) * alt;
     else if (u < 1) { const y = 4 * u * (1 - u); ar = Math.max(ar, 780 * dur * dur * y); n.ey += 0.09 * Math.sin(Math.PI * u) * alt; n.p1y -= 46 * y; n.p2y -= 78 * y; }
     else { n.ey -= 0.13 * batida(t - T0 - dur) * alt; n.ag += 46 * Math.exp(-8 * (t - T0 - dur)) * alt; }

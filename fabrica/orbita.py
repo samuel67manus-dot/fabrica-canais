@@ -280,6 +280,8 @@ def validar(pr: Prancheta, rot, dr: dict | None = None) -> list[str]:
             if a.dy < -40 and a.mov != "flutua" and not _apoiado(a, p):
                 erros.append(f"plano {n}: '{a.fig}' está no ar (dy {a.dy}) sem apoio; ponha um objeto ou alguém caído embaixo dele, "
                              "use dy 0, mov 'flutua', a pose 'salto', ou tam menor se ele está mais longe")
+        if p.luz == "dia" and "noite" in FUNDOS[p.fundo]:
+            erros.append(f"plano {n}: luz 'dia' num cenário pintado de noite ('{p.fundo}'); troque o cenário por um de dia")
         if not p.atores and not p.coisas and not p.numero:
             erros.append(f"plano {n}: vazio, sem ator nem objeto")
         if p.numero and any(a.dy <= 0 and p.quadro != "geral" for a in p.atores):
