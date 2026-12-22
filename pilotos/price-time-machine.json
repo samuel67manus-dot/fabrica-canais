@@ -1,29 +1,29 @@
 {
   "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
   "roteiro": {
-    "titulo": "Rule of 72: when your money doubles, in 3 seconds",
-    "descricao": "The rule of 72 tells you how many years it takes money to double, using one division.\nIt works for interest and, flipped around, for inflation eating your savings. Education only, not financial advice.",
+    "titulo": "Rule of 72: when your groceries cost double",
+    "descricao": "The rule of 72 tells you how many years it takes a price, or savings, to double: divide 72 by the yearly rate.\nAt 3% inflation, a $100 cart costs about $203 after 24 years (100 × 1.03^24). Education only, not financial advice.",
     "tags": [
       "rule of 72",
-      "compound interest",
       "inflation",
+      "compound interest",
       "money basics",
       "personal finance education"
     ],
     "palavra_chave": "rule of 72",
-    "mecanismo_gancho": "consequencia",
+    "mecanismo_gancho": "pergunta",
     "ganchos_alternativos": [
-      "Banks use one number to guess how fast money doubles: 72. (numero)",
-      "If you know the rule of 72, you can see the future of your money. (cenario_voce)",
+      "Your $100 grocery cart will cost $200. The rule of 72 says when. (consequencia)",
+      "One division predicts when your money doubles: 72. (numero)",
       "Most people never learn the easiest money math there is. (erro_comum)",
-      "What do 72 and your savings have in common? (pergunta)"
+      "If prices rise 3% a year, your cart doubles in 24 years. (cenario_voce)"
     ],
     "hashtags": [
       "#ruleof72",
-      "#compoundinterest",
+      "#inflation",
       "#moneybasics"
     ],
-    "legenda_tiktok": "rule of 72: one division tells you when money doubles or when inflation halves it",
+    "legenda_tiktok": "rule of 72: one division tells you when prices double and when savings double",
     "fontes": [
       "https://en.wikipedia.org/wiki/Rule_of_72",
       "https://www.bankrate.com/glossary/r/rule-of-72",
@@ -32,90 +32,105 @@
     "cenas": [
       {
         "tipo": "gancho",
-        "fala": "Rule of 72: know when your money doubles.",
+        "fala": "Rule of 72: when does your cart double?",
         "texto": "RULE OF 72",
         "destaque": "72",
-        "icone": "⏳"
+        "icone": "🛒"
       },
       {
         "tipo": "passos",
-        "fala": "The whole trick: divide seventy two by the yearly rate.",
+        "fala": "The whole rule of 72 is one division: seventy two divided by the yearly rate.",
         "texto": "One division",
         "destaque": "division",
         "itens": [
           "72",
-          "÷ yearly rate",
+          "÷ yearly rate %",
           "= years to double"
         ],
-        "icone": "⏳"
+        "icone": "🛒"
       },
       {
         "tipo": "numero",
-        "fala": "Money growing at six percent a year? Seventy two divided by six.",
-        "texto": "72 ÷ 6",
-        "destaque": "6",
-        "numero": {
-          "valor": 12,
-          "unidade": "years to double"
-        },
-        "icone": "🌱"
-      },
-      {
-        "tipo": "comparacao",
-        "fala": "At eight percent, it's nine years. Small change, years of difference.",
-        "texto": "6% vs 8%",
-        "destaque": "8%",
-        "a": {
-          "rotulo": "6% a year",
-          "valor": 12
-        },
-        "b": {
-          "rotulo": "8% a year",
-          "valor": 9
-        }
-      },
-      {
-        "tipo": "revelacao",
-        "fala": "Now flip it. The same math works against you.",
-        "texto": "It works backwards",
-        "destaque": "backwards",
-        "icone": "🔥"
-      },
-      {
-        "tipo": "numero",
-        "fala": "With three percent inflation, prices double in about twenty four years.",
+        "fala": "Prices rising three percent a year? Seventy two divided by three.",
         "texto": "72 ÷ 3",
         "destaque": "3",
         "numero": {
           "valor": 24,
           "unidade": "years"
         },
+        "icone": "🧮"
+      },
+      {
+        "tipo": "grafico",
+        "fala": "So a hundred dollar cart today costs about two hundred and three dollars in twenty four years.",
+        "texto": "Same cart, new price",
+        "destaque": "price",
+        "serie": {
+          "pontos": [
+            {
+              "rotulo": "Now",
+              "valor": 100
+            },
+            {
+              "rotulo": "Yr 12",
+              "valor": 143
+            },
+            {
+              "rotulo": "Yr 24",
+              "valor": 203
+            },
+            {
+              "rotulo": "Yr 36",
+              "valor": 290
+            }
+          ],
+          "prefixo": "$"
+        },
         "icone": "🛒"
       },
       {
         "tipo": "revelacao",
-        "fala": "So cash under the mattress buys about half as much by then.",
-        "texto": "Half the groceries",
+        "fala": "Cash under a mattress buys about half the cart by then.",
+        "texto": "Half a cart",
         "destaque": "Half",
-        "icone": "🛏️"
+        "icone": "💵"
+      },
+      {
+        "tipo": "corrida",
+        "fala": "The rule also works for savings. At eight percent, about nine years. At four, about eighteen.",
+        "texto": "Years to double",
+        "destaque": "double",
+        "barras": [
+          {
+            "rotulo": "8% a year",
+            "valor": 9,
+            "unidade": "years"
+          },
+          {
+            "rotulo": "4% a year",
+            "valor": 18,
+            "unidade": "years"
+          }
+        ],
+        "icone": "🌱"
       },
       {
         "tipo": "lista",
-        "fala": "It's an estimate, best under about ten percent. Math, not a promise.",
+        "fala": "It's a shortcut, not exact, and closest for rates near eight percent.",
         "texto": "The fine print",
         "destaque": "fine",
         "itens": [
-          "Estimate only",
-          "Best under ~10%",
+          "Shortcut, not exact",
+          "Best near 8%",
           "Math, not a promise"
         ]
       },
       {
         "tipo": "final",
-        "fala": "Next time someone quotes you a rate, just divide. That's the rule of 72.",
+        "fala": "Next time a price climbs, divide seventy two by the rate. That's the rule of 72.",
         "texto": "Just divide",
         "destaque": "divide",
-        "icone": "⏳"
+        "icone": "🛒"
       }
     ]
   }

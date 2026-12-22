@@ -483,6 +483,9 @@ def piloto(slug: str, dia) -> dict:
     resumo = {k: meta.get(k) for k in ("titulo", "pauta", "duracao", "nota_retencao", "motivos", "nota_juiz",
                                          "voltas", "avisos_leves", "roteiro_por")}
     resumo["status"] = reg.get("status")
+    # o roteiro final (a fábrica reescreve nas voltas): para conferir os fatos sem baixar o artefato
+    resumo["cenas"] = [{k: c.get(k) for k in ("tipo", "fala", "texto") if c.get(k)} for c in meta.get("cenas", [])]
+    resumo["fontes"] = meta.get("fontes", [])
     (destino / f"{slug}.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2), encoding="utf-8")
     log(f"[piloto] {slug}: {resumo['status']}, {resumo.get('duracao')} s, \"{resumo.get('titulo')}\"")
     return resumo

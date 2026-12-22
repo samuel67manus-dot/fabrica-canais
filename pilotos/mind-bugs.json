@@ -1,111 +1,103 @@
 {
   "pauta": "The spotlight effect: the embarrassing T-shirt experiment",
   "roteiro": {
-    "titulo": "Spotlight effect: they noticed half as much as you think",
-    "descricao": "The spotlight effect is why you think everyone noticed your mistake. Most people didn't.\nIn a 2000 Cornell study, students in an embarrassing T-shirt guessed about twice as many people noticed it as really did.",
+    "titulo": "Spotlight effect: they guessed 50%, only 23% noticed",
+    "descricao": "The spotlight effect is why you think everyone noticed your mistake. In a 2000 Cornell study, students in an embarrassing T-shirt guessed half the room noticed; only 23% did.\nNot medical advice.",
     "tags": [
       "spotlight effect",
       "psychology facts",
       "cognitive bias",
-      "social anxiety tips",
-      "Gilovich study"
+      "Cornell T-shirt study",
+      "Gilovich"
     ],
     "palavra_chave": "spotlight effect",
     "mecanismo_gancho": "cenario_voce",
     "ganchos_alternativos": [
-      "Nobody saw that thing you did. Science checked. (contradicao)",
-      "Half the people you think noticed you? They didn't. (numero)",
-      "Why does one awkward moment replay in your head for years? (pergunta)",
-      "Researchers made students wear the most embarrassing shirt they could find. (historia)"
+      "Half the room didn't notice your shirt. Three quarters did not. (numero)",
+      "Why does one awkward moment replay for years? (pergunta)",
+      "Researchers made students wear the worst shirt they could find. (historia)",
+      "You think everyone is watching. They are watching themselves. (contradicao)"
     ],
     "hashtags": [
       "#spotlighteffect",
       "#psychologyfacts",
       "#cognitivebias"
     ],
-    "legenda_tiktok": "spotlight effect: why you think everyone noticed your mistake, and the study that proves they didn't",
+    "legenda_tiktok": "spotlight effect: why you think everyone noticed your mistake, and the T-shirt study that says they didn't",
     "fontes": [
+      "https://www.psychologytoday.com/us/blog/decisions-that-matter/202206/stuck-in-your-own-spotlight-misery",
       "https://pubmed.ncbi.nlm.nih.gov/10707330/",
-      "https://en.wikipedia.org/wiki/Spotlight_effect",
-      "https://www.psychologytoday.com/us/blog/between-you-and-me/201311/have-you-fallen-prey-to-the-spotlight-effect"
+      "https://en.wikipedia.org/wiki/Spotlight_effect"
     ],
     "cenas": [
       {
         "tipo": "gancho",
-        "fala": "You tripped? The spotlight effect says few noticed.",
-        "texto": "Spotlight effect",
-        "destaque": "Spotlight",
+        "fala": "Everyone saw you trip? Spotlight effect: they didn't.",
+        "texto": "Who saw you trip?",
+        "destaque": "trip",
         "icone": "🔦"
       },
       {
-        "tipo": "revelacao",
-        "fala": "Your brain feels lit up on stage. Everyone else is busy with themselves.",
-        "texto": "Your spotlight is fake",
-        "destaque": "fake",
+        "tipo": "personagem",
+        "fala": "Your brain puts you under a spotlight that only you can see.",
+        "texto": "Everyone's staring at me!",
+        "destaque": "",
+        "humor": "vergonha",
+        "plateia": 4,
         "icone": "🔦"
       },
       {
         "tipo": "passos",
-        "fala": "In two thousand, Cornell researchers made students wear an embarrassing T-shirt into a room.",
+        "fala": "In two thousand, Cornell students put on an embarrassing T-shirt and walked into a room of peers.",
         "texto": "The T-shirt test",
         "destaque": "T-shirt",
         "itens": [
-          "Embarrassing shirt",
-          "Walk into a room",
+          "Wear the shirt",
+          "Walk into the room",
           "Guess who noticed"
         ],
         "icone": "👕"
       },
       {
-        "tipo": "numero",
-        "fala": "Then the students guessed how many people noticed. Around half, they said.",
-        "texto": "Their guess",
-        "destaque": "guess",
-        "numero": {
-          "valor": 50,
-          "unidade": "%",
-          "prefixo": "~"
-        },
-        "icone": "😳"
+        "tipo": "corrida",
+        "fala": "They guessed half the room noticed the shirt. Only twenty three percent did.",
+        "texto": "Guess vs reality",
+        "destaque": "reality",
+        "icone": "👕",
+        "barras": [
+          {
+            "rotulo": "They guessed",
+            "valor": 50,
+            "unidade": "%"
+          },
+          {
+            "rotulo": "Really noticed",
+            "valor": 23,
+            "unidade": "%"
+          }
+        ]
+      },
+      {
+        "tipo": "personagem",
+        "fala": "Everyone else was busy with their own hair, their own phone, their own shirt.",
+        "texto": "My hair... my phone...",
+        "destaque": "",
+        "humor": "pensando",
+        "plateia": 0,
+        "icone": "📱"
       },
       {
         "tipo": "revelacao",
-        "fala": "The real number was about half of their guess.",
-        "texto": "Half of the guess",
-        "destaque": "Half",
-        "icone": "🤷"
-      },
-      {
-        "tipo": "comparacao",
-        "fala": "They expected double the attention they actually got.",
-        "texto": "Guess vs reality",
-        "destaque": "reality",
-        "a": {
-          "rotulo": "Guessed",
-          "valor": 50
-        },
-        "b": {
-          "rotulo": "Really noticed",
-          "valor": 25
-        }
-      },
-      {
-        "tipo": "lista",
-        "fala": "You see every second of your own life. Others catch a glimpse, then go back to their phones.",
-        "texto": "Why it happens",
-        "destaque": "Why",
-        "itens": [
-          "You see everything",
-          "They see a glimpse",
-          "Then they forget"
-        ],
+        "fala": "That's the spotlight effect: you feel like the star, but the light is mostly in your head.",
+        "texto": "Star only in your head",
+        "destaque": "head",
         "icone": "🧠"
       },
       {
         "tipo": "final",
-        "fala": "So next time you replay that awkward moment, remember the spotlight effect lives in your head.",
-        "texto": "Only in your head",
-        "destaque": "head",
+        "fala": "So next time your face goes red, remember the shirt: far fewer people saw you trip.",
+        "texto": "Fewer than you think",
+        "destaque": "Fewer",
         "icone": "🔦"
       }
     ]

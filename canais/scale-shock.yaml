@@ -24,12 +24,14 @@ estruturas:
   - "Se o mundo fosse pequeno: encolhe a Terra/o Sol/a história para o tamanho de algo da mão"
   - "Mito de escala: o tamanho que todo mundo imagina x o tamanho real, com a prova em números"
 visual:
+  icone_px: 340          # 22/12: objeto grande (o juiz achou o emoji pequeno nos pilotos)
   fundo: regua
   caixa_alta: true
   legenda: contorno
   barra_progresso: true
   batida_s: 2.2
 gancho_segunda_pessoa: true
+cenas_extras: [corrida, personagem]   # 22/12: cenas próprias do canal (render/src/CenasExtras.tsx)
 mascote: false
 paleta: {fundo1: "#0a1f44", fundo2: "#123f7a", acento: "#ffb400", acento2: "#00e0c6", texto: "#ffffff"}
 rodape: "Synthetic voice. Animation made in code."

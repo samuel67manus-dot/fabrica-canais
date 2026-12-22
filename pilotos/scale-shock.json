@@ -1,34 +1,132 @@
 {
   "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
   "roteiro": {
-    "titulo": "1 billion seconds is 31 years. A trillion? Wait.",
-    "descricao": "1 billion seconds is almost 32 years, and the trillion is where your brain breaks.\nThe math: 1,000,000 s = 11.6 days, 1,000,000,000 s = 31.7 years, 1,000,000,000,000 s = 31,700 years.",
-    "tags": ["billion seconds", "million vs billion", "how big is a trillion", "scale comparison", "math facts"],
-    "palavra_chave": "billion seconds",
-    "mecanismo_gancho": "numero",
-    "ganchos_alternativos": [
-      "You think a billion is just a bigger million. It isn't. (contradicao)",
-      "If you count to a billion, you won't finish before 30. (consequencia)",
-      "How long is a trillion seconds? Older than the pyramids. (pergunta)",
-      "Most people get this wrong: a billion is not 'a lot of millions'. (erro_comum)"
+    "titulo": "Trillion seconds: the timer that outlived mammoths",
+    "descricao": "A trillion seconds is 31,700 years, so you will never live one. A million seconds is 11.6 days; a billion is 31.7 years.\nThe math is just seconds divided by 86,400 per day and 365.25 days per year.",
+    "tags": [
+      "trillion seconds",
+      "billion seconds",
+      "million vs billion vs trillion",
+      "scale comparison",
+      "math facts"
     ],
-    "hashtags": ["#billionseconds", "#scalecomparison", "#mathfacts"],
-    "legenda_tiktok": "billion seconds vs million seconds: the gap is way bigger than you think",
+    "palavra_chave": "trillion seconds",
+    "mecanismo_gancho": "consequencia",
+    "ganchos_alternativos": [
+      "A million seconds is a vacation. A trillion is all of history. (contradicao)",
+      "Start three timers today. One rings after the mammoths. (cenario_voce)",
+      "How long is a trillion seconds? Longer than writing has existed. (pergunta)",
+      "Most people think a billion is just a big million. (erro_comum)"
+    ],
+    "hashtags": [
+      "#trillionseconds",
+      "#scalecomparison",
+      "#mathfacts"
+    ],
+    "legenda_tiktok": "trillion seconds vs billion vs million: three timers, and one outlives the mammoths",
     "fontes": [
-      "https://simple.wikipedia.org/wiki/1_E9_s",
       "https://simple.wikipedia.org/wiki/1_E6_s",
-      "https://danielmiessler.com/blog/million-billion-trillion"
+      "https://simple.wikipedia.org/wiki/1_E9_s",
+      "https://danielmiessler.com/blog/million-billion-trillion",
+      "https://en.wikipedia.org/wiki/Woolly_mammoth",
+      "https://en.wikipedia.org/wiki/History_of_writing"
     ],
     "cenas": [
-      {"tipo": "gancho", "fala": "A billion seconds is thirty one years.", "texto": "1 BILLION SECONDS", "destaque": "BILLION", "icone": "⏱️"},
-      {"tipo": "numero", "fala": "Start small. You wait one million seconds.", "texto": "One million seconds", "destaque": "million", "numero": {"valor": 11.6, "unidade": "days", "casas": 1}, "icone": "⏱️"},
-      {"tipo": "revelacao", "fala": "That's not even two weeks. About eleven and a half days, a short vacation.", "texto": "Just 11.6 days", "destaque": "days", "icone": "🏖️"},
-      {"tipo": "numero", "fala": "Now multiply by a thousand. One billion seconds.", "texto": "x1000", "destaque": "x1000", "numero": {"valor": 31.7, "unidade": "years", "casas": 1}, "icone": "🎂"},
-      {"tipo": "comparacao", "fala": "Same jump, but now it's thirty one years. Born today, you'd be past thirty.", "texto": "Days vs years", "destaque": "years", "a": {"rotulo": "1 million s (days)", "valor": 11.6}, "b": {"rotulo": "1 billion s (days)", "valor": 11574}},
-      {"tipo": "revelacao", "fala": "And a trillion seconds?", "texto": "1 TRILLION?", "destaque": "TRILLION", "icone": "🏛️"},
-      {"tipo": "numero", "fala": "Thirty one thousand, seven hundred years. Older than writing, older than farming.", "texto": "31,700 years", "destaque": "31,700", "numero": {"valor": 31700, "unidade": "years"}, "icone": "🦣"},
-      {"tipo": "lista", "fala": "So in seconds, a million is a vacation, a billion is a life, a trillion is history.", "texto": "Seconds, scaled", "destaque": "scaled", "itens": ["Million: a vacation", "Billion: half a life", "Trillion: all of history"]},
-      {"tipo": "final", "fala": "Which is why you blink when someone says a billion seconds.", "texto": "Now picture it", "destaque": "picture", "icone": "⏱️"}
+      {
+        "tipo": "gancho",
+        "fala": "You will never live a trillion seconds.",
+        "texto": "1 TRILLION SECONDS?",
+        "destaque": "TRILLION",
+        "icone": "⏱️"
+      },
+      {
+        "tipo": "corrida",
+        "fala": "Start three timers at once: a million, a billion and a trillion seconds.",
+        "texto": "Three timers, one race",
+        "destaque": "race",
+        "icone": "⏱️",
+        "barras": [
+          {
+            "rotulo": "Million",
+            "valor": 1000000,
+            "unidade": "s"
+          },
+          {
+            "rotulo": "Billion",
+            "valor": 1000000000,
+            "unidade": "s"
+          },
+          {
+            "rotulo": "Trillion",
+            "valor": 1000000000000,
+            "unidade": "s"
+          }
+        ]
+      },
+      {
+        "tipo": "numero",
+        "fala": "The million timer rings first, after eleven and a half days.",
+        "texto": "Million: rings first",
+        "destaque": "first",
+        "numero": {
+          "valor": 11.6,
+          "unidade": "days",
+          "casas": 1
+        },
+        "icone": "🏖️"
+      },
+      {
+        "tipo": "personagem",
+        "fala": "Start the billion timer at birth and you hear it at thirty one.",
+        "texto": "Ring! I'm 31?!",
+        "destaque": "",
+        "humor": "surpreso",
+        "icone": "🎂"
+      },
+      {
+        "tipo": "corrida",
+        "fala": "Next to the trillion timer, that billion bar is basically nothing.",
+        "texto": "Billion vs trillion",
+        "destaque": "trillion",
+        "barras": [
+          {
+            "rotulo": "Billion",
+            "valor": 31.7,
+            "unidade": "years"
+          },
+          {
+            "rotulo": "Trillion",
+            "valor": 31700,
+            "unidade": "years"
+          }
+        ]
+      },
+      {
+        "tipo": "revelacao",
+        "fala": "The trillion timer needs thirty one thousand, seven hundred years.",
+        "texto": "31,700 YEARS",
+        "destaque": "31,700",
+        "icone": "🦣"
+      },
+      {
+        "tipo": "lista",
+        "fala": "Started back then, mammoths still walked the Earth, and nobody had written a single word.",
+        "texto": "31,700 years ago",
+        "destaque": "ago",
+        "itens": [
+          "Mammoths: alive",
+          "Farming: not yet",
+          "Writing: not yet"
+        ],
+        "icone": "🦣"
+      },
+      {
+        "tipo": "final",
+        "fala": "So relax. Not you, not anyone, will ever live a trillion seconds.",
+        "texto": "Not even close",
+        "destaque": "close",
+        "icone": "⏱️"
+      }
     ]
   }
 }

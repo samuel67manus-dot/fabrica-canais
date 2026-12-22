@@ -1032,3 +1032,27 @@ def test_pautas_dos_canais_novos_tem_10_ideias():
     from fabrica import pauta
     for s in NOVOS:
         assert len(pauta._banco(s)) >= 10
+
+
+def test_cenas_proprias_so_no_canal_que_as_tem():
+    from fabrica import config as cfg, roteiro
+    from fabrica.__main__ import carregar_piloto
+    d = carregar_piloto("map-twist")["roteiro"]
+    rot = roteiro.Roteiro.model_validate(d)
+    assert any(c.tipo == "mapa" for c in rot.cenas)
+    assert roteiro.validar_roteiro(rot, cfg.carregar_canal("map-twist")) == []
+    # o mesmo roteiro num canal antigo é reprovado (tipo que não existe lá)
+    erros = roteiro.validar_roteiro(rot, cfg.carregar_canal("tiny-big-facts"))
+    assert any("não existe neste canal" in e for e in erros)
+    # país com nome fora do Natural Earth é pego antes do render
+    ruim = dict(d, cenas=[dict(c, paises=["Belgica"]) if c["tipo"] == "mapa" else c for c in d["cenas"]])
+    assert any("não está no mapa" in e for e in roteiro.validar_roteiro(roteiro.Roteiro.model_validate(ruim), cfg.carregar_canal("map-twist")))
+
+
+def test_pilotos_usam_2_cenas_proprias():
+    from fabrica import config as cfg
+    from fabrica.__main__ import carregar_piloto
+    for s in NOVOS:
+        extras = set(cfg.carregar_canal(s)["cenas_extras"])
+        usadas = {c["tipo"] for c in carregar_piloto(s)["roteiro"]["cenas"]} & extras
+        assert len(usadas) >= 2, s

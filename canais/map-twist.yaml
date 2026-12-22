@@ -22,12 +22,14 @@ estruturas:
   - "Contagem: 3 lugares do mapa, do estranho ao mais estranho"
   - "E se: muda uma coisa no mapa (um rio, uma montanha, um país) e mostra o efeito"
 visual:
+  icone_px: 340          # 22/12: objeto grande (o juiz achou o emoji pequeno nos pilotos)
   fundo: meridianos
   caixa_alta: false
   legenda: caixa
   barra_progresso: false
   batida_s: 2.8
 gancho_segunda_pessoa: true
+cenas_extras: [mapa, personagem]   # 22/12: cenas próprias do canal (render/src/CenasExtras.tsx)
 mascote: false
 paleta: {fundo1: "#06302e", fundo2: "#0f5c57", acento: "#ff6b35", acento2: "#f7e9c4", texto: "#ffffff"}
 rodape: "Synthetic voice. Animation made in code."

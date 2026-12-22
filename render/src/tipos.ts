@@ -1,13 +1,20 @@
 export type Palavra = { t: number; d: number; w: string };
 export type Cena = {
-  tipo: "gancho" | "numero" | "comparacao" | "lista" | "passos" | "revelacao" | "mascote" | "final";
+  tipo: "gancho" | "numero" | "comparacao" | "lista" | "passos" | "revelacao" | "mascote" | "final"
+    | "mapa" | "corrida" | "grafico" | "personagem"; // os 4 últimos: cenas próprias dos canais novos (CenasExtras.tsx)
   texto: string;
   destaque?: string;
   numero?: { valor: number; unidade?: string; prefixo?: string; casas?: number };
   a?: { rotulo: string; valor: number };
   b?: { rotulo: string; valor: number };
   itens?: string[];
-  icone?: string; // emoji do objeto/animal da cena (19/12: o juiz viu vídeo inteiro sem o objeto na tela)
+  icone?: string;
+  paises?: string[]; // mapa: nomes em inglês (Natural Earth), o 1º em destaque
+  pino?: { lat: number; lon: number; rotulo?: string };
+  barras?: { rotulo: string; valor: number; unidade?: string }[]; // corrida
+  serie?: { pontos: { rotulo: string; valor: number }[]; prefixo?: string; unidade?: string }; // grafico
+  humor?: "feliz" | "vergonha" | "pensando" | "surpreso"; // personagem
+  plateia?: number; // personagem: bonecos de costas em volta (0 a 6) // emoji do objeto/animal da cena (19/12: o juiz viu vídeo inteiro sem o objeto na tela)
   inicio: number;
   duracao: number;
 };
@@ -27,7 +34,8 @@ export type Canal = {
     zoom_total?: number; // zoom lento da cena (1 = parado); ajustado por fabrica/ajuste.py
     entrada?: number; // força do "soco" de câmera na entrada da cena
     deriva_px?: number; // balanço lateral da câmera
-    legenda_px?: number; // tamanho da legenda palavra a palavra
+    legenda_px?: number;
+    icone_px?: number; // tamanho do objeto da cena (22/12: o juiz achou o emoji pequeno nos canais novos) // tamanho da legenda palavra a palavra
   };
 };
 export type Props = {
