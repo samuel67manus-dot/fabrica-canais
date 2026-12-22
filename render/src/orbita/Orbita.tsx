@@ -76,7 +76,7 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: Plan
   // no quadro "corpo" a escala sobe até o rosto do mais baixo ficar acima da faixa da legenda, sem cortar o mais alto
   const alts = p.atores.flatMap((a, i) => (a.caido || Math.abs(a.dy) > 120 || (a.prof ?? 0) > 0.12 || a.mov === "vem" || a.mov === "vai" ? [] : [rostoAlt(figs[i]) * a.tam]));
   const e0 = p.quadro === "corpo" && alts.length ? Math.max(0.6, Math.min(1.45, 1240 / Math.max(...alts), Math.max(ESC.corpo, 800 / Math.min(...alts)))) : p.quadro === "geral" && alts.length ? Math.min(ESC.geral, 610 / Math.max(...alts)) : ESC[p.quadro];
-  const desenha = (nome: string, cor?: string | null, t0 = t) => (desenhos[nome] ? <Livre pecas={desenhos[nome]} /> : OBJETOS[nome]?.({ s, t: t0, c: cor ?? undefined }) ?? null);
+  const desenha = (nome: string, cor?: string | null, t0 = t, some = 1) => (desenhos[nome] ? <Livre pecas={desenhos[nome]} /> : OBJETOS[nome]?.({ s, t: t0, c: cor ?? undefined, some }) ?? null);
   const naMao = (nome: string | null | undefined, lado: 1 | -1) => { if (!nome) return undefined; const [x, y, e] = PEGA[nome] ?? [0, -40, 0.62]; return <g transform={`rotate(${lado * 10}) translate(${x} ${y * e}) scale(${e})`}>{desenha(nome)}</g>; };
   const media = figs.length ? figs.reduce((a, f) => a + rostoAlt(f), 0) / figs.length : 0;
   const chao = p.quadro === "geral" ? 1820 : p.quadro === "corpo" ? 1670 : Math.min((p.quadro === "medio" ? 800 : 730) + media * e0, 880 + Math.min(...alts, 2000) * e0);
@@ -132,7 +132,7 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: Plan
       case "chove": return <g key={i}>{[...Array(14)].map((_, k) => { const r = (n: number) => { const v = Math.sin((k + 1) * 12.9 + n * 7.7) * 43758.5; return v - Math.floor(v); }; return <g key={k} transform={`translate(${r(1) * 1080} ${((r(2) * 2200 + Math.floor(s * 15) / 15 * 1700) % 2300) - 200}) rotate(${r(3) * 360 + s * 160}) scale(${o.tam * (0.7 + 0.5 * r(4))})`}>{desenha(o.obj, o.cor)}</g>; })}</g>;
     }
     const pe = y0 + 185 * t1, alto = Math.max(0, y0 - y), cs = noChao || ((p.quadro === "corpo" || p.quadro === "geral") && Math.abs(pe - chao) < 200 && !["voa_camera", "gira"].includes(o.mov));
-    const des = <g key={i}>{cs && o.obj !== "pegada" && o.obj !== "fumaca" && <ellipse cx={x} cy={pe} rx={165 * Math.min(tam, t1) * Math.max(0.3, 1 - alto / 900)} ry={24 * t1 ** 0.5} fill="#120A26" opacity={0.45 * Math.max(0, 1 - alto / 1000)} />}<g transform={`translate(${x} ${y}) rotate(${gira}) scale(${tam * lx} ${tam})`}>{desenha(o.obj, o.cor, dt)}</g></g>;
+    const des = <g key={i}>{cs && o.obj !== "pegada" && !["fumaca", "cheiro"].includes(o.obj) && <ellipse cx={x} cy={pe} rx={165 * Math.min(tam, t1) * Math.max(0.3, 1 - alto / 900)} ry={24 * t1 ** 0.5} fill="#120A26" opacity={0.45 * Math.max(0, 1 - alto / 1000)} />}<g transform={`translate(${x} ${y}) rotate(${gira}) scale(${tam * lx} ${tam})`}>{desenha(o.obj, o.cor, dt, o.ate < 1 ? Math.min(1, Math.max(0, fim - t) / 0.3) : 1)}</g></g>;
     return (o.prof ?? 0) > 0.12 ? <AmbCtx.Provider key={i} value={{ ...amb, tinta: C && !girado ? C.longe : amb.tinta, forca: Math.min(0.55, amb.forca + o.prof! * 0.45) }}>{des}</AmbCtx.Provider> : des;
   };
   const efeito = (f: EfeitoO, i: number) => { const dt = t - f.q * d, k = `${f.tipo}${i}`; if (dt < 0) return null;

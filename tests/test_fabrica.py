@@ -1164,7 +1164,7 @@ def test_direcao_muda_todo_dia_e_e_cobrada():
     assert len({str(x) for x in dias}) == 30
     d["planos"][4]["atores"][0]["dy"] = -300
     d["planos"][5] |= {"fundo": "penhasco", "luz": "dia"}
-    d["planos"][6]["coisas"] = [{"obj": "livro", "x": 300, "y": 700}, {"obj": "fumaca", "x": 500, "y": 1300, "tam": 5}]
+    d["planos"][6]["coisas"] = [{"obj": "livro", "x": 300, "y": 700}, {"obj": "cheiro", "x": 500, "y": 1300, "tam": 2.3}]
     pr = orbita.Prancheta.model_validate(d)
     erros = " | ".join(orbita.validar(pr, rot, dias[0]))
     for trecho in ("pose 'cintura'", "poses do dia", "câmera 'aproxima'", "câmera do dia", "no ar", "pintado de noite", "parado no ar", "macarrão", "profundidade do cenário", "'vem' ou 'vai'"):
