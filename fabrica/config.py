@@ -31,8 +31,21 @@ def carregar_canal(slug: str) -> dict:
     return c
 
 
-def todos_canais() -> list[str]:
+def canais_cadastrados() -> list[str]:
+    """Todos os yaml, inclusive os canais novos que ainda não existem no YouTube (ativo: false)."""
     return sorted(p.stem for p in (RAIZ / "canais").glob("*.yaml"))
+
+
+def canal_ativo(slug: str) -> bool:
+    """ativo: false = canal planejado (22/12/2026): fica fora do ciclo diário, da conferência e da análise.
+    Só roda quando é pedido pelo nome (piloto, lote ou --canal). Vira true depois que o dono cria o canal."""
+    c = yaml.safe_load((RAIZ / "canais" / f"{slug}.yaml").read_text(encoding="utf-8")) or {}
+    return c.get("ativo", True) is not False
+
+
+def todos_canais() -> list[str]:
+    """Canais que rodam sozinhos todo dia ("todos")."""
+    return [s for s in canais_cadastrados() if canal_ativo(s)]
 
 
 def data_alvo(txt: str | None) -> date:
@@ -99,6 +112,8 @@ def pode_publicar(canal: dict, real: bool) -> tuple[bool, str]:
     """Três travas: o canal liberado no yaml, a flag --real e PUBLICAR=sim no ambiente."""
     if not real:
         return False, "ensaio (sem --real)"
+    if canal.get("ativo", True) is False:
+        return False, f"canal {canal['slug']} ainda não existe no YouTube (ativo: false)"
     if not canal.get("publicar"):
         return False, f"canal {canal['slug']} com publicar: false"
     if os.environ.get("PUBLICAR", "").lower() != "sim":

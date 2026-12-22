@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       comando:
-        description: "ciclo | produzir | publicar | aprovar | analisar | medir | lote | conferir"
+        description: "ciclo | produzir | publicar | aprovar | analisar | medir | lote | conferir | piloto"
         default: ciclo
       canal:
         description: "todos ou o slug do canal"
@@ -98,8 +98,9 @@ jobs:
           PLATAFORMA: ${{ github.event.inputs.plataforma || 'youtube' }}
           DIA: ${{ steps.data.outputs.dia }}
         run: |
-          case "$CMD" in ciclo|produzir|publicar|aprovar|analisar|medir|lote|conferir) ;; *) echo "comando inválido"; exit 1;; esac
+          case "$CMD" in ciclo|produzir|publicar|aprovar|analisar|medir|lote|conferir|piloto) ;; *) echo "comando inválido"; exit 1;; esac
           if [ "$CMD" = "analisar" ] || [ "$CMD" = "medir" ]; then python -m fabrica "$CMD"; exit $?; fi
+          if [ "$CMD" = "piloto" ]; then python -m fabrica piloto --canal "$CANAL" --data "$DIA"; exit $?; fi
           if [ "$CMD" = "lote" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; python -m fabrica lote --itens "$ITENS"; exit $?; fi
           if [ "$CMD" = "ciclo" ] || [ "$CMD" = "conferir" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; fi
           python -m fabrica "$CMD" --canal "$CANAL" --data "$DIA" --plataforma "$PLATAFORMA" --real
@@ -118,10 +119,13 @@ jobs:
           git config user.email "fabrica-bot@users.noreply.github.com"
           # outra rodada pode ter gravado no meio tempo: junta chave a chave em vez de rebase (dava conflito)
           for i in 1 2 3; do
-            rm -rf /tmp/estado-rodada && mkdir -p /tmp/estado-rodada && cp -r estado pautas /tmp/estado-rodada/
+            rm -rf /tmp/estado-rodada /tmp/previas && mkdir -p /tmp/estado-rodada && cp -r estado pautas /tmp/estado-rodada/
+            if [ -d pilotos/previas ]; then cp -r pilotos/previas /tmp/previas; fi   # prévias dos pilotos (jpg + json)
             git fetch -q origin main && git reset -q --hard origin/main
             python -m fabrica.mesclar /tmp/estado-rodada
+            if [ -d /tmp/previas ]; then mkdir -p pilotos/previas && cp -r /tmp/previas/. pilotos/previas/; fi
             git add estado pautas
+            if [ -d pilotos/previas ]; then git add pilotos/previas; fi
             git diff --cached --quiet && exit 0
             git commit -q -m "estado: ${{ github.run_id }}"
             git push -q origin HEAD:main && exit 0

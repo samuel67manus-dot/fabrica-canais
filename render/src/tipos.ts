@@ -19,7 +19,7 @@ export type Canal = {
   mascote: boolean;
   // identidade visual própria de cada canal (19/12: os 3 canais saíam do mesmo molde)
   visual?: {
-    fundo?: "bolhas" | "listras" | "grade";
+    fundo?: "bolhas" | "listras" | "grade" | "regua" | "meridianos" | "cedulas" | "sinapses";
     caixa_alta?: boolean;
     legenda?: "contorno" | "caixa";
     barra_progresso?: boolean;

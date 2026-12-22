@@ -1,0 +1,56 @@
+# Canal novo (22/12/2026). Ainda NÃO existe no YouTube: ativo: false (só piloto). Ver scale-shock.yaml.
+slug: map-twist
+nome: Map Twist
+idioma: en
+ativo: false
+voz: bf_emma            # Kokoro, inglês britânico (lang_code b)
+lang_code: b
+velocidade: 1.05
+handle: "@MapTwist"
+cta: ""
+formato: short
+duracao_alvo: [32, 45]
+duracao_minima: 20
+duracao_completa: [62, 80]
+duracao_minima_completa: 61
+limite_seguidores: 10000
+jitter_min: 12
+estruturas:
+  - "O mapa mente: o que o mapa mostra x o que é de verdade (tamanho, fronteira, forma)"
+  - "Pergunta de geografia que ninguém sabe responder, com a resposta só na virada"
+  - "Fronteira bizarra: um lugar, a história curta de por que a linha ficou assim"
+  - "Contagem: 3 lugares do mapa, do estranho ao mais estranho"
+  - "E se: muda uma coisa no mapa (um rio, uma montanha, um país) e mostra o efeito"
+visual:
+  fundo: meridianos
+  caixa_alta: false
+  legenda: caixa
+  barra_progresso: false
+  batida_s: 2.8
+gancho_segunda_pessoa: true
+mascote: false
+paleta: {fundo1: "#06302e", fundo2: "#0f5c57", acento: "#ff6b35", acento2: "#f7e9c4", texto: "#ffffff"}
+rodape: "Synthetic voice. Animation made in code."
+musica: null
+estilo: >
+  Geography surprises: weird borders, map distortions, enclaves, countries that are bigger or smaller
+  than they look, places with odd rules of nature. Friendly, curious British narrator. Use flag emoji
+  and real numbers (km, population, year). No crime, no war glorification; disputed borders are called
+  disputed.
+checar_fatos: true
+fontes_minimas: 2
+skills:
+  roteiro: [cartoon-3d-short, humanizer]
+  julgamento: [cartoon-3d-short, animation-principles]
+aprovacao_humana: false
+publicar: false
+youtube:
+  channel_id: ""
+  horario: "15:40"
+  categoria: "27"
+  idioma_audio: en
+  conteudo_sintetico: false
+tiktok:
+  handle: ""
+  horario: "16:10"
+  modo: inbox

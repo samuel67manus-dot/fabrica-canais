@@ -65,6 +65,97 @@ const Fundo: React.FC<{ canal: Canal; cena: number }> = ({ canal, cena }) => {
       </AbsoluteFill>
     );
   }
+  if (tipo === "regua") {
+    // Scale Shock (22/12): régua com marcas que deslizam e um horizonte que se afasta (sensação de escala)
+    const passo = 60;
+    const off = (frame * 6) % passo;
+    const marcas = Array.from({ length: Math.ceil(height / passo) + 2 }, (_, i) => {
+      const y = i * passo - off;
+      const grande = (i + Math.floor((frame * 6) / passo)) % 5 === 0;
+      return <line key={"m" + i} x1={0} y1={y} x2={grande ? 90 : 45} y2={y} stroke={p.acento} strokeWidth={grande ? 6 : 3} opacity={0.35} />;
+    });
+    const aneis = Array.from({ length: 6 }, (_, i) => {
+      const fase = ((frame / 90 + i / 6) % 1);
+      return <circle key={"a" + i} cx={width / 2} cy={height * 0.42} r={60 + fase * width} fill="none" stroke={p.acento2} strokeWidth={4} opacity={0.18 * (1 - fase)} />;
+    });
+    return (
+      <AbsoluteFill style={{ background: `linear-gradient(${170 + cena * 15}deg, ${p.fundo1}, ${p.fundo2})` }}>
+        <svg width={width} height={height} style={{ position: "absolute" }}>{aneis}{marcas}</svg>
+      </AbsoluteFill>
+    );
+  }
+  if (tipo === "meridianos") {
+    // Map Twist (22/12): globo de linhas (paralelos e meridianos) girando devagar atrás do conteúdo
+    const cx = width / 2, cy = height * 0.45, r = width * 0.62;
+    const giro = frame / 3;
+    const meridianos = Array.from({ length: 9 }, (_, i) => {
+      const lon = ((i * 20 + giro) % 180) - 90;
+      const rx = Math.abs(Math.cos((lon * Math.PI) / 180)) * r;
+      return <ellipse key={"lon" + i} cx={cx} cy={cy} rx={rx} ry={r} fill="none" stroke={p.acento2} strokeWidth={3} opacity={0.16} />;
+    });
+    const paralelos = Array.from({ length: 7 }, (_, i) => {
+      const lat = -67.5 + i * 22.5;
+      const y = cy + Math.sin((lat * Math.PI) / 180) * r;
+      const rx = Math.cos((lat * Math.PI) / 180) * r;
+      return <ellipse key={"lat" + i} cx={cx} cy={y} rx={rx} ry={rx * 0.08} fill="none" stroke={p.acento2} strokeWidth={3} opacity={0.16} />;
+    });
+    return (
+      <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 45%, ${p.fundo2}, ${p.fundo1})` }}>
+        <svg width={width} height={height} style={{ position: "absolute" }}>
+          <circle cx={cx} cy={cy} r={r} fill="none" stroke={p.acento} strokeWidth={6} opacity={0.22} />
+          {meridianos}{paralelos}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
+  if (tipo === "cedulas") {
+    // Price Time Machine (22/12): linhas onduladas de cédula (guilhoché) e moedas que sobem
+    const ondas = Array.from({ length: 14 }, (_, i) => {
+      const y0 = (i / 13) * height;
+      let d = `M 0 ${y0}`;
+      for (let x = 0; x <= width; x += 40) {
+        d += ` L ${x} ${y0 + Math.sin(x / 70 + frame / 25 + i) * 22}`;
+      }
+      return <path key={"o" + i} d={d} fill="none" stroke={i % 2 ? p.acento : p.acento2} strokeWidth={3} opacity={0.13} />;
+    });
+    const moedas = Array.from({ length: 12 }, (_, i) => {
+      const vel = 0.6 + ruido(i, 4) * 1.2;
+      const y = height + 80 - ((frame * vel * 3 + ruido(i, 8) * height) % (height + 160));
+      const x = ruido(i, 12) * width;
+      return <circle key={"c" + i} cx={x} cy={y} r={18 + ruido(i, 16) * 22} fill="none" stroke={p.acento} strokeWidth={5} opacity={0.22} />;
+    });
+    return (
+      <AbsoluteFill style={{ background: `linear-gradient(${160 + cena * 20}deg, ${p.fundo1}, ${p.fundo2})` }}>
+        <svg width={width} height={height} style={{ position: "absolute" }}>{ondas}{moedas}</svg>
+      </AbsoluteFill>
+    );
+  }
+  if (tipo === "sinapses") {
+    // Mind Bugs (22/12): rede de neurônios (pontos ligados) com um pulso que corre pelas ligações
+    const nos = Array.from({ length: 16 }, (_, i) => ({
+      x: ruido(i, 21) * width + Math.sin(frame / (50 + i * 5) + i) * 40,
+      y: ruido(i, 23) * height + Math.cos(frame / (60 + i * 4) + i) * 50,
+    }));
+    const ligacoes = [];
+    for (let i = 0; i < nos.length; i++) {
+      const j = (i * 7 + 3) % nos.length;
+      const k = (i * 5 + 1) % nos.length;
+      for (const o of [j, k]) {
+        ligacoes.push(<line key={`l${i}-${o}`} x1={nos[i].x} y1={nos[i].y} x2={nos[o].x} y2={nos[o].y} stroke={p.acento2} strokeWidth={3} opacity={0.14} />);
+      }
+    }
+    const ativo = Math.floor(frame / 12) % nos.length;
+    return (
+      <AbsoluteFill style={{ background: `radial-gradient(circle at 50% ${45 + Math.sin(frame / 70) * 8}%, ${p.fundo2}, ${p.fundo1})` }}>
+        <svg width={width} height={height} style={{ position: "absolute" }}>
+          {ligacoes}
+          {nos.map((n, i) => (
+            <circle key={"n" + i} cx={n.x} cy={n.y} r={i === ativo ? 22 : 10} fill={i === ativo ? p.acento : p.texto} opacity={i === ativo ? 0.55 : 0.2} />
+          ))}
+        </svg>
+      </AbsoluteFill>
+    );
+  }
   if (tipo === "grade") {
     // grade de mapa/planta com uma rota tracejada que anda (Clean Gateway: briefing de assalto)
     const passo = 90;

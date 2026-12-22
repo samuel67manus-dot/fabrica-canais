@@ -1,0 +1,57 @@
+# Canal novo (22/12/2026, pedido dele: "Crie mais canais no YouTube de temas diversos"). Ainda NÃO existe no
+# YouTube: ativo: false tira do ciclo diário; só roda o piloto. Quando ele criar o canal: channel_id, ativo: true
+# e, com o sim dele, publicar: true.
+slug: scale-shock
+nome: Scale Shock
+idioma: en
+ativo: false
+voz: am_fenrir          # Kokoro, voz própria (nenhum outro canal usa)
+lang_code: a
+velocidade: 1.05
+handle: "@ScaleShock"
+cta: ""
+formato: short
+duracao_alvo: [30, 42]
+duracao_minima: 20
+duracao_completa: [62, 80]
+duracao_minima_completa: 61
+limite_seguidores: 10000
+jitter_min: 12
+estruturas:
+  - "Zoom out: começa num objeto pequeno e cada cena multiplica a escala até a virada absurda"
+  - "Corrida: duas coisas competem (velocidade, tamanho, tempo) e o vencedor surpreende"
+  - "Empilhar: quantos X cabem em Y, contando em voz alta até o número final"
+  - "Se o mundo fosse pequeno: encolhe a Terra/o Sol/a história para o tamanho de algo da mão"
+  - "Mito de escala: o tamanho que todo mundo imagina x o tamanho real, com a prova em números"
+visual:
+  fundo: regua
+  caixa_alta: true
+  legenda: contorno
+  barra_progresso: true
+  batida_s: 2.2
+gancho_segunda_pessoa: true
+mascote: false
+paleta: {fundo1: "#0a1f44", fundo2: "#123f7a", acento: "#ffb400", acento2: "#00e0c6", texto: "#ffffff"}
+rodape: "Synthetic voice. Animation made in code."
+musica: null
+estilo: >
+  Mind-bending scale comparisons: sizes, speeds, distances, time spans and huge numbers turned into
+  something you can picture (marbles, football fields, stacked people, seconds on a clock). Every
+  number checked and rounded honestly. Second person, fast escalation, one "wait, what?" per scene.
+  No politics, no disasters for shock value.
+checar_fatos: true
+skills:
+  roteiro: [cartoon-3d-short, humanizer]
+  julgamento: [cartoon-3d-short, animation-principles]
+aprovacao_humana: false
+publicar: false
+youtube:
+  channel_id: ""          # ele cria o canal e cola o id aqui
+  horario: "17:20"
+  categoria: "27"
+  idioma_audio: en
+  conteudo_sintetico: false
+tiktok:
+  handle: ""              # conta do TikTok: passo dele
+  horario: "17:50"
+  modo: inbox

@@ -1,5 +1,6 @@
 import json
 import math
+import os
 from datetime import date
 from pathlib import Path
 
@@ -402,14 +403,14 @@ def test_horario_varia_por_canal_e_dia():
     assert abs((cfg.horario_canal(c, "youtube", d1) - base).total_seconds()) <= c["jitter_min"] * 60
     desvios = {cfg.jitter_minutos("tiny-big-facts", date(2026, 12, 1 + i), 12) for i in range(10)}
     assert len(desvios) > 3
-    horas = {cfg.carregar_canal(s)["youtube"]["horario"] for s in cfg.todos_canais()}
-    assert len(horas) == len(cfg.todos_canais())   # nada de 3 canais no mesmo minuto
+    horas = {cfg.carregar_canal(s)["youtube"]["horario"] for s in cfg.canais_cadastrados()}
+    assert len(horas) == len(cfg.canais_cadastrados())   # nada de 2 canais no mesmo minuto (os novos também)
 
 
 def test_canais_curtos_e_com_identidade_propria():
     from fabrica import config as cfg
     fundos = set()
-    for s in cfg.todos_canais():
+    for s in cfg.canais_cadastrados():
         c = cfg.carregar_canal(s)
         assert c["duracao_alvo"][1] <= 55
         if c.get("metodo") == "orbita-2d":  # Lenda Viva / Living Legend Tales: visual e roteiro próprios (fabrica/lenda.py)
@@ -417,7 +418,7 @@ def test_canais_curtos_e_com_identidade_propria():
         assert len(c.get("estruturas", [])) >= 3
         assert c["tiktok"]["modo"] == "inbox"
         fundos.add(c["visual"]["fundo"])
-    assert len(fundos) == len([s for s in cfg.todos_canais() if cfg.carregar_canal(s).get("metodo") != "orbita-2d"])
+    assert len(fundos) == len([s for s in cfg.canais_cadastrados() if cfg.carregar_canal(s).get("metodo") != "orbita-2d"])
 
 
 def test_estrutura_gira_por_dia(canal):
@@ -990,3 +991,43 @@ def test_banco_de_lendas_tem_regiao_em_todas_as_linhas():
     from fabrica import pauta
     linhas = pauta._banco("lenda-viva")
     assert len({pauta.separar(l)[0] for l in linhas}) >= 10 and all(pauta.separar(l)[0] for l in linhas)
+
+# ---------- canais novos (22/12/2026): ativo: false e vídeo piloto ----------
+NOVOS = ["map-twist", "mind-bugs", "price-time-machine", "scale-shock"]
+
+
+def test_canal_novo_fica_fora_do_ciclo_e_nao_publica():
+    from fabrica import config as cfg
+    for s in NOVOS:
+        assert s in cfg.canais_cadastrados()
+        assert s not in cfg.todos_canais()          # o ciclo diário, a conferência e a análise não rodam
+        c = cfg.carregar_canal(s)
+        assert c["publicar"] is False and c["ativo"] is False
+        os.environ["PUBLICAR"] = "sim"
+        try:
+            pode, motivo = cfg.pode_publicar({**c, "publicar": True}, real=True)
+        finally:
+            os.environ.pop("PUBLICAR", None)
+        assert not pode and "ativo" in motivo        # mesmo com publicar: true, canal inexistente não envia
+
+
+def test_lote_e_canal_pelo_nome_aceitam_canal_novo():
+    from fabrica.__main__ import ler_lote
+    itens = ler_lote("scale-shock@2026-12-01=teste de pauta")
+    assert itens[0][0] == "scale-shock"
+
+
+def test_pilotos_passam_nas_regras_do_roteiro():
+    from fabrica import config as cfg, roteiro
+    from fabrica.__main__ import carregar_piloto
+    for s in NOVOS:
+        d = carregar_piloto(s)
+        rot = roteiro.Roteiro.model_validate(d["roteiro"])
+        assert roteiro.validar_roteiro(rot, cfg.carregar_canal(s)) == [], s
+        assert len({f for f in rot.fontes if f.startswith("http")}) >= 2
+
+
+def test_pautas_dos_canais_novos_tem_10_ideias():
+    from fabrica import pauta
+    for s in NOVOS:
+        assert len(pauta._banco(s)) >= 10
