@@ -368,6 +368,51 @@
       "status_producao": "pronto",
       "titulo": "In Baarle, moving a door changes your country",
       "voltas": 3
+    },
+    "2026-12-03": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.4,
+        "valores": {
+          "batida_s": 2.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "numero",
+        "mapa",
+        "revelacao",
+        "lista",
+        "revelacao",
+        "personagem",
+        "final"
+      ],
+      "duracao": 43.94,
+      "estrutura": "Contagem: 3 lugares do mapa, do estranho ao mais estranho",
+      "juiz_problemas": [
+        "0 s (q00): casa, 'Baarle' e as duas bandeiras estão legíveis, mas nada mostra a fronteira cortando a casa. '1 house in Baarle: 🇧🇪🇳🇱' é um rótulo, não a pergunta que a voz faz; quem vê mudo não recebe a pergunta.",
+        "7,1-13,8 s (q02 e q03): cena de 6,7 s com o mesmo anel e a mesma peça de quebra-cabeça. 'Three spots, getting stranger' anuncia a estrutura em vez de dar um fato, logo na zona em que o público sai.",
+        "8 s (q02): a legenda 'Netherlands Three spots' cobre a segunda linha do título ('bits 🇧🇪') e junta o fim de uma frase com o começo da outra."
+      ],
+      "mecanismo_gancho": "pergunta",
+      "nota": 10.0,
+      "nota_juiz": 6.4,
+      "palavra_chave": "Baarle",
+      "pauta": "Baarle: the town where your front door decides your country",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Baarle: the border runs through a front door",
+      "voltas": 3
     }
   },
   "mind-bugs": {
@@ -458,6 +503,50 @@
       "status_producao": "pronto",
       "titulo": "\"Nobody Noticed\"? Spotlight Effect Study: 23% Did",
       "voltas": 3
+    },
+    "2026-12-03": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.6,
+        "valores": {
+          "batida_s": 2.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "passos",
+        "corrida",
+        "numero",
+        "revelacao",
+        "personagem",
+        "final"
+      ],
+      "duracao": 37.76,
+      "estrutura": "Por que você faz isso: um hábito comum e o mecanismo por trás",
+      "juiz_problemas": [
+        "0 s (q00): o quadro tem olhos e texto legível, mas não mostra o tropeço nem uma pessoa. Quem vê mudo lê 'Spotlight effect: who saw?' e não sabe o que foi visto.",
+        "0 s (q00): o texto abre com o termo técnico, e a situação ('You tripped') só existe na fala.",
+        "10,3 s e 13,7 s (q03, q04): a legenda cai em cima do segundo passo. 'T-shirt' cobre 'Walk into the room' e os dois ficam ilegíveis bem na hora do Barry Manilow."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 6.0,
+      "palavra_chave": "spotlight effect",
+      "pauta": "The spotlight effect: the embarrassing T-shirt experiment",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Spotlight effect: they guessed 46%, reality was 23%",
+      "voltas": 3
     }
   },
   "price-time-machine": {
@@ -546,6 +635,50 @@
       "status": "piloto",
       "status_producao": "pronto",
       "titulo": "When $100 Buys $49: Rule of 72 for Cash",
+      "voltas": 3
+    },
+    "2026-12-03": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.0,
+        "valores": {
+          "batida_s": 2.0,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "passos",
+        "grafico",
+        "revelacao",
+        "corrida",
+        "lista",
+        "final"
+      ],
+      "duracao": 39.16,
+      "estrutura": "Por que ficou caro: a história curta de por que o preço de uma coisa mudou tanto",
+      "juiz_problemas": [
+        "0 s (q00): o carrinho e a palavra-chave já estão legíveis, mas 'Rule of 72: groceries ×2' é rótulo, sem prazo nem valor em dólar. O número forte ($100 → $203) só aparece depois dos 14 s.",
+        "Estrutura do dia não seguida: o pedido é 'Por que ficou caro', a história curta de por que o preço de uma coisa mudou. O vídeo é uma aula genérica da regra de 72, sem época, preço real ou causa.",
+        "Sem fonte: os 3% ao ano entram aos 2,6 s sem dizer que são uma hipótese nem de onde vêm. O canal exige fonte para toda taxa."
+      ],
+      "mecanismo_gancho": "pergunta",
+      "nota": 10.0,
+      "nota_juiz": 6.0,
+      "palavra_chave": "rule of 72",
+      "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Rule of 72: at 3%, a $100 cart hits $203 in 24 years",
       "voltas": 3
     }
   },
@@ -637,6 +770,51 @@
       "status": "piloto",
       "status_producao": "pronto",
       "titulo": "400 Lifetimes Fit in a Trillion Seconds",
+      "voltas": 3
+    },
+    "2026-12-03": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 1.8,
+        "valores": {
+          "batida_s": 1.8,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "personagem",
+        "comparacao",
+        "revelacao",
+        "corrida",
+        "numero",
+        "lista",
+        "final"
+      ],
+      "duracao": 37.365,
+      "estrutura": "Se o mundo fosse pequeno: encolhe a Terra/o Sol/a história para o tamanho de algo da mão",
+      "juiz_problemas": [
+        "0 s (q00): o texto do gancho já está legível, mas o objeto é uma ampulheta genérica. O cartão de crédito, que é a promessa do título, não aparece nem é dito; quem vê mudo não entende que algo vai ser encolhido.",
+        "3,4 s e 6,8 s (q01, q02): a cena que apresenta o cartão ainda mostra a ampulheta, com '11.6 DAYS' em destaque. A fala diz 'one credit card's thickness' e nenhum cartão aparece; nos quadros, ele só surge em 10,2 s.",
+        "3,4 s e 6,8 s (q01, q02): o texto '1 million seconds = 1 card thick' é longo demais. Encosta nas duas bordas, cobre a base do anel e disputa com a legenda logo abaixo, somando três blocos de texto."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 10.0,
+      "nota_juiz": 6.3,
+      "palavra_chave": "trillion seconds",
+      "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "A Trillion Seconds, Shrunk to Credit Cards",
       "voltas": 3
     }
   },

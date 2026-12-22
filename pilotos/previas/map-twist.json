@@ -1,112 +1,121 @@
 {
-  "titulo": "In Baarle, moving a door changes your country",
+  "titulo": "Baarle: the border runs through a front door",
   "pauta": "Baarle: the town where your front door decides your country",
-  "duracao": 36.46,
+  "duracao": 43.94,
   "nota_retencao": 10.0,
   "motivos": [],
   "nota_juiz": 6.4,
   "voltas": [
     {
       "volta": 1,
-      "reprovado": "gancho longo demais: 8 palavras de fala; use até 6\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Baarle: your house can sit in two countries\n1. [gancho] (8 palavras) fala: Baarle: your house can sit in two countries. | tela: Baarle: 🇧🇪 or 🇳🇱?\n2. ["
+      "nota_juiz": 5.5,
+      "problemas": [
+        "Estrutura: o pedido era contagem de 3 lugares do mapa, do estranho ao mais estranho. O vídeo fala só de Baarle, sem contagem nem escalada numerada.",
+        "0 s (q00): casa, bandeiras e texto já legíveis, o que é bom. Mas a casa está inteira, sem linha de fronteira que a corte, e quem vê mudo lê uma pergunta de bandeiras, não 'casa em dois países'.",
+        "0-3 s: a fala entrega o fato inteiro e não deixa pergunta aberta. A pergunta 'Which country is your house in?' só chega aos 21,7 s.",
+        "3,5 s (q01): a cena do mapa abre no mapa-múndi inteiro, cinza, sem Baarle nem os dois países destacados. É o ponto mais fraco, logo na zona de abandono.",
+        "7 s (q02): Bélgica e Holanda aparecem minúsculas na borda direita, o pino cobre os países e o Atlântico ocupa o centro. O recorte encosta na borda da tela e a etiqueta 'Baarle' cola na legenda.",
+        "3,4-8 s: 'and your house might too' repete o gancho sem informação nova.",
+        "3,4-8 s: 'right where Belgium meets the Netherlands' é impreciso. O núcleo de Baarle fica alguns km dentro da Holanda, como a própria cena seguinte diz ('inside Dutch land').",
+        "10,5 s (q03): 'BELGIAN SCRAPS' encosta e invade o anel laranja, com a mesma cor do anel. 'Scraps of Belgium' repete a etiqueta logo abaixo, e a legenda repete o número.",
+        "13,9 e 17,4 s (q04, q05): a virada dos enclaves dentro de enclaves é só texto com uma peça de quebra-cabeça verde genérica. O número 7 não aparece nos quadros, não há mapa nem bandeira holandesa, e o plano quase não muda por 4,7 s.",
+        "20,9 s (q06): a fala diz que a linha corta a sala, mas nenhuma linha aparece. O sofá fica por cima do balão e o abajur sai do quadro.",
+        "24,4 s (q07): a legenda cobre o passo 2 'Check its side', ilegível justo na regra que paga o gancho.",
+        "31,4 s (q09): a legenda cobre o item 3 da lista, sobre 1995, e o texto não se lê.",
+        "26,9-33,4 s: depois da regra da porta, o vídeo cai numa lista administrativa de 6,5 s. É a cena mais longa, traz três fatos numa frase e tira o clímax do lugar.",
+        "34,9 e 37,8 s (q10, q11): o final só repete a regra da porta já dita aos 21,7 s. O texto 'Check the door' fica parado por quase 5 s e o objeto é a porta, não a casa do quadro 0, então a emenda visual é fraca.",
+        "Variedade: quase todos os quadros usam o mesmo fundo verde com globo, emoji no topo e texto no centro."
+      ]
+    },
+    {
+      "volta": 1,
+      "reprovado": "nota do juiz 5.5/10. Problemas: Estrutura: o pedido era contagem de 3 lugares do mapa, do estranho ao mais estranho. O vídeo fala só de Baarle, sem contagem nem escalada numerada.; 0 s (q00): casa, bandeiras e texto já legíveis, o que é bom. Mas a casa está inteira, sem linha de fronteira que a cort"
     },
     {
       "volta": 2,
+      "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Baarle: the border runs through a front door\n1. [gancho] (7 palavras) fala: Baarle: which country is "
+    },
+    {
+      "volta": 3,
       "nota_juiz": 6.4,
       "problemas": [
-        "0 s (q00): o quadro 0 tem porta, Baarle e bandeiras legíveis, mas o texto 'Baarle: 🇧🇪 or 🇳🇱?' não diz que a porta decide o país. Quem vê mudo e não conhece Baarle vê uma porta solta e duas bandeiras; a consequência prometida no título não está na tela.",
-        "0 s: o texto do gancho pergunta 'qual dos dois países?', o mesmo ângulo do título recente 'one house, two countries. Which one wins?'. Fica com cara de repetição do vídeo anterior.",
-        "3,3 s (q01): a cena do mapa abre no mapa-múndi inteiro, sem Baarle visível, enquanto a fala é sobre sofá e cozinha. Imagem e fala não combinam logo no trecho em que o público mais sai.",
-        "6,6 s (q02): o pino fica colado na borda direita do mapa e o Atlântico ocupa quase todo o quadro; a Holanda mal aparece. A divisão da casa entre dois países nunca é mostrada.",
-        "9,9 s a 13,3 s (q03 e q04): os dois quadros mostram o mesmo título e o mesmo único cartão 'Gives land to Breda 🇳🇱'. A fala já terminou em 'paying him rent' e a parte que ele guardou, que explica a fronteira, não aparece escrita. Trecho de 6 s quase parado.",
-        "13,3 s (q04): coroa cortada no topo; a linha preta dos passos desce atrás da legenda até o fim da tela.",
-        "16,6 s (q05): 'Belgium, in pieces' encosta nas duas bordas da tela e fica colado na legenda.",
-        "19,9 s (q06): a legenda cobre as duas barras. Barras de 22 contra 7 comparam quantidades, mas a ideia é um pedaço dentro do outro; o gráfico não mostra isso.",
-        "13,7 a 22,8 s: duas cenas de número seguidas (22 e depois 7) no meio do vídeo, longe da porta. O assunto do gancho some de 7,7 a 22,8 s, 15 s sem porta nem casa.",
-        "22,8 s: a regra de que o país da casa depende de onde fica a porta da frente nunca é explicada com clareza. 'Nudged one woman's border past her front door' é difícil de entender de primeira.",
-        "29,8 s (q09): a virada é só texto com uma janela; a troca de lugar entre porta e janela não é vista, e a seta ↔ sai fina e pequena.",
-        "33,1 s (q10): começo da cena final quase vazio, só o globo e um 'New' apagado, bem depois da revelação.",
-        "33,1 a 36 s: a fala final 'She moved country by moving a door' repete o que a revelação acabou de dizer; só o 'because' acrescenta, por emendar no começo."
-      ]
-    },
-    {
-      "volta": 2,
-      "reprovado": "nota do juiz 6.4/10. Problemas: 0 s (q00): o quadro 0 tem porta, Baarle e bandeiras legíveis, mas o texto 'Baarle: 🇧🇪 or 🇳🇱?' não diz que a porta decide o país. Quem vê mudo e não conhece Baarle vê uma porta solta e duas bandeiras; a consequência prometida no título não está na tela.; 0 s: o texto d"
-    },
-    {
-      "volta": 3,
-      "nota_juiz": 6.3,
-      "problemas": [
-        "Tema repetido: o título recente do canal já é 'Baarle: one house, two countries. Which one wins?'. Este vídeo volta à mesma cidade e à mesma regra da porta; só o caso de 1995 pode ser novidade para quem viu o outro.",
-        "0 s (q00): a porta e o texto grande já estão legíveis, mas não há bandeira, mapa nem 'Baarle' escrito. Quem vê mudo entende 'porta' e 'país', mas não vê a fronteira nem os dois países. A tendência do canal pede mapa com bandeiras no primeiro quadro.",
-        "3,0 a 8,8 s (q01 e q02): quase 6 s com o mesmo boneco parado, a mesma porta e o mesmo balão. A fala cita sofá e cozinha, mas nenhum dos dois aparece como objeto. É o trecho em que o público do canal mais sai.",
-        "3,6 s (q01): o balão encosta nas duas bordas da tela e a porta cobre a borda de cima dele.",
-        "10,9 s (q03): o mapa mostra a Bélgica inteira em laranja, com o pino no alto do quadro. Não aparecem os Países Baixos com nome ou bandeira, nem os enclaves, que são a parte estranha da história.",
-        "12,5 a 18,7 s (q04 e q05): só o passo 'Gives land to Breda' aparece nos dois quadros. Aos 18,2 s a fala já termina em 'paying him tax' e a parte que o duque guardou ainda não está na tela; a linha preta desce para o vazio, passando por trás da legenda.",
-        "21,8 s (q06): o texto '+ 7 Dutch bits inside 🇳🇱' pode ser lido como 'dentro da Holanda'. A fala diz o contrário: os 7 pedaços holandeses ficam dentro dos pedaços belgas.",
-        "24,5 a 30,5 s (q07 e q08): repete a composição de 3 a 8,8 s (boneco laranja, balão, porta em cima) e fica cerca de 6 s sem mudança grande.",
-        "32,7 s (q09): a tela já mostra 'She swapped door and window' e a janela enquanto a voz ainda faz a pergunta ('without moving house'). A resposta vaza antes da hora e mata a virada.",
-        "36,4 s (q10): na entrada da cena final a tela está quase vazia, só com o globo e 'Same' apagado, logo depois da virada."
+        "0 s (q00): casa, 'Baarle' e as duas bandeiras estão legíveis, mas nada mostra a fronteira cortando a casa. '1 house in Baarle: 🇧🇪🇳🇱' é um rótulo, não a pergunta que a voz faz; quem vê mudo não recebe a pergunta.",
+        "7,1-13,8 s (q02 e q03): cena de 6,7 s com o mesmo anel e a mesma peça de quebra-cabeça. 'Three spots, getting stranger' anuncia a estrutura em vez de dar um fato, logo na zona em que o público sai.",
+        "8 s (q02): a legenda 'Netherlands Three spots' cobre a segunda linha do título ('bits 🇧🇪') e junta o fim de uma frase com o começo da outra.",
+        "8 s: o número já conta 20 e corre para 22 enquanto a voz ainda diz 'Three spots'; o dado aparece antes de ser falado.",
+        "16 s (q04): o mapa é quase todo Atlântico, com o pino espremido na borda direita e o título 'All around one village' cortado no topo. Não se vê o recorte dos enclaves, que é a surpresa visual do tema.",
+        "13,8-18,5 s: a fala 'scattered in and around one village, cut off from the rest of Belgium' quase repete 'marooned inside the Netherlands' da cena anterior.",
+        "20 s (q05): enclave dentro de enclave é difícil de entender só com texto, bandeiras e uma matriosca.",
+        "24 s (q06): o título '#1: One' entra encostado na borda esquerda e a tela fica quase vazia no começo do item mais forte.",
+        "28 s (q07): 'two' encosta na borda direita e fica cortado. Os índices '1' e '2' da lista, ao lado de 'Loveren 2' e 'Loveren 19', confundem com o '#1' da contagem.",
+        "32 s (q08): 'Front door 🇧🇪 = home 🇧🇪' quebra em três linhas, a última só com a bandeira, e a porta sai cortada no topo.",
+        "32,3-39,2 s (q09): a melhor história do vídeo fica 7 s num só plano, com boneco parado e balão. 'Swap the window!' não diz que a porta e a janela trocaram de lugar.",
+        "43,4 s (q11): o 'B' de 'Baarle' encosta na borda esquerda e fica cortado, justo no quadro que emenda no começo.",
+        "Estrutura: a contagem promete três lugares, mas #3 e #2 são contagens de pedaços da mesma vila. O item mais estranho, a porta, só chega aos 24 s."
       ]
     },
     {
       "volta": 3,
-      "reprovado": "nota do juiz 6.3/10. Problemas: Tema repetido: o título recente do canal já é 'Baarle: one house, two countries. Which one wins?'. Este vídeo volta à mesma cidade e à mesma regra da porta; só o caso de 1995 pode ser novidade para quem viu o outro.; 0 s (q00): a porta e o texto grande já estão legíve"
+      "reprovado": "nota do juiz 6.4/10. Problemas: 0 s (q00): casa, 'Baarle' e as duas bandeiras estão legíveis, mas nada mostra a fronteira cortando a casa. '1 house in Baarle: 🇧🇪🇳🇱' é um rótulo, não a pergunta que a voz faz; quem vê mudo não recebe a pergunta.; 7,1-13,8 s (q02 e q03): cena de 6,7 s com o mesmo anel "
     }
   ],
-  "avisos_leves": [
-    "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop"
-  ],
+  "avisos_leves": [],
   "roteiro_por": "claude-code",
   "status": "pronto",
   "cenas": [
     {
       "tipo": "gancho",
-      "fala": "In Baarle, doors pick your country.",
-      "texto": "Baarle: 🇧🇪 or 🇳🇱?"
-    },
-    {
-      "tipo": "mapa",
-      "fala": "Your house here can have its sofa in Belgium and its kitchen in the Netherlands.",
-      "texto": "Sofa 🇧🇪, kitchen 🇳🇱"
-    },
-    {
-      "tipo": "passos",
-      "fala": "Blame a duke. In 1198 he gave some land away, but kept the bits paying him rent.",
-      "texto": "1198: a duke splits Baarle"
-    },
-    {
-      "tipo": "numero",
-      "fala": "What he kept is Belgian now, in twenty two scraps surrounded by Dutch land.",
-      "texto": "Belgium, in pieces"
-    },
-    {
-      "tipo": "comparacao",
-      "fala": "And inside those scraps sit seven bits of the Netherlands.",
-      "texto": "Holes inside the holes"
+      "fala": "Baarle: which country is your house in?",
+      "texto": "1 house in Baarle: 🇧🇪🇳🇱"
     },
     {
       "tipo": "personagem",
-      "fala": "Then a survey nudged one woman's border past her front door. Suddenly, her house was Dutch.",
-      "texto": "Wait, I live in the Netherlands?"
+      "fala": "Your sofa could be in Belgium and your kitchen in the Netherlands.",
+      "texto": "Sofa 🇧🇪, kitchen 🇳🇱"
+    },
+    {
+      "tipo": "numero",
+      "fala": "Three spots, getting stranger. Number three: twenty-two pieces of Belgium, marooned inside the Netherlands.",
+      "texto": "#3: Belgium, in bits 🇧🇪"
+    },
+    {
+      "tipo": "mapa",
+      "fala": "They're scattered in and around one village, cut off from the rest of Belgium.",
+      "texto": "All around one village"
     },
     {
       "tipo": "revelacao",
-      "fala": "So she swapped the door with the window beside it, and was back in Belgium.",
-      "texto": "Door ↔ window = 🇧🇪 again"
+      "fala": "Number two: seven bits of the Netherlands, sitting inside those bits of Belgium.",
+      "texto": "#2: 7 bits of 🇳🇱 inside 🇧🇪"
+    },
+    {
+      "tipo": "lista",
+      "fala": "Number one: a house where the border cuts through the front door, so it has two numbers.",
+      "texto": "#1: One door, two addresses"
+    },
+    {
+      "tipo": "revelacao",
+      "fala": "For everyone else, the front door picks the country.",
+      "texto": "Front door 🇧🇪 = home 🇧🇪"
+    },
+    {
+      "tipo": "personagem",
+      "fala": "In 1995, one woman's door turned out to be Dutch. She swapped it with a window and stayed Belgian.",
+      "texto": "Door 🇳🇱? Swap the window! 🇧🇪"
     },
     {
       "tipo": "final",
-      "fala": "She moved country by moving a door, because",
-      "texto": "New door, new country"
+      "fala": "Move the front door, and your house could change country, so ask again:",
+      "texto": "Baarle: same house, new country?"
     }
   ],
   "fontes": [
-    "https://en.wikipedia.org/wiki/Baarle",
     "https://en.wikipedia.org/wiki/Baarle-Hertog",
+    "https://en.wikipedia.org/wiki/Baarle-Nassau",
+    "https://en.wikipedia.org/wiki/Baarle",
+    "https://www.brusselstimes.com/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door",
+    "https://www.atlasobscura.com/places/house-with-two-numbers",
     "https://www.atlasobscura.com/places/voordeurwissel",
-    "https://www.aol.com/articles/town-where-international-border-runs-193847848.html",
-    "https://www.brusselstimes.com/news/magazine/59439/belgiums-lost-town-of-baarle-hertog/",
-    "https://www.dutchnews.nl/features/2021/08/dutch-destinations-untangle-the-history-of-baarle-nassau-baarle-hertog/"
+    "https://www.defactoborders.org/places/baarle/crazy-border-stories"
   ]
 }
