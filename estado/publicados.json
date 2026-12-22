@@ -336,21 +336,22 @@
       }
     },
     "2026-12-22": {
-      "duracao": 37.44795833333333,
-      "metodo": "orbita-2d",
+      "duracao": 34.1,
+      "metodo": "orbita-v6",
       "motor_voz": "edge",
-      "nota_juiz": 7.0,
+      "nota_juiz": null,
+      "observacao": "22/12: trocado a pedido do dono; o anterior dz2visNt1O0 ficou privado",
       "pauta": "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho",
-      "roteiro_por": "claude-code",
+      "roteiro_por": "manual",
       "status": "pronto",
-      "titulo": "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?",
-      "voltas": 3,
+      "titulo": "Saci-Pererê: uma perna só e ninguém me alcança",
+      "voltas": 1,
       "youtube": {
         "agendado_para": "2026-12-22T22:09:00Z",
         "ficou_sem_agendamento": false,
-        "id": "dz2visNt1O0",
+        "id": "LiLDEMP4KF8",
         "ok": true,
-        "url": "https://youtube.com/shorts/dz2visNt1O0"
+        "url": "https://youtube.com/shorts/LiLDEMP4KF8"
       }
     },
     "2026-12-23": {

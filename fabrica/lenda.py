@@ -2,8 +2,8 @@
 
 Um roteiro bilíngue por dia serve os dois canais: o canal principal (PT) escreve, narra, renderiza e julga até
 ITERACOES voltas; o canal par (EN, yaml `par: lenda-viva`) reaproveita o roteiro final do mesmo dia.
-O visual é a composição `Lenda` (render/src/Lenda.tsx): o roteiro só escolhe dentro de vocabulários fechados
-(personagem, gesto, plano, ação da 2ª figura, efeito). Base: o ep01 Curupira feito à mão no PC (20/12/2026).
+O visual padrão (yaml `visual: orbita-v6`) é a prancheta de planos de fabrica/orbita.py, no estilo do Saci v6 aprovado
+em 22/12/2026. Se ela falhar, entra a composição antiga `Lenda` (render/src/Lenda.tsx) com o mesmo roteiro.
 
 Regra do dono (aprovada 20/12): mitos antigos sem culto vivo e folclore podem; religião viva não; lutas sem
 sangue e sem morte. O prompt pede isso e o código barra as palavras de religião viva (RELIGIAO_VIVA).
@@ -16,6 +16,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 from pathlib import Path
 from typing import Literal
 
@@ -23,7 +24,7 @@ import numpy as np
 import soundfile as sf
 from pydantic import BaseModel, Field, ValidationError
 
-from . import estado, juiz, pauta
+from . import estado, juiz, orbita, pauta
 from .config import ErroFabrica, carregar_canal, pasta_video
 from .qualidade import checar_video
 from .render import capa, renderizar
@@ -32,6 +33,7 @@ ITERACOES = max(1, min(9, int(os.environ.get("FABRICA_ITERACOES", "6"))))
 FPS = 30
 TAXA = 24000
 INICIO, PAUSA, CAUDA = 0.15, 0.28, 0.7
+PRAZO_MIN = float(os.environ.get("FABRICA_LENDA_MIN", "70"))  # com um vídeo pronto na mão, não abre volta nova depois disto
 PALAVRAS = {"pt": (68, 95), "en": (68, 98)}  # ep01: 87 palavras PT = 40 s no edge (2,2 palavras/s)
 
 Gesto = Literal["parado", "olhaPe", "riso", "orgulho", "conta", "abre", "assobia", "tcharam", "aponta", "tras",
@@ -270,6 +272,23 @@ def _kokoro(falas: list[str], canal: dict) -> list[tuple[np.ndarray, list]]:
     return saida
 
 
+def alinhar(fala: str, pal: list) -> list[tuple[float, float, str]]:
+    """Uma entrada por palavra do roteiro. O edge tira a pontuação e junta coisas como "Em 1917" numa entrada só."""
+    toks, quebra = fala.split(), [(t, d, max(1, len(str(w).split()))) for t, d, w in pal]
+    if not toks or not quebra:
+        return []
+    if sum(n for *_, n in quebra) == len(toks):
+        tempos = [(t + d * k / n, d / n) for t, d, n in quebra for k in range(n)]
+    else:  # contagem diferente: reparte o tempo da frase pelo tamanho das palavras
+        ini, fim = quebra[0][0], quebra[-1][0] + quebra[-1][1]
+        pesos = [len(w) + 1 for w in toks]
+        passo, tempos, feito = (fim - ini) / sum(pesos), [], 0
+        for p in pesos:
+            tempos.append((ini + feito * passo, p * passo))
+            feito += p
+    return [(t, d, w) for (t, d), w in zip(tempos, toks)]
+
+
 def narrar(falas: list[str], canal: dict, destino: Path) -> tuple[list[dict], list[tuple[float, float, str]], float, str]:
     """Uma frase por vez (o tempo de cada batida sai exato). Edge com espera; se cair, Kokoro em tudo (voz única)."""
     motor = "edge"
@@ -280,9 +299,7 @@ def narrar(falas: list[str], canal: dict, destino: Path) -> tuple[list[dict], li
         clipes, motor = _kokoro(falas, canal), "kokoro"
     blocos, batidas, palavras, t = [np.zeros(int(INICIO * TAXA), np.float32)], [], [], INICIO
     for fala, (audio, pal) in zip(falas, clipes):
-        toks = fala.split()
-        if len(toks) == len(pal):  # o edge tira a pontuação; a legenda usa as palavras do roteiro
-            pal = [(x[0], x[1], w) for x, w in zip(pal, toks)]
+        pal = alinhar(fala, pal)
         on = np.flatnonzero(np.abs(audio) > 0.012)
         a0, a1 = (on[0], on[-1] + 1) if len(on) else (0, len(audio))
         a0 = max(0, a0 - int(0.03 * TAXA))
@@ -354,7 +371,8 @@ def montar_props(rot: RoteiroLenda, lang: str, canal: dict, batidas: list[dict],
 
 
 # ---------- produção ----------
-def _uma_volta(rot: RoteiroLenda, lang: str, canal: dict, pasta: Path, rascunho: bool, contexto: str) -> dict:
+def _uma_volta(rot: RoteiroLenda, lang: str, canal: dict, pasta: Path, rascunho: bool, contexto: str,
+               pr: "orbita.Prancheta | None" = None, dr: dict | None = None) -> dict:
     """Narra, renderiza, checa e julga. Devolve o resultado da volta (reprovacao = motivo, ou None)."""
     falas = [getattr(b, f"fala_{lang}") for b in rot.batidas]
     wav = pasta / "narracao.wav"
@@ -368,7 +386,18 @@ def _uma_volta(rot: RoteiroLenda, lang: str, canal: dict, pasta: Path, rascunho:
         return res
     video = pasta / "video.mp4"
     props = montar_props(rot, lang, canal, batidas, palavras, wav, total)
-    renderizar(props, wav, video, rascunho=rascunho, composicao="Lenda")
+    if pr:
+        novos = orbita.props(pr, rot, lang, palavras, total, dr)
+        base = {k: props[k] for k in ("lang", "duracao", "audio", "musica", "legendas", "boca")}
+        print(f"[lenda] prancheta: {orbita.ritmo(novos['planos'])}", flush=True)
+        try:
+            renderizar(base | novos, wav, video, rascunho=rascunho, composicao="Orbita")
+        except ErroFabrica as e:
+            print(f"[lenda] prancheta não renderizou ({e}); uso o visual antigo", flush=True)
+            pr = None
+    res["visual"] = "orbita-v6" if pr else "orbita-2d"
+    if not pr:
+        renderizar(props, wav, video, rascunho=rascunho, composicao="Lenda")
     if rascunho:
         return res
     problemas = checar_video(video, total, canal["duracao_alvo"], canal.get("duracao_minima", 20))
@@ -378,6 +407,9 @@ def _uma_volta(rot: RoteiroLenda, lang: str, canal: dict, pasta: Path, rascunho:
     cenas = [{"tipo": f"{b.gesto}/{b.plano}", "inicio": tm["t"], "duracao": tm["d"],
               "texto": getattr(b.numero, f"rotulo_{lang}") if b.numero else "", "fala": getattr(b, f"fala_{lang}")}
              for b, tm in zip(rot.batidas, batidas)]
+    if pr:
+        cenas = [{"tipo": f"{p.fundo}/{p.quadro}", "inicio": x["t"], "duracao": x["d"], "texto": p.piada,
+                  "fala": getattr(p, f"trecho_{lang}")} for p, x in zip(pr.planos, novos["planos"])]
     pac = getattr(rot, lang)
     try:
         ver, _ = juiz.julgar(canal, {"titulo": pac.titulo, "palavra_chave": rot.palavra_chave,
@@ -426,6 +458,12 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         "sobre o fato mais estranho dele vale como o item 7c (mostra algo que o espectador sente: estranheza). "
         "O 'objeto' do item 7a é o personagem na tela. É folclore/mito: 'dizem'/'contam' não é erro de fato.")
 
+    dr = orbita.direcao(dia)
+    v6, pr, arq_pr, inicio = canal.get("visual") == "orbita-v6", None, pasta / "prancheta.json", time.time()
+    if v6:
+        contexto += (" Visual: um plano por pedaço de fala (1 a 2 s), pose que troca rápido e assenta, legenda de 1 ou 2 "
+                     "palavras no centro. Isso é o estilo aprovado, não defeito: cobre se cada plano MOSTRA o que a fala diz. "
+                     "Não peça texto fixo de gancho, emoji nem cartela: a legenda e o número são o único texto deste estilo.")
     melhor, historico, feedback, rot = None, [], "", None
     for volta in range(1, (1 if fixo else ITERACOES) + 1):
         if fixo:
@@ -444,7 +482,19 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
                 print(f"[volta {volta}] reprovada no código: {feedback}", flush=True)
                 historico.append({"volta": volta, "reprovado": feedback[:300]})
                 continue
-        res = _uma_volta(rot, lang, canal, pasta, rascunho, contexto)
+        if v6:
+            try:
+                par_pr = pasta_video(par, dia) / "prancheta.json" if fixo else None
+                if par_pr and par_pr.exists():
+                    pr = orbita.Prancheta.model_validate_json(par_pr.read_text(encoding="utf-8"))
+                    if orbita.validar(pr, rot):
+                        pr = orbita.montar(rot, dr=dr)
+                else:
+                    pr = orbita.montar(rot, feedback if pr else "", pr, dr=dr)
+            except (ErroFabrica, ValidationError) as e:
+                print(f"[lenda] sem prancheta ({str(e)[:200]}); uso o visual antigo nesta volta", flush=True)
+                pr = None
+        res = _uma_volta(rot, lang, canal, pasta, rascunho, contexto, pr, dr)
         if rascunho:
             return {"status": "rascunho"}
         nota = (res["juiz"] or {}).get("nota", -1)
@@ -452,25 +502,32 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         historico.append({"volta": volta, "nota_juiz": nota if nota >= 0 else None, "reprovado": (res["reprovacao"] or "")[:300]})
         so_juiz = res["reprovacao"] is None or res["reprovacao"].startswith(("nota do juiz", "ERRO DE FATO"))
         if video.exists() and so_juiz and (melhor is None or (not erro_fato and nota > melhor[0])):
-            melhor = (nota, rot, res)
+            melhor = (nota, rot, res, pr)
             shutil.copy(video, pasta / "melhor.mp4")
             shutil.copy(pasta / "narracao.wav", pasta / "melhor.wav")
         if res["reprovacao"] is None:
             break
         feedback = res["reprovacao"]
         print(f"[volta {volta}] reprovada: {feedback}", flush=True)
+        if melhor and (time.time() - inicio) / 60 > PRAZO_MIN:
+            print(f"[lenda] {PRAZO_MIN:.0f} min: fico com a melhor volta", flush=True)
+            break
     if melhor is None:
         raise ErroFabrica(f"nenhuma volta da lenda passou: {feedback}")
-    nota, rot, res = melhor
+    nota, rot, res, pr = melhor
     shutil.move(pasta / "melhor.mp4", video)
     (pasta / "melhor.wav").unlink(missing_ok=True)
     arq_rot.write_text(rot.model_dump_json(indent=1), encoding="utf-8")
+    if pr and res["visual"] == "orbita-v6":
+        arq_pr.write_text(pr.model_dump_json(indent=1, exclude_defaults=True), encoding="utf-8")
+    else:
+        arq_pr.unlink(missing_ok=True)
     capa(video, min(1.2, res["duracao"] / 2), pasta / "capa.jpg")
     pac = getattr(rot, lang)
     meta = {"titulo": pac.titulo, "descricao": pac.descricao + "\n\n" + getattr(rot, f"origem_{lang}"), "tags": pac.tags,
             "hashtags": pac.hashtags, "fontes": rot.fontes, "legenda_tiktok": pac.titulo,
             "palavra_chave": rot.palavra_chave, "mecanismo_gancho": rot.mecanismo_gancho,
-            "pauta": tema, "roteiro_por": "par" if fixo else "claude-code", "metodo": "orbita-2d",
+            "pauta": tema, "roteiro_por": "par" if fixo else "claude-code", "metodo": res["visual"],
             "duracao": res["duracao"], "motor_voz": res["motor_voz"], "nota_juiz": nota if nota >= 0 else None,
             "juiz": res["juiz"], "voltas": historico, "lenda": rot.lenda,
             "falas": [getattr(b, f"fala_{lang}") for b in rot.batidas]}
@@ -481,4 +538,4 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
     print(f"[produzir] {slug} {dia}: {status}, {res['duracao']:.1f} s, juiz {meta['nota_juiz']}, \"{pac.titulo}\"", flush=True)
     return estado.atualizar(slug, dia.isoformat(), pauta=tema, status=status, titulo=pac.titulo,
                             nota_juiz=meta["nota_juiz"], duracao=res["duracao"], roteiro_por=meta["roteiro_por"],
-                            voltas=len(historico), metodo="orbita-2d", motor_voz=res["motor_voz"])
+                            voltas=len(historico), metodo=res["visual"], motor_voz=res["motor_voz"])
