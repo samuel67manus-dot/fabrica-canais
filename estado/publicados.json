@@ -82,6 +82,64 @@
         "ok": true,
         "url": "https://youtube.com/shorts/VthO88QGSTs"
       }
+    },
+    "2026-12-23": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.6,
+        "valores": {
+          "batida_s": 2.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "passos",
+        "lista",
+        "passos",
+        "numero",
+        "revelacao",
+        "numero",
+        "revelacao",
+        "lista",
+        "final"
+      ],
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 53.85,
+      "estrutura": "Contra o relógio: linha do tempo com horas e minutos até o golpe",
+      "juiz_problemas": [
+        "9b/9c 0-2,5 s: a fala 'If you jump, you vanish.' é vaga. Não diz de onde se pula, nem avião, nem dinheiro, e não cita D.B. Cooper. Texto ('D.B. Cooper vanished mid-air') e fala não dizem a mesma coisa.",
+        "7d/9b 0 s: o gancho promete um sumiço, mas o título e a virada são sobre o dinheiro que molhou meses depois. O melhor detalhe do vídeo não aparece nos 3 primeiros segundos, nem em imagem nem em texto.",
+        "9a 0 s (q00): o paraquedas aparece e o texto está legível, mas o ícone é pequeno, colorido e de paraquedismo esportivo. Não há avião nem dinheiro: quem não conhece Cooper não entende, no mudo, que é um sequestro de avião com resgate."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 8.5,
+      "nota_juiz": 5.8,
+      "palavra_chave": "D.B. Cooper",
+      "pauta": "D.B. Cooper hijacking 1971 and the ransom that vanished",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "D.B. Cooper jumped. His cash got wet months later",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-23T16:22:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "p_bCyd4gCBg",
+        "ok": true,
+        "url": "https://youtube.com/shorts/p_bCyd4gCBg"
+      }
     }
   },
   "corte-das-coisas": {
@@ -178,6 +236,61 @@
         "url": "https://youtube.com/shorts/1RDgoijANFg"
       }
     },
+    "2026-12-23": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 1.6,
+        "valores": {
+          "batida_s": 1.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "revelacao",
+        "comparacao",
+        "lista",
+        "passos",
+        "revelacao",
+        "final"
+      ],
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 36.16,
+      "estrutura": "Antes e depois: como era antes dessa invenção e o truque que mudou tudo",
+      "juiz_problemas": [
+        "9a 0 s (q00): o objeto é uma calça jeans pequena no topo, não um zíper. Não se vê dente, cursor nem nada abrindo; só o texto diz do que é o vídeo. Repete o erro de objeto já apontado no último vídeo.",
+        "9b 0 s (q00): texto e fala dizem 'abria sozinho', mas o visual não mostra isso: a calça está inteira e fechada. A camada visual do gancho falha.",
+        "9e o vídeo inteiro: nenhum dos 12 quadros mostra um zíper, um dente ou um cursor. O mecanismo é contado só em cartões de texto, num canal que promete mostrar as coisas por dentro."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 10.0,
+      "nota_juiz": 5.6,
+      "palavra_chave": "zíper",
+      "pauta": "Como o zíper fecha (dentes que encaixam e o cursor em Y)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "O zíper abria sozinho até perder os ganchos",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-23T21:27:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "9QHm80ooKUk",
+        "ok": true,
+        "url": "https://youtube.com/shorts/9QHm80ooKUk"
+      }
+    },
     "2026-12-26": {
       "cenas_tipos": [
         "gancho",
@@ -240,6 +353,29 @@
         "ok": true,
         "url": "https://youtube.com/shorts/LiLDEMP4KF8"
       }
+    },
+    "2026-12-23": {
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 34.05308333333333,
+      "metodo": "orbita-2d",
+      "motor_voz": "edge",
+      "nota_juiz": 5.5,
+      "pauta": "Ciclope Polifemo: como Ulisses o enganou dizendo que se chamava \"Ninguém\"",
+      "roteiro_por": "claude-code",
+      "status": "pronto",
+      "titulo": "Polifemo: o ciclope cegado por \"Ninguém\"",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-23T22:04:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "5iBA9hSNFaM",
+        "ok": true,
+        "url": "https://youtube.com/shorts/5iBA9hSNFaM"
+      }
     }
   },
   "living-legend-tales": {
@@ -277,6 +413,29 @@
         "id": "Bh0cddfxXpA",
         "ok": true,
         "url": "https://youtube.com/shorts/Bh0cddfxXpA"
+      }
+    },
+    "2026-12-23": {
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 32.25075,
+      "metodo": "orbita-2d",
+      "motor_voz": "edge",
+      "nota_juiz": 5.5,
+      "pauta": "Ciclope Polifemo: como Ulisses o enganou dizendo que se chamava \"Ninguém\"",
+      "roteiro_por": "par",
+      "status": "pronto",
+      "titulo": "Polyphemus: The Cyclops Blinded by \"Nobody\"",
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2026-12-23T23:59:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "SkjXcdl0yKQ",
+        "ok": true,
+        "url": "https://youtube.com/shorts/SkjXcdl0yKQ"
       }
     }
   },
@@ -1139,6 +1298,62 @@
         "id": "zKSEihhiP5U",
         "ok": true,
         "url": "https://youtube.com/shorts/zKSEihhiP5U"
+      }
+    },
+    "2026-12-23": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.1,
+        "valores": {
+          "batida_s": 2.1,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "passos",
+        "revelacao",
+        "lista",
+        "mascote",
+        "revelacao",
+        "passos",
+        "final"
+      ],
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 35.09,
+      "estrutura": "Contagem: 3 coisas sobre o tema, da menos à mais chocante; a última é a virada",
+      "juiz_problemas": [
+        "9a 0 s (q00): o flamingo está certo e reconhecível, mas pequeno (cerca de 1/8 da altura) e com a perna em cima do anel dourado. O texto domina o quadro.",
+        "9e 0 s (q00): o texto e a fala dizem 'gray', mas o único bicho na tela é rosa. Nada cinza aparece; a contradição só existe no texto.",
+        "7e 0-3 s: 'nasce cinza' é o fato mais repetido sobre flamingos. O detalhe raro do título, a maquiagem, não aparece no gancho e só chega em 10,4 s."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 6.7,
+      "palavra_chave": "flamingos",
+      "pauta": "Why flamingos are pink (carotenoids from food)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Flamingos are born gray, then they put on makeup",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-23T23:08:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "Iqr3Ox9BngU",
+        "ok": true,
+        "url": "https://youtube.com/shorts/Iqr3Ox9BngU"
       }
     }
   }
