@@ -9,6 +9,7 @@ export type Cena = {
   b?: { rotulo: string; valor: number };
   itens?: string[];
   icone?: string;
+  lottie?: string; // emoji animado do Noto (public/lottie/<codepoint>.json), no lugar do emoji parado
   paises?: string[]; // mapa: nomes em inglês (Natural Earth), o 1º em destaque
   pino?: { lat: number; lon: number; rotulo?: string };
   barras?: { rotulo: string; valor: number; unidade?: string }[]; // corrida

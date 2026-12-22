@@ -45,8 +45,8 @@ env:
   FABRICA_ROTEIRO: central,claude-code
   FABRICA_SEGREDO: ${{ secrets.FABRICA_SEGREDO }}
   FABRICA_SAIDA: saida
-  FABRICA_ITERACOES: "3"        # fazer, julgar, identificar e melhorar até 3 voltas
-  FABRICA_NOTA_JUIZ: "8"        # abaixo disso o vídeo espera o seu ok
+  FABRICA_ITERACOES: "6"        # 22/12 (pedido dele): até 6 voltas de fazer, julgar e melhorar (era 3)
+  FABRICA_NOTA_JUIZ: "8.5"      # 22/12: sarrafo do juiz para parar de refazer (era 8); o dia nunca fica sem post
 
 jobs:
   produzir:
@@ -98,8 +98,8 @@ jobs:
           PLATAFORMA: ${{ github.event.inputs.plataforma || 'youtube' }}
           DIA: ${{ steps.data.outputs.dia }}
         run: |
-          case "$CMD" in ciclo|produzir|publicar|aprovar|analisar|medir|lote|conferir|piloto) ;; *) echo "comando inválido"; exit 1;; esac
-          if [ "$CMD" = "analisar" ] || [ "$CMD" = "medir" ]; then python -m fabrica "$CMD"; exit $?; fi
+          case "$CMD" in ciclo|produzir|publicar|aprovar|analisar|medir|lote|conferir|piloto|amostra) ;; *) echo "comando inválido"; exit 1;; esac
+          if [ "$CMD" = "analisar" ] || [ "$CMD" = "medir" ] || [ "$CMD" = "amostra" ]; then python -m fabrica "$CMD"; exit $?; fi
           if [ "$CMD" = "piloto" ]; then python -m fabrica piloto --canal "$CANAL" --data "$DIA"; exit $?; fi
           if [ "$CMD" = "lote" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; python -m fabrica lote --itens "$ITENS"; exit $?; fi
           if [ "$CMD" = "ciclo" ] || [ "$CMD" = "conferir" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; fi

@@ -507,6 +507,9 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
                 break
         if not 1 <= _palavras(rot.cenas[0].texto) <= 5 or len(rot.cenas[0].texto) > 28:
             erros.append("texto do gancho precisa ter 1 a 5 palavras e até 28 letras (ler mudo no 1º segundo, sem cobrir a legenda)")
+    if n and rot.cenas[0].fala.strip() and rot.cenas[0].fala.strip()[-1] not in ".!?…\"'”":
+        # 22/12: o juiz pegou "Se você riscar fósforo na parede," sem o resultado; gancho é frase inteira
+        erros.append("gancho com frase cortada: a fala do gancho termina com o resultado e ponto (. ! ?), sem vírgula no fim")
     if n >= 2 and not (_raizes(rot.cenas[-1].fala) & _raizes(rot.cenas[0].fala + " " + rot.cenas[0].texto)):
         erros.append("final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop")
     if n:
@@ -639,7 +642,7 @@ def hashtags_txt(meta: dict, n: int = 4) -> str:
 
 # Regras de forma/SEO: melhoram o vídeo, mas não valem um dia sem post. Só seguram enquanto ainda há volta
 # para reescrever; na última volta (ou com o escritor fora do ar) o vídeo sai e o aviso fica no log/meta.
-_LEVES = ("final não volta ao gancho", "final com chamada", "mesma sequência de tipos", "título começa com",
+_LEVES = ("final não volta ao gancho", "gancho com frase cortada", "final com chamada", "mesma sequência de tipos", "título começa com",
           "gancho em 3ª pessoa", "gancho sem 'icone'", "só ", "'icone' precisa", "palavra_chave", "título sem a palavra_chave",
           "gancho não diz nem mostra", "1ª linha da descrição", "a 1ª tag", "escreva pelo menos 4 ganchos",
           "mecanismo_gancho", "2ª cena troca", "use 2 a 4 hashtags", "hashtag", "legenda_tiktok", "título com mais de 1 hashtag")

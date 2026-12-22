@@ -28,7 +28,7 @@ from .config import ErroFabrica, carregar_canal, pasta_video
 from .qualidade import checar_video
 from .render import capa, renderizar
 
-ITERACOES = max(1, min(7, int(os.environ.get("FABRICA_ITERACOES", "3"))))
+ITERACOES = max(1, min(9, int(os.environ.get("FABRICA_ITERACOES", "6"))))
 FPS = 30
 TAXA = 24000
 INICIO, PAUSA, CAUDA = 0.15, 0.28, 0.7

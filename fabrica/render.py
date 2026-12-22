@@ -12,9 +12,49 @@ from .config import RAIZ, ErroFabrica
 PASTA_RENDER = RAIZ / "render"
 
 
+CREDITO_LOTTIE = "Animated emoji: Noto Emoji Animation (Google), CC BY 4.0."
+
+
+def lottie_do_emoji(icone: str | None) -> str | None:
+    """Emoji animado do Noto (Google, CC BY 4.0) para o objeto da cena: baixa uma vez para render/public/lottie
+    e devolve o caminho dentro de public/. Sem versão animada (ou sem rede): None, fica o emoji parado."""
+    if not icone or os.environ.get("FABRICA_SEM_LOTTIE"):
+        return None
+    cp = "_".join(f"{ord(ch):x}" for ch in icone if ord(ch) not in (0xFE0F, 0x200D))
+    if not cp:
+        return None
+    pasta = PASTA_RENDER / "public" / "lottie"
+    pasta.mkdir(parents=True, exist_ok=True)
+    arq, falta = pasta / f"{cp}.json", pasta / f"{cp}.sem"
+    if arq.exists():
+        return f"lottie/{cp}.json"
+    if falta.exists():
+        return None
+    try:
+        import requests
+
+        r = requests.get(f"https://fonts.gstatic.com/s/e/notoemoji/latest/{cp}/lottie.json", timeout=15)
+        if r.status_code == 200 and r.text.lstrip().startswith("{"):
+            json.loads(r.text)
+            arq.write_text(r.text, encoding="utf-8")
+            return f"lottie/{cp}.json"
+        if r.status_code == 404:
+            falta.write_text("", encoding="utf-8")
+    except Exception:
+        pass
+    return None
+
+
 def montar_props(canal: dict, cenas: list[dict], palavras: list[dict], audio_nome: str, duracao: float) -> dict:
     campos = ("tipo", "texto", "destaque", "numero", "a", "b", "itens", "icone", "inicio", "duracao",
               "paises", "pino", "barras", "serie", "humor", "plateia")
+    saida = []
+    for c in cenas:
+        item = {k: c[k] for k in campos if c.get(k) not in (None, "", [])}
+        lot = lottie_do_emoji(c.get("icone"))
+        if lot:
+            item["lottie"] = lot
+        saida.append(item)
     return {
         "canal": {
             "nome": canal["nome"],
@@ -24,7 +64,7 @@ def montar_props(canal: dict, cenas: list[dict], palavras: list[dict], audio_nom
             "mascote": bool(canal.get("mascote")),
             "visual": canal.get("visual") or {},
         },
-        "cenas": [{k: c[k] for k in campos if c.get(k) not in (None, "", [])} for c in cenas],
+        "cenas": saida,
         "palavras": palavras,
         "audio": audio_nome,
         "duracao": duracao,
@@ -55,6 +95,12 @@ def renderizar(props: dict, wav: Path, destino: Path, rascunho: bool = False, co
     if rascunho:
         cmd += ["--scale=0.5", "--frames=0-89"]
     r = subprocess.run(cmd, cwd=PASTA_RENDER, capture_output=True, text=True)
+    if r.returncode != 0 and any(c.get("lottie") for c in props.get("cenas", [])):
+        # o emoji animado é extra: se o render quebrar com ele, refaz com o emoji parado (o dia não fica sem vídeo)
+        print("[render] falhou com emoji animado; refaço com o emoji parado: " + (r.stderr or r.stdout)[-300:], flush=True)
+        props = {**props, "cenas": [{k: v for k, v in c.items() if k != "lottie"} for c in props["cenas"]]}
+        arq_props.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
+        r = subprocess.run(cmd, cwd=PASTA_RENDER, capture_output=True, text=True)
     try:
         (publico / nome_audio).unlink()
     except FileNotFoundError:
