@@ -1069,11 +1069,15 @@ def test_pilotos_usam_2_cenas_proprias():
         assert len(usadas) >= 2, s
 
 
-def test_piloto_nao_conta_como_titulo_recente():
+def test_piloto_nao_conta_como_titulo_recente(monkeypatch):
+    # 22/12: o teste lia o estado real e quebrou quando os canais novos tiveram o 1º vídeo de verdade
     from fabrica import pauta
-    for s in NOVOS:
-        assert pauta.titulos_recentes(s) == [] or all("piloto" not in t for t in pauta.titulos_recentes(s))
-        assert pauta.sequencia_anterior(s) == []
+    regs = {"x": {"2026-12-01": {"status": "piloto", "titulo": "Piloto", "cenas_tipos": ["gancho", "final"]}}}
+    monkeypatch.setattr(pauta.estado, "ler", lambda: regs)
+    monkeypatch.setattr(pauta, "carregar", lambda s: {})
+    assert pauta.titulos_recentes("x") == [] and pauta.sequencia_anterior("x") == []
+    regs["x"]["2026-12-23"] = {"status": "pronto", "titulo": "Real", "cenas_tipos": ["gancho", "numero", "final"]}
+    assert pauta.titulos_recentes("x") == ["Real"] and pauta.sequencia_anterior("x") == ["gancho", "numero", "final"]
 
 
 def test_emoji_animado_usa_cache_e_lembra_quem_nao_tem(monkeypatch, tmp_path):
