@@ -117,7 +117,9 @@ Regras:
 3) Um número verdadeiro (ano do 1º registro, tamanho, quantidade) com `numero` preenchido na batida em que é dito.
    No máximo 2 números. O número tem que estar escrito com algarismos na fala (ex.: "Em 1560").
 4) Uma virada no meio (o truque, o segredo, o que quase ninguém sabe) e um final que emenda no começo (loop).
-5) Fatos de folclore verificáveis: diga "dizem", "contam" quando for crença. Fontes reais em `fontes`.
+5) Fatos de folclore verificáveis: diga "dizem", "contam" quando for crença. Pelo menos 2 fontes reais e diferentes em
+   `fontes` (de preferência uma da própria cultura). Lenda de outro país: conte como a cultura de origem conta (nome
+   original, lugar, época), sem caricatura, sotaque forçado ou deboche.
 6) PODE: folclore (Saci, Iara, Curupira, Caipora, Mapinguari, Boitatá contado pelo personagem humano que o vê etc.) e mitos
    antigos sem culto vivo (gregos, nórdicos antigos como personagens de história). NÃO PODE: religião viva (orixás como
    Iemanjá, Oxum, Exu; santos, Jesus, anjos, demônios; deuses hindus; Buda; Inari), política, crimes reais, saúde.
@@ -146,8 +148,10 @@ def _n(t: str) -> int:
     return len(re.findall(r"\w+", t))
 
 
-def validar(rot: RoteiroLenda) -> list[str]:
+def validar(rot: RoteiroLenda, fontes_minimas: int = 2) -> list[str]:
     erros = []
+    if len({f.strip() for f in rot.fontes if f.strip()}) < fontes_minimas:
+        erros.append(f"só {len(rot.fontes)} fonte(s): a lenda pede {fontes_minimas} fontes diferentes (origem da cultura)")
     texto = " ".join([b.fala_pt + " " + b.fala_en for b in rot.batidas] + [rot.pt.titulo, rot.en.titulo, rot.lenda])
     limpo = " " + re.sub(r"[^a-z0-9 ]", " ", _sem_acento(texto)) + " "
     proibidas = [p for p in RELIGIAO_VIVA if f" {p} " in limpo]
@@ -434,7 +438,7 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
                 if melhor:
                     break
                 raise
-            erros = validar(rot)
+            erros = validar(rot, int(canal.get("fontes_minimas", 2)))
             if erros:
                 feedback = "; ".join(erros)
                 print(f"[volta {volta}] reprovada no código: {feedback}", flush=True)

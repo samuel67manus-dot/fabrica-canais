@@ -816,7 +816,7 @@ def _lenda_ok():
     bats[2]["fala_pt"], bats[2]["fala_en"] = "Em 1918 fizeram uma pesquisa só sobre mim aqui", "In 1918 they ran a whole survey about me here"
     pac = dict(titulo="t", descricao="d", tags=["a"], hashtags=["a"])
     return dict(lenda="Saci", origem_pt="folclore", origem_en="folklore", cenario="mata", outro="nenhum", batidas=bats, pt=pac, en=pac,
-                fontes=["x"], palavra_chave="Saci", mecanismo_gancho="fato",
+                fontes=["x", "y"], palavra_chave="Saci", mecanismo_gancho="fato",
                 personagem=dict(pele="#6B3F24", cabelo="gorro", corCabelo="#D62828", roupa="folhas", corRoupa="#B3261E",
                                 porte="crianca", olhos="#F2C14E", aura="#9FD8E8", pernas=1))
 
@@ -958,3 +958,35 @@ def test_conferir_pula_quem_ja_tem_post_e_refaz_quem_falta(monkeypatch):
     assert m.conferir("tiny-big-facts", date(2030, 1, 1), True) == "ok"
     assert m.conferir("tiny-big-facts", date(2030, 1, 2), True) == "refeito (reprovado)"
     assert feitos == [("p", date(2030, 1, 2)), ("pub", date(2030, 1, 2))]
+
+
+def test_lenda_pede_2_fontes():
+    from fabrica import lenda
+    d = _lenda_ok()
+    d["fontes"] = ["so-uma"]
+    assert any("2 fontes" in e for e in lenda.validar(lenda.RoteiroLenda.model_validate(d)))
+
+
+def test_lendas_giram_pelo_mundo(monkeypatch, tmp_path):
+    from fabrica import pauta
+    arq = tmp_path / "pautas"
+    arq.mkdir()
+    (arq / "x.txt").write_text("[Brasil] Saci: a\n[Brasil] Iara: b\n[Brasil] Caipora: c\n[Grécia] Midas: d\n"
+                               "[Japão] Kappa: e\n[Grécia] Atlas: f\n", encoding="utf-8")
+    monkeypatch.setattr(pauta, "RAIZ", tmp_path)
+    monkeypatch.setattr(pauta, "_temas_dos_outros", lambda s: set())
+    monkeypatch.setattr(pauta, "palavras_dos_outros", lambda s: set())
+    regs = {"x": {"2030-01-01": {"pauta": "Saci: a"}, "2030-01-02": {"pauta": "Iara: b"}}}
+    monkeypatch.setattr(pauta.estado, "ler", lambda: regs)
+    monkeypatch.setattr(pauta.estado, "pautas_usadas", lambda s: {r["pauta"].lower() for r in regs[s].values()})
+    assert pauta.escolher({"slug": "x"}) == "Midas: d"          # 2 Brasil seguidos: vai para fora, Grécia 1ª
+    regs["x"]["2030-01-03"] = {"pauta": "Midas: d"}
+    assert pauta.escolher({"slug": "x"}) == "Kappa: e"          # Grécia acabou de sair: Japão nunca saiu
+    regs["x"]["2030-01-04"] = {"pauta": "Kappa: e"}
+    assert pauta.escolher({"slug": "x"}) == "Caipora: c"        # 2 dias fora do Brasil: volta para casa
+
+
+def test_banco_de_lendas_tem_regiao_em_todas_as_linhas():
+    from fabrica import pauta
+    linhas = pauta._banco("lenda-viva")
+    assert len({pauta.separar(l)[0] for l in linhas}) >= 10 and all(pauta.separar(l)[0] for l in linhas)
