@@ -1101,3 +1101,98 @@ def test_gancho_com_frase_cortada(canal, rot):
     r = rot.model_copy(deep=True)
     r.cenas[0].fala = "If you strike a match on the wall,"
     assert any("frase cortada" in e for e in roteiro.validar_roteiro(r, canal))
+
+
+# ---------- prancheta Órbita (estilo do Saci v6) ----------
+def _prancheta_ok():
+    from fabrica import lenda, orbita
+    rot = lenda.RoteiroLenda.model_validate(_lenda_ok())
+    fundos = ["morro", "vila", "rio", "mata", "estrada", "varanda"]
+    quadros = ["corpo", "close", "medio"]
+    chaves = [dict(q=0, corpo="cintura", rosto="fala"), dict(q=0.5, corpo="vitoria", rosto="gargalha")]
+    planos = []
+    for i, b in enumerate(rot.batidas, 1):
+        pt, en = b.fala_pt.split(), b.fala_en.split()
+        for k in range(3):
+            corta = lambda w: " ".join(w[len(w) * k // 3:len(w) * (k + 1) // 3])
+            n = len(planos)
+            num = b.numero is not None and k == 0
+            planos.append(dict(batida=i, trecho_pt=corta(pt), trecho_en=corta(en), piada="x", fundo=fundos[n % 6], luz="noite",
+                               quadro="geral" if num else quadros[n % 3], atores=[dict(fig="heroi", chaves=chaves)],
+                               numero=dict(texto="1918", rotulo_pt="pesquisa", rotulo_en="survey") if num else None))
+    planos[-1]["fundo"] = "morro"
+    fig = dict(id="heroi", porte="crianca", pele="#8A5230", cabelo="gorro", cor_cabelo="#1D1220", cor_cabeca="#E0312C",
+               roupa="folhas", cor_roupa="#D32F2A", cor_detalhe="#D9962E", uma_perna=True)
+    return orbita, rot, dict(elenco=[fig], planos=planos)
+
+
+def test_prancheta_boa_passa_e_plano_comeca_na_palavra():
+    orbita, rot, d = _prancheta_ok()
+    pr = orbita.Prancheta.model_validate(d)
+    assert orbita.validar(pr, rot) == []
+    pal, t = [], 0.2
+    for b in rot.batidas:
+        for w in b.fala_pt.split():
+            pal.append((round(t, 3), 0.3, w))
+            t += 0.4
+    p = orbita.props(pr, rot, "pt", pal, t)["planos"]
+    assert p[0]["t"] == 0 and p[3]["t"] == pal[len(rot.batidas[0].fala_pt.split())][0]
+    assert abs(p[-1]["t"] + p[-1]["d"] - t) < 0.01 and p[6]["numero"]["rotulo"] == "pesquisa"
+
+
+def test_prancheta_ruim_diz_o_que_corrigir():
+    orbita, rot, d = _prancheta_ok()
+    d["planos"][1]["trecho_pt"] = "outra coisa"
+    d["planos"][2]["atores"][0]["mao_dir"] = "nave"
+    d["planos"][-1]["fundo"] = "vila"
+    d["desenhos"] = [dict(id="ruim", pecas=[dict(d="M0 0 url(x)", cor="#FFFFFF")])]
+    erros = " | ".join(orbita.validar(orbita.Prancheta.model_validate(d), rot))
+    for trecho in ("batida 1: os trechos PT", "objeto 'nave'", "mesmo fundo", "desenho 'ruim'"):
+        assert trecho in erros
+
+
+def test_vocabulario_da_prancheta_existe_no_desenho():
+    import re
+    from typing import get_args
+    from fabrica import orbita
+    base = orbita.RAIZ / "render" / "src" / "orbita"
+    poses, objs = (base / "poses.ts").read_text(encoding="utf-8"), (base / "objetos.tsx").read_text(encoding="utf-8")
+    for nome in get_args(orbita.Corpo) + get_args(orbita.Rosto):
+        assert re.search(rf"^  {nome}: ", poses, re.M), nome
+    for nome in orbita.OBJETOS:
+        assert re.search(rf"\b{nome}: \(", objs), nome
+    assert [n for n in orbita.FUNDOS if not (orbita.PASTA_FUNDOS / f"{n}.jpg").exists()] == []
+
+
+def test_palavras_do_edge_ficam_uma_a_uma():
+    from fabrica import lenda
+    pal = lenda.alinhar("Em 1917, falou de mim.", [(0.0, 1.0, "Em 1917"), (1.0, 0.4, "falou"), (1.4, 0.2, "de"), (1.6, 0.4, "mim")])
+    assert [w for *_, w in pal] == ["Em", "1917,", "falou", "de", "mim."] and pal[1][0] == 0.5
+    pal = lenda.alinhar("Oi — tudo bem?", [(0.0, 0.5, "Oi"), (0.5, 0.5, "tudo"), (1.0, 0.5, "bem")])
+    assert len(pal) == 4 and pal[0][0] == 0 and pal[-1][0] < 1.5
+
+
+def test_sem_prancheta_usa_o_visual_antigo(monkeypatch, tmp_path):
+    import numpy as np
+    import soundfile as sf
+    from fabrica import lenda
+    orbita, rot, d = _prancheta_ok()
+    pr = orbita.Prancheta.model_validate(d)
+    usadas = []
+
+    def narrar(falas, canal, destino):
+        sf.write(destino, np.zeros(24000 * 34, np.float32), 24000)
+        n = sum(len(f.split()) for f in falas)
+        pal = [(0.3 * k, 0.2, w) for k, w in enumerate(w for f in falas for w in f.split())]
+        return [{"t": i * 4.0, "d": 3.8} for i in range(len(falas))], pal, max(34.0, 0.3 * n), "edge"
+
+    def renderizar(props, wav, video, rascunho=False, composicao="Short"):
+        usadas.append(composicao)
+        if composicao == "Orbita":
+            raise lenda.ErroFabrica("quebrou")
+
+    monkeypatch.setattr(lenda, "narrar", narrar)
+    monkeypatch.setattr(lenda, "renderizar", renderizar)
+    canal = lenda.carregar_canal("lenda-viva")
+    res = lenda._uma_volta(rot, "pt", canal, tmp_path, True, "", pr)
+    assert usadas == ["Orbita", "Lenda"] and res["visual"] == "orbita-2d"

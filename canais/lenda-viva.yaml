@@ -6,6 +6,7 @@ slug: lenda-viva
 nome: Lenda Viva
 idioma: pt-BR
 metodo: orbita-2d
+visual: orbita-v6          # estilo do Saci v6, aprovado em 22/12/2026 (fabrica/orbita.py); sem esta linha volta o antigo
 voz_edge: pt-BR-AntonioNeural   # venceu Piper/Kokoro no ep01
 taxa_edge: "-4%"
 voz: pm_alex                    # Kokoro, só se o edge cair
@@ -19,8 +20,9 @@ paleta: {fundo1: "#0E2A38", fundo2: "#163B4D", acento: "#C98B3A", acento2: "#3FA
 rodape: "Narração com voz sintética. Animação feita por código."
 musica: {arquivo: Sneaky_Snitch.mp3, volume: 0.1, credito: "Música: \"Sneaky Snitch\" Kevin MacLeod (incompetech.com), Licensed under Creative Commons: By Attribution 4.0, http://creativecommons.org/licenses/by/4.0/"}
 estilo: >
-  Lenda contada pelo próprio personagem em 1ª pessoa, desenho 2D com câmera 3D, noite, legenda karaokê
-  amarela. Gancho = fato estranho do personagem no 1º segundo; número grande com ano/quantidade; virada;
+  Lenda contada pelo próprio personagem em 1ª pessoa, desenho 2D: um plano por pedaço de fala, cada um mostrando ao pé da
+  letra o que é dito, com humor. Escreva frases feitas de coisas que se desenham (objeto, ação, lugar), nada abstrato.
+  Gancho = fato estranho do personagem no 1º segundo; número grande com ano/quantidade; virada;
   final que emenda no começo. Público: curiosos de folclore e mitologia, 13-35 anos.
 checar_fatos: true
 aprovacao_humana: false

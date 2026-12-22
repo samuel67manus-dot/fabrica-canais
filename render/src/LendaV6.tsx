@@ -26,7 +26,7 @@ export const Palco = ({ img, t, foco = [540, 1100], z = 1, push = 0.026, dx = 0,
   const cam = (k: number, base = 1): React.CSSProperties => ({ position: "absolute", inset: 0, transformOrigin: `${foco[0]}px ${foco[1]}px`, transform: `scale(${base * (1 + push * k * t)})` });
   const svg = (n: React.ReactNode, k: number) => n && <div style={cam(k)}><svg width={1080} height={1920} style={{ overflow: "visible" }}>{n}</svg></div>;
   return (<AbsoluteFill style={{ background: "#1B1236", overflow: "hidden" }}>
-    {img && <div style={cam(1)}><Img src={staticFile(`fundos/saci/${img}.jpg`)} style={{ position: "absolute", width: 1080, height: 1920, objectFit: "cover", transformOrigin: "50% 50%", transform: `translate(${dx}px, ${dy}px) scale(${z})`, filter: blur ? `blur(${blur}px)` : undefined }} /></div>}
+    {img && <div style={cam(1)}><Img src={staticFile(`fundos/orbita/${img}.jpg`)} style={{ position: "absolute", width: 1080, height: 1920, objectFit: "cover", transformOrigin: "50% 50%", transform: `translate(${dx}px, ${dy}px) scale(${z})`, filter: blur ? `blur(${blur}px)` : undefined }} /></div>}
     {svg(ceu, 0.8)}{svg(entre, 1.1)}{svg(children, 1.35)}{svg(frente, 2.4)}
   </AbsoluteFill>);
 };
