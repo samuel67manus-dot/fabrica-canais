@@ -1,28 +1,51 @@
 # Banco de lendas (Lenda Viva + Living Legend Tales). Uma por dia, o personagem conta a própria lenda.
 # Regra do dono (20/12/2026): folclore e mitos antigos sem culto vivo; nada de religião viva; sem sangue nem morte.
+# Dono (21/12/2026): "abordarem mais temas do que apenas nacionais, mas de outras mitologias e culturas tambem".
+# Formato: [Região] Personagem: o fato estranho. A fábrica gira as regiões (fabrica/pauta.py, escolher):
+# o Brasil volta a cada 3 dias; nos outros vai a região que está há mais tempo sem sair. Mín. 2 fontes por roteiro.
+# Respeito cultural: conte como a cultura de origem conta (nome original, lugar, época), sem caricatura nem deboche.
 # O ep01 (Curupira) já saiu.
-Saci-Pererê: por que ele tem uma perna só e o gorro vermelho
-Iara, a mãe-d'água: o canto que atrai os pescadores para o rio
-Caipora: a protetora que pede fumo para deixar o caçador passar
-Mapinguari: o gigante de um olho da Amazônia que dizem ser uma preguiça gigante
-Matinta Pereira: a velha que vira pássaro e assobia de madrugada
-Mãe-do-Ouro: a bola de fogo que mostra onde há ouro
-Ciclope Polifemo: como Ulisses o enganou dizendo que se chamava "Ninguém"
-Rei Midas: tudo que ele tocava virava ouro, até a comida
-Atlas: o titã condenado a segurar o céu nos ombros
-Minotauro: o labirinto que nem o próprio construtor conseguia sair
-Pandora: a caixa que soltou todos os problemas do mundo, menos um
-Narciso e Eco: a ninfa que só podia repetir as últimas palavras
-Kappa: o duende do rio japonês que perde a força se derramar a água da cabeça
-Momotarō: o menino que nasceu de um pêssego gigante
-Urashima Tarō: o pescador que passou 3 dias no palácio do mar e voltou 300 anos depois
-Leprechaun: o duende irlandês e o pote de ouro no fim do arco-íris
-Selkie: a mulher-foca escocesa que perde a pele no mar
-Troll da ponte: o gigante nórdico que vira pedra com a luz do sol
-Rei Arthur: a espada na pedra que só ele conseguiu tirar
-Robin Hood: o arqueiro que tirava dos ricos e dava aos pobres
-Mulan: a lenda chinesa da moça que foi à guerra no lugar do pai
-Paul Bunyan: o lenhador gigante que cavou o Grand Canyon arrastando o machado
-El Dorado: o rei coberto de pó de ouro no lago Guatavita
-Teseu: o fio vermelho que o tirou do labirinto
-# Fora de propósito: lendas de bicho sem corpo humano (o boneco é humanoide), morte do herói ou tema adulto.
+[Brasil] Saci-Pererê: por que ele tem uma perna só e o gorro vermelho
+[Brasil] Iara, a mãe-d'água: o canto que atrai os pescadores para o rio
+[Brasil] Caipora: a protetora que pede fumo para deixar o caçador passar
+[Brasil] Mapinguari: o gigante de um olho da Amazônia que dizem ser uma preguiça gigante
+[Brasil] Matinta Pereira: a velha que vira pássaro e assobia de madrugada
+[Brasil] Mãe-do-Ouro: a bola de fogo que mostra onde há ouro
+[Brasil] Negrinho do Pastoreio: o menino que acha tudo o que se perde no pampa
+[Grécia] Ciclope Polifemo: como Ulisses o enganou dizendo que se chamava "Ninguém"
+[Grécia] Rei Midas: tudo que ele tocava virava ouro, até a comida
+[Grécia] Atlas: o titã condenado a segurar o céu nos ombros
+[Grécia] Pandora: a caixa que soltou todos os problemas do mundo, menos um
+[Grécia] Narciso e Eco: a ninfa que só podia repetir as últimas palavras
+[Grécia] Teseu: o fio vermelho que o tirou do labirinto
+[Grécia] Ícaro: as asas de cera que derreteram perto do sol
+[Japão] Kappa: o duende do rio japonês que perde a força se derramar a água da cabeça
+[Japão] Momotarō: o menino que nasceu de um pêssego gigante
+[Japão] Urashima Tarō: o pescador que passou 3 dias no palácio do mar e voltou 300 anos depois
+[Japão] Tsukumogami: os objetos que ganham alma depois de 100 anos
+[Celta] Leprechaun: o duende irlandês e o pote de ouro no fim do arco-íris
+[Celta] Selkie: a mulher-foca escocesa que perde a pele no mar
+[Celta] Fionn mac Cumhaill: o gigante irlandês que fingiu ser um bebê para fugir de outro gigante
+[Nórdica] Troll da ponte: o gigante nórdico que vira pedra com a luz do sol
+[Nórdica] Thor vestido de noiva: o disfarce para recuperar o martelo roubado
+[Nórdica] Os anões de Brokkr: a aposta que criou o martelo mais forte do mundo
+[Britânica] Rei Arthur: a espada na pedra que só ele conseguiu tirar
+[Britânica] Robin Hood: o arqueiro que tirava dos ricos e dava aos pobres
+[China] Mulan: a lenda chinesa da moça que foi à guerra no lugar do pai
+[China] Rei Macaco Sun Wukong: o macaco que saiu de uma pedra e pulou até o fim do céu
+[China] Houyi: o arqueiro que derrubou 9 dos 10 sóis
+[Américas] Paul Bunyan: o lenhador gigante que cavou o Grand Canyon arrastando o machado
+[Américas] El Dorado: o rei coberto de pó de ouro no lago Guatavita
+[Américas] Manco Cápac: o bastão de ouro que escolheu o lugar de Cusco
+[Américas] Rip Van Winkle: o homem que cochilou na montanha e acordou 20 anos depois
+[Árabe] Simbá, o marujo: a ilha onde ele desembarcou era uma baleia
+[Árabe] Aladim: a lâmpada com um gênio preso dentro
+[Árabe] Ali Babá: a senha "abre-te, sésamo" que abria a caverna dos ladrões
+[Eslava] Baba Yaga: a bruxa que mora numa casa com pés de galinha
+[Eslava] O Pássaro de Fogo: a pena que brilhava mais que cem velas
+[África] Anansi: o contador que comprou todas as histórias do mundo com 4 tarefas impossíveis
+[África] Sundiata: o menino que não andava até os 7 anos e virou rei do Mali
+[Mesopotâmia] Gilgamesh: a planta que devolvia a juventude e foi roubada por uma cobra
+[Egito] Rá e a barca do sol: a viagem que ele fazia toda noite por baixo do mundo
+[Egito] O camponês eloquente: o homem que convenceu o faraó só falando
+# Fora de propósito: lendas de bicho sem corpo humano (o boneco é humanoide), morte do herói, tema adulto, religião viva.

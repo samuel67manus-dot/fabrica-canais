@@ -3,6 +3,7 @@ o modelo sugere novas pautas parecidas com as que mais deram views (uma chamada 
 from __future__ import annotations
 
 import os
+import re
 
 from pydantic import BaseModel
 
@@ -23,7 +24,7 @@ def _banco(slug: str) -> list[str]:
     return [l.strip() for l in arq.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
 
 
-def _sugerir(canal: dict, usadas: list[str], quantas: int = 10) -> list[str]:
+def _sugerir(canal: dict, usadas: list[str], quantas: int = 10, rotacao: bool = False) -> list[str]:
     """Pede pautas novas ao Claude Code com o token do plano (só quando o banco fica curto)."""
     import json
     import subprocess
@@ -37,6 +38,10 @@ def _sugerir(canal: dict, usadas: list[str], quantas: int = 10) -> list[str]:
         f"Já feitas (não repita): {'; '.join(usadas[-40:])}\n"
         f"Sugira {quantas} pautas novas de Short, cada uma um fato verificável e surpreendente, "
         f"no idioma do canal, com até 80 caracteres."
+        + (" Varie culturas e mitologias do mundo (Brasil, Grécia, Japão, Celta, Nórdica, China, Américas, Árabe, "
+           "Eslava, África, Mesopotâmia, Egito, Pérsia, Coreia...): folclore e mitos antigos sem culto vivo, nada de "
+           "religião viva, sem sangue nem morte, personagem humanoide. Comece cada uma com a região entre colchetes: "
+           "'[Japão] Kappa: ...'." if rotacao else "")
     )
     try:
         r = subprocess.run(
@@ -48,7 +53,7 @@ def _sugerir(canal: dict, usadas: list[str], quantas: int = 10) -> list[str]:
         ideias = Ideias.model_validate(dados).pautas
     except Exception:  # sugestão é opcional: sem ela, a fábrica avisa que o banco acabou
         return []
-    return [p.strip() for p in ideias if 5 < len(p.strip()) <= 120]
+    return [p.strip() for p in ideias if 5 < len(p.strip()) <= 120 and (not rotacao or REGIAO.match(p.strip()))]
 
 
 def estrutura_do_dia(canal: dict, dia) -> str:
@@ -161,22 +166,65 @@ def palavras_dos_outros(slug: str) -> set[str]:
     return ps
 
 
+REGIAO = re.compile(r"^\[([^\]]+)\]\s*(.+)$")
+CASA = "Brasil"      # Lenda Viva: o Brasil volta a cada CADA_CASA dias; nos outros gira o mundo
+CADA_CASA = 3
+
+
+def separar(linha: str) -> tuple[str, str]:
+    """'[Grécia] Ícaro: ...' -> ('Grécia', 'Ícaro: ...'); sem etiqueta -> ('', linha)."""
+    m = REGIAO.match(linha.strip())
+    return (m.group(1).strip(), m.group(2).strip()) if m else ("", linha.strip())
+
+
+def regioes_recentes(slug: str, banco: list[str]) -> list[str]:
+    """Regiões dos últimos vídeos do canal, do mais novo para o mais velho (pelo texto da pauta no banco)."""
+    reg = {separar(l)[1].lower(): separar(l)[0] for l in banco}
+    dias = sorted(estado.ler().get(slug, {}).items(), reverse=True)
+    out = []
+    for _, r in dias:
+        p = (r.get("pauta") or r.get("pauta_anterior") or "").strip().lower()
+        if p and reg.get(p):
+            out.append(reg[p])
+    return out
+
+
+def _por_regiao(livres: list[tuple[str, str]], recentes: list[str]) -> tuple[str, str]:
+    regioes = {r for r, _ in livres}
+    casa_recente = CASA in recentes[: CADA_CASA - 1]
+    if CASA in regioes and not casa_recente:
+        alvo = CASA
+    else:
+        fora = [r for r in regioes if r != CASA] or list(regioes)
+        # a região que está há mais tempo sem sair (nunca saiu = primeiro)
+        alvo = max(fora, key=lambda r: (recentes.index(r) if r in recentes else 10**6, -min(
+            i for i, (rr, _) in enumerate(livres) if rr == r)))
+    return next(x for x in livres if x[0] == alvo)
+
+
 def escolher(canal: dict) -> str:
     slug = canal["slug"]
     usadas = estado.pautas_usadas(slug)
     outros, palavras = _temas_dos_outros(slug), palavras_dos_outros(slug)
-    banco = [p for p in _banco(slug) if p.lower() not in usadas]
-    livres = [p for p in banco if not repete_tema(p, outros, palavras)]
+    bruto = _banco(slug)
+    banco = [separar(p) for p in bruto if separar(p)[1].lower() not in usadas]
+    livres = [x for x in banco if not repete_tema(x[1], outros, palavras)]
     if banco and not livres:
         print(f"[pauta] {slug}: todas as pautas livres lembram temas de outro canal; sigo com a 1ª do banco", flush=True)
         livres = banco
-    if len(livres) < 3:
-        novas = [p for p in _sugerir(canal, sorted(usadas)) if p.lower() not in usadas and p not in livres]
+    rotacao = any(r for r, _ in banco)
+    if len(livres) < 3 or (rotacao and len({r for r, _ in livres}) < 3):
+        novas = [p for p in _sugerir(canal, sorted(usadas), rotacao=rotacao)
+                 if separar(p)[1].lower() not in usadas and separar(p) not in livres]
         if novas:
             arq = RAIZ / "pautas" / f"{slug}.txt"
             with arq.open("a", encoding="utf-8") as f:
                 f.write("\n" + "\n".join(novas) + "\n")
-            livres += novas
+            livres += [separar(p) for p in novas]
     if not livres:
         raise ErroFabrica(f"sem pautas livres para {slug}: adicione linhas em pautas/{slug}.txt")
-    return livres[0]
+    if rotacao:
+        regiao, texto = _por_regiao(livres, regioes_recentes(slug, bruto))
+        print(f"[pauta] {slug}: região de hoje = {regiao}", flush=True)
+        return texto
+    return livres[0][1]
