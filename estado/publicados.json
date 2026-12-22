@@ -795,6 +795,44 @@
       "voltas": 6
     }
   },
+  "os-sem-manual": {
+    "2026-12-22": {
+      "duracao": 33.2,
+      "episodio": 1,
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "os-sem-manual episódio 01",
+      "roteiro_por": "manual",
+      "status": "pronto",
+      "titulo": "E se cada botão do controle fosse um PODER? | Os Sem-Manual #1",
+      "youtube": {
+        "agendado_para": "2026-12-22T22:30:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "BNPZyTjIw2o",
+        "ok": true,
+        "url": "https://youtube.com/shorts/BNPZyTjIw2o"
+      }
+    },
+    "2026-12-23": {
+      "duracao": 36.7,
+      "episodio": 2,
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "os-sem-manual episódio 02",
+      "roteiro_por": "manual",
+      "status": "pronto",
+      "titulo": "Ele perdeu 6 vezes. Na 7ª, decorou a LUTA | Os Sem-Manual #2",
+      "youtube": {
+        "agendado_para": "2026-12-23T22:00:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "JvVIfsBFfWw",
+        "ok": true,
+        "url": "https://youtube.com/shorts/JvVIfsBFfWw"
+      }
+    }
+  },
   "price-time-machine": {
     "2026-12-01": {
       "animacao": {

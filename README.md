@@ -97,6 +97,13 @@ youtube-publishing-and-metadata, viral-reverse-engineering, experimentation-and-
    → Run workflow → comando `aprovar`, canal, data do vídeo. O Clean Gateway (casos reais) não espera mais:
    exige 2 fontes diferentes por roteiro (`fontes_minimas`) e segue as regras do estilo (não nomear quem não foi condenado).
 
+## Minissérie em ordem (Os Sem-Manual, 22/12)
+
+Canal com `metodo: serie` não escreve roteiro: cada episódio é um arquivo `series/<canal>/epNN.json` já dirigido (falas,
+planos, título, descrição) e o elenco é fixo (`elenco.json`). A rodada diária pega o menor número ainda não enviado, narra,
+renderiza, checa e agenda (`fabrica/serie.py`). Fila vazia vira aviso no log, não falha. Não há juiz: o episódio é julgado
+antes de entrar na fila. Para pôr mais um, grave o `epNN.json` e rode os testes.
+
 ## Comandos
 
 ```

@@ -12,18 +12,20 @@ import { AtorVivo, JEITOS, pose } from "./movimento";
 import { CORPOS } from "./poses";
 import CENARIOS from "./cenarios.json";
 import { Desenho, Livre, OBJETOS } from "./objetos";
+import { Desliga } from "./desliga";
+import { Fx, Poder, Pos, PosImagem } from "./poderes";
 
 for (const peso of [800, 900] as const) loadFont({ family: "Poppins", url: staticFile(`fontes/poppins-${peso}.woff2`), weight: String(peso) });
 
-type Figura = { id: string; jeito?: string; porte: "crianca" | "adulto" | "gigante"; pele: string; cabelo: FigLivre["cabelo"]; cor_cabelo: string; cor_cabeca: string; barba: FigLivre["barba"]; roupa: FigLivre["roupa"]; cor_roupa: string; cor_detalhe: string; capa?: string | null; ciclope?: boolean; orelhas_pontudas?: boolean; uma_perna?: boolean; garras?: boolean; boca_na_barriga?: boolean };
+type Figura = { id: string; jeito?: string; porte: "crianca" | "adulto" | "gigante"; pele: string; cabelo: FigLivre["cabelo"]; cor_cabelo: string; cor_cabeca: string; barba: FigLivre["barba"]; roupa: FigLivre["roupa"]; cor_roupa: string; cor_detalhe: string; capa?: string | null; ciclope?: boolean; orelhas_pontudas?: boolean; uma_perna?: boolean; garras?: boolean; boca_na_barriga?: boolean; traje?: FigLivre["traje"]; mascara?: string; luva?: string; cor_calca?: string; cor_pe?: string };
 type ChaveO = { q: number; corpo: string; rosto: string; vira: number; olha_x: number; olha_y: number };
-type AtorO = { fig: string; x: number; dy: number; tam: number; mov: string; prof?: number | null; caido: boolean; costas: boolean; mao_esq?: string | null; mao_dir?: string | null; sem_cabeca?: boolean; chaves: ChaveO[] };
+type AtorO = { fig: string; x: number; dy: number; tam: number; mov: string; prof?: number | null; caido: boolean; costas: boolean; mao_esq?: string | null; mao_dir?: string | null; sem_cabeca?: boolean; desliga?: { q: number; dur: number }; cresce?: { q: number; dur: number; de: number; para: number }; rastro?: string; aparece?: number; espelho?: boolean; vai?: { q: number; x: number; alto?: number; dur: number; arco?: number }[]; giro?: { q: number; dur: number; graus: number }; borra?: string; chaves: ChaveO[] };
 type CoisaO = { obj: string; x: number; y: number; tam: number; gira: number; q: number; ate: number; mov: string; atras: boolean; prof?: number | null; cor?: string | null };
 type EfeitoO = { tipo: string; q: number; x: number; y: number };
-export type PlanoO = { t: number; d: number; fundo: string; luz: string; quadro: "geral" | "corpo" | "medio" | "close"; camera: string; ceu: string[]; moldura: boolean; atores: AtorO[]; coisas: CoisaO[]; efeitos: EfeitoO[]; numero?: { texto: string; rotulo: string } | null; sons: { nome: string; q: number }[] };
+export type PlanoO = { esc?: number; chao?: number; fx?: Fx[]; pos?: Pos; amb?: Partial<Amb>; onda?: { q: number; x: number; y: number; cor: string; atores: AtorO[]; coisas: CoisaO[] }; t: number; d: number; fundo: string; luz: string; quadro: "geral" | "corpo" | "medio" | "close"; camera: string; ceu: string[]; moldura: boolean; atores: AtorO[]; coisas: CoisaO[]; efeitos: EfeitoO[]; numero?: { texto: string; rotulo: string } | null; sons: { nome: string; q: number }[] };
 export type Direcao = { paleta: string; transicao: string; numero: string };
 type FigO = Fig & { jeito?: string };
-export type OrbitaProps = V6Props & { direcao?: Direcao | null; ambiente?: string; elenco: Figura[]; desenhos: { id: string; pecas: Desenho }[]; planos: PlanoO[] };
+export type OrbitaProps = V6Props & { direcao?: Direcao | null; ambiente?: string; silencio?: [number, number][]; elenco: Figura[]; desenhos: { id: string; pecas: Desenho }[]; planos: PlanoO[] };
 
 export const LUZES: Record<string, Amb> = {
   noite: NOITE,
@@ -53,8 +55,8 @@ const mola = (t: number) => (t <= 0 ? 0 : 1 - Math.exp(-13 * t) * (Math.cos(20 *
 const back = (t: number) => (t < 0 ? 0 : 0.35 + 0.65 * mola(t + 0.02));
 const treme = (t: number, a: number, dur = 0.25) => (t < 0 || t > dur ? 0 : Math.sin(Math.floor(t * 30) * 2.4) * a * (1 - t / dur));
 const PORTE = { crianca: { perna: 220, tr: 200, lt: 86, bw: 44 }, adulto: { perna: 325, tr: 290, lt: 116, bw: 54 }, gigante: { perna: 400, tr: 400, lt: 190, bw: 88 } } as const;
-export const figura = (f: Figura): FigO => ({ jeito: f.jeito, tipo: "livre", pele: f.pele, cabelo: f.cor_cabelo, corpo: f.cor_roupa, camisa: "#EADFC6", calca: ["folhas", "cauda"].includes(f.roupa) ? f.pele : f.roupa === "armadura" ? "#4A4458" : f.roupa === "tunica" ? f.pele : f.roupa === "pelo" ? f.cor_roupa : f.cor_detalhe, pe: f.roupa === "folhas" ? f.pele : f.roupa === "pelo" ? f.cor_roupa : "#4A2E22", chapeu: f.cor_cabeca, ...PORTE[f.porte],
-  l: { cabelo: f.cabelo, roupa: f.roupa, barba: f.barba, cor2: f.cor_detalhe, capa: f.capa, ciclope: f.ciclope, orelhas: f.orelhas_pontudas, umaPerna: f.uma_perna, garras: f.garras, bocaBarriga: f.boca_na_barriga } });
+export const figura = (f: Figura): FigO => ({ jeito: f.jeito, tipo: "livre", pele: f.pele, cabelo: f.cor_cabelo, corpo: f.cor_roupa, camisa: "#EADFC6", calca: f.cor_calca ? f.cor_calca : ["folhas", "cauda"].includes(f.roupa) ? f.pele : f.roupa === "armadura" ? "#4A4458" : f.roupa === "tunica" ? f.pele : f.roupa === "pelo" ? f.cor_roupa : f.cor_detalhe, pe: f.cor_pe ? f.cor_pe : f.roupa === "folhas" ? f.pele : f.roupa === "pelo" ? f.cor_roupa : "#4A2E22", chapeu: f.cor_cabeca, ...PORTE[f.porte],
+  l: { traje: f.traje, mascara: f.mascara, luva: f.luva, cabelo: f.cabelo, roupa: f.roupa, barba: f.barba, cor2: f.cor_detalhe, capa: f.capa, ciclope: f.ciclope, orelhas: f.orelhas_pontudas, umaPerna: f.uma_perna, garras: f.garras, bocaBarriga: f.boca_na_barriga } });
 const rostoAlt = (f: Fig) => f.perna + f.tr + 148; // do chão ao centro do rosto
 const ESC = { geral: 0.74, corpo: 1.14, medio: 1.62, close: 2.25 }, BORRA = { geral: 0, corpo: 0, medio: 1.6, close: 3 }, ZOOM = { geral: 1, corpo: 1.05, medio: 1.28, close: 1.55 };
 // ponto da mão em objetos compridos; o resto vai reduzido
@@ -70,16 +72,26 @@ const Numero = ({ texto, rotulo, t, estilo, cor, w }: { texto: string; rotulo: s
   return <g transform={`translate(540 640) scale(${estilo === "contador" ? 1 + 0.12 * Math.exp(-10 * Math.max(0, t - 0.42)) * (cont ? 0 : 1) : 1 + 1.1 * Math.exp(-17 * t)}) rotate(-3)`}><text {...T} fontWeight={900} fontSize={w} fill={cor} strokeWidth={34} letterSpacing={-w * 0.035}>{val}</text>{rot}</g>;
 };
 
-export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: PlanoO; t: number; s: number; ab: number; elenco: Record<string, FigO>; desenhos: Record<string, Desenho>; dir?: Direcao }) => {
+type PlanoProps = { p: PlanoO; t: number; s: number; ab: number; elenco: Record<string, FigO>; desenhos: Record<string, Desenho>; dir?: Direcao };
+// congela a ação no impacto; câmera, tremor e clarão seguem no tempo real
+export const PlanoOrbita = (o: PlanoProps) => { const t = (o.p.pos?.para ?? []).reduce((a, k) => a - Math.max(0, Math.min(k.dur, o.t - k.q * o.p.d)), o.p.pos?.rev ? o.p.d * (1 - Math.min(1, o.t / o.p.d) ** 0.8) : o.t); return <PosImagem p={o.p.pos} t={o.t} d={o.p.d} s={o.s}><PlanoOnda {...o} t={t} s={o.s - o.t + t} /></PosImagem>; };
+const PlanoOnda = (o: PlanoProps) => {
+  const w = o.p.onda; if (!w) return <Plano1 {...o} />;
+  const p0 = { ...o.p, onda: undefined }, u = (o.t - w.q * o.p.d) / 0.42, r = 1500 * Math.max(0, u) ** 1.25;
+  return (<><Plano1 {...o} p={p0} />{u > 0 && <div style={{ position: "absolute", inset: 0, clipPath: u < 1.3 ? `circle(${r}px at ${w.x}px ${w.y}px)` : undefined }}><Plano1 {...o} p={{ ...p0, atores: w.atores, coisas: w.coisas }} /></div>}
+    {u > 0 && u < 1.3 && <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}><circle cx={w.x} cy={w.y} r={r} fill="none" stroke={w.cor} strokeWidth={70} opacity={0.45} /><circle cx={w.x} cy={w.y} r={r} fill="none" stroke="#F4FFE0" strokeWidth={20} /></svg>}</>);
+};
+const Plano1 = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: PlanoO; t: number; s: number; ab: number; elenco: Record<string, FigO>; desenhos: Record<string, Desenho>; dir?: Direcao }) => {
   const d = p.d, cor = PALETAS[D?.paleta ?? "roxa"] ?? PALETAS.roxa, noite = p.luz === "noite", tinge = CEU_NOITE.has(p.fundo), C = CEN[p.fundo], base = LUZES[p.luz] ?? NOITE, girado = tinge && !!cor.filtro,
-    amb: Amb = { ...base, ...(C && !girado && p.luz !== "agua" ? { tinta: C.chao, sombra: C.sombra, rim: C.luz, forca: noite || p.luz === "lampiao" ? 0.24 : 0.12 } : {}), ...(C?.lado ? { lado: C.lado as 1 | -1 } : {}), ...(noite && girado ? { ...cor.amb, forca: 0.2 } : {}) }, figs = p.atores.map((a) => elenco[a.fig]);
+    amb: Amb = { ...base, ...(C && !girado && p.luz !== "agua" ? { tinta: C.chao, sombra: C.sombra, rim: C.luz, forca: noite || p.luz === "lampiao" ? 0.24 : 0.12 } : {}), ...(C?.lado ? { lado: C.lado as 1 | -1 } : {}), ...(noite && girado ? { ...cor.amb, forca: 0.2 } : {}), ...p.amb }, figs = p.atores.map((a) => elenco[a.fig]);
   // no quadro "corpo" a escala sobe até o rosto do mais baixo ficar acima da faixa da legenda, sem cortar o mais alto
   const alts = p.atores.flatMap((a, i) => (a.caido || Math.abs(a.dy) > 120 || (a.prof ?? 0) > 0.12 || a.mov === "vem" || a.mov === "vai" ? [] : [rostoAlt(figs[i]) * a.tam]));
-  const e0 = p.quadro === "corpo" && alts.length ? Math.max(0.6, Math.min(1.45, 1240 / Math.max(...alts), Math.max(ESC.corpo, 800 / Math.min(...alts)))) : p.quadro === "geral" && alts.length ? Math.min(ESC.geral, 610 / Math.max(...alts)) : ESC[p.quadro];
+  const e0 = p.esc ? p.esc : p.quadro === "corpo" && alts.length ? Math.max(0.6, Math.min(1.45, 1240 / Math.max(...alts), Math.max(ESC.corpo, 800 / Math.min(...alts)))) : p.quadro === "geral" && alts.length ? Math.min(ESC.geral, 610 / Math.max(...alts)) : ESC[p.quadro];
+  const fxs = (tras: boolean) => (p.fx ?? []).filter((f) => !!f.atras === tras).map((f, i) => <Poder key={`${tras}${i}`} f={f} t={t} d={d} s={s} desenhaImg={(n) => staticFile(`fundos/orbita/${n}.jpg`)} />);
   const desenha = (nome: string, cor?: string | null, t0 = t, some = 1) => (desenhos[nome] ? <Livre pecas={desenhos[nome]} /> : OBJETOS[nome]?.({ s, t: t0, c: cor ?? undefined, some }) ?? null);
   const naMao = (nome: string | null | undefined, lado: 1 | -1) => { if (!nome) return undefined; const [x, y, e] = PEGA[nome] ?? [0, -40, 0.62]; return <g transform={`rotate(${lado * 10}) translate(${x} ${y * e}) scale(${e})`}>{desenha(nome)}</g>; };
   const media = figs.length ? figs.reduce((a, f) => a + rostoAlt(f), 0) / figs.length : 0;
-  const chao = p.quadro === "geral" ? 1820 : p.quadro === "corpo" ? 1670 : Math.min((p.quadro === "medio" ? 800 : 730) + media * e0, 880 + Math.min(...alts, 2000) * e0);
+  const chao = p.chao ? p.chao : p.quadro === "geral" ? 1820 : p.quadro === "corpo" ? 1670 : Math.min((p.quadro === "medio" ? 800 : 730) + media * e0, 880 + Math.min(...alts, 2000) * e0);
   // o chão da pintura manda: o tamanho cai em linha reta até zero no horizonte, e o pé sobe junto
   const folga = 40 + (p.camera === "afasta" ? 24 * d : 0), zf = Math.max(ZOOM[p.quadro], Math.min(ZMAX[p.quadro], (1920 - HORIZ[p.quadro]) / (1920 * (1 - (C?.h ?? 0.65)))))
     + (p.camera === "orbita" ? 0.1 : 0) + (p.camera.startsWith("segue") ? 0.06 + 0.13 * d : 0) + (p.camera === "afasta" ? 0.045 * d : 0) + 0.04;
@@ -88,7 +100,9 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: Plan
   const profDe = (a: AtorO, q = t) => { const u = suaviza(q / (d * 0.92)), f = a.prof || 0.75; return a.mov === "vem" ? f * (1 - u) : a.mov === "vai" ? f * u : a.prof ?? 0; };
   const imp = p.efeitos.find((x) => x.tipo === "impacto"), noImp = imp && t >= imp.q * d && t < imp.q * d + 0.07;
   const tremor = p.efeitos.filter((x) => ["treme", "impacto", "poeira"].includes(x.tipo)).reduce((a, x) => a + treme(t - x.q * d, x.tipo === "poeira" ? 8 : 22), 0);
-  const ator = (a: AtorO, i: number) => {
+  const ator = (a0: AtorO, i: number) => {
+    if (a0.aparece != null && t < a0.aparece * d) return null;
+    const g = a0.cresce, a = g ? { ...a0, tam: g.de + (g.para - g.de) * mola((t - g.q * d) * (0.5 / g.dur)) } : a0;
     const fig = figs[i], pr = profDe(a), fundao = a.mov === "vem" || a.mov === "vai", e = e0 * a.tam * perto(pr), J = JEITOS[fig.jeito ?? "malandro"] ?? JEITOS.malandro, dir = a.mov.endsWith("_esq") ? -1 : 1, corre = !a.mov.startsWith("anda");
     const flutua = a.mov === "flutua" || (fig.jeito === "fantasma" && !a.caido), viaja = (fundao || /^(anda|corre|entra|sai)_(dir|esq)$/.test(a.mov)) && !a.caido, V = Math.min(a.mov.startsWith("corre") ? 620 : 300, 640 / d);
     const posX = (q: number) => { if (a.mov.startsWith("anda") || a.mov.startsWith("corre")) return a.x + (q - d / 2) * V * dir;
@@ -101,6 +115,9 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: Plan
     if (a.mov === "cai") voo = (1 - Math.min(1, (t + 0.33) / 0.5) ** 2) * 1500; // já entra caindo: o quadro 0 não fica vazio
     if (a.mov === "sai_cima") voo = Math.max(0, (t - (d - 0.34)) / 0.34) ** 2 * 1900;
     if (flutua) { voo += 70 + Math.sin(t * 2.6) * 24; x += Math.sin(t * 1.7) * 18; }
+    // caminho de luta: sai rápido e freia; `arco` é a altura do salto
+    const trilha = (q: number): [number, number] => { let X = a.x, H = 0; for (const k of a.vai ?? []) { const u = (q - k.q * d) / k.dur; if (u <= 0) continue; const w = Math.min(1, u), s1 = 1 - (1 - w) ** 3; X += (k.x - X) * s1; H += ((k.alto ?? 0) - H) * s1 + (k.arco ?? 0) * 4 * w * (1 - w); } return [X, H]; };
+    if (a.vai) { const [X, H] = trilha(t); x = X; voo += H; }
     const k0 = [...a.chaves].reverse().find((k) => t >= k.q * d) ?? a.chaves[0], alvo = (CORPOS[k0.corpo]?.inc ?? 0) + (viaja && corre ? 13 * dir : 0);
     const q = pose(fig, viaja && !fundao ? a.chaves.map((k) => ({ ...k, vira: dir * Math.max(0.5, Math.abs(k.vira)) })) : a.chaves, d, t, J, ab, a.caido ? 99 : a.mov === "cai" ? 1 : 0, viaja ? { dist: fundao ? Math.log(perto(profDe(a, t)) / perto(profDe(a, 0))) * 1500 : dist / e, v: flutua ? 0 : fundao ? Math.min(1, 6 * Math.min(t, d * 0.95 - t) + 0.05) : suaviza(Math.abs(vel) / 240), corre, livre: !!fig.l?.umaPerna || fig.l?.roupa === "cauda" || fig.jeito === "bicho" } : undefined);
     if (!a.caido && Math.abs(alvo) > 1) x -= Math.sin((q.p.inc * Math.PI) / 180) * (fig.tr + 150) * e * (p.quadro === "close" || p.quadro === "medio" ? 0.75 : 0.45); // inclinado continua no quadro
@@ -109,6 +126,14 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: Plan
     if (a.mov === "sai_cima") q.p.ag += 80 * suaviza((t - (d - 0.5)) / 0.12) * (voo > 0 ? 0 : 1);
     const pes = p.quadro === "corpo" || p.quadro === "geral", some = Math.max(0, 1 - voo / 700);
     const no = <AtorVivo key={i} fig={fig} q={{ ...q, p: { ...q.p, y: q.p.y - voo / e }, ar: q.ar + voo / e }} x={a.caido ? 0 : x} y={a.caido ? 0 : y} e={e} ab={ab} costas={a.costas} semChapeu={a.sem_cabeca} chao={pes && !a.caido && some > 0} sombra={!pes || a.caido || some < 0.4 ? null : amb.lado > 0 ? [0.5, 0.3] : [-0.3, 0.4]} naMao1={naMao(a.mao_esq, -1)} naMao2={naMao(a.mao_dir, 1)} />;
+    // rastro: silhuetas coloridas que ficam para trás de quem dispara
+    if (a.espelho || a.vai || a.giro) {
+      const g1 = a.giro ? suaviza((t - a.giro.q * d) / a.giro.dur) * a.giro.graus : 0, cy = y - voo - rostoAlt(fig) * e * 0.55, [xa, ha] = trilha(Math.max(0, t - 1 / 30)), [xb, hb] = trilha(t), v = Math.hypot(xb - xa, hb - ha) * 30;
+      const vira = (n: React.ReactNode, k: string | number) => <g key={k} transform={`${a.espelho ? `translate(${2 * x} 0) scale(-1 1)` : ""} rotate(${g1} ${x} ${cy})`}>{n}</g>;
+      return <g key={i}>{a.vai && v > 900 && [4, 3, 2, 1].map((n) => { const [xo, ho] = trilha(Math.max(0, t - n * 0.026)); return <g key={n} transform={`translate(${xo - xb} ${hb - ho})`} opacity={0.42 - n * 0.075}><AmbCtx.Provider value={{ ...amb, sil: a.borra ?? "#D6FFF4" }}>{vira(no, "r")}</AmbCtx.Provider></g>; })}{vira(no, "c")}</g>;
+    }
+    if (a.rastro) return <g key={i}>{[5, 4, 3, 2, 1].map((n) => <g key={n} transform={`translate(${-dir * n * 88} ${n % 2 ? 5 : -5})`} opacity={0.5 - n * 0.075}><AmbCtx.Provider value={{ ...amb, sil: a.rastro }}>{no}</AmbCtx.Provider></g>)}{no}</g>;
+    if (a.desliga) return <Desliga key={i} x={x} y={y} alto={rostoAlt(fig) * e} u={(t - a.desliga.q * d) / a.desliga.dur}>{no}</Desliga>;
     // ar entre a câmera e quem está longe: puxa a cor para a do horizonte
     if (!a.caido) return pr > 0.12 ? <AmbCtx.Provider key={i} value={{ ...amb, tinta: C && !girado ? C.longe : amb.tinta, forca: Math.min(0.55, amb.forca + pr * 0.45) }}>{no}</AmbCtx.Provider> : no; const h = rostoAlt(fig) * e * 0.55, cai = 1 - Math.min(1, t / 0.2) ** 2, lado = i % 2 ? -1 : 1; // tomba no começo do plano em vez de já nascer deitado
     return <g key={i}><ellipse cx={x} cy={y + 14} rx={h * 1.05} ry={30} fill="#1B1038" opacity={0.5} /><g transform={`translate(${x - lado * h * (1 - cai * 0.35)} ${y - fig.lt * e * 0.7 * (1 - cai)}) rotate(${lado * (90 - cai * 38 - 5 * Math.exp(-9 * Math.max(0, t - 0.2)) * Math.sin(Math.max(0, t - 0.2) * 22))})`}>{no}</g></g>;
@@ -165,7 +190,7 @@ export const PlanoOrbita = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: Plan
         {p.ceu.includes("raios") && <g><rect x={-200} y={-200} width={1500} height={2400} fill={amb.sombra} opacity={0.62} /><g transform="translate(540 800)"><Raios s={s} op={0.42} /></g></g>}{p.ceu.includes("brilho") && <circle cx={540} cy={780} r={400} fill="#FFB84A" opacity={0.5} filter="url(#b30)" />}</g>}
       frente={!mostra ? undefined : primeiro ? <g transform={`translate(${dx * 1.8} 0)`} style={{ filter: `${tinge && cor.filtro ? cor.filtro + " " : ""}brightness(0.42) blur(9px)` }}><image href={staticFile(`fundos/orbita/frente/${primeiro.img}.webp`)} width={1080} height={1920} preserveAspectRatio="none" transform={`translate(${(primeiro.lado < 0 ? 20 : 1060) - 2.4 * primeiro.cx * 1080} ${2150 - 2.4 * primeiro.base * 1920}) scale(2.4)`} /></g>
         : p.moldura ? <g transform={`translate(${dx * 1.8} 0)`} style={{ filter: "blur(5px)" }}><Mato x={-20} y={1970} e={1} /><Mato x={1110} y={1990} e={1.1} /></g> : undefined}>
-      {noImp ? <Impacto>{cena}</Impacto> : cena}{p.efeitos.map((f, i) => (f.tipo === "poeira" ? null : efeito(f, i)))}
+      {fxs(true)}{noImp ? <Impacto>{cena}</Impacto> : cena}{fxs(false)}{p.efeitos.map((f, i) => (f.tipo === "poeira" ? null : efeito(f, i)))}
       {p.numero && t > 0.1 && <Numero {...p.numero} t={t - 0.1} estilo={D?.numero ?? "carimbo"} cor={cor.numero} w={corpoN} />}
     </Palco></div></AmbCtx.Provider>);
 };
@@ -183,7 +208,7 @@ export const Orbita: React.FC<OrbitaProps> = (props) => {
   const sons: [number, string, number][] = PL.flatMap((p, k) => [...(k ? [[p.t - 0.1, "corte", 0.28] as [number, string, number]] : []), ...(p.numero ? [[p.t + 0.12, "numero", 0.85] as [number, string, number]] : []), ...p.sons.map((x): [number, string, number] => [p.t + x.q * p.d, x.nome, x.nome === "assobio" ? 0.4 : 0.65])]);
   return (<AbsoluteFill style={{ background: "#1B1236" }}>
     <Audio src={staticFile(props.audio)} />
-    {props.musica && <Audio src={staticFile(props.musica.arquivo)} volume={(q) => (props.musica?.volume ?? 0.1) * interpolate(q / fps, [0, 0.3, props.duracao - 1, props.duracao], [0.4, 1, 1, 0.4], C)} />}
+    {props.musica && <Audio src={staticFile(props.musica.arquivo)} volume={(q) => (props.silencio?.some(([a, b]) => q / fps >= a && q / fps < b) ? 0 : 1) * (props.musica?.volume ?? 0.1) * interpolate(q / fps, [0, 0.3, props.duracao - 1, props.duracao], [0.4, 1, 1, 0.4], C)} />}
     {props.ambiente && <Audio src={staticFile(`sfx/${props.ambiente}.mp3`)} loop volume={0.3} />}
     {sons.filter(([t]) => t >= 0 && t < props.duracao - 0.2).map(([t, n, v], k) => <Sequence key={k} from={Math.round(t * fps)} durationInFrames={36}><Audio src={staticFile(`sfx/${n}.mp3`)} volume={v} /></Sequence>)}
     {ut < 1 && <div key={i - 1} style={{ position: "absolute", inset: 0, transform: tr === "empurra" ? `translateX(${-ut * 100}%)` : undefined }}><PlanoOrbita p={PL[i - 1]} t={PL[i - 1].d} s={s} ab={0} elenco={elenco} desenhos={desenhos} dir={props.direcao ?? undefined} /></div>}

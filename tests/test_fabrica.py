@@ -414,12 +414,12 @@ def test_canais_curtos_e_com_identidade_propria():
     for s in cfg.canais_cadastrados():
         c = cfg.carregar_canal(s)
         assert c["duracao_alvo"][1] <= 55
-        if c.get("metodo") == "orbita-2d":  # Lenda Viva / Living Legend Tales: visual e roteiro próprios (fabrica/lenda.py)
+        if c.get("metodo") in ("orbita-2d", "serie"):  # Lenda Viva / Living Legend Tales: visual e roteiro próprios (fabrica/lenda.py)
             continue
         assert len(c.get("estruturas", [])) >= 3
         assert c["tiktok"]["modo"] == "inbox"
         fundos.add(c["visual"]["fundo"])
-    assert len(fundos) == len([s for s in cfg.canais_cadastrados() if cfg.carregar_canal(s).get("metodo") != "orbita-2d"])
+    assert len(fundos) == len([s for s in cfg.canais_cadastrados() if cfg.carregar_canal(s).get("metodo") not in ("orbita-2d", "serie")])
 
 
 def test_estrutura_gira_por_dia(canal):
@@ -1246,3 +1246,94 @@ def test_cron_fora_da_hora_cheia():
     wf = yaml.safe_load((Path(__file__).parent.parent / ".github/workflows/fabrica.yml").read_text())
     crons = [c["cron"] for c in wf[True]["schedule"]]
     assert crons and all(c.split()[0] not in ("0", "30", "45", "15") for c in crons)
+
+
+# ---------- minissérie em ordem (22/12/2026): Os Sem-Manual ----------
+def _serie(monkeypatch, tmp_path, regs, eps=(3, 4)):
+    from fabrica import serie
+    (tmp_path / "x").mkdir()
+    for n in eps:
+        (tmp_path / "x" / f"ep{n:02d}.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(serie, "PASTA", tmp_path)
+    monkeypatch.setattr(serie.estado, "ler", lambda: {"x": regs})
+    return serie
+
+
+def test_serie_segue_a_ordem_e_nao_repete(monkeypatch, tmp_path):
+    ok = {"youtube": {"ok": True}}
+    regs = {"2030-01-01": {"pauta": "x episódio 02", **ok}}
+    serie = _serie(monkeypatch, tmp_path, regs)
+    assert serie.escolher("x", "2030-01-02") == 3
+    regs["2030-01-02"] = {"pauta": "x episódio 03"}                 # produzido mas não enviado: não conta
+    assert serie.escolher("x", "2030-01-02") == 3 and serie.escolher("x", "2030-01-03") == 3
+    regs["2030-01-03"] = {"pauta": "x episódio 03", **ok}
+    assert serie.escolher("x", "2030-01-04") == 4
+    with pytest.raises(serie.SemEpisodio, match="ordem"):           # dia furado não recebe o 4 antes do 3
+        serie.escolher("x", "2030-01-02")
+    regs["2030-01-04"] = {"pauta": "x episódio 04", **ok}
+    with pytest.raises(serie.SemEpisodio, match="fila vazia"):
+        serie.escolher("x", "2030-01-05")
+
+
+def test_serie_sem_episodio_nao_marca_falha(monkeypatch):
+    from fabrica import __main__ as m
+
+    def vazia(*a, **k):
+        raise m.SemEpisodio("fila vazia")
+    monkeypatch.setattr(m, "produzir_dia", vazia)
+    monkeypatch.setattr(m.estado, "ler", lambda: {})
+    monkeypatch.setattr(m.estado, "atualizar", lambda *a, **k: pytest.fail("não devia gravar"))
+    for cmd in ("ciclo", "conferir"):
+        assert m.main([cmd, "--canal", "os-sem-manual", "--data", "2030-01-01", "--real"]) == 0
+
+
+def test_episodios_da_serie_estao_completos():
+    import re
+    from fabrica import serie
+    base = serie.RAIZ / "render"
+    src = lambda n: (base / "src" / "orbita" / n).read_text(encoding="utf-8")
+    poses, objs, poderes = src("poses.ts"), src("objetos.tsx"), src("poderes.tsx")
+    fundos = json.loads(src("cenarios.json"))
+    figs = {f["id"] for f in json.loads((serie.PASTA / "os-sem-manual" / "elenco.json").read_text(encoding="utf-8"))}
+    eps = serie.episodios("os-sem-manual")
+    assert eps
+    for n, arq in eps.items():
+        ep = json.loads(arq.read_text(encoding="utf-8"))
+        assert len(ep["titulo"]) <= 100 and f"#{n}" in ep["titulo"] and ep["descricao"] and ep["tags"] and ep["hashtags"]
+        P = ep["planos"]
+        assert P[0].get("b") == 1
+        assert [p["b"] for p in P if p.get("b")] == sorted(p["b"] for p in P if p.get("b"))
+        for i, f in enumerate(ep["falas"], 1):
+            assert " ".join(p["tr"] for p in P if p.get("b") == i) == f, (n, i)
+        for k, p in enumerate(P):
+            assert p.get("b") or p["seg"] > 0
+            assert p["fundo"] in fundos and (base / f"public/fundos/orbita/{p['fundo']}.jpg").exists(), p["fundo"]
+            for s in p["sons"]:
+                assert (base / f"public/sfx/{s['nome']}.mp3").exists(), s
+            for f in p.get("fx", []):
+                assert f'case "{f["tipo"]}"' in poderes, f
+            for a in p["atores"]:
+                assert a["fig"] in figs, (n, k, a["fig"])
+                for c in a["chaves"]:
+                    assert all(re.search(rf"^  {v}: ", poses, re.M) for v in (c["corpo"], c["rosto"])), (n, k, c)
+            for o in [c["obj"] for c in p["coisas"]] + [m for a in p["atores"] for m in (a.get("mao_esq"), a.get("mao_dir")) if m]:
+                assert o in {d["id"] for d in ep.get("desenhos", [])} or re.search(rf"\b{o}: \(", objs), (n, k, o)
+
+
+def test_serie_abre_o_tempo_da_luta_sem_narracao(monkeypatch, tmp_path):
+    import numpy as np
+    import soundfile as sf
+    from fabrica import serie
+
+    def narrar(falas, canal, destino):
+        sf.write(destino, np.full(24000 * 6, 0.1), 24000)
+        return [{"t": 0.15, "d": 2.0}, {"t": 3.0, "d": 2.0}], [(0.15, 1, "um"), (1.15, 1, "dois"), (3.0, 1, "três"), (4.0, 1, "quatro")], 6.0, "edge"
+    monkeypatch.setattr(serie.lenda, "narrar", narrar)
+    ep = {"falas": ["um dois", "três quatro"], "planos": [{"b": 1, "tr": "um dois"}, {"seg": 1.0, "pos": {"para": [{"q": 0.5, "dur": 0.2}]}},
+                                                              {"seg": 2.0}, {"b": 2, "tr": "três quatro"}, {"seg": 1.5}]}
+    r = serie.montar(ep, [], {}, tmp_path / "v.wav")
+    P = r["planos"]
+    assert r["duracao"] == 10.7 and [round(p["d"], 2) for p in P] == [2.94, 1.2, 2.0, 3.06, 1.5]
+    assert all(abs(a["t"] + a["d"] - b["t"]) < 1e-6 for a, b in zip(P, P[1:]))
+    assert abs(sf.info(tmp_path / "v.wav").duration - 10.7) < 0.01
+    assert r["legendas"][-1][0] == 6.2 and not any("seg" in p or "tr" in p for p in P)
