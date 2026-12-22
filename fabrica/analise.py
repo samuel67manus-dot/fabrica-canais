@@ -110,6 +110,8 @@ def atualizar_tendencias(canal: dict, forcar: bool = False) -> dict:
 
     slug = canal["slug"]
     atual = _tendencias(slug)
+    if canal.get("metodo") == "serie":  # roteiro já fechado: ninguém leria a pesquisa
+        return atual
     if not forcar and atual.get("em") and time.time() - atual["em"] < TENDENCIAS_DIAS * 86400:
         return atual
     if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
