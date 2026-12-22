@@ -1317,7 +1317,7 @@ def test_episodios_da_serie_estao_completos():
                 for c in a["chaves"]:
                     assert all(re.search(rf"^  {v}: ", poses, re.M) for v in (c["corpo"], c["rosto"])), (n, k, c)
             for o in [c["obj"] for c in p["coisas"]] + [m for a in p["atores"] for m in (a.get("mao_esq"), a.get("mao_dir")) if m]:
-                assert re.search(rf"\b{o}: \(", objs), (n, k, o)
+                assert o in {d["id"] for d in ep.get("desenhos", [])} or re.search(rf"\b{o}: \(", objs), (n, k, o)
 
 
 def test_serie_abre_o_tempo_da_luta_sem_narracao(monkeypatch, tmp_path):
