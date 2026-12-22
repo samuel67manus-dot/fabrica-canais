@@ -19,7 +19,21 @@ CACHE = RAIZ / ".cache" / "roteiros"
 PALAVRAS_POR_SEG = {"en": 2.7, "pt-BR": 2.5}
 PROIBIDO_GERAL = ["subscribe", "inscreva-se", "link in bio", "link na bio", "cure", "cura garantida"]
 
-TipoCena = Literal["gancho", "numero", "comparacao", "lista", "passos", "revelacao", "mascote", "final"]
+TipoCena = Literal["gancho", "numero", "comparacao", "lista", "passos", "revelacao", "mascote", "final",
+                   "mapa", "corrida", "grafico", "personagem"]
+# 22/12/2026: cenas próprias dos canais novos (render/src/CenasExtras.tsx). Só valem no canal que as lista em
+# `cenas_extras`; os canais antigos seguem com as 8 de sempre.
+EXTRAS = {
+    "mapa": "mapa real (Natural Earth): campo 'paises' com 1 a 4 nomes de país em inglês como no Natural Earth "
+            "('Belgium', 'United States of America'); o 1º fica em destaque; 'pino' opcional {lat, lon, rotulo} "
+            "marca um lugar. A câmera sai do globo e dá zoom até eles.",
+    "corrida": "corrida de barras com zoom out de escala: campo 'barras' com 2 a 4 {rotulo, valor, unidade}, na "
+               "MESMA unidade; a régua começa do tamanho da menor e afasta até caber a maior (a menor vira um risco).",
+    "grafico": "gráfico de linha que se desenha: campo 'serie' {pontos: 3 a 8 {rotulo, valor}, prefixo, unidade} "
+               "(ex.: preço por ano).",
+    "personagem": "boneco com holofote e balão de pensamento: 'texto' vira o balão (até 7 palavras); 'humor' um de "
+                  "feliz, vergonha, pensando, surpreso; 'plateia' 0 a 6 bonecos de costas em volta.",
+}
 
 
 class Numero(BaseModel):
@@ -34,6 +48,38 @@ class Barra(BaseModel):
     valor: float
 
 
+def _norm_pais(n: str) -> str:
+    n = re.sub(r"[^a-z]", "", n.lower())
+    return {"usa": "unitedstatesofamerica", "unitedstates": "unitedstatesofamerica", "us": "unitedstatesofamerica",
+            "uk": "unitedkingdom", "holland": "netherlands"}.get(n, n)
+
+
+PAISES_NE = {_norm_pais(l) for l in (Path(__file__).parent / "paises_natural_earth.txt").read_text(encoding="utf-8").splitlines() if l.strip()}
+
+
+class Pino(BaseModel):
+    lat: float
+    lon: float
+    rotulo: str = ""
+
+
+class BarraCorrida(BaseModel):
+    rotulo: str
+    valor: float
+    unidade: str = ""
+
+
+class Ponto(BaseModel):
+    rotulo: str
+    valor: float
+
+
+class Serie(BaseModel):
+    pontos: list[Ponto]
+    prefixo: str = ""
+    unidade: str = ""
+
+
 class CenaRoteiro(BaseModel):
     tipo: TipoCena
     fala: str = Field(description="O que a voz diz nesta cena (1 a 3 frases curtas).")
@@ -45,6 +91,12 @@ class CenaRoteiro(BaseModel):
     itens: list[str] = Field(default_factory=list)
     icone: str = Field(default="", description="1 emoji do objeto, animal ou pessoa de que a cena fala (ex.: 🐟). "
                        "Aparece grande e animado no topo da tela. Obrigatório no gancho.")
+    paises: list[str] = Field(default_factory=list, description="Só na cena mapa.")
+    pino: Optional[Pino] = None
+    barras: list[BarraCorrida] = Field(default_factory=list, description="Só na cena corrida.")
+    serie: Optional[Serie] = None
+    humor: str = Field(default="", description="Só na cena personagem.")
+    plateia: int = 0
 
 
 MECANISMOS = ("contradicao", "numero", "cenario_voce", "pergunta", "consequencia", "erro_comum", "historia")
@@ -273,6 +325,11 @@ def _pedido(canal: dict, pauta: str, contexto_analise: str, feedback: str) -> st
         f"Roteiro acima disso é reprovado sem leitura.\n"
         f"Pauta: {pauta}\n"
     )
+    extras = [t for t in canal.get("cenas_extras", []) if t in EXTRAS]
+    if extras:
+        pedido += ("\nEste canal tem cenas próprias, além das 8 de sempre. Use pelo menos 2 delas no vídeo (são a "
+                   "identidade do canal) e não repita o mesmo tipo de cena 3 vezes:\n"
+                   + "\n".join(f"- {t}: {EXTRAS[t]}" for t in extras) + "\n")
     if contexto_analise:
         pedido += (f"\nAntes de escrever, leia os dados e adapte o roteiro a eles (tema, gancho, ritmo):\n"
                    f"{contexto_analise}\n")
@@ -481,6 +538,20 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
             erros.append(f"cena {i}: {c.tipo} precisa de 2 a 5 itens")
         if c.tipo == "mascote" and not canal.get("mascote"):
             erros.append(f"cena {i}: canal sem mascote")
+        if c.tipo in EXTRAS and c.tipo not in canal.get("cenas_extras", []):
+            erros.append(f"cena {i}: o tipo {c.tipo} não existe neste canal")
+        if c.tipo == "mapa" and not 1 <= len(c.paises) <= 4:
+            erros.append(f"cena {i}: mapa precisa de 1 a 4 países em 'paises'")
+        for nome in c.paises:
+            if _norm_pais(nome) not in PAISES_NE:
+                erros.append(f"cena {i}: país '{nome}' não está no mapa (use o nome em inglês do Natural Earth, "
+                             "ex.: 'Belgium', 'United States of America')")
+        if c.tipo == "corrida" and not 2 <= len(c.barras) <= 4:
+            erros.append(f"cena {i}: corrida precisa de 2 a 4 'barras'")
+        if c.tipo == "grafico" and not (c.serie and 3 <= len(c.serie.pontos) <= 8):
+            erros.append(f"cena {i}: grafico precisa de 'serie' com 3 a 8 pontos")
+        if c.tipo == "personagem" and c.humor not in ("", "feliz", "vergonha", "pensando", "surpreso"):
+            erros.append(f"cena {i}: humor do personagem inválido")
         dur = _palavras(c.fala) / pps
         if dur > 8:
             erros.append(f"cena {i}: {dur:.0f} s de fala numa cena só ({_palavras(c.fala)} palavras; máx. {orc['cena']})")

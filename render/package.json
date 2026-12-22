@@ -10,9 +10,14 @@
     "@remotion/cli": "4.0.550",
     "@remotion/fonts": "^4.0.550",
     "@remotion/renderer": "4.0.550",
+    "@types/d3-geo": "^3.1.1",
+    "@types/topojson-client": "^3.1.5",
+    "d3-geo": "^3.1.2",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "remotion": "4.0.550"
+    "remotion": "4.0.550",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "@types/react": "19.2.2",

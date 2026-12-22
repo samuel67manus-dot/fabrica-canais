@@ -1,115 +1,112 @@
 {
   "pauta": "Baarle: the town where your front door decides your country",
   "roteiro": {
-    "titulo": "Baarle: your front door picks your country",
-    "descricao": "In Baarle, your front door decides if you live in Belgium or the Netherlands.\nBaarle-Hertog is 22 Belgian pieces inside the Netherlands, with Dutch pieces inside some of them.",
+    "titulo": "Baarle: your house can sit in two countries",
+    "descricao": "In Baarle, a house can sit in Belgium and the Netherlands at once, and the front door decides the address.\nBaarle-Hertog is 22 Belgian exclaves inside the Netherlands, with 7 Dutch enclaves inside them.",
     "tags": [
       "Baarle",
       "Baarle-Hertog",
-      "weird borders",
       "enclaves",
+      "weird borders",
       "geography facts"
     ],
     "palavra_chave": "Baarle",
     "mecanismo_gancho": "contradicao",
     "ganchos_alternativos": [
-      "In this town, you can change countries by moving your sofa. (consequencia)",
-      "Which country are you in when the border cuts your kitchen in half? (pergunta)",
+      "Which country do you live in if the border cuts your kitchen? (pergunta)",
       "22 pieces of Belgium are hiding inside the Netherlands. (numero)",
-      "You think borders are lines between countries. In Baarle they're a jigsaw. (erro_comum)"
+      "You think borders are lines. In Baarle they're a jigsaw. (erro_comum)",
+      "Move your front door and you move country. (consequencia)"
     ],
     "hashtags": [
       "#Baarle",
-      "#weirdborders",
-      "#enclaves"
+      "#enclaves",
+      "#weirdborders"
     ],
-    "legenda_tiktok": "Baarle, the town where your front door decides if you live in Belgium or the Netherlands",
+    "legenda_tiktok": "Baarle, where one house can sit in Belgium and the Netherlands and the front door decides",
     "fontes": [
       "https://en.wikipedia.org/wiki/Baarle-Hertog",
       "https://en.wikipedia.org/wiki/Baarle",
-      "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/",
-      "https://www.dutchgenealogy.nl/the-bizarre-borders-of-baarle/"
+      "https://www.brusselstimes.com/art-culture/1987760/hidden-belgium-the-house-with-a-border-running-through-the-front-door/"
     ],
     "cenas": [
       {
         "tipo": "gancho",
-        "fala": "In Baarle, your front door picks your country.",
-        "texto": "Baarle: door = country",
-        "destaque": "door",
-        "icone": "🚪"
+        "fala": "Baarle: your house can sit in two countries.",
+        "texto": "Baarle: 🇧🇪 or 🇳🇱?",
+        "destaque": "Baarle",
+        "icone": "🏠"
       },
       {
-        "tipo": "revelacao",
-        "fala": "Your door opens in Belgium. Your neighbour's opens in the Netherlands.",
-        "texto": "Two countries, one street",
-        "destaque": "one",
-        "icone": "🚪"
+        "tipo": "mapa",
+        "fala": "Baarle sits right where Belgium meets the Netherlands, and your house might too.",
+        "texto": "Right on the border",
+        "destaque": "border",
+        "icone": "🏠",
+        "paises": [
+          "Belgium",
+          "Netherlands"
+        ],
+        "pino": {
+          "lat": 51.44,
+          "lon": 4.93,
+          "rotulo": "Baarle"
+        }
       },
       {
         "tipo": "numero",
-        "fala": "Baarle-Hertog is a jigsaw of Belgian pieces scattered inside Dutch land.",
-        "texto": "Belgian pieces",
-        "destaque": "Belgian",
+        "fala": "Here the border isn't a line. It's twenty two scraps of Belgium inside Dutch land.",
+        "texto": "Scraps of Belgium",
+        "destaque": "Belgium",
         "numero": {
           "valor": 22,
-          "unidade": "pieces of Belgium"
+          "unidade": "Belgian scraps"
         },
         "icone": "🇧🇪"
       },
       {
         "tipo": "revelacao",
-        "fala": "It gets weirder. Some Belgian pieces have Dutch pieces inside them.",
-        "texto": "Holes inside holes",
-        "destaque": "inside",
-        "icone": "🇳🇱"
-      },
-      {
-        "tipo": "numero",
-        "fala": "Seven little Netherlands, sitting inside Belgium, sitting inside the Netherlands.",
-        "texto": "Dutch islands",
-        "destaque": "Dutch",
-        "numero": {
-          "valor": 7,
-          "unidade": "Dutch enclaves"
-        },
+        "fala": "And inside some of those scraps sit seven little pieces of the Netherlands.",
+        "texto": "Holes in the holes",
+        "destaque": "holes",
         "icone": "🧩"
       },
       {
+        "tipo": "personagem",
+        "fala": "So a border line can run straight through a living room.",
+        "texto": "Sofa 🇧🇪, kitchen 🇳🇱",
+        "destaque": "",
+        "humor": "surpreso",
+        "icone": "🛋️"
+      },
+      {
         "tipo": "passos",
-        "fala": "So the rule is simple: whichever side the front door is on, that's your country.",
+        "fala": "Which country is your house in? Find the front door. Its side of the line is your address.",
         "texto": "The front door rule",
         "destaque": "door",
         "itens": [
           "Find the front door",
-          "Check the line",
-          "That's your country"
-        ]
+          "Check its side",
+          "That's your address"
+        ],
+        "icone": "🚪"
       },
       {
-        "tipo": "comparacao",
-        "fala": "Same village, two mayors, two town halls, two sets of local rules.",
+        "tipo": "lista",
+        "fala": "One village, two mayors, two councils, and one border scrap argued over until 1995.",
         "texto": "One village, doubled",
         "destaque": "doubled",
-        "a": {
-          "rotulo": "Town halls",
-          "valor": 2
-        },
-        "b": {
-          "rotulo": "Villages",
-          "valor": 1
-        }
-      },
-      {
-        "tipo": "revelacao",
-        "fala": "The lines come from medieval land deals between lords. The last bit was only settled in 1995.",
-        "texto": "Medieval leftovers",
-        "destaque": "Medieval",
+        "itens": [
+          "2 mayors",
+          "2 town councils",
+          "Last scrap settled: 1995"
+        ],
         "icone": "📜"
       },
       {
         "tipo": "final",
-        "fala": "So before you move house in Baarle, ask one question: where's the front door?",
-        "texto": "Where's the door?",
+        "fala": "So before you buy a house in Baarle, check which country the front door is in.",
+        "texto": "Check the door",
         "destaque": "door",
         "icone": "🚪"
       }

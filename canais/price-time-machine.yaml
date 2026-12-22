@@ -22,12 +22,14 @@ estruturas:
   - "Por que ficou caro: a história curta de por que o preço de uma coisa mudou tanto"
   - "Mito de dinheiro: o que todo mundo acha x o que os números mostram"
 visual:
+  icone_px: 340          # 22/12: objeto grande (o juiz achou o emoji pequeno nos pilotos)
   fundo: cedulas
   caixa_alta: true
   legenda: caixa
   barra_progresso: true
   batida_s: 2.4
 gancho_segunda_pessoa: true
+cenas_extras: [grafico, corrida]   # 22/12: cenas próprias do canal (render/src/CenasExtras.tsx)
 mascote: false
 paleta: {fundo1: "#0f2a1d", fundo2: "#1f5135", acento: "#f2c14e", acento2: "#9be7a5", texto: "#ffffff"}
 rodape: "Synthetic voice. Education only, not financial advice."

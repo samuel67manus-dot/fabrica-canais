@@ -13,6 +13,7 @@ import {
 } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import { Cena, Canal, Palavra, Props } from "./tipos";
+import { CenaCorrida, CenaGrafico, CenaMapa, CenaPersonagem } from "./CenasExtras";
 
 // Poppins (licença OFL) guardada no próprio projeto: o render não depende de baixar fonte
 for (const peso of ["700", "800", "900"]) {
@@ -557,6 +558,10 @@ const RENDER: Record<Cena["tipo"], React.FC<{ c: Cena; canal: Canal }>> = {
   revelacao: CenaRevelacao,
   mascote: CenaMascote,
   final: CenaFinal,
+  mapa: CenaMapa,
+  corrida: CenaCorrida,
+  grafico: CenaGrafico,
+  personagem: CenaPersonagem,
 };
 
 // ---------- câmera: zoom lento + "punch-in" a cada corte + reenquadre a cada 2,5 s ----------
@@ -663,10 +668,11 @@ const Corpo: React.FC<Props> = ({ canal, cenas, palavras }) => {
             <Camera idx={i} batida={(canal.visual?.batida_s ?? 2.5) * fps} zoomTotal={canal.visual?.zoom_total}
               forca={canal.visual?.entrada} derivaPx={canal.visual?.deriva_px}>
               {/* o conteúdo fica entre o objeto (topo) e a legenda (base), sem um cobrir o outro */}
-              <div style={{ position: "absolute", left: 0, right: 0, top: c.icone ? 380 : 120, bottom: 500 }}>
+              {/* 22/12: icone_px (canais novos) deixa o objeto maior; a área do conteúdo desce junto */}
+              <div style={{ position: "absolute", left: 0, right: 0, top: c.icone ? 160 + (canal.visual?.icone_px ?? 220) : 120, bottom: 500 }}>
                 <C c={c} canal={canal} />
               </div>
-              <Icone icone={c.icone} imediato={i === 0} tamanho={i === 0 ? 260 : 220} />
+              <Icone icone={c.icone} imediato={i === 0} tamanho={(canal.visual?.icone_px ?? 220) + (i === 0 ? 40 : 0)} />
             </Camera>
           </Sequence>
         );
