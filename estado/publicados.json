@@ -320,7 +320,8 @@
       "pauta": "Baarle: the town where your front door decides your country",
       "roteiro_por": "claude-code",
       "skills_faltando": [],
-      "status": "pronto",
+      "status": "piloto",
+      "status_producao": "pronto",
       "titulo": "Baarle: one house, two countries. Which one wins?",
       "voltas": 3
     },
@@ -363,7 +364,8 @@
       "pauta": "Baarle: the town where your front door decides your country",
       "roteiro_por": "claude-code",
       "skills_faltando": [],
-      "status": "pronto",
+      "status": "piloto",
+      "status_producao": "pronto",
       "titulo": "In Baarle, moving a door changes your country",
       "voltas": 3
     }
@@ -409,7 +411,8 @@
       "pauta": "The spotlight effect: the embarrassing T-shirt experiment",
       "roteiro_por": "claude-code",
       "skills_faltando": [],
-      "status": "pronto",
+      "status": "piloto",
+      "status_producao": "pronto",
       "titulo": "Spotlight Effect: 77% Missed the Embarrassing Shirt",
       "voltas": 3
     },
@@ -451,7 +454,8 @@
       "pauta": "The spotlight effect: the embarrassing T-shirt experiment",
       "roteiro_por": "claude-code",
       "skills_faltando": [],
-      "status": "pronto",
+      "status": "piloto",
+      "status_producao": "pronto",
       "titulo": "\"Nobody Noticed\"? Spotlight Effect Study: 23% Did",
       "voltas": 3
     }
@@ -496,7 +500,8 @@
       "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
       "roteiro_por": "claude-code",
       "skills_faltando": [],
-      "status": "pronto",
+      "status": "piloto",
+      "status_producao": "pronto",
       "titulo": "Rule of 72: How $100 Groceries Become $200",
       "voltas": 3
     },
@@ -538,7 +543,8 @@
       "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
       "roteiro_por": "claude-code",
       "skills_faltando": [],
-      "status": "pronto",
+      "status": "piloto",
+      "status_producao": "pronto",
       "titulo": "When $100 Buys $49: Rule of 72 for Cash",
       "voltas": 3
     }
@@ -583,7 +589,8 @@
       "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
       "roteiro_por": "claude-code",
       "skills_faltando": [],
-      "status": "pronto",
+      "status": "piloto",
+      "status_producao": "pronto",
       "titulo": "Trillion Seconds vs Billion: One Outlived Mammoths",
       "voltas": 3
     },
@@ -627,7 +634,8 @@
       "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
       "roteiro_por": "claude-code",
       "skills_faltando": [],
-      "status": "pronto",
+      "status": "piloto",
+      "status_producao": "pronto",
       "titulo": "400 Lifetimes Fit in a Trillion Seconds",
       "voltas": 3
     }

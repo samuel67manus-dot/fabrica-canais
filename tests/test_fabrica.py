@@ -1056,3 +1056,10 @@ def test_pilotos_usam_2_cenas_proprias():
         extras = set(cfg.carregar_canal(s)["cenas_extras"])
         usadas = {c["tipo"] for c in carregar_piloto(s)["roteiro"]["cenas"]} & extras
         assert len(usadas) >= 2, s
+
+
+def test_piloto_nao_conta_como_titulo_recente():
+    from fabrica import pauta
+    for s in NOVOS:
+        assert pauta.titulos_recentes(s) == [] or all("piloto" not in t for t in pauta.titulos_recentes(s))
+        assert pauta.sequencia_anterior(s) == []
