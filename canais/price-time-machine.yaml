@@ -1,0 +1,57 @@
+# Canal novo (22/12/2026). Ainda NÃO existe no YouTube: ativo: false (só piloto). Ver scale-shock.yaml.
+slug: price-time-machine
+nome: Price Time Machine
+idioma: en
+ativo: false
+voz: af_bella           # Kokoro, voz própria
+lang_code: a
+velocidade: 1.05
+handle: "@PriceTimeMachine"
+cta: ""
+formato: short
+duracao_alvo: [30, 42]
+duracao_minima: 20
+duracao_completa: [62, 80]
+duracao_minima_completa: 61
+limite_seguidores: 10000
+jitter_min: 12
+estruturas:
+  - "Então x agora: o preço de uma coisa num ano antigo e quanto vale hoje, com a conta da inflação"
+  - "Conta escondida: um gasto pequeno do dia a dia que vira um número enorme em anos"
+  - "Regra de bolso: uma regra de dinheiro (regra de 72, juros compostos) explicada com um exemplo"
+  - "Por que ficou caro: a história curta de por que o preço de uma coisa mudou tanto"
+  - "Mito de dinheiro: o que todo mundo acha x o que os números mostram"
+visual:
+  fundo: cedulas
+  caixa_alta: true
+  legenda: caixa
+  barra_progresso: true
+  batida_s: 2.4
+gancho_segunda_pessoa: true
+mascote: false
+paleta: {fundo1: "#0f2a1d", fundo2: "#1f5135", acento: "#f2c14e", acento2: "#9be7a5", texto: "#ffffff"}
+rodape: "Synthetic voice. Education only, not financial advice."
+musica: null
+estilo: >
+  Money then vs now and money micro-lessons: what things cost in the past in today's dollars
+  (official CPI calculators), how small habits compound, simple rules like the rule of 72.
+  Education only: never tell people what to buy, sell or invest in, no crypto picks, no promises
+  of returns. Every price and rate has a source. Second person, calm and clear.
+checar_fatos: true
+fontes_minimas: 2
+proibido: ["guaranteed", "get rich", "buy this", "invest in", "financial advice", "crypto"]
+skills:
+  roteiro: [cartoon-3d-short, humanizer]
+  julgamento: [cartoon-3d-short, animation-principles]
+aprovacao_humana: false
+publicar: false
+youtube:
+  channel_id: ""
+  horario: "12:30"
+  categoria: "27"
+  idioma_audio: en
+  conteudo_sintetico: false
+tiktok:
+  handle: ""
+  horario: "13:00"
+  modo: inbox

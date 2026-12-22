@@ -5,6 +5,7 @@
   python -m fabrica publicar --canal tiny-big-facts --data amanha --plataforma youtube [--real]
   python -m fabrica aprovar  --canal clean-gateway --data 2026-12-20
   python -m fabrica ciclo    --data amanha [--real]       # analisar + produzir + agendar YouTube
+  python -m fabrica piloto   --canal scale-shock --data 2026-12-01   # canal novo: vídeo piloto, nunca publica
 Sem --real nada sai do computador: o envio vira ensaio e mostra o que seria mandado.
 """
 from __future__ import annotations
@@ -16,9 +17,10 @@ import shutil
 import sys
 import traceback
 from datetime import timedelta
+from pathlib import Path
 
 from . import analise, central, estado, juiz, medir, pauta, roteiro, skills
-from .config import ErroFabrica, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
+from .config import ErroFabrica, canais_cadastrados, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
 from .render import capa, montar_props, renderizar
 from .voz import narrar
@@ -94,7 +96,8 @@ def melhor_que(nota: float, erro: bool, melhor) -> bool:
     return melhor is None or (not erro, nota) > (not tem_erro_de_fato(melhor[1]), melhor[0])
 
 
-def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", pauta_forcada: str | None = None) -> dict:
+def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", pauta_forcada: str | None = None,
+             roteiro_piloto: dict | None = None) -> dict:
     """versao 'curta' serve YouTube e TikTok; 'completa' (62-80 s) é só do TikTok, quando a conta de lá
     passou de 10 mil seguidores (regra dele de 19/12). A completa fica em <pasta>/completa e no estado
     em reg['completa']."""
@@ -129,7 +132,11 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                 return estado.atualizar(slug, dia.isoformat(), completa=campos)["completa"]
             return estado.atualizar(slug, dia.isoformat(), **campos)
     pronto = None
-    if pauta_forcada:
+    if roteiro_piloto:  # vídeo piloto de canal novo: roteiro pronto em pilotos/<slug>.json (não passa pela central)
+        pronto = {"pauta": roteiro_piloto["pauta"], "roteiro": roteiro_piloto["roteiro"]}
+        pauta_forcada = roteiro_piloto["pauta"]
+        log(f"[produzir] {slug} {dia}: piloto com roteiro de pilotos/{slug}.json")
+    elif pauta_forcada:
         log(f"[produzir] {slug} {dia}: pauta pedida no lote, sem roteiro da central")
     elif not completa:  # os roteiros da central são da duração curta
         try:
@@ -212,6 +219,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             ultima = True
             log(f"[volta {volta}] uso o roteiro de {origem} que só falhou em regras leves")
         else:
+            if roteiro_piloto and origem == "central":
+                origem = "piloto"  # não marca nada na central: o roteiro veio do arquivo do piloto
             log(f"[volta {volta}/{ITERACOES}] roteiro escrito por {origem}")
         erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant, braco)
         if erros and not roteiro.erros_duros(erros):
@@ -416,7 +425,7 @@ def ler_lote(txt: str) -> list[tuple[str, object, str]]:
         slug, arroba, dia = cab.strip().partition("@")
         if not (sep and arroba and tema.strip()):
             raise ErroFabrica(f"item do lote inválido: {parte!r} (use canal@AAAA-MM-DD=pauta)")
-        if slug not in todos_canais():
+        if slug not in canais_cadastrados():
             raise ErroFabrica(f"canal desconhecido no lote: {slug}")
         itens.append((slug, _date.fromisoformat(dia.strip()), tema.strip()))
     if not itens:
@@ -433,6 +442,50 @@ def cmd_lote(args) -> int:
             falhas += 1
             log(f"[erro] {slug} {dia}: {e}")
     return 1 if falhas else 0
+
+
+PILOTOS = Path(__file__).resolve().parent.parent / "pilotos"
+
+
+def carregar_piloto(slug: str) -> dict:
+    arq = PILOTOS / f"{slug}.json"
+    if not arq.exists():
+        raise ErroFabrica(f"sem roteiro de piloto em pilotos/{slug}.json")
+    d = json.loads(arq.read_text(encoding="utf-8"))
+    if not d.get("pauta") or not isinstance(d.get("roteiro"), dict):
+        raise ErroFabrica(f"pilotos/{slug}.json precisa de 'pauta' e 'roteiro'")
+    roteiro.Roteiro.model_validate(d["roteiro"])
+    return d
+
+
+def piloto(slug: str, dia) -> dict:
+    """Vídeo piloto de um canal novo (22/12/2026): produz com o roteiro do arquivo, nunca publica, e grava uma
+    prévia (8 quadros numa folha + resumo) em pilotos/previas/ para quem não consegue baixar o artefato."""
+    import subprocess
+    import tempfile
+
+    reg = produzir(slug, dia, roteiro_piloto=carregar_piloto(slug))
+    pasta = pasta_video(slug, dia)
+    video = pasta / "video.mp4"
+    destino = PILOTOS / "previas"
+    destino.mkdir(parents=True, exist_ok=True)
+    meta = json.loads((pasta / "meta.json").read_text(encoding="utf-8")) if (pasta / "meta.json").exists() else {}
+    if video.exists():
+        with tempfile.TemporaryDirectory() as tmp:
+            qs = juiz.quadros(video, Path(tmp), float(meta.get("duracao") or reg.get("duracao") or 30), n=8)
+            entrada = []
+            for q in qs:
+                entrada += ["-i", str(q)]
+            subprocess.run(["ffmpeg", "-y", "-v", "error", *entrada, "-filter_complex",
+                            "".join(f"[{i}:v]scale=270:-2[q{i}];" for i in range(len(qs)))
+                            + "".join(f"[q{i}]" for i in range(len(qs))) + f"hstack=inputs={len(qs)}",
+                            "-q:v", "4", str(destino / f"{slug}.jpg")], check=True)
+    resumo = {k: meta.get(k) for k in ("titulo", "pauta", "duracao", "nota_retencao", "motivos", "nota_juiz",
+                                         "voltas", "avisos_leves", "roteiro_por")}
+    resumo["status"] = reg.get("status")
+    (destino / f"{slug}.json").write_text(json.dumps(resumo, ensure_ascii=False, indent=2), encoding="utf-8")
+    log(f"[piloto] {slug}: {resumo['status']}, {resumo.get('duracao')} s, \"{resumo.get('titulo')}\"")
+    return resumo
 
 
 def conferir(slug: str, dia, real: bool) -> str:
@@ -479,7 +532,7 @@ def main(argv=None) -> int:
     sub.add_parser("medir")
     lo = sub.add_parser("lote")
     lo.add_argument("--itens", required=True)
-    for nome in ("produzir", "publicar", "aprovar", "ciclo", "conferir"):
+    for nome in ("produzir", "publicar", "aprovar", "ciclo", "conferir", "piloto"):
         p = sub.add_parser(nome)
         p.add_argument("--canal", default="todos")
         p.add_argument("--data", default="amanha")
@@ -495,7 +548,7 @@ def main(argv=None) -> int:
         return cmd_lote(args)
     dia = data_alvo(args.data)
     canais = todos_canais() if args.canal == "todos" else [c.strip() for c in args.canal.split(",") if c.strip()]
-    desconhecidos = [c for c in canais if c not in todos_canais()]
+    desconhecidos = [c for c in canais if c not in canais_cadastrados()]
     if desconhecidos:
         log(f"[ERRO] canal desconhecido: {', '.join(desconhecidos)}")
         return 1
@@ -505,6 +558,9 @@ def main(argv=None) -> int:
             if args.cmd == "conferir":
                 for d in (dia, dia + timedelta(days=1)):  # hoje e o agendamento de amanhã
                     log(f"[conferir] {slug} {d}: {conferir(slug, d, args.real)}")
+                continue
+            if args.cmd == "piloto":
+                piloto(slug, dia)
                 continue
             if args.cmd == "aprovar":
                 estado.atualizar(slug, dia.isoformat(), status="aprovado")
