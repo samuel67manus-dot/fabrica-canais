@@ -1,19 +1,20 @@
 name: fabrica
 
-# Horários em UTC (São Paulo = UTC-3):
-#  13:00 UTC = 10:00 SP  -> analisa a central, produz os vídeos de AMANHÃ e agenda no YouTube (publishAt)
-#  21:45 UTC = 18:45 SP  -> manda o vídeo de HOJE para o TikTok (a API não agenda)
-#  19:00 UTC = 16:00 SP e 22:30 UTC = 19:30 SP -> conferência: cada canal tem post hoje e agendamento amanhã?
+# Horários em UTC (São Paulo = UTC-3). 22/12: o agendador do GitHub atrasou 4 a 8 h e pulou rodadas marcadas na
+# hora cheia (pico de carga); os minutos agora são quebrados e há reserva de disparo fora do GitHub (ver README).
+#  12:23 UTC = 09:23 SP  -> analisa a central, produz os vídeos de AMANHÃ e agenda no YouTube (publishAt)
+#  21:41 UTC = 18:41 SP  -> manda o vídeo de HOJE para o TikTok (a API não agenda)
+#  18:07 UTC = 15:07 SP e 22:37 UTC = 19:37 SP -> conferência: cada canal tem post hoje e agendamento amanhã?
 #                         se faltar, refaz e agenda sozinha e grava o motivo (21/12: o Corte ficou sem post)
-#  15:00 UTC = 12:00 SP  -> canais novos (grupo: novos no yaml): produz os vídeos de AMANHÃ numa rodada própria,
-#                         para a das 10:00 não passar de 6 h; com publicar: false no yaml só produz, não envia
+#  15:13 UTC = 12:13 SP  -> canais novos (grupo: novos no yaml): produz os vídeos de AMANHÃ numa rodada própria,
+#                         para a das 09:23 não passar de 6 h; com publicar: false no yaml só produz, não envia
 on:
   schedule:
-    - cron: "0 13 * * *"
-    - cron: "45 21 * * *"
-    - cron: "0 19 * * *"
-    - cron: "30 22 * * *"
-    - cron: "0 15 * * *"
+    - cron: "23 12 * * *"
+    - cron: "41 21 * * *"
+    - cron: "7 18 * * *"
+    - cron: "37 22 * * *"
+    - cron: "13 15 * * *"
   workflow_dispatch:
     inputs:
       comando:
@@ -50,15 +51,15 @@ env:
 jobs:
   produzir:
     # os horários só rodam com a variável do repositório FABRICA_LIGADA = sim (desligada até o seu sim)
-    if: github.event_name == 'workflow_dispatch' || (vars.FABRICA_LIGADA == 'sim' && github.event_name == 'schedule' && github.event.schedule != '45 21 * * *')
+    if: github.event_name == 'workflow_dispatch' || (vars.FABRICA_LIGADA == 'sim' && github.event_name == 'schedule' && github.event.schedule != '41 21 * * *')
     runs-on: ubuntu-latest
     # rodadas dos canais novos em fila própria: não ocupam a vaga pendente da fila dos canais no ar
     concurrency:
-      group: fabrica-${{ (github.event.schedule == '0 15 * * *' || github.event.inputs.canal == 'novos') && 'novos' || 'principal' }}
+      group: fabrica-${{ (github.event.schedule == '13 15 * * *' || github.event.inputs.canal == 'novos') && 'novos' || 'principal' }}
       cancel-in-progress: false
     env:
       # nome do artefato separado: a conferência dos canais no ar baixa videos-DIA e não pode pegar o dos novos
-      PREFIXO: ${{ (github.event.schedule == '0 15 * * *' || github.event.inputs.canal == 'novos') && 'videos-novos' || 'videos' }}
+      PREFIXO: ${{ (github.event.schedule == '13 15 * * *' || github.event.inputs.canal == 'novos') && 'videos-novos' || 'videos' }}
     timeout-minutes: 355   # até 7 voltas (render + juiz) por canal; o GitHub para em 360
     steps:
       - uses: actions/checkout@v4
@@ -83,7 +84,7 @@ jobs:
         run: python -m pytest -q tests
       - name: Data alvo
         id: data
-        env: { ENTRADA_DATA: "${{ github.event.inputs.data || ((github.event.schedule == '0 13 * * *' || github.event.schedule == '0 15 * * *') && 'amanha' || 'hoje') }}" }
+        env: { ENTRADA_DATA: "${{ github.event.inputs.data || ((github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *') && 'amanha' || 'hoje') }}" }
         run: |
           D="$ENTRADA_DATA"
           case "$D" in amanha) D=$(date -d tomorrow +%F);; hoje) D=$(date +%F);; esac
@@ -98,9 +99,9 @@ jobs:
       - name: Rodar a fábrica
         # entradas passam por variáveis de ambiente, nunca coladas no script (evita injeção de comando)
         env:
-          CMD: ${{ github.event.inputs.comando || ((github.event.schedule == '0 13 * * *' || github.event.schedule == '0 15 * * *') && 'ciclo' || 'conferir') }}
+          CMD: ${{ github.event.inputs.comando || ((github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *') && 'ciclo' || 'conferir') }}
           ITENS: ${{ github.event.inputs.itens || '' }}
-          CANAL: ${{ github.event.inputs.canal || (github.event.schedule == '0 15 * * *' && 'novos' || 'todos') }}
+          CANAL: ${{ github.event.inputs.canal || (github.event.schedule == '13 15 * * *' && 'novos' || 'todos') }}
           PLATAFORMA: ${{ github.event.inputs.plataforma || 'youtube' }}
           DIA: ${{ steps.data.outputs.dia }}
         run: |
@@ -140,7 +141,7 @@ jobs:
           exit 1
 
   tiktok:
-    if: vars.FABRICA_LIGADA == 'sim' && github.event.schedule == '45 21 * * *'
+    if: vars.FABRICA_LIGADA == 'sim' && github.event.schedule == '41 21 * * *'
     runs-on: ubuntu-latest
     concurrency: { group: fabrica-principal, cancel-in-progress: false }   # na fila dos canais no ar, como antes
     timeout-minutes: 30
