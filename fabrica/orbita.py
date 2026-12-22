@@ -40,7 +40,7 @@ Rosto = Literal["fala", "fala_malandro", "fala_bravo", "riso", "gargalha", "maro
 OBJETOS = ("redemoinho", "peneira", "carta", "galinha", "gorro", "chapeu", "estrela", "tonto", "fogueira", "chama", "tocha",
            "espada", "lanca", "escudo", "martelo", "machado", "bastao", "arco", "flecha", "coroa", "bau", "pote_ouro",
            "moeda", "lampada", "barco", "pergaminho", "livro", "pedra", "arvore", "casa", "peixe", "cobra", "passaro",
-           "sol", "nuvem", "fruta", "planta", "corda", "gema", "osso", "cajado", "tridente", "fumaca", "mao_gigante")
+           "sol", "nuvem", "fruta", "planta", "corda", "gema", "osso", "cajado", "tridente", "fumaca", "cheiro", "mao_gigante")
 COR = r"^#[0-9A-Fa-f]{6}$"
 Fundo = Literal[tuple(sorted(FUNDOS))]  # type: ignore[valid-type]
 
@@ -205,7 +205,7 @@ def _texto_direcao(dr: dict) -> str:
 
 # ---------- validação ----------
 # o que pode ficar parado no ar sem parecer erro
-NO_AR = {"sol", "nuvem", "estrela", "tonto", "fumaca", "chama", "passaro", "mao_gigante", "redemoinho"}
+NO_AR = {"sol", "nuvem", "estrela", "tonto", "fumaca", "cheiro", "chama", "passaro", "mao_gigante", "redemoinho"}
 
 
 def profundidade(P: list[Plano]) -> list[str]:
@@ -213,8 +213,8 @@ def profundidade(P: list[Plano]) -> list[str]:
     erros = []
     for n, p in enumerate(P, 1):
         for c in p.coisas:
-            if c.obj == "fumaca" and c.tam > 2.5:
-                erros.append(f"plano {n}: fumaça com tam {c.tam} vira macarrão; use até 2.5, e para sumir use o efeito 'poeira'")
+            if c.obj == "cheiro" and c.tam > 1:
+                erros.append(f"plano {n}: cheiro com tam {c.tam} vira macarrão; use até 1, ou 'fumaca' para nuvem e sumiço")
             chao = 1400 if p.quadro in ("geral", "corpo") else 1500
             if (c.prof is None and not c.atras and c.mov in ("fica", "cai", "surge") and c.obj not in NO_AR and c.y + 190 * c.tam < chao
                     and p.fundo not in ("biblioteca", "redacao", "ceu", "nuvens", "fundo_mar")):

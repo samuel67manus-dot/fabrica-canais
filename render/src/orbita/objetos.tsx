@@ -10,7 +10,12 @@ const Fogo = ({ s, e = 1 }: { s: number; e?: number }) => { const q = Math.floor
   <circle cy={-60} r={170} fill="#FF9A3A" opacity={0.4} filter="url(#b30)" />
   <path d={suave([[-90, 60], [-110, -40], [-60 + o(1), -130], [-40, -80], [o(2), -230], [50, -90], [70 + o(3), -140], [110, -30], [90, 60], [0, 84]])} fill="#F2542D" stroke={K} strokeWidth={9} />
   <path d={suave([[-54, 60], [-64, -10], [-20 + o(4), -90], [o(5) * 0.6, -140], [36, -50], [62, 0], [54, 60], [0, 74]])} fill="#FFB02E" /><path d={suave([[-26, 60], [-30, 16], [o(6) * 0.4, -60], [30, 16], [26, 60]])} fill="#FFF0A8" /></g>); };
-type Pr = { s: number; t: number; c?: string };
+// Bolas que nascem embaixo, incham subindo e murcham no alto; `some` (1 a 0) murcha todas. Contorno só por fora: todas as bordas vêm antes do recheio.
+const Fumaca = ({ s, c = "#D8CFE6", some = 1 }: { s: number; c?: string; some?: number }) => {
+  const h = (i: number, n: number) => { const v = Math.sin(i * 12.9 + n * 78.2) * 43758.5; return v - Math.floor(v); };
+  const b = [...Array(24)].map((_, i) => { const u = (s * 0.4 + i / 24) % 1, a = Math.sin(Math.PI * u); return { i, x: (h(i, 1) - 0.5) * 2 * (50 + 85 * a), y: 150 - 330 * u, r: (62 + 34 * h(i, 2)) * a ** 0.6 * some }; }).filter((q) => q.r > 5).sort((p, q) => h(p.i, 3) - h(q.i, 3));
+  return (<g>{b.map((q) => <circle key={q.i} cx={q.x} cy={q.y} r={q.r + 8} fill={K} />)}{b.map((q) => <g key={q.i}><circle cx={q.x} cy={q.y} r={q.r} fill={c} /><circle cx={q.x} cy={q.y} r={q.r} fill={K} opacity={0.24} /><circle cx={q.x - q.r * 0.1} cy={q.y - q.r * 0.12} r={q.r * 0.84} fill={c} /></g>)}</g>); };
+type Pr = { s: number; t: number; c?: string; some?: number };
 export const OBJETOS: Record<string, (p: Pr) => React.ReactNode> = {
   redemoinho: ({ s }) => <g transform="translate(0 150) scale(.45)"><Redemoinho s={s} atras h={1000} /><Redemoinho s={s} h={1000} /></g>,
   peneira: () => <Peneira r={150} />, carta: () => <g transform="scale(1.7)"><Carta /></g>, galinha: () => <g transform="scale(.8)"><Galinha /></g>,
@@ -50,7 +55,8 @@ export const OBJETOS: Record<string, (p: Pr) => React.ReactNode> = {
   osso: () => <Pc d={suave([[-150, -60], [-100, -40], [100, -40], [150, -60], [190, -20], [160, 0], [190, 24], [150, 60], [100, 36], [-100, 36], [-150, 60], [-190, 24], [-160, 0], [-190, -20]])} cor="#F3E7CF" w={340} />,
   cajado: () => <g><Pc d={tubo([[0, 280], [0, -150], [60, -240], [120, -170]], [24, 26, 28, 20], 6)} cor={M} w={28} rim={5} /></g>,
   tridente: () => <g><Pc d={tubo([[0, -120], [0, 280]], [20, 20], 2)} cor={OURO} w={20} rim={4} /><Pc d={poli([[-100, -270], [-70, -160], [-20, -140], [-16, -280], [0, -310], [16, -280], [20, -140], [70, -160], [100, -270], [96, -110], [0, -90], [-96, -110]])} cor={OURO} w={190} /></g>,
-  fumaca: ({ s, c }) => <g fill="none" strokeLinecap="round">{[-110, 0, 110].map((x, i) => { const o = Math.sin(s * 5 + i * 2) * 26, d = `M${x} 190 C${x - 90 + o} 90 ${x + 90 - o} 10 ${x} -70 S${x + 70 + o} -170 ${x + 10} -220`; return <g key={x} opacity={0.82}><path d={d} stroke={K} strokeWidth={48} opacity={0.35} /><path d={d} stroke={c ?? "#A8C94A"} strokeWidth={34} /><path d={d} stroke="#F2FFC4" strokeWidth={8} opacity={0.6} transform="translate(-8 0)" /></g>; })}</g>,
+  fumaca: ({ s, c, some }) => <Fumaca s={s} c={c} some={some} />,
+  cheiro: ({ s, c }) => <g fill="none" strokeLinecap="round">{[-110, 0, 110].map((x, i) => { const o = Math.sin(s * 5 + i * 2) * 26, d = `M${x} 190 C${x - 90 + o} 90 ${x + 90 - o} 10 ${x} -70 S${x + 70 + o} -170 ${x + 10} -220`; return <g key={x} opacity={0.82}><path d={d} stroke={K} strokeWidth={48} opacity={0.35} /><path d={d} stroke={c ?? "#A8C94A"} strokeWidth={34} /><path d={d} stroke="#F2FFC4" strokeWidth={8} opacity={0.6} transform="translate(-8 0)" /></g>; })}</g>,
   mao_gigante: ({ c }) => <g>{[-34, -6, 22].map((g) => <Pc key={g} d={tubo([[60, 6], [60 + Math.cos(g / 57) * 120, 6 + Math.sin(g / 57) * 120]], [38, 32], 3)} cor={c ?? "#D39A6A"} w={30} rim={0} k={7} />)}<Pc d={tubo([[-560, -60], [0, 0]], [116, 96])} cor={c ?? "#D39A6A"} w={100} /><circle cx={56} cy={8} r={54} fill={c ?? "#D39A6A"} stroke={K} strokeWidth={8} /></g>,
 };
 export type Desenho = { d: string; cor: string }[];
