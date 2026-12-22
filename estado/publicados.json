@@ -279,6 +279,188 @@
       }
     }
   },
+  "map-twist": {
+    "2026-12-01": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.4,
+        "valores": {
+          "batida_s": 2.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "numero",
+        "comparacao",
+        "lista",
+        "numero",
+        "revelacao",
+        "lista",
+        "final"
+      ],
+      "duracao": 36.715,
+      "estrutura": "Pergunta de geografia que ninguém sabe responder, com a resposta só na virada",
+      "juiz_problemas": [
+        "0 s (q00): o quadro 0 tem casa e texto legível, mas nenhuma bandeira e nenhuma divisão na casa. Quem vê mudo lê '2 countries' sem saber quais. A tendência do canal pede mapa com bandeiras e texto grande já no primeiro quadro.",
+        "0 s (q00): a quebra de linha 'Baarle: 1 / house, 2 / countries' separa os números dos substantivos e atrasa a leitura.",
+        "3,3 s e 6,7 s (q01, q02): a cena mais visual do vídeo, a fronteira dentro de casa, vira uma lista numerada com 'Sofa' e 'Kitchen'. Os números 1 e 2 não significam nada e a fronteira nunca aparece."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 6.5,
+      "palavra_chave": "Baarle",
+      "pauta": "Baarle: the town where your front door decides your country",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Baarle: one house, two countries. Which one wins?",
+      "voltas": 3
+    }
+  },
+  "mind-bugs": {
+    "2026-12-01": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.6,
+        "valores": {
+          "batida_s": 2.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "revelacao",
+        "passos",
+        "numero",
+        "comparacao",
+        "lista",
+        "numero",
+        "revelacao",
+        "final"
+      ],
+      "duracao": 39.715,
+      "estrutura": "Experimento: o estudo famoso contado em 3 passos e o resultado que ninguém esperava",
+      "juiz_problemas": [
+        "0 s (q00): o texto está legível e há uma camiseta, mas ela é lisa, azul-clara e pequena no topo. Nada mostra vergonha nem gente olhando, então quem vê mudo não entende o conflito. 'Spotlight effect: who saw?' soa como rótulo de aula.",
+        "3,6 s (q01): a troca de cena deixa a tela quase vazia, só com um '?' rosa. A camiseta some dentro dos 6 s iniciais, justo onde o público costuma sair.",
+        "10,8 s (q03): a legenda 'shirt into a' cai sobre a linha dos passos, a terceira caixa ('Guess who saw') está cortada na borda de baixo e a camiseta está cortada no topo."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 8.0,
+      "nota_juiz": 6.0,
+      "palavra_chave": "spotlight effect",
+      "pauta": "The spotlight effect: the embarrassing T-shirt experiment",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Spotlight Effect: 77% Missed the Embarrassing Shirt",
+      "voltas": 3
+    }
+  },
+  "price-time-machine": {
+    "2026-12-01": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.0,
+        "valores": {
+          "batida_s": 2.0,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "comparacao",
+        "numero",
+        "revelacao",
+        "numero",
+        "passos",
+        "final"
+      ],
+      "duracao": 39.485,
+      "estrutura": "Conta escondida: um gasto pequeno do dia a dia que vira um número enorme em anos",
+      "juiz_problemas": [
+        "0 s (q00): o quadro 0 tem carrinho e texto legível, mas o carrinho é pequeno e vazio, e 'RULE OF 72: $100→$200' parece aula de matemática. Mudo, não se sabe em quanto tempo dobra nem por que importa.",
+        "0-3,3 s: a fala 'Your hundred-dollar groceries are doubling' fala com o espectador, mas não traz prazo nem o número forte. Os $54.000, a verdadeira conta escondida, só aparecem aos 14,5 s.",
+        "3,4-10,3 s: a cena mais longa (6,9 s) é uma divisão falada, logo onde o público do canal costuma sair. O anel já marca 24 aos 7,2 s (q02), enquanto a legenda ainda diz 'seventy-two divided by': a tela entrega a resposta antes da voz."
+      ],
+      "mecanismo_gancho": "consequencia",
+      "nota": 8.0,
+      "nota_juiz": 6.3,
+      "palavra_chave": "rule of 72",
+      "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Rule of 72: How $100 Groceries Become $200",
+      "voltas": 3
+    }
+  },
+  "scale-shock": {
+    "2026-12-01": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 1.8,
+        "valores": {
+          "batida_s": 1.8,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "numero",
+        "comparacao",
+        "passos",
+        "revelacao",
+        "numero",
+        "final"
+      ],
+      "duracao": 35.685,
+      "estrutura": "Corrida: duas coisas competem (velocidade, tamanho, tempo) e o vencedor surpreende",
+      "juiz_problemas": [
+        "0 s (q00): o quadro abre com mamute e texto legíveis, mas '1 TRILLION SECONDS: ICE AGE' é um rótulo que já entrega a resposta. Quem vê mudo não entende que é uma corrida de três cronômetros nem que fala com 'você'. O anel vazio não parece um relógio.",
+        "3 a 6,5 s (q01, q02): 'Start three timers there' promete três cronômetros, mas a tela mostra um só anel, com o mamute em cima. A corrida, que é a estrutura do dia, nunca aparece com os competidores lado a lado no começo.",
+        "3 a 12,5 s e 25,4 a 31 s (q01, q02, q03, q08, q09): três cenas 'numero' com o mesmo layout (ícone no topo, anel amarelo, número no centro, título embaixo). Milhão e bilhão vêm em sequência e parecem a mesma tela por mais de 9 s, justo onde o canal perde público."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 6.8,
+      "palavra_chave": "trillion seconds",
+      "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Trillion Seconds vs Billion: One Outlived Mammoths",
+      "voltas": 3
+    }
+  },
   "tiny-big-facts": {
     "2026-12-17": {
       "duracao": 39.22,

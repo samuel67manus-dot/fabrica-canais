@@ -1,0 +1,65 @@
+{
+  "titulo": "Rule of 72: How $100 Groceries Become $200",
+  "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
+  "duracao": 39.485,
+  "nota_retencao": 8.0,
+  "motivos": [
+    "gancho passa de 3 s"
+  ],
+  "nota_juiz": 6.3,
+  "voltas": [
+    {
+      "volta": 1,
+      "nota_juiz": 4.5,
+      "problemas": [
+        "0 s (q00): o texto 'RULE OF 72' já está legível, mas só há uma ampulheta genérica e um anel vazio. Não aparece dinheiro, nota, moeda ou valor; quem vê mudo e não conhece a regra não sabe que o vídeo é sobre dinheiro.",
+        "0-3,6 s: 'Rule of 72: know when your money doubles' soa como título de aula. Tem 'your', mas falta um valor em dólar, uma consequência concreta ou uma tensão que pare o dedo.",
+        "Estrutura do dia não seguida: o pedido era 'Conta escondida' (um gasto pequeno do dia a dia que vira um número enorme em anos). O roteiro não tem nenhum gasto do dia a dia nem valor em dólar; é uma aula de fórmula.",
+        "3,7 s (q01): a tela fica quase vazia, com 'ONE' semitransparente e a ampulheta cortada no topo, bem na janela em que o público decide sair.",
+        "7,5 s (q02): a terceira caixa, '= years to double', fica cortada na borda de baixo, na área coberta pela interface do Shorts. É o resultado da fórmula.",
+        "7,7-12,5 s (q03): a fala faz a conta 'Seventy two divided by six' e não diz a resposta. O 12 só aparece na tela, e a cena seguinte já começa com 'At eight percent, it's nine years', sem base de comparação para quem ouve.",
+        "11,2 s (q03): 'YEARS TO DOUBLE' em amarelo passa por cima do anel amarelo e as letras das pontas somem. O broto está cortado no topo.",
+        "14,9 s (q04): as barras mostram 12 e 9 sem unidade, e a barra menor é a do resultado melhor, o que confunde no mudo.",
+        "18,7 s (q05): a virada 'It works backwards' é só texto com um emoji de fogo, sem ligação com inflação ou preços. A cena anuncia a virada, mas não mostra nada.",
+        "22,4 s (q06): a legenda de duas linhas encosta em '72 ÷ 3' e cobre a base do texto.",
+        "26,1 s (q07): cama e '?' sem dinheiro à vista; no mudo não se entende que é dinheiro debaixo do colchão.",
+        "30,3-35,4 s (q09): 'The fine print' é uma lista de ressalvas com 5 s logo depois do ponto mais forte ('half the groceries'). A tensão cai e a lista repete a fala.",
+        "35,4-41 s (q10 e q11): o cartão 'JUST DIVIDE' fica igual por 5,7 s e o vídeo termina a 1 s do teto de 42 s. O fim não traz nada novo.",
+        "Pouca variedade visual: quase todas as cenas são texto centralizado com um emoji no topo sobre o mesmo fundo verde, e a cena de anel com número se repete (q03 e q06).",
+        "Ângulo batido: 72 ÷ 6 = 12 é o exemplo mais repetido do nicho. O lado menos contado, a inflação cortando o poder de compra pela metade, só entra aos 20 s."
+      ]
+    },
+    {
+      "volta": 1,
+      "reprovado": "nota do juiz 4.5/10. Problemas: 0 s (q00): o texto 'RULE OF 72' já está legível, mas só há uma ampulheta genérica e um anel vazio. Não aparece dinheiro, nota, moeda ou valor; quem vê mudo e não conhece a regra não sabe que o vídeo é sobre dinheiro.; 0-3,6 s: 'Rule of 72: know when your money doubles"
+    },
+    {
+      "volta": 2,
+      "nota_juiz": 6.3,
+      "problemas": [
+        "0 s (q00): o quadro 0 tem carrinho e texto legível, mas o carrinho é pequeno e vazio, e 'RULE OF 72: $100→$200' parece aula de matemática. Mudo, não se sabe em quanto tempo dobra nem por que importa.",
+        "0-3,3 s: a fala 'Your hundred-dollar groceries are doubling' fala com o espectador, mas não traz prazo nem o número forte. Os $54.000, a verdadeira conta escondida, só aparecem aos 14,5 s.",
+        "3,4-10,3 s: a cena mais longa (6,9 s) é uma divisão falada, logo onde o público do canal costuma sair. O anel já marca 24 aos 7,2 s (q02), enquanto a legenda ainda diz 'seventy-two divided by': a tela entrega a resposta antes da voz.",
+        "7,2 s (q02): a caixa da legenda, em duas linhas, cobre a parte de baixo de '72 ÷ 3%', justamente a conta que está sendo explicada.",
+        "17,9 s (q05): a legenda em duas linhas encosta em 'THE HIDDEN BILL' e corta a base das letras; '$54,000' passa por cima do anel e fica apertado.",
+        "14,5-20,5 s: os $54.000 aparecem sem o prazo na tela. A fala diz só 'those increases alone', sem repetir que são 24 anos, e o número parece solto.",
+        "20,5-24,8 s (q06): a virada '$100 cash = half a cart' repete a comparação 100→200 vista aos 10-14 s. Vem depois dos $54.000 e é mais fraca, então o vídeo perde força. A fala no presente ('It only buys') também não diz que isso só vale daqui a 24 anos.",
+        "24,8-35,6 s: o assunto sai do mercado para cartão de crédito e depois para rendimento de 6%. São três ideias em 39 s, e a segunda metade vira lista de exemplos da regra em vez de aprofundar a conta escondida.",
+        "3,6, 7,2, 17,9, 25,1 e 28,7 s (q01, q02, q05, q07, q08): o mesmo anel com número aparece em três cenas. Todos os quadros têm a mesma composição (emoji no alto, texto no centro, fundo verde), com pouca variedade de planos.",
+        "32,3 s (q09): na cena de passos só há a caixa '72 ÷ 6%' e uma linha para baixo, que termina na legenda; o resultado de 12 anos ainda não está visível.",
+        "35,6-39,5 s (q10, q11): 'It's an estimate, but by the rule of 72...' emenda na primeira fala, mas começa com uma ressalva morna, e a tela mostra uma fórmula em vez de voltar ao $100→$200."
+      ]
+    },
+    {
+      "volta": 2,
+      "reprovado": "nota do juiz 6.3/10. Problemas: 0 s (q00): o quadro 0 tem carrinho e texto legível, mas o carrinho é pequeno e vazio, e 'RULE OF 72: $100→$200' parece aula de matemática. Mudo, não se sabe em quanto tempo dobra nem por que importa.; 0-3,3 s: a fala 'Your hundred-dollar groceries are doubling' fala c"
+    },
+    {
+      "volta": 3,
+      "reprovado": "texto do gancho precisa ter 1 a 5 palavras e até 28 letras (ler mudo no 1º segundo, sem cobrir a legenda)\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Rule of 72: $100 Groceries Hide a $54,000 Bill\n1. [gancho] (7 palavras) fala: Your groceries hi"
+    }
+  ],
+  "avisos_leves": [],
+  "roteiro_por": "claude-code",
+  "status": "pronto"
+}

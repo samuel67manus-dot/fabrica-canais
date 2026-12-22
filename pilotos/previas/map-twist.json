@@ -1,0 +1,76 @@
+{
+  "titulo": "Baarle: one house, two countries. Which one wins?",
+  "pauta": "Baarle: the town where your front door decides your country",
+  "duracao": 36.715,
+  "nota_retencao": 10.0,
+  "motivos": [],
+  "nota_juiz": 6.5,
+  "voltas": [
+    {
+      "volta": 1,
+      "nota_juiz": 5.5,
+      "problemas": [
+        "0 s (q00): o texto está legível e a porta aparece, mas ela é pequena e solta no topo. Não há bandeira, mapa nem casa cortada pela fronteira. 'Baarle: door = country' parece uma equação, e quem vê mudo e não conhece Baarle não entende que se trata de uma fronteira.",
+        "0-3 s: a fala abre direto no fato e fala com 'you', o que é bom. Mas já entrega a resposta (a porta decide o país). A estrutura de hoje pede uma pergunta com a resposta só na virada.",
+        "23-28 s (q06): 'So the rule is simple...' repete o que o gancho já disse aos 0 s. A virada não surpreende, e o meio do vídeo perde o motivo para continuar.",
+        "4 s (q01): a fala cita Bélgica e Holanda, mas a tela só mostra a mesma porta e texto, sem nenhuma bandeira. A primeira bandeira só aparece por volta dos 8 s.",
+        "8 s (q02) e 12 s (q03): o rótulo 'PIECES OF BELGIUM', laranja, encosta no anel laranja e fica difícil de ler. Aos 12 s, 'Belgian pieces' repete o rótulo logo abaixo.",
+        "20 s (q05): 'DUTCH ENCLAVES' também some sobre o anel laranja, e 'Dutch islands' diz a mesma coisa. Aparecem três blocos de texto empilhados com a legenda.",
+        "16-20 s (q04-q05): 'holes inside holes' é a parte mais estranha da história, mas só é contada com texto, uma bandeira e uma peça de quebra-cabeça. Nada na tela mostra um país dentro do outro.",
+        "28 s (q07): um gráfico de barras com 2 prefeituras contra 1 vila não informa nada. Os rótulos ficam colados na legenda.",
+        "32 s (q08): a tela mostra só um '?' sobre o globo vazio, sem objeto e sem legenda. É um quadro morto perto do fim.",
+        "32-39 s (q09): a cena mais longa (7,1 s) é uma explicação histórica com pergaminho e 'Medieval leftovers'. O ritmo cai depois que a regra já foi dada.",
+        "Vídeo inteiro: todas as cenas usam o mesmo fundo verde com globo, e a maioria repete ícone no topo e texto no centro. As cenas duram de 4,5 a 7 s, com pouca variedade de planos.",
+        "44 s de duração: está dentro do alvo, mas no limite, e com uma ideia repetida (a regra da porta aparece no gancho, aos 23 s e no final)."
+      ]
+    },
+    {
+      "volta": 1,
+      "reprovado": "nota do juiz 5.5/10. Problemas: 0 s (q00): o texto está legível e a porta aparece, mas ela é pequena e solta no topo. Não há bandeira, mapa nem casa cortada pela fronteira. 'Baarle: door = country' parece uma equação, e quem vê mudo e não conhece Baarle não entende que se trata de uma fronteira.; 0-"
+    },
+    {
+      "volta": 2,
+      "nota_juiz": 6.4,
+      "problemas": [
+        "24,0 s (q07), cena 'Centuries to finish': o segundo cartão, que deveria pagar o 1995, aparece cortado na borda de baixo. A data só se lê na legenda.",
+        "30,9 s (q09), cena 'New door, new country': a legenda cobre o cartão 'Moves her door', justamente a ação que prova a virada. O terceiro passo, se existir, cairia ainda mais baixo.",
+        "Vídeo inteiro: nenhum quadro mostra mapa, fronteira ou a linha cortando a casa. O título promete 'the border runs through your house', mas a tela só traz uma casa emoji inteira sobre um globo genérico. Num canal de mapas, quem vê mudo não entende a graça.",
+        "0 s (q00): há objeto, palavra-chave e texto legível, o que é bom. Mas 'Baarle house: 🇧🇪 or 🇳🇱?' parece etiqueta de quiz e não mostra o absurdo de a casa estar nos dois países. Baarle é um nome desconhecido para a maioria e nada no quadro o explica.",
+        "0 a 2,8 s: a fala 'Is your house Belgian or Dutch?' é direta e fala com 'you', mas, sem contexto, quem não é belga nem holandês pode achar que não é com ele. O fato estranho só chega depois dos 3 s.",
+        "8 a 16,4 s (q03 e q04): duas cenas 'numero' seguidas com o mesmo anel laranja e o mesmo layout. Parece a mesma tela repetida.",
+        "13,7 s (q04): '🇳🇱 inside 🇧🇪 inside 🇳🇱' é difícil de decifrar em 3,6 s, com contador, anel e legenda competindo. O contador ainda marca 6 quando a legenda já diz 'seven'.",
+        "16,4 a 25,4 s (q05 a q07): o miolo esfria. Prefeitos em dobro e acordos medievais não alimentam a pergunta do gancho, e a cena de 19,6 s dura 5,8 s com um único cartão legível. A pergunta fica cerca de 22 s sem ser retomada.",
+        "2,8 a 8,1 s (q01 e q02): 5,3 s na mesma lista, com só dois itens entrando. O cartão 'Sofa' já está na tela enquanto a voz ainda diz 'In Baarle the'.",
+        "17,1 s, 24,0 s e 27,4 s (q05, q07, q08): a legenda junta o fim de uma frase com o começo da outra ('Netherlands Two mayors', 'in 1995 So', 'country Your front'), o que confunde quem vê mudo.",
+        "Variedade de planos baixa: todos os quadros usam o mesmo fundo verde com globo, emoji no topo e texto no centro. A virada de 25,4 s só se distingue pelos raios ao fundo."
+      ]
+    },
+    {
+      "volta": 2,
+      "reprovado": "nota do juiz 6.4/10. Problemas: 24,0 s (q07), cena 'Centuries to finish': o segundo cartão, que deveria pagar o 1995, aparece cortado na borda de baixo. A data só se lê na legenda.; 30,9 s (q09), cena 'New door, new country': a legenda cobre o cartão 'Moves her door', justamente a ação que prova a v"
+    },
+    {
+      "volta": 3,
+      "nota_juiz": 6.5,
+      "problemas": [
+        "0 s (q00): o quadro 0 tem casa e texto legível, mas nenhuma bandeira e nenhuma divisão na casa. Quem vê mudo lê '2 countries' sem saber quais. A tendência do canal pede mapa com bandeiras e texto grande já no primeiro quadro.",
+        "0 s (q00): a quebra de linha 'Baarle: 1 / house, 2 / countries' separa os números dos substantivos e atrasa a leitura.",
+        "3,3 s e 6,7 s (q01, q02): a cena mais visual do vídeo, a fronteira dentro de casa, vira uma lista numerada com 'Sofa' e 'Kitchen'. Os números 1 e 2 não significam nada e a fronteira nunca aparece.",
+        "7,5 s a 16 s (q03, q04): dois blocos seguidos de contagem (22 e 7) tiram o espectador da casa dele e adiam a pergunta do gancho por cerca de 8,5 s, na parte do vídeo em que se perde público.",
+        "13,4 s (q04): o gráfico de barras compara 22 com 7, mas a ideia é um pedaço DENTRO do outro. A barra não mostra isso, e a legenda cobre a base das duas barras.",
+        "20 s (q06): o contador passa por '19 YEARS OLD' ao lado do emoji de idosa, sem título nem legenda ainda. Por um instante a tela informa algo sem sentido.",
+        "19,9 s a 26 s (q06, q07): é a cena mais longa (6,2 s), com um só elemento central. O destaque fica na idade, 84, e não na mudança de país, que é a surpresa.",
+        "30 s (q09): a fala já está em 'a window and' e a tela só mostra 'Old door' com a bandeira holandesa. A troca por janela, que é a graça da história, não aparece.",
+        "Vídeo todo: são três listas e dois anéis de número sobre o mesmo globo verde, com um emoji no topo. Os planos variam pouco, e num canal de mapas nenhum quadro mostra o mapa de Baarle.",
+        "32,7 s a 36,7 s (q10, q11): a emenda com o gancho funciona na gramática, mas a lógica falha: quem acha a porta da frente já sabe a resposta, então não faz sentido perguntar 'which wins?' depois."
+      ]
+    },
+    {
+      "volta": 3,
+      "reprovado": "nota do juiz 6.5/10. Problemas: 0 s (q00): o quadro 0 tem casa e texto legível, mas nenhuma bandeira e nenhuma divisão na casa. Quem vê mudo lê '2 countries' sem saber quais. A tendência do canal pede mapa com bandeiras e texto grande já no primeiro quadro.; 0 s (q00): a quebra de linha 'Baarle: 1 /"
+    }
+  ],
+  "avisos_leves": [],
+  "roteiro_por": "claude-code",
+  "status": "pronto"
+}
