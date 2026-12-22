@@ -975,6 +975,7 @@ def test_lendas_giram_pelo_mundo(monkeypatch, tmp_path):
     (arq / "x.txt").write_text("[Brasil] Saci: a\n[Brasil] Iara: b\n[Brasil] Caipora: c\n[Grécia] Midas: d\n"
                                "[Japão] Kappa: e\n[Grécia] Atlas: f\n", encoding="utf-8")
     monkeypatch.setattr(pauta, "RAIZ", tmp_path)
+    monkeypatch.delenv("CLAUDE_CODE_OAUTH_TOKEN", raising=False)  # no Actions o token existe: sem isso o teste chama o Claude Code
     monkeypatch.setattr(pauta, "_temas_dos_outros", lambda s: set())
     monkeypatch.setattr(pauta, "palavras_dos_outros", lambda s: set())
     regs = {"x": {"2030-01-01": {"pauta": "Saci: a"}, "2030-01-02": {"pauta": "Iara: b"}}}
