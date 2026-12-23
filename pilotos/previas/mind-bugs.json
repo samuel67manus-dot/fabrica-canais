@@ -1,119 +1,111 @@
 {
-  "titulo": "Spotlight Effect: Even a Cool Shirt Gets Ignored",
+  "titulo": "Spotlight Effect: They Miss Your Cool Shirt Too",
   "pauta": "The spotlight effect: the embarrassing T-shirt experiment",
-  "duracao": 38.24,
-  "nota_retencao": 10.0,
-  "motivos": [],
-  "nota_juiz": 7.6,
+  "duracao": 39.96,
+  "nota_retencao": 8.5,
+  "motivos": [
+    "gancho sem número, pergunta ou contradição"
+  ],
+  "nota_juiz": 6.8,
   "voltas": [
     {
       "volta": 1,
-      "reprovado": "fala estimada em 52 s (alvo 30 a 42 s): a fala tem 97 palavras; corte 21 palavras ou mais (máximo 76); gancho longo demais: 8 palavras de fala; use até 4; cena 3: 9 s de fala numa cena só (17 palavras; máx. 13); cena 6: 9 s de fala numa cena só (17 palavras; máx. 13); cena 7: 8 s de fala numa cena s"
+      "reprovado": "gancho longo demais: 8 palavras de fala; use até 5\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Spotlight effect: they guessed 50%, only 23% noticed\n1. [gancho] (8 palavras) fala: Everyone saw you trip? Spotlight effect: they didn't. | tela: Who "
     },
     {
       "volta": 2,
-      "nota_juiz": 6.2,
+      "nota_juiz": 6.4,
       "problemas": [
-        "9a 0 s (q00): o texto pergunta 'WHO'S STARING AT YOUR SHIRT?', mas a camisa do Nox é lisa, cinza e meio coberta pela jaqueta. O maior objeto do quadro é o refletor, que parece um abajur de sala. Quem vê mudo não identifica nem a camisa constrangedora nem o holofote.",
-        "9b 0 s (q00): as camadas do gancho não dizem a mesma coisa. O texto do topo fala de quem encara sua camisa, a fala diz 'Test your spotlight effect.' e o título promete 'What Was on Their Shirt?'. São três ideias no primeiro segundo.",
-        "Gancho 0 a 3 s: 'Test your spotlight effect.' é uma ordem com jargão que quem não conhece o efeito não entende. O teste de verdade ('What was on their shirt?') só chega aos 5,5 s, depois da faixa em que o público decide sair.",
-        "7b 0 a 6 s: o assunto troca três vezes de lugar (palco, rua, cérebro) e a camisa só aparece como objeto aos 5,5 s.",
-        "3,2 s (q01): na hora de 'Picture the last stranger', o Nox se espreguiça de olhos fechados e ocupa metade do quadro. O estranho aparece cortado na borda direita, e a camisa dele é lisa, sem nada para lembrar ou esquecer. O teste perde força.",
-        "7,5 a 8 s: 'Blank?' dura só 0,45 s. É a hora em que o espectador deveria tentar lembrar, e não há tempo para o teste acontecer.",
-        "8 a 11,9 s: 'Now you're the stranger, sure everyone noticed yours.' é confusa de ouvir. O 'yours' fica longe de 'shirt' e a frase parece incompleta.",
-        "9e 9,5 s (q03): a fala é sobre a camisa que todos notaram, mas o Nox usa a mesma camisa lisa, tapada pelas mãos. O refletor aponta para cima, com a boca acesa virada para o céu, e não para ele.",
-        "9e 15,8 s (q05): a camisa do Barry Manilow está solta no chão ao lado do Nox, e ninguém a veste. O experimento era entrar na sala vestindo a camisa, e isso não aparece nos quadros.",
-        "9e 22,2 s (q07): em 'they guessed half', só se veem dois pinos de mapa cinza, um cortado na borda, tapando o Nox. Não há pinos rosas no quadro nem nada que mostre metade. Pino de mapa sugere localização, não pessoas.",
-        "17 a 25,6 s: vêm quatro comparações seguidas (double, people who really noticed, half, under ten percent) sem o número base. 'Double' de quanto? O espectador não consegue comparar as duas camisas.",
-        "25,6 a 27,7 s: 'Small study, fifteen wearers.' é uma ressalva honesta e exigida pelo canal, mas entra seca logo depois do pico e quebra o embalo antes da conclusão.",
-        "Repetição do canal: o vídeo recente 'Spotlight Effect: 77% Missed the Embarrassing Shirt' já usou o mesmo efeito, o mesmo estudo e a mesma camisa. O que há de novo aqui (o teste do estranho e a camisa legal com menos de 10%) só aparece com força aos 20 s.",
-        "Ritmo: a tendência do canal pede efeito e virada antes dos 15 s. Aqui o primeiro resultado chega aos 17,3 s e o melhor número só entre 23 e 25,6 s, perto de 70% do vídeo."
+        "9a 0 s (q00): o objeto certo está no quadro, mas pequeno. A camisa manchada ocupa cerca de 1/5 da largura, a mão de Nox tapa a mancha e a legenda 'Coffee stain?' passa por cima da barra. Holofote e xícara chamam mais atenção que a mancha.",
+        "9b 0 s (q00): título e fala não dizem a mesma coisa forte. O texto pergunta 'EVERYONE SEES YOUR STAIN?', a fala só diz 'Coffee stain?'. A surpresa (quase ninguém nota) não está escrita nem dita, e a palavra-chave 'spotlight effect' só é dita depois de 1,2 s.",
+        "9c 0 a 3,7 s: o gancho são dois fragmentos ('Coffee stain?' / 'Spotlight effect: on.'), sem frase inteira e sem 'you' na fala. Quem não conhece o termo não entende o que ligou. O 'you' falado só chega aos 3,7 s.",
+        "3,2 s (q01): a camisa manchada sumiu. Nox aparece pequeno, com as mãos na boca, entre dois refletores, e o feixe lava o rosto dele. O objeto do gancho sai da tela antes dos 6 s (regra 7b).",
+        "9e 6,4 s (q02): a fala é 'the whole room is staring', mas Nox está com meio sorriso e pálpebra caída, cara de convencido, não suando. Os dois olhos são pequenos, nas bordas, e não há ninguém olhando. O pico de vergonha não aparece.",
+        "9,6 s (q03): 'Cornell students tested it' mostra um aluno de gorro pontudo e túnica com cinto e um pesquisador de bata longa. Parecem personagens medievais, não universitários. Nada na tela diz Cornell, e a legenda 'it,' cai sobre o rosto da colega ao fundo.",
+        "12,8 s (q04): a fala já está em 'into a' e a tela ainda mostra a camisa do Manilow em transição. A legenda cobre as teclas de piano.",
+        "9e 16 s (q05): 'forty-six percent' é dito com o 4 e o 6 ainda voando, o 6 cortado no topo e o rótulo 'what they guessed' quase invisível. A sala está vazia, com um olho solto: falta quem deu o palpite.",
+        "25,5 s (q08): 'under 10%' ocupa a largura toda e encosta nas bordas. A camisa legal, assunto da frase, não aparece no quadro.",
+        "28,7 s (q09): em 'they do too', a camisa manchada está cortada na borda esquerda, longe da cabeça dos colegas. A ideia de que os outros sabem da mancha não se lê.",
+        "9e 31,9 s (q10): em 'Fewer eyes than you fear', Nox está parado de mãos juntas, e o rapaz de gorro sorri para a frente em vez de olhar o celular. A cena não prova que ninguém repara.",
+        "Repetição do canal: o pedido avisa que 'Spotlight Effect: 77% Missed the Embarrassing Shirt' já usou o mesmo efeito, estudo e número. Aqui o Manilow e o 23% voltam e ocupam de 8 a 19,8 s. O detalhe novo (a camisa de que a pessoa se orgulha) só entra aos 19,8 s, embora seja a promessa do título.",
+        "Ritmo: a virada (23%) chega aos 17,6 s e a segunda (menos de 10%) aos 23,3 s. Passa dos 15 s pedidos pela tendência do canal, e os 35 s passam da faixa de 16 a 30 s, embora caibam na duração alvo.",
+        "A regra do canal pede dizer em voz alta as dúvidas de replicação e nomear o estudo. O roteiro só diz 'Cornell students', sem autor, ano nem ressalva."
       ]
     },
     {
       "volta": 2,
-      "reprovado": "nota do juiz 6.2/10. Problemas: 9a 0 s (q00): o texto pergunta 'WHO'S STARING AT YOUR SHIRT?', mas a camisa do Nox é lisa, cinza e meio coberta pela jaqueta. O maior objeto do quadro é o refletor, que parece um abajur de sala. Quem vê mudo não identifica nem a camisa constrangedora nem o holofote.; "
+      "reprovado": "nota do juiz 6.4/10. Problemas: 9a 0 s (q00): o objeto certo está no quadro, mas pequeno. A camisa manchada ocupa cerca de 1/5 da largura, a mão de Nox tapa a mancha e a legenda 'Coffee stain?' passa por cima da barra. Holofote e xícara chamam mais atenção que a mancha.; 9b 0 s (q00): título e fala "
     },
     {
       "volta": 3,
-      "nota_juiz": 7.0,
-      "problemas": [
-        "9d 0 a 3,4 s (q00, q01): o primeiro plano dura 3,36 s para só 5 palavras. Do q00 ao q01 mudam apenas a pose e o zoom, com os mesmos dois bonecos e a mesma camisa. É o trecho em que o canal mais perde gente e o plano mais longo do vídeo.",
-        "3,3 s (q01): o título do gancho aparece cortado no topo ('THE LAST' pela metade) enquanto a legenda ainda diz 'shirt.'. Parece erro de enquadramento.",
-        "9f 25,7 s (q08): o 'Under ten percent', que é a promessa do título, só chega a 71% do vídeo. O 1/4 vem a 60%. A tendência do canal pede a virada antes dos 15 s, e aqui o nome do efeito sai aos 11 a 13 s, mas nenhum número aparece antes dos 21 s.",
-        "Repetição do canal: é de novo o spotlight effect com o estudo da camisa do Manilow, já usado em 'Spotlight Effect: 77% Missed the Embarrassing Shirt'. O teste do estranho e a camisa descolada são novos, mas o miolo (13 a 23 s) reconta o vídeo anterior.",
-        "0 s (q00): a camisa e a pergunta estão claras, mas nada no gancho sugere a recompensa (ninguém repara em você). Parece só um teste de memória, e a ligação com o espectador só vem aos 8,6 s.",
-        "6,5 s (q02): a fala 'Blank? Exactly.' supõe que o espectador falhou. Quem lembrou da camisa sente que o teste não valeu. A tela mostra de novo a mesma camisa com interrogação, pela terceira vez em 6,5 s, e não mostra o 'branco'.",
-        "19,6 s (q06): a fala diz 'half the room', mas o quadro pega a troca de cena dividida, com dois colegas no celular de um lado e um único olho do outro. A metade não se lê nesse instante, e o palpite não tem número na tela, ao contrário do 1/4 e do <10%. O contraste palpite x realidade fica fraco.",
-        "27,7 a 30,8 s (q09): a ressalva 'Small study, just fifteen wearers each time' ocupa 3 s logo depois do clímax e esfria o final. No q09, 'wearers' aparece na placa e na legenda ao mesmo tempo.",
-        "30,8 s: 'but you felt it' é vago. Não fica claro o que o espectador sentiu, e a frase não fecha a ressalva nem prepara o final."
-      ]
-    },
-    {
-      "volta": 3,
-      "reprovado": "nota do juiz 7.0/10. Problemas: 9d 0 a 3,4 s (q00, q01): o primeiro plano dura 3,36 s para só 5 palavras. Do q00 ao q01 mudam apenas a pose e o zoom, com os mesmos dois bonecos e a mesma camisa. É o trecho em que o canal mais perde gente e o plano mais longo do vídeo.; 3,3 s (q01): o título do ganch"
+      "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Spotlight Effect: They Miss Your Cool Shirt Too\n1. [gancho] (5 palavras) fala: Few notice your coffee"
     },
     {
       "volta": 4,
       "nota_juiz": 6.8,
       "problemas": [
-        "9b 0 s (q00): 'SPOTLIGHT EFFECT SHIRT TEST' é rótulo, não gancho. Falta a surpresa (menos de 10% viram). Quem vê mudo encontra dois bonecos e uma interrogação, sem saber o que está em jogo.",
-        "9c 0 a 5,7 s: 'Describe a stranger's shirt.' fecha como frase, mas o teste só faz sentido com 'The last one you walked past', que termina aos 5,7 s. No começo parece pedido para descrever a camisa que está na tela, o que enfraquece o teste de memória.",
-        "9d 0 a 3,06 s (q00): o primeiro plano dura 3 s para quatro palavras, o mais longo do vídeo, justo onde o público sai. Passa do teto de 2 s.",
-        "0 s (q00) e 34,1 s (q11): o refletor é um cone bege apagado atrás do Nox e parece uma capa. O objeto que dá nome ao efeito não se reconhece.",
-        "9e 6,3 s (q02): a fumaça cobre todo o pano cinza e parte do rosto do Nox. A legenda já diz 'Yours probably' com a cena da memória ainda na tela, no meio da troca.",
-        "9e 9,4 s (q03): a cena pede pânico com a própria roupa, mas o quadro mostra o Nox com meio sorriso e mão no peito. A fala 'it feels like' fica sem emoção.",
-        "9e 12,6 s (q04): na palavra 'spotlight' não há refletor visível. Há um cérebro solto ao lado e o Nox de mãos na cintura. O momento que nomeia o efeito não mostra o efeito.",
-        "9e 15,7 s (q05): a legenda já diz 'a Barry' e a tela ainda mostra estudantes comemorando, nenhum com a camisa do estudo. A camisa só chega no plano seguinte.",
-        "9f 24,9 s (q08): o dado do título (<10%) só chega aos 71% do vídeo, logo depois do limite de 70%. A tendência do canal pede a virada antes dos 15 s; aqui o nome do efeito sai aos 12 s e o primeiro resultado aos 21 s.",
-        "28,3 s (q09) a 31,1 s: a ressalva 'Small study: fifteen wearers each time' ocupa 3,7 s depois do clímax e abre com o Nox acenando no quarto, sem nada do estudo na tela. É honesta, mas esfria o final.",
-        "31,4 s (q10): o estranho volta sem a camisa de interrogação, com túnica azul lisa. Quebra a continuidade com q00 e q11 e enfraquece a preparação do loop.",
-        "Repetição: o canal já publicou 'Spotlight Effect: 77% Missed the Embarrassing Shirt', com o mesmo efeito e o mesmo estudo. O teste e a camisa descolada (<10%) são novos, mas o trecho de 14 a 23 s reconta o vídeo anterior."
+        "9b, 0 s (q00): o título do gancho para em 'SPOTLIGHT EFFECT: FEW NOTICE', sem objeto (poucos notam o quê?). A legenda repete a frase incompleta 'Few notice your'. A palavra que cria a surpresa ('stain') não está escrita no quadro 0 e só é dita depois de 1,5 s.",
+        "0 s e 39,5 s (q00, q11): a camisa gigante cobre os olhos e quase todo o rosto do colega. A piada do plano, o colega que ignora a mancha e só olha o celular, não se lê sem som.",
+        "0 s, 3,6 s, 7,3 s e 36,3 s (q00, q01, q02, q10): Nox nunca veste a mancha. A camisa do corpo está limpa e a manchada flutua ou fica na mão. Isso enfraquece o POV 'você com a mancha', e em 'uncross your arms' (q10) não há nada escondido atrás dos braços.",
+        "3,6 s (q01): a camisa manchada está dobrada atrás da cabeça e do braço, contra a porta. A mancha não aparece e o objeto do gancho some dentro dos 6 s iniciais.",
+        "7d, título x gancho: o título promete 'They Miss Your Cool Shirt Too', mas a abertura só fala da mancha de café. A camisa legal só chega aos 21 s e o resultado dela aos 24 s, sem nada antes que crie essa expectativa.",
+        "7e, ângulo: é o mesmo efeito, estudo e número (46% x 23%) do recente 'Spotlight Effect: 77% Missed the Embarrassing Shirt', repetição já apontada pelo juiz. O detalhe novo (menos de 10% na camisa legal) ocupa só uns 6 s, e a parte já contada vai de 9,6 a 21 s.",
+        "15 a 18,5 s (q05): 'Wearers guessed forty-six percent could name the face' é difícil de seguir. A frase fala em 'the face', mas a camisa mostrada aos 14,5 s (q04) só tem nota musical, piano e corações, sem rosto nenhum.",
+        "24,8 a 26,7 s (q07): no achado mais novo do vídeo, a camisa legal aparece pequena, com a mão de Nox e a legenda por cima da estampa. Não dá para saber o que há nela nem por que os alunos gostavam.",
+        "26,8 a 31 s (q08): a ressalva dura mais de 4 s logo depois da virada e esfria o ritmo. O gráfico está cortado na borda direita e coberto pela mão.",
+        "Ritmo: o nome do efeito chega cedo (7,8 s), mas a primeira virada (23%) só vem aos 18,5 s e a nova aos 24 s. A tendência do canal pede a virada antes dos 15 s. Os 40 s ficam dentro do alvo, mas perto do teto.",
+        "7,3 s (q02): a legenda 'at it.' fica em cima do nariz e da boca de Nox no pico da vergonha e atrapalha a expressão."
       ]
     },
     {
       "volta": 4,
-      "reprovado": "nota do juiz 6.8/10. Problemas: 9b 0 s (q00): 'SPOTLIGHT EFFECT SHIRT TEST' é rótulo, não gancho. Falta a surpresa (menos de 10% viram). Quem vê mudo encontra dois bonecos e uma interrogação, sem saber o que está em jogo.; 9c 0 a 5,7 s: 'Describe a stranger's shirt.' fecha como frase, mas o teste só"
+      "reprovado": "nota do juiz 6.8/10. Problemas: 9b, 0 s (q00): o título do gancho para em 'SPOTLIGHT EFFECT: FEW NOTICE', sem objeto (poucos notam o quê?). A legenda repete a frase incompleta 'Few notice your'. A palavra que cria a surpresa ('stain') não está escrita no quadro 0 e só é dita depois de 1,5 s.; 0 s e "
     },
     {
       "volta": 5,
       "nota_juiz": 6.6,
       "problemas": [
-        "9b, 0 s (q00): o texto 'SPOTLIGHT EFFECT: <10% SAW' não diz o mesmo que a fala 'Remember the last stranger's shirt?'. É críptico (menos de 10% viram o quê?), o mesmo defeito já apontado em 'they saw'. Também entrega o número da virada antes da hora.",
-        "9c, 0 a 3,4 s (q00, q01): a pergunta do gancho só se completa perto de 3 s. No primeiro plano (1,45 s) o espectador só ouve 'Remember the last', e a palavra que importa, 'shirt', chega no segundo plano.",
-        "0 s (q00): quem vê mudo encontra três coisas disputando a tela: refletor, Nox torto com a mão no rosto e estranho de costas. A camisa com '?' é grande e legível, mas o refletor parece uma garrafa térmica ou lanterna atrás do Nox, não uma luz presa à cabeça.",
-        "9e, 6,6 s (q02): a fala diz 'Nothing?', mas a camisa na tela tem um rosto sorridente branco e o Nox sorri de boca aberta. A cena prometia um pano em branco. A imagem contradiz a fala no momento em que o teste devia dar resultado.",
-        "9,9 s (q03): os braços do Nox se cruzam na frente do rosto como dois arcos rosa, e a legenda cai em cima da boca e das mãos. A pose de vergonha não se lê; a mancha e os olhos funcionam.",
-        "9f, 25,8 s: a virada ('Under ten percent') chega a cerca de 71% do vídeo, no limite. O nome do efeito sai a 10,7 s, o que é bom, mas o dado novo fica longe dos 15 s que os dados do canal pedem.",
-        "9d, 28,4 a 32,3 s (q09): o plano mais longo do vídeo (3,9 s) vem logo depois da virada, com a placa '15' e varais. É o ponto mais provável de saída, porque a ressalva do estudo esfria a surpresa.",
-        "17,2 a 25,8 s: 'nearly half' aparece duas vezes com a mesma fila de olhos. A segunda rodada repete o visual da primeira e adia a virada.",
-        "19,7 s (q06): a sala do estudo fica sem ninguém, só cadeiras, placa e quatro olhos soltos. O dado perde a graça de ver pessoas reais não notando a camisa.",
-        "Repetição do canal: 'Spotlight Effect: 77% Missed the Embarrassing Shirt' já usou o mesmo efeito, o mesmo estudo e a camisa do Manilow. O segundo experimento (camisa de que gostavam, menos de 10%) é novo, mas só entra a 21 s; até lá, o seguidor revê o mesmo vídeo."
+        "9g: o vídeo tem 43 s e o alvo é 30 a 42 s. A tendência do canal pede ainda menos (16 a 30 s).",
+        "Repetição do canal: o título recente 'Spotlight Effect: 77% Missed the Embarrassing Shirt' usa o mesmo efeito, o mesmo estudo e o mesmo 23%. A parte nova (a camisa legal, menos de 10%) só ganha prova aos 26,6 s; de 11,5 a 22,7 s é o vídeo antigo recontado.",
+        "9b 0 s (q00): o texto 'FEW NOTICE YOUR STAIN' é claro, mas a surpresa do título (também não notam a camisa legal) não está no quadro 0. A fala começa pelo rótulo 'Spotlight effect:' e só diz o fato a partir de 1,5 s.",
+        "0 s (q00): o colega segura o celular, mas olha para a frente, não para a tela. Quem vê mudo não lê 'ele nem reparou'. O mesmo acontece em 42,2 s (q11).",
+        "7b 3,9 s (q01): a mancha some da roupa de Nox dentro dos 6 s iniciais, e o objeto do gancho sai da tela. A pose de mãos na cintura também não mostra a raiva de 'Annoyingly'.",
+        "9e 38,8 s (q10): a fala é 'So uncross your arms', mas ele está de mãos juntas no peito e não há mancha visível no corpo nem ampliada. A ação principal do fecho não aparece nesse quadro.",
+        "9d 15,5 s (q04): a camisa Manilow aparece pequena no alto e o resto do quadro é chão e fundo vazios, sem personagem. O plano dura 2,4 s e deveria encher a tela.",
+        "23,3 s (q06): a camisa legal, que é a virada do vídeo, aparece minúscula, meio coberta pela mão e sem o rosto legível, justo na fala 'tried faces'.",
+        "27,2 s (q07): três textos ao mesmo tempo ('UNDER', 'remembered the cool shirt', 'Under ten'). O número ainda não apareceu, e a lousa atrás mostra um gráfico subindo, o contrário do que a fala diz.",
+        "9e 34,9 s (q09): a fala diz que a mancha enche a cabeça, mas ela flutua pequena ao lado dele, marrom e com duas pernas, e parece um bicho. Nox está sorrindo.",
+        "30 a 34 s: a ressalva 'Small campus studies, so hold the numbers loosely' leva 4 s em dois planos logo depois do pico e esfria o ritmo.",
+        "22,7 a 26,6 s: 'Then they tried faces students actually liked' é vago. Não diz quem eram os rostos nem que foi outro teste com camisas."
       ]
     },
     {
       "volta": 5,
-      "reprovado": "nota do juiz 6.6/10. Problemas: 9b, 0 s (q00): o texto 'SPOTLIGHT EFFECT: <10% SAW' não diz o mesmo que a fala 'Remember the last stranger's shirt?'. É críptico (menos de 10% viram o quê?), o mesmo defeito já apontado em 'they saw'. Também entrega o número da virada antes da hora.; 9c, 0 a 3,4 s (q0"
+      "reprovado": "nota do juiz 6.6/10. Problemas: 9g: o vídeo tem 43 s e o alvo é 30 a 42 s. A tendência do canal pede ainda menos (16 a 30 s).; Repetição do canal: o título recente 'Spotlight Effect: 77% Missed the Embarrassing Shirt' usa o mesmo efeito, o mesmo estudo e o mesmo 23%. A parte nova (a camisa legal, me"
     },
     {
       "volta": 6,
-      "nota_juiz": 7.6,
+      "nota_juiz": 6.3,
       "problemas": [
-        "Repetição do canal: o título recente 'Spotlight Effect: 77% Missed the Embarrassing Shirt' já usou o mesmo efeito, o mesmo estudo e a mesma camisa do Barry Manilow. O dado novo (a camisa de que a pessoa gosta, menos de 10%) só começa aos 18,7 s; de 11,9 a 18,7 s quem segue o canal revê o vídeo anterior.",
-        "30,9 a 34,9 s: 'cut it in half. Twice.' não bate com o que o vídeo acabou de mostrar. Na camisa do Manilow, quase metade para um quarto é cortar uma vez só; cortar duas vezes só se aproxima da segunda camisa. A regra soa como conclusão do estudo, mas é uma dica do roteiro.",
-        "9e 10,4 s (q03): a fala diz 'spotlight' e o objeto é um abajur roxo apagado, sem facho, que flutua ao lado do Nox e tapa o estranho. Não se lê como holofote nem como 'aceso na cabeça dele', justo no plano que dá nome ao efeito.",
-        "9e 3,5 s (q01): a cena pede o Nox distraído com o nariz no celular, mas ele sorri para a câmera com um objeto azul no peito que não se lê como celular. O estranho está colado atrás dele. A ideia de 'passou e não reparou' não aparece, e os personagens ficam pequenos na metade de baixo, com o topo vazio.",
-        "24,3 s (q07): a cena promete que ninguém olha, mas a ruiva está de olhos abertos virada para a frente e o barbudo está de braços erguidos, o que parece comemoração. Enfraquece a piada do 'Under ten percent'.",
-        "26,2 a 29,9 s (q08): a ressalva 'Small study: fifteen wearers each time' é honesta, mas ocupa 3,7 s sem personagem na contagem, logo depois da virada. É o trecho mais frio do vídeo. Os varais só têm a camisa laranja, embora 'each time' inclua a camisa descolada.",
-        "31,3 s (q09): a fala manda contar quantos notaram, mas só três olhos aparecem no quadro e dois encostam na borda. A conta de quatro para dois para um fica difícil de seguir.",
-        "34,8 s (q10): em 'Twice.' o olho chutado já não está no quadro. Sobra o Nox chutando o ar, e o segundo corte não é mostrado.",
-        "0 s (q00): o gancho está completo e legível, com a camisa enorme, mas o gorro verde encosta em 'FORGOT' e o rosto do estranho é uma mancha marrom (ele está de costas com a camisa na frente), o que confunde por um instante.",
-        "Duração: 38 s está dentro do alvo de 30 a 42 s, mas longe da faixa de 16 a 30 s que os dados do canal recomendam. A primeira resposta com número só vem aos 16,7 s, depois dos 15 s pedidos."
+        "9b 0 s (q00): as camadas do gancho não dizem a mesma coisa. O texto diz 'They miss your cool shirt', a fala diz 'The spotlight effect fools you' e o apresentador segura uma mancha de café. Quem vê mudo não sabe se o assunto é a mancha ou a camisa legal.",
+        "9c 0 a 3 s: 'The spotlight effect fools you' é frase completa, mas vaga. Abre com o nome do termo e não diz o que acontece nem traz a surpresa (menos de 10% notaram). A fala só entra na situação do espectador aos 3 s ('You spill coffee').",
+        "7b 0 a 6 s: o assunto troca. O quadro 0 promete a camisa legal, e aos 3 s o vídeo passa para o café derramado. A camisa legal só volta aos 14,4 s.",
+        "0 s (q00): o colega deveria estar distraído no celular, mas os olhos dele estão abertos e virados para cima e para a frente, não para a tela. A ideia de 'ninguém está vendo' se perde. O mesmo ocorre no último plano (q11).",
+        "0 s (q00): há duas camisas flutuando, dois personagens, holofote, título e legenda ao mesmo tempo. As camisas ficam pequenas e nenhum objeto domina a tela.",
+        "Repetição do canal: o vídeo recente '77% Missed the Embarrassing Shirt' usa o mesmo efeito e o mesmo estudo. Aqui, de 7,3 a 14,4 s, a camisa do Barry Manilow e os 23% são recontados antes do dado novo. São 7 s de matéria já vista por quem segue o canal.",
+        "9f 23,1 s: o número que paga o título (<10%) chega a 62% do vídeo. Está dentro do limite, mas longe da meta de virada antes dos 15 s indicada na tendência do canal.",
+        "15,8 a 19,7 s: a lista de três nomes (Marley, King, Seinfeld) gasta quase 4 s sem avançar a história.",
+        "9d 25,7 a 29,3 s (q08): a ressalva 'Small studies, so hold numbers loosely' fica 3,7 s num plano só, o mais longo do vídeo, logo depois da virada. É o ponto em que o ritmo cai.",
+        "9e 25,7 s (q08): o gráfico tem quatro barras subindo e nenhum rótulo. Sugere crescimento, não estudo pequeno.",
+        "9e 29,3 s e 32,7 s (q09, q10): a fala é sobre a mancha no espectador, mas o peito do Nox está limpo. Em q09 a mancha marrom atrás da cabeça parece cabelo. Em q10 a mancha só aparece numa camiseta rosa flutuando, embora ele tenha manchado a jaqueta.",
+        "23,7 s (q07): o '%' encosta e é cortado na borda direita. O palco fica vazio, sem a camisa legal que ninguém notou, e o número perde o assunto.",
+        "16,9 s (q05): a camisa sai cortada na borda direita, e o pergaminho com rolos não lembra Martin Luther King.",
+        "10,1 s (q03): a estampa que deveria ser gigante aparece pequena no fundo, e a camisa nas mãos está meio coberta. A camisa brega perde a graça."
       ]
     },
     {
       "volta": 6,
-      "reprovado": "nota do juiz 7.6/10. Problemas: Repetição do canal: o título recente 'Spotlight Effect: 77% Missed the Embarrassing Shirt' já usou o mesmo efeito, o mesmo estudo e a mesma camisa do Barry Manilow. O dado novo (a camisa de que a pessoa gosta, menos de 10%) só começa aos 18,7 s; de 11,9 a 18,7 s quem "
+      "reprovado": "nota do juiz 6.3/10. Problemas: 9b 0 s (q00): as camadas do gancho não dizem a mesma coisa. O texto diz 'They miss your cool shirt', a fala diz 'The spotlight effect fools you' e o apresentador segura uma mancha de café. Quem vê mudo não sabe se o assunto é a mancha ou a camisa legal.; 9c 0 a 3 s: '"
     }
   ],
   "avisos_leves": [],
@@ -122,54 +114,50 @@
   "cenas": [
     {
       "tipo": "gancho",
-      "fala": "Name the last stranger's shirt.",
-      "texto": "Their shirt? You forgot"
+      "fala": "Few notice your coffee stain.",
+      "texto": "Spotlight effect: few notice"
     },
     {
       "tipo": "personagem",
-      "fala": "The person you just walked past. Nothing?",
-      "texto": "Shirt... loading... blank"
-    },
-    {
-      "tipo": "personagem",
-      "fala": "But your ketchup stain? Everyone's staring, right? That's the spotlight effect.",
-      "texto": "They ALL saw it!"
-    },
-    {
-      "tipo": "comparacao",
-      "fala": "Cornell students in Barry Manilow shirts guessed nearly half would notice. About a quarter did.",
-      "texto": "Embarrassing shirt: guess vs reality"
-    },
-    {
-      "tipo": "revelacao",
-      "fala": "Other students picked shirts they liked.",
-      "texto": "Cool shirt: more stares?"
-    },
-    {
-      "tipo": "corrida",
-      "fala": "They guessed nearly half, too. Under ten percent noticed.",
-      "texto": "Who noticed the cool shirt?"
-    },
-    {
-      "tipo": "numero",
-      "fala": "Small study: fifteen wearers each time.",
-      "texto": "Tiny sample, pinch of salt"
+      "fala": "But you walk in sweating, sure the whole room is staring at it.",
+      "texto": "They're all staring at my stain!"
     },
     {
       "tipo": "passos",
-      "fala": "Feeling watched? Guess how many noticed, then cut it in half. Twice.",
-      "texto": "The two-cut trick"
+      "fala": "That's the spotlight effect. Cornell psychologists tested it with an embarrassing Barry Manilow T-shirt.",
+      "texto": "Gilovich, 2000: the shirt test"
+    },
+    {
+      "tipo": "corrida",
+      "fala": "Wearers guessed forty-six percent could name the face. Only twenty-three percent could.",
+      "texto": "Half as many noticed"
+    },
+    {
+      "tipo": "revelacao",
+      "fala": "Then came shirts students actually liked. Under ten percent could name those.",
+      "texto": "Cool shirt: under 10%"
+    },
+    {
+      "tipo": "lista",
+      "fala": "Small campus studies, so hold those numbers loosely.",
+      "texto": "Trust the pattern, not the decimals"
+    },
+    {
+      "tipo": "personagem",
+      "fala": "You can't stop thinking about your stain, so you assume they can't either.",
+      "texto": "I see it, so they see it"
     },
     {
       "tipo": "final",
-      "fala": "And if your shirt still feels loud, try this:",
-      "texto": "Shirt still feels loud?"
+      "fala": "So uncross your arms, coffee stain and all, because...",
+      "texto": "Coffee stain? Few notice"
     }
   ],
   "fontes": [
-    "https://psychology.com/biases/spotlight-effect",
-    "https://bgodinspired.com/index.php/personal-growth-and-life-skills/what-is-the-spotlight-effect/",
+    "https://pubmed.ncbi.nlm.nih.gov/10707330/",
+    "https://www.kellogg.northwestern.edu/academics-research/research/detail/2000/the-spotlight-effect-in-social-judgment-an-egocentric-bias",
     "https://atticusli.com/replication-crisis/spotlight-effect/",
-    "https://pubmed.ncbi.nlm.nih.gov/10707330/"
+    "https://www.psychologytoday.com/us/blog/are-we-born-racist/201206/the-spotlight-effect",
+    "https://en.wikipedia.org/wiki/Spotlight_effect"
   ]
 }

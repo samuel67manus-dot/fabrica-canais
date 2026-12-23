@@ -1,101 +1,112 @@
 {
-  "titulo": "A Trillion Seconds Ago, Mammoths Were Your Neighbors",
+  "titulo": "A Trillion Seconds Ago Was the Ice Age",
   "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
-  "duracao": 39.4,
+  "duracao": 37.535,
   "nota_retencao": 10.0,
   "motivos": [],
-  "nota_juiz": 7.9,
+  "nota_juiz": 7.0,
   "voltas": [
     {
       "volta": 1,
-      "reprovado": "a fala narrada ficou com 45 s com 113 palavras (a voz faz 2.6 palavras/s); o alvo é 30 a 42 s, ou seja, 79 a 111 palavras. Corte 2 palavras ou mais.\nVersão reprovada (edite esta):\nTítulo: A Trillion Seconds Ago, Mammoths Roamed Europe\n1. [gancho] (7 palavras) fala: A trillion seconds ago, you'd meet"
-    },
-    {
-      "volta": 2,
-      "nota_juiz": 6.8,
+      "nota_juiz": 7.0,
       "problemas": [
-        "9a/7a 0 s (q00): o mamute, que é a surpresa do gancho, está escondido atrás do despertador. Só aparece um morro marrom, sem tromba, presa ou olho. Quem vê mudo enxerga um despertador e um homem; só o texto diz 'MAMMOTHS'.",
-        "9b 0 s (q00): '1 TRILLION SECONDS: MAMMOTHS' está legível e traz a palavra-chave, mas parece etiqueta. Falta o 'ago', que cria a contradição. A imagem não reforça a palavra 'mammoths'.",
-        "7b 3,2-6,4 s (q01): o mamute some aos 3,2 s e o cenário vira laboratório, com ampulheta e régua. O assunto visual troca dentro dos 6 s iniciais.",
-        "3,6 s (q01): a mão e a ampulheta cobrem metade do rosto, e a legenda passa sobre a boca e a mão. O gesto de cochicho não se lê.",
-        "9e 7,1 s (q02): na fala 'One million seconds', o objeto em destaque é um troféu sem relação com o tema. O relógio chutado está quase todo fora do quadro, à esquerda.",
-        "9e 14,2 s (q04): em 'Newborn to mortgage', o recém-nascido é uma figura de touca rosa, em pé e quase da altura do host. Não se lê como bebê, e a piada dos 32 anos perde força.",
-        "17,8 s (q05): 'Still under two billion' mostra só o host com a ampulheta na Lua. Não há sonda nem número na tela, e o plano não prova a fala.",
-        "Ritmo 14,4-19,2 s: a Voyager 1 é um terceiro exemplo na escala do bilhão, logo depois dos 32 anos. São quase 5 s de desvio que adiam a resposta do trilhão.",
-        "9e 24,9 s (q07): em 'are a scratch', a mão tapa a lupa e nenhum risco aparece no relógio neste quadro. A comparação central fica só na fala.",
-        "9e 32,0 s (q09): em 'A billion', o host está parado com as mãos na cintura diante da régua. O passo de um metro ainda não começou neste quadro.",
-        "7e 0-23 s: milhão = 11 dias, bilhão = 32 anos e trilhão = 31.700 anos é a comparação mais repetida do nicho. O que há de novo (mamutes, nada de escrita, 1 mm x 1 km) ocupa pouco tempo.",
-        "35,7-37,6 s: 'So a trillion is a thousand billions' é uma definição seca depois do quilômetro e esfria o final. O 'which is why' também não é causa lógica do mamute."
+        "9b 0 s (q00): o cronômetro gigante e 'REWIND 1 TRILLION SECONDS' se leem bem, mas nada anuncia a surpresa. O mamute que o roteiro põe no horizonte não aparece no quadro. Quem vê mudo entende 'voltar o cronômetro', não que isso leva à Era do Gelo.",
+        "9c 0-3 s: a fala 'Rewind your stopwatch a trillion seconds.' é uma ordem completa, mas não traz resultado nem pergunta. O espectador não recebe um motivo para ficar.",
+        "7b 3,4 s (q01): o cronômetro gigante do gancho vira um despertador vermelho pequeno, e o cenário já passou de salar a Lua e a laboratório. O objeto do gancho some antes dos 6 s.",
+        "9e 10,2 s (q03): em 'You might not be born yet' só há o rosto do apresentador em close, com expressão neutra. Nada mostra 32 anos atrás nem a ideia de não ter nascido.",
+        "9e 17,1 s (q05): em 'keep going' ele deveria correr até virar um pontinho, mas está parado em tamanho médio entre uma ampulheta e um cronômetro. O plano não mostra distância nem viagem, e a ampulheta é um segundo relógio sem função.",
+        "20,5 s (q06): o número 31,700 está ótimo, mas a cena é a Lua com uma ampulheta espremida. Nada liga o número a um lugar na Terra ou ao passado.",
+        "9e 23,9 s (q07): a Era do Gelo tem pôr do sol laranja, chão roxo e um único bloco de gelo cinza. Não há neve nem mamute neste quadro, e a virada parece quente.",
+        "9e 30,7 s (q09): o cartão que representa menos de 4 polegadas parece uma almofada azul arredondada e tem quase o tamanho da bola. A comparação pede algo minúsculo num campo enorme, e a tela mostra o contrário.",
+        "34,1 s (q10): em 'million,' só há uma casinha no canto e muito espaço vazio. O contraste entre os três tamanhos ainda não aparece.",
+        "7e: milhão, bilhão e trilhão em segundos (12 dias, 32 anos, 31.700 anos) é uma das comparações mais repetidas do nicho. O que há de novo (a pirâmide no caminho, o campo com um fio de cabelo) só chega aos 14 s e aos 28 s."
       ]
     },
     {
+      "volta": 1,
+      "reprovado": "nota do juiz 7.0/10. Problemas: 9b 0 s (q00): o cronômetro gigante e 'REWIND 1 TRILLION SECONDS' se leem bem, mas nada anuncia a surpresa. O mamute que o roteiro põe no horizonte não aparece no quadro. Quem vê mudo entende 'voltar o cronômetro', não que isso leva à Era do Gelo.; 9c 0-3 s: a fala 'Re"
+    },
+    {
       "volta": 2,
-      "reprovado": "nota do juiz 6.8/10. Problemas: 9a/7a 0 s (q00): o mamute, que é a surpresa do gancho, está escondido atrás do despertador. Só aparece um morro marrom, sem tromba, presa ou olho. Quem vê mudo enxerga um despertador e um homem; só o texto diz 'MAMMOTHS'.; 9b 0 s (q00): '1 TRILLION SECONDS: MAMMOTHS' "
+      "reprovado": "gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: A Trillion Seconds Ago, You'd Meet a Mammoth\n1. [gancho] (6 palavras) fala: Rewind a trillion seconds. Hello, mammoth! "
     },
     {
       "volta": 3,
-      "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: A Trillion Seconds Ago, You'd Meet Mammoths\n1. [gancho] (7 palavras) fala: A trillion seconds ago, yo"
+      "nota_juiz": 6.7,
+      "problemas": [
+        "9a 0 s (q00): o mamute está cortado. Só aparecem a barriga, uma perna e a orelha, sem olho, tromba nem presas. No mudo ele parece uma massa marrom, e só o texto 'MAMMOTH' explica o que é. O cronômetro também está cortado à esquerda.",
+        "Fato, 0-4 s: 'You're a trillion seconds from mammoths. To meet one, you rewind...' dá a entender que é preciso voltar um trilhão de segundos para ver um mamute. Os últimos, na ilha Wrangel, viveram há uns 4.000 anos, cerca de 126 bilhões de segundos.",
+        "Fato, 13-17 s: o vídeo passa pela Grande Pirâmide em obras e manda seguir para trás até achar mamutes, mas ainda havia mamutes vivos quando ela foi construída. É a correção óbvia nos comentários, e o vídeo perde essa surpresa.",
+        "9e 23,6 s (q07): a fala diz 'People in Europe', mas a tela mostra só o mamute. Não há caçador nem fogueira no quadro.",
+        "9e 30,3 s (q09): a fala diz 'football field' e a cena pede futebol americano, mas o campo tem círculo central e linha de meio, ou seja, é de futebol. Para o público em inglês dos EUA a comparação quebra, e a conta de 'under four inches' usa as 100 jardas.",
+        "30,3 s (q09): o cartão de crédito aparece com quase metade da altura do apresentador. Parece um objeto grande, não algo de menos de 4 polegadas perdido no campo.",
+        "13,5 s (q04): o corpo do apresentador cobre o meio e o topo da pirâmide justo em 'You pass the Great Pyramid'. Não dá para ver que ela está sem ponta.",
+        "20,2 s (q06): no número da virada, 31.700, o Dr. Zoom não aparece, embora a cena o descreva minúsculo olhando a neve. O contraste de escala some no momento mais importante.",
+        "10,1 s (q03): a nuvem cobre o capacete que devia sobrar no chão, então a piada 'você nem tinha nascido' não se lê neste quadro.",
+        "26,6-35,7 s: a resposta chega aos 18-25 s e depois vêm duas comparações novas, o campo e a casinha com o prédio. A segunda (33,7 s, q10) não acrescenta número e esfria antes do loop."
+      ]
+    },
+    {
+      "volta": 3,
+      "reprovado": "ERRO DE FATO: 'You're a trillion seconds from mammoths. To meet one, you rewind...' (e seguir além da pirâmide para achá-los) afirma que o mamute mais próximo está a um trilhão de segundos. Os últimos mamutes-lanosos viveram na ilha Wrangel até cerca de 4.000 anos atrás (uns 126 bilhões de segundos)"
     },
     {
       "volta": 4,
-      "nota_juiz": 5.8,
+      "nota_juiz": 7.0,
       "problemas": [
-        "9a 0 s (q00): o mamute não se reconhece. O quadro mostra só um corpo marrom oval e duas pernas, cortado na borda direita, sem cabeça, tromba ou presas. Quem vê mudo enxerga uma pedra ou uma mesa. O plano pedia 'mamute inteiro de perfil', e isso não aconteceu. Teto 6.",
-        "9b 0 s (q00): o texto 'MAMMOTHS 1 TRILLION SECS AGO' está inteiro e legível, mas a imagem não confirma a palavra 'mammoths', que é a surpresa. O texto também é telegráfico: faltam o verbo e o 'you'.",
-        "3,7 s (q01): o mesmo corpo marrom sem cabeça aparece atrás do host. A piada do 'mamute escutando atrás' se perde, porque não há rosto nem orelha na tela.",
-        "22,5 s (q06): em 'Ice Age' o corpo do mamute enche o quadro e a cabeça fica fora de novo. O host, que deveria acenar de longe, está escondido atrás do mamute: só se veem as pernas dele por baixo da barriga.",
-        "40,7 s (q11): o quadro final repete a composição do início e o mamute segue cortado e irreconhecível.",
-        "9c 0-3,2 s: a frase do gancho só termina aos 3,18 s, e a palavra 'mammoths' é dita depois de 1,4 s. Passa dos 2,5 s pedidos.",
-        "7b 6,5 s (q02): o assunto sai do mamute para um relógio no estádio logo aos 6,5 s, e o mamute só volta aos 15 s. São quase 9 s de milhão e bilhão antes da resposta. O último vídeo já teve essa crítica, de contagem que atrasa.",
-        "7,5 s (q02): um pino de mapa vermelho aparece atrás do relógio, sem relação com 'one million seconds'. O mesmo pino volta aos 18,7 s (q05), cortado na borda esquerda, também sem função.",
-        "9e 11,2 s (q03): os dois bolos têm as mesmas três velas e a diferença de tamanho é pequena. Nada mostra 32 anos contra 1. A legenda 'is almost' cobre as velas do bolo grande e repete a placa 'almost 32'.",
-        "9e 33,7 s (q09): em 'one big step' o host está com os pés quase juntos e a régua fica atrás dele, tapando um prédio solto. Não se vê um passo medido de um metro.",
-        "37,4 s (q10): os três pinos estão colados e tapam as pernas do host, então não se leem como três passos. A placa '~3 steps / your whole life' e a legenda 'maybe three' dizem a mesma coisa duas vezes.",
-        "29,7-38,4 s: a segunda analogia (milímetro, passo, quilômetro) recomeça a escada milhão, bilhão, trilhão depois que a resposta já saiu aos 15 s. O trecho repete a estrutura e é onde o vídeo pode perder gente.",
-        "38,4 s: 'Mammoths are a kilometer back' é impreciso. Os últimos mamutes morreram há cerca de 4 mil anos, uns 126 m atrás nessa escala. O que está a 1 km é aquele encontro na Era do Gelo.",
-        "Duração de 41 s: está dentro do alvo de 30 a 42 s, mas no limite. A tendência do canal recomenda testar 10 a 29 s primeiro."
+        "9e 31,7 s (q09) e 35,2 s (q10): a fala compara com um campo de 100 jardas, mas o campo não se reconhece. Uma trave preta enorme e blocos pretos cobrem o gramado, sem jardas legíveis nem sensação de comprimento. É a comparação central do final e ela não se entende no mudo.",
+        "9e 31,7 s e 35,2 s (q09, q10): o 'cartãozinho' do bilhão parece uma bolsinha azul flutuando sobre a trave preta. Não está na linha do gol, não tem rótulo e tem quase metade da largura do corpo do Dr. Zoom, então não passa 'menos de 4 polegadas'.",
+        "28-37 s: depois do clímax (31.700 anos e o mamute, 19,7-28 s) o vídeo abre uma segunda comparação de 9 s, com novo cenário e mais dois números. A promessa do gancho já foi paga, e esse trecho parece epílogo.",
+        "3,2-11,3 s: o mamute do gancho some e entram o laboratório e a cidade para explicar milhão e bilhão. Só o cronômetro continua. 'To get there, rewind a million seconds first' (3,2-5,6 s) é preparação, não surpresa, logo na zona em que o canal perde público.",
+        "0 s (q00): o título '1 TRILLION SECONDS: MAMMOTH' é legível, mas telegráfico. Falta 'AGO' ou 'YOU', e sem som não fica claro que se trata de voltar no tempo. A última linha também encosta na cabeça do mamute.",
+        "0, 3,5, 7, 10,6, 21,1 e 38,2 s: o ponteiro do cronômetro está na mesma posição em todos os quadros em que aparece. O objeto que deveria mostrar o tempo voltando não muda entre 12 dias e 31.700 anos.",
+        "14,1 s (q04): a Grande Pirâmide tem degraus e um bloco no topo, como um templo maia, e está sobre uma planície roxa que parece água, sem areia nem construtores. Só a fala diz que é o Egito.",
+        "21,1 s e 24,6 s (q06, q07): os flocos parecem estrelas metálicas pontudas e o céu segue laranja de pôr do sol, o que enfraquece 'it's freezing'. Em 24,6 s dois flocos caem sobre a tromba do mamute."
       ]
     },
     {
       "volta": 4,
-      "reprovado": "nota do juiz 5.8/10. Problemas: 9a 0 s (q00): o mamute não se reconhece. O quadro mostra só um corpo marrom oval e duas pernas, cortado na borda direita, sem cabeça, tromba ou presas. Quem vê mudo enxerga uma pedra ou uma mesa. O plano pedia 'mamute inteiro de perfil', e isso não aconteceu. Teto 6.;"
+      "reprovado": "nota do juiz 7.0/10. Problemas: 9e 31,7 s (q09) e 35,2 s (q10): a fala compara com um campo de 100 jardas, mas o campo não se reconhece. Uma trave preta enorme e blocos pretos cobrem o gramado, sem jardas legíveis nem sensação de comprimento. É a comparação central do final e ela não se entende no m"
     },
     {
       "volta": 5,
-      "nota_juiz": 7.9,
+      "nota_juiz": 7.0,
       "problemas": [
-        "9b 0 s (q00): o mamute grande e o relógio deixam o assunto claro no mudo, mas o texto '1 TRILLION SECONDS? MAMMOTHS' é um quebra-cabeça. Falta o 'ago' ou uma relação de tempo, e a contradição não se lê sozinha.",
-        "0 s (q00): a legenda 'Mammoths roamed a' passa por cima do rosto do mamute, logo abaixo do olho, e disputa a leitura com o título do topo.",
-        "9e 32,2 s (q09): a régua amarela atravessa a tela na frente do host, cobre a boca e o peito dele, e a legenda cai em cima dela. O '1' está cortado na borda e só uma pegada aparece. O plano deveria mostrar um passo de 1 metro e mostra um erro de camada.",
-        "9e 35,8 s (q10): as três pegadas estão enfileiradas de lado, quase encostadas, e a terceira cobre as pernas do host. Não se lê como três passos nem como 'sua vida inteira', que é a frase mais pessoal do vídeo.",
-        "28,9 a 38,1 s: a segunda analogia (milímetro, passo, quilômetro) chega depois que o número já foi revelado aos 13 s. O clímax 'is a kilometer back' tem só 0,95 s, menos que o passo (2,5 s) e que os três passos (2,6 s), e o maior salto de escala passa correndo.",
-        "16,5 a 20 s (q05): 'Next to that, a billion seconds is barely a scratch' repete com outra imagem (relógio, bolo, risquinho) a comparação que a régua faz melhor aos 29 s. São duas metáforas para a mesma ideia.",
-        "10,7 s (q03): o bolo de 'almost thirty-two years' mostra visivelmente menos de 32 velas, apagadas, e há uma sombra oval no chão sem objeto. Num canal de números conferidos, isso enfraquece a prova.",
-        "21,5 s (q06): em 'People were already carving' a escultura já está pronta no chão e quase do tamanho do mamute do fundo. Não se vê a pedra esculpindo, e a surpresa de 'tiny mammoths' é entregue antes da fala.",
-        "25,1 s (q07): a presa gigante, cinza, cortada na borda e parcialmente atrás do braço, parece um escorregador. A sacada 'mamute feito de mamute' não se entende no mudo."
+        "9e 29,5 s e 33 s (q09, q10): o plano-chave da comparação não se lê como campo de futebol. As linhas viram uma massa preta que toma o centro do gramado, sem jardas 10-50 visíveis. O mamute descrito no roteiro não aparece.",
+        "9e 30,1 s (q09): o cartão '1 BILLION' parece um envelope de carta flutuando ao lado do personagem, sem texto legível e longe de qualquer linha do gol reconhecível. Quem vê mudo não entende que aquilo é o bilhão.",
+        "9e 6,7 s (q02): a fala diz 'A billion', mas o quadro mostra só o Dr. Zoom cortado na borda esquerda e um prédio. O cronômetro descrito não aparece e metade da tela é parede e piso vazios.",
+        "9e 10 s (q03): 'Were you even born?' pede um bebê, mas o quadro mostra o mesmo adulto em tamanho reduzido, em pé, com uma nuvem atrás. A piada não chega.",
+        "0 s, 20 s e 36,2 s (q00, q06, q11): a palavra 'TRILLION' no mostrador é um borrão preto ilegível; 'DAYS' (q01) sofre do mesmo. O título do topo salva o quadro 0, mas o objeto do assunto não se lê sozinho.",
+        "13,4 s (q04): na fala 'being built' o Dr. Zoom cobre quase todos os operários, e o bloco aparece como uma caixa cinza com contorno grosso. A obra da pirâmide não se entende.",
+        "20 s (q06): no número da virada (31.700 anos) o Dr. Zoom minúsculo na neve não aparece. O cronômetro cortado ocupa metade da tela, e a legenda 'years ago,' repete o cartão logo acima.",
+        "23,4 s (q07): 'It's the Ice Age' mostra só o apresentador diante de um fundo cinza quase vazio. O mamute ao longe não aparece, e os flocos parecem pedrinhas.",
+        "3,2-10,4 s: a escada milhão/bilhão é a comparação mais conhecida do tema e ocupa 7 s logo depois do gancho, justo onde o canal perde público. O detalhe novo (mamutes vivos durante a pirâmide) só chega aos 14 s.",
+        "14-25 s: o mamute aparece vivo na pirâmide e volta como revelação na Era do Gelo. Sem uma frase de ligação, a segunda aparição perde força e confunde: se havia mamutes há 4.500 anos, por que ir até 31.700?"
       ]
     },
     {
       "volta": 5,
-      "reprovado": "nota do juiz 7.9/10. Problemas: 9b 0 s (q00): o mamute grande e o relógio deixam o assunto claro no mudo, mas o texto '1 TRILLION SECONDS? MAMMOTHS' é um quebra-cabeça. Falta o 'ago' ou uma relação de tempo, e a contradição não se lê sozinha.; 0 s (q00): a legenda 'Mammoths roamed a' passa por cima "
+      "reprovado": "nota do juiz 7.0/10. Problemas: 9e 29,5 s e 33 s (q09, q10): o plano-chave da comparação não se lê como campo de futebol. As linhas viram uma massa preta que toma o centro do gramado, sem jardas 10-50 visíveis. O mamute descrito no roteiro não aparece.; 9e 30,1 s (q09): o cartão '1 BILLION' parece u"
     },
     {
       "volta": 6,
-      "nota_juiz": 7.9,
+      "nota_juiz": 7.0,
       "problemas": [
-        "13,2 s (q04): é o momento da resposta, mas a placa '31,700' ainda está torta e cortada no topo, sem a palavra 'years'. O host que deveria fugir está escondido atrás do mamute: só aparecem a sombra e um pedaço da mão. O quadro pega o início do plano, e a placa pode assentar depois.",
-        "26,5 s (q08) [9e]: a régua gigante cobre o rosto e o tronco do host, e a placa '1 mm' entra com o '1' cortado na borda. Há duas réguas na tela (a da parede marca 10, 100, 1K, 10K) e nenhum milímetro destacado. A fala diz 'one millimeter' e a tela não mostra o que é 1 mm.",
-        "29,8 s (q09): o rótulo '1 m' da régua no chão está ilegível, com contorno preto grosso e o 'm' virado em mancha. O host se equilibra num pé só no meio da régua, em vez de dar a passada de uma pegada à outra, então 'one big step' não se lê direito.",
-        "19,9 s (q06) [9e]: no início de 'from mammoth tusk' a tela mostra a presa, mas não se vê a miniatura ao lado. Sem as duas juntas, a piada do mamute feito de mamute não se entende. O quadro está no meio da transição.",
-        "6,2 a 12,3 s (q02, q03): a escada do milhão e do bilhão passa por estádio, salar e telhado em 6 s, com piadas soltas (chutar relógio, carregar ampulheta) que não mostram a duração dita. É o trecho de maior risco de saída antes da resposta aos 13,1 s.",
-        "13,1 a 16,4 s: 'About thirty-one thousand, seven hundred years' fica 3,3 s num plano só, o mais longo do vídeo e acima do limite de 2 s (9d).",
-        "25,3 a 32,5 s: depois da resposta, o vídeo abre uma segunda analogia (mm, passo, três passos) sem dizer por quê. São 7 s de conta antes do clímax do quilômetro, que só chega aos 33,2 s (92% do vídeo).",
-        "0 s (q00): o quadro 0 tem mamute, relógio e '1 TRILLION SECONDS AGO' legíveis, mas a legenda 'Mammoths roamed a' encosta no topo da cabeça do mamute e no braço do host. O host aparece quase da altura do mamute, o que enfraquece o choque de escala."
+        "9e 28,6 s (q09): a fala diz 'under four inches', mas a placa '1 BILLION' ocupa meia tela, é maior que o apresentador e sai cortada ('ILLION'). A faixa amarela fina do roteiro não aparece neste quadro. O bilhão, que devia parecer minúsculo, parece gigante: é o contrário da ideia.",
+        "28,6 s (q09): a legenda 'inches.' em amarelo e branco cai sobre a placa amarela e perde contraste, além de repetir o '<4 inches' logo acima.",
+        "9e 31,8 s (q10): a fala compara 'billion and trillion', mas só se vê a seta 1T. A faixinha 1B não aparece. O quadro está poluído: placas '50' cortadas na borda, contornos muito grossos e um mamute torto flutuando atrás da placa.",
+        "12,7 s (q04): a pirâmide está tão perto que perde a forma e vira um bloco bege. A rampa parece uma viga solta e não há operário no quadro, então a ideia de 'pirâmide em construção com mamute vivo' não se lê de relance. É a surpresa mais forte do meio.",
+        "15,9 s (q05): 'not even close' não mostra o que falta. O cronômetro ainda marca '32 YRS', de duas etapas atrás, e a régua (10, 100, 1K, 10K) não tem unidade nem marca de onde ele está ou de onde fica o trilhão.",
+        "9,5 s (q03): 'a thousand times further' se passa na Lua, que não tem ligação com voltar no tempo. O cenário sugere distância no espaço, e o cronômetro segue em '32 YRS' enquanto o texto diz 1,000x.",
+        "22,3 s (q07): a cena promete uma manada em três distâncias, mas o quadro mostra um mamute só. O bolo de aniversário não tem relação com a fala.",
+        "7b 3,2 a 9 s: logo após o gancho o vídeo passa por laboratório, telhado e Lua. O mamute, que é a promessa, some no trecho do bilhão e da Lua, na faixa em que o canal mais perde gente.",
+        "24,9 a 33,5 s: depois da resposta (17 a 20 s) entra uma segunda comparação, o campo de futebol, por quase 9 s. É outra ideia, mais abstrata e com os quadros mais confusos do vídeo, bem no fim.",
+        "9c 0 a 3,2 s: a frase do gancho só se completa perto de 3 s, um pouco acima dos 2,5 s. O título escrito no quadro 0 compensa em parte."
       ]
     },
     {
       "volta": 6,
-      "reprovado": "nota do juiz 7.9/10. Problemas: 13,2 s (q04): é o momento da resposta, mas a placa '31,700' ainda está torta e cortada no topo, sem a palavra 'years'. O host que deveria fugir está escondido atrás do mamute: só aparecem a sombra e um pedaço da mão. O quadro pega o início do plano, e a placa pode ass"
+      "reprovado": "nota do juiz 7.0/10. Problemas: 9e 28,6 s (q09): a fala diz 'under four inches', mas a placa '1 BILLION' ocupa meia tela, é maior que o apresentador e sai cortada ('ILLION'). A faixa amarela fina do roteiro não aparece neste quadro. O bilhão, que devia parecer minúsculo, parece gigante: é o contrári"
     }
   ],
   "avisos_leves": [],
@@ -104,67 +115,50 @@
   "cenas": [
     {
       "tipo": "gancho",
-      "fala": "Mammoths roamed a trillion seconds ago.",
-      "texto": "1 trillion seconds? Mammoths"
-    },
-    {
-      "tipo": "personagem",
-      "fala": "You'd probably guess a few centuries ago, tops.",
-      "texto": "So... the 1700s, right?"
+      "fala": "Rewind your stopwatch a trillion seconds.",
+      "texto": "Rewind 1 trillion seconds"
     },
     {
       "tipo": "numero",
-      "fala": "A million seconds is about eleven and a half days.",
-      "texto": "1 million seconds"
-    },
-    {
-      "tipo": "numero",
-      "fala": "A billion? Almost thirty-two years.",
-      "texto": "1 billion seconds"
-    },
-    {
-      "tipo": "revelacao",
-      "fala": "And a trillion? About thirty-one thousand, seven hundred years.",
-      "texto": "31,700 years"
-    },
-    {
-      "tipo": "corrida",
-      "fala": "Next to that, a billion seconds is barely a scratch.",
-      "texto": "Same clock, three numbers"
+      "fala": "One million seconds in, you've gone back less than twelve days.",
+      "texto": "1 million seconds back"
     },
     {
       "tipo": "personagem",
-      "fala": "That's the Ice Age. People were already carving tiny mammoths from mammoth tusk.",
-      "texto": "A mammoth made of mammoth?"
-    },
-    {
-      "tipo": "lista",
-      "fala": "No city existed, and nobody had invented writing.",
-      "texto": "Missing from the Ice Age"
+      "fala": "At a billion, it's almost thirty-two years ago. You might not be born yet.",
+      "texto": "32 years ago?! Was I born?"
     },
     {
       "tipo": "passos",
-      "fala": "If a million seconds is one millimeter, a billion is one big step.",
-      "texto": "Now shrink time to a ruler"
+      "fala": "Now go a thousand times further. You pass the Great Pyramid being built, and keep going.",
+      "texto": "1,000 times further back"
     },
     {
-      "tipo": "comparacao",
-      "fala": "Your whole life is maybe three steps.",
-      "texto": "80 years on that ruler"
+      "tipo": "corrida",
+      "fala": "You finally stop around thirty-one thousand seven hundred years ago.",
+      "texto": "A trillion dwarfs a billion"
+    },
+    {
+      "tipo": "revelacao",
+      "fala": "It's the Ice Age. Humans in Europe are sharing the land with woolly mammoths.",
+      "texto": "You landed in the Ice Age"
+    },
+    {
+      "tipo": "lista",
+      "fala": "Shrink that trip to a football field. A billion is under four inches. A million, one hair.",
+      "texto": "If a trillion were a football field"
     },
     {
       "tipo": "final",
-      "fala": "That Ice Age mammoth is a kilometer back, because",
-      "texto": "The mammoth: 1 km behind you"
+      "fala": "So when someone says million, billion, trillion like they're neighbors, just",
+      "texto": "Million, billion, trillion: not neighbors"
     }
   ],
   "fontes": [
-    "https://www.wikipedia.org/wiki/1_E5_s",
-    "https://danielmiessler.com/blog/million-billion-trillion",
+    "https://en.wikipedia.org/wiki/Orders_of_magnitude_(time)",
+    "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
     "https://en.wikipedia.org/wiki/Woolly_mammoth",
-    "https://phys.org/news/2007-06-ice-age-art-germany.html",
-    "https://historyofinformation.com/detail.php?id=3465",
-    "https://getty.edu/news/where-did-writing-come-from",
-    "https://www.history.com/news/how-mesopotamia-became-the-cradle-of-civilization"
+    "https://en.wikipedia.org/wiki/Last_Glacial_Period",
+    "https://en.wikipedia.org/wiki/Hair%27s_breadth"
   ]
 }

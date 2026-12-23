@@ -619,6 +619,52 @@
       "titulo": "Baarle: the house that switched countries by moving a door",
       "voltas": 6
     },
+    "2026-12-05": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.4,
+        "valores": {
+          "batida_s": 2.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "mapa",
+        "revelacao",
+        "numero",
+        "personagem",
+        "passos",
+        "lista",
+        "numero",
+        "final"
+      ],
+      "duracao": 43.02,
+      "estrutura": "O mapa mente: o que o mapa mostra x o que é de verdade (tamanho, fronteira, forma)",
+      "juiz_problemas": [
+        "0 s (q00): o gancho está claro (título, porta, duas bandeiras, casa partida), mas o dedo da Pina aponta para o telhado, não para a porta verde, que é o objeto da frase. A legenda 'Baarle:' ainda cobre parte da bandeira belga.",
+        "3,3-6,4 s (q01): 'And a few locals have spotted the loophole' é vago: não diz qual é a brecha. No q01 os dois vizinhos tapam quase toda a casa e a porta, justo no trecho em que o público mais sai.",
+        "9f, 27,9-31,3 s: a porta só muda de lugar entre 65% e 73% do vídeo. O pagamento do título fica no limite dos 70%, depois de cerca de 13 s de mapa e retalhos (6,4 a 19,7 s)."
+      ],
+      "mecanismo_gancho": "consequencia",
+      "nota": 8.5,
+      "nota_juiz": 8.1,
+      "palavra_chave": "Baarle",
+      "pauta": "Baarle: the town where your front door decides your country",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Baarle: move your front door, switch countries",
+      "voltas": 6
+    },
     "2026-12-23": {
       "animacao": {
         "botao": "batida_s",
@@ -839,6 +885,50 @@
       "status": "piloto",
       "status_producao": "pronto",
       "titulo": "Spotlight Effect: Even a Cool Shirt Gets Ignored",
+      "voltas": 6
+    },
+    "2026-12-05": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.6,
+        "valores": {
+          "batida_s": 2.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "passos",
+        "corrida",
+        "revelacao",
+        "lista",
+        "personagem",
+        "final"
+      ],
+      "duracao": 39.96,
+      "estrutura": "POV: você na situação do dia a dia e o 'bug' do cérebro que explica o que sentiu",
+      "juiz_problemas": [
+        "9b, 0 s (q00): o título do gancho para em 'SPOTLIGHT EFFECT: FEW NOTICE', sem objeto (poucos notam o quê?). A legenda repete a frase incompleta 'Few notice your'. A palavra que cria a surpresa ('stain') não está escrita no quadro 0 e só é dita depois de 1,5 s.",
+        "0 s e 39,5 s (q00, q11): a camisa gigante cobre os olhos e quase todo o rosto do colega. A piada do plano, o colega que ignora a mancha e só olha o celular, não se lê sem som.",
+        "0 s, 3,6 s, 7,3 s e 36,3 s (q00, q01, q02, q10): Nox nunca veste a mancha. A camisa do corpo está limpa e a manchada flutua ou fica na mão. Isso enfraquece o POV 'você com a mancha', e em 'uncross your arms' (q10) não há nada escondido atrás dos braços."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 6.8,
+      "palavra_chave": "spotlight effect",
+      "pauta": "The spotlight effect: the embarrassing T-shirt experiment",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Spotlight Effect: They Miss Your Cool Shirt Too",
       "voltas": 6
     },
     "2026-12-23": {
@@ -1118,6 +1208,50 @@
       "titulo": "Rule of 72: When Your Safe $100 Buys Only $49",
       "voltas": 6
     },
+    "2026-12-05": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.0,
+        "valores": {
+          "batida_s": 2.0,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "comparacao",
+        "numero",
+        "passos",
+        "grafico",
+        "revelacao",
+        "corrida",
+        "final"
+      ],
+      "duracao": 41.91,
+      "estrutura": "Então x agora: o preço de uma coisa num ano antigo e quanto vale hoje, com a conta da inflação",
+      "juiz_problemas": [
+        "9c 0-4,1 s (q00, q01): a frase do gancho é inteira, mas 'buys half' só começa aos 2,25 s e a cena vai até 4,05 s. O texto do quadro 0 já entrega o resultado; a fala chega tarde.",
+        "9e 34,3 s (q09): a tela mostra '18' gigante enquanto a legenda diz 'nineteen'. Pode ser o contador ainda subindo, mas nesse instante número e fala se contradizem, justo na comparação final.",
+        "12,4-20,8 s (q04, q05): a conta central nunca aparece montada nos quadros nem no roteiro das cenas. A fala diz 'Divide seventy two by yearly inflation', mas o que se vê é machado na placa, etiqueta de $200 e carrinho; falta 72 ÷ 2.6 = 28. Quem vê mudo não aprende a regra."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.0,
+      "nota_juiz": 7.6,
+      "palavra_chave": "$100 from 1999",
+      "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Your $100 From 1999 Buys Half: The Rule of 72",
+      "voltas": 6
+    },
     "2026-12-23": {
       "animacao": {
         "botao": "batida_s",
@@ -1343,6 +1477,50 @@
       "status": "piloto",
       "status_producao": "pronto",
       "titulo": "A Trillion Seconds Ago, Mammoths Were Your Neighbors",
+      "voltas": 6
+    },
+    "2026-12-05": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 1.8,
+        "valores": {
+          "batida_s": 1.8,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "personagem",
+        "passos",
+        "corrida",
+        "revelacao",
+        "lista",
+        "final"
+      ],
+      "duracao": 37.535,
+      "estrutura": "Zoom out: começa num objeto pequeno e cada cena multiplica a escala até a virada absurda",
+      "juiz_problemas": [
+        "9b 0 s (q00): o cronômetro gigante e 'REWIND 1 TRILLION SECONDS' se leem bem, mas nada anuncia a surpresa. O mamute que o roteiro põe no horizonte não aparece no quadro. Quem vê mudo entende 'voltar o cronômetro', não que isso leva à Era do Gelo.",
+        "9c 0-3 s: a fala 'Rewind your stopwatch a trillion seconds.' é uma ordem completa, mas não traz resultado nem pergunta. O espectador não recebe um motivo para ficar.",
+        "7b 3,4 s (q01): o cronômetro gigante do gancho vira um despertador vermelho pequeno, e o cenário já passou de salar a Lua e a laboratório. O objeto do gancho some antes dos 6 s."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 7.0,
+      "palavra_chave": "trillion seconds",
+      "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "A Trillion Seconds Ago Was the Ice Age",
       "voltas": 6
     },
     "2026-12-23": {
