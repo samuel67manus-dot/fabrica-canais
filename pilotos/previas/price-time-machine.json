@@ -1,43 +1,98 @@
 {
-  "titulo": "Rule of 72: at 3%, a $100 cart hits $203 in 24 years",
+  "titulo": "Rule of 72: When Your Safe $100 Buys Only $49",
   "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
-  "duracao": 39.16,
+  "duracao": 36.54,
   "nota_retencao": 10.0,
   "motivos": [],
-  "nota_juiz": 6.0,
+  "nota_juiz": 7.9,
   "voltas": [
     {
       "volta": 1,
-      "reprovado": "gancho longo demais: 8 palavras de fala; use até 6\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Rule of 72: when your groceries cost double\n1. [gancho] (8 palavras) fala: Rule of 72: when does your cart double? | tela: RULE OF 72\n2. [passos] (15 "
+      "reprovado": "fala estimada em 50 s (alvo 30 a 42 s): a fala tem 106 palavras; corte 20 palavras ou mais (máximo 86); gancho longo demais: 8 palavras de fala; use até 5\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Rule of 72: when your groceries cost double\n1."
     },
     {
       "volta": 2,
-      "nota_juiz": 6.0,
+      "nota_juiz": 7.6,
       "problemas": [
-        "0 s (q00): o carrinho e a palavra-chave já estão legíveis, mas 'Rule of 72: groceries ×2' é rótulo, sem prazo nem valor em dólar. O número forte ($100 → $203) só aparece depois dos 14 s.",
-        "Estrutura do dia não seguida: o pedido é 'Por que ficou caro', a história curta de por que o preço de uma coisa mudou. O vídeo é uma aula genérica da regra de 72, sem época, preço real ou causa.",
-        "Sem fonte: os 3% ao ano entram aos 2,6 s sem dizer que são uma hipótese nem de onde vêm. O canal exige fonte para toda taxa.",
-        "2,6-7,7 s (q01 e q02): 5 s na mesma tela de '+3%', com carrinho, anel e texto iguais nos dois quadros. É a zona de maior fuga e só a legenda muda.",
-        "7,1 s (q02): 'MORE EVERY YEAR' encosta nas duas bordas e o topo do carrinho sai do quadro.",
-        "10,7 s (q03): a legenda cobre o passo 'Divide by 3 (the rate)', justamente a conta que o vídeo ensina.",
-        "14,2 s (q04): a legenda tapa em parte os rótulos 'Year 8' e 'Year 16' do gráfico.",
-        "17,8 s (q05): as rodas do carrinho encostam no título 'SAME CART, NEW PRICE' e o gráfico corta na borda esquerda.",
-        "21,4 s (q06): a virada mostra uma cama com 'Same cash, half a cart'. Sem som, a cama não explica dinheiro parado, e 'CASH' encosta na borda esquerda.",
-        "21,9-27,9 s (q07): o assunto troca de mercado para rendimento de poupança a 8% e 4%, uma segunda ideia que esfria a virada. 8% em 'savings' também soa irreal e sem fonte.",
-        "24,9 s (q07): '9 YEARS' e '18 YEARS' encostam na borda direita, e a nota 'zooming out: 1 bar = 17 years' confunde ao lado de '18 YEARS'.",
-        "27,9-33,7 s (q08 e q09): quase 6 s de ressalvas em lista logo após o pico. É o trecho mais morno, e a legenda encosta no item 3.",
-        "21,4 s e 28,5 s (q06 e q08): a legenda junta o fim de uma frase com o começo da outra ('BY THEN SAVINGS', 'EIGHTEEN IT'S AN').",
-        "33,7-39 s (q10 e q11): 5,4 s com a mesma tela '72 ÷ yearly rate' e um recibo. A frase emenda bem na pergunta inicial, mas a imagem não volta ao carrinho.",
-        "Planos pouco variados: quase todas as cenas são emoji no topo, texto no centro e fundo verde."
+        "9b 0 s (q00): o título 'RULE OF 72: $100→$49' traz o número chocante, mas não diz o que acontece com o dinheiro. Quem vê mudo lê uma conta, não 'seu dinheiro parado perde metade'. A seta é fina e escura e some sobre as barras de ouro.",
+        "9a 0 s (q00): a nota de 100 está grande e reconhecível, mas aparece inteira. A placa 72, vermelha e mais alta, disputa a atenção, e nada na imagem mostra perda; a meia nota rasgada só entra em 1,15 s.",
+        "9e 19,3 s (q06): a cena anterior pede carrinho cheio e a fala diz que a compra custa o dobro, mas o carrinho está vazio, igual ao de 6,4 s (q02). O Barão sorri em vez de se assustar, e a placa '$200' ainda entra cortada no topo enquanto a legenda já diz 'cart costs'. É o plano que paga o gancho e ele sai fraco.",
+        "6,4 s (q02): a única fruta na mão, que explica 'buys less every year', fica escondida atrás do cabo do carrinho e da legenda. Só se vê um homem ao lado de um carrinho.",
+        "21,6-31,2 s (q07, q08, q09): depois do carrinho de $200, em 21,5 s, entram quase 10 s de matéria nova: poupança que dobra, 8%, 1% e precisão da regra. O assunto sai da nota de $100 e vira aula, com risco de saída no terço final.",
+        "27,6-31,2 s (q09): 'It's an estimate, closest around eight percent' é ressalva técnica de 3,6 s sem ligação com o dinheiro do espectador. É o trecho mais morno do vídeo.",
+        "23,8-27,6 s (q08): 'nine years at eight percent, seventy two at one' põe quatro números em 3,8 s. O '72' muda de sentido: antes era a constante da regra, agora são anos, e isso confunde quem só ouve.",
+        "16,1 s (q05): a legenda dourada 'four years.' cai sobre a areia dourada da ampulheta e perde contraste. A placa '24 years' compensa.",
+        "29,0 s (q09): no quadro o alvo está sem flecha e o Barão não aparece. O plano não mostra acerto nem proximidade enquanto a fala diz 'closest around'."
       ]
     },
     {
       "volta": 2,
-      "reprovado": "nota do juiz 6.0/10. Problemas: 0 s (q00): o carrinho e a palavra-chave já estão legíveis, mas 'Rule of 72: groceries ×2' é rótulo, sem prazo nem valor em dólar. O número forte ($100 → $203) só aparece depois dos 14 s.; Estrutura do dia não seguida: o pedido é 'Por que ficou caro', a história curta "
+      "reprovado": "nota do juiz 7.6/10. Problemas: 9b 0 s (q00): o título 'RULE OF 72: $100→$49' traz o número chocante, mas não diz o que acontece com o dinheiro. Quem vê mudo lê uma conta, não 'seu dinheiro parado perde metade'. A seta é fina e escura e some sobre as barras de ouro.; 9a 0 s (q00): a nota de 100 está"
     },
     {
       "volta": 3,
-      "reprovado": "texto do gancho precisa ter 1 a 5 palavras e até 28 letras (ler mudo no 1º segundo, sem cobrir a legenda); final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTí"
+      "nota_juiz": 7.8,
+      "problemas": [
+        "9b 0 s (q00): o objeto certo está grande (nota de 100 rasgada) e o texto se lê, mas 'RULE OF 72: $100 HALVED' ainda abre como título de aula, falha já apontada nos últimos vídeos. O número do contraste ($49), que está no título, não aparece no quadro.",
+        "0-37 s (roteiro): o título promete '$49', mas nenhuma fala nem texto listado diz 49. O vídeo só fala em 'half' e 'about two hundred', então a promessa é paga pela metade.",
+        "9e 6,8 s (q02): a fala é 'buys less every year', mas o Barão comemora sorrindo com uma maçã erguida, sob a placa SALE. Sem som, parece promoção ou vitória, não perda. O carrinho vazio atrás não mostra que a compra encolheu.",
+        "7b 2,9-8,1 s (q01, q02): depois do rasgo, a nota de 100 some dos planos. Entram armazém de 1900, colchão e mercado em 5 s, e o objeto do gancho não segue na tela nos 6 s iniciais.",
+        "3,4 s (q01): o carrinho moderno no armazém de 1900 não tem relação com 'three percent inflation'. O 3% se lê bem, mas nada na cena mostra preço subindo.",
+        "9,2-14 s (q03, q04): a fórmula ocupa três planos seguidos de explicação ('Divide seventy two / by the inflation rate / Seventy two over three'), sem a nota nem o carrinho nos quadros vistos. É o trecho com mais cara de aula.",
+        "24,2-28,9 s (q08): depois do pico emocional do meio carrinho (22-24 s), entra uma segunda ideia (poupança a 8% dobra em 9 anos). Ela quebra a regra de uma ideia só e esfria o vídeo antes do loop.",
+        "24,9-28,9 s (roteiro): 'doubles savings: at eight percent' é aritmética correta, mas 8% aparece sem fonte e sem 'if'. Pode soar como rendimento esperado, e o canal não promete retorno e exige fonte para cada taxa.",
+        "9e 27,0 s (q08): a fala é 'about nine years' e a cena promete dois baús, mas o quadro mostra só um. A placa do número está cortada no topo, ainda ilegível, quando a legenda já diz 'about nine'.",
+        "30,4 s e 33,8 s (q09, q10): a mão cobre o '100' da nota justamente quando a fala é 'The number on the bill never changes' e 'It feels safe'. O número que não muda quase não se lê."
+      ]
+    },
+    {
+      "volta": 3,
+      "reprovado": "nota do juiz 7.8/10. Problemas: 9b 0 s (q00): o objeto certo está grande (nota de 100 rasgada) e o texto se lê, mas 'RULE OF 72: $100 HALVED' ainda abre como título de aula, falha já apontada nos últimos vídeos. O número do contraste ($49), que está no título, não aparece no quadro.; 0-37 s (roteiro"
+    },
+    {
+      "volta": 4,
+      "reprovado": "texto do gancho precisa ter 1 a 5 palavras e até 28 letras (ler mudo no 1º segundo, sem cobrir a legenda)\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Rule of 72: When Your Safe $100 Buys Only $49\n1. [gancho] (5 palavras) fala: Your safe hundred "
+    },
+    {
+      "volta": 5,
+      "nota_juiz": 7.9,
+      "problemas": [
+        "9b 0 s (q00): o título quebra mal, 'RULE OF' em cima e '72: $100→$49' embaixo. O nome da regra fica partido, '72: $100' parece uma conta só, e a linha amarela passa sobre as barras de ouro amarelas, o que tira contraste da seta e do $49.",
+        "0 s (q00): o quadro 0 já entrega o $49, que é a virada dos 21 s. A curiosidade fica só no 'quando', e o 'quando' é respondido aos 13 s.",
+        "0-2,9 s: 'Your safe hundred loses half.' não diz por quê nem em quanto tempo. A causa (inflação) só chega aos 3 s, e quem vê mudo pode achar que a nota foi apenas rasgada.",
+        "3,3 s (q01): a nota já aparece partida ao meio na fala 'At three percent inflation'. A cena previa só um pedaço perdido; a imagem repete o gancho e contradiz a ideia de perda aos poucos. O gráfico de preços fica quase todo tapado pela meia nota.",
+        "6,6 s (q02): plano confuso. O bolo e a nota estão cortados na borda esquerda, a maçã cobre o corpo do Barão e a alça do carrinho, e o carrinho sai do quadro à direita. A ideia de 'a nota compra menos' não se lê de relance.",
+        "13,3 s (q04): os 'Z' do cochilo batem na legenda 'Roughly twenty' e um deles fica escondido atrás do texto.",
+        "9d 16,6 s (q05): a fumaça verde cobre quase a tela toda e sobra só a legenda 'pace,'. É um quadro sem objeto no meio do vídeo, logo antes da virada.",
+        "19,9 s (q06): a etiqueta '$200' do carrinho tem contorno grosso e quase não se lê; repete o número da placa grande sem somar nada.",
+        "9d: vários planos passam de 2 s: 5,7 s (2,4 s), 10,2 s (2,8 s), 12,9 s (2,3 s), 18,0 s (2,3 s), 21,3 s (2,7 s), 30,1 s (2,3 s).",
+        "24-28,4 s (q08): 'Flip it: money growing six percent a year doubles in twelve' abre uma segunda ideia depois da virada, e logo o vídeo volta ao colchão. Quebra a linha única da nota que encolhe.",
+        "28,4-34,5 s (q09, q10): trecho de queda. 'still says one hundred' e 'It feels safe' repetem o que o gancho já disse, com a mesma nota de 100 inteira em planos seguidos, sem informação nova."
+      ]
+    },
+    {
+      "volta": 5,
+      "reprovado": "nota do juiz 7.9/10. Problemas: 9b 0 s (q00): o título quebra mal, 'RULE OF' em cima e '72: $100→$49' embaixo. O nome da regra fica partido, '72: $100' parece uma conta só, e a linha amarela passa sobre as barras de ouro amarelas, o que tira contraste da seta e do $49.; 0 s (q00): o quadro 0 já entr"
+    },
+    {
+      "volta": 6,
+      "nota_juiz": 7.2,
+      "problemas": [
+        "9b 0 s (q00): a nota rasgada, a placa 72 e o texto já estão legíveis, mas 'RULE OF 72: $100 HALVED' ainda soa como título de aula. Falta o 'you/your' e o número concreto do prejuízo ($49). É o mesmo defeito apontado no vídeo anterior. Quem vê mudo entende 'nota rasgada', não 'seu dinheiro guardado compra metade'.",
+        "9c 0-3,9 s (q00, q01): a frase do gancho só se completa depois dos 3 s ('dollars.' ainda está na tela aos 3,4 s), acima do teto de cerca de 2,5 s. A primeira palavra falada é 'Inflation', termo abstrato; o 'your' só chega no segundo plano.",
+        "3,4 s (q01): a meia nota e a mão cobrem o rosto do Barão, e o '10' rasgado fica escuro e quase ilegível. O plano perde a expressão e o objeto ao mesmo tempo.",
+        "7b 4-8 s: logo depois do gancho o vídeo troca o cofre pelo armazém de 1900 e depois pela máquina do tempo. São três cenários em cerca de 6,5 s, e 1900 não tem relação com a fala 'At three percent'.",
+        "9e 6,8 s (q02): a fala diz 'the first year', mas o calendário não mostra nenhum ano riscado nem número, e a nota some do quadro. A perda pequena (cerca de $3) não aparece no plano.",
+        "9e 10,2 s (q03): em 'Then the cake' o carrinho aparece como um bloco azul opaco, vazio e cortado na borda, sem bolo visível nesse quadro. O carrinho também é diferente do carrinho de grade usado aos 20 s e aos 23,8 s.",
+        "17,0 s (q05): a resposta central é cortada pela troca de cena. A placa '~24 years' desliza para fora sem o '~' enquanto a fala ainda diz 'roughly'. O número mais importante do vídeo fica cerca de 1 s na tela.",
+        "9e 23,8 s (q07): no momento de 'forty nine', a virada do vídeo, não há '$49' em destaque. Só aparecem a legenda pequena e a placa 'SALE' em cima, que sugere desconto, o contrário de preço subindo.",
+        "26,4-32 s (q08, q09): depois da virada entra uma segunda ideia (6% ao ano, dobra em 12 anos) que o gancho não prometeu. São cerca de 5,6 s de aula no trecho final, e o plano dos 12 anos (q09) mostra só calendário e ampulheta, sem a nota dobrando.",
+        "7e: o ângulo é a explicação padrão da regra de 72 (72 dividido por 3 dá 24). O detalhe menos contado, que a mesma regra mede perda e não só ganho, passa sem ser dito como surpresa."
+      ]
+    },
+    {
+      "volta": 6,
+      "reprovado": "nota do juiz 7.2/10. Problemas: 9b 0 s (q00): a nota rasgada, a placa 72 e o texto já estão legíveis, mas 'RULE OF 72: $100 HALVED' ainda soa como título de aula. Falta o 'you/your' e o número concreto do prejuízo ($49). É o mesmo defeito apontado no vídeo anterior. Quem vê mudo entende 'nota rasgad"
     }
   ],
   "avisos_leves": [],
@@ -46,49 +101,54 @@
   "cenas": [
     {
       "tipo": "gancho",
-      "fala": "When does your grocery bill double?",
-      "texto": "Rule of 72: groceries ×2"
-    },
-    {
-      "tipo": "numero",
-      "fala": "Prices rising three percent a year sounds tiny, but each rise stacks.",
-      "texto": "More every year"
-    },
-    {
-      "tipo": "passos",
-      "fala": "Rule of 72: seventy two divided by three is twenty four years.",
-      "texto": "One quick division"
+      "fala": "Your safe hundred loses half.",
+      "texto": "RULE OF 72: $100→$49"
     },
     {
       "tipo": "grafico",
-      "fala": "So a hundred dollar cart becomes about two hundred and three dollars.",
-      "texto": "Same cart, new price"
+      "fala": "At three percent inflation, your mattress cash buys less every year.",
+      "texto": "What your $100 still buys"
     },
     {
-      "tipo": "revelacao",
-      "fala": "Cash under a mattress buys about half the cart by then.",
-      "texto": "Same cash, half a cart"
+      "tipo": "passos",
+      "fala": "When is half gone? Take seventy two. Divide by inflation: three.",
+      "texto": "The 3-second math"
+    },
+    {
+      "tipo": "numero",
+      "fala": "Roughly twenty four years.",
+      "texto": "Until half is gone"
     },
     {
       "tipo": "corrida",
-      "fala": "Savings earning eight percent would double in about nine years. At four, about eighteen.",
-      "texto": "Years to double"
+      "fala": "By then, at that pace, a hundred dollar cart costs about two hundred.",
+      "texto": "Same cart, double the price"
     },
     {
-      "tipo": "lista",
-      "fala": "It's an estimate, closest near eight percent. Real prices don't climb this evenly.",
-      "texto": "The fine print"
+      "tipo": "revelacao",
+      "fala": "Your hundred buys just forty nine dollars' worth.",
+      "texto": "$49 of today's groceries"
+    },
+    {
+      "tipo": "numero",
+      "fala": "Flip it: money growing six percent a year doubles in twelve.",
+      "texto": "72 ÷ 6% growth = doubled"
+    },
+    {
+      "tipo": "comparacao",
+      "fala": "Meanwhile, the bill in your mattress still says one hundred.",
+      "texto": "Same bill, half the cart"
     },
     {
       "tipo": "final",
-      "fala": "So for any bill, divide seventy two by the yearly rate whenever you wonder...",
-      "texto": "72 ÷ yearly rate"
+      "fala": "It feels safe, but at three percent, every twenty four years...",
+      "texto": "Safe? It still says $100"
     }
   ],
   "fontes": [
-    "https://en.wikipedia.org/wiki/Rule_of_72",
     "https://www.bankrate.com/investing/what-is-the-rule-of-72/",
+    "https://www.kiplinger.com/investing/what-is-the-rule-of-72",
     "https://www.nbcchicago.com/news/business/money-report/do-you-want-to-know-how-inflation-impacts-your-savings-the-rule-of-72-may-help/2854655/",
-    "https://www.bls.gov/news.release/archives/cpi_07142026.htm"
+    "https://www.rstreet.org/2019/03/25/over-a-century-which-years-were-inflation-control-champions-and-which-booby-prize-winners/"
   ]
 }

@@ -574,6 +574,51 @@
       "titulo": "Baarle: the border runs through a front door",
       "voltas": 3
     },
+    "2026-12-04": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 3.2,
+        "valores": {
+          "batida_s": 3.2,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "mapa",
+        "personagem",
+        "passos",
+        "numero",
+        "revelacao",
+        "lista",
+        "final"
+      ],
+      "duracao": 36.865,
+      "estrutura": "E se: muda uma coisa no mapa (um rio, uma montanha, um país) e mostra o efeito",
+      "juiz_problemas": [
+        "0 s (q00): o gancho está forte (porta grande, título legível, ação em curso), mas Pina e a porta cobrem quase toda a bandeira belga; só aparecem o preto e um fio de amarelo. Quem vê mudo reconhece a Holanda, mas não a Bélgica, e perde metade da troca de país.",
+        "0 s (q00): o título diz 'NEW DOOR, NEW COUNTRY', enquanto a fala diz 'move your door'. 'New door' sugere trocar por uma porta nova; a palavra da surpresa, mover, não está escrita (9b, leve).",
+        "0 s e 26,8 s (q00, q08): a faixa de cruzes no chão é pequena e parece trilho de trem; na fachada (q01, q07, q08, q10) a linha cinza parece um cano. Nada na tela diz que aquilo é a fronteira."
+      ],
+      "mecanismo_gancho": "consequencia",
+      "nota": 8.5,
+      "nota_juiz": 8.0,
+      "palavra_chave": "Baarle",
+      "pauta": "Baarle: the town where your front door decides your country",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Baarle: the house that switched countries by moving a door",
+      "voltas": 6
+    },
     "2026-12-23": {
       "animacao": {
         "botao": "batida_s",
@@ -750,6 +795,51 @@
       "status_producao": "pronto",
       "titulo": "Spotlight effect: they guessed 46%, reality was 23%",
       "voltas": 3
+    },
+    "2026-12-04": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 3.4,
+        "valores": {
+          "batida_s": 3.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "personagem",
+        "comparacao",
+        "revelacao",
+        "corrida",
+        "numero",
+        "passos",
+        "final"
+      ],
+      "duracao": 38.24,
+      "estrutura": "Teste agora: um pequeno truque que o espectador faz e o efeito na hora",
+      "juiz_problemas": [
+        "Repetição do canal: o título recente 'Spotlight Effect: 77% Missed the Embarrassing Shirt' já usou o mesmo efeito, o mesmo estudo e a mesma camisa do Barry Manilow. O dado novo (a camisa de que a pessoa gosta, menos de 10%) só começa aos 18,7 s; de 11,9 a 18,7 s quem segue o canal revê o vídeo anterior.",
+        "30,9 a 34,9 s: 'cut it in half. Twice.' não bate com o que o vídeo acabou de mostrar. Na camisa do Manilow, quase metade para um quarto é cortar uma vez só; cortar duas vezes só se aproxima da segunda camisa. A regra soa como conclusão do estudo, mas é uma dica do roteiro.",
+        "9e 10,4 s (q03): a fala diz 'spotlight' e o objeto é um abajur roxo apagado, sem facho, que flutua ao lado do Nox e tapa o estranho. Não se lê como holofote nem como 'aceso na cabeça dele', justo no plano que dá nome ao efeito."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 7.6,
+      "palavra_chave": "shirt",
+      "pauta": "The spotlight effect: the embarrassing T-shirt experiment",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Spotlight Effect: Even a Cool Shirt Gets Ignored",
+      "voltas": 6
     },
     "2026-12-23": {
       "animacao": {
@@ -983,6 +1073,51 @@
       "titulo": "Rule of 72: at 3%, a $100 cart hits $203 in 24 years",
       "voltas": 3
     },
+    "2026-12-04": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.8,
+        "valores": {
+          "batida_s": 2.8,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "grafico",
+        "passos",
+        "numero",
+        "corrida",
+        "revelacao",
+        "numero",
+        "comparacao",
+        "final"
+      ],
+      "duracao": 36.54,
+      "estrutura": "Mito de dinheiro: o que todo mundo acha x o que os números mostram",
+      "juiz_problemas": [
+        "9b 0 s (q00): o título quebra mal, 'RULE OF' em cima e '72: $100→$49' embaixo. O nome da regra fica partido, '72: $100' parece uma conta só, e a linha amarela passa sobre as barras de ouro amarelas, o que tira contraste da seta e do $49.",
+        "0 s (q00): o quadro 0 já entrega o $49, que é a virada dos 21 s. A curiosidade fica só no 'quando', e o 'quando' é respondido aos 13 s.",
+        "0-2,9 s: 'Your safe hundred loses half.' não diz por quê nem em quanto tempo. A causa (inflação) só chega aos 3 s, e quem vê mudo pode achar que a nota foi apenas rasgada."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 10.0,
+      "nota_juiz": 7.9,
+      "palavra_chave": "Rule of 72",
+      "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Rule of 72: When Your Safe $100 Buys Only $49",
+      "voltas": 6
+    },
     "2026-12-23": {
       "animacao": {
         "botao": "batida_s",
@@ -1162,6 +1297,53 @@
       "status_producao": "pronto",
       "titulo": "A Trillion Seconds, Shrunk to Credit Cards",
       "voltas": 3
+    },
+    "2026-12-04": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.6,
+        "valores": {
+          "batida_s": 2.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "numero",
+        "numero",
+        "revelacao",
+        "corrida",
+        "personagem",
+        "lista",
+        "passos",
+        "comparacao",
+        "final"
+      ],
+      "duracao": 39.4,
+      "estrutura": "Mito de escala: o tamanho que todo mundo imagina x o tamanho real, com a prova em números",
+      "juiz_problemas": [
+        "9b 0 s (q00): o mamute grande e o relógio deixam o assunto claro no mudo, mas o texto '1 TRILLION SECONDS? MAMMOTHS' é um quebra-cabeça. Falta o 'ago' ou uma relação de tempo, e a contradição não se lê sozinha.",
+        "0 s (q00): a legenda 'Mammoths roamed a' passa por cima do rosto do mamute, logo abaixo do olho, e disputa a leitura com o título do topo.",
+        "9e 32,2 s (q09): a régua amarela atravessa a tela na frente do host, cobre a boca e o peito dele, e a legenda cai em cima dela. O '1' está cortado na borda e só uma pegada aparece. O plano deveria mostrar um passo de 1 metro e mostra um erro de camada."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 10.0,
+      "nota_juiz": 7.9,
+      "palavra_chave": "trillion seconds",
+      "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "A Trillion Seconds Ago, Mammoths Were Your Neighbors",
+      "voltas": 6
     },
     "2026-12-23": {
       "animacao": {
