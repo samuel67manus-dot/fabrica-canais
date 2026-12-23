@@ -64,13 +64,13 @@
     }
   },
   "fabrica": {
-    "feitos": 6,
+    "feitos": 5,
     "problemas_recentes": [
+      "0 s (q00): o quadro 0 tem texto legível, mas só um emoji de chama. Não há palito, mão, caixinha nem parede. 'Aqui' não aponta para nada, e a chama acesa contradiz 'não acende'. Quem vê mudo não entende o teste.",
+      "0-2,6 s: a fala do gancho é só metade da frase ('Se você riscar fósforo na parede,'). O resultado 'nada acontece' só chega depois do corte, e o fato mais forte (o palito não tem fósforo) só é dito por volta dos 17 s.",
+      "3,2 s (q01): 'Falta uma parte no palito' aparece com a mesma chama no topo. O palito não é mostrado, e a revelação fica só em texto.",
       "9a 0 s (q00): o objeto é uma calça jeans pequena no topo, não um zíper. Não se vê dente, cursor nem nada abrindo; só o texto diz do que é o vídeo. Repete o erro de objeto já apontado no último vídeo.",
-      "9b 0 s (q00): texto e fala dizem 'abria sozinho', mas o visual não mostra isso: a calça está inteira e fechada. A camada visual do gancho falha.",
-      "9e o vídeo inteiro: nenhum dos 12 quadros mostra um zíper, um dente ou um cursor. O mecanismo é contado só em cartões de texto, num canal que promete mostrar as coisas por dentro.",
-      "9a 0 s (q00): o objeto do quadro 0 é uma caixa de papelão pequena no topo, não um rolo ou pedaço de fita. A fita é só uma tira bege na caixa. Quem vê mudo pensa em encomenda ou mudança.",
-      "9b 0-2,6 s (q00): texto e fala dizem coisas diferentes. A tela diz 'Fita adesiva gruda sem secar' e a voz diz 'Se você só encosta, a fita solta'. A surpresa mais forte, 'quase líquida', não está no quadro 0 e só aparece escrita perto dos 6 s."
+      "9b 0 s (q00): texto e fala dizem 'abria sozinho', mas o visual não mostra isso: a calça está inteira e fechada. A camada visual do gancho falha."
     ]
   },
   "tendencias": [
@@ -86,7 +86,7 @@
     "youtube: o que menos funcionou: \"O zíper abria sozinho até perder os ganchos\" (0); \"Por que a bolha de sabão é redonda?\" (0).",
     "youtube: os mais vistos seguram 29.9% do vídeo; os menos vistos, 30.5%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 11 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto é uma calça jeans pequena no topo, não um zíper. Não se vê dente, cursor nem nada abrindo; só o texto diz do que é o vídeo. Repete o erro de objeto já apontado no último vídeo.; 9b 0 s (q00): texto e fala dizem 'abria sozinho', mas o visual não mostra isso: a calça está inteira e fechada. A camada visual do gancho falha.; 9e o vídeo inteiro: nenhum dos 12 quadros mostra um zíper, um dente ou um cursor. O mecanismo é contado só em cartões de texto, num canal que promete mostrar as coisas por dentro.",
+    "evite o que o juiz apontou nos últimos vídeos: 0 s (q00): o quadro 0 tem texto legível, mas só um emoji de chama. Não há palito, mão, caixinha nem parede. 'Aqui' não aponta para nada, e a chama acesa contradiz 'não acende'. Quem vê mudo não entende o teste.; 0-2,6 s: a fala do gancho é só metade da frase ('Se você riscar fósforo na parede,'). O resultado 'nada acontece' só chega depois do corte, e o fato mais forte (o palito não tem fósforo) só é dito por volta dos 17 s.; 3,2 s (q01): 'Falta uma parte no palito' aparece com a mesma chama no topo. O palito não é mostrado, e a revelação fica só em texto.",
     "tendência (2026-12-19): Duração: mire em 20–35 s. Quase metade dos Shorts virais fica entre 20 e 40 s, e abaixo de 30 s o replay faz a retenção passar de 100%. Corte qualquer segundo final fraco, porque um único segundo mort",
     "tendência (2026-12-19): Gancho no primeiro segundo: abra mostrando o resultado (o objeto já aberto por dentro), não a preparação. Use texto na tela de 3 a 7 palavras e uma fala de 5 a 10 palavras com a promessa. Entregue a p",
     "tendência (2026-12-19): Formatos de gancho de curiosidade que funcionam: fato surpreendente ('Você sabia que...'), revelação ('Descobri hoje que...'), 'X vs. Y' para testar uma crença comum ('Qual dura mais: ...?') e uma per"
@@ -94,6 +94,6 @@
   "avisos": [
     "\"Refrigerante sacudido espuma, mas a pressão não sobe\" ganhou 71 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798066174,
+  "em": 1798058517,
   "data": "2026-12-23"
 }

@@ -935,6 +935,51 @@
       "status": "pronto",
       "titulo": "Greenland's Fake Size Is Only Map Lie #2",
       "voltas": 6
+    },
+    "2026-12-24": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 3.2,
+        "valores": {
+          "batida_s": 3.2,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "comparacao",
+        "mapa",
+        "numero",
+        "revelacao",
+        "personagem",
+        "mapa",
+        "revelacao",
+        "numero",
+        "final"
+      ],
+      "duracao": 42.02,
+      "estrutura": "E se: muda uma coisa no mapa (um rio, uma montanha, um país) e mostra o efeito",
+      "juiz_problemas": [
+        "9b 0 s (q00): o quadro é forte (11 relógios na bandeira russa, título 'TIME ZONES: 11 VS 1' legível), mas nada escrito diz que o '1' é a China. O relógio vermelho com uma única estrela amarela lembra mais a bandeira do Vietnã. Quem vê mudo entende a Rússia e não entende o outro lado.",
+        "0 s e 41,5 s (q00, q11): os 11 relógios da bandeira marcam todos a mesma hora. Num vídeo sobre fusos, isso contradiz a ideia de 11 horas diferentes.",
+        "9c 0-4,9 s: a fala do gancho abre com um fato conhecido ('Russia has eleven time zones') que só fecha por volta de 3,2 s. O contraste com a China termina em 4,9 s e a pergunta do título ('just one?') só vem em 5,9-7,5 s."
+      ],
+      "mecanismo_gancho": "numero",
+      "nota": 10.0,
+      "nota_juiz": 7.8,
+      "palavra_chave": "time zones",
+      "pauta": "Russia has 11 time zones, but China uses just one",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Russia Has 11 Time Zones. What If It Had 1?",
+      "voltas": 6
     }
   },
   "mind-bugs": {
@@ -1289,6 +1334,50 @@
       "skills_faltando": [],
       "status": "pronto",
       "titulo": "Unfinished Tasks Nag You at 3 AM. A Plan Can Hush Them",
+      "voltas": 6
+    },
+    "2026-12-24": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 3.4,
+        "valores": {
+          "batida_s": 3.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "personagem",
+        "revelacao",
+        "personagem",
+        "corrida",
+        "passos",
+        "numero",
+        "final"
+      ],
+      "duracao": 40.315,
+      "estrutura": "Teste agora: um pequeno truque que o espectador faz e o efeito na hora",
+      "juiz_problemas": [
+        "9b, 0 s (q00): a porta na nuvem está grande e 'FAKE DOOR, REAL FORGETTING' se lê bem, mas a fala diz só 'can fool you'. A palavra da surpresa (esquecer) está no texto e não na voz.",
+        "0 s (q00): a legenda 'Imaginary' passa sobre a manga e a mão que apontam para a porta. Suja o ponto de ação do quadro que o feed mostra.",
+        "4,5-13,6 s: o teste é fácil demais. São só 3 itens, e a pergunta vem cerca de 6 s depois da chave azul. Quase todo mundo acerta, então o espectador não sente o efeito 'na hora', como pede a estrutura de hoje. A fala admite isso com 'Got it? Show-off'."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 6.5,
+      "nota_juiz": 7.6,
+      "palavra_chave": "doorway effect",
+      "pauta": "The doorway effect: why you forget things when you walk into a room",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "The Doorway Effect May Not Need a Real Door",
       "voltas": 6
     }
   },
@@ -1718,6 +1807,50 @@
       "status": "pronto",
       "titulo": "A 1950 Dollar Bought 20 Cokes. Now It Buys 1 Can",
       "voltas": 6
+    },
+    "2026-12-24": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.8,
+        "valores": {
+          "batida_s": 2.8,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "comparacao",
+        "grafico",
+        "revelacao",
+        "corrida",
+        "numero",
+        "passos",
+        "final"
+      ],
+      "duracao": 38.665,
+      "estrutura": "Mito de dinheiro: o que todo mundo acha x o que os números mostram",
+      "juiz_problemas": [
+        "9c 0-3,1 s: a fala do gancho, 'If you skip coffee, two million?', é telegráfica. Falta o verbo que liga as partes, e quem só ouve não entende se você ganha, economiza ou perde os dois milhões. O '$5' só está no texto e no copo, não na fala. O resultado termina depois dos 2,5 s.",
+        "0 s (q00): o copo de $5 e o texto 'YOUR $5 COFFEE = $2M?' funcionam no mudo, mas o chute não se lê. A perna está escondida atrás do copo, e o Barão parece só estar de pé, de boca aberta. O '$5' do copo está em cinza meio sombreado, mais fraco que o título.",
+        "9e 10,5 s (q03): a voz diz 'saved about' e a tela mostra '$39,700', um total errado no meio da contagem. O roteiro prometia o valor já pronto. Quem pausa ou vê mudo lê um número que não é o da fala ($55,000)."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 7.8,
+      "palavra_chave": "$5 coffee",
+      "pauta": "The $5 daily coffee over 30 years, with and without compound growth (education only)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Your $5 Coffee Habit Isn't Worth $2 Million",
+      "voltas": 6
     }
   },
   "scale-shock": {
@@ -2080,6 +2213,49 @@
       "skills_faltando": [],
       "status": "pronto",
       "titulo": "Shrink Earth to a Marble and You Can Outwalk Light",
+      "voltas": 6
+    },
+    "2026-12-24": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.6,
+        "valores": {
+          "batida_s": 2.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "personagem",
+        "corrida",
+        "revelacao",
+        "comparacao",
+        "numero",
+        "final"
+      ],
+      "duracao": 35.285,
+      "estrutura": "Mito de escala: o tamanho que todo mundo imagina x o tamanho real, com a prova em números",
+      "juiz_problemas": [
+        "7e 0 s (q00): o gancho 'SUNLIGHT IS 8 MINUTES OLD' é o fato mais repetido do nicho. O detalhe novo (Sol a 1 polegada do nariz, estrela a mais de 4 milhas) só aparece aos 20 s.",
+        "9a 0 s (q00): o Sol é o objeto certo, mas aparece pequeno (cerca de 1/4 da largura) e com metade em sombra marrom. O roteiro pede 'Sol enorme', e no q11 ele tem o dobro do tamanho. O primeiro quadro é mais fraco que o último.",
+        "9b 0-2,6 s: o texto do topo diz '8 minutes old', mas a fala só diz 'it's old'. O número falado chega em 3,3-4,6 s, então a surpresa da fala fica vaga para quem ouve."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 7.8,
+      "palavra_chave": "sunlight",
+      "pauta": "How long light takes from the Sun: 8 minutes, from the nearest star: 4 years",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Sunlight Takes 8 Minutes. The Next Star Takes 4 Years",
       "voltas": 6
     }
   },
