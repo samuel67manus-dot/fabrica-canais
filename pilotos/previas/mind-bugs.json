@@ -1,116 +1,99 @@
 {
-  "titulo": "Spotlight Effect: Nobody Noticed Your Coolest Shirt",
-  "pauta": "The spotlight effect: the embarrassing T-shirt experiment",
-  "duracao": 32.64,
+  "titulo": "Choice Overload: 1 Jam Study vs. 50 Experiments",
+  "pauta": "Choice overload: the jam study with 24 vs 6 flavours (and why it's debated)",
+  "duracao": 31.535,
   "nota_retencao": 10.0,
   "motivos": [],
-  "nota_juiz": 7.7,
+  "nota_juiz": 7.8,
   "voltas": [
     {
       "volta": 1,
-      "reprovado": "gancho longo demais: 8 palavras de fala; use até 5\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Spotlight effect: they guessed 50%, only 23% noticed\n1. [gancho] (8 palavras) fala: Everyone saw you trip? Spotlight effect: they didn't. | tela: Who "
+      "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: The Choice Overload Jam Study Has a 50-Experiment Problem\n1. [gancho] (5 palavras) fala: Too many cho"
     },
     {
       "volta": 2,
-      "nota_juiz": 7.0,
+      "nota_juiz": 7.2,
       "problemas": [
-        "Item 5, repetição do canal: 'Spotlight Effect: 77% Missed the Embarrassing Shirt' já usou o mesmo efeito e o mesmo estudo. A camisa legal (48% contra 8%) é um ângulo melhor, mas só entra aos 19,4 s. De 7,9 a 19,4 s o vídeo reconta a camisa do Barry Manilow, que o público do canal já viu.",
-        "9b 0 s (q00): o texto 'SPOTLIGHT EFFECT: 8% NOTICED' não diz o que foi notado nem mostra a contradição. Falta o palpite de 48%, que cria a surpresa. Também entrega o 8% antes da hora, e a revelação aos 23,6 s perde força.",
-        "0 s (q00): a camisa gigante cobre o rosto do colega que dorme. A piada da plateia dormindo não se lê, e quem vê mudo enxerga só um corpo azul sem cabeça.",
-        "2,0 a 3,6 s (q01): 1,58 s só para 'your shirt.', com a legenda ainda parada aos 3,5 s. A colega aparece de olhos abertos virados para o lado, e o celular mal se reconhece. O 'ninguém notou' fica fraco.",
-        "Ritmo: a virada (8%) chega aos 23,6 s (61% do vídeo) e o nome do efeito só é falado aos 25,7 s. Passa no limite de 70%, mas fica longe da meta do canal de entregar os dois antes dos 15 s. Os 38 s estão dentro do alvo, mas perto do teto.",
-        "9e 17,4 s (q05): a fala compara 'half as much as wearers guessed' e a tela mostra só o Nox em close sobre fundo rosa, sem barra, número ou camisa. O plano não mostra a comparação.",
-        "9e 27,9 s (q08): a fala diz 'your shirt fills your head', mas neste quadro a camisa é média, flutua no alto e deixa a maior parte do cérebro vazia. O Nox está longe dela e não a empurra.",
-        "30,5 a 34,2 s (q09): 'Small groups, so don't marry the exact numbers' ocupa quase 4 s depois da virada. Aos 31,4 s o quadro é um painel quase vazio com barrinhas mínimas. A piada do casamento não se lê e o assunto (a camisa) some da tela.",
-        "37,9 s (q11): os 'Z' do sono ficam por cima da camisa e colados na legenda 'remember:', e a camisa cobre de novo o rosto do colega. O texto embola no quadro que faz o loop."
+        "7e/9b 0 a 3 s (q00): o gancho afirma o mito já conhecido ('Too many choices freeze you.') sem sinal de que ele será contestado. A contradição só existe no '?' do título na tela; a fala afirma e o texto pergunta. A surpresa (50 experimentos, efeito quase zero) não está dita nem escrita no 1º segundo.",
+        "Ritmo, 24,9 s: 'Nearly zero' chega a 61% do vídeo. Cumpre o limite de 70%, mas fica longe da tendência do canal, que pede a virada antes dos 15 s. Até lá são cerca de 17 s contando o estudo da geleia, a parte mais repetida do nicho.",
+        "Ritmo, 28,8 a 35,4 s (q08, q09): depois da virada entra uma segunda reviravolta (revisão de 2015) com duas condições abstratas. São três estudos em 41 s, e a ideia única se dilui no trecho final.",
+        "Duração: 41 s está dentro do alvo (30 a 42 s), mas encostado no teto e acima da faixa de 16 a 30 s que os dados do canal recomendam.",
+        "9e 26,0 s (q07): a fala e o número dizem 'Nearly zero', mas a lousa atrás mostra uma linha subindo com força. O gráfico contradiz a virada no momento mais importante.",
+        "9e 18,6 s (q05): Nox já está acordado, de olhos arregalados e pulando, e os 'Z' de sono continuam na tela. O ano aparece duas vezes (número gigante e legenda 'in 2010,').",
+        "37,2 s (q10): Nox está quase todo cortado na borda esquerda, um figurante aparece escondido atrás da estante, há um painel azul cortado no canto superior direito e uma faixa escura vertical na borda direita. A estante, que deveria parecer ainda maior, está do tamanho de sempre. É o plano mais fraco, logo antes do loop.",
+        "7,4 s (q02): os dois clientes estão cortados ao meio nas bordas no início do plano, e a legenda passa por cima dos potes.",
+        "11,2 s (q03): no início do plano, os 30% aparecem só na legenda pequena, com o meio da tela vazio. O contraste 3% x 30% é o dado mais forte da primeira metade e pede número grande (o quadro é do começo do plano; pode entrar depois).",
+        "0 s (q00): a legenda 'Too many choices' cobre o pote que Nox segura, e o segundo pote está fora do quadro à esquerda. A estante de geleias, porém, é grande e reconhecível."
       ]
     },
     {
       "volta": 2,
-      "reprovado": "nota do juiz 7.0/10. Problemas: Item 5, repetição do canal: 'Spotlight Effect: 77% Missed the Embarrassing Shirt' já usou o mesmo efeito e o mesmo estudo. A camisa legal (48% contra 8%) é um ângulo melhor, mas só entra aos 19,4 s. De 7,9 a 19,4 s o vídeo reconta a camisa do Barry Manilow, que o públ"
+      "reprovado": "nota do juiz 7.2/10. Problemas: 7e/9b 0 a 3 s (q00): o gancho afirma o mito já conhecido ('Too many choices freeze you.') sem sinal de que ele será contestado. A contradição só existe no '?' do título na tela; a fala afirma e o texto pergunta. A surpresa (50 experimentos, efeito quase zero) não está"
     },
     {
       "volta": 3,
-      "nota_juiz": 7.3,
-      "problemas": [
-        "9b 0 s (q00): o texto 'SPOTLIGHT EFFECT: UNSEEN TEE' é críptico. A camisa está enorme na tela e o texto diz 'unseen'; a surpresa real (acharam 48%, foram 8%) não aparece no 1º segundo.",
-        "9c 0 a 3,58 s (q00, q01): a frase do gancho 'Almost nobody noticed your shirt.' é curta, mas se arrasta por cerca de 3,5 s e é partida por um corte. O objeto 'your shirt' só chega aos 2 s, acima do limite de 2,5 s para a frase inteira.",
-        "7a 0 s (q00): a camisa flutua no fundo e Nox está de paletó rosa. Quem vê mudo não entende que é a roupa que ele está usando. O mesmo se repete em q01, q03, q09 e q11: ninguém aparece vestindo a camisa nos quadros vistos.",
-        "9e 8,7 s (q03, q07): a fala diz 'like Bob Marley', mas o rosto da camisa tem óculos escuros e uma massa escura lisa que parece capuz, sem dreads. Só as listras verde, amarela e vermelha sugerem Marley, e a piada de reconhecer o rosto perde força.",
-        "7b 0 a 6 s: o cenário troca de palco para rua e para quarto antes do experimento começar, e em q02 (5,8 s) a camisa some, justamente na fala 'glued to it'. Sobram só Nox e dois olhos.",
-        "11,6 s (q04): em 'Their guess:' há só Nox pensando num fundo rosa quase vazio, sem camisa e sem nada que lembre um cérebro. É o quadro mais fraco, logo antes do número.",
-        "Ritmo 23,7 a 27,6 s: a ressalva 'Small study, so the exact numbers may wobble' leva quase 4 s e três planos depois da virada. É honesta e pedida pelo canal, mas é o ponto mais provável de saída.",
-        "Tendência do canal: o efeito só é dito em voz aos 17,2 s e o 8% só aos 16,2 s, depois dos 15 s recomendados. Os 32 s estão no alvo do canal, mas acima da faixa de 16 a 30 s.",
-        "28,9 s (q10): na fala 'your best shirt gets zero compliments' a camisa não aparece; ficam Nox pequeno, a colega e muito prédio vazio. O plano não mostra o assunto da frase.",
-        "Ângulo: a versão da camisa legal (48% contra 8%) é menos contada que a constrangedora, mas continua sendo o mesmo efeito, o mesmo artigo e o mesmo objeto do vídeo recente '77% Missed the Embarrassing Shirt'. O roteiro não assume essa diferença."
-      ]
-    },
-    {
-      "volta": 3,
-      "reprovado": "nota do juiz 7.3/10. Problemas: 9b 0 s (q00): o texto 'SPOTLIGHT EFFECT: UNSEEN TEE' é críptico. A camisa está enorme na tela e o texto diz 'unseen'; a surpresa real (acharam 48%, foram 8%) não aparece no 1º segundo.; 9c 0 a 3,58 s (q00, q01): a frase do gancho 'Almost nobody noticed your shirt.' é "
+      "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Choice Overload: 24 Jams vs. 50 Experiments\n1. [gancho] (5 palavras) fala: Choice overload? Fifty exp"
     },
     {
       "volta": 4,
-      "nota_juiz": 7.0,
+      "nota_juiz": 7.4,
       "problemas": [
-        "9e 22,1-24 s (q08): a fala diz 'it fills theirs' e o quadro mostra os colegas com bolo e celular, sem camisa. A imagem mostra a realidade, mas a fala ainda está na suposição. Nenhuma frase diz que a cabeça deles está em outra coisa, então a explicação fica pela metade e a legenda parece contradizer a imagem.",
-        "5 (repetição): o canal já tem 'Spotlight Effect: 77% Missed the Embarrassing Shirt'. Este usa o mesmo efeito, também com camisa e porcentagem. O teste da camisa escolhida (48% contra 8%) é outro e é mais novo, mas o vídeo nunca diz que o resultado vale também para a camisa de que você se orgulha, ao contrário da camisa constrangedora. Para quem segue o canal, parece o mesmo vídeo.",
-        "0 s (q00): o texto 'SPOTLIGHT EFFECT: 8% NOTICED' entrega o número da virada antes do experimento. Quando o 8% aparece em 15,9 s (q06), já não surpreende.",
-        "0 s (q00) contra 17,3 s (q06): o gancho diz '8% noticed', mas o próprio vídeo mostra que os 8% são 'who could name the face'. Reconhecer o rosto não é o mesmo que notar a camisa. É imprecisão de gancho, não erro grave.",
-        "0 s (q00): a camisa flutua atrás do Nox, que está de blazer rosa com camisa lisa. Quem vê mudo entende 'camisa num palco', não 'a sua camisa, que você está usando'. O título ainda encosta na gola da estampa.",
-        "24-27,5 s (q09): a ressalva 'Small study, so take the numbers loosely' dura 3,5 s num plano só, logo depois da explicação. É o trecho mais lento do vídeo e cai onde o público já recebeu a resposta. O número 15, a legenda e o quadro-negro disputam a atenção.",
-        "3,6-6,9 s (q02): 'Even the cool one you picked on purpose' gasta mais de 3 s reforçando o gancho sem informação nova. O estudo só começa em 6,9 s.",
-        "17,5 s: o nome do efeito só é dito depois dos 15 s; antes disso aparece só no texto do quadro 0.",
-        "14,4 s (q05): a camisa flutuante cobre o topo da cabeça da colega, e ela olha para a frente. A piada de que ninguém repara fica fraca.",
-        "8,6 s (q03): a fala é 'a cool shirt', mas a camisa aparece pequena no fundo de um quarto escuro e vazio, com Nox parado. É o plano mais fraco da sequência do experimento."
+        "7c / 9b 0 s (q00): 'Choice overload?' e o título 'CHOICE OVERLOAD: A MYTH?' são jargão. Quem não conhece o termo não sabe que se trata de travar diante de muitas opções, e o 'you' só chega aos 3,8 s.",
+        "9a 0 s (q00): a estante de 24 potes está grande e legível, mas os rótulos são quadrados cinza, sem fruta. No mudo pode passar por conserva ou tinta; o pote com morango só aparece depois (q02).",
+        "9b 1,4 a 3,8 s (q01): 'Fifty experiments shrugged' é engraçado, mas críptico. A pessoa ainda não sabe o que os experimentos testaram.",
+        "7b 1,4 a 3,8 s (q01): a geleia some da tela logo no 2º plano. Ficam três pessoas dando de ombros no auditório, e o assunto se perde dentro dos 6 s iniciais.",
+        "7d 1,4 s e 22,3 s: o gancho já entrega que os 50 experimentos não acharam quase nada, então 'Nearly zero' confirma em vez de surpreender. A virada completa cai em 61% do vídeo, dentro do limite de 70%, mas longe dos 15 s que a tendência do canal recomenda.",
+        "Ritmo 14,9 a 21,2 s (q05, q06): são cerca de 6 s de metodologia ('in 2010', 'pooled', 'fifty experiments', 'five thousand people') antes da resposta. O 50 já tinha aparecido no gancho e volta aqui.",
+        "9e 18,7 s (q06): a fala diz 'over five thousand people' e a tela mostra só quatro pessoas, uma quase escondida atrás do Nox. A escala do número não aparece.",
+        "9e 26,6 s (q08): o plano da revisão de 2015 mostra um livro fechado, sem ligação visual com geleia ou escolha. O '5' de 2015 ainda está fora do lugar no quadro.",
+        "6,7 s (q02): um pote cobre metade do rosto do Nox, e Nox sorri na fala 'too many options', que pede aflição.",
+        "23,5 a 31,8 s: 'results swung both ways' é abstrato, e a parte útil para o espectador (trava mais quando você não sabe do que gosta) só chega aos 28 s, depois do ponto em que muita gente já saiu."
       ]
     },
     {
       "volta": 4,
-      "reprovado": "nota do juiz 7.0/10. Problemas: 9e 22,1-24 s (q08): a fala diz 'it fills theirs' e o quadro mostra os colegas com bolo e celular, sem camisa. A imagem mostra a realidade, mas a fala ainda está na suposição. Nenhuma frase diz que a cabeça deles está em outra coisa, então a explicação fica pela metade"
+      "reprovado": "nota do juiz 7.4/10. Problemas: 7c / 9b 0 s (q00): 'Choice overload?' e o título 'CHOICE OVERLOAD: A MYTH?' são jargão. Quem não conhece o termo não sabe que se trata de travar diante de muitas opções, e o 'you' só chega aos 3,8 s.; 9a 0 s (q00): a estante de 24 potes está grande e legível, mas os r"
     },
     {
       "volta": 5,
       "nota_juiz": 7.0,
       "problemas": [
-        "9c 0 a 3,58 s (q00, q01): a frase do gancho é inteira, mas lenta. 'Almost nobody noticed your shirt.' tem 5 palavras em 3,58 s e passa do limite de ~2,5 s; a palavra 'shirt' só é dita depois dos 2 s.",
-        "9b 0 s (q00): o visual e o título funcionam juntos, com camisa grande e 'SPOTLIGHT EFFECT: NO ONE SAW' legível. Falta a contradição do vídeo, que é a camisa ser legal e mesmo assim passar batida. Para quem segue o canal, parece o vídeo anterior da camisa constrangedora.",
-        "0 s (q00): a camisa gigante cobre o rosto do colega que dorme. A piada que prova 'no one saw' some no quadro que o feed mostra; só o corpo azul de braços cruzados aparece.",
-        "3,3 s (q01): a fala diz 'your shirt.', mas a camisa está minúscula, atrás da cabeça e das mãos do Nox e logo abaixo da legenda. O refletor é o maior objeto da tela.",
-        "5,8 s (q02 a 6,5 s): 'This time, Cornell students' supõe um teste anterior que o vídeo não contou. Quem chega pelo feed não sabe a que 'this time' se refere.",
-        "9e 6,5 s (q02): nenhuma camisa reconhecível no quadro, só um pedaço de objeto marrom cortado na borda esquerda. O gesto do pesquisador não se explica.",
-        "7b 0 a 7,5 s: palco, rua e auditório se sucedem, e a camisa some no auditório. O objeto do gancho não segura a abertura inteira.",
-        "9e 13,1 s (q04): a fala é 'would know the face', mas o rosto da estampa está meio coberto pela mão do Nox, e a colega olha para a frente, não para o celular. A piada de ela não ver se perde.",
-        "17,95 a 21,63 s (q06 a 19,6 s): a ressalva dos 15 participantes ocupa 3,7 s logo depois da virada e esfria o ritmo. O gráfico aparece quase em branco, cortado na borda direita, e não mostra que a amostra é pequena.",
-        "9e 22,9 s (q07): 'Your shirt fills your head' mostra a camisa ocupando cerca de metade da largura, com muito fundo vazio em volta. Nesse instante ela não enche o cérebro.",
-        "28,6 a 31,8 s: 'And they may think you noticed theirs' abre uma segunda ideia depois da resposta e alonga o fim. No q09 (29,4 s) o colega não tem camisa visível, só olhos gigantes.",
-        "Repetição: segundo os dados do pedido, o canal já publicou 'Spotlight Effect: 77% Missed the Embarrassing Shirt'. O ângulo da camisa de que a pessoa gosta é novo, mas o efeito, o objeto e o formato de pesquisa com porcentagem são os mesmos.",
-        "Duração: 36 s cabe no alvo de 30 a 42 s, mas fica acima da faixa de 16 a 30 s que a tendência do canal recomenda. O nome do efeito só é falado aos 15,96 s, pouco depois dos 15 s sugeridos."
+        "9a 0 s (q00): o objeto certo está no quadro, mas a estante aparece escura e apagada, com potes pequenos e rótulo de coração em vez do morango dos outros planos. Os potes grandes e vermelhos só surgem no plano 2 (q01).",
+        "9b 0 s (q00): título e fala não batem por inteiro. A tela diz 'Too many jams freeze you?' e a fala diz 'Can choice overload'. A legenda também cruza o braço do Nox e a primeira fileira de potes.",
+        "9e 6,4 s (q02): a fala diz 'too many' e o quadro mostra um único pote no ar, num quarto quase vazio. O exagero prometido (potes por todo o quarto) não aparece neste quadro.",
+        "9e 9,6 s (q03): em 'Twenty-four' os dois clientes sorriem, de mãos na cintura. A cena pedia um pensando e outro coçando a cabeça, então quem vê mudo entende que 24 geleias é bom.",
+        "12,8 s (q04): 'Six jams' não bate com a contagem. Há 3 potes no chão e pelo menos 4 nas mãos, e o número 6 não aparece grande neste quadro.",
+        "9e 19,3 s (q06): em 'Nearly zero' o Nox está de braços abertos e sorrindo. É a virada do vídeo e a expressão diz o contrário no instante em que o número aparece.",
+        "10,3 a 12,7 s (roteiro): 'three percent' dura só 0,6 s e 'of people who stopped bought' tem dois verbos colados, difícil de entender de ouvido. A comparação 3% x 30% é o coração do estudo e passa rápido demais.",
+        "24,7 a 30,3 s (roteiro, q08): depois da virada entra mais um estudo, com outro ano em tela cheia. É o terceiro bloco de pesquisa em 35 s e esfria o ritmo quando o público já teve a resposta.",
+        "28,9 s (q09): a cena promete dois potes gigantes para escolher, mas o quadro mostra um só, meio escondido atrás do Nox. A dúvida entre duas opções não se lê.",
+        "9h 32 a 35 s (q10, q11): a imagem emenda bem no quadro 0, mas a lógica da frase é fraca. O vídeo acabou de responder à pergunta 'Can choice overload freeze you?', então ela volta sem novidade. O carrinho vazio aparece sem nenhum pote, solto do tema.",
+        "Dado do canal: a virada ('Nearly zero') chega aos 19 s, depois dos 15 s recomendados pela tendência. Está antes de 70% do vídeo, mas no ponto em que o espectador médio já saiu."
       ]
     },
     {
       "volta": 5,
-      "reprovado": "nota do juiz 7.0/10. Problemas: 9c 0 a 3,58 s (q00, q01): a frase do gancho é inteira, mas lenta. 'Almost nobody noticed your shirt.' tem 5 palavras em 3,58 s e passa do limite de ~2,5 s; a palavra 'shirt' só é dita depois dos 2 s.; 9b 0 s (q00): o visual e o título funcionam juntos, com camisa gran"
+      "reprovado": "nota do juiz 7.0/10. Problemas: 9a 0 s (q00): o objeto certo está no quadro, mas a estante aparece escura e apagada, com potes pequenos e rótulo de coração em vez do morango dos outros planos. Os potes grandes e vermelhos só surgem no plano 2 (q01).; 9b 0 s (q00): título e fala não batem por inteiro"
     },
     {
       "volta": 6,
-      "nota_juiz": 7.7,
+      "nota_juiz": 7.8,
       "problemas": [
-        "Item 5, repetição do canal: o histórico do pedido cita 'Spotlight Effect: 77% Missed the Embarrassing Shirt', com o mesmo efeito e a mesma família de estudo. A camisa de que a pessoa gosta e o par 48% x 8% são novidade real, mas nenhuma fala avisa que este é o outro experimento. Quem segue o canal pode achar que é o mesmo vídeo.",
-        "9b, 0 s (q00): camisa, texto e fala dizem a mesma coisa, o que é bom. Mas 'NO ONE SAW' não diz o que ninguém viu, e a surpresa (era a camisa mais legal) não está escrita no quadro 0.",
-        "0 s (q00): a legenda 'Nobody noticed your' passa sobre a barba do colega que dorme e encosta na mão que aponta. O holofote é cinza e apagado, e a camisa brilha pouco para um vídeo sobre holofote.",
-        "9e, 5,9 s (q02): a fala é 'everyone staring', mas só aparecem dois olhos, os dois cortados pela borda e um deles atrás do coque. A camisa sai cortada à direita e a mão cobre a estampa. Não se vê que os olhares são para a camisa.",
-        "9e, 17,8 s (q06): a fala é 'Tiny study', mas o pesquisador tem tamanho médio e a lupa com a legenda cobre o rosto e o peito dele. A piada do estudo minúsculo não se lê.",
-        "17,7 a 21 s (q06, q07): cerca de 3,2 s de ressalva logo depois da virada dos 8% baixam a energia. O nome do efeito passa em 2 s sem explicação, e o 'why' só chega aos 21 s.",
-        "20,8 s (q07): as quinze camisas são lisas e coloridas, sem a estampa mostrada até ali. A legenda 'wearers.' cai na borda do quadro e repete o rótulo 'shirt wearers in this test'.",
-        "23,7 s (q08): a camisa gigante esconde a cabeça e o tronco do Nox; sobram só as pernas. Perde-se a reação dele, e as duas camisas pequenas no chão não dizem nada. A ideia de 'enche a sua cabeça' fica fraca sem a cabeça.",
-        "26,7 s (q09): as 'próprias camisas' dos dois colegas são a mesma camisa amarela lisa, e eles olham para a frente em vez de admirá-las. A legenda cobre o rosto do Nox ao fundo.",
-        "9e, 29,7 s (q10): a fala é 'your best shirt gets', mas a camisa do Bob Marley não está no quadro. O colega dormindo no fundo, previsto na cena, também não aparece."
+        "0 s (q00): o objeto está certo (pote grande e estante de 24) e o título é legível, mas a surpresa do vídeo (50 experimentos, efeito quase zero) não aparece no gancho. 'Choice overload freezes you?' soa como o fato já conhecido, não como mito a derrubar.",
+        "0 a 3,3 s (q00, q01): 'Choice overload freezes you, right?' abre com o termo técnico. Quem não conhece o nome só entende pela estante. O 'right?' é a única pista de que há virada.",
+        "0 s (q00): a legenda 'Choice overload' repete o título e passa por cima do braço e da base do pote. O segundo pote sai cortado na borda esquerda.",
+        "3,3 a 14,2 s: 11 s contando o estudo da geleia, a parte mais repetida do nicho, sem avisar que ele vai cair. A virada só começa em 14,2 s e 'Nearly zero' chega em 18 s (56%). Passa no limite de 70%, mas fica depois dos 15 s que o dado do canal recomenda.",
+        "5,7 s (q02): 'said yes.' com o pote de coroa e óculos é engraçado, mas não mostra o que o estudo achou. A frase 'A famous 2000 jam study said yes' também não diz de quem é o estudo, e o canal promete citar o estudo.",
+        "14,3 s (q05): a legenda 'Then' cobre o rosto da pesquisadora, que já está meio escondida atrás do panelão.",
+        "17,2 s (q06): 'Average effect?' é linguagem de estatística para o público geral, e o close não tem geleia nem estudos na tela. A legenda também cobre a boca do Nox.",
+        "19,95 a 23,8 s (q07, q08): 'Sometimes more choice helped. Sometimes it hurt.' é a explicação do quase zero, mas a fala não liga as duas coisas (os efeitos se cancelam na média).",
+        "25,8 s (q09): o quarto de madrugada não tem relação com escolher geleia. Os dois potes ficam sobrepostos no peito e a comparação entre eles se perde.",
+        "28,7 s (q10): a fala é 'when you freeze at the jam shelf', mas o Nox está quase todo escondido atrás da estante. Só aparece uma fatia do corpo e o plano fica sem personagem nem congelamento (9e)."
       ]
     },
     {
       "volta": 6,
-      "reprovado": "nota do juiz 7.7/10. Problemas: Item 5, repetição do canal: o histórico do pedido cita 'Spotlight Effect: 77% Missed the Embarrassing Shirt', com o mesmo efeito e a mesma família de estudo. A camisa de que a pessoa gosta e o par 48% x 8% são novidade real, mas nenhuma fala avisa que este é o outro e"
+      "reprovado": "nota do juiz 7.8/10. Problemas: 0 s (q00): o objeto está certo (pote grande e estante de 24) e o título é legível, mas a surpresa do vídeo (50 experimentos, efeito quase zero) não aparece no gancho. 'Choice overload freezes you?' soa como o fato já conhecido, não como mito a derrubar.; 0 a 3,3 s (q0"
     }
   ],
   "avisos_leves": [],
@@ -119,55 +102,51 @@
   "cenas": [
     {
       "tipo": "gancho",
-      "fala": "Nobody noticed your coolest shirt.",
-      "texto": "Spotlight effect: no one saw"
+      "fala": "Choice overload freezes you, right?",
+      "texto": "Choice overload freezes you?"
     },
     {
       "tipo": "personagem",
-      "fala": "You felt everyone staring.",
-      "texto": "They all love my shirt!"
-    },
-    {
-      "tipo": "passos",
-      "fala": "Cornell students wore shirts they liked. Say, Bob Marley.",
-      "texto": "The favorite shirt test"
-    },
-    {
-      "tipo": "personagem",
-      "fala": "They guessed forty-eight percent would know the face.",
-      "texto": "About half will know him"
-    },
-    {
-      "tipo": "corrida",
-      "fala": "Only eight percent did. Spotlight effect.",
-      "texto": "Who could name the face"
+      "fala": "A famous 2000 jam study said yes.",
+      "texto": "24 jams?! Nope. I'm out."
     },
     {
       "tipo": "numero",
-      "fala": "Tiny study: just fifteen wearers.",
-      "texto": "Small sample, pinch of salt"
+      "fala": "At a table of twenty-four jams, three percent of visitors bought.",
+      "texto": "24 jams: hardly anyone bought"
+    },
+    {
+      "tipo": "corrida",
+      "fala": "With six, thirty percent.",
+      "texto": "6 jams: ten times the buyers"
     },
     {
       "tipo": "revelacao",
-      "fala": "But why? Your shirt fills your head.",
-      "texto": "Your brain: all shirt"
+      "fala": "Then researchers pooled fifty experiments. Average effect? Nearly zero.",
+      "texto": "50 experiments: about 0"
     },
     {
       "tipo": "lista",
-      "fala": "Theirs is full of lunch plans, texts, and their own shirts.",
-      "texto": "Meanwhile, in their heads"
+      "fala": "Sometimes more choice helped. Sometimes it hurt.",
+      "texto": "Same shelf, two reactions"
+    },
+    {
+      "tipo": "personagem",
+      "fala": "Overload is likelier when you don't know what you like.",
+      "texto": "Do I even like fig jam?"
     },
     {
       "tipo": "final",
-      "fala": "So when your best shirt gets zero compliments, remember:",
-      "texto": "Best shirt, zero compliments"
+      "fala": "So when you freeze at the jam shelf, and someone says...",
+      "texto": "Choice overload: real, but only sometimes"
     }
   ],
   "fontes": [
-    "https://pubmed.ncbi.nlm.nih.gov/10707330/",
-    "https://conyso.com/biases/bias/spotlight-effect/",
-    "https://thedecisionlab.com/biases/spotlight-effect",
-    "https://www.psychologytoday.com/us/blog/between-you-and-me/201311/have-you-fallen-prey-to-the-spotlight-effect",
-    "https://spacedaily.com/?p=1081039"
+    "https://faculty.washington.edu/jdb/345/345%20Articles/Iyengar%20&%20Lepper%20(2000).pdf",
+    "https://www.apa.org/monitor/jun04/toomany",
+    "https://edoc.unibas.ch/48789",
+    "https://www.eurekalert.org/news-releases/795845",
+    "https://insight.kellogg.northwestern.edu/article/what-predicts-consumer-choice-overload",
+    "https://www.kellogg.northwestern.edu/academics-research/research/detail/2015/when-product-assortment-leads-to-choice-overload-a-conceptual/"
   ]
 }

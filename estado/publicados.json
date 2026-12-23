@@ -710,6 +710,51 @@
       "titulo": "Baarle: the house that switched countries twice",
       "voltas": 6
     },
+    "2026-12-07": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.4,
+        "valores": {
+          "batida_s": 2.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "comparacao",
+        "numero",
+        "personagem",
+        "mapa",
+        "revelacao",
+        "personagem",
+        "mapa",
+        "final"
+      ],
+      "duracao": 40.39,
+      "estrutura": "Fronteira bizarra: um lugar, a história curta de por que a linha ficou assim",
+      "juiz_problemas": [
+        "9a 0 s (q00): o Chile está no quadro 0, mas parece uma meia ou perna listrada. A bandeira aparece escurecida (branco virou cinza, estrela cinza) e não há contorno de mapa nem a palavra CHILE presa ao objeto. Quem vê mudo depende só do título.",
+        "0 s (q00): a sobra amarela, que é a prova do gancho, está pequena e em mostarda escuro. A barra da rota tem só as bandeirinhas de Portugal e Rússia, sem os nomes das cidades, e o 'mais comprido' quase não se nota.",
+        "0 s (q00): o texto 'CHILE > LISBON TO MOSCOW' usa um sinal de maior fino que lê como seta ou item de menu. A palavra da surpresa ('longer') não está escrita."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 7.2,
+      "palavra_chave": "Chile",
+      "pauta": "Chile is about as long as Europe is wide",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Chile Is Longer Than Lisbon to Moscow. Blame a Wall 🇨🇱",
+      "voltas": 6
+    },
     "2026-12-23": {
       "animacao": {
         "botao": "batida_s",
@@ -1019,6 +1064,50 @@
       "status": "piloto",
       "status_producao": "pronto",
       "titulo": "Spotlight Effect: Nobody Noticed Your Coolest Shirt",
+      "voltas": 6
+    },
+    "2026-12-07": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.6,
+        "valores": {
+          "batida_s": 2.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "numero",
+        "corrida",
+        "revelacao",
+        "lista",
+        "personagem",
+        "final"
+      ],
+      "duracao": 31.535,
+      "estrutura": "Mito x verdade: a frase de psicologia que todo mundo repete e o que a pesquisa diz",
+      "juiz_problemas": [
+        "0 s (q00): o objeto está certo (pote grande e estante de 24) e o título é legível, mas a surpresa do vídeo (50 experimentos, efeito quase zero) não aparece no gancho. 'Choice overload freezes you?' soa como o fato já conhecido, não como mito a derrubar.",
+        "0 a 3,3 s (q00, q01): 'Choice overload freezes you, right?' abre com o termo técnico. Quem não conhece o nome só entende pela estante. O 'right?' é a única pista de que há virada.",
+        "0 s (q00): a legenda 'Choice overload' repete o título e passa por cima do braço e da base do pote. O segundo pote sai cortado na borda esquerda."
+      ],
+      "mecanismo_gancho": "erro_comum",
+      "nota": 10.0,
+      "nota_juiz": 7.8,
+      "palavra_chave": "choice overload",
+      "pauta": "Choice overload: the jam study with 24 vs 6 flavours (and why it's debated)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Choice Overload: 1 Jam Study vs. 50 Experiments",
       "voltas": 6
     },
     "2026-12-23": {
@@ -1404,6 +1493,50 @@
       "titulo": "Rule of 72: Your $5 Coffee Is Headed for $20",
       "voltas": 6
     },
+    "2026-12-07": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.0,
+        "valores": {
+          "batida_s": 2.0,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "grafico",
+        "numero",
+        "passos",
+        "revelacao",
+        "corrida",
+        "lista",
+        "final"
+      ],
+      "duracao": 41.285,
+      "estrutura": "Regra de bolso: uma regra de dinheiro (regra de 72, juros compostos) explicada com um exemplo",
+      "juiz_problemas": [
+        "9b 0 s (q00): a fala abre com o rótulo 'Rule of 72:' e o 'your $100 halves' só começa em 1,75 s. O texto da tela já traz o choque, mas a voz do primeiro segundo ainda soa como título de aula.",
+        "0-4,3 s (q00, q01): o gancho não diz por que nem em quanto tempo a nota cai pela metade. 'Your $100 halves' fica vago, e quem vê mudo não entende que é dinheiro parado perdendo valor.",
+        "0 s (q00): o Barão cobre o cifrão da nota de $100. O objeto ainda se reconhece, mas perde força."
+      ],
+      "mecanismo_gancho": "consequencia",
+      "nota": 6.0,
+      "nota_juiz": 7.6,
+      "palavra_chave": "Rule of 72",
+      "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Rule of 72: When Your $100 Buys Only $49",
+      "voltas": 6
+    },
     "2026-12-23": {
       "animacao": {
         "botao": "batida_s",
@@ -1719,6 +1852,51 @@
       "status": "piloto",
       "status_producao": "pronto",
       "titulo": "1 Trillion Seconds Outlasts All Written History",
+      "voltas": 6
+    },
+    "2026-12-07": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 1.8,
+        "valores": {
+          "batida_s": 1.8,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "numero",
+        "numero",
+        "corrida",
+        "revelacao",
+        "comparacao",
+        "corrida",
+        "final"
+      ],
+      "duracao": 38.34,
+      "estrutura": "Empilhar: quantos X cabem em Y, contando em voz alta até o número final",
+      "juiz_problemas": [
+        "9b, 0 s (q00): o cubo com gente até a metade está grande e o texto se lê inteiro, mas 'EVERY HUMAN FITS. HALF EMPTY' não diz onde cabem nem o tamanho. Falta '1 km', que é o que cria o choque. Quem vê mudo enxerga uma caixa com 15 bonecos.",
+        "9c, 0 a 3,7 s: a frase do gancho ('Humanity fits inside this kilometer-wide cube.') só fecha aos 3,7 s, acima dos ~2,5 s. A palavra forte, 'kilometer', chega depois de 1,5 s, e o 'half empty' do texto só é falado aos 24,7 s.",
+        "0 s e 24,4 s (q00, q07) contra 13,9 s (q04): a escala visual se contradiz. O cubo de 1 km mostra 15 a 30 pessoas grandes, e o de 100 m mostra 70 pequenas. O maior cubo parece ter menos gente, e no q00 cada cabeça tem quase metade da altura do apresentador, então 1 km parece poucos metros."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 6.5,
+      "nota_juiz": 7.8,
+      "palavra_chave": "every human",
+      "pauta": "Every human alive would fit in a cube about 1 km wide",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Every Human Alive Fits in a 1 km Cube, Half Empty",
       "voltas": 6
     },
     "2026-12-23": {

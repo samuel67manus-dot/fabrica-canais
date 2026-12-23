@@ -1,10 +1,13 @@
 {
-  "titulo": "Rule of 72: Your $5 Coffee Is Headed for $20",
+  "titulo": "Rule of 72: When Your $100 Buys Only $49",
   "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
-  "duracao": 37.185,
-  "nota_retencao": 10.0,
-  "motivos": [],
-  "nota_juiz": 8.1,
+  "duracao": 41.285,
+  "nota_retencao": 6.0,
+  "motivos": [
+    "gancho passa de 3 s",
+    "cenas longas (média 5.5 s)"
+  ],
+  "nota_juiz": 7.6,
   "voltas": [
     {
       "volta": 1,
@@ -12,138 +15,103 @@
     },
     {
       "volta": 2,
-      "nota_juiz": 7.4,
-      "problemas": [
-        "0-3,5 s (q00 e roteiro): o gancho diz que o café de $5 vira $20, mas não diz em quanto tempo nem abre uma pergunta. O prazo só aparece aos 7,3 s, em texto pequeno ('48 years later').",
-        "9e 3,7 s (q01): a fala é 'Same cup daily', mas não há nenhum copo no quadro, só o Barão e a balconista de braços erguidos. O objeto do gancho some dentro dos 6 s iniciais (7b).",
-        "6,9-9,4 s (q02): a fala 'seventy five hundred later' é confusa. Não diz 'dollars' nem quantos anos, e quem só ouve não entende. No quadro o contador ainda marca $7,282 com a legenda 'seventy five', e o carrinho aparece vazio, sem café.",
-        "9e 11,0 s (q03): a descrição promete etiquetas crescendo em fila, mas o quadro tem uma única etiqueta pequena num corredor vazio. A subida de preço não aparece nesse instante.",
-        "9e 14,6 s (q04): em 'Divide seventy two by three' a conta não está na tela. O portal está vazio e o Barão aparece pequeno, sem 72, sem 3 e sem o bolo visível. É o passo central do vídeo e quem vê mudo não o entende.",
-        "9e 18,3 s (q05): em 'in twenty four years' só se vê a ampulheta. O 24 não está na tela no início da frase, e a legenda cobre o topo do objeto.",
-        "21,9 s (q06): o quadro inteiro está desfocado, inclusive o Barão e o copo, que fica pequeno e quase cortado na borda direita.",
-        "9e 29,3 s (q08): a fala é sobre a nota de vinte que não compra um copo inteiro, mas a nota não está no quadro. Sem ela, o copo mordido não se explica. 'Then, not quite one' também não diz quando é 'then'.",
-        "30,1-36,2 s (q09): depois da virada da nota de $20, o vídeo abre um segundo assunto (poupança a 4% e a 2%) sem café. São 6 s de aula depois do clímax, com três números novos (4%, 18, 36), e a energia cai.",
-        "36,2 s (q10): 'It's an estimate, but' é uma ressalva morna num plano só do rosto, sem objeto, logo antes do fecho.",
-        "20,4-25,2 s: 'Five becomes ten... ten becomes twenty' repete o resultado já dado no título e na segunda fala. Falta um dado novo nesse trecho."
-      ]
-    },
-    {
-      "volta": 2,
-      "reprovado": "nota do juiz 7.4/10. Problemas: 0-3,5 s (q00 e roteiro): o gancho diz que o café de $5 vira $20, mas não diz em quanto tempo nem abre uma pergunta. O prazo só aparece aos 7,3 s, em texto pequeno ('48 years later').; 9e 3,7 s (q01): a fala é 'Same cup daily', mas não há nenhum copo no quadro, só o Ba"
+      "reprovado": "gancho com texto e fala diferentes: o texto '$100 BUYS ONLY $49' vira o título do quadro 0 e não repete nada da fala 'Rule of 72: your cash halves.'; use as mesmas palavras-chave ou o mesmo número nos dois\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTít"
     },
     {
       "volta": 3,
-      "nota_juiz": 7.6,
-      "problemas": [
-        "28,4-32,7 s (q08, q09): contradição interna. O vídeo diz que o café chega a $20 em 48 anos e logo depois diz que uma nota de $20 não compra 'not even one'. Pela conta mostrada, ela compra exatamente um. Só a conta composta exata (cerca de $20,66 a 3%) sustenta a frase, e isso não aparece. É o clímax emocional e abre espaço para correção nos comentários.",
-        "9e 28,6 s (q08): a legenda diz 'buys four', mas o quadro mostra só três copos em volta do Barão. Se há um quarto, está escondido ou ainda não entrou.",
-        "9a/9b 0 s (q00): o copo é o objeto certo, grande e reconhecível, mas a luva traz '72' enquanto a fala é 'Your five dollar coffee'. Quem vê mudo lê 72 no copo e $5 só no título, sem entender de cara que o preço do copo é $5.",
-        "0 s (q00): 'RULE OF 72:' ocupa a primeira linha e ainda soa como título de aula, ponto já apontado no vídeo anterior. O '$5 → $20' melhora muito, mas o texto não diz 'your coffee' nem em quanto tempo.",
-        "4,2-12 s (q02, q03): depois de 'When?', o vídeo passa cerca de 8 s em $1,800 e $7,300 por ano sem avançar a pergunta. A resposta de 24 anos só começa aos 20,9 s. São dois planos seguidos com a mesma fórmula, número verde e 'a year'.",
-        "10,7 s (q03): os copos do carrinho têm luva vermelha sem o 20, e aos 32,2 s (q09) o copo mordido também está sem preço. Sem o número, a tela não mostra que são os cafés de $20.",
-        "17,9 s (q05): 'At that pace' é um plano de respiro, com o Barão e um despertador. A mão não chega à orelha e o plano não mostra o ritmo de 3%.",
-        "25,0 s (q07): o contador mostra '+9' enquanto a legenda diz 'Another twenty'. Num plano de menos de 1 s, o +24 quase não fica parado para ser lido.",
-        "35,7 s (q10): 'Coffee doubled in 24' está no passado, como fato ocorrido, mas é projeção a 3% ao ano. O copo da corrida traz 10 e não deixa claro que saiu de 5.",
-        "32,7-36,7 s (q10): a poupança a 2% abre uma segunda ideia nos últimos 7 s, depois do clímax, com dois números novos (2% e 36). Funciona como comparação, mas entra sem ligação com o café."
-      ]
-    },
-    {
-      "volta": 3,
-      "reprovado": "nota do juiz 7.6/10. Problemas: 28,4-32,7 s (q08, q09): contradição interna. O vídeo diz que o café chega a $20 em 48 anos e logo depois diz que uma nota de $20 não compra 'not even one'. Pela conta mostrada, ela compra exatamente um. Só a conta composta exata (cerca de $20,66 a 3%) sustenta a frase"
+      "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop; gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Rule of 72: When Y"
     },
     {
       "volta": 4,
-      "reprovado": "texto do gancho precisa ter 1 a 5 palavras e até 28 letras (ler mudo no 1º segundo, sem cobrir a legenda)\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Rule of 72: Your $5 Coffee Is Headed for $20\n1. [gancho] (6 palavras) fala: Your five dollar co"
-    },
-    {
-      "volta": 5,
-      "nota_juiz": 8.1,
+      "nota_juiz": 6.9,
       "problemas": [
-        "9b 0 s (q00): copo de $5 grande e texto legível, mas 'RULE OF 72: $5 → $20' ainda abre com nome de aula. Quem vê mudo não sabe que é o preço do café dele subindo; falta 'your coffee' no texto.",
-        "0 s (q00): a legenda 'Your five dollar' passa sobre o queixo do Barão e a mão dele tampa um olho; o susto descrito não se lê no primeiro quadro.",
-        "7,0-9,4 s: 'seventy three hundred then' chega antes de o vídeo dizer quando é 'then'. O espectador ouve dois totais anuais seguidos ($1,800 e $7,300) sem a data que os liga.",
-        "9,4-14,5 s (q03, q04): cerca de 5 s de contexto (3% ao ano desde 1913) sem o café na tela, só etiquetas genéricas e um carrinho. É o trecho mais frio, logo depois do gancho.",
-        "10,1 s (q03): no pulo, o Barão sai cortado pela borda esquerda e a nuvem lilás embaixo não se entende; a escada de etiquetas fica espremida no canto.",
-        "9e 16,9 s (q05): a fala é 'divide seventy two by three' e o quadro mostra um bolo inteiro com velas. A espada se confunde com a faixa dourada do casaco e parece bengala; neste quadro a divisão não se vê.",
-        "9e 20,3 s (q06): na resposta principal (=24 anos), a ampulheta girando aparece de perfil e vira um risco vertical irreconhecível. O chão fica quase vazio, sem Barão e sem café.",
-        "27,0 s (q08): na fala 'A twenty buys four cups today', a nota de $20 está quase toda fora do quadro, à esquerda, atrás do chapéu. Perde-se a relação uma nota = quatro copos, e a legenda cobre as mãos da balconista.",
-        "30,2-34,6 s (q09, q10): a poupança a 2% entra como segundo assunto depois de o gancho já ter sido pago (25,5 s). O selo '36 / years. Coffee: 24, at 3%' pede leitura de dois prazos e duas taxas em 2,5 s."
+        "9a 0 s (q00): o medalhão 72 está grande e legível, mas a nota de $100, que é o objeto da perda, está cortada na borda esquerda e só aparece um canto escuro. Quem vê mudo lê '$100 becomes $49' sem ver dinheiro.",
+        "9b 0-4,2 s (q00, q01): as camadas não dizem a mesma coisa. O texto diz '$100 becomes $49' e a fala diz 'Rule of 72: your $100 shrinks', sem número. O primeiro 1,7 s de fala é só o nome da regra, com tom de título de aula.",
+        "7d/9f vídeo todo: o $49 do título e do quadro 0 nunca é dito nas falas. O roteiro dá $59 aos 13 s e depois só 'half' e 'about twenty four years', então o número prometido não é pago de forma explícita.",
+        "3,7 s (q01): o pedaço rasgado da nota é minúsculo, fica longe da mão do Barão e mostra só '$' e um traço. O encolhimento, que é a imagem mais forte do gancho, quase não se vê no celular.",
+        "9e 22,2 s (q06): na resposta principal ('about twenty four years') o quadro mostra o Barão sentado, uma ampulheta e uma pilha de barras de ouro. Não há nota pela metade, e o ouro intacto ao fundo sugere riqueza guardada, o contrário da perda.",
+        "24,4-30 s (q07, q08): depois da resposta o assunto troca de perda para crescimento, com três números em 5,5 s (18 anos, 4%, 9 a 8%). É uma segunda ideia quando a curiosidade do gancho já acabou.",
+        "30-36 s (q09): 'It's an estimate, closest near eight percent' é ressalva técnica e derruba o ritmo no terço final. O fato mais novo (1494) só chega aos 33,7 s e sem gancho próprio.",
+        "9e 28-30 s (q08): a cena pede que ele corra atrás do dinheiro, mas no quadro ele está quase parado, de olhos semicerrados, ao lado das moedas.",
+        "11,1 s (q03): o plano está todo desfocado na transição e o Barão aparece de costas. 'After eighteen years' não tem nenhum número de anos na tela nesse quadro."
       ]
     },
     {
+      "volta": 4,
+      "reprovado": "nota do juiz 6.9/10. Problemas: 9a 0 s (q00): o medalhão 72 está grande e legível, mas a nota de $100, que é o objeto da perda, está cortada na borda esquerda e só aparece um canto escuro. Quem vê mudo lê '$100 becomes $49' sem ver dinheiro.; 9b 0-4,2 s (q00, q01): as camadas não dizem a mesma coisa"
+    },
+    {
       "volta": 5,
-      "reprovado": "nota do juiz 8.1/10. Problemas: 9b 0 s (q00): copo de $5 grande e texto legível, mas 'RULE OF 72: $5 → $20' ainda abre com nome de aula. Quem vê mudo não sabe que é o preço do café dele subindo; falta 'your coffee' no texto.; 0 s (q00): a legenda 'Your five dollar' passa sobre o queixo do Barão e a "
+      "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop; gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Rule of 72: When Y"
     },
     {
       "volta": 6,
-      "nota_juiz": 7.8,
+      "nota_juiz": 7.6,
       "problemas": [
-        "9f 24-28,8 s: a pergunta 'When?' (3,6 s) só recebe o número exato, 'forty eight years', aos 27,7 s (75% do vídeo). Aos 24-25,8 s (65-70%) o copo chega a $20, mas o espectador tem que somar 24+24 sozinho (q07 mostra '24+24' sem o total).",
-        "Segurar, 4,2-26 s: números demais para uma ideia só: $5, $20, 1.800, 7.300, 3%, 1913, 72÷3, 24, $10, 24+24, $20. A conta anual (4,2-9,7 s) abre um segundo assunto logo depois do 'When?' e adia a resposta.",
-        "9d/9e 6,6-9,7 s (q02): plano de 3,1 s, o mais longo do vídeo. Aos 6,7 s o contador mostra '$2,942', valor que ninguém diz, enquanto a legenda diz 'at twenty'. Quem vê mudo lê um número sem sentido, e ele ainda cobre a placa SALE.",
-        "30,5-34,5 s (q10): a poupança a 2% entra depois do clímax ('just one') como segunda lição. São 4 s de assunto novo, sem café na tela, e a fala não liga os 36 anos aos 24 do preço. A comparação que daria força (preço dobra antes da poupança) fica implícita.",
-        "9e 10,1 s (q03): a mão do Barão cobre o copo e o $5 não se lê; o copo se sobrepõe à etiqueta. As etiquetas só têm '$', sem valor, então no mudo a subida de preços fica vaga.",
-        "9e 30,4 s (q09): o Barão tapa o lado esquerdo da nota de vinte e a mão dele cobre parte do rosto da balconista. A nota ficou pequena perto do copo, e a comparação '1 nota = 1 copo', que é a virada, perde força.",
-        "36,6 s (q11): o Barão aparece no ar sem pés visíveis, com o manto terminando solto acima do piso. Parece desenho incompleto no quadro que emenda com o início.",
-        "Ângulo: a regra do 72 aplicada à inflação é conhecida no nicho. O detalhe mais novo (a mesma nota compra 4 copos hoje e 1 depois) só aparece aos 25,8 s."
+        "9b 0 s (q00): a fala abre com o rótulo 'Rule of 72:' e o 'your $100 halves' só começa em 1,75 s. O texto da tela já traz o choque, mas a voz do primeiro segundo ainda soa como título de aula.",
+        "0-4,3 s (q00, q01): o gancho não diz por que nem em quanto tempo a nota cai pela metade. 'Your $100 halves' fica vago, e quem vê mudo não entende que é dinheiro parado perdendo valor.",
+        "0 s (q00): o Barão cobre o cifrão da nota de $100. O objeto ainda se reconhece, mas perde força.",
+        "9e 7,5 s (q02): a fala começa 'it buys less every year' com o Barão sorrindo e o carrinho já vazio. Nesse quadro não se vê compra fugindo, então a perda não aparece.",
+        "9e 30,0 s (q08): em 'about nine years' o quadro tem só '9 YEARS', piso vazio e o Barão cortado na borda esquerda. As moedas que se multiplicam não estão visíveis.",
+        "9d: cinco planos passam de 2 s: 1,75 s (2,6 s), 7,4 s (2,5 s), 17,2 s (2,3 s), 24,2 s (3,1 s) e 34,3 s (3,0 s).",
+        "27,4-37,3 s: a promessa ($49) é paga aos 24-27 s (cerca de 60% do vídeo) e depois vêm três assuntos novos em 10 s: crescimento a 8%, 'é estimativa' e o livro de 1494. A tensão cai e o vídeo deixa de ter uma ideia só.",
+        "11,4-14,9 s e 22,8-27,4 s: os $59 e os $49 usam a mesma frase ('buys what $X buys today') no mesmo mercado e com o mesmo gesto de esconder o rosto. O segundo número perde surpresa.",
+        "34,3 s: 'in print by 1494' é o detalhe mais novo do vídeo, mas chega só no fim e sem dizer onde foi impresso."
       ]
     },
     {
       "volta": 6,
-      "reprovado": "nota do juiz 7.8/10. Problemas: 9f 24-28,8 s: a pergunta 'When?' (3,6 s) só recebe o número exato, 'forty eight years', aos 27,7 s (75% do vídeo). Aos 24-25,8 s (65-70%) o copo chega a $20, mas o espectador tem que somar 24+24 sozinho (q07 mostra '24+24' sem o total).; Segurar, 4,2-26 s: números dem"
+      "reprovado": "nota do juiz 7.6/10. Problemas: 9b 0 s (q00): a fala abre com o rótulo 'Rule of 72:' e o 'your $100 halves' só começa em 1,75 s. O texto da tela já traz o choque, mas a voz do primeiro segundo ainda soa como título de aula.; 0-4,3 s (q00, q01): o gancho não diz por que nem em quanto tempo a nota cai"
     }
   ],
-  "avisos_leves": [
-    "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop"
-  ],
+  "avisos_leves": [],
   "roteiro_por": "claude-code",
   "status": "pronto",
   "cenas": [
     {
       "tipo": "gancho",
-      "fala": "Your five dollar coffee becomes twenty.",
-      "texto": "Rule of 72: $5→$20"
-    },
-    {
-      "tipo": "corrida",
-      "fala": "When? One a day costs about eighteen hundred a year now, seventy three hundred then.",
-      "texto": "One coffee a day, yearly bill"
+      "fala": "Rule of 72: your $100 halves.",
+      "texto": "YOUR $100 HALVES TO $49"
     },
     {
       "tipo": "grafico",
-      "fala": "US prices have climbed about three percent yearly since nineteen thirteen.",
-      "texto": "What cost $1 in 1913"
+      "fala": "Leave yours in a drawer. At three percent inflation, it buys less every year.",
+      "texto": "What your $100 still buys"
+    },
+    {
+      "tipo": "numero",
+      "fala": "After eighteen years, it buys what fifty nine dollars buys today.",
+      "texto": "Your $100 now buys $59 worth"
     },
     {
       "tipo": "passos",
-      "fala": "If that continues, divide seventy two by three: prices double in roughly twenty four years.",
-      "texto": "72 ÷ 3 = 24 years"
-    },
-    {
-      "tipo": "grafico",
-      "fala": "Five becomes ten. Another twenty four, and it's twenty.",
-      "texto": "Your coffee at +3% a year"
+      "fala": "So when is half gone? Divide seventy two by the inflation rate.",
+      "texto": "Find the halfway year"
     },
     {
       "tipo": "revelacao",
-      "fala": "A twenty buys four cups today. In forty eight years, just one.",
-      "texto": "$20 bill: 4 cups → 1"
+      "fala": "Seventy two over three: about twenty four years. Your $100 buys what $49 buys today.",
+      "texto": "24 YEARS: $100 buys $49 worth"
     },
     {
-      "tipo": "comparacao",
-      "fala": "Your savings at two percent? Thirty six years to double.",
-      "texto": "Coffee doubles 12 years sooner"
+      "tipo": "corrida",
+      "fala": "Growth doubles the same way: at eight percent, about nine years.",
+      "texto": "$100 growing 8% a year"
+    },
+    {
+      "tipo": "lista",
+      "fala": "It's an estimate, and older than you think: in print by 1494.",
+      "texto": "Older than the US dollar"
     },
     {
       "tipo": "final",
-      "fala": "The rule of seventy two tells you when",
+      "fala": "Want to know when your $100 halves? Just use the",
       "texto": "72 ÷ rate = years"
     }
   ],
   "fontes": [
-    "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-",
-    "https://www.bankrate.com/investing/what-is-the-rule-of-72/",
+    "https://en.wikipedia.org/wiki/Rule_of_72",
     "https://www.experian.com/blogs/ask-experian/what-is-the-rule-of-72/",
-    "https://www.nbcdfw.com/news/business/money-report/how-fast-does-inflation-cut-buying-power-heres-a-simple-guide/2965238"
+    "https://en.wikipedia.org/wiki/Coinage_Act_of_1792"
   ]
 }

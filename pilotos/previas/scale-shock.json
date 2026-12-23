@@ -1,116 +1,120 @@
 {
-  "titulo": "1 Trillion Seconds Outlasts All Written History",
-  "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
-  "duracao": 37.445,
-  "nota_retencao": 8.5,
+  "titulo": "Every Human Alive Fits in a 1 km Cube, Half Empty",
+  "pauta": "Every human alive would fit in a cube about 1 km wide",
+  "duracao": 38.34,
+  "nota_retencao": 6.5,
   "motivos": [
+    "gancho passa de 3 s",
     "gancho sem número, pergunta ou contradição"
   ],
   "nota_juiz": 7.8,
   "voltas": [
     {
       "volta": 1,
-      "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop; gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: 1 Trillion Seconds"
-    },
-    {
-      "volta": 2,
       "nota_juiz": 7.0,
       "problemas": [
-        "9b 0 s (q00): o texto do topo diz 'TRILLION SECONDS VS HISTORY', que só anuncia uma disputa. A palavra da surpresa ('outlasts') só chega na fala depois de 1,1 s e não está escrita no quadro 0. Teto 7.",
-        "0 s (q00): a ampulheta aparece inteira, mas é menor que o apresentador, embora a cena peça uma ampulheta gigante. A cara dele é de tédio, não de susto. Quem vê mudo não sente a escala.",
-        "7c 0-3,3 s: o gancho não fala com o espectador. O primeiro 'you' só vem aos 3,3 s ('You start three timers').",
-        "0 s e 37,7 s (q00, q11): a legenda central cai sobre a tampa da ampulheta e, no q00, também sobre o peito do apresentador. O objeto do assunto fica parcialmente coberto.",
-        "9e 15-17 s: a fala diz que o trilhão está 'one thousandth done', mas em todos os quadros com ampulheta (q00, q01, q02, q07, q08, q10, q11) a areia aparece quase igual em cima e embaixo, como se estivesse na metade. O desenho contradiz o fato mais forte do meio.",
-        "6,9 s (q02): a cena promete uma ampulheta do tamanho dos arranha-céus, mas ela aparece bem menor que o prédio e só cerca do dobro do apresentador. O salto de escala do trilhão não se vê.",
-        "3,5 s (q01): o apresentador está pequeno e com o rosto escurecido, a régua grande no alto não tem relação com a fala, e os dois relógios já aparecem antes de 'a million, a billion', o que gasta a revelação seguinte.",
-        "17,4 s (q05): na largada, o apresentador com a bandeira ocupa a frente e a ampulheta fica pequena, inclinada e meio escondida atrás do escriba. Os dois competidores não se leem como rivais lado a lado.",
-        "3,3-17 s: a corrida com a história, que é a promessa do gancho, só começa aos 17,1 s. Antes vêm quase 14 s de milhão e bilhão, a comparação mais repetida do nicho.",
-        "24-27,6 s: a cena mais longa do vídeo (3,5 s) fica no mesmo plano da Lua, com o contador subindo (q07 mostra 19,422 enquanto a fala diz 'about'). É o número central e passa do limite de 2 s sem mudança de tela."
+        "9f 26,9 s (q08 em diante): a resposta que paga o gancho ('Room for sixteen billion') só chega a 73% do vídeo, depois do limite de 70%. O cubo de 1 km só é citado aos 24,1 s.",
+        "9e 26,8 s (q08): a fala diz 'taller than the Burj Khalifa', mas a caixa cobre o arranha-céu. Só sobram uns blocos cinza na borda esquerda, e a maior comparação do vídeo não se vê.",
+        "26,8 s (q08): o cubo de 1 km aparece como a caixa de papelão bege vazia do laboratório, não como o cubo de gente do gancho. O objeto perde a identidade no clímax.",
+        "20,1 s (q06): o texto na tela diz '8.3B' e embaixo 'billion humans alive today', que se lê '8,3 bilhões de bilhões'. É erro de redação visível no número central.",
+        "20,1 s (q06): sob o 8.3B há só um globo escolar pequeno no chão da Lua, sem nenhuma pessoa. O plano não mostra 'of us'.",
+        "9e 6,7 s (q02): a tela diz 16 pessoas, mas o cubo mostra 12 bonecos, fáceis de contar. O mesmo desenho de 12 volta no 16M (q05), então a escalada só existe no número, não na imagem.",
+        "9b 0 s (q00): 'EVERY HUMAN, ONE CUBE' está legível e o cubo de gente está em quadro, mas falta a parte que surpreende: o tamanho (1 km) e o 'half empty' do título. O cubo parece uma caixa na altura do peito com 12 pessoas.",
+        "0 s (q00): o segundo personagem está escondido atrás do Dr. Zoom, só com as mãos e um pedaço roxo aparecendo. Parece que o apresentador tem braços a mais.",
+        "7b 2,7-3,4 s (q01): o cubo de gente do gancho some e entra uma caixa bege vazia em outro cenário, ainda dentro dos 6 s iniciais.",
+        "10,1 s (q03): na fala 'three stories tall' a tela mostra um prédio comum, sem o cubo de 10 m ao lado. O objeto do assunto sai de cena.",
+        "13,4 s (q04): em 'A hundred meters' só há o apresentador com uma régua no gramado, sem cubo nem marcação de tamanho.",
+        "16,8 s (q05): a legenda 'people,' cai sobre a primeira fila de bonecos e repete o 'people' do subtítulo logo acima.",
+        "13-24 s: o meio repete a mesma fórmula (medida, número grande, comparação) pela terceira vez. O trecho 'But there are 8.3 billion of us. Sixteen million is a sliver.' gasta quase 5 s antes do salto para 1 km."
+      ]
+    },
+    {
+      "volta": 1,
+      "reprovado": "nota do juiz 7.0/10. Problemas: 9f 26,9 s (q08 em diante): a resposta que paga o gancho ('Room for sixteen billion') só chega a 73% do vídeo, depois do limite de 70%. O cubo de 1 km só é citado aos 24,1 s.; 9e 26,8 s (q08): a fala diz 'taller than the Burj Khalifa', mas a caixa cobre o arranha-céu. "
+    },
+    {
+      "volta": 2,
+      "nota_juiz": 7.5,
+      "problemas": [
+        "9a/9b 0 s (q00): o objeto certo está na tela, grande e com o título legível, mas o cubo de 1 km tem quase a altura do Dr. Zoom. Quem vê mudo enxerga um aquário com bonequinhos, não 1 km. A cena pedia ele 'pequenino ao pé dele', e a surpresa de escala só pode vir do plano de 1,1 s.",
+        "0 s (q00): a legenda 'Every human fits' cai sobre o cubo e repete o título 'EVERY HUMAN, 1 KM CUBE'. O texto do topo não traz a contradição, que é caber com espaço de sobra.",
+        "0-3 s (roteiro): 'Every human fits a kilometer cube' soa quebrado em inglês, porque falta o 'in'. A frase também não fala com o espectador.",
+        "3-5,4 s (q01): 'Shrink it to your waist. Squeeze out every gap' é abstrato. A fala não diz que o cubo passou a ter 1 metro; isso só aparece escrito no cartão de 6,4 s. A premissa de que os corpos são espremidos sem ar passa rápido demais.",
+        "9e 9,6 s (q03): a fala começa 'packed three stories high', mas o prédio de três andares do roteiro ainda não está no quadro. O cubo de 10 m tem menos de duas vezes a altura do Dr. Zoom, quando deveria ter cerca de seis.",
+        "9e 12,8 s (q04): o cubo de 100 m ocupa só o meio do gramado e tem cerca de duas vezes e meia a altura dele. Não parece do tamanho de um campo, e o plano saiu de frente, não 'visto de cima'.",
+        "16 s (q05): o cubo some e ficam só duas maquetes de cidade contra um fundo que também é cidade. A comparação dos 16 milhões perde o objeto do vídeo, e as maquetes se confundem com o cenário.",
+        "22,5 s (q07): o número em tela cheia mostra '10B' enquanto a fala vai dizer 'sixteen billion'. Parece contagem subindo, mas quem pausa ou vê mudo lê o número errado. Neste quadro, o cubo de 1 km aparece menor que o de 10 m no quadro q03.",
+        "9f 28,2-31 s (84% do vídeo): a promessa do título, 'With Room to Spare', só é paga em 'almost half the cube is empty'. O 16 bilhões chega a tempo, aos 22 s, mas a sobra vem depois de 'That's nearly twice what we need', que já diz quase o mesmo.",
+        "32,1 s (q10): em 'walk around every human alive', a tela mostra três personagens posando na cidade, sem o cubo nem a caminhada. A imagem não mostra o que a fala diz."
       ]
     },
     {
       "volta": 2,
-      "reprovado": "nota do juiz 7.0/10. Problemas: 9b 0 s (q00): o texto do topo diz 'TRILLION SECONDS VS HISTORY', que só anuncia uma disputa. A palavra da surpresa ('outlasts') só chega na fala depois de 1,1 s e não está escrita no quadro 0. Teto 7.; 0 s (q00): a ampulheta aparece inteira, mas é menor que o apresent"
+      "reprovado": "nota do juiz 7.5/10. Problemas: 9a/9b 0 s (q00): o objeto certo está na tela, grande e com o título legível, mas o cubo de 1 km tem quase a altura do Dr. Zoom. Quem vê mudo enxerga um aquário com bonequinhos, não 1 km. A cena pedia ele 'pequenino ao pé dele', e a surpresa de escala só pode vir do pl"
     },
     {
       "volta": 3,
-      "nota_juiz": 7.7,
-      "problemas": [
-        "0 s (q00): o quadro é forte (ampulheta colossal, 'OUTLASTS WRITTEN HISTORY' e 'A trillion seconds' legíveis), mas o lado 'história escrita' é só um pergaminho minúsculo, meio coberto pela mão. Quem vê mudo enxerga uma ampulheta, não uma disputa.",
-        "3,6 s (q01): 'You start' mostra a ampulheta pequena, flutuando acima da sombra no telhado. Logo depois do quadro colossal, a escala encolhe e o impacto cai. O roteiro diz que ela cresce até passar dos prédios, mas neste quadro ainda está bem abaixo deles.",
-        "4,98-15,1 s (q02, q03, q04): a corrida prometida no gancho só começa aos 15 s. O desvio do milhão e do bilhão ocupa cerca de 10 s, é a parte mais batida do tema e repete o atraso já apontado no último vídeo.",
-        "7,2 s (q02): 7b: o objeto muda de ampulheta para dois despertadores por volta dos 5 s, antes dos 6 s. Os relógios não têm rótulo de 'million' e 'billion', então quem vê mudo não sabe o que representam.",
-        "14,5 s (q04): '0.1%' lê bem, mas a lupa está quase toda escondida pela mão e longe da areia. A piada de procurar os grãos não se entende.",
-        "21,7 s (q06): 9e: a fala diz 'a sixth of the track', mas o troféu está a poucos passos dos personagens, e não inalcançável. O escriba sai cortado embaixo, e o placar de seis blocos tem as pontas cortadas e nenhum rótulo. É o plano central da corrida e não mostra a distância que falta.",
-        "25,3 s (q07): 9e: em 'seven hundred years' a tela traz só o rosto pensativo e a legenda 'years.'. O número completo da virada (31.700) não aparece neste quadro, e a fala o divide em dois planos.",
-        "28,9 s (q08): 9e: a fala diz 'back to back', mas os dois estão de frente e lado a lado, com o braço do escriba por cima do Dr. Zoom. O trocadilho não se lê e o plano não mostra as seis histórias enfileiradas.",
-        "3,3 s contra 29,1 s: o roteiro diz que você liga o cronômetro agora e depois que ele 'had to start in the Ice Age'. A troca de premissa é rápida e pode confundir.",
-        "32,5 s (q09): 'Your neighbors in Europe?' aparece numa cidade moderna com prédios acesos, logo depois de 'Ice Age'. O cenário quebra a viagem no tempo."
-      ]
-    },
-    {
-      "volta": 3,
-      "reprovado": "nota do juiz 7.7/10. Problemas: 0 s (q00): o quadro é forte (ampulheta colossal, 'OUTLASTS WRITTEN HISTORY' e 'A trillion seconds' legíveis), mas o lado 'história escrita' é só um pergaminho minúsculo, meio coberto pela mão. Quem vê mudo enxerga uma ampulheta, não uma disputa.; 3,6 s (q01): 'You sta"
+      "reprovado": "gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Every Human Alive Fits in a 1 km Cube, Half Empty\n1. [gancho] (7 palavras) fala: Every human fits in this kilometer cub"
     },
     {
       "volta": 4,
-      "nota_juiz": 7.8,
+      "nota_juiz": 7.2,
       "problemas": [
-        "9b 0 s (q00): a frase do gancho está partida em dois pontos da tela. 'OUTLASTS WRITTEN HISTORY' fica no topo, sem sujeito, e 'A trillion seconds' fica no meio, sobre a ampulheta. Quem vê mudo lê primeiro o topo e não sabe o que dura mais.",
-        "9c 0-3,3 s: a frase do gancho está inteira, mas só fecha em 3,3 s, acima dos ~2,5 s. O plano do escriba dormindo estica 'outlasts written history' por 2,2 s.",
-        "7c 0-3,3 s: o gancho não fala com o espectador. O 'You' só entra aos 3,3 s.",
-        "9e 27,2 s (q08): a fala diz que o timer toca hoje ('to ring today'), mas a ampulheta aparece com a areia toda em cima, como se tivesse acabado de começar. A imagem contradiz a fala.",
-        "9e 30,6 s (q09): o mamute já aparece inteiro e reconhecível durante a pergunta 'Your neighbors in Europe?', antes da resposta aos 31,1 s. A surpresa vaza. O plano pedia só uma sombra de presas, e o bolo não aparece neste quadro.",
-        "30,6 s (q09): a legenda 'in Europe?' cai sobre a mão e o rosto do apresentador, e o braço dele cobre a cabeça do mamute. O plano fica confuso.",
-        "17,0 s (q05): a cena pedia o escriba desabado, mas ele está em pé, agachado, com as mãos nos joelhos. O '1/6' do placar está apagado e sombreado, com o 6 em duas cores, e perde força no número central da corrida.",
-        "13,6 s (q04): a ampulheta está menor que no gancho e quase do tamanho da pilha de livros. O pergaminho solto na frente não diz nada novo, e o duelo de escala enfraquece.",
-        "7e: '1 trilhão de segundos = 31.700 anos' já é um fato muito repetido no nicho. O detalhe novo (seis histórias escritas, vizinhos mamutes) só chega depois dos 21 s.",
-        "Segurar, 5,7-28 s: nos quadros vistos, a ampulheta aparece igual, cheia e parada, em quase todos os planos (q01, q02, q03, q06, q07, q08, q10). O cenário troca, mas o objeto não evolui.",
-        "25,0-28,1 s: depois da resposta (31.700 anos, seis histórias), 'For a trillion-second timer to ring today, it had to start' leva 3 s de preparação até 'Ice Age'. O ritmo cai no terço final."
+        "9a/7a 0 s (q00): o cubo está grande e o título legível, mas a 'gente' lá dentro lê como fileiras de cones ou pontas de lápis, sem cabeça nem corpo. Quem vê mudo só entende que são pessoas pelo texto.",
+        "0 s (q00): o Dr. Zoom, descrito ao pé do cubo, não se distingue no quadro. Sem figura humana, o cubo parece uma caixa ou aquário, e só a nuvem sugere 1 km.",
+        "9b 0 s (q00): o texto 'EVERY HUMAN, 1 KM CUBE' é rótulo, não surpresa. Falta 'fits' ou 'half empty', que é o que espanta. A fala diz só 'this cube', sem o tamanho.",
+        "0-2,7 s: 'You and every human fit this cube' soa truncado em inglês; o natural é 'fit in this cube' ou 'fit inside this cube'.",
+        "9f 26,7 s: o 'about half', surpresa prometida no título, chega a cerca de 73% do vídeo. O 'sixteen billion' chega a 66%, no limite.",
+        "13,3 s (q04) contra 23,2 s (q07): o cubo de 100 m enche a tela, e o de 1 km aparece bem menor, flutuando, enquanto a legenda já diz 'full kilometer:'. No instante captado, a escalada anda para trás no clímax.",
+        "9e 26,5 s (q08): em 'We only fill' a tela mostra só o rosto do apresentador, sem cubo. A mão tapa parte do rosto e a legenda cai sobre a boca.",
+        "29,8 s (q09): o cubo de 1 km aparece mais baixo que os prédios do fundo e pouco maior que o Dr. Zoom, justo quando a fala diz 'that cube is taller'. A imagem contradiz a fala.",
+        "33,2 s (q10): na volta a pé, o apresentador tem cerca de um terço da altura do cubo de 1 km. A escala some e a caminhada de quase uma hora parece de segundos.",
+        "17,8-22,8 s: 'There are 8.3 billion of us. You'd need over five hundred of those.' pede uma conta de cabeça e adia o cubo de 1 km. É o trecho mais frouxo do meio.",
+        "16,6 s (q05): as duas Nova York são recortes pequenos na metade de baixo, com metade da tela em céu vazio. A comparação perde impacto."
       ]
     },
     {
       "volta": 4,
-      "reprovado": "nota do juiz 7.8/10. Problemas: 9b 0 s (q00): a frase do gancho está partida em dois pontos da tela. 'OUTLASTS WRITTEN HISTORY' fica no topo, sem sujeito, e 'A trillion seconds' fica no meio, sobre a ampulheta. Quem vê mudo lê primeiro o topo e não sabe o que dura mais.; 9c 0-3,3 s: a frase do ganch"
+      "reprovado": "nota do juiz 7.2/10. Problemas: 9a/7a 0 s (q00): o cubo está grande e o título legível, mas a 'gente' lá dentro lê como fileiras de cones ou pontas de lápis, sem cabeça nem corpo. Quem vê mudo só entende que são pessoas pelo texto.; 0 s (q00): o Dr. Zoom, descrito ao pé do cubo, não se distingue no "
     },
     {
       "volta": 5,
-      "nota_juiz": 7.6,
-      "problemas": [
-        "0 s (q00): o duelo livros x ampulheta e o texto '1 TRILLION SECONDS > HISTORY' funcionam no mudo, mas a pilha tem cerca de metade da altura da ampulheta. A proporção real é 1/6, então o choque de escala fica fraco justo no quadro que o feed mostra.",
-        "7b/9e 3,3 s (q01): em 'You start' a ampulheta some e fica só o apresentador diante de prédios. O dedo aponta para baixo, não para quem assiste. O plano dura 0,34 s e não mostra nenhum cronômetro.",
-        "9e 6,6 s (q02): a ampulheta de bolso do milhão tapa o rosto do personagem e é difícil de reconhecer. A comparação pequena x colossal quase não se lê, e a ampulheta 'colossal' é mais baixa que ele.",
-        "10,0 s (q03): os 'Z' do sono ficam em cima da legenda 'years:' quando ele já está acordado e comemorando. Isso suja a leitura do dado de 32 anos.",
-        "9e 13,3 s (q04): na fala da corrida ('it against') só aparece o escriba, com o lado direito do campo vazio. O rival não está no quadro, e a estrutura do dia é uma corrida.",
-        "5,7-12,6 s: milhão e bilhão ocupam cerca de 7 s antes de a corrida contra a história começar (12,6 s). É a mesma demora apontada no vídeo anterior, e essa escada milhão/bilhão é a parte mais batida do tema.",
-        "9e 19,9 s e 23,3 s (q06, q07): a ampulheta muda de tamanho a cada plano. No laboratório ele a chuta e ela inclina; na Lua, no clímax dos 31.700 anos, ela é pouco maior que ele. O momento de maior número é o de menor escala.",
-        "9e 29,9 s (q09): a Era do Gelo aparece com pôr do sol laranja e chão roxo, e a neve parece pipoca. Só o bloco de gelo comunica frio.",
-        "9e 33,2 s (q10): o mamute, ao fundo, parece um elefante marrom sem pelo e menor que o leão. O leão-das-cavernas não se reconhece e parece flutuar acima da sombra. A legenda 'cave lions.' cobre o corpo do mamute. O bolo de aniversário não tem relação com a fala.",
-        "O cenário do salar ao pôr do sol se repete em 5 dos 12 quadros (q00, q05, q08, q09, q10), além do último. A sequência Era do Gelo-mamutes parece o mesmo lugar do começo."
-      ]
-    },
-    {
-      "volta": 5,
-      "reprovado": "nota do juiz 7.6/10. Problemas: 0 s (q00): o duelo livros x ampulheta e o texto '1 TRILLION SECONDS > HISTORY' funcionam no mudo, mas a pilha tem cerca de metade da altura da ampulheta. A proporção real é 1/6, então o choque de escala fica fraco justo no quadro que o feed mostra.; 7b/9e 3,3 s (q01):"
-    },
-    {
-      "volta": 6,
       "nota_juiz": 7.8,
       "problemas": [
-        "9b 0 s (q00): o título '1 TRILLION SECONDS > HISTORY' é legível e o objeto está grande, mas a pilha de livros é pequena, sem rótulo e encostada na base. Quem vê mudo pode não entender que ela é toda a história escrita, e o '>' é mais abstrato que 'outlasts'.",
-        "7b 5,7-10,8 s (q02): o assunto troca cedo para a ampulhetinha do milhão e depois para o bilhão. São cerca de 5 s da comparação mais batida do nicho antes de a corrida começar, aos 10,8 s. Repete o atraso já apontado no último vídeo do canal.",
-        "17,8 s (q05): a ampulheta colossal cheia, com o apresentador ao lado, é quase a mesma imagem de 0 s e 3,7 s. Ela aparece em 7 dos 12 quadros, quase sempre cheia, e a corrida perde sensação de avanço.",
-        "22 s (q06): '~31,700' cobre o topo da ampulheta e a legenda 'years.' cai no gargalo, com 'years' escrito duas vezes. É o clímax, e três textos disputam o objeto.",
-        "9e 25,7 s (q07): a fala diz que ainda faltam 26 mil anos, mas o quadro só tem dois personagens parados na Lua, sem ampulheta nem areia restante. O número não vira imagem e metade do quadro é céu vazio.",
-        "9e 29,4 s (q08): 'Ice Age' aparece sobre um pôr do sol laranja e chão roxo. As montanhas são um painel retangular de bordas retas e os flocos são losangos pretos. Não parece frio nem Era do Gelo.",
-        "33,1 s (q09): a legenda 'Cave lions,' cobre os olhos do leão, justamente a parte do rosto que daria o susto.",
-        "36,8 s (q10): o escriba tapa parte da pintura e a legenda 'existed.' cai entre o rosto dele e o animal. Os leões pintados parecem um bicho genérico.",
-        "22-37 s: depois do clímax há cerca de 15 s com quatro ideias novas (26 mil anos, Era do Gelo, mamutes e leões, pinturas). A corrida some e a segunda metade parece outro vídeo."
+        "9b, 0 s (q00): o cubo com gente até a metade está grande e o texto se lê inteiro, mas 'EVERY HUMAN FITS. HALF EMPTY' não diz onde cabem nem o tamanho. Falta '1 km', que é o que cria o choque. Quem vê mudo enxerga uma caixa com 15 bonecos.",
+        "9c, 0 a 3,7 s: a frase do gancho ('Humanity fits inside this kilometer-wide cube.') só fecha aos 3,7 s, acima dos ~2,5 s. A palavra forte, 'kilometer', chega depois de 1,5 s, e o 'half empty' do texto só é falado aos 24,7 s.",
+        "0 s e 24,4 s (q00, q07) contra 13,9 s (q04): a escala visual se contradiz. O cubo de 1 km mostra 15 a 30 pessoas grandes, e o de 100 m mostra 70 pequenas. O maior cubo parece ter menos gente, e no q00 cada cabeça tem quase metade da altura do apresentador, então 1 km parece poucos metros.",
+        "9e, 31,4 s (q09): a fala é 'the tallest building on Earth', mas a torre aparece menor que o apresentador, como uma miniatura ao lado do troféu. A imagem desmente a fala.",
+        "18,7 a 21,3 s (q06): no '8.3 billion of us' o cubo some e entram um globo de mesa e quatro pessoas na Lua. A contagem de empilhar perde o objeto logo antes da virada.",
+        "22,5 s, 25,9 s e 34 s (q07, q10): o cubo pula do salar para a Lua e volta sem motivo na fala. No q10 a volta a pé acontece na Lua, o que confunde o lugar e tira a referência de tamanho.",
+        "27,8 a 32,8 s (q08, q09): depois da resposta (16 bilhões, metade vazia), o Burj Khalifa ocupa 5 s em três planos, e o do troféu não traz informação nova. É o trecho com mais risco de saída.",
+        "13,9 s e 17,4 s (q04, q05): a legenda central cai sobre as fileiras de gente. Ainda se lê, mas suja o objeto que a cena quer mostrar."
+      ]
+    },
+    {
+      "volta": 5,
+      "reprovado": "nota do juiz 7.8/10. Problemas: 9b, 0 s (q00): o cubo com gente até a metade está grande e o texto se lê inteiro, mas 'EVERY HUMAN FITS. HALF EMPTY' não diz onde cabem nem o tamanho. Falta '1 km', que é o que cria o choque. Quem vê mudo enxerga uma caixa com 15 bonecos.; 9c, 0 a 3,7 s: a frase do ga"
+    },
+    {
+      "volta": 6,
+      "nota_juiz": 7.2,
+      "problemas": [
+        "9a 0 s (q00): o cubo é grande e o título se lê inteiro, mas a multidão virou fileiras de dentinhos coloridos, sem cabeça nem corpo. Quem vê mudo só entende que são pessoas pelo título. O mesmo padrão volta em q07, q08, q09, q10 e q11.",
+        "9b 0 s (q00): 'ALL HUMANS: 1 KM CUBE' parece rótulo. A surpresa do título do vídeo (cabe todo mundo e sobra metade) não está escrita no quadro 0.",
+        "7c 0-3,3 s: a fala do gancho é uma frase inteira e rápida, mas em terceira pessoa ('fits every human'). O 'you' só aparece aos 6,3 s.",
+        "7b 3,3 s (q01): o assunto sai do cubo de 1 km no salar para o laboratório antes dos 6 s. O cubo de 1 m entra cortado pelo topo, e o apresentador com a régua domina o quadro.",
+        "9e 31,7 s (q09): a legenda diz 'Khalifa', mas a torre está quase toda escondida atrás do cubo. Só se veem uns degraus cinza à esquerda, então a comparação de altura não se lê nesse quadro.",
+        "21,1 s (q06): plano confuso. O bloco da humanidade corta o corpo dos personagens da fila, o apresentador tapa parte dos dois cubos e a legenda 'outside.' cai na altura dos rostos. O bloco de 8,3 bilhões mal passa do tamanho do cubo de 16 milhões.",
+        "17,6 s (q05): as duas Nova Yorks estão coladas uma na outra e encostadas no cubo. Parecem uma cidade só, e o 'almost two' não se conta com os olhos.",
+        "14,1 s (q04): uma mancha marrom desfocada e enorme ocupa o centro do quadro atrás do cubo. Parece defeito e rouba a atenção da comparação com o campo.",
+        "35,2 s (q10): três textos empilhados sobre o cubo ('4 x 1KM', 'one lap around the cube' e a legenda 'one-kilometer'). Só dois pinos estão visíveis nesse instante, ambos na face da frente, então a volta de quatro lados não se entende.",
+        "9f 26,3-29,8 s: a resposta 'about half' chega perto de 70% do vídeo, no limite. O quadro 0 já mostra o cubo pela metade, o que tira força da virada.",
+        "29,8-38,8 s: depois da resposta vêm duas comparações seguidas (Burj Khalifa e a caminhada), cerca de 9 s com o mesmo cubo no mesmo salar. O trecho parece apêndice e é onde o ritmo mais cai."
       ]
     },
     {
       "volta": 6,
-      "reprovado": "nota do juiz 7.8/10. Problemas: 9b 0 s (q00): o título '1 TRILLION SECONDS > HISTORY' é legível e o objeto está grande, mas a pilha de livros é pequena, sem rótulo e encostada na base. Quem vê mudo pode não entender que ela é toda a história escrita, e o '>' é mais abstrato que 'outlasts'.; 7b 5,7-1"
+      "reprovado": "nota do juiz 7.2/10. Problemas: 9a 0 s (q00): o cubo é grande e o título se lê inteiro, mas a multidão virou fileiras de dentinhos coloridos, sem cabeça nem corpo. Quem vê mudo só entende que são pessoas pelo título. O mesmo padrão volta em q07, q08, q09, q10 e q11.; 9b 0 s (q00): 'ALL HUMANS: 1 KM "
     }
   ],
   "avisos_leves": [],
@@ -119,61 +123,55 @@
   "cenas": [
     {
       "tipo": "gancho",
-      "fala": "A trillion seconds outlasts written history.",
-      "texto": "Outlasts written history"
+      "fala": "Humanity fits inside this kilometer-wide cube.",
+      "texto": "EVERY HUMAN FITS. HALF EMPTY"
     },
     {
       "tipo": "personagem",
-      "fala": "You start a trillion-second timer.",
-      "texto": "How long could it take?"
+      "fala": "One cubic meter. Squeeze out every gap and sixteen of you fit.",
+      "texto": "16 people in 1 cubic meter?!"
     },
     {
       "tipo": "numero",
-      "fala": "A billion seconds in, almost thirty-two years, it's one thousandth done.",
-      "texto": "32 years in. Barely any sand"
+      "fala": "Ten meters wide? Sixteen thousand people, packed three stories high.",
+      "texto": "10 METER CUBE"
     },
     {
-      "tipo": "personagem",
-      "fala": "Now race it against written history: over five thousand years.",
-      "texto": "5,000+ years. Easy win?"
+      "tipo": "numero",
+      "fala": "A hundred meters, about a football field? Sixteen million. That's almost two New York Cities.",
+      "texto": "100 METER CUBE"
     },
     {
       "tipo": "corrida",
-      "fala": "History covers about a sixth of the track.",
-      "texto": "History stops at 1/6"
-    },
-    {
-      "tipo": "numero",
-      "fala": "The trillion needs about thirty-one thousand, seven hundred years.",
-      "texto": "1 trillion seconds"
-    },
-    {
-      "tipo": "comparacao",
-      "fala": "That's almost six written histories, back to back.",
-      "texto": "Almost 6 histories in a row"
+      "fala": "But there are 8.3 billion of us.",
+      "texto": "STILL WAY TOO SMALL"
     },
     {
       "tipo": "revelacao",
-      "fala": "For a trillion-second timer to ring today, it had to start in the Ice Age.",
-      "texto": "Rings today. Started: Ice Age"
+      "fala": "Now a full kilometer: room for sixteen billion.",
+      "texto": "1 KM CUBE: 16 BILLION PEOPLE"
     },
     {
-      "tipo": "lista",
-      "fala": "Your neighbors in Europe? Mammoths and cave lions.",
-      "texto": "Something moves in the snow"
+      "tipo": "comparacao",
+      "fala": "We only fill about half. The rest is empty.",
+      "texto": "ALMOST HALF EMPTY"
+    },
+    {
+      "tipo": "corrida",
+      "fala": "And the cube still towers over the Burj Khalifa, the tallest building on Earth.",
+      "texto": "TALLER THAN ANY BUILDING"
     },
     {
       "tipo": "final",
-      "fala": "And your trillion-second timer has no written start time, because",
-      "texto": "Start time: never written down"
+      "fala": "Yet you could walk around all of humanity, four kilometers, in under an hour, because",
+      "texto": "ALL HUMANITY: A 4 KM LAP"
     }
   ],
   "fontes": [
-    "https://danielmiessler.com/blog/million-billion-trillion",
-    "https://getty.edu/news/where-did-writing-come-from",
-    "https://www.metmuseum.org/en/essays/the-origins-of-writing",
-    "https://archeologie.culture.gouv.fr/chauvet/en/fauna",
-    "https://www.metmuseum.org/essays/chauvet-cave-ca-30000-b-c",
-    "https://artsandculture.google.com/story/QgUhJ4uyrzHaLg"
+    "https://www.syfy.com/syfy-wire/the-human-cube-the-volume-of-humanity",
+    "https://www.worldometers.info/world-population/",
+    "https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/population/population-estimates/new-york-city-population-estimates-and-trends-march-2026.pdf",
+    "https://www.skyscrapercenter.com/building/burj-khalifa/3",
+    "https://en.wikipedia.org/wiki/Preferred_walking_speed"
   ]
 }

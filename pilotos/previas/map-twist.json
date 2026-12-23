@@ -1,169 +1,171 @@
 {
-  "titulo": "Baarle: the house that switched countries twice",
-  "pauta": "Baarle: the town where your front door decides your country",
-  "duracao": 39.815,
+  "titulo": "Chile Is Longer Than Lisbon to Moscow. Blame a Wall 🇨🇱",
+  "pauta": "Chile is about as long as Europe is wide",
+  "duracao": 40.39,
   "nota_retencao": 8.5,
   "motivos": [
     "gancho sem número, pergunta ou contradição"
   ],
-  "nota_juiz": 8.2,
+  "nota_juiz": 7.2,
   "voltas": [
     {
       "volta": 1,
-      "nota_juiz": 6.8,
-      "problemas": [
-        "9d/9e 27,9 s (q08): a fala e a legenda dizem 'two mayors' e a tela mostra só a estrada vazia com duas placas em branco. Não há prefeito, prefeitura nem apresentador no quadro. É o defeito mais grave.",
-        "9b 0 s (q00): a casa dividida nas duas bandeiras é grande e clara, mas o texto 'Baarle: 🇧🇪 or 🇳🇱?' só pergunta qual país. A surpresa da fala e do título ('uma casa em dois países') não está escrita. O histórico do canal já apontava esse mesmo texto.",
-        "0 s: a pergunta 'qual dos dois países?' repete o ângulo do título recente 'one house, two countries. Which one wins?', citado nos dados do canal.",
-        "0 s (q00): a legenda 'Baarle:' repete a palavra do título do topo e encosta na mão e no rosto do apresentador.",
-        "Estrutura de hoje: a pergunta sem resposta deveria abrir o vídeo, mas 'Which country is your house in?' só é dita aos 21,95 s. Até lá são fatos em sequência, sem uma dúvida aberta em voz alta.",
-        "3,6 a 8,3 s: 'Baarle sits right where Belgium meets the Netherlands, and your house might too' é morno e repete o gancho. Gasta quase 5 s no trecho em que o público mais sai. 'Your house might too' também fica solto, sem dizer o quê.",
-        "7,0 s (q02): a casa deixa de ser a das duas bandeiras e vira uma casinha bege genérica com uma faixa de cruzes. O objeto do gancho se perde e nada ali diz 'dois países'.",
-        "8,3 s e 18,4 s: a fala diz 'the border isn't a line' e dez segundos depois 'So a border line can run straight through a living room'. O roteiro se contradiz.",
-        "10,5 s (q03): o texto diz '22 pieces counted on the map', mas o mapa desenhado tem cerca de 8 retalhos amarelos. Quem contar vê que não bate. O mapa-múndi ao fundo também não mostra Baarle.",
-        "9e 20,9 s (q06): na fala 'a living room' aparece um sofá todo azul diante do mapa-múndi. Não se vê a fronteira cruzando a sala nem os dois países, e o apresentador está agachado na frente do sofá, não sentado. A imagem mais forte do tema se perde.",
-        "17,4 s (q05): o quadro mostra só a bandeira holandesa cortada na borda. A ideia de país dentro de país dentro de país não aparece.",
-        "27,2 a 33,7 s: depois da resposta (cerca de 61% do vídeo), prefeitos, conselhos e 1995 entram como lista de fatos sem ligação com a porta. A tensão cai no fim.",
-        "34,9 s (q10): o close do apresentador diante do fundo da sala de mapas não mostra casa, porta nem bandeira enquanto a fala avisa para conferir o país da casa."
-      ]
-    },
-    {
-      "volta": 1,
-      "reprovado": "nota do juiz 6.8/10. Problemas: 9d/9e 27,9 s (q08): a fala e a legenda dizem 'two mayors' e a tela mostra só a estrada vazia com duas placas em branco. Não há prefeito, prefeitura nem apresentador no quadro. É o defeito mais grave.; 9b 0 s (q00): a casa dividida nas duas bandeiras é grande e clara, "
+      "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop; gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Chile Is Longer Th"
     },
     {
       "volta": 2,
-      "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Baarle: the border runs through 90 homes\n1. [gancho] (7 palavras) fala: In Baarle, your house straddl"
+      "nota_juiz": 6.7,
+      "problemas": [
+        "9g: o vídeo tem 47 s e o alvo é 32 a 45 s. A sobra está no miolo histórico (18,6 a 32,6 s) e no tratado (37 a 43 s).",
+        "9a/9b 0 s (q00): o Chile está no quadro, mas como uma fita que chega só ao peito da Pina. Quem vê mudo não percebe um país enorme: a imagem contradiz 'mais comprido que Lisboa a Moscou'.",
+        "9b 0 s (q00): o texto 'CHILE > LISBON TO MOSCOW' usa um sinal de matemática no lugar da palavra que cria a surpresa. 'Longer' não está escrito, e Lisboa e Moscou não aparecem identificadas no mapa do fundo.",
+        "0 s: a fala 'Chile outstretches Lisbon to Moscow' é uma frase inteira, mas 'outstretches' é um verbo raro e duro de ouvir. O gancho também não fala com o espectador nem lança pergunta; a primeira pergunta só vem aos 15,4 s.",
+        "7b 3,5 a 4,3 s (q01): o Chile some do quadro. A Pina corre por uma rua de tijolos genérica, sem Lisboa, Moscou nem Chile, justo no trecho em que o público mais sai. Pelo roteiro, de 3,5 a 7,4 s a tela fica só com a rota e os pinos.",
+        "9e 12,8 s (q03): a fala dá a largura média do Chile e a tela mostra só uma régua sozinha no tapete. Sem o Chile ao lado, os 177 km não têm comparação e o contraste comprido x fino se perde.",
+        "9e 17,0 s (q04): na fala 'draws a country like that' aparece só o lápis e a Pina apontando para fora. O Chile sendo riscado não está visível nesse quadro.",
+        "25,5 s (q06): o Pacífico do Chile aparece como ilhota tropical com palmeira. Não lembra a costa chilena nem mostra o vale espremido entre montanha e mar.",
+        "9e 29,8 s (q07): 'Mapuche land further south' é mostrado com uma única árvore em forma de cogumelo num chão de neve. Não há mata, mapa nem indicação de sul, e no quadro o respeito parece só a Pina careca parada.",
+        "9f 32,6 s: a resposta prometida no título (o muro) só é dita com todas as letras a 70% do vídeo, no limite. Antes dela vêm 14 s de datas e nomes: 1541, Santiago, 1884, Peru, Bolívia, Mapuche.",
+        "38,3 s (q09): o tratado com a Argentina desce sobre a mesma rua de tijolos do começo, sem Andes, Chile nem Argentina. O texto 'signed on paper' não acrescenta nada.",
+        "37 a 43 s: depois do muro o vídeo abre outra explicação (o tratado de 1881). O detalhe é bom, mas chega como apêndice e adia o fim.",
+        "42,6 s (q10): uma forma amarela cortada na borda esquerda não se reconhece e distrai da linha vermelha nos picos."
+      ]
+    },
+    {
+      "volta": 2,
+      "reprovado": "nota do juiz 6.7/10. Problemas: 9g: o vídeo tem 47 s e o alvo é 32 a 45 s. A sobra está no miolo histórico (18,6 a 32,6 s) e no tratado (37 a 43 s).; 9a/9b 0 s (q00): o Chile está no quadro, mas como uma fita que chega só ao peito da Pina. Quem vê mudo não percebe um país enorme: a imagem contradiz "
     },
     {
       "volta": 3,
+      "nota_juiz": 6.9,
+      "problemas": [
+        "9e 7,9 s (q02): a fala e o número dizem que o Chile tem 4.270 km e é maior que a rota, mas o Chile desenhado aparece MENOR que a rota embaixo, que vai de uma borda à outra do quadro. A imagem desmente a promessa do gancho no momento da prova.",
+        "4,0 s e 7,9 s (q01, q02): as placas das cidades na rota saem como caixas pretas com riscos, sem LISBON nem MOSCOW legíveis, e os pinos estão cortados nas bordas. Quem vê mudo não sabe que comparação é essa.",
+        "9a/9b 0 s (q00): o Chile está grande e o gancho é legível, mas o título do topo diz só 'LONGER THAN LISBON TO MOSCOW', sem o sujeito. 'Chile' aparece só na legenda pequena, e a forma lisa com as cores da bandeira parece uma meia ou um taco para quem não conhece o contorno.",
+        "0 s e 4,0 s (q00, q01): a legenda central passa por cima do olho e do rosto da Pina, tapando a reação dela no trecho em que o público mais sai.",
+        "9d 6,4-9,6 s e 11,2-14,5 s: dois planos de número com mais de 3 s cada, sem a Pina nos quadros vistos (q02, q03) e com o mesmo cenário e enquadramento. O ritmo cai logo depois do gancho.",
+        "28,5-40,3 s: a resposta (o muro dos Andes) chega aos 24 s; depois vêm 12 s de história com duas datas, quatro povos ou países e um tratado. Parece aula e é onde o vídeo enrola.",
+        "28,5-37 s: a ordem do tempo anda para trás, de 'By 1884' para 'An 1881 treaty', e confunde quem acompanha a história da linha.",
+        "35,6 s (q09): atrás da serra aparece uma placa do cenário com as letras 'Al', cortada pela montanha. Numa cena sobre os Andes, parece erro de lugar ou sobra de outro vídeo.",
+        "27,7 s (q07): a fala diz que o Chile cresceu para o sul, mas o quadro mostra um Chile pequeno flutuando sobre a estrada, menor que a Pina. Não se lê crescimento nem direção.",
+        "19,8 s (q05): o colono espanhol de gorro roxo caído e túnica parece um gnomo, não um colono de 1541, e a legenda 'founded' cobre a mão dele e a casa."
+      ]
+    },
+    {
+      "volta": 3,
+      "reprovado": "nota do juiz 6.9/10. Problemas: 9e 7,9 s (q02): a fala e o número dizem que o Chile tem 4.270 km e é maior que a rota, mas o Chile desenhado aparece MENOR que a rota embaixo, que vai de uma borda à outra do quadro. A imagem desmente a promessa do gancho no momento da prova.; 4,0 s e 7,9 s (q01, q02)"
+    },
+    {
+      "volta": 4,
       "nota_juiz": 7.0,
       "problemas": [
-        "9f 33,4-36,3 s: a resposta ('What counts is where your front door is') só começa a 74% do vídeo e termina a 81%, depois do limite de 70%. Isso trava a nota em 7.",
-        "7,5-18,7 s (q02, q03, q04): são 11 s de contagem de enclaves (22 pedaços, 'to be exact', dois deles, sete pedaços) entre o gancho e a pergunta. A casa que troca de país some da história, e é o trecho com mais risco de perder público.",
-        "18,7 s: a estrutura de hoje pede uma pergunta de geografia que segure o vídeo, mas 'So what decides which country you live in?' só chega a 42% do tempo. Até lá não há pergunta aberta.",
-        "16,3 s (q04): a fala e a legenda dizem 'seven bits', mas o quadro mostra só três bandeiras holandesas soltas na estrada. O plano dura 0,6 s, pouco para contar sete, e nada nele mostra que esses pedaços ficam dentro da Bélgica (9e).",
-        "12,5-15 s: 'of Belgium, to be exact' gasta 2,5 s sem informação nova, com a piada da régua e da bandeira. A mesma régua volta aos 23-24,7 s (q06).",
-        "36,8 s (q09): na fala 'They swapped her door', a porta ainda está do lado holandês e uma nuvem lilás com a perna de Pina cobre o lado belga, para onde ela vai. O gesto que resolve a história fica confuso neste quadro.",
-        "32,7 s (q08): em 'make an exception' aparece um livro ou quadro vinho liso, sem texto nem símbolo. Quem vê mudo não entende que é uma regra e que o pedido foi negado.",
-        "4,1 s (q01): Pina cobre boa parte do sofá, que é escuro e se confunde com o fundo, e a legenda passa sobre o rosto. O sofá, assunto da fala, é o que menos se vê.",
-        "g) 45 s: está no teto do alvo de 32 a 45 s, sem folga, por causa do bloco dos enclaves."
-      ]
-    },
-    {
-      "volta": 3,
-      "reprovado": "nota do juiz 7.0/10. Problemas: 9f 33,4-36,3 s: a resposta ('What counts is where your front door is') só começa a 74% do vídeo e termina a 81%, depois do limite de 70%. Isso trava a nota em 7.; 7,5-18,7 s (q02, q03, q04): são 11 s de contagem de enclaves (22 pedaços, 'to be exact', dois deles, sete"
-    },
-    {
-      "volta": 4,
-      "nota_juiz": 7.8,
-      "problemas": [
-        "9e 3,5 s (q01): a fala diz 'Your sofa's in Belgium', mas o sofá aparece cortado na borda direita e parece um bloco bege. A bandeira belga descrita na cena não aparece no quadro, e o fundo é um mapa-múndi genérico. É o mesmo defeito já apontado no vídeo anterior, no trecho em que o público mais sai.",
-        "7b 3,5 s (q01): a casa dividida some da tela logo após o gancho e só volta aos 5 s, já com outro formato (telhado em ponta no q02, frontão em degraus no q00). O objeto do assunto não fica contínuo nos 6 s iniciais.",
-        "9c 0 a 3,5 s: a frase do gancho só fecha por volta de 3,5 s ('In Baarle, your house can change countries'), acima dos 2,5 s pedidos.",
-        "0 s (q00): a casa ocupa só o canto inferior direito e o apresentador é maior que ela. Título, Baarle e bandeiras estão legíveis, mas o objeto principal poderia dominar mais o quadro.",
-        "9e 21,1 s (q06): em 'was suddenly' a senhora está com cara de tédio, não de susto, e a bandeira holandesa já está parada no lugar. Neste quadro a troca, que é o momento mais forte da história, não se lê.",
-        "17,6 s (q05): a casa já aparece com a porta no lado holandês, sem que nada chame atenção para isso. No q00 e no q03 a porta estava no lado belga, então quem repara vê um erro de continuidade.",
-        "34,9 a 37 s: 'Same house, same sofa, new country' contradiz a fala anterior, 'she was back in Belgium'. Ela voltou ao país de origem, não foi para um novo, e o fecho perde precisão.",
-        "25,8 a 30 s: o trecho da recusa ('She didn't want to emigrate, but the towns couldn't make an exception') atrasa a solução, e no q08 a tela mostra só um envelope, sem a casa nem a senhora."
+        "9a 0 s (q00): o Chile está grande e em pé, mas é uma tira marrom-escura de contorno grosso, com a estrela e os detalhes quase apagados. Sem a legenda parece bacon ou madeira queimada. Não há bandeira do Chile legível no quadro.",
+        "9b 0 s (q00): o texto 'CHILE > LISBON TO MOSCOW' é legível e diz o mesmo que a fala, mas a imagem só mostra o Chile ao lado da Pina. Falta a rota Lisboa-Moscou, então a surpresa depende só de ler. O título ainda cobre os pinos do mapa da parede.",
+        "7c 0 s: 'Chile outstretches Lisbon to Moscow' é afirmação seca, sem 'you'. O espectador só entra aos 3,5 s ('You'd fly about'). 'Outstretches' é verbo raro e pesado para a primeira palavra forte.",
+        "9e 4,1 s (q01) e 8,2 s (q02): as placas da rota se sobrepõem e se lê 'LISBC MOSCOW'. O N de LISBON some nos dois quadros, justo na comparação que sustenta o vídeo.",
+        "9e 8,2 s (q02): o Chile deitado sai pelas duas bordas do quadro enquanto a rota cabe inteira. Não se veem as pontas do Chile, então não dá para ver quanto sobra. A ilha tropical com palmeira também não ajuda a entender a escala.",
+        "8,2 s (q02): '4,270' aparece duas vezes ao mesmo tempo, no número gigante e na legenda.",
+        "9e 12,3 s (q03): em 'to spare' só há a Pina se espreguiçando numa rua de tijolos, sem Chile, rota nem sobra. É um respiro sem informação logo depois do gancho.",
+        "16,4 s (q04): na fala '177 kilometres' não há régua nem marca de largura no Chile. O número fica só na legenda, e a legenda cobre o peito da Pina e encosta no mapa.",
+        "28,7 s (q07): a fala é 'north and south', mas nada no quadro indica norte ou sul. O Chile aparece só um pouco menor, sem seta nem marca do tamanho anterior, e o crescimento não se lê num quadro parado.",
+        "32,8 s (q08): a serra tampa a Pina e o topógrafo. Sobram as sombras e pedaços de mão na estrada, o que parece erro de desenho. O tratado que a cena promete não aparece, e a bandeira do Chile está cortada na borda esquerda.",
+        "36,9 s (q09): '1884' aparece no número gigante e de novo na legenda, com um despertador numa rua genérica. Nada liga a data ao Chile ou ao deserto.",
+        "41,0 s (q10): a terra mapuche é um retângulo verde pequeno no Chile cinza, com uma árvore grande encostada nele. Sem nome na tela, quem não conhece os mapuches não entende o que acendeu.",
+        "3) 30 a 42 s: depois que o muro dos Andes é explicado (25,9 a 30,5 s), entram mais 11 s com 1881, Argentina, 1884, Peru, Bolívia e mapuches. A curiosidade já foi paga e esse trecho parece aula, com muitos nomes e datas.",
+        "9g: a soma das cenas dá 45,1 s, no teto do alvo de 32 a 45 s, sem folga."
       ]
     },
     {
       "volta": 4,
-      "reprovado": "nota do juiz 7.8/10. Problemas: 9e 3,5 s (q01): a fala diz 'Your sofa's in Belgium', mas o sofá aparece cortado na borda direita e parece um bloco bege. A bandeira belga descrita na cena não aparece no quadro, e o fundo é um mapa-múndi genérico. É o mesmo defeito já apontado no vídeo anterior, no tr"
+      "reprovado": "nota do juiz 7.0/10. Problemas: 9a 0 s (q00): o Chile está grande e em pé, mas é uma tira marrom-escura de contorno grosso, com a estrela e os detalhes quase apagados. Sem a legenda parece bacon ou madeira queimada. Não há bandeira do Chile legível no quadro.; 9b 0 s (q00): o texto 'CHILE > LISBON T"
     },
     {
       "volta": 5,
-      "nota_juiz": 8.2,
-      "problemas": [
-        "9a/9b 0 s (q00): a casa está grande e o título se lê, mas a Pina cobre boa parte da metade belga (o preto some e o amarelo fica quase todo tapado). Quem vê mudo reconhece a Holanda, mas não a Bélgica, e perde o contraste 'dois países'.",
-        "0 s (q00): a legenda 'In Baarle,' cai sobre a mão e a borda do rosto da Pina e repete a palavra que já está no título.",
-        "9c 0-3,4 s: a frase do gancho só fecha em 'countries' perto de 3 s. O primeiro plano (1,2 s) diz só 'In Baarle, houses', sem a surpresa na voz.",
-        "9f 28,1 s (q08): a pergunta 'which country do you live in?' fecha aos 10 s, e a resposta 'the door decides' só começa aos 28,1 s e termina aos 30,3 s, de 70% a 76% do vídeo. Passa um pouco do limite de 70%.",
-        "10-15 s (q03, q04): o trecho dos 22 pedaços sai da casa e da pergunta por 5 s. O mapa é uma mancha azul com quadradinhos, sem nome nem bandeira belga nos quadros vistos. Em q03 o chapéu cobre parte dos retalhos.",
-        "9e 25,3 s (q07): a fala diz 'her house was Dutch', mas metade da casa segue nas cores belgas. A bandeira holandesa em cima ajuda, mas a imagem ainda diz 'metade e metade' antes de a regra da porta ser explicada.",
-        "9e 32,6 s (q09): a legenda já está em 'door with' e a porta continua do lado holandês, com a Pina parada de cara fechada. A troca, que é a solução da história, ainda não aparece neste quadro.",
-        "36,1-38,1 s (q10): três planos de 0,5 s, 0,65 s e 0,9 s em cenários diferentes logo depois da festa. É rápido demais para ler casa, sofá e duas trocas de bandeira no celular."
-      ]
-    },
-    {
-      "volta": 5,
-      "reprovado": "nota do juiz 8.2/10. Problemas: 9a/9b 0 s (q00): a casa está grande e o título se lê, mas a Pina cobre boa parte da metade belga (o preto some e o amarelo fica quase todo tapado). Quem vê mudo reconhece a Holanda, mas não a Bélgica, e perde o contraste 'dois países'.; 0 s (q00): a legenda 'In Baarle"
+      "reprovado": "gancho com frase cortada: a fala do gancho termina com o resultado e ponto (. ! ?), sem vírgula no fim\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Chile Is Longer Than Lisbon to Moscow. Blame a Wall 🇨🇱\n1. [gancho] (5 palavras) fala: If you tippe"
     },
     {
       "volta": 6,
-      "nota_juiz": 8.2,
+      "nota_juiz": 7.2,
       "problemas": [
-        "29,6-30,8 s (q09): a troca da porta pela janela, que é a virada da história, tem só 1,2 s para dois movimentos (porta cruza a linha, janela aparece). A dança que vem depois ocupa 3 s. O momento mais surpreendente é o mais apertado do vídeo.",
-        "9e 30,7 s (q09): a fala diz 'she swapped her door', mas quem aparece comemorando ao lado da casa é o apresentador. A senhora não está no quadro da própria solução.",
-        "9e 34,1 s (q10): a fala é 'Same house, same sofa', mas o apresentador sentado esconde quase todo o sofá e tapa parte da porta verde, justamente o objeto que decidiu o país. A legenda também encosta no rosto.",
-        "20,8-28,1 s (roteiro e q08): a casa fica inteira holandesa em 'her house was Dutch' e, no trecho seguinte, aparece metade belga e metade holandesa. Sem uma ligação clara, quem vê mudo pode achar que é outra casa ou que a regra mudou.",
-        "7,1-7,9 s (roteiro): a pergunta central 'So which country' vai para um marco de pedra na neve, cenário sem relação com Baarle, por 0,8 s. Tira o público da casa na hora da pergunta.",
-        "27,3 s (q08): a bandeira holandesa sai cortada pela borda direita e a casa encosta na borda. Em 6,8 s (q02) e 20,5 s (q06) a casa também encosta ou corta à direita.",
-        "0 s (q00): o quadro 0 tem casa, título e bandeira legíveis, mas só a bandeira belga aparece em cima. A troca prometida em 'swaps country' só é vista depois de 1,3 s; no quadro parado do feed, ela depende do texto.",
-        "0-9 s: a casa dividida entre dois países fica perto do título recente 'one house, two countries. Which one wins?'. O ângulo novo (a senhora que trocou a porta) só entra aos 13,7 s."
+        "9a 0 s (q00): o Chile está no quadro 0, mas parece uma meia ou perna listrada. A bandeira aparece escurecida (branco virou cinza, estrela cinza) e não há contorno de mapa nem a palavra CHILE presa ao objeto. Quem vê mudo depende só do título.",
+        "0 s (q00): a sobra amarela, que é a prova do gancho, está pequena e em mostarda escuro. A barra da rota tem só as bandeirinhas de Portugal e Rússia, sem os nomes das cidades, e o 'mais comprido' quase não se nota.",
+        "0 s (q00): o texto 'CHILE > LISBON TO MOSCOW' usa um sinal de maior fino que lê como seta ou item de menu. A palavra da surpresa ('longer') não está escrita.",
+        "7,3 s (q02): as duas placas embaixo da rota, que deviam dizer LISBON e MOSCOW, são blocos pretos ilegíveis. É a cena que prova os 360 km, e sem os nomes a comparação se perde.",
+        "7,3 s (q02): '360 km' no alto e '360 kilometres' na legenda repetem o número, enquanto a ponta amarela de que o texto fala está escura e pequena no canto direito.",
+        "11,0 s (q03): o '177 km' aparece três vezes no mesmo quadro (número grande, legenda e régua), e o da régua está borrado em preto.",
+        "18,4 s (q05): 'Spain founded Santiago' mostra uma casa genérica numa estrada asfaltada, com placas azul e vermelha vazias. Nada diz Santiago nem Espanha, e o colono de capacete com penacho parece soldado romano.",
+        "9e 22,0 s (q06): na fala-chave 'The Andes blocked the east' o quadro é um clarão de raios amarelos com silhuetas pretas e uma nuvem lilás solta. Neste instante não se reconhece a cordilheira nem o bloqueio, que é a resposta do vídeo.",
+        "25,7 s (q07): o tratado Chile-Argentina cai numa rua de casas de tijolo com empena holandesa, cenário sem relação com o assunto. O pergaminho fica atrás do 1881 e da legenda.",
+        "33,0 s (q09): a placa verde 'MAPUCHE LAND' está ilegível, letras pretas sobre verde. A legenda também cobre o mapa bem no meio.",
+        "25,5 a 36,5 s: depois da resposta (Andes, 21-25 s) vêm cerca de 11 s de datas e tratados (1881, Argentina, 1884, Peru, Bolívia, Mapuche). São cinco informações seguidas, tom de aula, e é o trecho com mais risco de perder o público.",
+        "36,7 s (q10): há uma lápide cinza com letras cortadas ('AlB') atrás da Pina, sobra de cenário sem relação com o Chile.",
+        "7c 0 s: o gancho não fala com o espectador nem o convida a adivinhar; é uma afirmação seca."
       ]
     },
     {
       "volta": 6,
-      "reprovado": "nota do juiz 8.2/10. Problemas: 29,6-30,8 s (q09): a troca da porta pela janela, que é a virada da história, tem só 1,2 s para dois movimentos (porta cruza a linha, janela aparece). A dança que vem depois ocupa 3 s. O momento mais surpreendente é o mais apertado do vídeo.; 9e 30,7 s (q09): a fala di"
+      "reprovado": "nota do juiz 7.2/10. Problemas: 9a 0 s (q00): o Chile está no quadro 0, mas parece uma meia ou perna listrada. A bandeira aparece escurecida (branco virou cinza, estrela cinza) e não há contorno de mapa nem a palavra CHILE presa ao objeto. Quem vê mudo depende só do título.; 0 s (q00): a sobra amare"
     }
   ],
-  "avisos_leves": [],
+  "avisos_leves": [
+    "gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena"
+  ],
   "roteiro_por": "claude-code",
   "status": "pronto",
   "cenas": [
     {
       "tipo": "gancho",
-      "fala": "In Baarle, houses can switch countries.",
-      "texto": "Baarle: house swaps country"
+      "fala": "Chile outstretches Lisbon to Moscow.",
+      "texto": "Chile > Lisbon to Moscow"
     },
     {
-      "tipo": "lista",
-      "fala": "Your sofa's in Belgium, your kitchen's in the Netherlands.",
-      "texto": "One house, split by a border"
-    },
-    {
-      "tipo": "personagem",
-      "fala": "So which country do you live in?",
-      "texto": "The sofa's? Or the kitchen's?"
-    },
-    {
-      "tipo": "mapa",
-      "fala": "Around here, Belgium comes in twenty-two pieces, surrounded by Dutch land.",
-      "texto": "22 bits of Belgium 🇧🇪"
+      "tipo": "comparacao",
+      "fala": "Tip it sideways from Lisbon, and it ends about 360 kilometres past Moscow.",
+      "texto": "Chile sticks out past Moscow"
     },
     {
       "tipo": "numero",
-      "fala": "In 1995, an 84-year-old woman had a perfectly Belgian house.",
-      "texto": "1995: her house is Belgian 🇧🇪"
+      "fala": "Yet on average, it's only 177 kilometres wide.",
+      "texto": "Chile's average waist"
     },
     {
       "tipo": "personagem",
-      "fala": "Then surveyors remeasured the border, and suddenly her house was Dutch.",
-      "texto": "My house is Dutch now?! 🇳🇱"
+      "fala": "So who draws a country that thin?",
+      "texto": "My ruler barely fits!"
+    },
+    {
+      "tipo": "mapa",
+      "fala": "Spain founded Santiago between the Andes and the Pacific.",
+      "texto": "Mountains one side, ocean the other"
     },
     {
       "tipo": "revelacao",
-      "fala": "Why? The new line left her front door on the Dutch side, and the door decides.",
-      "texto": "Your front door decides"
+      "fala": "The Andes blocked the east, so Chile grew north and south.",
+      "texto": "⬆️ The Andes were the wall ⬇️"
     },
     {
-      "tipo": "passos",
-      "fala": "She refused to become Dutch, so she swapped her door with the window beside it. Belgian again!",
-      "texto": "Move the door, change country"
+      "tipo": "personagem",
+      "fala": "In 1881, a treaty with Argentina mostly followed the peaks.",
+      "texto": "🇨🇱 The peaks are our border 🇦🇷"
+    },
+    {
+      "tipo": "mapa",
+      "fala": "By 1884, Chile had taken Peruvian and Bolivian desert, plus Mapuche land.",
+      "texto": "New desert north, Mapuche land south"
     },
     {
       "tipo": "final",
-      "fala": "Same house, same sofa, two switches. And that's how,",
-      "texto": "One house, two switches"
+      "fala": "Chile couldn't grow wider, so it grew longer. That's why",
+      "texto": "Lisbon to Moscow: too short for Chile"
     }
   ],
   "fontes": [
-    "https://www.defactoborders.org/places/baarle/crazy-border-stories",
-    "https://www.atlasobscura.com/places/voordeurwissel",
-    "https://www.wolfstad.com/2008/05/the-crazy-borders-of-baarle/",
-    "https://en.wikipedia.org/wiki/Baarle-Hertog",
-    "https://en.wikipedia.org/wiki/Baarle"
+    "https://en.wikipedia.org/wiki/Geography_of_Chile",
+    "https://worldcountrydata.com/en/distance/lisbon-to-moscow",
+    "https://www.airmilescalculator.com/distance/svo-to-lis/",
+    "https://www.slate.com/articles/news_and_politics/explainer/2010/03/why_is_chile_so_long_and_skinny.html",
+    "https://en.wikipedia.org/wiki/Boundary_Treaty_of_1881_between_Chile_and_Argentina",
+    "https://en.wikipedia.org/wiki/War_of_the_Pacific",
+    "https://en.wikipedia.org/wiki/Occupation_of_Araucan%C3%ADa"
   ]
 }
