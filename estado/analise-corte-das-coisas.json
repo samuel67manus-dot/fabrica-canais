@@ -7,23 +7,23 @@
       "seguidores": 3,
       "n": 15,
       "recentes": [
-        "Refrigerante sacudido espuma, mas a pressão não sobe",
+        "Como a geladeira gela?",
         "O palito de fósforo não tem fósforo",
-        "Como a chave abre a fechadura?",
-        "Por que cortar cebola faz chorar?",
-        "A água passa dos 100 °C na panela de pressão"
+        "O zíper abria sozinho até perder os ganchos",
+        "Refrigerante sacudido espuma, mas a pressão não sobe",
+        "Como a chave abre a fechadura?"
       ],
-      "mediana_views": 41,
+      "mediana_views": 82,
       "top": [
         [
           "A água passa dos 100 °C na panela de pressão",
-          1067,
-          null
+          1079,
+          34.63
         ],
         [
           "Como uma bolinha faz a caneta escrever?",
           995,
-          23.32
+          23.36
         ],
         [
           "Como o micro-ondas esquenta a comida?",
@@ -33,32 +33,32 @@
       ],
       "fracos": [
         [
-          "Como a tela sabe onde você tocou?",
+          "O zíper abria sozinho até perder os ganchos",
           0,
           null
         ],
         [
-          "Por que o pão cresce?",
+          "Por que a bolha de sabão é redonda?",
           0,
           null
         ]
       ],
-      "retencao_media": 29.4,
-      "retencao_top": 28.9,
-      "retencao_fracos": 25.7,
-      "assistido_s": 20.6,
-      "engajamento_mediano": 2.44
+      "retencao_media": 30.4,
+      "retencao_top": 29.9,
+      "retencao_fracos": 30.5,
+      "assistido_s": 19.8,
+      "engajamento_mediano": 1.87
     },
     "tiktok": {
       "plataforma": "tiktok",
       "seguidores": 0,
-      "n": 10,
+      "n": 11,
       "recentes": [
+        "Como a geladeira gela? A geladeira não fabrica frio. Ela tira o calor de dentro e joga para fora. E para onde vai esse calor? Narração com voz sintética e imagens geradas por IA.",
         "Como a chave abre a fechadura? Cada chave tem dentes de um jeito. Uma chave errada até entra na fechadura, mas não gira. O que lá dentro sabe a diferença? Narração com voz sintética e imagens geradas por IA.",
         "Por que cortar cebola faz chorar? A cebola não te faz chorar por acaso. É uma defesa da planta. Mas como um legume consegue atacar o seu olho? Narração com voz sintética e imagens geradas por IA.",
         "Como o micro-ondas esquenta a comida? O micro-ondas esquenta a comida sem fogo e sem chapa quente. O calor nasce dentro da própria comida. O que, afinal, esquenta o prato? Narração com voz sintética e imagens geradas por IA.",
-        "Como uma bolinha faz a caneta escrever? Na ponta da sua caneta tem uma bolinha. É por causa dela que a caneta escreve. Mas como uma bolinha escreve? Narração com voz sintética e imagens geradas por IA.",
-        "Por que a pipoca estoura? Um grão de milho duro vira uma nuvem branca em segundos, e ninguém abre o grão. Então, o que faz a pipoca estourar? Narração com voz sintética e imagens geradas por IA."
+        "Como uma bolinha faz a caneta escrever? Na ponta da sua caneta tem uma bolinha. É por causa dela que a caneta escreve. Mas como uma bolinha escreve? Narração com voz sintética e imagens geradas por IA."
       ],
       "zerado": true
     }
@@ -81,17 +81,19 @@
     "Ritmo de publicação: cada Short rende mais com 2 a 4 por semana. Não use hashtags no Short, porque elas estão associadas a cerca de 10% menos views."
   ],
   "linhas": [
-    "experimento (Shorts curtos com loop, desde 2026-12-20): 1 Shorts novos, mediana 1067 views em ~40 h (16.4x a fase da queda, 4.66x a de antes); parcial (1 de 5): acima da base de antes.",
-    "youtube: mediana 41 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1067 views); \"Como uma bolinha faz a caneta escrever?\" (995 views, 23% assistido); \"Como o micro-ondas esquenta a comida?\" (463 views, 25% assistido).",
-    "youtube: o que menos funcionou: \"Como a tela sabe onde você tocou?\" (0); \"Por que o pão cresce?\" (0).",
-    "youtube: os mais vistos seguram 28.9% do vídeo; os menos vistos, 25.7%. Gancho e ritmo pesam mais que o tema.",
-    "tiktok: os 10 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 2 Shorts novos, mediana 579 views em ~40 h (8.9x a fase da queda, 2.53x a de antes); parcial (2 de 5): acima da base de antes.",
+    "youtube: mediana 82 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1079 views, 35% assistido); \"Como uma bolinha faz a caneta escrever?\" (995 views, 23% assistido); \"Como o micro-ondas esquenta a comida?\" (463 views, 25% assistido).",
+    "youtube: o que menos funcionou: \"O zíper abria sozinho até perder os ganchos\" (0); \"Por que a bolha de sabão é redonda?\" (0).",
+    "youtube: os mais vistos seguram 29.9% do vídeo; os menos vistos, 30.5%. Gancho e ritmo pesam mais que o tema.",
+    "tiktok: os 11 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 0 s (q00): o quadro 0 tem texto legível, mas só um emoji de chama. Não há palito, mão, caixinha nem parede. 'Aqui' não aponta para nada, e a chama acesa contradiz 'não acende'. Quem vê mudo não entende o teste.; 0-2,6 s: a fala do gancho é só metade da frase ('Se você riscar fósforo na parede,'). O resultado 'nada acontece' só chega depois do corte, e o fato mais forte (o palito não tem fósforo) só é dito por volta dos 17 s.; 3,2 s (q01): 'Falta uma parte no palito' aparece com a mesma chama no topo. O palito não é mostrado, e a revelação fica só em texto.",
     "tendência (2026-12-19): Duração: mire em 20–35 s. Quase metade dos Shorts virais fica entre 20 e 40 s, e abaixo de 30 s o replay faz a retenção passar de 100%. Corte qualquer segundo final fraco, porque um único segundo mort",
     "tendência (2026-12-19): Gancho no primeiro segundo: abra mostrando o resultado (o objeto já aberto por dentro), não a preparação. Use texto na tela de 3 a 7 palavras e uma fala de 5 a 10 palavras com a promessa. Entregue a p",
     "tendência (2026-12-19): Formatos de gancho de curiosidade que funcionam: fato surpreendente ('Você sabia que...'), revelação ('Descobri hoje que...'), 'X vs. Y' para testar uma crença comum ('Qual dura mais: ...?') e uma per"
   ],
-  "avisos": [],
-  "em": 1797979155,
-  "data": "2026-12-22"
+  "avisos": [
+    "\"Refrigerante sacudido espuma, mas a pressão não sobe\" ganhou 71 views em um dia; os outros ganharam 0"
+  ],
+  "em": 1798031674,
+  "data": "2026-12-23"
 }

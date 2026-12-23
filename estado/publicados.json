@@ -1119,6 +1119,24 @@
         "ok": true,
         "url": "https://youtube.com/shorts/xLCfkGuZI-w"
       }
+    },
+    "2026-12-25": {
+      "duracao": 30.897,
+      "episodio": 4,
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "os-sem-manual episódio 04",
+      "roteiro_por": "serie",
+      "status": "pronto",
+      "titulo": "Ele apaga qualquer SOM. Até a própria voz | Os Sem-Manual #4",
+      "youtube": {
+        "agendado_para": "2026-12-25T22:27:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "2qOnxNEHXB4",
+        "ok": true,
+        "url": "https://youtube.com/shorts/2qOnxNEHXB4"
+      }
     }
   },
   "price-time-machine": {
