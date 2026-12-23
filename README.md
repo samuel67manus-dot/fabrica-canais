@@ -102,7 +102,10 @@ youtube-publishing-and-metadata, viral-reverse-engineering, experimentation-and-
 Canal com `metodo: serie` não escreve roteiro: cada episódio é um arquivo `series/<canal>/epNN.json` já dirigido (falas,
 planos, título, descrição) e o elenco é fixo (`elenco.json`). A rodada diária pega o menor número ainda não enviado, narra,
 renderiza, checa e agenda (`fabrica/serie.py`). Fila vazia vira aviso no log, não falha. Não há juiz: o episódio é julgado
-antes de entrar na fila. Para pôr mais um, grave o `epNN.json` e rode os testes.
+antes de entrar na fila. Para pôr mais um, grave o `epNN.json` e rode os testes. Desde 23/12 (`escrever_episodios: true` no yaml, sim do dono) a fábrica
+escreve sozinha o próximo episódio quando a fila acaba: o Claude Code recebe os episódios anteriores, o elenco e o
+vocabulário do render; o código confere estrutura, falas, trechos e cada valor (`serie.validar_episodio`) em até 3 voltas
+antes de gravar o arquivo na fila (`series/` entra no commit do estado).
 
 ## Comandos
 

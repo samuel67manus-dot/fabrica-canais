@@ -1337,3 +1337,35 @@ def test_serie_abre_o_tempo_da_luta_sem_narracao(monkeypatch, tmp_path):
     assert all(abs(a["t"] + a["d"] - b["t"]) < 1e-6 for a, b in zip(P, P[1:]))
     assert abs(sf.info(tmp_path / "v.wav").duration - 10.7) < 0.01
     assert r["legendas"][-1][0] == 6.2 and not any("seg" in p or "tr" in p for p in P)
+
+
+def test_episodios_da_serie_passam_no_validador():
+    from fabrica import serie
+    for n, arq in serie.episodios("os-sem-manual").items():
+        assert serie.validar_episodio(json.loads(arq.read_text(encoding="utf-8")), "os-sem-manual") == [], n
+
+
+def test_validador_da_serie_pega_vocabulario_inventado():
+    from fabrica import serie
+    ep = json.loads(serie.episodios("os-sem-manual")[4].read_text(encoding="utf-8"))
+    ep["planos"][0]["atores"][0]["chaves"][0]["corpo"] = "moonwalk"
+    ep["planos"][0]["fundo"] = "marte"
+    erros = " | ".join(serie.validar_episodio(ep, "os-sem-manual"))
+    assert "corpo 'moonwalk'" in erros and "fundo 'marte'" in erros
+
+
+def test_serie_escreve_quando_a_fila_acaba(monkeypatch, tmp_path):
+    from fabrica import serie
+    (tmp_path / "x").mkdir()
+    (tmp_path / "x" / "ep01.json").write_text("{}")
+    monkeypatch.setattr(serie, "PASTA", tmp_path)
+    monkeypatch.setattr(serie.estado, "ler", lambda: {"x": {"2030-01-01": {"pauta": "x episódio 01", "youtube": {"ok": True}}}})
+    monkeypatch.setattr(serie, "carregar_canal", lambda s: {"escrever_episodios": True})
+    feito = []
+    monkeypatch.setattr(serie, "escrever", lambda s, n: feito.append(n) or (tmp_path / "x" / f"ep{n:02d}.json").write_text("{}"))
+    assert serie.escolher("x", "2030-01-02") == 2 and feito == [2]
+    regs = serie.estado.ler()
+    monkeypatch.setattr(serie.estado, "ler", lambda: {"x": {**regs["x"], "2030-01-02": {"pauta": "x episódio 02", "youtube": {"ok": True}}}})
+    monkeypatch.setattr(serie, "carregar_canal", lambda s: {})
+    with pytest.raises(serie.SemEpisodio, match="fila vazia"):
+        serie.escolher("x", "2030-01-03")

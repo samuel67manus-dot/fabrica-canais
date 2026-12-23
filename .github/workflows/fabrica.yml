@@ -126,12 +126,12 @@ jobs:
           git config user.email "fabrica-bot@users.noreply.github.com"
           # outra rodada pode ter gravado no meio tempo: junta chave a chave em vez de rebase (dava conflito)
           for i in 1 2 3; do
-            rm -rf /tmp/estado-rodada /tmp/previas && mkdir -p /tmp/estado-rodada && cp -r estado pautas /tmp/estado-rodada/
+            rm -rf /tmp/estado-rodada /tmp/previas && mkdir -p /tmp/estado-rodada && cp -r estado pautas series /tmp/estado-rodada/
             if [ -d pilotos/previas ]; then cp -r pilotos/previas /tmp/previas; fi   # prévias dos pilotos (jpg + json)
             git fetch -q origin main && git reset -q --hard origin/main
             python -m fabrica.mesclar /tmp/estado-rodada
             if [ -d /tmp/previas ]; then mkdir -p pilotos/previas && cp -r /tmp/previas/. pilotos/previas/; fi
-            git add estado pautas
+            git add estado pautas series
             if [ -d pilotos/previas ]; then git add pilotos/previas; fi
             git diff --cached --quiet && exit 0
             git commit -q -m "estado: ${{ github.run_id }}"

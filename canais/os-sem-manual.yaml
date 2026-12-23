@@ -1,5 +1,5 @@
 # Os Sem-Manual (dono, 22/12/2026: "jogue esse canal na fabrica"): minissérie original em ordem, elenco fixo.
-# Método serie (fabrica/serie.py): cada episódio é um arquivo em series/os-sem-manual/. Fila vazia = dia sem vídeo.
+# Método serie (fabrica/serie.py): cada episódio é um arquivo em series/os-sem-manual/. Fila vazia: a fábrica escreve o próximo.
 # Regra: ninguém morre nem sangra; vence quem usa o próprio defeito.
 slug: os-sem-manual
 nome: Os Sem-Manual
@@ -24,6 +24,7 @@ estilo: >
 checar_fatos: false        # ficção
 aprovacao_humana: false
 publicar: true             # dono, 22/12/2026: "Juntar e ligar"
+escrever_episodios: true   # dono, 23/12/2026: "pode ligar o sim dos sem manual"; do ep. 4 em diante a fábrica escreve
 youtube:
   channel_id: UCygJi0-xaoETaN-inQ1iv1Q
   horario: "19:30"
