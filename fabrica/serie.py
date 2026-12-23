@@ -37,11 +37,20 @@ def escolher(slug: str, dia: str) -> int:
     """O menor episódio que ainda não foi enviado. Nunca passa na frente de um episódio já agendado para depois."""
     enviados = {r.get("pauta"): d for d, r in estado.ler().get(slug, {}).items()
                 if (r.get("youtube") or {}).get("ok") and d != dia}
-    fila = [n for n in episodios(slug) if pauta_de(slug, n) not in enviados]
-    if not fila:
-        raise SemEpisodio(f"{slug} {dia}: fila vazia, nenhum episódio novo em series/{slug}/")
     if any(d > dia for d in enviados.values()):
         raise SemEpisodio(f"{slug} {dia}: já há episódio agendado para depois; pulo o dia para não trocar a ordem")
+    fila = [n for n in episodios(slug) if pauta_de(slug, n) not in enviados]
+    if not fila:
+        try:
+            escreve = bool(carregar_canal(slug).get("escrever_episodios"))
+        except ErroFabrica:
+            escreve = False
+        if not escreve:
+            raise SemEpisodio(f"{slug} {dia}: fila vazia, nenhum episódio novo em series/{slug}/")
+        n = max(episodios(slug), default=0) + 1
+        print(f"[serie] {slug}: fila vazia; escrevo o episódio {n}", flush=True)
+        escrever(slug, n)
+        fila = [n]
     print(f"[serie] {slug}: episódio {fila[0]}; depois dele restam {len(fila) - 1} na fila", flush=True)
     return fila[0]
 
@@ -130,3 +139,175 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     print(f"[produzir] {slug} {dia}: {status}, {total:.1f} s, \"{ep['titulo']}\"", flush=True)
     return estado.atualizar(slug, chave, pauta=pauta, episodio=n, status=status, titulo=ep["titulo"], nota_juiz=None,
                             duracao=total, roteiro_por="serie", metodo="serie", motor_voz=motor)
+
+
+# ---------------------------------------------------------------- episódios novos escritos pela fábrica (23/12)
+# Dono, 23/12/2026: "pode ligar o sim dos sem manual" — a partir do ep. 4 a fábrica escreve sozinha o próximo
+# episódio quando a fila acaba. O vocabulário aceito sai do próprio código do render, para nada sair invisível.
+
+def _chaves_ts(arq: Path, nome: str) -> set[str]:
+    import re
+
+    s = arq.read_text(encoding="utf-8")
+    i = s.index(f"export const {nome}")
+    return set(re.findall(r"^\s*([a-z_0-9]+):", s[i:s.index("};", i)], re.M))
+
+
+def vocabulario(slug: str) -> dict[str, set[str]]:
+    import re
+
+    src = RAIZ / "render" / "src"
+    casos = set()
+    for arq in list((src / "orbita").glob("*.tsx")) + list((src / "kit").glob("*.tsx")):
+        casos |= set(re.findall(r'case "([a-z_0-9]+)"', arq.read_text(encoding="utf-8")))
+        casos |= set(re.findall(r'tipo === "([a-z_0-9]+)"', arq.read_text(encoding="utf-8")))
+    objetos = set(re.findall(r"^  ([a-z_0-9]+):", (src / "orbita" / "objetos.tsx").read_text(encoding="utf-8"), re.M))
+    vistos: dict[str, set[str]] = {}
+
+    def anda(o, k=None):
+        if isinstance(o, dict):
+            for a, b in o.items():
+                anda(b, a)
+        elif isinstance(o, list):
+            for x in o:
+                anda(x, k)
+        elif isinstance(o, str):
+            vistos.setdefault(k, set()).add(o)
+
+    for p in episodios(slug).values():
+        anda(json.loads(p.read_text(encoding="utf-8"))["planos"])
+    return {
+        "corpo": _chaves_ts(src / "orbita" / "poses.ts", "CORPOS"),
+        "rosto": _chaves_ts(src / "orbita" / "poses.ts", "ROSTOS"),
+        "fundo": set(json.loads((src / "orbita" / "cenarios.json").read_text(encoding="utf-8"))),
+        "som": {p.stem for p in (RAIZ / "render" / "public" / "sfx").glob("*")},
+        "fx": casos, "efeito": casos, "objeto": objetos,
+        "quadro": {"geral", "corpo", "medio", "close"},
+        "camera": vistos.get("camera", set()) | {"parada", "aproxima"},
+        "luz": vistos.get("luz", set()) | {"noite"},
+        "mov": vistos.get("mov", set()) | {"fica"},
+        "fig": {f["id"] for f in json.loads((PASTA / slug / "elenco.json").read_text(encoding="utf-8"))},
+    }
+
+
+def validar_episodio(ep: dict, slug: str) -> list[str]:
+    erros, voc = [], vocabulario(slug)
+    for k in ("titulo", "descricao", "falas", "planos"):
+        if not ep.get(k):
+            erros.append(f"falta '{k}'")
+    if erros:
+        return erros
+    falas, planos = ep["falas"], ep["planos"]
+    if not 6 <= len(falas) <= 10:
+        erros.append(f"{len(falas)} falas; use 6 a 10")
+    n_pal = sum(len(f.split()) for f in falas)
+    if not 45 <= n_pal <= 95:
+        erros.append(f"{n_pal} palavras nas falas; o alvo é 45 a 95 (28 a 45 s)")
+    if not 12 <= len(planos) <= 30:
+        erros.append(f"{len(planos)} planos; use 12 a 30 (troca a cada ~2 s)")
+    desenhos = {d.get("id") for d in ep.get("desenhos", [])}
+    usados: dict[int, int] = {}
+    for i, p in enumerate(planos, 1):
+        if p.get("b"):
+            b = int(p["b"])
+            if not 1 <= b <= len(falas):
+                erros.append(f"plano {i}: b={b} fora das falas")
+                continue
+            if b < max(usados, default=0):
+                erros.append(f"plano {i}: b={b} volta para trás")
+            usados[b] = usados.get(b, 0) + len(str(p.get("tr", "")).split())
+        elif not isinstance(p.get("seg"), (int, float)) or not 0.4 <= p["seg"] <= 2.0:
+            erros.append(f"plano {i}: sem 'b' precisa de 'seg' entre 0,4 e 2 s")
+        for k, voc_k in (("fundo", "fundo"), ("quadro", "quadro"), ("camera", "camera"), ("luz", "luz")):
+            if p.get(k) not in voc[voc_k]:
+                erros.append(f"plano {i}: {k} '{p.get(k)}' não existe")
+        for a in p.get("atores", []):
+            if a.get("fig") not in voc["fig"]:
+                erros.append(f"plano {i}: ator '{a.get('fig')}' não está no elenco")
+            if a.get("mov") not in voc["mov"]:
+                erros.append(f"plano {i}: mov '{a.get('mov')}' não existe")
+            for c in a.get("chaves", []):
+                if c.get("corpo") not in voc["corpo"]:
+                    erros.append(f"plano {i}: corpo '{c.get('corpo')}' não existe")
+                if c.get("rosto") not in voc["rosto"]:
+                    erros.append(f"plano {i}: rosto '{c.get('rosto')}' não existe")
+        for c in p.get("coisas", []):
+            if c.get("obj") not in voc["objeto"] | desenhos:
+                erros.append(f"plano {i}: objeto '{c.get('obj')}' não existe nem está em 'desenhos'")
+        for s in p.get("sons", []):
+            if s.get("nome") not in voc["som"]:
+                erros.append(f"plano {i}: som '{s.get('nome')}' não existe")
+        for f in p.get("fx", []):
+            if f.get("tipo") not in voc["fx"]:
+                erros.append(f"plano {i}: fx '{f.get('tipo')}' não existe")
+        for f in p.get("efeitos", []):
+            if f.get("tipo") not in voc["efeito"]:
+                erros.append(f"plano {i}: efeito '{f.get('tipo')}' não existe")
+    for b, n in usados.items():
+        if n > len(falas[b - 1].split()):
+            erros.append(f"fala {b}: os trechos somam {n} palavras, a fala tem {len(falas[b - 1].split())}")
+    faltam = [b for b in range(1, len(falas) + 1) if b not in usados]
+    if faltam:
+        erros.append(f"falas {faltam} sem plano")
+    if planos and planos[0].get("b") != 1:
+        erros.append("o 1º plano tem que ser da fala 1")
+    if "Os Sem-Manual #" not in ep.get("titulo", ""):
+        erros.append("o título termina com '| Os Sem-Manual #N'")
+    return erros
+
+
+def _pedido(slug: str, n: int, feedback: str) -> str:
+    eps = episodios(slug)
+    ultimos = [json.loads(eps[k].read_text(encoding="utf-8")) for k in sorted(eps)[-2:]]
+    resumo = "\n".join(f"Ep. {k}: {json.loads(eps[k].read_text(encoding='utf-8'))['titulo']} — falas: "
+                       + " / ".join(json.loads(eps[k].read_text(encoding="utf-8"))["falas"]) for k in sorted(eps))
+    elenco = (PASTA / slug / "elenco.json").read_text(encoding="utf-8")
+    voc = {k: sorted(v) for k, v in vocabulario(slug).items()}
+    txt = (f"Escreva o episódio {n} da minissérie animada Os Sem-Manual (YouTube Shorts, PT-BR, 28 a 45 s).\n"
+           f"Regras do dono: história original em ordem; ninguém morre nem sangra; vence quem usa o próprio defeito; "
+           f"cada herói tem o poder de um botão do controle remoto do universo e um defeito junto; a última fala muda o "
+           f"que se viu e puxa o próximo episódio; a 1ª fala já é o fato estranho (gancho de 1 frase inteira).\n"
+           f"Episódios até aqui:\n{resumo}\n\nElenco fixo (use só estes ids em 'fig'): {elenco}\n\n"
+           f"Vocabulário aceito (qualquer outro valor some na tela): {json.dumps(voc, ensure_ascii=False)}\n"
+           "Formato: o mesmo JSON dos episódios abaixo (titulo terminando em '| Os Sem-Manual #" + str(n) + "', descricao, "
+           "palavra_chave, tags, hashtags, falas, desenhos com objetos novos desenhados em paths SVG, planos). Plano com "
+           "'b' (número da fala, a partir de 1) e 'tr' (o trecho exato da fala que ele cobre, em ordem) acompanha a voz; "
+           "plano com 'seg' (0,4 a 2 s) é cena muda de luta. Troque de plano a cada ~2 s; 12 a 30 planos; 45 a 95 palavras.\n"
+           "Dois episódios de exemplo:\n" + "\n".join(json.dumps(e, ensure_ascii=False) for e in ultimos))
+    if feedback:
+        txt += f"\nA versão anterior foi reprovada no código. Corrija: {feedback}"
+    return txt + "\nDevolva só o JSON do episódio."
+
+
+def escrever(slug: str, n: int, tentativas: int = 3) -> Path:
+    """Claude Code escreve o episódio n; o código confere o vocabulário e a estrutura antes de gravar na fila."""
+    import os
+    import subprocess
+
+    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        raise SemEpisodio(f"{slug}: fila vazia e sem Claude Code para escrever o episódio {n}")
+    feedback = ""
+    for volta in range(1, tentativas + 1):
+        cmd = ["claude", "-p", _pedido(slug, n, feedback), "--output-format", "json",
+               "--model", os.environ.get("FABRICA_MODELO_CC", "opus"), "--max-turns", "6", "--tools", ""]
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, stdin=subprocess.DEVNULL, encoding="utf-8")
+            saida = json.loads(r.stdout)
+        except (FileNotFoundError, subprocess.TimeoutExpired, json.JSONDecodeError) as e:
+            raise SemEpisodio(f"{slug}: Claude Code não escreveu o episódio {n} ({type(e).__name__})") from e
+        if saida.get("is_error") or saida.get("subtype") not in (None, "success"):
+            raise SemEpisodio(f"{slug}: Claude Code falhou no episódio {n}: {str(saida.get('result'))[:200]}")
+        texto = str(saida.get("result", ""))
+        try:
+            ep = json.loads(texto[texto.find("{"): texto.rfind("}") + 1])
+        except json.JSONDecodeError:
+            feedback = "a resposta não era um JSON válido"
+            continue
+        erros = validar_episodio(ep, slug)
+        print(f"[serie] {slug} ep. {n} volta {volta}: " + ("ok" if not erros else "; ".join(erros[:8])), flush=True)
+        if not erros:
+            arq = PASTA / slug / f"ep{n:02d}.json"
+            arq.write_text(json.dumps(ep, ensure_ascii=False, indent=1), encoding="utf-8")
+            return arq
+        feedback = "; ".join(erros[:15])
+    raise SemEpisodio(f"{slug}: episódio {n} reprovado no código em {tentativas} voltas: {feedback[:300]}")
