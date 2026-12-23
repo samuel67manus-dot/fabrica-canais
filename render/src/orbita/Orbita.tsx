@@ -205,7 +205,11 @@ const Plano1 = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: PlanoO; t: numbe
 
 // título do gancho (canais de fatos): já inteiro no quadro 0, no topo, e sai quando o 1º plano acaba
 const Gancho = ({ texto, t, fim, cor }: { texto: string; t: number; fim: number; cor: string }) => {
-  const sai = suaviza((t - (fim - 0.18)) / 0.18), ws = texto.split(" "), meio = Math.ceil(ws.length / 2), linhas = texto.length > 16 ? [ws.slice(0, meio).join(" "), ws.slice(meio).join(" ")] : [texto];
+  // quebra em 2 linhas no ponto mais equilibrado, sem deixar "of/the/a/to" no fim da linha nem separar "Rule of" de "72"
+  const sai = suaviza((t - (fim - 0.18)) / 0.18), ws = texto.split(" "), fraca = /^(of|the|a|an|to|in|on|at|de|do|da|e|vs\.?)$/i;
+  const corte = ws.length < 2 || texto.length <= 16 ? 0 : [...Array(ws.length - 1)].map((_, k) => k + 1).filter((k) => !fraca.test(ws[k - 1]) && !(/^\d/.test(ws[k]) && fraca.test(ws[k - 1] ?? "")))
+    .reduce((m, k) => { const c = Math.max(ws.slice(0, k).join(" ").length, ws.slice(k).join(" ").length); return c < m[1] ? [k, c] : m; }, [0, 999])[0];
+  const linhas = corte ? [ws.slice(0, corte).join(" "), ws.slice(corte).join(" ")] : [texto];
   const tam = Math.min(104, 1500 / Math.max(...linhas.map((l) => l.length)));
   return <div style={{ position: "absolute", top: 250 - sai * 400, left: 40, width: 1000, textAlign: "center", transform: `rotate(-2deg) scale(${1 + 0.04 * Math.sin(t * 5)})`, fontFamily: "Poppins", fontWeight: 900, fontSize: tam, lineHeight: 1.05,
     color: "#fff", WebkitTextStroke: `${tam * 0.2}px #180F21`, paintOrder: "stroke fill", textTransform: "uppercase", filter: "drop-shadow(0 8px 0 rgba(24,15,33,.7))" }}>{linhas.map((l, k) => <div key={k} style={{ color: k === linhas.length - 1 ? cor : "#fff" }}>{l}</div>)}</div>;

@@ -61,7 +61,7 @@ tiktok:
 motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orbita_fatos.py, receita Órbita)
   ligado: true
   paleta: price
-  numero: carimbo
+  numero: contador
   quem: "Barão Tic, viajante do tempo de cartola e casaco verde: compra a mesma coisa em épocas diferentes e se espanta com o preço."
   apresentador: {porte: adulto, jeito: sereno, pele: "#F0C8A0", cabelo: cartola, cor_cabelo: "#5A3A22", cor_cabeca: "#1F5135", barba: bigode, roupa: manto, cor_roupa: "#2E7A4E", cor_detalhe: "#F2C14E"}
   cenarios: [ptm_maquina, ptm_armazem, ptm_lanchonete, ptm_mercado, ptm_cofre]

@@ -14,7 +14,7 @@ conta a própria história: ele vive o fato (mede, viaja, cruza a fronteira, cai
 
 ## Como dirigir (prancheta)
 
-1. **Corte a fala de cada cena em pedaços de 1 a 6 palavras.** Cada pedaço é um plano. 16 a 26 planos num vídeo de 30 a 45 s.
+1. **Corte a fala de cada cena em pedaços de 1 a 6 palavras** (o plano 1 tem no máximo 4: o quadro 0 troca rápido). Cada pedaço é um plano. 16 a 26 planos num vídeo de 30 a 45 s.
    Corte onde nasce uma imagem nova (substantivo ou verbo forte, número). Os trechos de uma cena, juntos, repetem a fala
    inteira, palavra por palavra.
 2. **Para cada pedaço, pergunte: "o que eu desenharia se o espectador estivesse sem som?"** Mostre a coisa dita, exagerada.
@@ -47,6 +47,16 @@ Cada canal tem 5 cenários pintados em código (lista no pedido, com o que tem e
   chão:** na mão (`mao_dir`), pousado (`prof`), ou passando. Nada pequeno parado no ar ao lado da cabeça.
 - **A ação usa o que está pintado:** a régua da parede, a linha da fronteira na estrada, o holofote do palco, o portal.
 - A `luz` combina com a pintura: cenário de noite não leva `dia`.
+
+## Ninguém cobre o apresentador
+
+O juiz reprova rosto tapado. Objeto grande ou outra figura fica ao lado do host (dupla em x 320 e 770), mais longe (`prof`
+maior que o dele) ou atrás (`atras: true`). Nada de régua, placa ou nota na frente do peito ou da cara dele.
+
+## Bandeira de país
+
+Bandeira que importa para o fato é `desenho` próprio com as faixas certas (Bélgica: 3 faixas em pé preto, amarelo e vermelho;
+Holanda: 3 deitadas vermelho, branco e azul), grande e inteira na tela. A `bandeira` pronta é de uma cor só.
 
 ## Ninguém voa sem motivo
 

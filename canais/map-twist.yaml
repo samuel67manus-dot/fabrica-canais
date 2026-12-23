@@ -60,7 +60,7 @@ tiktok:
 motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orbita_fatos.py, receita Órbita)
   ligado: true
   paleta: map
-  numero: placa
+  numero: carimbo
   quem: "Pina, cartógrafa aventureira de chapéu de explorador e colete laranja: aponta, mede no mapa e pisa nas fronteiras."
   apresentador: {porte: adulto, jeito: malandro, pele: "#C68A5E", cabelo: chapeu, cor_cabelo: "#2A1A12", cor_cabeca: "#C9A24A", barba: nenhuma, roupa: colete, cor_roupa: "#FF6B35", cor_detalhe: "#0F5C57"}
   cenarios: [mt_sala_mapas, mt_fronteira, mt_vila, mt_ilha, mt_montanha]

@@ -163,6 +163,20 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
                 erros.append(f"desenho '{d.id}', peça {k}: {ruim}")
     if P[0].fundo != P[-1].fundo or not all(any(a.fig == "host" for a in p.atores) for p in (P[0], P[-1])):
         erros.append("o 1º e o último plano têm que ter o apresentador e o mesmo fundo (o fim emenda no começo)")
+    for n, p in enumerate(P, 1):
+        host = next((a for a in p.atores if a.fig == "host" and not a.caido), None)
+        if not host or p.quadro == "close":
+            continue
+        for c in p.coisas:
+            if c.atras or c.mov in ("cruza_dir", "cruza_esq", "voa_camera", "chove") or c.obj in ("fumaca", "cheiro") or (c.prof or 0) > host.prof + 0.05:
+                continue
+            if abs(c.x - host.x) < 90 + 110 * c.tam and c.tam >= 1.1 and c.y + 150 * c.tam > 700:
+                erros.append(f"plano {n}: '{c.obj}' fica na frente do apresentador e cobre o rosto ou o corpo; afaste em x (dupla em 320 e 770), ponha mais longe (prof) ou 'atras'")
+        for a in p.atores:
+            if a is not host and not a.caido and a.prof <= host.prof and abs(a.x - host.x) < 220 * a.tam:
+                erros.append(f"plano {n}: '{a.fig}' fica na frente do apresentador; afaste em x (dupla em 320 e 770) ou ponha um deles mais longe (prof)")
+    if len(_nucleo(P[0].trecho)) > 4:
+        erros.append("plano 1: no máximo 4 palavras; o quadro 0 troca rápido para o 2º plano (o juiz cobra plano 1 longo)")
     if P[0].camera in ("chicote", "afasta"):
         erros.append("plano 1: câmera 'chicote' ou 'afasta' borra ou esconde o quadro 0; use outra")
     if not P[0].coisas:
@@ -357,7 +371,7 @@ def props(pr: PranchetaFato, canal: dict, rot: dict, cenas: list[dict], palavras
     return {"duracao": round(total, 3), "audio": wav.name, "musica": {"arquivo": mus["arquivo"], "volume": mus.get("volume", 0.1)} if mus else None,
             "legendas": legendas(pc), "boca": boca(wav, total),
             "elenco": [apresentador(canal).model_dump()] + [f.model_dump() for f in pr.extras], "desenhos": [d.model_dump() for d in pr.desenhos],
-            "direcao": {"paleta": m["paleta"], "transicao": (dr or {}).get("transicao", "corte"), "numero": (dr or {}).get("numero", m.get("numero", "carimbo"))},
+            "direcao": {"paleta": m["paleta"], "transicao": (dr or {}).get("transicao", "corte"), "numero": m.get("numero", "carimbo")},
             "ambiente": None, "gancho": gancho or None, "planos": planos}
 
 

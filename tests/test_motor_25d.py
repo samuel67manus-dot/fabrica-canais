@@ -82,8 +82,9 @@ def test_prancheta_ruim_diz_o_que_corrigir(piloto):
     d["planos"][3]["coisas"][0]["obj"] = "nave"
     d["planos"][4]["trecho"] = "outra coisa"
     d["planos"][-1]["fundo"] = "ss_cidade"
+    d["planos"][10]["coisas"][0] |= {"x": 300, "y": 900, "tam": 2, "prof": None}   # objeto grande na frente do host
     erros = " | ".join(o.validar(o.PranchetaFato.model_validate(d), canal, cenas, o.direcao(date(2026, 12, 24))))
-    for trecho in ("plano 1: câmera", "O OBJETO do assunto", "não é do canal", "objeto 'nave'", "cena 2: os trechos", "emenda no começo"):
+    for trecho in ("plano 1: câmera", "O OBJETO do assunto", "não é do canal", "objeto 'nave'", "cena 2: os trechos", "emenda no começo", "na frente do apresentador"):
         assert trecho in erros, trecho
 
 
