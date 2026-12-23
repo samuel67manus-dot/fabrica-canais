@@ -11,9 +11,12 @@ import { Vinheta } from "../kit/Efeitos";
 import { AtorVivo, JEITOS, pose } from "./movimento";
 import { CORPOS } from "./poses";
 import CENARIOS from "./cenarios.json";
-import { Desenho, Livre, OBJETOS } from "./objetos";
+import { Desenho, Livre, OBJETOS as OBJ_LENDA } from "./objetos";
+import { OBJETOS_25D } from "./objetos25d";
 import { Desliga } from "./desliga";
 import { Fx, Poder, Pos, PosImagem } from "./poderes";
+
+const OBJETOS = { ...OBJ_LENDA, ...OBJETOS_25D }; // os canais de fatos (motor 2.5D) usam os dois vocabulários
 
 for (const peso of [800, 900] as const) loadFont({ family: "Poppins", url: staticFile(`fontes/poppins-${peso}.woff2`), weight: String(peso) });
 
@@ -25,7 +28,7 @@ type EfeitoO = { tipo: string; q: number; x: number; y: number };
 export type PlanoO = { esc?: number; chao?: number; fx?: Fx[]; pos?: Pos; amb?: Partial<Amb>; onda?: { q: number; x: number; y: number; cor: string; atores: AtorO[]; coisas: CoisaO[] }; t: number; d: number; fundo: string; luz: string; quadro: "geral" | "corpo" | "medio" | "close"; camera: string; ceu: string[]; moldura: boolean; atores: AtorO[]; coisas: CoisaO[]; efeitos: EfeitoO[]; numero?: { texto: string; rotulo: string } | null; sons: { nome: string; q: number }[] };
 export type Direcao = { paleta: string; transicao: string; numero: string };
 type FigO = Fig & { jeito?: string };
-export type OrbitaProps = V6Props & { direcao?: Direcao | null; ambiente?: string; silencio?: [number, number][]; elenco: Figura[]; desenhos: { id: string; pecas: Desenho }[]; planos: PlanoO[] };
+export type OrbitaProps = V6Props & { direcao?: Direcao | null; ambiente?: string; silencio?: [number, number][]; elenco: Figura[]; desenhos: { id: string; pecas: Desenho }[]; planos: PlanoO[]; gancho?: string | null };
 
 export const LUZES: Record<string, Amb> = {
   noite: NOITE,
@@ -41,6 +44,11 @@ export const PALETAS: Record<string, { filtro?: string; lua: string; destaque: s
   esmeralda: { filtro: "hue-rotate(-92deg) saturate(0.7) brightness(1.1)", lua: "#EEF8C6", destaque: "#C2185B", numero: "#C6F56E", amb: { tinta: "#2A7A68", sombra: "#0E302E", rim: "#F3FFD2" } },
   brasa: { filtro: "hue-rotate(68deg) saturate(1.05)", lua: "#FFB27A", destaque: "#C2264A", numero: "#FF9A66", amb: { tinta: "#9A2E48", sombra: "#3A0F2C", rim: "#FFD9B0" } },
   dourada: { lua: "#FFE08A", destaque: "#D26A08", numero: "#FFD84A" },
+  // motores 2.5D dos canais de fatos: a cor é do canal (yaml motor_25d.paleta), o cenário pintado dá a luz
+  scale: { lua: "#F2F6FF", destaque: "#FFB400", numero: "#FFB400" },
+  map: { lua: "#FFF4D8", destaque: "#FF6B35", numero: "#F7E9C4" },
+  price: { lua: "#F7EBC8", destaque: "#F2C14E", numero: "#9BE7A5" },
+  mind: { lua: "#F2EEFF", destaque: "#FF4F8B", numero: "#7EE0FF" },
 };
 // cenários de céu roxo: a noite inteira troca de cor junto, seja qual for a luz do boneco
 const CEU_NOITE = new Set("arena babilonia bazar biblioteca capim castelo cerca ceu chao clareira deserto floresta_russa forja japao_rio japao_sala japao_vila labirinto mar morro navio nevada nilo nuvens palacio_grego pampa penhasco pinheiros ponte praia quarto redacao rio rua vila".split(" "));
@@ -68,7 +76,9 @@ const Numero = ({ texto, rotulo, t, estilo, cor, w }: { texto: string; rotulo: s
   if (estilo === "blocos") return <g transform="translate(540 640)">{L.map((c, i) => { const q = t - i * 0.07, u = Math.min(1, q / 0.2), r = Math.max(0, q - 0.2); return q < 0 ? null : <text key={i} {...T} transform={`translate(${(i - (L.length - 1) / 2) * w * 0.63} ${-(1 - u * u) * 900 - Math.abs(Math.sin(r * 14)) * 60 * Math.exp(-7 * r)}) rotate(${(i % 2 ? 7 : -6) * Math.exp(-3 * r)})`} fontWeight={900} fontSize={w} fill={cor} strokeWidth={34}>{c}</text>; })}{rot}</g>;
   if (estilo === "placa") { const g = 16 * Math.exp(-3.2 * t) * Math.cos(t * 9), lg = Math.min(930, Math.max(560, L.length * w * 0.66 + 120)); return <g transform={`translate(540 ${-60 - (1 - mola(t)) * 700}) rotate(${g})`}>{[-1, 1].map((l) => <path key={l} d={`M${l * lg * 0.34} 0 V420`} stroke={K} strokeWidth={26} />)}{[-1, 1].map((l) => <path key={`c${l}`} d={`M${l * lg * 0.34} 0 V420`} stroke="#C99A5B" strokeWidth={12} />)}
     <Pc d={`M${-lg / 2} 410 L${lg / 2} 396 L${lg / 2 - 10} 850 L${-lg / 2 + 14} 838 Z`} cor="#8A5A34" w={lg} /><g transform="translate(0 720)"><text {...T} fontWeight={900} fontSize={w * 0.9} fill={cor} strokeWidth={30}>{texto}</text><g transform="translate(0 -24)">{rot}</g></g></g>; }
-  const cont = estilo === "contador" && n > 9 && t < 0.42, val = cont ? texto.replace(/\d+/g, () => "") + String(Math.round(n * (0.35 + 0.65 * suaviza(t / 0.42)))).padStart(String(n).length, "0") : texto;
+  // conta só o primeiro número, no lugar dele: "<11.5 days" e "31,700" não perdem prefixo, vírgula nem sufixo
+  const m = texto.match(/\d[\d,]*/), n1 = m ? Number(m[0].replace(/,/g, "")) : 0, cont = estilo === "contador" && n1 > 9 && t < 0.42;
+  const vc = Math.round(n1 * (0.35 + 0.65 * suaviza(t / 0.42))), val = cont && m ? texto.slice(0, m.index) + (m[0].includes(",") ? vc.toLocaleString("en-US") : String(vc)) + texto.slice((m.index ?? 0) + m[0].length) : texto;
   return <g transform={`translate(540 640) scale(${estilo === "contador" ? 1 + 0.12 * Math.exp(-10 * Math.max(0, t - 0.42)) * (cont ? 0 : 1) : 1 + 1.1 * Math.exp(-17 * t)}) rotate(-3)`}><text {...T} fontWeight={900} fontSize={w} fill={cor} strokeWidth={34} letterSpacing={-w * 0.035}>{val}</text>{rot}</g>;
 };
 
@@ -177,7 +187,7 @@ const Plano1 = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: PlanoO; t: numbe
   const atrasDe = (q: { y: number }) => q.y >= 0 && q.y < corteY && !noImp, cena = <>{pilha.filter((q) => !atrasDe(q)).map((q, i) => <React.Fragment key={i}>{q.n()}</React.Fragment>)}</>, tras = pilha.filter(atrasDe);
   const primeiro = cortes.find((c) => c.perto), mostra = !noImp && (p.moldura || (noFundo(p.quadro) && p.quadro === "geral") || p.camera.startsWith("segue") || p.camera === "orbita");
   const foco: P = [540, p.quadro === "medio" || p.quadro === "close" ? 850 : 1250], push = p.camera === "afasta" ? -0.03 : ["parada", "sobe", "desce", "orbita"].includes(p.camera) ? 0.012 : p.quadro === "close" ? 0.04 : 0.028;
-  const dx = p.camera === "segue_dir" ? -t * 70 : p.camera === "segue_esq" ? t * 70 : p.camera === "orbita" ? (suaviza(t / d) - 0.5) * 90 : 0, nl = p.numero?.texto.length ?? 1, corpoN = Math.min(390, 1560 / nl), bn = back(t - 0.12);
+  const dx = p.camera === "segue_dir" ? -t * 70 : p.camera === "segue_esq" ? t * 70 : p.camera === "orbita" ? (suaviza(t / d) - 0.5) * 90 : 0, nl = p.numero?.texto.length ?? 1, corpoN = Math.min(390, 1380 / nl), bn = back(t - 0.12);
   // o mergulho entra no rosto de quem fala, sem perder o corpo por baixo
   const alvoM = p.atores.findIndex((a) => !a.caido), aM = p.atores[alvoM], pivo: P = p.camera === "mergulho" && aM ? [aM.x, Math.min(1500, chao + aM.dy - rostoAlt(figs[alvoM]) * e0 * aM.tam * 0.45)] : [540, 960];
   // câmera em volta de tudo: [escala, x, y, giro]. A escala cobre a borda que o giro e o passeio abririam
@@ -193,6 +203,18 @@ const Plano1 = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: PlanoO; t: numbe
       {fxs(true)}{noImp ? <Impacto>{cena}</Impacto> : cena}{fxs(false)}{p.efeitos.map((f, i) => (f.tipo === "poeira" ? null : efeito(f, i)))}
       {p.numero && t > 0.1 && <Numero {...p.numero} t={t - 0.1} estilo={D?.numero ?? "carimbo"} cor={cor.numero} w={corpoN} />}
     </Palco></div></AmbCtx.Provider>);
+};
+
+// título do gancho (canais de fatos): já inteiro no quadro 0, no topo, e sai quando o 1º plano acaba
+const Gancho = ({ texto, t, fim, cor }: { texto: string; t: number; fim: number; cor: string }) => {
+  // quebra em 2 linhas no ponto mais equilibrado, sem deixar "of/the/a/to" no fim da linha nem separar "Rule of" de "72"
+  const sai = suaviza((t - (fim - 0.18)) / 0.18), ws = texto.split(" "), fraca = /^(of|the|a|an|to|in|on|at|de|do|da|e|vs\.?)$/i;
+  const corte = ws.length < 2 || texto.length <= 16 ? 0 : [...Array(ws.length - 1)].map((_, k) => k + 1).filter((k) => !fraca.test(ws[k - 1]) && !(/^\d/.test(ws[k]) && fraca.test(ws[k - 1] ?? "")))
+    .reduce((m, k) => { const c = Math.max(ws.slice(0, k).join(" ").length, ws.slice(k).join(" ").length); return c < m[1] ? [k, c] : m; }, [0, 999])[0];
+  const linhas = corte ? [ws.slice(0, corte).join(" "), ws.slice(corte).join(" ")] : [texto];
+  const tam = Math.min(104, 1500 / Math.max(...linhas.map((l) => l.length)));
+  return <div style={{ position: "absolute", top: 250 - sai * 400, left: 40, width: 1000, textAlign: "center", transform: `rotate(-2deg) scale(${1 + 0.04 * Math.sin(t * 5)})`, fontFamily: "Poppins", fontWeight: 900, fontSize: tam, lineHeight: 1.05,
+    color: "#fff", WebkitTextStroke: `${tam * 0.2}px #180F21`, paintOrder: "stroke fill", textTransform: "uppercase", filter: "drop-shadow(0 8px 0 rgba(24,15,33,.7))" }}>{linhas.map((l, k) => <div key={k} style={{ color: k === linhas.length - 1 ? cor : "#fff" }}>{l}</div>)}</div>;
 };
 
 const entra = (tr: string, u: number): React.CSSProperties => tr === "iris" ? { clipPath: `circle(${u * 118}% at 50% 50%)` } : tr === "cortina" ? { clipPath: `polygon(0 0, ${u * 150}% 0, ${u * 150 - 50}% 100%, 0 100%)` } : { transform: `translateX(${(1 - u) * 100}%)` };
@@ -215,5 +237,6 @@ export const Orbita: React.FC<OrbitaProps> = (props) => {
     <div key={i} style={{ position: "absolute", inset: 0, ...(ut < 1 ? entra(tr, ut) : {}) }}><PlanoOrbita p={PL[i]} t={s - PL[i].t} s={s} ab={ab} elenco={elenco} desenhos={desenhos} dir={props.direcao ?? undefined} /></div>
     <div style={{ position: "absolute", inset: 0, opacity: 0.4 }}><Vinheta /></div>
     <LegendaV6 s={s} W={W} destaque={(PALETAS[props.direcao?.paleta ?? "roxa"] ?? PALETAS.roxa).destaque} />
+    {props.gancho && i === 0 && <Gancho texto={props.gancho} t={s} fim={PL[1]?.t ?? 2} cor={(PALETAS[props.direcao?.paleta ?? "roxa"] ?? PALETAS.roxa).destaque} />}
   </AbsoluteFill>);
 };
