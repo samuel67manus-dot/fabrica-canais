@@ -62,7 +62,10 @@ export const ss_estadio = () => { const h = 0.62 * H; return (<g>
   <Piso h={h} cores={["#2F8A47", "#1A5A2C"]} />
   {/* faixas do gramado e linhas do campo */}
   {[...Array(7)].map((_, i) => { const u0 = i / 7, u1 = (i + 0.5) / 7, y0 = h + (H - h) * u0 * u0, y1 = h + (H - h) * u1 * u1; return <rect key={i} x={0} y={y0} width={W} height={y1 - y0} fill="#000" opacity={0.08} />; })}
-  <g stroke="#F2FFF4" strokeWidth={8} fill="none" opacity={0.85}><line x1={W / 2 - 60} y1={h} x2={-200} y2={H} /><line x1={W / 2 + 60} y1={h} x2={W + 200} y2={H} /><ellipse cx={W / 2} cy={h + 330} rx={300} ry={70} /><line x1={-50} y1={h + 330} x2={W + 50} y2={h + 330} /></g>
+  {/* linhas de jarda de ponta a ponta, com os números: o campo se lê como campo de futebol americano mesmo atrás do apresentador */}
+  {[...Array(9)].map((_, i) => { const u = 0.2 + (0.8 * (i + 0.5)) / 9, y = h + (H - h) * u ** 1.7, num = [10, 20, 30, 40, 50, 40, 30, 20, 10][i], fs = 26 + 70 * u; return <g key={i}><line x1={-40} y1={y} x2={W + 40} y2={y} stroke="#F2FFF4" strokeWidth={3 + 7 * u} opacity={0.8} />
+    {[0.13, 0.87].map((x) => <text key={x} x={W * x} y={y - 8 - 6 * u} fontFamily="Poppins" fontWeight={800} fontSize={fs} fill="#F2FFF4" opacity={0.85} textAnchor="middle">{num}</text>)}</g>; })}
+  <g stroke="#F2FFF4" strokeWidth={8} fill="none" opacity={0.85}><line x1={W / 2 - 60} y1={h} x2={-200} y2={H} /><line x1={W / 2 + 60} y1={h} x2={W + 200} y2={H} /></g>
   <Brilho x={W * 0.5} y={h + 300} r={700} cor="#E8F1FF" op={0.12} />
   <Grao op={0.08} /><Vinheta op={0.45} /></g>); };
 

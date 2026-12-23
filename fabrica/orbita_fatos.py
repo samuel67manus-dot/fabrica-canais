@@ -175,6 +175,13 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
         for a in p.atores:
             if a is not host and not a.caido and a.prof <= host.prof and abs(a.x - host.x) < 220 * a.tam:
                 erros.append(f"plano {n}: '{a.fig}' fica na frente do apresentador; afaste em x (dupla em 320 e 770) ou ponha um deles mais longe (prof)")
+    # objeto grande colado na borda sai cortado (o juiz cobrou mamute e cronômetro pela metade)
+    for n, p in enumerate(P, 1):
+        for c in p.coisas:
+            if c.prof is None and 1.2 <= c.tam < 4 and c.mov not in ("cruza_dir", "cruza_esq", "voa_camera", "chove") \
+                    and (c.x - 140 * c.tam < -40 or c.x + 140 * c.tam > 1120):
+                erros.append(f"plano {n}: '{c.obj}' (tam {c.tam}) em x {c.x} sai cortado na borda; traga para perto do centro "
+                             f"(entre {int(100 + 140 * c.tam)} e {int(980 - 140 * c.tam)}) ou diminua")
     if len(_nucleo(P[0].trecho)) > 4:
         erros.append("plano 1: no máximo 4 palavras; o quadro 0 troca rápido para o 2º plano (o juiz cobra plano 1 longo)")
     if P[0].camera in ("chicote", "afasta"):

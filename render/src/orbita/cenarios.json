@@ -31,6 +31,14 @@
 "luz": "#C1B3A0",
 "sombra": "#1B1524"
 },
+"avenida": {
+"h": 0.655,
+"lado": -1,
+"chao": "#5A3A86",
+"longe": "#6E3F8E",
+"luz": "#FFB4E0",
+"sombra": "#171030"
+},
 "babilonia": {
 "h": 0.72,
 "lado": 0,
@@ -159,6 +167,14 @@
 "longe": "#323A3B",
 "luz": "#EDCFC1",
 "sombra": "#1A1924"
+},
+"covil": {
+"h": 0.655,
+"lado": 1,
+"chao": "#4A3A78",
+"longe": "#3B2C74",
+"luz": "#D9C2FF",
+"sombra": "#1C1538"
 },
 "deserto": {
 "h": 0.7,
@@ -546,6 +562,14 @@
 "luz": "#E7D3B1",
 "sombra": "#1F1827"
 },
+"sala": {
+"h": 0.655,
+"lado": 1,
+"chao": "#8A4E3C",
+"longe": "#B0607A",
+"luz": "#FFE2A8",
+"sombra": "#4A2A44"
+},
 "salao_nordico": {
 "h": 0.7,
 "lado": 0,
@@ -581,10 +605,10 @@
 "ss_estadio": {
 "h": 0.62,
 "lado": 0,
-"chao": "#2C6C3E",
+"chao": "#39754A",
 "longe": "#334353",
-"luz": "#E9E9DA",
-"sombra": "#172624"
+"luz": "#EAEBDB",
+"sombra": "#1B2928"
 },
 "ss_laboratorio": {
 "h": 0.68,
@@ -618,6 +642,14 @@
 "luz": "#F1DFBC",
 "sombra": "#2C2332"
 },
+"terraco": {
+"h": 0.66,
+"lado": 1,
+"chao": "#8E6A86",
+"longe": "#B0587E",
+"luz": "#FFE2A8",
+"sombra": "#33244E"
+},
 "terreiro": {
 "h": 0.72,
 "lado": 0,
@@ -625,6 +657,14 @@
 "longe": "#A3907F",
 "luz": "#FCF4DC",
 "sombra": "#361E2A"
+},
+"torre": {
+"h": 0.66,
+"lado": 1,
+"chao": "#4A2A4A",
+"longe": "#5A2440",
+"luz": "#FF9A88",
+"sombra": "#100A1E"
 },
 "vale_andes": {
 "h": 0.6,
@@ -657,10 +697,5 @@
 "longe": "#56505A",
 "luz": "#D3C8C3",
 "sombra": "#272030"
-},
-"covil": {"h":0.655,"lado":1,"chao":"#4A3A78","longe":"#3B2C74","luz":"#D9C2FF","sombra":"#1C1538"},
-"terraco": {"h":0.66,"lado":1,"chao":"#8E6A86","longe":"#B0587E","luz":"#FFE2A8","sombra":"#33244E"},
-"avenida": {"h":0.655,"lado":-1,"chao":"#5A3A86","longe":"#6E3F8E","luz":"#FFB4E0","sombra":"#171030"},
-"torre": {"h":0.66,"lado":1,"chao":"#4A2A4A","longe":"#5A2440","luz":"#FF9A88","sombra":"#100A1E"},
-"sala": {"h":0.655,"lado":1,"chao":"#8A4E3C","longe":"#B0607A","luz":"#FFE2A8","sombra":"#4A2A44"}
+}
 }

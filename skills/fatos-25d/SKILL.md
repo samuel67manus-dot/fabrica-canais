@@ -108,3 +108,10 @@ sempre fechando com `Z`. Silhueta que se reconhece preenchida de preto.
 - Quais planos têm alguém longe? Algum `vem` ou `vai`? A ação usa o cenário?
 - Duas poses vizinhas iguais? Dois planos seguidos com o mesmo cenário e quadro? A direção do dia foi cumprida?
 - Fim emenda no começo?
+
+## Inteiro na tela e o gancho com uma voz só
+
+- Objeto grande inteiro no quadro: com `tam` t, o centro fica entre 100+140·t e 980−140·t em x. O validador recusa objeto cortado na borda.
+- Número curto: até 8 caracteres ("31,700", "11.5 DAYS"). Placa ou número maior que o apresentador só quando é o plano do número; nos planos que dizem "minúsculo", o objeto fica pequeno.
+- O objeto do plano 1 mostra o que o TÍTULO do gancho diz (o título é o texto da 1ª cena). Título, fala e objeto contam a mesma coisa; nada de um terceiro objeto que disputa atenção.
+- Comparação com lugar (campo, cidade, ilha): use o cenário inteiro e deixe-o visível; não cubra o lugar com objetos.

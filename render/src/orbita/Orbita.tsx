@@ -76,7 +76,9 @@ const Numero = ({ texto, rotulo, t, estilo, cor, w }: { texto: string; rotulo: s
   if (estilo === "blocos") return <g transform="translate(540 640)">{L.map((c, i) => { const q = t - i * 0.07, u = Math.min(1, q / 0.2), r = Math.max(0, q - 0.2); return q < 0 ? null : <text key={i} {...T} transform={`translate(${(i - (L.length - 1) / 2) * w * 0.63} ${-(1 - u * u) * 900 - Math.abs(Math.sin(r * 14)) * 60 * Math.exp(-7 * r)}) rotate(${(i % 2 ? 7 : -6) * Math.exp(-3 * r)})`} fontWeight={900} fontSize={w} fill={cor} strokeWidth={34}>{c}</text>; })}{rot}</g>;
   if (estilo === "placa") { const g = 16 * Math.exp(-3.2 * t) * Math.cos(t * 9), lg = Math.min(930, Math.max(560, L.length * w * 0.66 + 120)); return <g transform={`translate(540 ${-60 - (1 - mola(t)) * 700}) rotate(${g})`}>{[-1, 1].map((l) => <path key={l} d={`M${l * lg * 0.34} 0 V420`} stroke={K} strokeWidth={26} />)}{[-1, 1].map((l) => <path key={`c${l}`} d={`M${l * lg * 0.34} 0 V420`} stroke="#C99A5B" strokeWidth={12} />)}
     <Pc d={`M${-lg / 2} 410 L${lg / 2} 396 L${lg / 2 - 10} 850 L${-lg / 2 + 14} 838 Z`} cor="#8A5A34" w={lg} /><g transform="translate(0 720)"><text {...T} fontWeight={900} fontSize={w * 0.9} fill={cor} strokeWidth={30}>{texto}</text><g transform="translate(0 -24)">{rot}</g></g></g>; }
-  const cont = estilo === "contador" && n > 9 && t < 0.42, val = cont ? texto.replace(/\d+/g, () => "") + String(Math.round(n * (0.35 + 0.65 * suaviza(t / 0.42)))).padStart(String(n).length, "0") : texto;
+  // conta só o primeiro número, no lugar dele: "<11.5 days" e "31,700" não perdem prefixo, vírgula nem sufixo
+  const m = texto.match(/\d[\d,]*/), n1 = m ? Number(m[0].replace(/,/g, "")) : 0, cont = estilo === "contador" && n1 > 9 && t < 0.42;
+  const vc = Math.round(n1 * (0.35 + 0.65 * suaviza(t / 0.42))), val = cont && m ? texto.slice(0, m.index) + (m[0].includes(",") ? vc.toLocaleString("en-US") : String(vc)) + texto.slice((m.index ?? 0) + m[0].length) : texto;
   return <g transform={`translate(540 640) scale(${estilo === "contador" ? 1 + 0.12 * Math.exp(-10 * Math.max(0, t - 0.42)) * (cont ? 0 : 1) : 1 + 1.1 * Math.exp(-17 * t)}) rotate(-3)`}><text {...T} fontWeight={900} fontSize={w} fill={cor} strokeWidth={34} letterSpacing={-w * 0.035}>{val}</text>{rot}</g>;
 };
 
@@ -185,7 +187,7 @@ const Plano1 = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: PlanoO; t: numbe
   const atrasDe = (q: { y: number }) => q.y >= 0 && q.y < corteY && !noImp, cena = <>{pilha.filter((q) => !atrasDe(q)).map((q, i) => <React.Fragment key={i}>{q.n()}</React.Fragment>)}</>, tras = pilha.filter(atrasDe);
   const primeiro = cortes.find((c) => c.perto), mostra = !noImp && (p.moldura || (noFundo(p.quadro) && p.quadro === "geral") || p.camera.startsWith("segue") || p.camera === "orbita");
   const foco: P = [540, p.quadro === "medio" || p.quadro === "close" ? 850 : 1250], push = p.camera === "afasta" ? -0.03 : ["parada", "sobe", "desce", "orbita"].includes(p.camera) ? 0.012 : p.quadro === "close" ? 0.04 : 0.028;
-  const dx = p.camera === "segue_dir" ? -t * 70 : p.camera === "segue_esq" ? t * 70 : p.camera === "orbita" ? (suaviza(t / d) - 0.5) * 90 : 0, nl = p.numero?.texto.length ?? 1, corpoN = Math.min(390, 1560 / nl), bn = back(t - 0.12);
+  const dx = p.camera === "segue_dir" ? -t * 70 : p.camera === "segue_esq" ? t * 70 : p.camera === "orbita" ? (suaviza(t / d) - 0.5) * 90 : 0, nl = p.numero?.texto.length ?? 1, corpoN = Math.min(390, 1380 / nl), bn = back(t - 0.12);
   // o mergulho entra no rosto de quem fala, sem perder o corpo por baixo
   const alvoM = p.atores.findIndex((a) => !a.caido), aM = p.atores[alvoM], pivo: P = p.camera === "mergulho" && aM ? [aM.x, Math.min(1500, chao + aM.dy - rostoAlt(figs[alvoM]) * e0 * aM.tam * 0.45)] : [540, 960];
   // câmera em volta de tudo: [escala, x, y, giro]. A escala cobre a borda que o giro e o passeio abririam
