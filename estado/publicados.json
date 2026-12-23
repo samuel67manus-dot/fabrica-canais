@@ -665,6 +665,51 @@
       "titulo": "Baarle: move your front door, switch countries",
       "voltas": 6
     },
+    "2026-12-06": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 3.2,
+        "valores": {
+          "batida_s": 3.2,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "personagem",
+        "mapa",
+        "numero",
+        "personagem",
+        "revelacao",
+        "passos",
+        "final"
+      ],
+      "duracao": 39.815,
+      "estrutura": "Pergunta de geografia que ninguém sabe responder, com a resposta só na virada",
+      "juiz_problemas": [
+        "9a/9b 0 s (q00): a casa está grande e o título se lê, mas a Pina cobre boa parte da metade belga (o preto some e o amarelo fica quase todo tapado). Quem vê mudo reconhece a Holanda, mas não a Bélgica, e perde o contraste 'dois países'.",
+        "0 s (q00): a legenda 'In Baarle,' cai sobre a mão e a borda do rosto da Pina e repete a palavra que já está no título.",
+        "9c 0-3,4 s: a frase do gancho só fecha em 'countries' perto de 3 s. O primeiro plano (1,2 s) diz só 'In Baarle, houses', sem a surpresa na voz."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 8.2,
+      "palavra_chave": "Baarle",
+      "pauta": "Baarle: the town where your front door decides your country",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Baarle: the house that switched countries twice",
+      "voltas": 6
+    },
     "2026-12-23": {
       "animacao": {
         "botao": "batida_s",
@@ -929,6 +974,51 @@
       "status": "piloto",
       "status_producao": "pronto",
       "titulo": "Spotlight Effect: They Miss Your Cool Shirt Too",
+      "voltas": 6
+    },
+    "2026-12-06": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 3.4,
+        "valores": {
+          "batida_s": 3.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "passos",
+        "personagem",
+        "corrida",
+        "numero",
+        "revelacao",
+        "lista",
+        "final"
+      ],
+      "duracao": 32.64,
+      "estrutura": "Experimento: o estudo famoso contado em 3 passos e o resultado que ninguém esperava",
+      "juiz_problemas": [
+        "Item 5, repetição do canal: o histórico do pedido cita 'Spotlight Effect: 77% Missed the Embarrassing Shirt', com o mesmo efeito e a mesma família de estudo. A camisa de que a pessoa gosta e o par 48% x 8% são novidade real, mas nenhuma fala avisa que este é o outro experimento. Quem segue o canal pode achar que é o mesmo vídeo.",
+        "9b, 0 s (q00): camisa, texto e fala dizem a mesma coisa, o que é bom. Mas 'NO ONE SAW' não diz o que ninguém viu, e a surpresa (era a camisa mais legal) não está escrita no quadro 0.",
+        "0 s (q00): a legenda 'Nobody noticed your' passa sobre a barba do colega que dorme e encosta na mão que aponta. O holofote é cinza e apagado, e a camisa brilha pouco para um vídeo sobre holofote."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 10.0,
+      "nota_juiz": 7.7,
+      "palavra_chave": "spotlight effect",
+      "pauta": "The spotlight effect: the embarrassing T-shirt experiment",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Spotlight Effect: Nobody Noticed Your Coolest Shirt",
       "voltas": 6
     },
     "2026-12-23": {
@@ -1252,6 +1342,50 @@
       "titulo": "Your $100 From 1999 Buys Half: The Rule of 72",
       "voltas": 6
     },
+    "2026-12-06": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.8,
+        "valores": {
+          "batida_s": 2.8,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "corrida",
+        "grafico",
+        "passos",
+        "grafico",
+        "revelacao",
+        "comparacao",
+        "final"
+      ],
+      "duracao": 37.185,
+      "estrutura": "Conta escondida: um gasto pequeno do dia a dia que vira um número enorme em anos",
+      "juiz_problemas": [
+        "9b 0 s (q00): copo de $5 grande e texto legível, mas 'RULE OF 72: $5 → $20' ainda abre com nome de aula. Quem vê mudo não sabe que é o preço do café dele subindo; falta 'your coffee' no texto.",
+        "0 s (q00): a legenda 'Your five dollar' passa sobre o queixo do Barão e a mão dele tampa um olho; o susto descrito não se lê no primeiro quadro.",
+        "7,0-9,4 s: 'seventy three hundred then' chega antes de o vídeo dizer quando é 'then'. O espectador ouve dois totais anuais seguidos ($1,800 e $7,300) sem a data que os liga."
+      ],
+      "mecanismo_gancho": "consequencia",
+      "nota": 10.0,
+      "nota_juiz": 8.1,
+      "palavra_chave": "rule of 72",
+      "pauta": "Rule of 72: the 3-second math that shows when your money doubles (or halves)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "Rule of 72: Your $5 Coffee Is Headed for $20",
+      "voltas": 6
+    },
     "2026-12-23": {
       "animacao": {
         "botao": "batida_s",
@@ -1521,6 +1655,52 @@
       "status": "piloto",
       "status_producao": "pronto",
       "titulo": "A Trillion Seconds Ago Was the Ice Age",
+      "voltas": 6
+    },
+    "2026-12-06": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.6,
+        "valores": {
+          "batida_s": 2.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "numero",
+        "personagem",
+        "corrida",
+        "numero",
+        "comparacao",
+        "revelacao",
+        "lista",
+        "final"
+      ],
+      "duracao": 37.445,
+      "estrutura": "Corrida: duas coisas competem (velocidade, tamanho, tempo) e o vencedor surpreende",
+      "juiz_problemas": [
+        "9b 0 s (q00): a frase do gancho está partida em dois pontos da tela. 'OUTLASTS WRITTEN HISTORY' fica no topo, sem sujeito, e 'A trillion seconds' fica no meio, sobre a ampulheta. Quem vê mudo lê primeiro o topo e não sabe o que dura mais.",
+        "9c 0-3,3 s: a frase do gancho está inteira, mas só fecha em 3,3 s, acima dos ~2,5 s. O plano do escriba dormindo estica 'outlasts written history' por 2,2 s.",
+        "7c 0-3,3 s: o gancho não fala com o espectador. O 'You' só entra aos 3,3 s."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 7.8,
+      "palavra_chave": "trillion seconds",
+      "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "piloto",
+      "status_producao": "pronto",
+      "titulo": "1 Trillion Seconds Outlasts All Written History",
       "voltas": 6
     },
     "2026-12-23": {
