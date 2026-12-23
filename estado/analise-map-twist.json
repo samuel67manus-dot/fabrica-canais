@@ -11,13 +11,13 @@
     }
   },
   "fabrica": {
-    "feitos": 4,
+    "feitos": 8,
     "problemas_recentes": [
-      "0 s (q00): o quadro 0 tem porta, Baarle e bandeiras legíveis, mas o texto 'Baarle: 🇧🇪 or 🇳🇱?' não diz que a porta decide o país. Quem vê mudo e não conhece Baarle vê uma porta solta e duas bandeiras; a consequência prometida no título não está na tela.",
-      "0 s: o texto do gancho pergunta 'qual dos dois países?', o mesmo ângulo do título recente 'one house, two countries. Which one wins?'. Fica com cara de repetição do vídeo anterior.",
-      "3,3 s (q01): a cena do mapa abre no mapa-múndi inteiro, sem Baarle visível, enquanto a fala é sobre sofá e cozinha. Imagem e fala não combinam logo no trecho em que o público mais sai.",
-      "0 s (q00): casa, 'Baarle' e as duas bandeiras estão legíveis, mas nada mostra a fronteira cortando a casa. '1 house in Baarle: 🇧🇪🇳🇱' é um rótulo, não a pergunta que a voz faz; quem vê mudo não recebe a pergunta.",
-      "7,1-13,8 s (q02 e q03): cena de 6,7 s com o mesmo anel e a mesma peça de quebra-cabeça. 'Three spots, getting stranger' anuncia a estrutura em vez de dar um fato, logo na zona em que o público sai."
+      "9a/9b 0 s (q00): a casa está grande e o título se lê, mas a Pina cobre boa parte da metade belga (o preto some e o amarelo fica quase todo tapado). Quem vê mudo reconhece a Holanda, mas não a Bélgica, e perde o contraste 'dois países'.",
+      "0 s (q00): a legenda 'In Baarle,' cai sobre a mão e a borda do rosto da Pina e repete a palavra que já está no título.",
+      "9c 0-3,4 s: a frase do gancho só fecha em 'countries' perto de 3 s. O primeiro plano (1,2 s) diz só 'In Baarle, houses', sem a surpresa na voz.",
+      "9a 0 s (q00): o Chile está no quadro 0, mas parece uma meia ou perna listrada. A bandeira aparece escurecida (branco virou cinza, estrela cinza) e não há contorno de mapa nem a palavra CHILE presa ao objeto. Quem vê mudo depende só do título.",
+      "0 s (q00): a sobra amarela, que é a prova do gancho, está pequena e em mostarda escuro. A barra da rota tem só as bandeirinhas de Portugal e Rússia, sem os nomes das cidades, e o 'mais comprido' quase não se nota."
     ]
   },
   "tendencias": [
@@ -28,12 +28,12 @@
     "Duração: mire em menos de 30 s. Foi a faixa mais citada para views (53%) numa pesquisa da Adobe com 507 criadores, feita em março de 2026. É opinião de criadores, não retenção medida, e não é específi"
   ],
   "linhas": [
-    "evite o que o juiz apontou nos últimos vídeos: 0 s (q00): o quadro 0 tem porta, Baarle e bandeiras legíveis, mas o texto 'Baarle: 🇧🇪 or 🇳🇱?' não diz que a porta decide o país. Quem vê mudo e não conhece Baarle vê uma porta solta e duas bandeiras; a consequência prometida no título não está na tela.; 0 s: o texto do gancho pergunta 'qual dos dois países?', o mesmo ângulo do título recente 'one house, two countries. Which one wins?'. Fica com cara de repetição do vídeo anterior.; 3,3 s (q01): a cena do mapa abre no mapa-múndi inteiro, sem Baarle visível, enquanto a fala é sobre sofá e cozinha. Imagem e fala não combinam logo no trecho em que o público mais sai.",
+    "evite o que o juiz apontou nos últimos vídeos: 9a/9b 0 s (q00): a casa está grande e o título se lê, mas a Pina cobre boa parte da metade belga (o preto some e o amarelo fica quase todo tapado). Quem vê mudo reconhece a Holanda, mas não a Bélgica, e perde o contraste 'dois países'.; 0 s (q00): a legenda 'In Baarle,' cai sobre a mão e a borda do rosto da Pina e repete a palavra que já está no título.; 9c 0-3,4 s: a frase do gancho só fecha em 'countries' perto de 3 s. O primeiro plano (1,2 s) diz só 'In Baarle, houses', sem a surpresa na voz.",
     "tendência (2026-12-21): Tema em alta: tamanho real dos países. Em setembro de 2026 a Assembleia Geral da ONU aprovou por 164 a 1 uma resolução não vinculante a favor do mapa Equal Earth. Fato pronto: no Mercator a Groenlândi",
     "tendência (2026-12-21): Gancho: mapa com bandeiras e texto grande já no primeiro quadro, pergunta fechada até 0:03 e país revelado só no fim. O vídeo de geografia mais visto no ranking do TikTok de outubro de 2026 (5,9 mi de",
     "tendência (2026-12-21): Formatos no topo desse ranking: escala mundial em que a pessoa procura o próprio país, rota mais rápida resolvida no mapa e fronteiras que sumiram (mapa antigo x atual). Neste último, fique na curiosi"
   ],
   "avisos": [],
-  "em": 1797979155,
-  "data": "2026-12-22"
+  "em": 1798053236,
+  "data": "2026-12-23"
 }

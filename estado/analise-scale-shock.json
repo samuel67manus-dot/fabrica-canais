@@ -3,13 +3,13 @@
   "tem_dados": false,
   "plataformas": {},
   "fabrica": {
-    "feitos": 4,
+    "feitos": 8,
     "problemas_recentes": [
-      "0 s (q00): o texto está inteiro e legível e a palavra-chave aparece, mas a imagem é só uma ampulheta genérica com texto. Não há pessoa nem pilha de vidas; quem vê mudo não enxerga as '400 vidas'.",
-      "0-11 s: o objeto troca cedo, da ampulheta (q01) para o bolo e o personagem (q02, 7,1 s). A cena do milhão e do bilhão atrasa a contagem, que só começa aos 11,5 s.",
-      "14,2 s (q04): a legenda 'TEN AT FIFTY' cobre o cartão '10 lives', e nenhum dos dois se lê bem. É o momento central da contagem.",
-      "0 s (q00): o texto do gancho já está legível, mas o objeto é uma ampulheta genérica. O cartão de crédito, que é a promessa do título, não aparece nem é dito; quem vê mudo não entende que algo vai ser encolhido.",
-      "3,4 s e 6,8 s (q01, q02): a cena que apresenta o cartão ainda mostra a ampulheta, com '11.6 DAYS' em destaque. A fala diz 'one credit card's thickness' e nenhum cartão aparece; nos quadros, ele só surge em 10,2 s."
+      "9b 0 s (q00): a frase do gancho está partida em dois pontos da tela. 'OUTLASTS WRITTEN HISTORY' fica no topo, sem sujeito, e 'A trillion seconds' fica no meio, sobre a ampulheta. Quem vê mudo lê primeiro o topo e não sabe o que dura mais.",
+      "9c 0-3,3 s: a frase do gancho está inteira, mas só fecha em 3,3 s, acima dos ~2,5 s. O plano do escriba dormindo estica 'outlasts written history' por 2,2 s.",
+      "7c 0-3,3 s: o gancho não fala com o espectador. O 'You' só entra aos 3,3 s.",
+      "9b, 0 s (q00): o cubo com gente até a metade está grande e o texto se lê inteiro, mas 'EVERY HUMAN FITS. HALF EMPTY' não diz onde cabem nem o tamanho. Falta '1 km', que é o que cria o choque. Quem vê mudo enxerga uma caixa com 15 bonecos.",
+      "9c, 0 a 3,7 s: a frase do gancho ('Humanity fits inside this kilometer-wide cube.') só fecha aos 3,7 s, acima dos ~2,5 s. A palavra forte, 'kilometer', chega depois de 1,5 s, e o 'half empty' do texto só é falado aos 24,7 s."
     ]
   },
   "tendencias": [
@@ -20,12 +20,12 @@
     "FORMATO: teste uma descida ou zoom contínuo com marcos conhecidos empilhados. A comparação de profundidade do oceano (Torre Eiffel, Burj Khalifa, Everest submerso) voltou a virar notícia em jan/2025. "
   ],
   "linhas": [
-    "evite o que o juiz apontou nos últimos vídeos: 0 s (q00): o texto está inteiro e legível e a palavra-chave aparece, mas a imagem é só uma ampulheta genérica com texto. Não há pessoa nem pilha de vidas; quem vê mudo não enxerga as '400 vidas'.; 0-11 s: o objeto troca cedo, da ampulheta (q01) para o bolo e o personagem (q02, 7,1 s). A cena do milhão e do bilhão atrasa a contagem, que só começa aos 11,5 s.; 14,2 s (q04): a legenda 'TEN AT FIFTY' cobre o cartão '10 lives', e nenhum dos dois se lê bem. É o momento central da contagem.",
+    "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): a frase do gancho está partida em dois pontos da tela. 'OUTLASTS WRITTEN HISTORY' fica no topo, sem sujeito, e 'A trillion seconds' fica no meio, sobre a ampulheta. Quem vê mudo lê primeiro o topo e não sabe o que dura mais.; 9c 0-3,3 s: a frase do gancho está inteira, mas só fecha em 3,3 s, acima dos ~2,5 s. O plano do escriba dormindo estica 'outlasts written history' por 2,2 s.; 7c 0-3,3 s: o gancho não fala com o espectador. O 'You' só entra aos 3,3 s.",
     "tendência (2026-12-21): TEMA: aposte em espaço e ciência. 'Science & space' teve a maior mediana de views por Short entre os nichos medidos (104 mil; amostra pequena e não aleatória de 34 canais, nov/2026). É um retrato do m",
     "tendência (2026-12-21): DURAÇÃO: no Shorts, fique abaixo de 1 min e teste primeiro 10 a 29 s, a faixa que mais vezes passou de 10x a mediana da conta (6,5%). Acima de 1 min, o Short rendeu 0,81x. No TikTok, 1 a 3 min foi lev",
     "tendência (2026-12-21): GANCHO (conselho de guia, sem dados): abra com o número ou a imagem mais absurda, já em escala cotidiana, sem introdução. Modelo: 'A teaspoon weighs 6 billion tons', nunca 'Let me tell you about neutr"
   ],
   "avisos": [],
-  "em": 1797979155,
-  "data": "2026-12-22"
+  "em": 1798053236,
+  "data": "2026-12-23"
 }

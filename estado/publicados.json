@@ -140,6 +140,59 @@
         "ok": true,
         "url": "https://youtube.com/shorts/p_bCyd4gCBg"
       }
+    },
+    "2026-12-24": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 3.4,
+        "valores": {
+          "batida_s": 3.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "revelacao",
+        "passos",
+        "lista",
+        "passos",
+        "lista",
+        "lista",
+        "revelacao",
+        "numero",
+        "final"
+      ],
+      "duracao": 47.1,
+      "estrutura": "O número absurdo: abre com o valor/medida e explica como chegaram nele",
+      "juiz_problemas": [
+        "9b 0 s (q00): o texto diz 'Green Vault: €113M gone', mas a surpresa da fala ('Five minutes') não está escrita. Quem vê mudo não recebe o contraste entre 5 minutos e €113M. O quadro está legível e a palavra-chave aparece, o que é bom.",
+        "9a 0 s (q00): o diamante 💎 combina com o saque, mas é um emoji pequeno acima do texto. Nada mostra museu, janela ou roubo, então 'Green Vault' não diz nada a quem não conhece o caso.",
+        "7c 0-4 s: o gancho não fala com o espectador nem mostra uma ação. São dois números soltos, sem verbo. O braço A do teste proíbe abrir com 'If you/When you', mas permite uma frase com ação."
+      ],
+      "mecanismo_gancho": "numero",
+      "nota": 8.0,
+      "nota_juiz": 6.4,
+      "palavra_chave": "Green Vault",
+      "pauta": "Dresden Green Vault jewel heist 2019",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "€113M Green Vault heist began days before the raid",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-24T16:11:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "Xm8FWTxAqxQ",
+        "ok": true,
+        "url": "https://youtube.com/shorts/Xm8FWTxAqxQ"
+      }
     }
   },
   "corte-das-coisas": {
@@ -291,6 +344,55 @@
         "url": "https://youtube.com/shorts/9QHm80ooKUk"
       }
     },
+    "2026-12-24": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.4,
+        "valores": {
+          "batida_s": 2.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "revelacao",
+        "passos",
+        "lista",
+        "numero",
+        "comparacao",
+        "final"
+      ],
+      "duracao": 32.68,
+      "estrutura": "Erro comum: o jeito que quase todo mundo usa errado e por quê",
+      "juiz_problemas": [
+        "9a 0 s (q00): o objeto do quadro 0 é uma caixa de papelão pequena no topo, não um rolo ou pedaço de fita. A fita é só uma tira bege na caixa. Quem vê mudo pensa em encomenda ou mudança.",
+        "9b 0-2,6 s (q00): texto e fala dizem coisas diferentes. A tela diz 'Fita adesiva gruda sem secar' e a voz diz 'Se você só encosta, a fita solta'. A surpresa mais forte, 'quase líquida', não está no quadro 0 e só aparece escrita perto dos 6 s.",
+        "9e 0-2,6 s: a fala diz que a fita solta, mas o quadro 0 mostra uma caixa bem fechada, com a fita grudada. Nada se solta."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 5.8,
+      "palavra_chave": "fita adesiva",
+      "pauta": "Como a fita adesiva gruda sem secar",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Fita adesiva gruda sem secar: a cola é quase líquida",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-24T21:43:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "uYAnD37URAo",
+        "ok": true,
+        "url": "https://youtube.com/shorts/uYAnD37URAo"
+      }
+    },
     "2026-12-26": {
       "cenas_tipos": [
         "gancho",
@@ -376,6 +478,24 @@
         "ok": true,
         "url": "https://youtube.com/shorts/5iBA9hSNFaM"
       }
+    },
+    "2026-12-24": {
+      "duracao": 35.114916666666666,
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 8.2,
+      "pauta": "Momotarō: o menino que nasceu de um pêssego gigante",
+      "roteiro_por": "claude-code",
+      "status": "pronto",
+      "titulo": "Momotarō: o menino que nasceu de um pêssego (ou não?)",
+      "voltas": 5,
+      "youtube": {
+        "agendado_para": "2026-12-24T22:08:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "4PdkfLvRn7U",
+        "ok": true,
+        "url": "https://youtube.com/shorts/4PdkfLvRn7U"
+      }
     }
   },
   "living-legend-tales": {
@@ -436,6 +556,24 @@
         "id": "SkjXcdl0yKQ",
         "ok": true,
         "url": "https://youtube.com/shorts/SkjXcdl0yKQ"
+      }
+    },
+    "2026-12-24": {
+      "duracao": 30.513375,
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 8.1,
+      "pauta": "Momotarō: o menino que nasceu de um pêssego gigante",
+      "roteiro_por": "par",
+      "status": "pronto",
+      "titulo": "Momotarō: The Boy Born From a Giant Peach (Or Was He?)",
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2026-12-24T23:57:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "szWET8YXEr0",
+        "ok": true,
+        "url": "https://youtube.com/shorts/szWET8YXEr0"
       }
     }
   },
@@ -2146,6 +2284,57 @@
         "id": "Iqr3Ox9BngU",
         "ok": true,
         "url": "https://youtube.com/shorts/Iqr3Ox9BngU"
+      }
+    },
+    "2026-12-24": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.9,
+        "valores": {
+          "batida_s": 2.9,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "revelacao",
+        "passos",
+        "comparacao",
+        "mascote",
+        "revelacao",
+        "lista",
+        "final"
+      ],
+      "duracao": 36.74,
+      "estrutura": "POV: você é o objeto/animal e conta o que sente, na 2ª pessoa",
+      "juiz_problemas": [
+        "9a 0 s (q00): o objeto é uma asa branca solta, que lembra asa de anjo ou de pomba, e não um beija-flor. Só a palavra escrita diz do que é o vídeo. Teto 6.",
+        "7a, vídeo inteiro (q00 a q11): em nenhum quadro visto aparece um pássaro. O POV é 'você é um beija-flor', mas a tela mostra asa, símbolo ∞, helicóptero, espiral, olho humano e flor.",
+        "9b 0 s (q00): as três camadas não dizem a mesma coisa. O texto dá '80 flaps/second' e a fala diz 'hovering means sprinting'. A surpresa (bater 80 vezes para ficar parado) não está escrita no quadro 0, e o número só é falado depois dos 3 s."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 5.8,
+      "palavra_chave": "hummingbird",
+      "pauta": "How hummingbirds hover (figure-eight wingbeat)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Hummingbird hover: 80 flaps a second to stay still",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-24T23:04:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "23BuvcgW-Go",
+        "ok": true,
+        "url": "https://youtube.com/shorts/23BuvcgW-Go"
       }
     }
   }

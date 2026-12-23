@@ -4,23 +4,37 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 3,
-      "n": 3,
+      "seguidores": 8,
+      "n": 5,
       "recentes": [
+        "Saci-Pererê: uma perna só e ninguém me alcança",
+        "Polifemo: o ciclope cegado por \"Ninguém\"",
         "Iara: antes da sereia, existia um homem-peixe",
         "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?",
         "O Curupira: por que nenhum caçador me acha"
       ],
-      "mediana_views": 1,
+      "mediana_views": 14,
       "top": [
         [
           "O Curupira: por que nenhum caçador me acha",
           1315,
+          66.33
+        ],
+        [
+          "Saci-Pererê: uma perna só e ninguém me alcança",
+          1221,
           null
         ],
         [
           "Iara: antes da sereia, existia um homem-peixe",
-          1,
+          14,
+          null
+        ]
+      ],
+      "fracos": [
+        [
+          "Polifemo: o ciclope cegado por \"Ninguém\"",
+          0,
           null
         ],
         [
@@ -29,12 +43,11 @@
           null
         ]
       ],
-      "fracos": [],
-      "retencao_media": null,
-      "retencao_top": null,
+      "retencao_media": 66.3,
+      "retencao_top": 66.3,
       "retencao_fracos": null,
-      "assistido_s": null,
-      "engajamento_mediano": 1.6
+      "assistido_s": 27.0,
+      "engajamento_mediano": 1.7
     }
   },
   "fabrica": {
@@ -49,14 +62,16 @@
     "Final: corte no instante da virada e emende na 1ª frase, sem despedida. Num caso relatado pela Toptal, tirar 1 s do fim levou a retenção de 83% para 88%. O replay soma view, mas só 'engaged views' con"
   ],
   "linhas": [
-    "youtube: mediana 1 views. O que mais funcionou: \"O Curupira: por que nenhum caçador me acha\" (1315 views); \"Iara: antes da sereia, existia um homem-peixe\" (1 views); \"Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?\" (0 views).",
+    "youtube: mediana 14 views. O que mais funcionou: \"O Curupira: por que nenhum caçador me acha\" (1315 views, 66% assistido); \"Saci-Pererê: uma perna só e ninguém me alcança\" (1221 views); \"Iara: antes da sereia, existia um homem-peixe\" (14 views).",
+    "youtube: o que menos funcionou: \"Polifemo: o ciclope cegado por \"Ninguém\"\" (0); \"Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?\" (0).",
+    "youtube: retenção média 66.3%, 27.0 s assistidos em média.",
     "tendência (2026-12-21): Tema: o terror folclórico em POV é a surpresa do ano no TikTok, segundo a Exolyt (abr/2026; dados em inglês, sem número para o Brasil). Abra com o personagem dando um aviso ao espectador, no molde 'vo",
     "tendência (2026-12-21): Data: 21/12 (solstício/Yule) foi o dia de maior volume de folclore em 2025, com quase 40 mil posts contra 19 mil no Halloween (Exolyt, dados em inglês). Se a lenda permitir, use a noite do solstício; ",
     "tendência (2026-12-21): Duração: mire em 25-30 s. Quase metade dos Shorts virais tem 20-40 s (Resourcera, via Toptal) e 53% de 507 criadores apontam menos de 30 s como melhor para views (Adobe, mar/2026; é opinião, não mediç"
   ],
   "avisos": [
-    "\"O Curupira: por que nenhum caçador me acha #shorts\" ganhou 230 views em um dia; os outros ganharam 1"
+    "\"Saci-Pererê: uma perna só e ninguém me alcança\" ganhou 1221 views em um dia; os outros ganharam 0"
   ],
-  "em": 1797979155,
-  "data": "2026-12-22"
+  "em": 1798053236,
+  "data": "2026-12-23"
 }
