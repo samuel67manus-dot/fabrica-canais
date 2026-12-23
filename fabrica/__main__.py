@@ -498,7 +498,16 @@ def piloto(slug: str, dia) -> dict:
     import subprocess
     import tempfile
 
-    reg = produzir(slug, dia, roteiro_piloto=carregar_piloto(slug))
+    rp = carregar_piloto(slug)
+    # 23/12: 6 pilotos seguidos do mesmo tema (Mind Bugs, efeito holofote) e o juiz passou a cobrar repetição do canal.
+    # Depois de 2 pilotos do mesmo tema, o arquivo sai e a fábrica escolhe uma pauta nova, como num dia normal.
+    feitos = [r.get("titulo") or r.get("pauta") or "" for d, r in estado.ler().get(slug, {}).items()
+              if isinstance(r, dict) and r.get("status") == "piloto" and d < dia.isoformat()]
+    raizes = set().union(*(roteiro._raizes(t) for t in feitos)) if feitos else set()
+    if rp and len(feitos) >= 2 and pauta.repete_tema(rp["pauta"], raizes):
+        log(f"[piloto] {slug}: já houve {len(feitos)} pilotos sobre '{rp['pauta']}'; escolho pauta nova")
+        rp = None
+    reg = produzir(slug, dia, roteiro_piloto=rp)
     # 22/12: o 2º piloto levou nota menor porque o juiz viu o 1º como "título recente" e cobrou tema repetido.
     # Piloto não é vídeo do canal: status próprio, fora dos títulos recentes e da sequência anterior.
     reg = estado.atualizar(slug, dia.isoformat(), status="piloto", status_producao=reg.get("status"))

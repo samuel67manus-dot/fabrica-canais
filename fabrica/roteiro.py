@@ -566,6 +566,12 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
         abertura = " ".join(c.fala for c in rot.cenas[:2]).lower()
         if not re.search(r"\b(you|your|you're|você|voce|seu|sua|te)\b", abertura):
             erros.append("gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena")
+    if n and (canal.get("motor_25d") or {}).get("ligado") and rot.cenas[0].texto.strip():
+        c0 = rot.cenas[0]  # no 2.5D o texto da 1ª cena vira o título do quadro 0: o juiz cobra título, fala e objeto juntos
+        nums = lambda t: set(re.findall(r"\d+", t))
+        if not (_raizes(c0.texto) & _raizes(c0.fala)) and not (nums(c0.texto) & nums(c0.fala)):
+            erros.append(f"gancho com texto e fala diferentes: o texto '{c0.texto}' vira o título do quadro 0 e não "
+                         f"repete nada da fala '{c0.fala}'; use as mesmas palavras-chave ou o mesmo número nos dois")
     com_icone = [c for c in rot.cenas if c.icone.strip()]
     if n and not rot.cenas[0].icone.strip():
         erros.append("gancho sem 'icone': ponha 1 emoji do objeto/animal (aparece no quadro 0)")
@@ -642,7 +648,7 @@ def hashtags_txt(meta: dict, n: int = 4) -> str:
 
 # Regras de forma/SEO: melhoram o vídeo, mas não valem um dia sem post. Só seguram enquanto ainda há volta
 # para reescrever; na última volta (ou com o escritor fora do ar) o vídeo sai e o aviso fica no log/meta.
-_LEVES = ("final não volta ao gancho", "gancho com frase cortada", "final com chamada", "mesma sequência de tipos", "título começa com",
+_LEVES = ("final não volta ao gancho", "gancho com texto e fala diferentes", "gancho com frase cortada", "final com chamada", "mesma sequência de tipos", "título começa com",
           "gancho em 3ª pessoa", "gancho sem 'icone'", "só ", "'icone' precisa", "palavra_chave", "título sem a palavra_chave",
           "gancho não diz nem mostra", "1ª linha da descrição", "a 1ª tag", "escreva pelo menos 4 ganchos",
           "mecanismo_gancho", "2ª cena troca", "use 2 a 4 hashtags", "hashtag", "legenda_tiktok", "título com mais de 1 hashtag")

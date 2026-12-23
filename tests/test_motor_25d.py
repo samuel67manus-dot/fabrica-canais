@@ -96,3 +96,18 @@ def test_palavras_sem_tempo_da_voz_sao_repartidas_na_fala_da_cena():
     toks = [{"t": 1.0 + i * 0.4, "d": 0.3, "w": w} for i, w in enumerate(["So", "relax", "not", "you"])]
     ws = o.palavras_por_cena(cenas, toks)[0]
     assert [w for *_, w in ws] == ["So", "relax —", "not", "you."] and ws[2][0] == 1.8
+
+
+def test_gancho_25d_texto_e_fala_batem():
+    import yaml
+
+    from fabrica import roteiro
+    from fabrica.__main__ import carregar_piloto
+
+    c = yaml.safe_load(open("canais/mind-bugs.yaml"))
+    d = carregar_piloto("mind-bugs")["roteiro"]
+    d["cenas"][0]["texto"] = "Nobody cares at all"
+    rot = roteiro.Roteiro.model_validate(d)
+    erros = roteiro.validar_roteiro(rot, c)
+    e = [x for x in erros if x.startswith("gancho com texto e fala diferentes")]
+    assert e and roteiro.erro_leve(e[0])
