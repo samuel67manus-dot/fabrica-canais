@@ -64,13 +64,13 @@
     }
   },
   "fabrica": {
-    "feitos": 6,
+    "feitos": 7,
     "problemas_recentes": [
-      "0 s (q00): o texto 'FLIPS WITH NOTHING TO PUSH' está inteiro e legível, mas o objeto é só um rosto de gato parado no alto do anel. Não há gato caindo nem virando. Quem vê mudo lê 'flips' sem ver nada virar, e nem 'cat' nem 'falling' aparecem escritos (só falados).",
-      "0 s (q00): o anel dourado passa por trás do queixo do emoji do gato, a mesma sobreposição de anel já apontada nos vídeos anteriores.",
-      "0-3 s, fala: 'Your falling cat turns without pushing' está em 2ª pessoa e é contradição (cumpre o braço A), mas 'turns' é mais fraco que o 'flips' do título e do texto. Falta um detalhe concreto ou número no gancho (o 90 vs 10 só vem aos 15 s).",
       "0 s (q00): o texto 'CHAMELEON GREEN IS FAKE' já está inteiro e legível, com o bicho na tela e a palavra-chave escrita. Mas o anel dourado passa por trás de 'GREEN' e 'FAKE', defeito já apontado no vídeo anterior. O lagarto é pequeno, no topo, e nada nele mostra que o verde é falso.",
-      "0-2,6 s, fala: 'If you're a chameleon, green's fake' cumpre a 2ª pessoa e já traz o fato, mas é abstrata. A contração 'green's fake' soa truncada, e o gancho não cita os cristais que o título promete. 'Crystals' só aparece por volta de 11-16 s."
+      "0-2,6 s, fala: 'If you're a chameleon, green's fake' cumpre a 2ª pessoa e já traz o fato, mas é abstrata. A contração 'green's fake' soa truncada, e o gancho não cita os cristais que o título promete. 'Crystals' só aparece por volta de 11-16 s.",
+      "2,6-7,9 s (q01, q02): a fala diz 'you're yellow', mas o lagarto continua verde. A troca de cor, que é o assunto do vídeo, só existe em texto nos quadros vistos.",
+      "9a 0 s (q00): o flamingo está certo e reconhecível, mas pequeno (cerca de 1/8 da altura) e com a perna em cima do anel dourado. O texto domina o quadro.",
+      "9e 0 s (q00): o texto e a fala dizem 'gray', mas o único bicho na tela é rosa. Nada cinza aparece; a contradição só existe no texto."
     ]
   },
   "tendencias": [
@@ -86,12 +86,12 @@
     "youtube: o que menos funcionou: \"Why can a gecko walk up glass?\" (3); \"Flamingos are born gray, then they put on makeup\" (0).",
     "youtube: os mais vistos seguram 45.2% do vídeo; os menos vistos, 45.5%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: 0 s (q00): o texto 'FLIPS WITH NOTHING TO PUSH' está inteiro e legível, mas o objeto é só um rosto de gato parado no alto do anel. Não há gato caindo nem virando. Quem vê mudo lê 'flips' sem ver nada virar, e nem 'cat' nem 'falling' aparecem escritos (só falados).; 0 s (q00): o anel dourado passa por trás do queixo do emoji do gato, a mesma sobreposição de anel já apontada nos vídeos anteriores.; 0-3 s, fala: 'Your falling cat turns without pushing' está em 2ª pessoa e é contradição (cumpre o braço A), mas 'turns' é mais fraco que o 'flips' do título e do texto. Falta um detalhe concreto ou número no gancho (o 90 vs 10 só vem aos 15 s).",
+    "evite o que o juiz apontou nos últimos vídeos: 0 s (q00): o texto 'CHAMELEON GREEN IS FAKE' já está inteiro e legível, com o bicho na tela e a palavra-chave escrita. Mas o anel dourado passa por trás de 'GREEN' e 'FAKE', defeito já apontado no vídeo anterior. O lagarto é pequeno, no topo, e nada nele mostra que o verde é falso.; 0-2,6 s, fala: 'If you're a chameleon, green's fake' cumpre a 2ª pessoa e já traz o fato, mas é abstrata. A contração 'green's fake' soa truncada, e o gancho não cita os cristais que o título promete. 'Crystals' só aparece por volta de 11-16 s.; 2,6-7,9 s (q01, q02): a fala diz 'you're yellow', mas o lagarto continua verde. A troca de cor, que é o assunto do vídeo, só existe em texto nos quadros vistos.",
     "tendência (2026-12-19): Duração: mire em 25–35 s (faixa de muitos Shorts de melhor desempenho; quase metade dos virais fica entre 20–40 s). Corte qualquer segundo morto no final, porque num Short de 30 s cada segundo pesa ce",
     "tendência (2026-12-19): Gancho em 0–3 s: diga o número ou o detalhe mais concreto e surpreendente logo na primeira frase, em 2ª pessoa (ex.: 'Your nose can remember 50,000 smells'). Deixe também uma promessa aberta ('wait un",
     "tendência (2026-12-19): Primeiro quadro: coloque a primeira frase em legenda grande e de alto contraste em até 0,5 s, porque cerca de 40% das primeiras exibições no TikTok rodam sem som. Tenha movimento na animação já no 1º "
   ],
   "avisos": [],
-  "em": 1798053236,
+  "em": 1798066174,
   "data": "2026-12-23"
 }
