@@ -1453,6 +1453,17 @@
         "ok": true,
         "url": "https://youtube.com/shorts/2qOnxNEHXB4"
       }
+    },
+    "2026-12-26": {
+      "duracao": 35.109,
+      "episodio": 5,
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "os-sem-manual episódio 05",
+      "roteiro_por": "serie",
+      "status": "pronto",
+      "titulo": "Ela PAROU o mundo inteiro. E travou junto | Os Sem-Manual #5"
     }
   },
   "price-time-machine": {
