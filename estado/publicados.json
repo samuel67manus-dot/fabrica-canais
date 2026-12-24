@@ -565,6 +565,19 @@
         "ok": true,
         "url": "https://youtube.com/shorts/mcmMaYQLuhY"
       }
+    },
+    "2026-12-26": {
+      "duracao": 69.11191666666667,
+      "formato": "nasceu",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.7,
+      "pauta": "Leprechaun: o duende irlandês e o pote de ouro no fim do arco-íris",
+      "roteiro_por": "claude-code",
+      "serie_parte": 1,
+      "status": "pronto",
+      "titulo": "Você nasceu como um Leprechaun | Parte 1",
+      "voltas": 6
     }
   },
   "living-legend-tales": {
@@ -662,6 +675,19 @@
         "ok": true,
         "url": "https://youtube.com/shorts/v8HWxlTYi6w"
       }
+    },
+    "2026-12-26": {
+      "duracao": 71.28204166666667,
+      "formato": "nasceu",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.0,
+      "pauta": "Leprechaun: o duende irlandês e o pote de ouro no fim do arco-íris",
+      "roteiro_por": "par",
+      "serie_parte": 1,
+      "status": "pronto",
+      "titulo": "You Were Born as a Leprechaun | Part 1",
+      "voltas": 1
     }
   },
   "map-twist": {
