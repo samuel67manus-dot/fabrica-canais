@@ -295,6 +295,8 @@ def validar(pr: Prancheta, rot, dr: dict | None = None) -> list[str]:
     lo, hi = PLANOS_NASCEU if getattr(rot, "formato", "") == "nasceu" else PLANOS
     if not lo <= len(P) <= hi:
         erros.append(f"{len(P)} planos; o alvo é {lo} a {hi}")
+    if getattr(rot, "formato", "") == "nasceu" and not any(a.fig == "heroi" and 380 <= a.x <= 700 for a in P[0].atores):
+        erros.append("plano 1: o herói fica inteiro e no centro (x 380 a 700); é o quadro que o feed mostra")
     for n, p in enumerate(P, 1):
         vazios = [x for x in ("pt", "en") if not _nucleo(getattr(p, f"trecho_{x}"))]
         if vazios:
@@ -354,7 +356,9 @@ def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None, dr: dict
     if getattr(rot, "formato", "") == "nasceu":
         lo, hi = PLANOS_NASCEU
         pedido += (f"\nFORMATO 'VOCÊ NASCEU COMO X' (leia a seção com este nome no guia): narrador em 2ª pessoa, vídeo de 60 a 75 s, "
-                   f"{lo} a {hi} planos. O herói é o espectador: ele age e reage, não usa rosto `fala*`.\n")
+                   f"{lo} a {hi} planos. O herói é o espectador: ele age e reage, não usa rosto `fala*`. "
+                   "PLANO 1: só o herói, inteiro e no centro (x 380 a 700), já mostrando o fato estranho da batida 1 "
+                   "(o objeto dele grande, na mão). Sem perseguição e sem segunda figura no plano 1.\n")
     if dr:
         pedido += "\n" + _texto_direcao(dr)
     if anterior:
