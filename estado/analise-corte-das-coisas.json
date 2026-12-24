@@ -4,61 +4,61 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 3,
-      "n": 15,
+      "seguidores": 4,
+      "n": 14,
       "recentes": [
-        "Como a geladeira gela?",
-        "O palito de fósforo não tem fósforo",
+        "Por que o pão cresce?",
         "O zíper abria sozinho até perder os ganchos",
-        "Refrigerante sacudido espuma, mas a pressão não sobe",
-        "Como a chave abre a fechadura?"
+        "Fita adesiva gruda sem secar: a cola é quase líquida",
+        "Como a geladeira gela?",
+        "O palito de fósforo não tem fósforo"
       ],
-      "mediana_views": 82,
+      "mediana_views": 141.0,
       "top": [
         [
           "A água passa dos 100 °C na panela de pressão",
           1079,
-          34.63
+          34.58
         ],
         [
           "Como uma bolinha faz a caneta escrever?",
           995,
-          23.36
+          23.33
         ],
         [
           "Como o micro-ondas esquenta a comida?",
           463,
-          24.81
+          24.25
         ]
       ],
       "fracos": [
         [
           "O zíper abria sozinho até perder os ganchos",
-          0,
+          10,
           null
         ],
         [
-          "Por que a bolha de sabão é redonda?",
-          0,
+          "O palito de fósforo não tem fósforo",
+          5,
           null
         ]
       ],
-      "retencao_media": 30.4,
-      "retencao_top": 29.9,
-      "retencao_fracos": 30.5,
-      "assistido_s": 19.8,
-      "engajamento_mediano": 1.87
+      "retencao_media": 27.8,
+      "retencao_top": 28.9,
+      "retencao_fracos": 25.0,
+      "assistido_s": 17.1,
+      "engajamento_mediano": 1.84
     },
     "tiktok": {
       "plataforma": "tiktok",
       "seguidores": 0,
-      "n": 11,
+      "n": 12,
       "recentes": [
+        "Por que o pão cresce? A massa do pão cresce e ninguém coloca nada a mais nela. Quem faz isso é um ser vivo. Que ser é esse? Narração com voz sintética e imagens geradas por IA.",
         "Como a geladeira gela? A geladeira não fabrica frio. Ela tira o calor de dentro e joga para fora. E para onde vai esse calor? Narração com voz sintética e imagens geradas por IA.",
         "Como a chave abre a fechadura? Cada chave tem dentes de um jeito. Uma chave errada até entra na fechadura, mas não gira. O que lá dentro sabe a diferença? Narração com voz sintética e imagens geradas por IA.",
         "Por que cortar cebola faz chorar? A cebola não te faz chorar por acaso. É uma defesa da planta. Mas como um legume consegue atacar o seu olho? Narração com voz sintética e imagens geradas por IA.",
-        "Como o micro-ondas esquenta a comida? O micro-ondas esquenta a comida sem fogo e sem chapa quente. O calor nasce dentro da própria comida. O que, afinal, esquenta o prato? Narração com voz sintética e imagens geradas por IA.",
-        "Como uma bolinha faz a caneta escrever? Na ponta da sua caneta tem uma bolinha. É por causa dela que a caneta escreve. Mas como uma bolinha escreve? Narração com voz sintética e imagens geradas por IA."
+        "Como o micro-ondas esquenta a comida? O micro-ondas esquenta a comida sem fogo e sem chapa quente. O calor nasce dentro da própria comida. O que, afinal, esquenta o prato? Narração com voz sintética e imagens geradas por IA."
       ],
       "zerado": true
     }
@@ -81,19 +81,17 @@
     "Ritmo de publicação: cada Short rende mais com 2 a 4 por semana. Não use hashtags no Short, porque elas estão associadas a cerca de 10% menos views."
   ],
   "linhas": [
-    "experimento (Shorts curtos com loop, desde 2026-12-20): 2 Shorts novos, mediana 579 views em ~40 h (8.9x a fase da queda, 2.53x a de antes); parcial (2 de 5): acima da base de antes.",
-    "youtube: mediana 82 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1079 views, 35% assistido); \"Como uma bolinha faz a caneta escrever?\" (995 views, 23% assistido); \"Como o micro-ondas esquenta a comida?\" (463 views, 25% assistido).",
-    "youtube: o que menos funcionou: \"O zíper abria sozinho até perder os ganchos\" (0); \"Por que a bolha de sabão é redonda?\" (0).",
-    "youtube: os mais vistos seguram 29.9% do vídeo; os menos vistos, 30.5%. Gancho e ritmo pesam mais que o tema.",
-    "tiktok: os 11 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 3 Shorts novos, mediana 91 views em ~40 h (1.4x a fase da queda, 0.4x a de antes); parcial (3 de 5): ainda na faixa da queda.",
+    "youtube: mediana 141 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1079 views, 35% assistido); \"Como uma bolinha faz a caneta escrever?\" (995 views, 23% assistido); \"Como o micro-ondas esquenta a comida?\" (463 views, 24% assistido).",
+    "youtube: o que menos funcionou: \"O zíper abria sozinho até perder os ganchos\" (10); \"O palito de fósforo não tem fósforo\" (5).",
+    "youtube: os mais vistos seguram 28.9% do vídeo; os menos vistos, 25.0%. Gancho e ritmo pesam mais que o tema.",
+    "tiktok: os 12 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto é uma calça jeans pequena no topo, não um zíper. Não se vê dente, cursor nem nada abrindo; só o texto diz do que é o vídeo. Repete o erro de objeto já apontado no último vídeo.; 9b 0 s (q00): texto e fala dizem 'abria sozinho', mas o visual não mostra isso: a calça está inteira e fechada. A camada visual do gancho falha.; 9e o vídeo inteiro: nenhum dos 12 quadros mostra um zíper, um dente ou um cursor. O mecanismo é contado só em cartões de texto, num canal que promete mostrar as coisas por dentro.",
     "tendência (2026-12-19): Duração: mire em 20–35 s. Quase metade dos Shorts virais fica entre 20 e 40 s, e abaixo de 30 s o replay faz a retenção passar de 100%. Corte qualquer segundo final fraco, porque um único segundo mort",
     "tendência (2026-12-19): Gancho no primeiro segundo: abra mostrando o resultado (o objeto já aberto por dentro), não a preparação. Use texto na tela de 3 a 7 palavras e uma fala de 5 a 10 palavras com a promessa. Entregue a p",
     "tendência (2026-12-19): Formatos de gancho de curiosidade que funcionam: fato surpreendente ('Você sabia que...'), revelação ('Descobri hoje que...'), 'X vs. Y' para testar uma crença comum ('Qual dura mais: ...?') e uma per"
   ],
-  "avisos": [
-    "\"Refrigerante sacudido espuma, mas a pressão não sobe\" ganhou 71 views em um dia; os outros ganharam 0"
-  ],
-  "em": 1798080947,
-  "data": "2026-12-23"
+  "avisos": [],
+  "em": 1798134364,
+  "data": "2026-12-24"
 }
