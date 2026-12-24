@@ -1,6 +1,6 @@
 ---
 name: lenda-orbita
-description: Dirige e anima lendas em 1ª pessoa no estilo aprovado do Saci v6 (receita Órbita). Use ao criar, refazer ou julgar vídeo da Lenda Viva / Living Legend Tales, ao montar a prancheta de planos (fundo pintado + boneco em código), ao criar personagem, objeto ou cenário nesse estilo, ou quando pedirem "o estilo do Saci" ou "animação Órbita". Não serve para vídeo 3D nem para explainer de objeto.
+description: Dirige e anima lendas em 1ª pessoa, e a série em 2ª pessoa "Você nasceu como X", no estilo aprovado do Saci v6 (receita Órbita). Use ao criar, refazer ou julgar vídeo da Lenda Viva / Living Legend Tales, ao montar a prancheta de planos (fundo pintado + boneco em código), ao criar personagem, objeto ou cenário nesse estilo, ou quando pedirem "o estilo do Saci" ou "animação Órbita". Não serve para vídeo 3D nem para explainer de objeto.
 ---
 
 # Lenda no estilo Órbita (Saci v6)
@@ -40,6 +40,22 @@ Aprovado pelo dono em 22/12/2026 ("agora sim, muito bom"). Medidas do vídeo apr
 9. **Número dito vira número na tela,** num plano só dele, com o rótulo curto. Sem rosto atrás (o texto cobre a parte de cima).
 10. **Ninguém morre nem sangra.** Quem cai fica `caido` com efeito `tonto` (estrelas girando). Perseguidor desiste, foge ou é
     enganado. Sem símbolo de religião viva.
+
+## Formato "Você nasceu como X" (2ª pessoa, 60 a 75 s)
+
+Só vale quando o pedido traz a linha FORMATO 'VOCÊ NASCEU COMO X'. O resto deste guia continua valendo, com estas trocas:
+
+- **Quem fala é um narrador que não aparece.** O herói é o espectador: ele vive a história. O rosto dele reage (`susto`,
+  `admirado`, `maroto`, `esforco`, `desconfia`, `dorme`), nunca `fala`, `fala_malandro` nem `fala_bravo`.
+- **O plano 1 é o nascimento:** o herói surge já com o corpo estranho à mostra (sai do ovo, do rio, da pedra, do pêssego) e
+  descobre a si mesmo. Abra com o que a direção do dia pedir, mas nesta situação. O último plano volta a ela.
+- **36 a 54 planos**, 1 a 5 palavras cada. 9 a 14 cenários. Uma cena (mesmo lugar e hora) dura de 3 a 6 planos, depois muda.
+- **A vida tem fases, e cada fase tem a sua cara:** lugar, luz e companhia mudam quando a história muda de fase (nascer,
+  o lugar e o poder, o primeiro humano, a virada, a fraqueza, o fim). Quem olha só os quadros percebe 5 ou 6 capítulos.
+- **"Você" na tela:** mostre o que o herói vê e faz. "Seus pés" = close nos pés. "Um pescador te vê" = o pescador de frente,
+  apontando para a câmera ou para o herói. Use `aponta_voce` no humano que fala de você, não no herói.
+- **Gag de série:** a gag própria da lenda aparece 4 ou 5 vezes, cada vez maior. O teto por pose do herói sobe para 1 a cada 9 planos (4 a 6).
+- Piadas que a fala não conta: pelo menos 5. Planos claros (`dia`, `por_do_sol`): 5 a 9.
 
 ## Direção de hoje: por que este short não pode parecer com o de ontem
 

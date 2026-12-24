@@ -14,6 +14,11 @@ lang_code: p
 velocidade: 1.0
 handle: "@LendaVivaAnimada"
 duracao_alvo: [28, 45]
+# Teste de formato (24/12/2026): série "Você nasceu como X", narrador em 2ª pessoa, título fixo com "| Parte N", 60 a 75 s
+# (regras em fabrica/lenda.py, NASCEU). Vale até este canal enviar 6 vídeos do formato; depois volta sozinho ao de 1ª pessoa.
+# O Living Legend Tales (par) segue esta chave. Ficar no formato novo de vez: troque a linha por `formato: nasceu`.
+# Parar o teste antes: apague a linha. Os vídeos do teste ficam marcados em estado/publicados.json (formato, serie_parte).
+formato_teste: {nome: nasceu, videos: 6}
 duracao_minima: 20
 jitter_min: 10
 paleta: {fundo1: "#0E2A38", fundo2: "#163B4D", acento: "#C98B3A", acento2: "#3FA7A0", texto: "#EAD9B5"}

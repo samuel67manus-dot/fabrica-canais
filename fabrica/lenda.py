@@ -35,6 +35,11 @@ TAXA = 24000
 INICIO, PAUSA, CAUDA = 0.15, 0.28, 0.7
 PRAZO_MIN = float(os.environ.get("FABRICA_LENDA_MIN", "70"))  # com um vídeo pronto na mão, não abre volta nova depois disto
 PALAVRAS = {"pt": (68, 95), "en": (68, 98)}  # ep01: 87 palavras PT = 40 s no edge (2,2 palavras/s)
+# Teste de formato (24/12/2026): "Você nasceu como X" / "You Were Born as X". Narrador em 2ª pessoa, título de regra
+# fixa com número de série, 60 a 75 s. Liga pelo yaml do canal que escreve (`formato_teste` ou `formato: nasceu`).
+# Palavras medidas em 23/12: PT 2,85 por segundo de fala, EN 3,5 (3,2 com a taxa de -12% do yaml), mais 0,28 s por batida.
+NASCEU = {"duracao": [60, 75], "minimo": 51, "palavras": {"pt": (160, 188), "en": (168, 200)}, "batidas": (16, 26), "numeros": 3}
+CLASSICO = {"palavras": PALAVRAS, "batidas": (8, 14), "numeros": 2}
 
 Gesto = Literal["parado", "olhaPe", "riso", "orgulho", "conta", "abre", "assobia", "tcharam", "aponta", "tras",
                 "bravo", "susto", "anda", "some", "aparece"]
@@ -60,7 +65,7 @@ class Numero(BaseModel):
 
 
 class Batida(BaseModel):
-    fala_pt: str = Field(description="Uma frase dita pelo personagem em 1ª pessoa, PT-BR falado, 4 a 14 palavras.")
+    fala_pt: str = Field(description="Uma frase da narração, PT-BR falado, 4 a 14 palavras (na pessoa que o formato pede).")
     fala_en: str = Field(description="A mesma frase em inglês natural (não literal), 4 a 14 palavras.")
     gesto: Gesto
     plano: Plano
@@ -99,7 +104,12 @@ class RoteiroLenda(BaseModel):
     cenario: Literal["mata", "mar", "montanha", "templo"]
     personagem: Personagem
     outro: Literal["cacador", "pescador", "viajante", "guerreiro", "nenhum"]
-    batidas: list[Batida] = Field(min_length=8, max_length=14)
+    batidas: list[Batida] = Field(min_length=8, max_length=26)
+    formato: Literal["primeira", "nasceu"] = "primeira"
+    nasceu_pt: str = Field("", max_length=40, description="Só no formato 'nasceu': o que completa 'Você nasceu como ...', "
+                           "com artigo (ex.: 'o Curupira', 'um Kraken', 'Medusa').")
+    nasceu_en: str = Field("", max_length=40, description="Só no formato 'nasceu': o que completa 'You Were Born as ...', "
+                           "com artigo e maiúsculas de título (ex.: 'the Curupira', 'a Kraken', 'Medusa').")
     pt: Pacote
     en: Pacote
     fontes: list[str] = Field(description="Links ou referências que confirmam os fatos.")
@@ -139,6 +149,44 @@ Regras:
 8) Títulos: PT para o canal Lenda Viva, EN para Living Legend Tales. Hashtags de nicho, sem #.
 """
 
+SISTEMA_NASCEU = """Você escreve Shorts de 60 a 75 s da série "Você nasceu como X" / "You Were Born as X". Um narrador fala
+com o espectador em 2ª pessoa, no presente, como se ELE fosse a criatura ou o herói da lenda, do nascimento ao destino.
+A animação é 2D por código e o personagem na tela é o espectador. Tom (EN, só para o ritmo, não copie):
+"You were born as a kraken, and your eye is the size of a dinner plate. | You wake up a mile under the sea, in the dark. |
+You are hungry, so you rise. | A fishing boat floats above you, small as a nutshell. | The sailors see an island. |
+It is your back."
+Regras:
+1) Batida 1 = premissa e gancho na mesma frase: começa com "Você nasceu como X" (PT) e "You were born as X" (EN) e já
+   traz o fato mais estranho do corpo ou do poder dele. Nada antes disso.
+2) Sempre 2ª pessoa e presente: "você acorda", "seus pés", "you wake up", "your feet". Nunca "eu"; nunca "ele" ou "ela"
+   para o personagem. Crença é dita pelos outros: "os pescadores contam que você...", "sailors say you...".
+3) Uma frase por batida, 4 a 14 palavras, fácil de falar. De {bmin} a {bmax} batidas. Total PT entre {pmin} e {pmax}
+   palavras; EN entre {emin} e {emax}. O EN vai para o canal líder: escreva natural, não traduza ao pé da letra.
+4) A história é uma vida, nesta ordem: (a) nascer e descobrir o corpo estranho; (b) o lugar onde você vive e a sua regra
+   ou poder; (c) o primeiro humano que cruza o seu caminho e o que você faz com ele; (d) a virada: o que quase ninguém
+   sabe sobre você; (e) a sua fraqueza, o seu preço ou o que você nunca pode fazer; (f) o fim, que emenda na batida 1.
+5) Para segurar 60 s: a cada 3 ou 4 batidas, uma batida abre uma pergunta que só a seguinte responde ("Mas tem uma coisa
+   que você não pode fazer."). Cada batida traz um fato, uma ação ou uma virada que se desenha (objeto, ação, lugar).
+   Nada abstrato: "você sente o peso do destino" não se desenha. Humor seco é bem-vindo.
+6) De 1 a 3 números verdadeiros (ano do 1º registro, tamanho, quantidade), cada um com `numero` preenchido na batida em
+   que é dito e escrito com algarismos na fala (ex.: "Em 1560, um padre escreve sobre você.").
+7) Fatos de folclore verificáveis. Pelo menos 2 fontes reais e diferentes em `fontes` (de preferência uma da própria
+   cultura). Lenda de outro país: conte como a cultura de origem conta (nome original, lugar, época), sem caricatura,
+   sotaque forçado ou deboche.
+8) PODE: folclore e mitos antigos sem culto vivo (gregos, nórdicos antigos como personagens de história). NÃO PODE:
+   religião viva (orixás, santos, Jesus, anjos, demônios, deuses hindus, Buda, Inari), política, crimes reais, saúde,
+   investimento. Luta só sem sangue e sem morte: o adversário foge, se perde, desiste. Você nunca mata ninguém.
+9) Visual: escolha o personagem no vocabulário (pele, cabelo, roupa, cores hex). 'cauda' = sereia; pernas 1 = Saci;
+   ciclope = um olho. A 2ª figura (`outro`) é um humano sem arma (caçador, pescador, viajante, guerreiro) ou 'nenhum'.
+   Planos: a batida 1 é 'close'; nunca o mesmo plano em duas batidas seguidas; use 'geral' na batida do número;
+   'outro' e 'dois' só com a 2ª figura em cena. `objeto`: quando a fala cita uma coisa do vocabulário (redemoinho,
+   pegadas, fogueira, tesouro, peneira), ponha na batida em que é dita, fora de 'close'. Fora disso, 'nenhum'.
+10) `nasceu_pt` e `nasceu_en`: só o X, com artigo ("o Curupira" / "the Curupira"; "um Kraken" / "a Kraken"). O código monta
+   o título da série ("Você nasceu como X | Parte N"). Em `titulo` repita "Você nasceu como X" / "You Were Born as X".
+   `descricao`: 2 a 3 frases sobre a lenda e a origem dela, em 3ª pessoa. Hashtags de nicho, sem #.
+Público: curiosos de folclore e mitologia, 13 a 35 anos.
+"""
+
 
 def _sem_acento(t: str) -> str:
     import unicodedata
@@ -150,8 +198,40 @@ def _n(t: str) -> int:
     return len(re.findall(r"\w+", t))
 
 
+def _enviados(slug: str, dia) -> int:
+    """Vídeos do formato 'nasceu' já enviados ao YouTube em dias anteriores. A prova sem publicar não gasta número."""
+    return sum(1 for d, r in estado.ler().get(slug, {}).items()
+               if d < dia.isoformat() and r.get("formato") == "nasceu" and (r.get("youtube") or {}).get("ok"))
+
+
+def formato_do_dia(canal: dict, dia) -> tuple[str, int]:
+    """('nasceu', parte da série) ou ('primeira', 0). Quem decide é o yaml do canal que escreve o roteiro (o par segue):
+    `formato: nasceu` fica de vez; `formato_teste: {nome: nasceu, videos: 6}` vale até esse canal enviar 6 e volta sozinho."""
+    dono = carregar_canal(canal["par"]) if canal.get("par") else canal
+    teste = dono.get("formato_teste") or {}
+    novo = dono.get("formato") == "nasceu" or (
+        teste.get("nome") == "nasceu" and _enviados(dono["slug"], dia) < int(teste.get("videos", 6)))
+    return ("nasceu", _enviados(canal["slug"], dia) + 1) if novo else ("primeira", 0)
+
+
+def titulo_serie(rot: RoteiroLenda, lang: str, parte: int) -> str:
+    """Regra fixa do título: premissa + número da série. Sai do código, não do modelo."""
+    return (f"Você nasceu como {rot.nasceu_pt.strip()} | Parte {parte}" if lang == "pt"
+            else f"You Were Born as {rot.nasceu_en.strip()} | Part {parte}")
+
+
 def validar(rot: RoteiroLenda, fontes_minimas: int = 2) -> list[str]:
     erros = []
+    regras = NASCEU if rot.formato == "nasceu" else CLASSICO
+    if rot.formato == "nasceu":
+        if not rot.nasceu_pt.strip() or not rot.nasceu_en.strip():
+            erros.append("faltou `nasceu_pt`/`nasceu_en` (o X do título, com artigo)")
+        if not _sem_acento(rot.batidas[0].fala_pt).startswith("voce nasceu como") or \
+                not rot.batidas[0].fala_en.lower().startswith("you were born as"):
+            erros.append("a batida 1 começa com 'Você nasceu como X' (PT) e 'You were born as X' (EN)")
+    lo, hi = regras["batidas"]
+    if not lo <= len(rot.batidas) <= hi:
+        erros.append(f"{len(rot.batidas)} batidas; este formato pede de {lo} a {hi}")
     if len({f.strip() for f in rot.fontes if f.strip()}) < fontes_minimas:
         erros.append(f"só {len(rot.fontes)} fonte(s): a lenda pede {fontes_minimas} fontes diferentes (origem da cultura)")
     texto = " ".join([b.fala_pt + " " + b.fala_en for b in rot.batidas] + [rot.pt.titulo, rot.en.titulo, rot.lenda])
@@ -161,7 +241,7 @@ def validar(rot: RoteiroLenda, fontes_minimas: int = 2) -> list[str]:
         erros.append(f"cita religião viva ({', '.join(proibidas)}): troque de lenda ou tire a menção")
     for lang in ("pt", "en"):
         tot = sum(_n(getattr(b, f"fala_{lang}")) for b in rot.batidas)
-        lo, hi = PALAVRAS[lang]
+        lo, hi = regras["palavras"][lang]
         if not lo <= tot <= hi:
             erros.append(f"fala {lang.upper()} com {tot} palavras; o alvo é {lo} a {hi}")
     longas = [i + 1 for i, b in enumerate(rot.batidas) if _n(b.fala_pt) > 16 or _n(b.fala_en) > 16]
@@ -172,8 +252,8 @@ def validar(rot: RoteiroLenda, fontes_minimas: int = 2) -> list[str]:
     seguidos = [i + 1 for i in range(1, len(rot.batidas)) if rot.batidas[i].plano == rot.batidas[i - 1].plano]
     if seguidos:
         erros.append(f"plano repetido em seguida nas batidas {seguidos}")
-    if sum(1 for b in rot.batidas if b.numero) > 2:
-        erros.append("mais de 2 números na tela")
+    if sum(1 for b in rot.batidas if b.numero) > regras["numeros"]:
+        erros.append(f"mais de {regras['numeros']} números na tela")
     for i, b in enumerate(rot.batidas):
         if b.numero and not re.search(r"\d", b.fala_pt + b.fala_en):
             erros.append(f"batida {i + 1}: o número da tela não está dito com algarismos na fala")
@@ -185,11 +265,17 @@ def validar(rot: RoteiroLenda, fontes_minimas: int = 2) -> list[str]:
     return erros
 
 
-def gerar(canal: dict, tema: str, feedback: str = "", anterior: RoteiroLenda | None = None) -> RoteiroLenda:
+def gerar(canal: dict, tema: str, feedback: str = "", anterior: RoteiroLenda | None = None,
+          formato: str = "primeira") -> RoteiroLenda:
     if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
         raise ErroFabrica("sem CLAUDE_CODE_OAUTH_TOKEN para o Claude Code")
     pmin, pmax = PALAVRAS["pt"]
+    sistema = SISTEMA.format(pmin=pmin, pmax=pmax) + "\n" + canal.get("estilo", "")
     pedido = f"Lenda de hoje: {tema}\n"
+    if formato == "nasceu":  # o `estilo` do yaml fala em 1ª pessoa: não entra aqui
+        (pmin, pmax), (emin, emax), (bmin, bmax) = NASCEU["palavras"]["pt"], NASCEU["palavras"]["en"], NASCEU["batidas"]
+        sistema = SISTEMA_NASCEU.format(pmin=pmin, pmax=pmax, emin=emin, emax=emax, bmin=bmin, bmax=bmax)
+        pedido += "Formato: série 'Você nasceu como X', 2ª pessoa, 60 a 75 s. Preencha `formato` com 'nasceu'.\n"
     if feedback:
         pedido += f"A versão anterior foi reprovada. Corrija: {feedback}\n"
     if anterior:
@@ -199,7 +285,7 @@ def gerar(canal: dict, tema: str, feedback: str = "", anterior: RoteiroLenda | N
     ferramentas = "WebSearch,WebFetch"
     cmd = ["claude", "-p", pedido, "--output-format", "json",
            "--json-schema", json.dumps(RoteiroLenda.model_json_schema(), ensure_ascii=False),
-           "--append-system-prompt", SISTEMA.format(pmin=pmin, pmax=pmax) + "\n" + canal.get("estilo", ""),
+           "--append-system-prompt", sistema,
            "--model", os.environ.get("FABRICA_MODELO_CC", "opus"), "--max-turns", "14",
            "--tools", ferramentas, "--allowedTools", ferramentas]
     try:
@@ -215,7 +301,7 @@ def gerar(canal: dict, tema: str, feedback: str = "", anterior: RoteiroLenda | N
     if saida.get("is_error") or saida.get("subtype") not in (None, "success"):
         raise ErroFabrica(f"Claude Code falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
     try:
-        return RoteiroLenda.model_validate(saida.get("structured_output"))
+        return RoteiroLenda.model_validate(saida.get("structured_output")).model_copy(update={"formato": formato})
     except ValidationError as e:
         raise ErroFabrica(f"roteiro da lenda fora do esquema: {e.errors()[0]['loc']} {e.errors()[0]['msg']}") from e
 
@@ -445,6 +531,13 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
     if fixo is None:
         tema = pauta_forcada or reg.get("pauta") or pauta.escolher({**canal, "slug": canal.get("pautas", slug)})
     print(f"[produzir] {slug} {dia}: pauta = {tema}", flush=True)
+    fmt, parte = formato_do_dia(canal, dia)
+    if fixo is not None:  # o roteiro do par já vem num formato; o número da série é o deste canal
+        fmt, parte = fixo.formato, (_enviados(slug, dia) + 1 if fixo.formato == "nasceu" else 0)
+    if fmt == "nasceu":
+        canal = {**canal, "duracao_alvo": NASCEU["duracao"], "duracao_minima": NASCEU["minimo"],
+                 "taxa_edge": canal.get("taxa_edge_nasceu", canal.get("taxa_edge", "-4%"))}
+        print(f"[lenda] {slug} {dia}: formato 'nasceu' (2ª pessoa, 60 a 75 s), parte {parte} da série", flush=True)
     contexto = ""
     try:
         from . import analise
@@ -454,8 +547,14 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         pass
     # o juiz foi escrito para explainers de objeto; este formato é outro
     contexto = (contexto + "\n" if contexto else "") + (
+        "Formato deste vídeo (teste de 24/12/2026): série 'Você nasceu como X'. Um narrador fala em 2ª pessoa, no presente, "
+        "e o espectador é a criatura da lenda, do nascimento ao destino. A premissa 'Você nasceu como X' com o fato mais "
+        "estranho vale como o item 7c. A duração de 60 a 75 s é o que o teste mede: não peça para encurtar nem cobre a "
+        "faixa curta dos dados do canal; cobre se cada trecho de 10 s traz fato, ação ou virada nova. O título segue a "
+        "regra fixa da série ('... | Parte N'): não peça para mudar. O personagem na tela não fala, quem fala é o narrador. "
+        if fmt == "nasceu" else
         "Formato deste canal: o personagem da lenda conta a própria história em 1ª pessoa. O gancho em 1ª pessoa "
-        "sobre o fato mais estranho dele vale como o item 7c (mostra algo que o espectador sente: estranheza). "
+        "sobre o fato mais estranho dele vale como o item 7c (mostra algo que o espectador sente: estranheza). ") + (
         "O 'objeto' do item 7a é o personagem na tela. É folclore/mito: 'dizem'/'contam' não é erro de fato.")
 
     dr = orbita.direcao(dia)
@@ -470,7 +569,7 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
             rot = fixo
         else:
             try:
-                rot = gerar(canal, tema, feedback, rot)
+                rot = gerar(canal, tema, feedback, rot, fmt)
             except ErroFabrica as e:
                 historico.append({"volta": volta, "sem_roteiro": str(e)[:200]})
                 if melhor:
@@ -482,6 +581,8 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
                 print(f"[volta {volta}] reprovada no código: {feedback}", flush=True)
                 historico.append({"volta": volta, "reprovado": feedback[:300]})
                 continue
+        if fmt == "nasceu":
+            getattr(rot, lang).titulo = titulo_serie(rot, lang, parte)
         if v6:
             try:
                 par_pr = pasta_video(par, dia) / "prancheta.json" if fixo else None
@@ -524,7 +625,11 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         arq_pr.unlink(missing_ok=True)
     capa(video, min(1.2, res["duracao"] / 2), pasta / "capa.jpg")
     pac = getattr(rot, lang)
-    meta = {"titulo": pac.titulo, "descricao": pac.descricao + "\n\n" + getattr(rot, f"origem_{lang}"), "tags": pac.tags,
+    serie = {"formato": fmt, "serie_parte": parte} if fmt == "nasceu" else {}
+    if serie:  # série que pede o próximo: a descrição diz que há outro vídeo depois deste
+        pac.descricao += ("\n\nSérie \"Você nasceu como...\": uma criatura nova a cada vídeo." if lang == "pt"
+                          else "\n\nSeries \"You Were Born as...\": a new creature in every video.")
+    meta = {**serie, "titulo": pac.titulo, "descricao": pac.descricao + "\n\n" + getattr(rot, f"origem_{lang}"), "tags": pac.tags,
             "hashtags": pac.hashtags, "fontes": rot.fontes, "legenda_tiktok": pac.titulo,
             "palavra_chave": rot.palavra_chave, "mecanismo_gancho": rot.mecanismo_gancho,
             "pauta": tema, "roteiro_por": "par" if fixo else "claude-code", "metodo": res["visual"],
@@ -538,4 +643,4 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
     print(f"[produzir] {slug} {dia}: {status}, {res['duracao']:.1f} s, juiz {meta['nota_juiz']}, \"{pac.titulo}\"", flush=True)
     return estado.atualizar(slug, dia.isoformat(), pauta=tema, status=status, titulo=pac.titulo,
                             nota_juiz=meta["nota_juiz"], duracao=res["duracao"], roteiro_por=meta["roteiro_por"],
-                            voltas=len(historico), metodo=res["visual"], motor_voz=res["motor_voz"])
+                            voltas=len(historico), metodo=res["visual"], motor_voz=res["motor_voz"], **serie)
