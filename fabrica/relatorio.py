@@ -14,7 +14,7 @@ import sys
 from datetime import date, datetime, timedelta
 
 from . import corte, estado, pauta
-from .config import RAIZ, SP, canais_ativos, canais_cadastrados, carregar_canal, todos_canais
+from .config import ESTADO, RAIZ, SP, canais_ativos, canais_cadastrados, carregar_canal, todos_canais
 
 DIAS = 7
 FILA_CURTA = 7   # menos que isso = seca em até 7 dias no ritmo de 1 vídeo por dia
@@ -87,6 +87,11 @@ def montar(hoje: date, execucoes: list[dict] | None = None) -> str:
                 "A fábrica escreve mais sozinha; se o limite do Claude acabar, seca nesse prazo." if repoe
                 else "Ninguém repõe: precisa de pauta nova."))
 
+    arq = ESTADO / "melhoria.jsonl"   # uma linha por rodada da rotina de melhoria (fabrica/melhoria.py)
+    rodadas = [json.loads(l) for l in arq.read_text(encoding="utf-8").splitlines() if l.strip()] if arq.exists() else []
+    linhas_melhoria = [f"- {r['data'][8:]}/{r['data'][5:7]}: {r.get('resultado')} ({r.get('motivo')})"
+                       for r in rodadas if dias[0] <= r.get("data", "") <= dias[-1]]
+
     br = lambda d: d.strftime("%d/%m")
     n_falhas = "?"
     linhas_falha = ["- Sem a lista de execuções (rode pelo workflow `relatorio`)."]
@@ -104,6 +109,7 @@ def montar(hoje: date, execucoes: list[dict] | None = None) -> str:
         "## Rodadas com falha", *linhas_falha,
         "## Canais em alerta", *(linhas_alerta or ["Nenhum."]),
         "## Filas que secam em 7 dias", *(linhas_fila or ["Nenhuma."]),
+        "## Rotina de melhoria", *(linhas_melhoria or ["Nenhuma rodada na semana."]),
         "",
         "Sem números de audiência aqui: o repositório é público. Views e retenção ficam no YouTube Studio e na central.",
     ]

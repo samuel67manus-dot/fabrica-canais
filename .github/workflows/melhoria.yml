@@ -1,0 +1,139 @@
+name: melhoria
+
+# Rotina de melhoria a cada 2 dias (decisão do dono de 19/12; desenho em fabrica/melhoria.py).
+# 06:17 UTC = 03:17 de São Paulo, dias ímpares: longe da rodada das 09:23 e do uso do Claude no PC.
+# O horário só roda com a variável do repositório MELHORIA_LIGADA = sim. O disparo manual só prova
+# (aplicar=nao) ou prova e junta (aplicar=sim).
+# Dois jobs: `propor` tem o Claude e só leitura do repositório; `provar` confere o patch com o código do main,
+# roda os testes, compara vídeos de prova antes e depois e só então grava no main.
+# Nenhum texto de issue, comentário ou web entra aqui. Nunca usar pull_request nem issue_comment como gatilho.
+on:
+  schedule:
+    - cron: "17 6 */2 * *"
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: "sim = junta no main se passar na prova; nao = só prova"
+        default: "nao"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash   # liga o pipefail: sem ele `conferir | tee` daria sempre certo e o portão não barraria nada
+
+concurrency:
+  group: melhoria
+  cancel-in-progress: false
+
+jobs:
+  propor:
+    if: github.event_name == 'workflow_dispatch' || vars.MELHORIA_LIGADA == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      tem: ${{ steps.patch.outputs.tem }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -q pyyaml pydantic && npm install -g @anthropic-ai/claude-code
+      - name: Agente propõe uma mudança (só lê e edita arquivos; sem Bash, sem web)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          python -m fabrica.melhoria pedido > /tmp/pedido.txt
+          claude -p "$(cat /tmp/pedido.txt)" --model sonnet --max-turns 30 --output-format json \
+            --tools "Read,Edit,Glob,Grep" --allowedTools "Read,Edit,Glob,Grep" --permission-mode acceptEdits \
+            > /tmp/agente.json < /dev/null || echo "o agente saiu com erro"
+          python -c "import json; d=json.load(open('/tmp/agente.json')); print('[agente]', str(d.get('result'))[:400]); print('[agente] voltas:', d.get('num_turns'))" || true
+      - id: patch
+        name: Guardar o patch
+        run: |
+          git diff > /tmp/melhoria.patch
+          git diff --stat
+          if [ -s /tmp/melhoria.patch ]; then echo "tem=sim" >> "$GITHUB_OUTPUT"; else echo "tem=nao" >> "$GITHUB_OUTPUT"; echo "o agente não propôs mudança"; fi
+      - uses: actions/upload-artifact@v4
+        if: steps.patch.outputs.tem == 'sim'
+        with: { name: melhoria-patch, path: /tmp/melhoria.patch, retention-days: 14 }
+
+  provar:
+    needs: propor
+    if: needs.propor.outputs.tem == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write   # grava estado/melhoria.jsonl e, se a prova passar, o patch
+    env:
+      TZ: America/Sao_Paulo
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      FABRICA_ROTEIRO: claude-code
+      FABRICA_SAIDA: saida
+      FABRICA_ITERACOES: "1"     # prova: uma volta de roteiro, render e juiz por vídeo
+      APLICAR: ${{ github.event_name == 'schedule' && 'sim' || github.event.inputs.aplicar }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: render/package-lock.json }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg fonts-noto-color-emoji
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: kokoro-82m-v1 }
+      - run: pip install "torch==2.8.0" --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt pytest
+      - run: npm ci
+        working-directory: render
+      - run: npm install -g @anthropic-ai/claude-code
+      - uses: actions/download-artifact@v4
+        with: { name: melhoria-patch, path: /tmp/patch }
+      - name: Conferir o patch com o código do main
+        id: regras
+        run: |
+          if python -m fabrica.melhoria conferir /tmp/patch/melhoria.patch | tee /tmp/regras.txt; then echo "ok=sim" >> "$GITHUB_OUTPUT"; else echo "ok=nao" >> "$GITHUB_OUTPUT"; fi
+      - name: Prova antes, testes com o patch, prova depois
+        id: prova
+        if: steps.regras.outputs.ok == 'sim'
+        run: |
+          ITENS=$(python -m fabrica.melhoria itens)
+          prova() { rm -rf saida; git checkout -q -- estado pautas series; python -m fabrica lote --itens "$ITENS" || echo "lote com falha"; python -m fabrica.melhoria notas | tee "/tmp/$1.json"; }
+          git apply /tmp/patch/melhoria.patch
+          if ! python -m pytest -q tests; then echo "motivo=os testes falharam com o patch" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git apply -R /tmp/patch/melhoria.patch
+          prova antes
+          git apply /tmp/patch/melhoria.patch
+          # mudança no roteiro só aparece com roteiro novo; mudança só de animação compara o mesmo roteiro
+          if grep -qE '^\+\+\+ b/(fabrica/(roteiro|lenda)\.py|skills/)' /tmp/patch/melhoria.patch; then rm -rf .cache/roteiros; fi
+          prova depois
+          git checkout -q -- estado pautas series
+          if python -m fabrica.melhoria decidir /tmp/antes.json /tmp/depois.json | tee /tmp/decisao.txt; then echo "aceita=sim" >> "$GITHUB_OUTPUT"; fi
+          echo "motivo=$(tail -1 /tmp/decisao.txt | cut -c1-200)" >> "$GITHUB_OUTPUT"
+      - name: Guardar os vídeos de prova (3 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: melhoria-prova, path: saida/, retention-days: 3, if-no-files-found: ignore }
+      - name: Registrar e, se passou, juntar no main
+        if: always() && env.APLICAR == 'sim'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REGRAS: ${{ steps.regras.outputs.ok }}
+          ACEITA: ${{ steps.prova.outputs.aceita }}
+          MOTIVO: ${{ steps.prova.outputs.motivo }}
+          RODADA: ${{ github.run_id }}
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          git fetch -q origin main && git reset -q --hard origin/main && git clean -qfd -e saida
+          if [ "$REGRAS" != "sim" ]; then R=recusada; MOTIVO="patch fora das regras: $(grep -m1 recusado /tmp/regras.txt | cut -c1-200)"
+          elif [ "$ACEITA" = "sim" ]; then R=aceita; else R=recusada; fi
+          if [ "$R" = "aceita" ]; then git apply /tmp/patch/melhoria.patch || { R=recusada; MOTIVO="o patch não aplica mais no main"; git reset -q --hard origin/main; }; fi
+          if [ -f /tmp/depois.json ]; then python -m fabrica.melhoria registrar "$R" "${MOTIVO:-sem motivo}" /tmp/antes.json /tmp/depois.json
+          else python -m fabrica.melhoria registrar "$R" "${MOTIVO:-sem motivo}"; fi
+          git add -u && git add estado/melhoria.jsonl
+          git commit -q -m "melhoria ($R): $RODADA"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:main
