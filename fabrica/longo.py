@@ -31,10 +31,10 @@ from .voz import ffprobe_json
 ARQ = ESTADO / "longos.json"
 LENDAS = 6
 DURACAO = (480, 720)          # 8 a 12 min (docs/revisao-2026-12-24/benchmark-canais.md, seções 3 e 5)
-PALAVRAS_CAP = (170, 240)     # por lenda: 75 a 100 s na voz do edge
-PALAVRAS_TOTAL = (1150, 1600)
-PLANOS_CAP = (22, 48)
-PALAVRAS_PLANO = 8            # até ~3,5 s por plano; o Short usa 6
+PALAVRAS_CAP = (215, 290)     # por lenda: 80 a 105 s (a voz do edge mede ~165 palavras por minuto)
+PALAVRAS_TOTAL = (1450, 1850) # 8,8 a 11,2 min
+PLANOS_CAP = (24, 48)
+PALAVRAS_PLANO = 9            # até ~3,5 s por plano; o Short usa 6
 VOLTAS_ROTEIRO = 3
 TENTATIVAS_PRANCHETA = 4
 

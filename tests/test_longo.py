@@ -18,7 +18,7 @@ def _roteiro() -> dict:
     fala = lambda n=None: {"fala": "In 1560 a priest wrote my name down in a letter" if n else "I walk the forest at night and nobody ever finds me",
                            "numero": {"valor": n, "rotulo": "first written record"} if n else None}
     cap = lambda i: {"nome": f"Creature {i}", "origem": "Tupi folklore, Brazil", "aparencia": "small, red hair, backward feet", "outro": "hunter",
-                     "feminina": i % 2 == 0, "falas": [fala(1560)] + [fala() for _ in range(17)], "fontes": [f"https://a.example/{i}", f"https://b.example/{i}"]}
+                     "feminina": i % 2 == 0, "falas": [fala(1560)] + [fala() for _ in range(21)], "fontes": [f"https://a.example/{i}", f"https://b.example/{i}"]}
     return {"tema": "Brazilian folklore creatures", "titulo": "6 Brazilian Folklore Creatures, Explained by the Creatures Themselves",
             "palavra_chave": "brazilian folklore creatures", "descricao": "Six Brazilian folklore creatures tell their own legends.", "capa": "THEY TALK BACK",
             "tags": ["folklore"], "hashtags": ["folklore", "brazil", "mythology"], "abertura": [fala() for _ in range(4)],
@@ -70,13 +70,13 @@ def test_capitulo_vira_prancheta_longa_e_o_anfitriao_tem_cara_fixa(tmp_path):
     assert len({json.dumps(s["dr"], sort_keys=True) for s in segs}) > 1          # cada trecho com uma direção diferente
     cap = segs[1]
     d = _prancheta(cap["rot"])
-    pr = longo.PranchetaLonga.model_validate(d)                                  # 36 planos: não cabe no esquema do Short
+    pr = longo.PranchetaLonga.model_validate(d)                                  # 44 planos: não cabe no esquema do Short
     assert orbita.validar(pr, cap["rot"], None, planos=longo.PLANOS_CAP, palavras=longo.PALAVRAS_PLANO) == []
-    assert any("36 planos" in e for e in orbita.validar(pr, cap["rot"]))          # o Short continua com o limite dele
+    assert any("44 planos" in e for e in orbita.validar(pr, cap["rot"]))          # o Short continua com o limite dele
     arq = tmp_path / "c1" / "prancheta.json"
     arq.parent.mkdir()
     arq.write_text(json.dumps(d), encoding="utf-8")
-    assert len(longo.prancheta(cap, arq).planos) == 36                           # prancheta já aprovada: não chama o Claude
+    assert len(longo.prancheta(cap, arq).planos) == 44                           # prancheta já aprovada: não chama o Claude
     pal, t = [], 0.2
     for b in cap["rot"].batidas:
         for w in b.fala_en.split():

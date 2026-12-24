@@ -119,12 +119,14 @@ jobs:
         run: |
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
-          # outra rodada pode ter gravado no meio tempo: junta chave a chave em vez de rebase (igual ao fabrica.yml)
+          # Só o estado do longo: esta rodada dura horas e o resto de estado/ que ela baixou no início já está velho.
+          # Outra rodada pode ter gravado no meio tempo: junta chave a chave em vez de rebase (igual ao fabrica.yml).
+          [ -f estado/longos.json ] || exit 0
+          rm -rf /tmp/estado-rodada && mkdir -p /tmp/estado-rodada/estado && cp estado/longos.json /tmp/estado-rodada/estado/
           for i in 1 2 3; do
-            rm -rf /tmp/estado-rodada && mkdir -p /tmp/estado-rodada && cp -r estado /tmp/estado-rodada/
             git fetch -q origin main && git reset -q --hard origin/main
             python -m fabrica.mesclar /tmp/estado-rodada
-            git add estado
+            git add estado/longos.json
             git diff --cached --quiet && exit 0
             git commit -q -m "estado longo: ${{ github.run_id }}"
             git push -q origin HEAD:main && exit 0
