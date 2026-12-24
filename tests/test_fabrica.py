@@ -733,8 +733,10 @@ def test_braco_do_dia_tem_os_dois_bracos(tmp_path, monkeypatch):
     c = lambda s: {"slug": s}
     assert pauta.braco_do_dia(c("tiny-big-facts"), date(2026, 12, 22)) == ""   # sem experimento: desligado
     (tmp_path / "experimento.json").write_text(json.dumps({"ab": {"ligado": True, "inicio": "2026-12-21", "fim": "2027-01-10"}}))
-    for d in (date(2026, 12, 21), date(2026, 12, 22), date(2027, 1, 10)):
-        bracos = {pauta.braco_do_dia(c(s), d) for s in config.todos_canais()}
+    for d in (date(2026, 12, 21), date(2026, 12, 22), date(2027, 1, 9)):
+        # 24/12: com o Clean Gateway pausado, os canais no ar caem no mesmo braço em cada dia; os 2 braços
+        # aparecem em dias seguidos (antes apareciam no mesmo dia)
+        bracos = {pauta.braco_do_dia(c(s), date.fromordinal(d.toordinal() + i)) for s in config.todos_canais() for i in (0, 1)}
         assert bracos == {"A", "B"}, d
     assert pauta.braco_do_dia(c("tiny-big-facts"), date(2027, 1, 11)) == ""
     assert pauta.braco_do_dia(c("tiny-big-facts"), date(2026, 12, 21)) != pauta.braco_do_dia(c("tiny-big-facts"), date(2026, 12, 22))
@@ -799,6 +801,7 @@ def test_erro_de_fato_em_todas_as_voltas_nao_publica(monkeypatch, tmp_path, rot)
     m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [(9.0, True), (9.0, True), (9.0, True)])
     res = m.produzir("tiny-big-facts", date(2026, 12, 25))
     assert res["status"] == "bloqueado_fato" and len(fbs) == 3 and "ERRO DE FATO" in fbs[1]
+    assert "erro de fato" in (tmp_path / "alertas.txt").read_text(encoding="utf-8")   # 24/12: o dia pulado vira alerta
 
 
 def test_volta_sem_erro_de_fato_ganha_de_nota_maior(monkeypatch, tmp_path, rot):
@@ -1363,9 +1366,119 @@ def test_serie_escreve_quando_a_fila_acaba(monkeypatch, tmp_path):
     monkeypatch.setattr(serie, "carregar_canal", lambda s: {"escrever_episodios": True})
     feito = []
     monkeypatch.setattr(serie, "escrever", lambda s, n: feito.append(n) or (tmp_path / "x" / f"ep{n:02d}.json").write_text("{}"))
-    assert serie.escolher("x", "2030-01-02") == 2 and feito == [2]
-    regs = serie.estado.ler()
-    monkeypatch.setattr(serie.estado, "ler", lambda: {"x": {**regs["x"], "2030-01-02": {"pauta": "x episódio 02", "youtube": {"ok": True}}}})
+    assert serie.escolher("x", "2030-01-02") == 2 and feito == [2, 3]   # 24/12: o do dia e mais um de reserva
+    ok = {"youtube": {"ok": True}}
+    monkeypatch.setattr(serie.estado, "ler", lambda: {"x": {f"2030-01-0{n}": {"pauta": f"x episódio 0{n}", **ok} for n in (1, 2, 3)}})
     monkeypatch.setattr(serie, "carregar_canal", lambda s: {})
     with pytest.raises(serie.SemEpisodio, match="fila vazia"):
-        serie.escolher("x", "2030-01-03")
+        serie.escolher("x", "2030-01-04")
+    assert "série sem episódio para o dia" in (config.SAIDA / "alertas.txt").read_text(encoding="utf-8")
+
+
+def test_serie_escreve_antes_de_a_fila_secar(monkeypatch, tmp_path):
+    # 24/12: escreve com menos de 3 na fila, no máximo 2 por rodada; se a escrita falha, alerta e segue com o que tem
+    from fabrica import serie
+    (tmp_path / "x").mkdir()
+    (tmp_path / "x" / "ep01.json").write_text("{}")
+    monkeypatch.setattr(serie, "PASTA", tmp_path)
+    monkeypatch.setattr(serie.estado, "ler", lambda: {})
+    monkeypatch.setattr(serie, "carregar_canal", lambda s: {"escrever_episodios": True})
+    feito = []
+    monkeypatch.setattr(serie, "escrever", lambda s, n: feito.append(n) or (tmp_path / "x" / f"ep{n:02d}.json").write_text("{}"))
+    assert serie.escolher("x", "2030-01-01") == 1 and feito == [2, 3]   # fila 1 -> 3
+    assert serie.escolher("x", "2030-01-01") == 1 and feito == [2, 3]   # fila com 3: não escreve
+    monkeypatch.setattr(serie.estado, "ler", lambda: {"x": {"2030-01-01": {"pauta": "x episódio 01", "youtube": {"ok": True}}}})
+
+    def falha(s, n):
+        raise serie.SemEpisodio("sem Claude Code")
+    monkeypatch.setattr(serie, "escrever", falha)
+    assert serie.escolher("x", "2030-01-02") == 2                       # fila 2: a escrita falha e o dia sai assim mesmo
+    alertas = (config.SAIDA / "alertas.txt").read_text(encoding="utf-8")
+    assert alertas.count("escrita automática do episódio 4 falhou") == 1 and "sem episódio para o dia" not in alertas
+
+
+# ---------- revisão de 24/12: parar cedo, alertas, Clean Gateway pausado, mediana só de vídeo no ar ----------
+def test_para_cedo_quando_a_nota_nao_sobe(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [7.0, 6.0, 7.0, 9.0])
+    monkeypatch.setattr(m, "ITERACOES", 6)
+    vistos = []
+    monkeypatch.setattr(m, "log", lambda txt: vistos.append(txt))
+    res = m.produzir("tiny-big-facts", date(2026, 12, 25))
+    assert len(fbs) == 3 and res["nota_juiz"] == 7.0 and res["voltas"] == 3   # 2 julgadas seguidas sem superar a 1ª
+    assert (tmp_path / "tiny-big-facts" / "2026-12-25" / "video.mp4").read_bytes() == b"v1"
+    assert sum("parei cedo" in v for v in vistos) == 1
+
+
+def test_nota_que_sobe_zera_a_paciencia(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [5.0, 6.0, 5.5, 7.0, 6.0, 6.5])
+    monkeypatch.setattr(m, "ITERACOES", 6)
+    res = m.produzir("tiny-big-facts", date(2026, 12, 25))
+    assert len(fbs) == 6 and res["nota_juiz"] == 7.0
+
+
+def test_nao_para_cedo_enquanto_toda_volta_tem_erro_de_fato(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [(7.0, True)] * 4 + [5.0, 4.0])
+    monkeypatch.setattr(m, "ITERACOES", 6)
+    res = m.produzir("tiny-big-facts", date(2026, 12, 25))
+    assert len(fbs) == 6 and res["status"] == "pronto" and res["nota_juiz"] == 5.0
+
+
+def test_volta_reprovada_antes_do_juiz_nao_conta_para_parar(monkeypatch, tmp_path, rot):
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [7.0, 6.0, 6.0, 9.0])
+    monkeypatch.setattr(m, "ITERACOES", 6)
+    n = {"i": 0}
+
+    def checar(v, d, a, minimo=20):
+        n["i"] += 1
+        return ["tela preta"] if n["i"] == 2 else []
+    monkeypatch.setattr(m, "checar_video", checar)
+    res = m.produzir("tiny-big-facts", date(2026, 12, 25))
+    assert len(fbs) == 4 and res["nota_juiz"] == 7.0   # voltas 1, 3 e 4 julgadas; a 2 caiu na checagem do vídeo
+
+
+def test_alerta_grava_uma_linha_por_aviso():
+    from fabrica import alerta
+    alerta.alertar("canal-x 2030-01-01: dia pulado")
+    alerta.alertar("outro aviso")
+    assert (config.SAIDA / "alertas.txt").read_text(encoding="utf-8").splitlines() == ["canal-x 2030-01-01: dia pulado", "outro aviso"]
+
+
+def test_clean_gateway_fora_da_rodada_diaria(monkeypatch):
+    # 24/12: Shorts pausados. Fora do ciclo e da conferência com canal=todos; os outros seguem.
+    from fabrica import __main__ as m
+    assert "clean-gateway" in config.canais_cadastrados() and "clean-gateway" not in config.canais_ativos()
+    assert "clean-gateway" not in config.todos_canais() + config.todos_canais("novos")
+    vistos = []
+    monkeypatch.setattr(m, "conferir", lambda s, d, real: vistos.append(s) or "ok")
+    monkeypatch.setattr(m, "produzir_dia", lambda s, d, **k: vistos.append(s) or {})
+    monkeypatch.setattr(m, "publicar", lambda s, d, p, r: {})
+    for cmd in ("conferir", "ciclo"):
+        assert m.main([cmd, "--canal", "todos", "--data", "2030-01-01"]) == 0
+    assert "tiny-big-facts" in vistos and "clean-gateway" not in vistos
+
+
+def test_mediana_ignora_agendado_e_prefere_40h(monkeypatch):
+    # 24/12: o Short agendado (0 views) e o recém-publicado puxavam a mediana do brief para baixo
+    v = lambda i, pub, views: {"id": i, "titulo": i, "publicado": pub, "views": views}
+    p = {"plataforma": "youtube", "data": "2026-12-23", "videos": [   # coleta: 23/12 às 12:05 UTC
+        v("a", "2026-12-15T17:00:00Z", 100), v("b", "2026-12-16T17:00:00Z", 200), v("c", "2026-12-17T17:00:00Z", 300),
+        v("novo", "2026-12-22T16:00:00Z", 4),          # no ar há 20 h
+        v("agendado", "2026-12-22T19:00:00Z", 0)]}     # `publicado` é a hora do envio; só vai ao ar depois da coleta
+    assert analise._plataforma(p)["mediana_views"] == 200 and analise._plataforma(p)["n"] == 5   # sem registro: 3 com 40 h
+    monkeypatch.setattr(estado, "ler", lambda: {"x": {"2026-12-23": {"youtube": {"id": "agendado", "agendado_para": "2026-12-23T16:22:00Z"}}}})
+    o = analise._plataforma(p, "x")
+    assert o["n"] == 4 and o["mediana_views"] == 200 and o["recentes"][0] == "agendado"
+    assert "agendado" not in [t for t, _, _ in o["top"] + o["fracos"]] and o["fracos"][-1][0] == "novo"
+    p["videos"] = p["videos"][2:]                      # só 1 vídeo com 40 h: mediana de todos os que estão no ar
+    assert analise._plataforma(p, "x")["mediana_views"] == 152
+
+
+def test_workflow_sem_as_rodadas_cortadas_e_com_alerta():
+    import yaml
+    wf = yaml.safe_load((Path(__file__).parent.parent / ".github/workflows/fabrica.yml").read_text(encoding="utf-8"))
+    crons = [c["cron"] for c in wf[True]["schedule"]]
+    assert crons == ["23 12 * * *", "7 18 * * *", "37 22 * * *"]      # 24/12: saíram a dos canais novos e a do TikTok
+    assert "tiktok" in wf["jobs"] and wf["permissions"]["issues"] == "write"
+    passos = wf["jobs"]["produzir"]["steps"]
+    assert passos[-2]["name"].startswith("Gravar estado") and "alertas.txt" in passos[-1]["if"] and "failure()" in passos[-1]["if"]
+    assert "${{" not in passos[-1]["run"]                             # entradas só por variável de ambiente

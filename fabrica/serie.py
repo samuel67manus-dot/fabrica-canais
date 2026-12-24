@@ -13,12 +13,17 @@ import numpy as np
 import soundfile as sf
 
 from . import estado, lenda, orbita
+from .alerta import alertar
 from .config import RAIZ, ErroFabrica, carregar_canal, pasta_video
 from .qualidade import checar_video, minimo_do_canal
 from .render import capa, renderizar
 
 PASTA = RAIZ / "series"
 RESPIRO = 0.06  # a cena muda entra este tanto antes da palavra seguinte
+# 24/12: a escrita só acontecia com a fila zerada; uma falha do escritor virava dia sem episódio. Agora escreve
+# antes de secar. Duas por rodada no máximo: uma repõe o episódio do dia, a outra faz a reserva crescer.
+FILA_MINIMA = 3
+ESCRITAS_POR_RODADA = 2
 
 
 class SemEpisodio(ErroFabrica):
@@ -40,17 +45,24 @@ def escolher(slug: str, dia: str) -> int:
     if any(d > dia for d in enviados.values()):
         raise SemEpisodio(f"{slug} {dia}: já há episódio agendado para depois; pulo o dia para não trocar a ordem")
     fila = [n for n in episodios(slug) if pauta_de(slug, n) not in enviados]
-    if not fila:
-        try:
-            escreve = bool(carregar_canal(slug).get("escrever_episodios"))
-        except ErroFabrica:
-            escreve = False
-        if not escreve:
-            raise SemEpisodio(f"{slug} {dia}: fila vazia, nenhum episódio novo em series/{slug}/")
+    try:
+        escreve = bool(carregar_canal(slug).get("escrever_episodios"))
+    except ErroFabrica:
+        escreve = False
+    for _ in range(ESCRITAS_POR_RODADA if escreve else 0):
+        if len(fila) >= FILA_MINIMA:
+            break
         n = max(episodios(slug), default=0) + 1
-        print(f"[serie] {slug}: fila vazia; escrevo o episódio {n}", flush=True)
-        escrever(slug, n)
-        fila = [n]
+        print(f"[serie] {slug}: {len(fila)} na fila (mínimo {FILA_MINIMA}); escrevo o episódio {n}", flush=True)
+        try:
+            escrever(slug, n)
+        except SemEpisodio as e:  # a rodada segue com o que já está na fila
+            alertar(f"{slug} {dia}: a escrita automática do episódio {n} falhou ({e})")
+            break
+        fila.append(n)
+    if not fila:
+        alertar(f"{slug} {dia}: série sem episódio para o dia (fila vazia)")
+        raise SemEpisodio(f"{slug} {dia}: fila vazia, nenhum episódio novo em series/{slug}/")
     print(f"[serie] {slug}: episódio {fila[0]}; depois dele restam {len(fila) - 1} na fila", flush=True)
     return fila[0]
 
@@ -143,7 +155,8 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
 
 # ---------------------------------------------------------------- episódios novos escritos pela fábrica (23/12)
 # Dono, 23/12/2026: "pode ligar o sim dos sem manual" — a partir do ep. 4 a fábrica escreve sozinha o próximo
-# episódio quando a fila acaba. O vocabulário aceito sai do próprio código do render, para nada sair invisível.
+# episódio quando a fila acaba (24/12: quando a fila tem menos de FILA_MINIMA, ver escolher). O vocabulário aceito
+# sai do próprio código do render, para nada sair invisível.
 
 def _chaves_ts(arq: Path, nome: str) -> set[str]:
     import re
@@ -285,7 +298,7 @@ def escrever(slug: str, n: int, tentativas: int = 3) -> Path:
     import subprocess
 
     if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        raise SemEpisodio(f"{slug}: fila vazia e sem Claude Code para escrever o episódio {n}")
+        raise SemEpisodio(f"{slug}: sem Claude Code para escrever o episódio {n}")
     feedback = ""
     for volta in range(1, tentativas + 1):
         cmd = ["claude", "-p", _pedido(slug, n, feedback), "--output-format", "json",

@@ -20,6 +20,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from . import analise, central, estado, juiz, medir, orbita_fatos, pauta, roteiro, skills
+from .alerta import alertar
 from .config import ErroFabrica, canais_ativos, canais_cadastrados, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
 from .serie import SemEpisodio
@@ -29,6 +30,7 @@ from .voz import narrar
 NOTA_MINIMA = 6.0  # nota de retenção calculada em código (portão barato antes do render)
 INTERVALO_MIN_H = 4  # horas mínimas entre dois Shorts do mesmo canal
 ITERACOES = max(1, min(9, int(os.environ.get("FABRICA_ITERACOES", "6"))))  # pedido dele (22/12): mais voltas (era 3)
+PACIENCIA = 2  # 24/12: voltas julgadas seguidas sem superar a melhor nota antes de parar cedo
 
 
 def log(msg: str) -> None:
@@ -95,6 +97,13 @@ def tem_erro_de_fato(dados: dict) -> bool:
 def melhor_que(nota: float, erro: bool, melhor) -> bool:
     """Volta sem erro de fato sempre ganha de volta com erro; entre iguais, vale a nota do juiz."""
     return melhor is None or (not erro, nota) > (not tem_erro_de_fato(melhor[1]), melhor[0])
+
+
+def parar_cedo(sem_subir: int, melhor) -> bool:
+    """24/12: o corte do juiz quase nunca é atingido e todo vídeo gastava o máximo de voltas. Depois de PACIENCIA
+    voltas julgadas seguidas sem superar a melhor nota, fica a melhor (são no mínimo 3 julgadas: a melhor e mais
+    PACIENCIA). Volta sem nota do juiz não conta. Enquanto toda volta julgada tiver erro de fato, não para cedo."""
+    return sem_subir >= PACIENCIA and melhor is not None and not tem_erro_de_fato(melhor[1])
 
 
 def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", pauta_forcada: str | None = None,
@@ -207,6 +216,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     # ciclo fazer -> julgar -> identificar -> melhorar, até ITERACOES voltas
     feedback, origem = "", ""
     melhor = None      # (nota_juiz, dados) da melhor volta que passou em todas as regras de código
+    sem_subir = 0      # voltas julgadas seguidas que não superaram a melhor (ver parar_cedo)
     historico = []
     reserva = None     # roteiro que só falhou em regras leves: usado se o escritor sair do ar
     avisos_leves = []
@@ -299,10 +309,12 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                     dados = dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=ver.model_dump(),
                                  metodo="orbita-25d" if pr25 else "short")
                     if melhor_que(ver.nota, ver.erro_de_fato, melhor):
-                        melhor = (ver.nota, dados)
+                        melhor, sem_subir = (ver.nota, dados), 0
                         shutil.copy(video, pasta / "melhor.mp4")
                         if pr25:
                             (pasta / "prancheta.json").write_text(pr25.model_dump_json(indent=1, exclude_defaults=True), encoding="utf-8")
+                    else:
+                        sem_subir += 1
                     if pr25:  # a próxima prancheta corrige o que o juiz viu no visual
                         feedback_visual = f"o juiz deu {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
                     if ver.nota >= juiz.NOTA_APROVA and not ver.erro_de_fato:
@@ -319,6 +331,10 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         if melhor and melhor[0] is not None and melhor[0] >= juiz.NOTA_APROVA and not tem_erro_de_fato(melhor[1]):
             break
         if ultima:
+            break
+        if parar_cedo(sem_subir, melhor):
+            log(f"[volta {volta}] parei cedo: {PACIENCIA} voltas julgadas seguidas não superaram a melhor nota "
+                f"({melhor[0]}); sigo com a melhor volta")
             break
     if melhor is None:
         raise ErroFabrica(f"nenhuma das {ITERACOES} voltas passou nas regras: {feedback}")
@@ -343,6 +359,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     if not rascunho and tem_erro_de_fato(d):
         status = "bloqueado_fato"  # pedido dele (19/12): erro de fato não publica; o dia é pulado
         log(f"[bloqueado] {slug} {dia}: erro de fato em todas as voltas julgadas: {d['juiz'].get('erro_de_fato_qual', '')}")
+        alertar(f"{slug} {dia}: dia pulado, erro de fato em todas as voltas julgadas (o vídeo não foi publicado)")
     if not rascunho and origem == "central" and not completa:
         _avisar_central(slug, dia, "reprovado" if status == "bloqueado_fato" else "usado")
     log(f"[produzir] {slug} {dia} {versao}: {status}, {duracao:.1f} s, retenção {nota}, juiz {nota_juiz}, título \"{rot.titulo}\"")
