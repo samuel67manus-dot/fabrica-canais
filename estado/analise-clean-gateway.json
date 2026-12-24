@@ -64,13 +64,13 @@
     }
   },
   "fabrica": {
-    "feitos": 3,
+    "feitos": 4,
     "problemas_recentes": [
-      "Duração: 58 s, acima do alvo de 42-55 s. Os vídeos mais vistos do canal estão na faixa curta, e quem sai, sai no começo.",
-      "0,0 s: o texto do gancho já está legível (ok), mas o objeto é um ícone genérico de quadro com paisagem, não a Mona Lisa. Sem som, não dá para saber que o vídeo é sobre a Mona Lisa sem ler.",
-      "0-6 s: aos 2,7 s o assunto já sai do quadro e vai para um anel com '1911'. O quadro só sobrevive como ícone pequeno no topo.",
       "Duração: 58 s, acima do alvo de 42 a 55 s. É o mesmo defeito apontado no vídeo anterior.",
-      "0,0 s (q00): o texto está legível, mas o objeto é um dado genérico. Não há tabuleiro nem trem, e 'Monopoly' não está escrito. Quem vê mudo lê 'Great Train Robbery, undone' e não entende o dado nem a contradição."
+      "0,0 s (q00): o texto está legível, mas o objeto é um dado genérico. Não há tabuleiro nem trem, e 'Monopoly' não está escrito. Quem vê mudo lê 'Great Train Robbery, undone' e não entende o dado nem a contradição.",
+      "0,0 s (q00): 'undone' é vago. A contradição forte (um jogo de tabuleiro derrubou o assalto) só está na fala.",
+      "9b/9c 0-2,5 s: a fala 'If you jump, you vanish.' é vaga. Não diz de onde se pula, nem avião, nem dinheiro, e não cita D.B. Cooper. Texto ('D.B. Cooper vanished mid-air') e fala não dizem a mesma coisa.",
+      "7d/9b 0 s: o gancho promete um sumiço, mas o título e a virada são sobre o dinheiro que molhou meses depois. O melhor detalhe do vídeo não aparece nos 3 primeiros segundos, nem em imagem nem em texto."
     ]
   },
   "tendencias": [
@@ -86,7 +86,7 @@
     "youtube: o que menos funcionou: \"D.B. Cooper jumped. His cash got wet months later\" (0); \"They Dug an 80-Metre Tunnel to Brazil's Central Bank. No Alarm Went Off.\" (0).",
     "youtube: retenção média 39.4%, 26.2 s assistidos em média.",
     "tiktok: os 5 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: Duração: 58 s, acima do alvo de 42-55 s. Os vídeos mais vistos do canal estão na faixa curta, e quem sai, sai no começo.; 0,0 s: o texto do gancho já está legível (ok), mas o objeto é um ícone genérico de quadro com paisagem, não a Mona Lisa. Sem som, não dá para saber que o vídeo é sobre a Mona Lisa sem ler.; 0-6 s: aos 2,7 s o assunto já sai do quadro e vai para um anel com '1911'. O quadro só sobrevive como ícone pequeno no topo.",
+    "evite o que o juiz apontou nos últimos vídeos: Duração: 58 s, acima do alvo de 42 a 55 s. É o mesmo defeito apontado no vídeo anterior.; 0,0 s (q00): o texto está legível, mas o objeto é um dado genérico. Não há tabuleiro nem trem, e 'Monopoly' não está escrito. Quem vê mudo lê 'Great Train Robbery, undone' e não entende o dado nem a contradição.; 0,0 s (q00): 'undone' é vago. A contradição forte (um jogo de tabuleiro derrubou o assalto) só está na fala.",
     "tendência (2026-12-19): Tema da semana: o arrombamento do cofre da Sparkasse em Gelsenkirchen faz 1 ano entre 27 e 29/12. Os ladrões furaram o cofre a partir do estacionamento vizinho e abriram mais de 3.000 caixas. O valor ",
     "tendência (2026-12-19): Gancho: comece pelo detalhe estranho ou pelo clímax, não pelo contexto. Exemplo: 'A fire alarm went off at 3:58 a.m. The vault was already empty.' Depois volte e explique o plano e a rota. Escreva o g",
     "tendência (2026-12-19): Duração e ritmo: mire 30–45 s, cerca de 1 cena com 1 frase de narração por beat. Coloque um novo beat visual a cada 5–7 s e um corte a cada 2–4 s. Anime de verdade só a cena da pista ou do erro e deix"
@@ -94,6 +94,6 @@
   "avisos": [
     "3 dias abaixo de metade da média (48 views por dia)"
   ],
-  "em": 1798058517,
+  "em": 1798080947,
   "data": "2026-12-23"
 }

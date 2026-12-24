@@ -3,13 +3,13 @@
   "tem_dados": false,
   "plataformas": {},
   "fabrica": {
-    "feitos": 8,
+    "feitos": 9,
     "problemas_recentes": [
-      "9b 0 s (q00): a frase do gancho está partida em dois pontos da tela. 'OUTLASTS WRITTEN HISTORY' fica no topo, sem sujeito, e 'A trillion seconds' fica no meio, sobre a ampulheta. Quem vê mudo lê primeiro o topo e não sabe o que dura mais.",
-      "9c 0-3,3 s: a frase do gancho está inteira, mas só fecha em 3,3 s, acima dos ~2,5 s. O plano do escriba dormindo estica 'outlasts written history' por 2,2 s.",
-      "7c 0-3,3 s: o gancho não fala com o espectador. O 'You' só entra aos 3,3 s.",
       "9b, 0 s (q00): o cubo com gente até a metade está grande e o texto se lê inteiro, mas 'EVERY HUMAN FITS. HALF EMPTY' não diz onde cabem nem o tamanho. Falta '1 km', que é o que cria o choque. Quem vê mudo enxerga uma caixa com 15 bonecos.",
-      "9c, 0 a 3,7 s: a frase do gancho ('Humanity fits inside this kilometer-wide cube.') só fecha aos 3,7 s, acima dos ~2,5 s. A palavra forte, 'kilometer', chega depois de 1,5 s, e o 'half empty' do texto só é falado aos 24,7 s."
+      "9c, 0 a 3,7 s: a frase do gancho ('Humanity fits inside this kilometer-wide cube.') só fecha aos 3,7 s, acima dos ~2,5 s. A palavra forte, 'kilometer', chega depois de 1,5 s, e o 'half empty' do texto só é falado aos 24,7 s.",
+      "0 s e 24,4 s (q00, q07) contra 13,9 s (q04): a escala visual se contradiz. O cubo de 1 km mostra 15 a 30 pessoas grandes, e o de 100 m mostra 70 pequenas. O maior cubo parece ter menos gente, e no q00 cada cabeça tem quase metade da altura do apresentador, então 1 km parece poucos metros.",
+      "9b 0 s (q00): o texto 'YOU CAN OUTWALK LIGHT' é forte e legível, mas a imagem é só a Terra sobre um anel vazio. Nada mostra alguém andando nem a luz, então quem vê mudo não liga a imagem à frase.",
+      "9e 2,9 s (q01): a fala diz 'shrink your Earth to a one-inch marble', mas a Terra aparece maior que no quadro 0 e sem nada que dê escala de bolinha. O único cartão visível diz 'Real: 7,900 miles', o oposto do encolhimento. A premissa do vídeo não é vista."
     ]
   },
   "tendencias": [
@@ -20,12 +20,12 @@
     "FORMATO: teste uma descida ou zoom contínuo com marcos conhecidos empilhados. A comparação de profundidade do oceano (Torre Eiffel, Burj Khalifa, Everest submerso) voltou a virar notícia em jan/2025. "
   ],
   "linhas": [
-    "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): a frase do gancho está partida em dois pontos da tela. 'OUTLASTS WRITTEN HISTORY' fica no topo, sem sujeito, e 'A trillion seconds' fica no meio, sobre a ampulheta. Quem vê mudo lê primeiro o topo e não sabe o que dura mais.; 9c 0-3,3 s: a frase do gancho está inteira, mas só fecha em 3,3 s, acima dos ~2,5 s. O plano do escriba dormindo estica 'outlasts written history' por 2,2 s.; 7c 0-3,3 s: o gancho não fala com o espectador. O 'You' só entra aos 3,3 s.",
+    "evite o que o juiz apontou nos últimos vídeos: 9b, 0 s (q00): o cubo com gente até a metade está grande e o texto se lê inteiro, mas 'EVERY HUMAN FITS. HALF EMPTY' não diz onde cabem nem o tamanho. Falta '1 km', que é o que cria o choque. Quem vê mudo enxerga uma caixa com 15 bonecos.; 9c, 0 a 3,7 s: a frase do gancho ('Humanity fits inside this kilometer-wide cube.') só fecha aos 3,7 s, acima dos ~2,5 s. A palavra forte, 'kilometer', chega depois de 1,5 s, e o 'half empty' do texto só é falado aos 24,7 s.; 0 s e 24,4 s (q00, q07) contra 13,9 s (q04): a escala visual se contradiz. O cubo de 1 km mostra 15 a 30 pessoas grandes, e o de 100 m mostra 70 pequenas. O maior cubo parece ter menos gente, e no q00 cada cabeça tem quase metade da altura do apresentador, então 1 km parece poucos metros.",
     "tendência (2026-12-21): TEMA: aposte em espaço e ciência. 'Science & space' teve a maior mediana de views por Short entre os nichos medidos (104 mil; amostra pequena e não aleatória de 34 canais, nov/2026). É um retrato do m",
     "tendência (2026-12-21): DURAÇÃO: no Shorts, fique abaixo de 1 min e teste primeiro 10 a 29 s, a faixa que mais vezes passou de 10x a mediana da conta (6,5%). Acima de 1 min, o Short rendeu 0,81x. No TikTok, 1 a 3 min foi lev",
     "tendência (2026-12-21): GANCHO (conselho de guia, sem dados): abra com o número ou a imagem mais absurda, já em escala cotidiana, sem introdução. Modelo: 'A teaspoon weighs 6 billion tons', nunca 'Let me tell you about neutr"
   ],
   "avisos": [],
-  "em": 1798058517,
+  "em": 1798080947,
   "data": "2026-12-23"
 }

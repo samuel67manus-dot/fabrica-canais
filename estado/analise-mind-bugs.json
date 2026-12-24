@@ -3,13 +3,13 @@
   "tem_dados": false,
   "plataformas": {},
   "fabrica": {
-    "feitos": 8,
+    "feitos": 9,
     "problemas_recentes": [
-      "Item 5, repetição do canal: o histórico do pedido cita 'Spotlight Effect: 77% Missed the Embarrassing Shirt', com o mesmo efeito e a mesma família de estudo. A camisa de que a pessoa gosta e o par 48% x 8% são novidade real, mas nenhuma fala avisa que este é o outro experimento. Quem segue o canal pode achar que é o mesmo vídeo.",
-      "9b, 0 s (q00): camisa, texto e fala dizem a mesma coisa, o que é bom. Mas 'NO ONE SAW' não diz o que ninguém viu, e a surpresa (era a camisa mais legal) não está escrita no quadro 0.",
-      "0 s (q00): a legenda 'Nobody noticed your' passa sobre a barba do colega que dorme e encosta na mão que aponta. O holofote é cinza e apagado, e a camisa brilha pouco para um vídeo sobre holofote.",
       "0 s (q00): o objeto está certo (pote grande e estante de 24) e o título é legível, mas a surpresa do vídeo (50 experimentos, efeito quase zero) não aparece no gancho. 'Choice overload freezes you?' soa como o fato já conhecido, não como mito a derrubar.",
-      "0 a 3,3 s (q00, q01): 'Choice overload freezes you, right?' abre com o termo técnico. Quem não conhece o nome só entende pela estante. O 'right?' é a única pista de que há virada."
+      "0 a 3,3 s (q00, q01): 'Choice overload freezes you, right?' abre com o termo técnico. Quem não conhece o nome só entende pela estante. O 'right?' é a única pista de que há virada.",
+      "0 s (q00): a legenda 'Choice overload' repete o título e passa por cima do braço e da base do pote. O segundo pote sai cortado na borda esquerda.",
+      "9a 0 s (q00): o texto é legível, mas o objeto é uma cama pequena no topo com alguém dormindo em paz. Nada mostra a tarefa inacabada (e-mail, lista) nem insônia; a imagem contradiz 'YELL' e 'you're awake'. Quem vê mudo só entende pelo texto.",
+      "9b 0 s: as camadas não dizem a mesma coisa. O texto diz 'unfinished tasks YELL', a fala diz 'If it's unfinished, you're awake' e a imagem mostra sono tranquilo. A palavra-chave 'unfinished tasks' só é dita inteira aos 34 s; no gancho o 'it' é vago."
     ]
   },
   "tendencias": [
@@ -20,12 +20,12 @@
     "Formato para testar: quiz 'ache o viés em 5 segundos', com pergunta, contagem, revelação e uma linha de explicação. Um guia diz que rende comentários e replays, mas não mostra números."
   ],
   "linhas": [
-    "evite o que o juiz apontou nos últimos vídeos: Item 5, repetição do canal: o histórico do pedido cita 'Spotlight Effect: 77% Missed the Embarrassing Shirt', com o mesmo efeito e a mesma família de estudo. A camisa de que a pessoa gosta e o par 48% x 8% são novidade real, mas nenhuma fala avisa que este é o outro experimento. Quem segue o canal pode achar que é o mesmo vídeo.; 9b, 0 s (q00): camisa, texto e fala dizem a mesma coisa, o que é bom. Mas 'NO ONE SAW' não diz o que ninguém viu, e a surpresa (era a camisa mais legal) não está escrita no quadro 0.; 0 s (q00): a legenda 'Nobody noticed your' passa sobre a barba do colega que dorme e encosta na mão que aponta. O holofote é cinza e apagado, e a camisa brilha pouco para um vídeo sobre holofote.",
+    "evite o que o juiz apontou nos últimos vídeos: 0 s (q00): o objeto está certo (pote grande e estante de 24) e o título é legível, mas a surpresa do vídeo (50 experimentos, efeito quase zero) não aparece no gancho. 'Choice overload freezes you?' soa como o fato já conhecido, não como mito a derrubar.; 0 a 3,3 s (q00, q01): 'Choice overload freezes you, right?' abre com o termo técnico. Quem não conhece o nome só entende pela estante. O 'right?' é a única pista de que há virada.; 0 s (q00): a legenda 'Choice overload' repete o título e passa por cima do braço e da base do pote. O segundo pote sai cortado na borda esquerda.",
     "tendência (2026-12-21): Tema do momento: ruminar uma mensagem ou um tom de voz. A trend 'Paid Me No Mind' (TikTok, dez/2026) repete a mesma fala mudando a ênfase. Adapte: a mesma frase lida 3 vezes, cada vez pior, e só então",
     "tendência (2026-12-21): Duração: mire 16–30 s, um efeito por vídeo. Foi a faixa com maior mediana de views (36.970) em 16.537 vídeos curtos do YouTube, coletados de set a out/2026. É correlação, sem recorte por nicho; na med",
     "tendência (2026-12-21): Ritmo: entregue o nome do efeito e a virada antes dos 15 s. A Metricool mede cerca de 16 s assistidos por Short em média, 32 s a menos que em 2025."
   ],
   "avisos": [],
-  "em": 1798058517,
+  "em": 1798080947,
   "data": "2026-12-23"
 }
