@@ -107,10 +107,23 @@ escreve sozinha o próximo episódio quando a fila acaba: o Claude Code recebe o
 vocabulário do render; o código confere estrutura, falas, trechos e cada valor (`serie.validar_episodio`) em até 3 voltas
 antes de gravar o arquivo na fila (`series/` entra no commit do estado).
 
+## Regra de corte e relatório semanal (24/12)
+
+- **Regra de corte** (`fabrica/corte.py`, roda em todo `analisar`): canal com 30 Shorts de 40 h ou mais, 30 dias no ar
+  e mediana dos 30 mais novos abaixo de 500 views gera alerta que propõe a pausa. Não pausa sozinha: quem pausa põe
+  `ativo: false` no yaml. O alerta se repete a cada 7 dias enquanto durar. As views vêm de `estado/fotos-<canal>.jsonl`.
+- **Canal sem medição**: canal que publica há mais de 3 dias e está sem foto nova há mais de 3 dias também gera alerta
+  (a central parou de entregar os números; a regra de corte fica cega para ele).
+- **Relatório semanal** (`fabrica/relatorio.py`, workflow `relatorio.yml`, segunda 08:17 SP): issue "Fábrica: semana até
+  DD/MM/AAAA" com vídeos publicados, dias pulados, rodadas com falha, canais em alerta e filas que secam em 7 dias. A
+  issue anterior é fechada. Não usa segredo nem o Claude.
+- O repositório é público: alerta, log da regra, `estado/corte.json` e relatório não levam views, retenção nem inscritos.
+
 ## Comandos
 
 ```
 python -m fabrica analisar
+python -m fabrica.relatorio [--execucoes execucoes.json] [--hoje AAAA-MM-DD]
 python -m fabrica produzir --canal tiny-big-facts --data amanha [--rascunho]
 python -m fabrica publicar --canal tiny-big-facts --data amanha --plataforma youtube [--real]
 python -m fabrica aprovar  --canal clean-gateway --data 2026-12-20

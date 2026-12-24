@@ -1,0 +1,41 @@
+name: relatorio
+
+# Relatório semanal (decisão do dono de 19/12, feito em 24/12): toda segunda, 08:17 de São Paulo (11:17 UTC).
+# Abre uma issue com o resumo dos 7 dias anteriores e fecha a issue do relatório anterior.
+# O repositório é público: o relatório não leva número de audiência (ver fabrica/relatorio.py).
+# Não usa segredo nem o Claude: só lê estado/, pautas/, series/ e a lista de execuções.
+on:
+  schedule:
+    - cron: "17 11 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read    # lista as execuções da semana
+  issues: write    # abre a issue do relatório
+
+jobs:
+  semanal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: America/Sao_Paulo
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pyyaml pydantic
+      - name: Montar o relatório
+        run: |
+          gh run list -R "$REPO" --limit 400 --json workflowName,conclusion,createdAt,url > /tmp/execucoes.json
+          python -m fabrica.relatorio --execucoes /tmp/execucoes.json > /tmp/relatorio.md
+          N=$(gh issue list -R "$REPO" --state open --limit 100 --json number,title --jq '[.[] | select(.title | startswith("Fábrica: atenção"))][0].number // empty')
+          if [ -n "$N" ]; then printf '\nAlertas das rodadas, um por comentário: #%s\n' "$N" >> /tmp/relatorio.md; fi
+          cat /tmp/relatorio.md
+      - name: Abrir a issue da semana e fechar a anterior
+        run: |
+          ANTIGAS=$(gh issue list -R "$REPO" --state open --limit 100 --json number,title --jq '.[] | select(.title | startswith("Fábrica: semana")) | .number')
+          gh issue create -R "$REPO" --title "Fábrica: semana até $(date -d yesterday +%d/%m/%Y)" --body-file /tmp/relatorio.md
+          for n in $ANTIGAS; do gh issue close "$n" -R "$REPO"; done

@@ -19,7 +19,7 @@ import traceback
 from datetime import timedelta
 from pathlib import Path
 
-from . import analise, central, estado, juiz, medir, orbita_fatos, pauta, roteiro, skills
+from . import analise, central, corte, estado, juiz, medir, orbita_fatos, pauta, roteiro, skills
 from .alerta import alertar
 from .config import ErroFabrica, canais_ativos, canais_cadastrados, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
@@ -50,6 +50,10 @@ def cmd_analisar(args) -> int:
     _log_medicao(medir.medir())
     for slug in canais_ativos():
         _analisar_um(slug, dados)
+    # regra de corte (19/12): só contagens no log, o repositório é público
+    for slug, s in corte.conferir(canais_ativos()).items():
+        log(f"[corte] {slug}: {s['videos']} de {corte.MIN_VIDEOS} Shorts com 40 h, {s['dias']} de {corte.MIN_DIAS} "
+            "dias no ar" + (" -> regra de corte atingida" if s["corta"] else ""))
     return 0
 
 
