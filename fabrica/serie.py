@@ -56,7 +56,7 @@ def escolher(slug: str, dia: str) -> int:
         print(f"[serie] {slug}: {len(fila)} na fila (mínimo {FILA_MINIMA}); escrevo o episódio {n}", flush=True)
         try:
             escrever(slug, n)
-        except SemEpisodio as e:  # a rodada segue com o que já está na fila
+        except Exception as e:  # qualquer falha do escritor: a rodada segue com o que já está na fila
             alertar(f"{slug} {dia}: a escrita automática do episódio {n} falhou ({e})")
             break
         fila.append(n)
