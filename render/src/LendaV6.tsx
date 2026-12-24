@@ -20,14 +20,18 @@ export const palavras = (l: V6Props["legendas"]) => l.flatMap(([, fim, txt, ts])
   return ws.map((w, i) => ({ w, t: ts[i], fim, ult: i === ts.length - 1 }));
 });
 
+// vídeo longo 16:9 (orbita/Orbita.tsx, prop `largo`): o palco não corta nas bordas e o fundo continua para os lados em cópias espelhadas
+export const LargoCtx = React.createContext(false);
 // camadas: fundo, personagens e frente aproximam em ritmos diferentes (profundidade sem 3D)
 export const Palco = ({ img, t, foco = [540, 1100], z = 1, push = 0.026, dx = 0, dy = 0, blur = 0, filtro, org = "50% 50%", ceu, tras, cortes = [], entre, frente, children }: {
   img?: string; t: number; foco?: P; z?: number; push?: number; dx?: number; dy?: number; blur?: number; filtro?: string; org?: string; ceu?: React.ReactNode; tras?: React.ReactNode; cortes?: string[]; entre?: React.ReactNode; frente?: React.ReactNode; children?: React.ReactNode }) => {
   const cam = (k: number, base = 1): React.CSSProperties => ({ position: "absolute", inset: 0, transformOrigin: `${foco[0]}px ${foco[1]}px`, transform: `scale(${base * (1 + push * k * t)})` });
   const svg = (n: React.ReactNode, k: number) => n && <div style={cam(k)}><svg width={1080} height={1920} style={{ overflow: "visible" }}>{n}</svg></div>;
   // o recorte da frente usa a mesma câmera do fundo: encaixa no pixel, sem borda dupla
-  const fundo = (arq: string) => <div style={cam(1)}><Img src={staticFile(`fundos/orbita/${arq}`)} style={{ position: "absolute", width: 1080, height: 1920, objectFit: "cover", transformOrigin: org, transform: `translate(${dx}px, ${dy}px) scale(${z})`, filter: [blur ? `blur(${blur}px)` : "", filtro ?? ""].join(" ").trim() || undefined }} /></div>;
-  return (<AbsoluteFill style={{ background: "#1B1236", overflow: "hidden" }}>
+  const largo = React.useContext(LargoCtx), tela: React.CSSProperties = { position: "absolute", width: 1080, height: 1920, objectFit: "cover" };
+  const fundo = (arq: string) => <div style={cam(1)}><div style={{ ...tela, transformOrigin: org, transform: `translate(${dx}px, ${dy}px) scale(${z})`, filter: [blur ? `blur(${blur}px)` : "", filtro ?? ""].join(" ").trim() || undefined }}>
+    <Img src={staticFile(`fundos/orbita/${arq}`)} style={tela} />{largo && [-2, -1, 1, 2].map((l) => <Img key={l} src={staticFile(`fundos/orbita/${arq}`)} style={{ ...tela, left: l * 1079, transform: l % 2 ? "scaleX(-1)" : undefined }} />)}</div></div>;
+  return (<AbsoluteFill style={{ background: largo ? undefined : "#1B1236", overflow: largo ? "visible" : "hidden" }}>
     {img && fundo(`${img}.jpg`)}
     {svg(ceu, 0.8)}{svg(tras, 1.15)}{cortes.map((c) => <React.Fragment key={c}>{fundo(`frente/${c}.webp`)}</React.Fragment>)}{svg(entre, 1.1)}{svg(children, 1.35)}{svg(frente, 2.4)}
   </AbsoluteFill>);

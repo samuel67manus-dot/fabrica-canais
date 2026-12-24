@@ -49,7 +49,7 @@ def corpo(canal: dict, meta: dict, quando: datetime) -> dict:
     if tags_h:
         descricao += "\n\n" + tags_h
     if meta.get("fontes"):
-        descricao += "\n\nSources:\n" + "\n".join(meta["fontes"][:5])
+        descricao += "\n\nSources:\n" + "\n".join(meta["fontes"][:24 if meta.get("longo") else 5])  # o longo cita 2 por lenda
     from .render import CREDITO_LOTTIE
 
     lottie = CREDITO_LOTTIE if meta.get("emoji_animado") else None
@@ -123,7 +123,18 @@ def enviar(canal: dict, video: Path, meta: dict, quando: datetime) -> dict:
     agendado = bool(st.get("publishAt"))
     return {
         "id": dados.get("id"),
-        "url": f"https://youtube.com/shorts/{dados.get('id')}",
+        "url": f"https://youtube.com/{'watch?v=' if meta.get('longo') else 'shorts/'}{dados.get('id')}",
         "agendado_para": st.get("publishAt"),
         "ficou_sem_agendamento": not agendado,
     }
+
+
+def enviar_capa(canal: dict, video_id: str, jpg: Path) -> bool:
+    """Miniatura personalizada (vídeo longo). O YouTube recusa (403) em canal sem verificação por telefone:
+    devolve False e o vídeo fica com o quadro que o YouTube escolher."""
+    tok = central.token("youtube", canal["slug"])["access_token"]
+    r = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set", params={"videoId": video_id},
+                      headers={"authorization": f"Bearer {tok}", "content-type": "image/jpeg"}, data=jpg.read_bytes(), timeout=120)
+    if r.status_code != 200:
+        print(f"[youtube] miniatura recusada: HTTP {r.status_code} {r.text[:200]}", flush=True)
+    return r.status_code == 200

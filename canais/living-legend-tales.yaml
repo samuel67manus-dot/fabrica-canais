@@ -40,3 +40,15 @@ tiktok: null
 
 skills:                  # 24/12: o juiz cobra o método medido nos virais (skills/metodo-viral-animado)
   julgamento: [metodo-viral-animado]
+
+# Vídeo longo semanal (dono, 24/12/2026): 6 lendas de um tema, 16:9, 8 a 12 min (fabrica/longo.py, workflow longo.yml).
+longo:
+  dia_semana: 5            # 0 = segunda ... 5 = sábado
+  horario: "13:00"         # São Paulo: 11:00 em Nova York, 16:00 em Londres
+  vozes: [en-US-BrianMultilingualNeural, en-US-ChristopherNeural, en-GB-RyanNeural, en-US-EricNeural, en-US-RogerNeural, en-US-SteffanNeural]
+  vozes_femininas: [en-US-AvaMultilingualNeural, en-US-EmmaMultilingualNeural, en-GB-SoniaNeural, en-US-AriaNeural]
+  anfitriao:               # abre e fecha todo longo com a voz do canal (voz_edge) e sempre com a mesma cara
+    nome: the Keeper
+    aparencia: "An old lantern keeper who collects legends: long grey beard, wide dark hat, teal cloak, calm and a little amused."
+    figura: {porte: adulto, jeito: sereno, pele: "#C99B6E", cabelo: chapeu, cor_cabelo: "#D9D4CC", cor_cabeca: "#2B2238", barba: longa,
+             roupa: manto, cor_roupa: "#1F6F78", cor_detalhe: "#C98B3A", capa: "#163B4D"}

@@ -6,7 +6,7 @@ import { loadFont } from "@remotion/fonts";
 import { C, elipse, P } from "../kit/Toon2";
 import { Amb, AmbCtx, Fig, K, Livre as FigLivre, NOITE, Pc } from "../kit/Boneco";
 import { Brilhos, Estrela, Estrelas, Impacto, Lua, Mato, Poeira, Raios, Tonto, Velocidade } from "../saci/coisas";
-import { LegendaV6, Palco, palavras, V6Props } from "../LendaV6";
+import { LargoCtx, LegendaV6, Palco, palavras, V6Props } from "../LendaV6";
 import { Vinheta } from "../kit/Efeitos";
 import { AtorVivo, JEITOS, pose } from "./movimento";
 import { CORPOS } from "./poses";
@@ -28,7 +28,7 @@ type EfeitoO = { tipo: string; q: number; x: number; y: number };
 export type PlanoO = { esc?: number; chao?: number; fx?: Fx[]; pos?: Pos; amb?: Partial<Amb>; onda?: { q: number; x: number; y: number; cor: string; atores: AtorO[]; coisas: CoisaO[] }; t: number; d: number; fundo: string; luz: string; quadro: "geral" | "corpo" | "medio" | "close"; camera: string; ceu: string[]; moldura: boolean; atores: AtorO[]; coisas: CoisaO[]; efeitos: EfeitoO[]; numero?: { texto: string; rotulo: string } | null; sons: { nome: string; q: number }[] };
 export type Direcao = { paleta: string; transicao: string; numero: string };
 type FigO = Fig & { jeito?: string };
-export type OrbitaProps = V6Props & { direcao?: Direcao | null; ambiente?: string; silencio?: [number, number][]; elenco: Figura[]; desenhos: { id: string; pecas: Desenho }[]; planos: PlanoO[]; gancho?: string | null };
+export type OrbitaProps = V6Props & { largo?: boolean; capitulo?: { n: number; nome: string; origem: string } | null; capa?: { texto: string } | null; direcao?: Direcao | null; ambiente?: string; silencio?: [number, number][]; elenco: Figura[]; desenhos: { id: string; pecas: Desenho }[]; planos: PlanoO[]; gancho?: string | null };
 
 export const LUZES: Record<string, Amb> = {
   noite: NOITE,
@@ -84,6 +84,27 @@ const Numero = ({ texto, rotulo, t, estilo, cor, w }: { texto: string; rotulo: s
   return <g transform={`translate(540 640) scale(${estilo === "contador" ? 1 + 0.12 * Math.exp(-10 * Math.max(0, t - 0.42)) * (cont ? 0 : 1) : 1 + 1.1 * Math.exp(-17 * t)}) rotate(-3)`}><text {...T} fontWeight={900} fontSize={w} fill={cor} strokeWidth={34} letterSpacing={-w * 0.035}>{val}</text>{rot}</g>;
 };
 
+// escala e chão do plano. No quadro "corpo" a escala sobe até o rosto do mais baixo ficar acima da faixa da legenda, sem cortar o mais alto
+export const enquadra = (p: PlanoO, figs: FigO[]) => {
+  const alts = p.atores.flatMap((a, i) => (a.caido || Math.abs(a.dy) > 120 || (a.prof ?? 0) > 0.12 || a.mov === "vem" || a.mov === "vai" ? [] : [rostoAlt(figs[i]) * a.tam]));
+  const e0 = p.esc ? p.esc : p.quadro === "corpo" && alts.length ? Math.max(0.6, Math.min(1.45, 1240 / Math.max(...alts), Math.max(ESC.corpo, 800 / Math.min(...alts)))) : p.quadro === "geral" && alts.length ? Math.min(ESC.geral, 610 / Math.max(...alts)) : ESC[p.quadro];
+  const media = figs.length ? figs.reduce((a, f) => a + rostoAlt(f), 0) / figs.length : 0;
+  const chao = p.chao ? p.chao : p.quadro === "geral" ? 1820 : p.quadro === "corpo" ? 1670 : Math.min((p.quadro === "medio" ? 800 : 730) + media * e0, 880 + Math.min(...alts, 2000) * e0);
+  return { alts, e0, chao };
+};
+// vídeo longo 16:9: o palco continua 1080x1920 e a tela mostra a faixa onde a ação está (o fundo espelhado cobre os lados).
+// O número grande sai do palco e vai para o lado esquerdo da tela (componente raiz); a ação desliza para a direita.
+// Devolve [escala, topo]: a janela é fixa no plano inteiro, então nada treme.
+export const janela = (p: PlanoO, elenco: Record<string, FigO>): [number, number] => {
+  const figs = p.atores.map((a) => elenco[a.fig]), { e0, chao } = enquadra(p, figs), cab = (i: number) => chao + p.atores[i].dy - (rostoAlt(figs[i]) + 230) * e0 * p.atores[i].tam; // 230: cabelo, chapéu ou coroa acima do rosto
+  const fx: [number, number][] = [...p.atores.map((a, i): [number, number] => (a.caido ? [chao + a.dy - 260, chao + a.dy + 40] : [cab(i), chao + a.dy + 40])),
+    ...p.coisas.map((c): [number, number] => (c.prof != null ? [chao - 400 * c.tam, chao + 20] : [c.y - 190 * c.tam, c.y + 190 * c.tam]))];
+  const de = p.atores.map((a, i) => (a.caido ? 9999 : cab(i))), fechado = (p.quadro === "medio" || p.quadro === "close") && Math.min(...de, 9999) < 9999;
+  if (fechado) { const alt = p.quadro === "medio" ? 1200 : 1100; return [1080 / alt, Math.min(...de) - (p.quadro === "medio" ? 90 : 80)]; }
+  const topo = Math.max(-200, Math.min(...fx.map((f) => f[0]), 1400) - 60), base = Math.min(2000, Math.max(...fx.map((f) => f[1]), 700) + 50), alt = Math.min(1500, Math.max(base - topo, 860));
+  return [1080 / alt, p.atores.length ? base - alt : (topo + base - alt) / 2]; // com gente, o chão manda; só objeto ou número, centraliza
+};
+
 type PlanoProps = { p: PlanoO; t: number; s: number; ab: number; elenco: Record<string, FigO>; desenhos: Record<string, Desenho>; dir?: Direcao };
 // congela a ação no impacto; câmera, tremor e clarão seguem no tempo real
 export const PlanoOrbita = (o: PlanoProps) => { const t = (o.p.pos?.para ?? []).reduce((a, k) => a - Math.max(0, Math.min(k.dur, o.t - k.q * o.p.d)), o.p.pos?.rev ? o.p.d * (1 - Math.min(1, o.t / o.p.d) ** 0.8) : o.t); return <PosImagem p={o.p.pos} t={o.t} d={o.p.d} s={o.s}><PlanoOnda {...o} t={t} s={o.s - o.t + t} /></PosImagem>; };
@@ -96,14 +117,10 @@ const PlanoOnda = (o: PlanoProps) => {
 const Plano1 = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: PlanoO; t: number; s: number; ab: number; elenco: Record<string, FigO>; desenhos: Record<string, Desenho>; dir?: Direcao }) => {
   const d = p.d, cor = PALETAS[D?.paleta ?? "roxa"] ?? PALETAS.roxa, noite = p.luz === "noite", tinge = CEU_NOITE.has(p.fundo), C = CEN[p.fundo], base = LUZES[p.luz] ?? NOITE, girado = tinge && !!cor.filtro,
     amb: Amb = { ...base, ...(C && !girado && p.luz !== "agua" ? { tinta: C.chao, sombra: C.sombra, rim: C.luz, forca: noite || p.luz === "lampiao" ? 0.24 : 0.12 } : {}), ...(C?.lado ? { lado: C.lado as 1 | -1 } : {}), ...(noite && girado ? { ...cor.amb, forca: 0.2 } : {}), ...p.amb }, figs = p.atores.map((a) => elenco[a.fig]);
-  // no quadro "corpo" a escala sobe até o rosto do mais baixo ficar acima da faixa da legenda, sem cortar o mais alto
-  const alts = p.atores.flatMap((a, i) => (a.caido || Math.abs(a.dy) > 120 || (a.prof ?? 0) > 0.12 || a.mov === "vem" || a.mov === "vai" ? [] : [rostoAlt(figs[i]) * a.tam]));
-  const e0 = p.esc ? p.esc : p.quadro === "corpo" && alts.length ? Math.max(0.6, Math.min(1.45, 1240 / Math.max(...alts), Math.max(ESC.corpo, 800 / Math.min(...alts)))) : p.quadro === "geral" && alts.length ? Math.min(ESC.geral, 610 / Math.max(...alts)) : ESC[p.quadro];
+  const { alts, e0, chao } = enquadra(p, figs), largo = React.useContext(LargoCtx);
   const fxs = (tras: boolean) => (p.fx ?? []).filter((f) => !!f.atras === tras).map((f, i) => <Poder key={`${tras}${i}`} f={f} t={t} d={d} s={s} desenhaImg={(n) => staticFile(`fundos/orbita/${n}.jpg`)} />);
   const desenha = (nome: string, cor?: string | null, t0 = t, some = 1) => (desenhos[nome] ? <Livre pecas={desenhos[nome]} /> : OBJETOS[nome]?.({ s, t: t0, c: cor ?? undefined, some }) ?? null);
   const naMao = (nome: string | null | undefined, lado: 1 | -1) => { if (!nome) return undefined; const [x, y, e] = PEGA[nome] ?? [0, -40, 0.62]; return <g transform={`rotate(${lado * 10}) translate(${x} ${y * e}) scale(${e})`}>{desenha(nome)}</g>; };
-  const media = figs.length ? figs.reduce((a, f) => a + rostoAlt(f), 0) / figs.length : 0;
-  const chao = p.chao ? p.chao : p.quadro === "geral" ? 1820 : p.quadro === "corpo" ? 1670 : Math.min((p.quadro === "medio" ? 800 : 730) + media * e0, 880 + Math.min(...alts, 2000) * e0);
   // o chão da pintura manda: o tamanho cai em linha reta até zero no horizonte, e o pé sobe junto
   const folga = 40 + (p.camera === "afasta" ? 24 * d : 0), zf = Math.max(ZOOM[p.quadro], Math.min(ZMAX[p.quadro], (1920 - HORIZ[p.quadro]) / (1920 * (1 - (C?.h ?? 0.65)))))
     + (p.camera === "orbita" ? 0.1 : 0) + (p.camera.startsWith("segue") ? 0.06 + 0.13 * d : 0) + (p.camera === "afasta" ? 0.045 * d : 0) + 0.04;
@@ -199,11 +216,11 @@ const Plano1 = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: PlanoO; t: numbe
   return (<AmbCtx.Provider value={amb}><div style={{ position: "absolute", inset: 0, transformOrigin: `${pivo[0]}px ${pivo[1]}px`, transform: `translate(${tremor + cam[1]}px, ${tremor * 0.6 + cam[2]}px) rotate(${cam[3]}deg) scale(${cam[0] + Math.abs(tremor) / 500})`, filter: p.camera === "chicote" && chic > 0.12 ? `blur(${chic * 12}px)` : undefined }}>
     <Palco img={noImp ? undefined : p.fundo} t={t} foco={foco} z={zf + (tremor ? 0.03 : 0)} org="50% 100%" dy={folga} tras={tras.length ? <>{tras.map((q, i) => <React.Fragment key={i}>{q.n()}</React.Fragment>)}</> : undefined} cortes={noImp ? [] : cortes.map((c) => c.img)} dx={dx} blur={BORRA[p.quadro]} push={push} filtro={tinge ? cor.filtro : undefined}
       ceu={noImp || !p.ceu.length ? undefined : <g><Brilhos />{p.ceu.includes("estrelas") && <Estrelas />}{p.ceu.includes("lua") && <Lua y={780} r={440} cor={cor.lua} />}{p.ceu.includes("lua_canto") && <Lua x={300} y={560} r={215} cor={cor.lua} />}
-        {p.ceu.includes("raios") && <g><rect x={-200} y={-200} width={1500} height={2400} fill={amb.sombra} opacity={0.62} /><g transform="translate(540 800)"><Raios s={s} op={0.42} /></g></g>}{p.ceu.includes("brilho") && <circle cx={540} cy={780} r={400} fill="#FFB84A" opacity={0.5} filter="url(#b30)" />}</g>}
+        {p.ceu.includes("raios") && <g><rect x={-1400} y={-200} width={3900} height={2400} fill={amb.sombra} opacity={0.62} /><g transform="translate(540 800)"><Raios s={s} op={0.42} /></g></g>}{p.ceu.includes("brilho") && <circle cx={540} cy={780} r={400} fill="#FFB84A" opacity={0.5} filter="url(#b30)" />}</g>}
       frente={!mostra ? undefined : primeiro ? <g transform={`translate(${dx * 1.8} 0)`} style={{ filter: `${tinge && cor.filtro ? cor.filtro + " " : ""}brightness(0.42) blur(9px)` }}><image href={staticFile(`fundos/orbita/frente/${primeiro.img}.webp`)} width={1080} height={1920} preserveAspectRatio="none" transform={`translate(${(primeiro.lado < 0 ? 20 : 1060) - 2.4 * primeiro.cx * 1080} ${2150 - 2.4 * primeiro.base * 1920}) scale(2.4)`} /></g>
         : p.moldura ? <g transform={`translate(${dx * 1.8} 0)`} style={{ filter: "blur(5px)" }}><Mato x={-20} y={1970} e={1} /><Mato x={1110} y={1990} e={1.1} /></g> : undefined}>
       {fxs(true)}{noImp ? <Impacto>{cena}</Impacto> : cena}{fxs(false)}{p.efeitos.map((f, i) => (f.tipo === "poeira" ? null : efeito(f, i)))}
-      {p.numero && t > 0.1 && <Numero {...p.numero} t={t - 0.1} estilo={D?.numero ?? "carimbo"} cor={cor.numero} w={corpoN} />}
+      {p.numero && !largo && t > 0.1 && <Numero {...p.numero} t={t - 0.1} estilo={D?.numero ?? "carimbo"} cor={cor.numero} w={corpoN} />}
     </Palco></div></AmbCtx.Provider>);
 };
 
@@ -219,6 +236,17 @@ const Gancho = ({ texto, t, fim, cor }: { texto: string; t: number; fim: number;
     color: "#fff", WebkitTextStroke: `${tam * 0.2}px #180F21`, paintOrder: "stroke fill", textTransform: "uppercase", filter: "drop-shadow(0 8px 0 rgba(24,15,33,.7))" }}>{linhas.map((l, k) => <div key={k} style={{ color: k === linhas.length - 1 ? cor : "#fff" }}>{l}</div>)}</div>;
 };
 
+// 16:9: legenda em frase embaixo, cartela do capítulo e texto da capa (espaço da tela, não do palco)
+const TXT = (tam: number, borda = 0.2): React.CSSProperties => ({ fontFamily: "Poppins", fontWeight: 900, fontSize: tam, lineHeight: 1.02, color: "#fff", WebkitTextStroke: `${tam * borda}px #180F21`, paintOrder: "stroke fill" });
+const LegendaLarga = ({ s, L, cor }: { s: number; L: V6Props["legendas"]; cor: string }) => {
+  const l = L.find(([a, z]) => s >= a && s < z + 0.12); if (!l) return null; const ws = l[2].split(" "), ts = l[3];
+  return <div style={{ position: "absolute", left: 0, width: 1920, bottom: 58, textAlign: "center", ...TXT(62), fontWeight: 800, filter: "drop-shadow(0 5px 0 rgba(24,15,33,.8))" }}>{ws.map((w, k) => <span key={k} style={{ color: s >= (ts[k] ?? 1e9) && s < (ts[k + 1] ?? 1e9) ? cor : "#fff" }}>{w} </span>)}</div>;
+};
+const Cartela = ({ c, s, cor }: { c: NonNullable<OrbitaProps["capitulo"]>; s: number; cor: string }) => { const u = suaviza(s / 0.3) * (1 - suaviza((s - 3.4) / 0.3)); return s > 3.7 ? null :
+  <div style={{ position: "absolute", left: 70 - (1 - u) * 420, top: 56, opacity: u, display: "flex", alignItems: "center", gap: 26, filter: "drop-shadow(0 6px 0 rgba(24,15,33,.75))" }}><div style={{ ...TXT(170, 0.14), color: cor }}>{c.n}</div><div><div style={{ ...TXT(66), textTransform: "uppercase" }}>{c.nome}</div><div style={{ ...TXT(34), fontWeight: 800 }}>{c.origem}</div></div></div>; };
+const Capa = ({ texto, cor }: { texto: string; cor: string }) => { const ws = texto.toUpperCase().split(" "), m = Math.ceil(ws.length / 2), ls = ws.length > 2 ? [ws.slice(0, m).join(" "), ws.slice(m).join(" ")] : ws, tam = Math.min(250, 1650 / Math.max(...ls.map((l) => l.length)));
+  return <div style={{ position: "absolute", left: 70, top: 70, transform: "rotate(-3deg)", transformOrigin: "0 0", ...TXT(tam, 0.15), filter: "drop-shadow(0 12px 0 rgba(24,15,33,.85))" }}>{ls.map((l, k) => <div key={k} style={{ color: k === ls.length - 1 ? cor : "#fff" }}>{l}</div>)}</div>; };
+
 const entra = (tr: string, u: number): React.CSSProperties => tr === "iris" ? { clipPath: `circle(${u * 118}% at 50% 50%)` } : tr === "cortina" ? { clipPath: `polygon(0 0, ${u * 150}% 0, ${u * 150 - 50}% 100%, 0 100%)` } : { transform: `translateX(${(1 - u) * 100}%)` };
 
 export const Orbita: React.FC<OrbitaProps> = (props) => {
@@ -230,15 +258,20 @@ export const Orbita: React.FC<OrbitaProps> = (props) => {
   const tr = props.direcao?.transicao ?? "corte", passa = React.useMemo(() => { const o = new Set<number>(); let u = -9; if (tr !== "corte") PL.forEach((p, k) => { if (k && p.fundo !== PL[k - 1].fundo && p.d > 0.7 && !p.numero && p.t - u > 2.5) { o.add(k); u = p.t; } }); return o; }, [PL, tr]);
   const ut = passa.has(i) ? suaviza((s - PL[i].t + 0.034) / 0.24) : 1;
   const sons: [number, string, number][] = PL.flatMap((p, k) => [...(k ? [[p.t - 0.1, "corte", 0.28] as [number, string, number]] : []), ...(p.numero ? [[p.t + 0.12, "numero", 0.85] as [number, string, number]] : []), ...p.sons.map((x): [number, string, number] => [p.t + x.q * p.d, x.nome, x.nome === "assobio" ? 0.4 : 0.65])]);
-  return (<AbsoluteFill style={{ background: "#1B1236" }}>
+  const destaque = (PALETAS[props.direcao?.paleta ?? "roxa"] ?? PALETAS.roxa).destaque, L = !!props.largo;
+  const jan = (p: PlanoO): React.CSSProperties | undefined => { if (!L) return undefined; const [k, topo] = janela(p, elenco); return { position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transformOrigin: "0 0", transform: `translate(${960 + (p.numero ? 380 : 0) - 540 * k}px, ${-topo * k}px) scale(${k})` }; };
+  return (<LargoCtx.Provider value={L}><AbsoluteFill style={{ background: "#1B1236" }}>
     <Audio src={staticFile(props.audio)} />
     {props.musica && <Audio src={staticFile(props.musica.arquivo)} volume={(q) => (props.silencio?.some(([a, b]) => q / fps >= a && q / fps < b) ? 0 : 1) * (props.musica?.volume ?? 0.1) * interpolate(q / fps, [0, 0.3, props.duracao - 1, props.duracao], [0.4, 1, 1, 0.4], C)} />}
     {props.ambiente && <Audio src={staticFile(`sfx/${props.ambiente}.mp3`)} loop volume={0.3} />}
     {sons.filter(([t]) => t >= 0 && t < props.duracao - 0.2).map(([t, n, v], k) => <Sequence key={k} from={Math.round(t * fps)} durationInFrames={36}><Audio src={staticFile(`sfx/${n}.mp3`)} volume={v} /></Sequence>)}
-    {ut < 1 && <div key={i - 1} style={{ position: "absolute", inset: 0, transform: tr === "empurra" ? `translateX(${-ut * 100}%)` : undefined }}><PlanoOrbita p={PL[i - 1]} t={PL[i - 1].d} s={s} ab={0} elenco={elenco} desenhos={desenhos} dir={props.direcao ?? undefined} /></div>}
-    <div key={i} style={{ position: "absolute", inset: 0, ...(ut < 1 ? entra(tr, ut) : {}) }}><PlanoOrbita p={PL[i]} t={s - PL[i].t} s={s} ab={ab} elenco={elenco} desenhos={desenhos} dir={props.direcao ?? undefined} /></div>
-    <div style={{ position: "absolute", inset: 0, opacity: 0.4 }}><Vinheta /></div>
-    <LegendaV6 s={s} W={W} destaque={(PALETAS[props.direcao?.paleta ?? "roxa"] ?? PALETAS.roxa).destaque} />
+    {ut < 1 && <div key={i - 1} style={{ position: "absolute", inset: 0, transform: tr === "empurra" ? `translateX(${-ut * 100}%)` : undefined }}><div style={jan(PL[i - 1])}><PlanoOrbita p={PL[i - 1]} t={PL[i - 1].d} s={s} ab={0} elenco={elenco} desenhos={desenhos} dir={props.direcao ?? undefined} /></div></div>}
+    <div key={i} style={{ position: "absolute", inset: 0, ...(ut < 1 ? entra(tr, ut) : {}) }}><div style={jan(PL[i])}><PlanoOrbita p={PL[i]} t={s - PL[i].t} s={s} ab={ab} elenco={elenco} desenhos={desenhos} dir={props.direcao ?? undefined} /></div></div>
+    {L ? <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 62% 90% at 50% 48%, rgba(14,8,30,0) 60%, rgba(14,8,30,.5) 100%)" }} /> : <div style={{ position: "absolute", inset: 0, opacity: 0.4 }}><Vinheta /></div>}
+    {props.capa ? <Capa texto={props.capa.texto} cor={(PALETAS[props.direcao?.paleta ?? "roxa"] ?? PALETAS.roxa).numero} /> : L ? <LegendaLarga s={s} L={props.legendas} cor={(PALETAS[props.direcao?.paleta ?? "roxa"] ?? PALETAS.roxa).numero} /> : <LegendaV6 s={s} W={W} destaque={destaque} />}
+    {L && PL[i].numero && s - PL[i].t > 0.1 && <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, overflow: "visible" }}><g transform="translate(41 -24) scale(0.85)">
+      <Numero {...PL[i].numero!} t={s - PL[i].t - 0.1} estilo={props.direcao?.numero ?? "carimbo"} cor={(PALETAS[props.direcao?.paleta ?? "roxa"] ?? PALETAS.roxa).numero} w={Math.min(390, 1380 / PL[i].numero!.texto.length)} /></g></svg>}
+    {L && props.capitulo && <Cartela c={props.capitulo} s={s} cor={(PALETAS[props.direcao?.paleta ?? "roxa"] ?? PALETAS.roxa).numero} />}
     {props.gancho && i === 0 && <Gancho texto={props.gancho} t={s} fim={PL[1]?.t ?? 2} cor={(PALETAS[props.direcao?.paleta ?? "roxa"] ?? PALETAS.roxa).destaque} />}
-  </AbsoluteFill>);
+  </AbsoluteFill></LargoCtx.Provider>);
 };
