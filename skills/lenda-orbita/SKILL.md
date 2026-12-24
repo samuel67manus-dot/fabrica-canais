@@ -49,6 +49,8 @@ Só vale quando o pedido traz a linha FORMATO 'VOCÊ NASCEU COMO X'. O resto des
   `admirado`, `maroto`, `esforco`, `desconfia`, `dorme`), nunca `fala`, `fala_malandro` nem `fala_bravo`.
 - **O plano 1 é o nascimento:** o herói surge já com o corpo estranho à mostra (sai do ovo, do rio, da pedra, do pêssego) e
   descobre a si mesmo. Abra com o que a direção do dia pedir, mas nesta situação. O último plano volta a ela.
+  É o quadro que o feed mostra: só o herói, inteiro e no centro (x 380 a 700), com o objeto do fato estranho grande na
+  mão. Perseguição, segunda figura e plano geral ficam do plano 2 em diante.
 - **36 a 54 planos**, 1 a 5 palavras cada. 9 a 14 cenários. Uma cena (mesmo lugar e hora) dura de 3 a 6 planos, depois muda.
 - **A vida tem fases, e cada fase tem a sua cara:** lugar, luz e companhia mudam quando a história muda de fase (nascer,
   o lugar e o poder, o primeiro humano, a virada, a fraqueza, o fim). Quem olha só os quadros percebe 5 ou 6 capítulos.

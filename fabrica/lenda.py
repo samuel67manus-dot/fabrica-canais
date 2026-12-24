@@ -157,14 +157,15 @@ You are hungry, so you rise. | A fishing boat floats above you, small as a nutsh
 It is your back."
 Regras:
 1) Batida 1 = premissa e gancho na mesma frase: começa com "Você nasceu como X" (PT) e "You were born as X" (EN) e já
-   traz o fato mais estranho do corpo ou do poder dele. Nada antes disso.
+   traz o fato mais estranho do corpo ou do poder dele. Nada antes disso. No máximo 11 palavras: a fórmula e o fato
+   em até 6 palavras. A batida 2 ou a 3 diz o porquê desse fato (ou o que ele causa); a última batida volta a ele.
 2) Sempre 2ª pessoa e presente: "você acorda", "seus pés", "you wake up", "your feet". Nunca "eu"; nunca "ele" ou "ela"
    para o personagem. Crença é dita pelos outros: "os pescadores contam que você...", "sailors say you...".
 3) Uma frase por batida, 4 a 14 palavras, fácil de falar. De {bmin} a {bmax} batidas. Total PT entre {pmin} e {pmax}
    palavras; EN entre {emin} e {emax}. O EN vai para o canal líder: escreva natural, não traduza ao pé da letra.
 4) A história é uma vida, nesta ordem: (a) nascer e descobrir o corpo estranho; (b) o lugar onde você vive e a sua regra
    ou poder; (c) o primeiro humano que cruza o seu caminho e o que você faz com ele; (d) a virada: o que quase ninguém
-   sabe sobre você; (e) a sua fraqueza, o seu preço ou o que você nunca pode fazer; (f) o fim, que emenda na batida 1.
+   sabe sobre você, antes de 60% das batidas; (e) a sua fraqueza, o seu preço ou o que você nunca pode fazer; (f) o fim, que emenda na batida 1.
 5) Para segurar 60 s: a cada 3 ou 4 batidas, uma batida abre uma pergunta que só a seguinte responde ("Mas tem uma coisa
    que você não pode fazer."). Cada batida traz um fato, uma ação ou uma virada que se desenha (objeto, ação, lugar).
    Nada abstrato: "você sente o peso do destino" não se desenha. Humor seco é bem-vindo.
@@ -199,14 +200,15 @@ def _n(t: str) -> int:
 
 
 def _enviados(slug: str, dia) -> int:
-    """Vídeos do formato 'nasceu' já enviados ao YouTube em dias anteriores. A prova sem publicar não gasta número."""
+    """Vídeos do formato 'nasceu' de dias anteriores, na fila ou já enviados. Refeito, piloto e bloqueado não gastam número."""
     return sum(1 for d, r in estado.ler().get(slug, {}).items()
-               if d < dia.isoformat() and r.get("formato") == "nasceu" and (r.get("youtube") or {}).get("ok"))
+               if d < dia.isoformat() and r.get("formato") == "nasceu"
+               and (r.get("status") in ("pronto", "aprovado", "aguardando_aprovacao") or (r.get("youtube") or {}).get("ok")))
 
 
 def formato_do_dia(canal: dict, dia) -> tuple[str, int]:
     """('nasceu', parte da série) ou ('primeira', 0). Quem decide é o yaml do canal que escreve o roteiro (o par segue):
-    `formato: nasceu` fica de vez; `formato_teste: {nome: nasceu, videos: 6}` vale até esse canal enviar 6 e volta sozinho."""
+    `formato: nasceu` fica de vez; `formato_teste: {nome: nasceu, videos: 6}` vale até esse canal ter 6 feitos e volta sozinho."""
     dono = carregar_canal(canal["par"]) if canal.get("par") else canal
     teste = dono.get("formato_teste") or {}
     novo = dono.get("formato") == "nasceu" or (
@@ -229,6 +231,8 @@ def validar(rot: RoteiroLenda, fontes_minimas: int = 2) -> list[str]:
         if not _sem_acento(rot.batidas[0].fala_pt).startswith("voce nasceu como") or \
                 not rot.batidas[0].fala_en.lower().startswith("you were born as"):
             erros.append("a batida 1 começa com 'Você nasceu como X' (PT) e 'You were born as X' (EN)")
+        if max(_n(rot.batidas[0].fala_pt), _n(rot.batidas[0].fala_en)) > 11:
+            erros.append("a batida 1 passa de 11 palavras: a fórmula e o fato estranho em até 6 palavras")
     lo, hi = regras["batidas"]
     if not lo <= len(rot.batidas) <= hi:
         erros.append(f"{len(rot.batidas)} batidas; este formato pede de {lo} a {hi}")
@@ -552,6 +556,8 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         "estranho vale como o item 7c. A duração de 60 a 75 s é o que o teste mede: não peça para encurtar nem cobre a "
         "faixa curta dos dados do canal; cobre se cada trecho de 10 s traz fato, ação ou virada nova. O título segue a "
         "regra fixa da série ('... | Parte N'): não peça para mudar. O personagem na tela não fala, quem fala é o narrador. "
+        "A fórmula de abertura é fixa e leva cerca de 1,7 s: cobre o fato estranho fechado até 4 s, não 2,5 s. A legenda "
+        "entra palavra por palavra, então o nome da criatura aparece quando é dito (perto de 1 s), não no quadro 0. "
         if fmt == "nasceu" else
         "Formato deste canal: o personagem da lenda conta a própria história em 1ª pessoa. O gancho em 1ª pessoa "
         "sobre o fato mais estranho dele vale como o item 7c (mostra algo que o espectador sente: estranheza). ") + (

@@ -26,6 +26,9 @@ def test_nasceu_valida_segunda_pessoa_tamanho_e_titulo_fixo():
     d["batidas"] = d["batidas"][:9]
     d["nasceu_en"] = ""
     erros = " | ".join(lenda.validar(lenda.RoteiroLenda.model_validate(d)))
+    longa = _nasceu_ok()
+    longa["batidas"][0]["fala_en"] += " and nobody can ever follow your tracks"
+    assert any("passa de 11 palavras" in e for e in lenda.validar(lenda.RoteiroLenda.model_validate(longa)))
     for trecho in ("Você nasceu como X", "9 batidas; este formato pede de 16 a 26", "o alvo é 160 a 188", "nasceu_pt"):
         assert trecho in erros, trecho
     antigo = lenda.RoteiroLenda.model_validate(_nasceu_ok() | dict(formato="primeira"))   # o formato antigo continua curto
@@ -42,14 +45,15 @@ def test_nasceu_vale_6_videos_enviados_e_volta_sozinho(monkeypatch):
         m.setattr(lenda, "carregar_canal", lambda s: dono)
         assert lenda.formato_do_dia(dono, dia) == ("nasceu", 1)
         regs["lenda-viva"]["2027-06-01"] = {"formato": "nasceu", "status": "pronto"}   # prova sem publicar, em data futura
-        regs["lenda-viva"]["2027-01-09"] = {"formato": "nasceu", "status": "pronto"}   # feito e ainda não enviado
+        regs["lenda-viva"]["2027-01-09"] = {"formato": "nasceu", "status": "substituido"}   # refeito: não gasta número
         regs["lenda-viva"]["2027-01-08"] = {"youtube": {"ok": True}}                   # enviado, formato antigo
         assert lenda.formato_do_dia(dono, dia) == ("nasceu", 1)
         for k in range(1, 6):
-            regs["lenda-viva"][f"2027-01-0{k}"] = {"formato": "nasceu", "youtube": {"ok": True}}
+            # na fila (a prova aprovada, ainda sem publicar) ou já enviado: os dois contam
+            regs["lenda-viva"][f"2027-01-0{k}"] = {"formato": "nasceu"} | ({"status": "pronto"} if k > 3 else {"youtube": {"ok": True}})
         assert lenda.formato_do_dia(dono, dia) == ("nasceu", 6)
         assert lenda.formato_do_dia(par, dia) == ("nasceu", 1)      # o par segue o dono; o número da série é o do canal
-        regs["lenda-viva"]["2027-01-09"]["youtube"] = {"ok": True}  # 6º enviado: o teste acabou
+        regs["lenda-viva"]["2027-01-09"]["status"] = "pronto"       # 6º feito: o teste acabou
         assert lenda.formato_do_dia(dono, dia) == ("primeira", 0) and lenda.formato_do_dia(par, dia) == ("primeira", 0)
         dono["formato"] = "nasceu"                                  # a chave simples do yaml: fica no formato novo
         assert lenda.formato_do_dia(dono, dia) == ("nasceu", 7)
@@ -126,6 +130,10 @@ def test_nasceu_prancheta_pede_o_dobro_de_planos():
     _, rot, d = _prancheta_ok()
     pr = orbita.Prancheta.model_validate(d)
     assert orbita.validar(pr, rot.model_copy(update={"formato": "nasceu"})) == ["24 planos; o alvo é 36 a 54"]
+    torto = json.loads(json.dumps(d))
+    next(a for a in torto["planos"][0]["atores"] if a["fig"] == "heroi")["x"] = 300   # herói cortado na borda no quadro do feed
+    assert any("plano 1: o herói fica inteiro e no centro" in e
+               for e in orbita.validar(orbita.Prancheta.model_validate(torto), rot.model_copy(update={"formato": "nasceu"})))
     longa = orbita.Prancheta.model_validate(dict(d, planos=(d["planos"] * 2)[:45]))   # 45 planos cabem no esquema
     dr = orbita.direcao(date(2026, 12, 26))
     assert any("pose 'cintura' em 45 planos; o máximo é 5" in e for e in orbita.variedade(longa, dr))   # teto sobe com o tamanho
