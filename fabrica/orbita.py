@@ -27,6 +27,7 @@ FRENTE = {"biblioteca": " [mesa na frente à direita: o ator sai atrás dela, da
           "floresta_russa": " [troncos em x 150 e x 920: prof 0.6 ali fica meio escondido atrás deles]"}
 PASTA_FUNDOS = RAIZ / "render" / "public" / "fundos" / "orbita"
 PLANOS = (18, 30)
+PLANOS_NASCEU = (36, 54)  # formato "Você nasceu como X", 60 a 75 s: o mesmo ritmo de 1,3 a 1,7 s por plano
 PALAVRAS_PLANO = 6  # a 2,3 palavras por segundo dá até 2,6 s; a mediana da referência é 1,3 a 1,5 s
 
 Corpo = Literal["parado", "cintura", "vitoria", "aponta_dir", "aponta_esq", "aponta_cima", "mao_peito", "bracos_cruzados",
@@ -162,7 +163,7 @@ class Prancheta(BaseModel):
     elenco: list[Figura] = Field(min_length=1, max_length=5)
     desenhos: list[Desenho] = Field(default=[], max_length=8)
     ambiente: Literal["grilo", "amb_mata", "nenhum"] = "grilo"
-    planos: list[Plano] = Field(min_length=12, max_length=34)
+    planos: list[Plano] = Field(min_length=12, max_length=58)
 
 
 # ---------- direção do dia ----------
@@ -255,7 +256,8 @@ def variedade(pr: Prancheta, dr: dict) -> list[str]:
     """O que impede um short de sair com a cara do anterior: teto de repetição dentro do vídeo e a direção do dia."""
     erros, P = [], pr.planos
     poses = _conta(c for p in P for c in {c.corpo for a in p.atores if a.fig == "heroi" for c in a.chaves})
-    erros += [f"o herói usa a pose '{n}' em {q} planos; o máximo é {MAX_POSE}, troque por outra da lista" for n, q in poses if q > MAX_POSE]
+    teto = max(MAX_POSE, len(P) // 9)  # vídeo de 60 a 75 s tem o dobro de planos: o teto sobe junto
+    erros += [f"o herói usa a pose '{n}' em {q} planos; o máximo é {teto}, troque por outra da lista" for n, q in poses if q > teto]
     usadas = {n for n, _ in poses} & set(dr["poses"])
     if len(usadas) < 4:
         erros.append(f"use pelo menos 4 das poses do dia no herói ({', '.join(dr['poses'])}); usou {sorted(usadas)}")
@@ -290,7 +292,7 @@ def validar(pr: Prancheta, rot, dr: dict | None = None) -> list[str]:
         nums = [p for p in P if p.batida == i and p.numero]
         if b.numero and len(nums) != 1:
             erros.append(f"batida {i}: a fala tem número; um plano dela (só um) precisa de 'numero'")
-    lo, hi = PLANOS
+    lo, hi = PLANOS_NASCEU if getattr(rot, "formato", "") == "nasceu" else PLANOS
     if not lo <= len(P) <= hi:
         erros.append(f"{len(P)} planos; o alvo é {lo} a {hi}")
     for n, p in enumerate(P, 1):
@@ -349,6 +351,10 @@ def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None, dr: dict
     pedido = (f"Lenda: {rot.lenda}. Origem: {rot.origem_pt}.\nPersonagem no roteiro: {rot.personagem.model_dump_json()}\n"
               f"Segunda figura no roteiro: {rot.outro}\n\nFala, uma frase por batida:\n{falas}\n\n"
               f"Cenários que existem (use só estes nomes):\n{_catalogo()}\n\nObjetos prontos: {', '.join(OBJETOS)}.\n")
+    if getattr(rot, "formato", "") == "nasceu":
+        lo, hi = PLANOS_NASCEU
+        pedido += (f"\nFORMATO 'VOCÊ NASCEU COMO X' (leia a seção com este nome no guia): narrador em 2ª pessoa, vídeo de 60 a 75 s, "
+                   f"{lo} a {hi} planos. O herói é o espectador: ele age e reage, não usa rosto `fala*`.\n")
     if dr:
         pedido += "\n" + _texto_direcao(dr)
     if anterior:
