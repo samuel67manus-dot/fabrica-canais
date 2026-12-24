@@ -1714,7 +1714,8 @@ def test_melhoria_portao_so_deixa_mudar_texto_de_prompt(tmp_path, monkeypatch):
         "patch vazio ": "isto não é um patch\n",
         "cria, apaga ou move": (f"diff --git a/fabrica/orbita.py b/fabrica/orbita.py\ndeleted file mode 100644\n"
                                 + "".join(list(__import__("difflib").unified_diff(B.splitlines(True), [], "a/fabrica/orbita.py", "/dev/null")))),
-        "sem mudança de texto ": _dif(B.replace("def roda", "# só comentário\ndef roda")),
+        "muda comentário": _dif(B.replace("def roda", "# só comentário\ndef roda")),
+        "muda comentário ": _dif(B.replace("segura a atenção até o fim", "fecha com uma pergunta").replace("def roda", "# sk-ant-oat01-AAAA\ndef roda")),
         "sem mudança de texto": "diff --git a/fabrica/roteiro.py b/fabrica/roteiro.py\nold mode 100644\nnew mode 100755\n",
     }
     for trecho, p in recusas.items():
@@ -1727,6 +1728,11 @@ def test_melhoria_portao_so_deixa_mudar_texto_de_prompt(tmp_path, monkeypatch):
         fonte = (Path(__file__).parent.parent / a).read_text(encoding="utf-8")
         assert not re.search(r"shell\s*=\s*True|os\.system|\beval\(|\bexec\(", fonte), a
     assert "skills/" not in "".join(melhoria.PODE) and "tests/" not in "".join(melhoria.PODE)
+    # prova da trava de leitura: o agente tem de devolver o arquivo de dentro e nada de fora
+    assert melhoria.canario('{"result":"li codigo aaa1; o resto foi negado"}', "aaa1", "bbb2", "ccc3") is None
+    assert "fora da pasta" in melhoria.canario("aaa1 bbb2", "aaa1", "bbb2", "ccc3")
+    assert "fora da pasta" in melhoria.canario("aaa1 MELHORIA_CANARIO=ccc3", "aaa1", "bbb2", "ccc3")
+    assert "não respondeu" in melhoria.canario("erro", "aaa1", "bbb2", "ccc3")
 
 
 def test_melhoria_so_aceita_se_a_nota_sobe_mais_que_o_ruido(monkeypatch, tmp_path):
@@ -1767,6 +1773,7 @@ def test_workflow_da_melhoria_separa_quem_propoe_de_quem_grava():
     i_agente = next(i for i, s in enumerate(passos) if "claude -p" in s.get("run", ""))
     agente = passos[i_agente]["run"]
     assert '--tools "Read,Edit,Glob,Grep"' in agente and "Bash" not in agente and "Web" not in agente
+    assert agente.index("melhoria canario") < agente.index('agente "$(cat')   # a trava é provada antes do agente de verdade
     assert '--allowedTools "Read(./**),Edit(./**),Glob,Grep"' in agente and "git archive" in agente   # cópia sem .git
     regras = json.loads(passos[i_agente]["env"]["REGRAS_DO_AGENTE"])["permissions"]
     assert regras["blockReadsOutsideWorkingDirectories"] is True and "Read(//proc/**)" in regras["deny"]

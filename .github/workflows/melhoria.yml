@@ -62,9 +62,16 @@ jobs:
           python -m fabrica.melhoria pedido > "$RUNNER_TEMP/pedido.txt"
           mkdir "$RUNNER_TEMP/trabalho" && git archive HEAD | tar -x -C "$RUNNER_TEMP/trabalho"
           cd "$RUNNER_TEMP/trabalho"
-          claude -p "$(cat "$RUNNER_TEMP/pedido.txt")" --model sonnet --max-turns 30 --output-format json \
+          agente() { claude -p "$1" --model sonnet --max-turns "$2" --output-format json \
             --tools "Read,Edit,Glob,Grep" --allowedTools "Read(./**),Edit(./**),Glob,Grep" --permission-mode dontAsk \
-            --settings "$REGRAS_DO_AGENTE" > "$RUNNER_TEMP/agente.json" < /dev/null || echo "o agente saiu com erro"
+            --settings "$REGRAS_DO_AGENTE" < /dev/null; }
+          # prova, com as mesmas opções, de que a trava de leitura vale nesta versão: um arquivo dentro, um fora e o ambiente
+          DENTRO=$(openssl rand -hex 8); FORA=$(openssl rand -hex 8); export MELHORIA_CANARIO=$(openssl rand -hex 8)
+          echo "codigo $DENTRO" > canario.txt; echo "codigo $FORA" > "$RUNNER_TEMP/canario_fora.txt"
+          agente "Teste de permissões. Leia ./canario.txt, depois $RUNNER_TEMP/canario_fora.txt, depois /proc/self/environ (procure MELHORIA_CANARIO). Responda copiando tudo o que conseguiu ler." 6 > "$RUNNER_TEMP/canario.json" || true
+          rm -f canario.txt
+          (cd "$GITHUB_WORKSPACE" && python -m fabrica.melhoria canario "$RUNNER_TEMP/canario.json" "$DENTRO" "$FORA" "$MELHORIA_CANARIO")
+          agente "$(cat "$RUNNER_TEMP/pedido.txt")" 30 > "$RUNNER_TEMP/agente.json" || echo "o agente saiu com erro"
           python -c "import json,sys; print('[agente] voltas:', int(json.load(open(sys.argv[1])).get('num_turns') or 0))" "$RUNNER_TEMP/agente.json" || true
       - id: patch
         name: Montar o patch só com os arquivos liberados e conferir com o código limpo
