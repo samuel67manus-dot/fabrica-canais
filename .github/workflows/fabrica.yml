@@ -3,18 +3,19 @@ name: fabrica
 # Horários em UTC (São Paulo = UTC-3). 22/12: o agendador do GitHub atrasou 4 a 8 h e pulou rodadas marcadas na
 # hora cheia (pico de carga); os minutos agora são quebrados e há reserva de disparo fora do GitHub (ver README).
 #  12:23 UTC = 09:23 SP  -> analisa a central, produz os vídeos de AMANHÃ e agenda no YouTube (publishAt)
-#  21:41 UTC = 18:41 SP  -> manda o vídeo de HOJE para o TikTok (a API não agenda)
 #  18:07 UTC = 15:07 SP e 22:37 UTC = 19:37 SP -> conferência: cada canal tem post hoje e agendamento amanhã?
 #                         se faltar, refaz e agenda sozinha e grava o motivo (21/12: o Corte ficou sem post)
-#  15:13 UTC = 12:13 SP  -> canais novos (grupo: novos no yaml): produz os vídeos de AMANHÃ numa rodada própria,
-#                         para a das 09:23 não passar de 6 h; com publicar: false no yaml só produz, não envia
+# 24/12: dois horários saíram do agendador. As expressões que citam esses horários e os jobs ficam, para religar
+# basta devolver a linha do cron.
+#  15:13 UTC (canais novos, grupo: novos no yaml): com publicar: false eles produziam todo dia sem publicar e
+#                         gastavam metade das chamadas do Claude. Agora só por disparo manual com canal=novos.
+#  21:41 UTC (TikTok): o job nunca enviou vídeo, só falhava com 401 scope_not_authorized (o app do TikTok ainda
+#                         não tem a permissão de envio). Volta quando a permissão sair.
 on:
   schedule:
     - cron: "23 12 * * *"
-    - cron: "41 21 * * *"
     - cron: "7 18 * * *"
     - cron: "37 22 * * *"
-    - cron: "13 15 * * *"
   workflow_dispatch:
     inputs:
       comando:
@@ -36,6 +37,7 @@ on:
 permissions:
   contents: write   # grava estado/ e pautas/ de volta no repositório
   actions: read     # baixa o vídeo do dia anterior para o TikTok
+  issues: write     # 24/12: abre ou comenta a issue de alerta da rodada
 
 env:
   TZ: America/Sao_Paulo
@@ -96,6 +98,7 @@ jobs:
         run: |
           ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$PREFIXO-$DIA&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id // empty' || true)
           if [ -n "$ID" ]; then gh run download "$ID" -n "$PREFIXO-$DIA" --dir saida || echo "não baixei o artefato"; else echo "sem artefato anterior para $DIA"; fi
+          rm -f saida/alertas.txt   # 24/12: alerta que veio no artefato é de outra rodada e já foi avisado
       - name: Rodar a fábrica
         # entradas passam por variáveis de ambiente, nunca coladas no script (evita injeção de comando)
         env:
@@ -139,6 +142,18 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Avisar por issue (falha ou alerta da rodada)
+        # 24/12: rodada quebrada ou dia pulado ficava só no log. Vira issue; se já há uma aberta, vira comentário.
+        if: failure() || hashFiles('saida/alertas.txt') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          { echo "Execução: $LINK"; if [ -s saida/alertas.txt ]; then echo; cat saida/alertas.txt; fi; } > /tmp/aviso.md
+          N=$(gh issue list -R "$REPO" --state open --limit 100 --json number,title --jq '[.[] | select(.title | startswith("Fábrica: atenção"))][0].number // empty')
+          if [ -n "$N" ]; then gh issue comment "$N" -R "$REPO" --body-file /tmp/aviso.md
+          else gh issue create -R "$REPO" --title "Fábrica: atenção em $(date +%F)" --body-file /tmp/aviso.md; fi
 
   tiktok:
     if: vars.FABRICA_LIGADA == 'sim' && github.event.schedule == '41 21 * * *'

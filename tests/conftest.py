@@ -5,3 +5,9 @@ import pytest
 def _sem_rede_para_emoji_animado(monkeypatch):
     # o render baixa o emoji animado do Noto; nos testes, nada de rede
     monkeypatch.setenv("FABRICA_SEM_LOTTIE", "1")
+
+
+@pytest.fixture(autouse=True)
+def _alertas_fora_da_saida(monkeypatch, tmp_path):
+    # 24/12: os testes rodam antes da fábrica no mesmo checkout; um alerta de teste em saida/ abriria issue de verdade
+    monkeypatch.setattr("fabrica.config.SAIDA", tmp_path)

@@ -14,7 +14,7 @@ import json
 import os
 import re
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from statistics import median
 
 from .config import ESTADO, SP
@@ -22,6 +22,7 @@ from .config import ESTADO, SP
 TENDENCIAS_DIAS = 7
 VALIDADE_H = 20        # análise mais velha que isso é refeita antes de produzir
 MIN_COMPARAR = 2       # vídeos de cada lado para comparar grupos
+MADURO_H = 40          # mesma idade da medição (fabrica/medir.py): antes disso as views ainda estão subindo
 
 
 def _ok(x):
@@ -40,12 +41,34 @@ def _media(xs):
     return round(sum(xs) / len(xs), 1) if xs else None
 
 
-def _plataforma(p: dict) -> dict:
-    vids = [v for v in p.get("videos", []) if _ok(v.get("views"))]
+def _publicos(p: dict, slug: str) -> tuple[list[dict], list[dict]]:
+    """24/12: a mediana do brief saía abaixo da pública. A central já lista o Short agendado (0 views, com a hora
+    do envio em `publicado`) e ele entrava na conta junto com os recém-publicados. Devolve os vídeos que já estavam
+    no ar na hora da coleta e, deles, os que tinham MADURO_H horas ou mais de vida."""
+    from . import estado
+    from .medir import _hora, _hora_da_coleta
+
+    coleta = _hora_da_coleta(p) or datetime.now(timezone.utc)
+    envios = [r.get(p.get("plataforma")) or {} for r in estado.ler().get(slug, {}).values()]
+    agendado = {e.get("id"): e.get("agendado_para") for e in envios if isinstance(e, dict)}
+    publicos, maduros = [], []
+    for v in p.get("videos", []):
+        ag = agendado.get(v.get("id"))
+        if not _ok(v.get("views")) or (ag and _hora(ag) > coleta):
+            continue
+        publicos.append(v)
+        if v.get("publicado") and (coleta - _hora(v["publicado"])).total_seconds() >= MADURO_H * 3600:
+            maduros.append(v)
+    return publicos, maduros
+
+
+def _plataforma(p: dict, slug: str = "") -> dict:
+    vids, maduros = _publicos(p, slug)
     out = {"plataforma": p.get("plataforma"), "seguidores": p.get("seguidores"), "n": len(vids),
-           # a central manda os vídeos do mais novo para o mais velho
+           # a central manda os vídeos do mais novo para o mais velho; o agendado fica aqui para o título não repetir
            "recentes": [titulo_limpo(v.get("titulo")) for v in sorted(
-               vids, key=lambda v: v.get("publicado") or "", reverse=True)[:5]]}
+               (v for v in p.get("videos", []) if _ok(v.get("views"))),
+               key=lambda v: v.get("publicado") or "", reverse=True)[:5]]}
     if not vids:
         out["sem_dados"] = True
         return out
@@ -57,7 +80,7 @@ def _plataforma(p: dict) -> dict:
     metade = max(1, len(por_views) // 2)
     cima, baixo = por_views[:metade], (por_views[-metade:] if len(por_views) > 1 else [])
     out.update({
-        "mediana_views": median(v["views"] for v in vids),
+        "mediana_views": median(v["views"] for v in (maduros if len(maduros) >= MIN_COMPARAR else vids)),
         "top": [(titulo_limpo(v.get("titulo")), v["views"], v.get("pct_assistido")) for v in por_views[:3]],
         "fracos": [(titulo_limpo(v.get("titulo")), v["views"], v.get("pct_assistido")) for v in por_views[-2:]]
         if len(por_views) > 3 else [],
@@ -141,7 +164,7 @@ def atualizar_tendencias(canal: dict, forcar: bool = False) -> dict:
 
 def analisar_canal(resumo: dict, slug: str) -> dict:
     canal = next((c for c in resumo.get("canais", []) if c.get("canal") == slug), None)
-    plats = {p.get("plataforma"): _plataforma(p) for p in (canal or {}).get("perfis", [])}
+    plats = {p.get("plataforma"): _plataforma(p, slug) for p in (canal or {}).get("perfis", [])}
     com = {k: v for k, v in plats.items() if not v.get("sem_dados") and not v.get("zerado")}
     avisos = [a.get("texto") for p in (canal or {}).get("perfis", []) for a in p.get("avisos", [])]
     hist = _historico_fabrica(slug, com.get("youtube"))
