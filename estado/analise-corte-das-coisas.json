@@ -64,13 +64,13 @@
     }
   },
   "fabrica": {
-    "feitos": 6,
+    "feitos": 7,
     "problemas_recentes": [
-      "9a 0 s (q00): o objeto é uma calça jeans pequena no topo, não um zíper. Não se vê dente, cursor nem nada abrindo; só o texto diz do que é o vídeo. Repete o erro de objeto já apontado no último vídeo.",
-      "9b 0 s (q00): texto e fala dizem 'abria sozinho', mas o visual não mostra isso: a calça está inteira e fechada. A camada visual do gancho falha.",
-      "9e o vídeo inteiro: nenhum dos 12 quadros mostra um zíper, um dente ou um cursor. O mecanismo é contado só em cartões de texto, num canal que promete mostrar as coisas por dentro.",
       "9a 0 s (q00): o objeto do quadro 0 é uma caixa de papelão pequena no topo, não um rolo ou pedaço de fita. A fita é só uma tira bege na caixa. Quem vê mudo pensa em encomenda ou mudança.",
-      "9b 0-2,6 s (q00): texto e fala dizem coisas diferentes. A tela diz 'Fita adesiva gruda sem secar' e a voz diz 'Se você só encosta, a fita solta'. A surpresa mais forte, 'quase líquida', não está no quadro 0 e só aparece escrita perto dos 6 s."
+      "9b 0-2,6 s (q00): texto e fala dizem coisas diferentes. A tela diz 'Fita adesiva gruda sem secar' e a voz diz 'Se você só encosta, a fita solta'. A surpresa mais forte, 'quase líquida', não está no quadro 0 e só aparece escrita perto dos 6 s.",
+      "9e 0-2,6 s: a fala diz que a fita solta, mas o quadro 0 mostra uma caixa bem fechada, com a fita grudada. Nada se solta.",
+      "9a / 7a 0 s (q00): o objeto é uma vareta de faísca de festa (🎇) pequena no topo, não um isqueiro. Sem ler o texto, parece vídeo de fogos ou Ano-Novo. Repete o erro de objeto já apontado no vídeo do zíper.",
+      "9b 0 s (q00): texto e fala dizem a mesma coisa forte e 'METAL' está legível, mas a camada visual não mostra isqueiro nem metal queimando."
     ]
   },
   "tendencias": [
@@ -86,12 +86,12 @@
     "youtube: o que menos funcionou: \"O zíper abria sozinho até perder os ganchos\" (10); \"O palito de fósforo não tem fósforo\" (5).",
     "youtube: os mais vistos seguram 28.9% do vídeo; os menos vistos, 25.0%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 12 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto é uma calça jeans pequena no topo, não um zíper. Não se vê dente, cursor nem nada abrindo; só o texto diz do que é o vídeo. Repete o erro de objeto já apontado no último vídeo.; 9b 0 s (q00): texto e fala dizem 'abria sozinho', mas o visual não mostra isso: a calça está inteira e fechada. A camada visual do gancho falha.; 9e o vídeo inteiro: nenhum dos 12 quadros mostra um zíper, um dente ou um cursor. O mecanismo é contado só em cartões de texto, num canal que promete mostrar as coisas por dentro.",
+    "evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto do quadro 0 é uma caixa de papelão pequena no topo, não um rolo ou pedaço de fita. A fita é só uma tira bege na caixa. Quem vê mudo pensa em encomenda ou mudança.; 9b 0-2,6 s (q00): texto e fala dizem coisas diferentes. A tela diz 'Fita adesiva gruda sem secar' e a voz diz 'Se você só encosta, a fita solta'. A surpresa mais forte, 'quase líquida', não está no quadro 0 e só aparece escrita perto dos 6 s.; 9e 0-2,6 s: a fala diz que a fita solta, mas o quadro 0 mostra uma caixa bem fechada, com a fita grudada. Nada se solta.",
     "tendência (2026-12-19): Duração: mire em 20–35 s. Quase metade dos Shorts virais fica entre 20 e 40 s, e abaixo de 30 s o replay faz a retenção passar de 100%. Corte qualquer segundo final fraco, porque um único segundo mort",
     "tendência (2026-12-19): Gancho no primeiro segundo: abra mostrando o resultado (o objeto já aberto por dentro), não a preparação. Use texto na tela de 3 a 7 palavras e uma fala de 5 a 10 palavras com a promessa. Entregue a p",
     "tendência (2026-12-19): Formatos de gancho de curiosidade que funcionam: fato surpreendente ('Você sabia que...'), revelação ('Descobri hoje que...'), 'X vs. Y' para testar uma crença comum ('Qual dura mais: ...?') e uma per"
   ],
   "avisos": [],
-  "em": 1798135954,
+  "em": 1798138994,
   "data": "2026-12-24"
 }
