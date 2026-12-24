@@ -393,6 +393,57 @@
         "url": "https://youtube.com/shorts/uYAnD37URAo"
       }
     },
+    "2026-12-25": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 1.6,
+        "valores": {
+          "batida_s": 1.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "passos",
+        "revelacao",
+        "numero",
+        "revelacao",
+        "numero",
+        "passos",
+        "final"
+      ],
+      "duracao": 35.665,
+      "estrutura": "Corte por dentro: abre o objeto no 1º segundo e mostra a peça que ninguém vê",
+      "juiz_problemas": [
+        "9a / 7a 0 s (q00): o objeto é uma vareta de faísca de festa (🎇) pequena no topo, não um isqueiro. Sem ler o texto, parece vídeo de fogos ou Ano-Novo. Repete o erro de objeto já apontado no vídeo do zíper.",
+        "9b 0 s (q00): texto e fala dizem a mesma coisa forte e 'METAL' está legível, mas a camada visual não mostra isqueiro nem metal queimando.",
+        "9e o vídeo inteiro: nenhum dos 12 quadros mostra isqueiro, pedrinha, mola ou rodinha raspando. O mecanismo é contado só em cartões de texto, e a estrutura do dia pedia o objeto aberto no 1º segundo."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 5.3,
+      "palavra_chave": "isqueiro",
+      "pauta": "Como o isqueiro acende (pedra de ferrocério e gás butano)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Seu isqueiro queima metal antes de acender o gás",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-25T21:31:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "lrg8waPCqgA",
+        "ok": true,
+        "url": "https://youtube.com/shorts/lrg8waPCqgA"
+      }
+    },
     "2026-12-26": {
       "cenas_tipos": [
         "gancho",
@@ -496,6 +547,24 @@
         "ok": true,
         "url": "https://youtube.com/shorts/4PdkfLvRn7U"
       }
+    },
+    "2026-12-25": {
+      "duracao": 35.289291666666664,
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.0,
+      "pauta": "Caipora: a protetora que pede fumo para deixar o caçador passar",
+      "roteiro_por": "claude-code",
+      "status": "pronto",
+      "titulo": "Caipora: a guardiã da mata que cobra pedágio em fumo",
+      "voltas": 2,
+      "youtube": {
+        "agendado_para": "2026-12-25T22:10:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "mcmMaYQLuhY",
+        "ok": true,
+        "url": "https://youtube.com/shorts/mcmMaYQLuhY"
+      }
     }
   },
   "living-legend-tales": {
@@ -574,6 +643,24 @@
         "id": "szWET8YXEr0",
         "ok": true,
         "url": "https://youtube.com/shorts/szWET8YXEr0"
+      }
+    },
+    "2026-12-25": {
+      "duracao": 33.591791666666666,
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "Caipora: a protetora que pede fumo para deixar o caçador passar",
+      "roteiro_por": "par",
+      "status": "pronto",
+      "titulo": "Caipora: The Forest Guardian Who Takes Tobacco as a Toll",
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2026-12-25T23:52:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "v8HWxlTYi6w",
+        "ok": true,
+        "url": "https://youtube.com/shorts/v8HWxlTYi6w"
       }
     }
   },
@@ -2522,6 +2609,53 @@
         "id": "23BuvcgW-Go",
         "ok": true,
         "url": "https://youtube.com/shorts/23BuvcgW-Go"
+      }
+    },
+    "2026-12-25": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.1,
+        "valores": {
+          "batida_s": 2.1,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "revelacao",
+        "passos",
+        "lista",
+        "numero",
+        "lista",
+        "mascote",
+        "final"
+      ],
+      "duracao": 36.665,
+      "estrutura": "Pergunta absurda + escalada: cada cena deixa o fato mais estranho, a resposta só na virada",
+      "juiz_problemas": [],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": null,
+      "palavra_chave": "cat purr",
+      "pauta": "How cats purr (voice box muscles, in and out)",
+      "roteiro_por": "central",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "How a cat purrs both ways",
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2026-12-25T23:04:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "gSTajVJ09_w",
+        "ok": true,
+        "url": "https://youtube.com/shorts/gSTajVJ09_w"
       }
     }
   }
