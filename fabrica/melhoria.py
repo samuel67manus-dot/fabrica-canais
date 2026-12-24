@@ -1,6 +1,6 @@
 """Rotina de melhoria a cada 2 dias (decisão do dono, 19/12/2026; workflow melhoria.yml).
 
-Um agente (Claude Code, só Read/Edit/Glob/Grep, sem Bash e sem web) propõe uma mudança pequena. Este arquivo é o
+Um agente (Claude Code, só Read e Edit, sem busca, sem Bash e sem web) propõe uma mudança pequena. Este arquivo é o
 portão em código, e roda sempre a partir do main limpo, nunca da árvore que o agente editou:
   1. `conferir`: o patch só muda TEXTO DE PROMPT em PODE. O código fica igual nó por nó (comparação de árvore
      sintática): nenhuma linha executável, import, nome, número, comando ou opção muda. Não cria, apaga nem move arquivo.

@@ -1772,9 +1772,9 @@ def test_workflow_da_melhoria_separa_quem_propoe_de_quem_grava():
     passos = propor["steps"]
     i_agente = next(i for i, s in enumerate(passos) if "claude -p" in s.get("run", ""))
     agente = passos[i_agente]["run"]
-    assert '--tools "Read,Edit,Glob,Grep"' in agente and "Bash" not in agente and "Web" not in agente
+    assert '--tools "Read,Edit" ' in agente and "Glob" not in agente and "Grep" not in agente and "Bash" not in agente and "Web" not in agente
     assert agente.index("melhoria canario") < agente.index('agente "$(cat')   # a trava é provada antes do agente de verdade
-    assert '--allowedTools "Read(./**),Edit(./**),Glob,Grep"' in agente and "git archive" in agente   # cópia sem .git
+    assert '--allowedTools "Read(./**),Edit(./**)"' in agente and "git archive" in agente   # cópia sem .git
     regras = json.loads(passos[i_agente]["env"]["REGRAS_DO_AGENTE"])["permissions"]
     assert regras["blockReadsOutsideWorkingDirectories"] is True and "Read(//proc/**)" in regras["deny"]
     assert "result" not in agente and "--stat" not in bruto                    # resposta e nomes do agente fora do log público

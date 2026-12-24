@@ -63,7 +63,7 @@ jobs:
           mkdir "$RUNNER_TEMP/trabalho" && git archive HEAD | tar -x -C "$RUNNER_TEMP/trabalho"
           cd "$RUNNER_TEMP/trabalho"
           agente() { claude -p "$1" --model sonnet --max-turns "$2" --output-format json \
-            --tools "Read,Edit,Glob,Grep" --allowedTools "Read(./**),Edit(./**),Glob,Grep" --permission-mode dontAsk \
+            --tools "Read,Edit" --allowedTools "Read(./**),Edit(./**)" --permission-mode dontAsk \
             --settings "$REGRAS_DO_AGENTE" < /dev/null; }
           # prova, com as mesmas opções, de que a trava de leitura vale nesta versão: um arquivo dentro, um fora e o ambiente
           DENTRO=$(openssl rand -hex 8); FORA=$(openssl rand -hex 8); export MELHORIA_CANARIO=$(openssl rand -hex 8)
