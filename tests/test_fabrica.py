@@ -1482,3 +1482,162 @@ def test_workflow_sem_as_rodadas_cortadas_e_com_alerta():
     passos = wf["jobs"]["produzir"]["steps"]
     assert passos[-2]["name"].startswith("Gravar estado") and "alertas.txt" in passos[-1]["if"] and "failure()" in passos[-1]["if"]
     assert "${{" not in passos[-1]["run"]                             # entradas só por variável de ambiente
+
+
+# ---------- 24/12 (noite): regra de corte e relatório semanal ----------
+def _canal_com_fotos(monkeypatch, tmp_path, videos, coleta="2026-12-02T12:05+00:00", registros=None):
+    """videos = [(publicado, views)]: uma foto de cada um na coleta. Devolve o módulo corte apontado para tmp_path."""
+    from fabrica import corte, medir
+    monkeypatch.setattr(medir, "ESTADO", tmp_path)
+    monkeypatch.setattr(corte, "ESTADO", tmp_path)
+    monkeypatch.setattr(estado, "ler", lambda: {"canal-x": registros or {}})
+    with (tmp_path / "fotos-canal-x.jsonl").open("w", encoding="utf-8") as f:
+        for i, (pub, views) in enumerate(videos):
+            f.write(json.dumps({"em": coleta, "id": f"v{i}", "titulo": f"t{i}", "publicado": pub, "views": views}) + "\n")
+    return corte
+
+
+def _um_por_dia(n, views, inicio=date(2026, 11, 1)):
+    from datetime import timedelta
+    return [((inicio + timedelta(days=i)).isoformat() + "T17:00:00Z", views) for i in range(n)]
+
+
+def test_regra_de_corte_alerta_sem_expor_views(monkeypatch, tmp_path):
+    # 30 Shorts com 40 h, 30 dias no ar, mediana 137: alerta que propõe a pausa. O 31º (19 h no ar) não conta.
+    corte = _canal_com_fotos(monkeypatch, tmp_path, _um_por_dia(31, 137))
+    assert corte.situacao("canal-x") == {"videos": 30, "dias": 30, "corta": True, "coleta": "2026-12-02"}
+    assert corte.conferir(["canal-x"], date(2026, 12, 2))["canal-x"]["corta"] is True
+    alertas = (config.SAIDA / "alertas.txt").read_text(encoding="utf-8")
+    assert alertas.count("regra de corte atingida") == 1 and "pausar o canal" in alertas and "canal-x.yaml" in alertas
+    gravado = (tmp_path / "corte.json").read_text(encoding="utf-8")
+    assert "137" not in alertas + gravado                     # repositório público: nenhuma view em alerta ou estado
+    assert json.loads(gravado) == {"canal-x": {"corta": True, "desde": "2026-12-02", "avisado": "2026-12-02", "cego_avisado": None}}
+    assert yaml_do_canal_intacto()                             # 1ª versão: não pausa sozinha
+    corte.conferir(["canal-x"], date(2026, 12, 5))            # mesma semana: não repete o aviso
+    assert (config.SAIDA / "alertas.txt").read_text(encoding="utf-8").count("regra de corte") == 1
+    corte.conferir(["canal-x"], date(2026, 12, 9))            # 7 dias depois, ainda na regra: avisa de novo
+    assert (config.SAIDA / "alertas.txt").read_text(encoding="utf-8").count("regra de corte") == 2
+    assert json.loads((tmp_path / "corte.json").read_text(encoding="utf-8"))["canal-x"]["desde"] == "2026-12-02"
+
+
+def yaml_do_canal_intacto():
+    import subprocess
+    r = subprocess.run(["git", "status", "--porcelain", "canais"], cwd=config.RAIZ, capture_output=True, text=True)
+    return r.returncode != 0 or r.stdout.strip() == ""        # sem git (ex.: zip): nada a conferir
+
+
+@pytest.mark.parametrize("videos,coleta,motivo", [
+    (_um_por_dia(29, 137), "2026-12-02T12:05+00:00", "29 Shorts maduros"),
+    (_um_por_dia(31, 500), "2026-12-02T12:05+00:00", "mediana no mínimo"),
+    (_um_por_dia(15, 137) + _um_por_dia(15, 137), "2026-11-17T12:05+00:00", "30 Shorts em 15 dias"),
+    (_um_por_dia(10, 5) + _um_por_dia(30, 900, date(2026, 11, 11)), "2026-12-12T12:05+00:00", "os 30 mais novos vão bem"),
+])
+def test_regra_de_corte_nao_dispara(monkeypatch, tmp_path, videos, coleta, motivo):
+    corte = _canal_com_fotos(monkeypatch, tmp_path, videos, coleta)
+    assert corte.conferir(["canal-x"], date(2026, 12, 12))["canal-x"]["corta"] is False, motivo
+    assert not (config.SAIDA / "alertas.txt").exists() and not (tmp_path / "corte.json").exists()
+
+
+def test_regra_de_corte_agendado_conta_da_hora_que_foi_ao_ar_e_canal_que_melhora_sai(monkeypatch, tmp_path):
+    videos = _um_por_dia(30, 137)
+    corte = _canal_com_fotos(monkeypatch, tmp_path, videos, registros={"2026-12-01": {"youtube": {
+        "id": "v29", "ok": True, "agendado_para": "2026-12-01T22:00:00Z"}}})   # enviado 30/11, no ar só 14 h antes da coleta
+    assert corte.situacao("canal-x")["videos"] == 29
+    corte = _canal_com_fotos(monkeypatch, tmp_path, _um_por_dia(31, 137))
+    corte.conferir(["canal-x"], date(2026, 12, 2))
+    with (tmp_path / "fotos-canal-x.jsonl").open("a", encoding="utf-8") as f:   # coleta mais nova: as views subiram
+        for i, (pub, _) in enumerate(_um_por_dia(31, 0)):
+            f.write(json.dumps({"em": "2026-12-03T12:05+00:00", "id": f"v{i}", "publicado": pub, "views": 800}) + "\n")
+    assert corte.conferir(["canal-x"], date(2026, 12, 3))["canal-x"]["corta"] is False
+    assert json.loads((tmp_path / "corte.json").read_text(encoding="utf-8"))["canal-x"]["corta"] is False
+
+
+def test_canal_que_publica_sem_medicao_gera_alerta(monkeypatch, tmp_path):
+    # 24/12: a central parou de coletar um canal em 22/12 e nunca coletou outro; a regra de corte ficava cega sem avisar
+    ok = {"youtube": {"id": "a", "ok": True}}
+    corte = _canal_com_fotos(monkeypatch, tmp_path, [("2026-12-18T17:00:00Z", 50)], coleta="2026-12-20T12:05+00:00",
+                             registros={"2026-12-18": ok, "2026-12-24": ok})
+    assert corte.conferir(["canal-x"], date(2026, 12, 22))["canal-x"]["cego"] is False     # coleta de 2 dias atrás: normal
+    assert not (config.SAIDA / "alertas.txt").exists()
+    assert corte.conferir(["canal-x"], date(2026, 12, 24))["canal-x"]["cego"] is True
+    corte.conferir(["canal-x"], date(2026, 12, 25))                                         # não repete no dia seguinte
+    alertas = (config.SAIDA / "alertas.txt").read_text(encoding="utf-8")
+    assert alertas.count("sem medição de views") == 1 and "50" not in alertas
+    (tmp_path / "fotos-canal-x.jsonl").unlink()                                             # canal nunca coletado
+    monkeypatch.setattr(estado, "ler", lambda: {"canal-x": {"2026-12-24": ok}, "novo": {"2026-12-20": ok}})
+    r = corte.conferir(["canal-x", "novo"], date(2026, 12, 25))
+    assert r["novo"]["cego"] is True and r["canal-x"]["cego"] is False                      # só publica há 1 dia: cedo demais
+    assert json.loads((tmp_path / "corte.json").read_text(encoding="utf-8"))["canal-x"]["cego_avisado"] is None
+
+
+def test_analisar_confere_a_regra_de_corte(monkeypatch):
+    from fabrica import __main__ as m, corte, medir
+    vistos = []
+    monkeypatch.setattr(m, "log", vistos.append)
+    monkeypatch.setattr(m, "_analisar_um", lambda s, d: None)
+    monkeypatch.setattr(medir, "medir", lambda: {})
+    monkeypatch.setattr(corte, "conferir", lambda slugs: {s: {"videos": 30, "dias": 31, "corta": s == slugs[0]} for s in slugs})
+    assert m.main(["analisar", "--arquivo", str(DADOS / "resumo.json")]) == 0
+    linhas = [v for v in vistos if v.startswith("[corte]")]
+    assert len(linhas) == len(config.canais_ativos()) and sum("regra de corte atingida" in l for l in linhas) == 1
+
+
+def test_relatorio_semanal_so_operacao(monkeypatch):
+    from fabrica import corte, relatorio
+    ok = lambda p: {"pauta": p, "nota_juiz": 7.7, "youtube": {"ok": True, "id": "x"}}
+    regs = {"tiny-big-facts": {"2026-12-14": ok("a"), "2026-12-15": ok("b"), "2026-12-16": {"status": "bloqueado_fato"},
+                               "2026-12-18": ok("c"), "2026-12-21": ok("fora da janela")},
+            "lenda-viva": {"2026-12-19": ok("d"), "2026-12-20": ok("e")},
+            "clean-gateway": {"2026-12-14": ok("f")}}
+    monkeypatch.setattr(estado, "ler", lambda: regs)
+    monkeypatch.setattr(corte, "marcados", lambda: {
+        "lenda-viva": {"corta": True, "desde": "2026-12-18", "avisado": "2026-12-18", "cego_avisado": None},
+        "tiny-big-facts": {"corta": False, "desde": None, "avisado": None, "cego_avisado": "2026-12-19"},
+        "clean-gateway": {"corta": True, "desde": "2026-12-01", "avisado": "2026-12-01", "cego_avisado": None}})
+    monkeypatch.setattr(relatorio, "fila", lambda c: (2, False) if c["slug"] == "tiny-big-facts" else (40, True))
+    execs = [{"workflowName": "fabrica", "conclusion": "failure", "createdAt": "2026-12-15T12:30:00Z", "url": "https://x/1"},
+             {"workflowName": "fabrica", "conclusion": "success", "createdAt": "2026-12-16T12:30:00Z", "url": "https://x/2"},
+             {"workflowName": "fabrica", "conclusion": "failure", "createdAt": "2026-12-21T02:00:00Z", "url": "https://x/3"},  # 20/12 23:00 em SP
+             {"workflowName": "fabrica", "conclusion": "failure", "createdAt": "2026-12-21T12:00:00Z", "url": "https://x/4"}]
+    r = relatorio.montar(date(2026, 12, 21), execs)            # segunda: cobre de 14/12 a 20/12
+    assert r.startswith("Semana de 14/12 a 20/12: 6 vídeos publicados, ")
+    assert "- Tiny Big Facts: 3\n" in r and "- Lenda Viva: 2\n" in r and "- Clean Gateway: 1 (canal pausado)" in r
+    assert "- Tiny Big Facts: 16/12, 17/12, 19/12, 20/12" in r            # dia sem vídeo enviado, a partir do 1º registro
+    assert "- Lenda Viva: " not in r.split("## Dias pulados")[1].split("##")[0]   # o canal começou em 19/12
+    assert "2 de 3 rodadas falharam." in r and "https://x/1" in r and "https://x/3" in r and "https://x/4" not in r
+    alerta = r.split("## Canais em alerta")[1].split("##")[0]
+    assert "Lenda Viva: regra de corte atingida desde 2026-12-18" in alerta and "Tiny Big Facts: publica sem medição" in alerta
+    assert "Clean Gateway" not in alerta                                  # canal já pausado sai da lista
+    assert "- Tiny Big Facts: 2 na fila. Ninguém repõe" in r and r.count(" na fila") == 1
+    assert "7.7" not in r and "2 canais em alerta, 1 filas perto do fim" in r
+    assert "Sem a lista de execuções" in relatorio.montar(date(2026, 12, 21))
+
+
+def test_relatorio_conta_a_fila_como_a_fabrica(monkeypatch, tmp_path):
+    from fabrica import relatorio, serie
+    monkeypatch.setattr(relatorio, "RAIZ", tmp_path)
+    monkeypatch.setattr(serie, "PASTA", tmp_path / "series")
+    (tmp_path / "series" / "s").mkdir(parents=True)
+    for n in (2, 3, 4, 5):
+        (tmp_path / "series" / "s" / f"ep{n:02d}.json").write_text("{}")
+    regs = {"s": {"2026-12-22": {"pauta": serie.pauta_de("s", 2), "youtube": {"ok": True}},
+                  "2026-12-23": {"pauta": serie.pauta_de("s", 3), "youtube": {"ok": False}}}}
+    monkeypatch.setattr(estado, "ler", lambda: regs)
+    assert sorted(serie.episodios("s")) == [2, 3, 4, 5]
+    assert relatorio.fila({"slug": "s", "metodo": "serie", "escrever_episodios": True}) == (3, True)   # 3, 4 e 5
+    (tmp_path / "pautas").mkdir()
+    (tmp_path / "pautas" / "base.txt").write_text("# comentário\n[Brasil] Saci\nIara\nBoto\n", encoding="utf-8")
+    from fabrica import pauta
+    monkeypatch.setattr(pauta, "RAIZ", tmp_path)
+    monkeypatch.setattr(estado, "pautas_usadas", lambda s: {"saci"})
+    assert relatorio.fila({"slug": "par", "pautas": "base"}) == (2, True)   # canal par lê o banco do outro
+
+
+def test_workflow_do_relatorio_semanal():
+    import yaml
+    wf = yaml.safe_load((Path(__file__).parent.parent / ".github/workflows/relatorio.yml").read_text(encoding="utf-8"))
+    assert [c["cron"] for c in wf[True]["schedule"]] == ["17 11 * * 1"] and "workflow_dispatch" in wf[True]
+    assert wf["permissions"] == {"contents": "read", "actions": "read", "issues": "write"}
+    texto = json.dumps(wf["jobs"])
+    assert "secrets." not in texto and "claude" not in texto.lower()        # relatório não gasta o limite do Claude
+    assert all("${{" not in p.get("run", "") for p in wf["jobs"]["semanal"]["steps"])
