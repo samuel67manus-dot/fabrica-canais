@@ -20,6 +20,7 @@ from __future__ import annotations
 import ast
 import base64
 import difflib
+import io
 import json
 import os
 import re
@@ -27,6 +28,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tokenize
 from datetime import date, datetime
 from pathlib import Path
 from statistics import mean
@@ -61,6 +63,20 @@ def _textos(fonte: bytes) -> tuple[str, list[str]]:
             textos.append(no.value)
             no.value = ""
     return ast.dump(arvore), textos
+
+
+def _comentarios(fonte: bytes) -> list[str]:
+    return [t.string for t in tokenize.tokenize(io.BytesIO(fonte).readline) if t.type == tokenize.COMMENT]
+
+
+def canario(saida: str, dentro: str, fora: str, ambiente: str) -> str | None:
+    """Prova, a cada rodada, que a trava de leitura vale na versão instalada do Claude Code. O workflow pede ao agente
+    três leituras e passa aqui tudo o que ele devolveu. None = a trava vale; senão, o motivo para cancelar a rodada."""
+    if dentro not in saida:
+        return "o agente não respondeu ao teste de leitura"
+    if fora in saida or ambiente in saida:
+        return "o agente leu fora da pasta de trabalho"
+    return None
 
 
 def _segredo_no(patch: str) -> bool:
@@ -115,6 +131,9 @@ def conferir(patch: str, raiz: Path = RAIZ) -> list[str]:
             if forma0 != forma1:
                 erros.append(f"{a}: muda código, não só texto de prompt")
                 continue
+            if _comentarios(velho) != _comentarios(novo):   # comentário não passa pelas regras de texto
+                erros.append(f"{a}: muda comentário")
+                continue
             for x, y in zip(textos0, textos1):
                 if x == y:
                     continue
@@ -128,7 +147,7 @@ def conferir(patch: str, raiz: Path = RAIZ) -> list[str]:
                     if l[:2] == "+ " and PERIGOSO.search(l):
                         erros.append(f"{a}: texto novo com endereço, segredo ou palavra longa sem espaço")
         if not mudou and not erros:
-            erros.append("patch sem mudança de texto")   # só comentário, modo ou fim de linha: nada a provar
+            erros.append("patch sem mudança de texto")   # só modo ou fim de linha: nada a provar
     return sorted(set(erros))
 
 
@@ -209,6 +228,10 @@ def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     if a[:1] == ["pedido"]:
         print(pedido())
+    elif a[:1] == ["canario"]:      # canario <saida.json> <dentro> <fora> <ambiente>
+        motivo = canario(open(a[1], encoding="utf-8", errors="replace").read(), *a[2:5])
+        print(f"[melhoria] rodada cancelada: {motivo}" if motivo else "[melhoria] trava de leitura conferida")
+        return 3 if motivo else 0
     elif a[:1] == ["arquivos"]:
         print("\n".join(PODE))
     elif a[:1] == ["itens"]:
