@@ -11,3 +11,10 @@ def _sem_rede_para_emoji_animado(monkeypatch):
 def _alertas_fora_da_saida(monkeypatch, tmp_path):
     # 24/12: os testes rodam antes da fábrica no mesmo checkout; um alerta de teste em saida/ abriria issue de verdade
     monkeypatch.setattr("fabrica.config.SAIDA", tmp_path)
+
+
+@pytest.fixture(autouse=True)
+def _sem_claude_code_de_verdade(monkeypatch):
+    # 24/12: no Actions o token existe. Um teste de pauta chamava o Claude Code a cada rodada e as sugestões iam
+    # para o banco de pautas de verdade. O teste que precisa do token põe um falso.
+    monkeypatch.delenv("CLAUDE_CODE_OAUTH_TOKEN", raising=False)
