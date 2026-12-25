@@ -69,8 +69,8 @@
       "9a 0 s (q00): o objeto é uma asa branca solta, que lembra asa de anjo ou de pomba, e não um beija-flor. Só a palavra escrita diz do que é o vídeo. Teto 6.",
       "7a, vídeo inteiro (q00 a q11): em nenhum quadro visto aparece um pássaro. O POV é 'você é um beija-flor', mas a tela mostra asa, símbolo ∞, helicóptero, espiral, olho humano e flor.",
       "9b 0 s (q00): as três camadas não dizem a mesma coisa. O texto dá '80 flaps/second' e a fala diz 'hovering means sprinting'. A surpresa (bater 80 vezes para ficar parado) não está escrita no quadro 0, e o número só é falado depois dos 3 s.",
-      "9a 0 s (q00): o canguru é o objeto certo e reconhecível, mas pequeno (cerca de 1/10 da altura) e com a pata em cima do anel. O texto domina o quadro. É o mesmo defeito apontado no vídeo do flamingo.",
-      "9b 0 s (q00): o texto diz '4 legs? Try 5', mas a palavra da surpresa, 'tail', não está escrita nem dita no gancho. Quem vê mudo não sabe qual é a quinta perna."
+      "9b (leve), 0 s (q00): o texto diz 'KANGAROO TAIL = 5TH LEG' e a fala diz 'your tail walks'. As duas combinam, mas a surpresa maior, a do título (empurra tanto quanto as quatro patas), não aparece no gancho e só chega aos 25 s.",
+      "0 s (q00): a cauda está curta, meio escondida atrás da coxa, e o tênis fica no chão ao lado do pé. Para quem vê mudo, pode parecer só mais uma perna. O apresentador ocupa mais tela que a cauda. A legenda 'If you're a' cobre a mão e o olho dele."
     ]
   },
   "tendencias": [
@@ -94,6 +94,6 @@
   "avisos": [
     "\"Flamingos are born gray, then they put on makeup\" ganhou 85 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798224985,
+  "em": 1798238777,
   "data": "2026-12-25"
 }
