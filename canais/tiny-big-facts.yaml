@@ -36,8 +36,8 @@ estilo: >
   few seconds. No gore, no medical advice, no politics.
 checar_fatos: true
 skills:                  # texto do SKILL.md entra no prompt da etapa; ver skills/LEIA.md
-  roteiro: [cartoon-3d-short, humanizer]
-  julgamento: [cartoon-3d-short, animation-principles]
+  roteiro: [cartoon-3d-short, humanizer, metodo-viral-animado]
+  julgamento: [cartoon-3d-short, animation-principles, metodo-viral-animado]
 aprovacao_humana: false
 publicar: true          # chave geral do canal: só vira true depois do seu sim
 youtube:

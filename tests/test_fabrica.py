@@ -1789,3 +1789,19 @@ def test_workflow_da_melhoria_separa_quem_propoe_de_quem_grava():
     assert all(s["with"]["persist-credentials"] is False for j in (propor, provar) for s in j["steps"] if "checkout" in s.get("uses", ""))
     assert all("${{" not in s.get("run", "") for j in (propor, provar) for s in j["steps"])
     assert set(wf[True]["workflow_dispatch"]["inputs"]) == {"aplicar", "ensaio"}
+
+
+def test_toda_skill_listada_nos_canais_existe():
+    """24/12: skill com nome errado no yaml sai do prompt sem ninguém ver; aqui vira teste vermelho."""
+    import yaml
+    from fabrica import skills
+    from fabrica.config import RAIZ
+    usadas = set()
+    for arq in (RAIZ / "canais").glob("*.yaml"):
+        canal = yaml.safe_load(arq.read_text(encoding="utf-8"))
+        for etapa in skills.ETAPAS:
+            pac = skills.carregar(canal, etapa)
+            assert not pac.faltando, f"{arq.name}: {pac.faltando}"
+            assert "[skill cortada" not in pac.texto, f"{arq.name}: {etapa} passou do limite de tamanho"
+            usadas |= set(pac.usadas)
+    assert "metodo-viral-animado" in usadas

@@ -34,3 +34,6 @@ youtube:
   idioma_audio: pt-BR
   conteudo_sintetico: true
 tiktok: null             # conta ainda não criada
+
+skills:                  # 24/12: o juiz cobra o método medido nos virais (skills/metodo-viral-animado)
+  julgamento: [metodo-viral-animado]

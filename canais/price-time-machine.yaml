@@ -44,8 +44,8 @@ checar_fatos: true
 fontes_minimas: 2
 proibido: ["guaranteed", "get rich", "buy this", "invest in", "financial advice", "crypto"]
 skills:
-  roteiro: [cartoon-3d-short, humanizer]
-  julgamento: [cartoon-3d-short, animation-principles]
+  roteiro: [cartoon-3d-short, humanizer, metodo-viral-animado]
+  julgamento: [cartoon-3d-short, animation-principles, metodo-viral-animado]
 aprovacao_humana: false
 publicar: false
 youtube:
