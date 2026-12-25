@@ -71,7 +71,7 @@ público; quem sai, sai no começo. A duração alvo vem no pedido (curta; a com
    d) a tela muda a cada 2 s no máximo e nunca fica vazia (fundo + legenda só) nas trocas de cena (máx. 7);
    e) o que a fala diz a tela mostra ao mesmo tempo (fala "fica amarelo" com o bicho verde é problema) (máx. 7);
    f) a virada/resposta chega antes de 70% do vídeo e paga exatamente o que o gancho prometeu (máx. 7);
-   g) duração dentro do alvo do canal (máx. 7 se passar);
+   g) duração dentro do alvo do canal, com folga de 10% (máx. 7 se passar da folga);
    h) último quadro e última frase emendam no quadro 0 sem cartão nem fim parado (máx. 7).
    Liste em 'problemas' cada item que falhou com a letra (ex.: '9a 0 s: ...').
 Seja duro: 8,5 é o mínimo para publicar sem ressalva; 9+ é o nível dos 46 Shorts de referência; 7 é mediano;

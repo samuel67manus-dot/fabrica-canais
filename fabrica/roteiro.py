@@ -497,7 +497,7 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
         else:
             dica = f"escreva mais {max(1, orc['min'] - soma)} palavras (mínimo {orc['min']})"
         erros.append(f"fala estimada em {total:.0f} s (alvo {lo} a {hi} s): a fala tem {soma} palavras; {dica}")
-    if n and _palavras(rot.cenas[0].fala) / pps > 3.0:
+    if n and _palavras(rot.cenas[0].fala) > orc["gancho"]:  # 25/12: mesma conta do orçamento (era 3,0 s fixo)
         erros.append(f"gancho longo demais: {_palavras(rot.cenas[0].fala)} palavras de fala; use até {orc['gancho']}")
     if n:
         abre = rot.cenas[0].fala.strip().lower()
