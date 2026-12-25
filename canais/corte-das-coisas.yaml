@@ -50,3 +50,14 @@ tiktok:
   handle: cortedascoisas7
   horario: "19:05"
   modo: inbox
+motor_25d:               # 25/12: motor 2.5D ligado depois da prova (juiz subiu de 5-6 para 8); cenários emprestados até pintar os próprios
+  ligado: true
+  paleta: corte
+  numero: carimbo
+  quem: "Dona Lupa, inventora serena de lenço laranja e túnica verde: abre o objeto ao meio e aponta a peça que faz tudo funcionar."
+  apresentador: {porte: adulto, jeito: sereno, pele: "#8A5A3C", cabelo: lenco, cor_cabelo: "#1E120C", cor_cabeca: "#FF8C42", barba: nenhuma, roupa: tunica, cor_roupa: "#127A5A", cor_detalhe: "#FFD166"}
+  cenarios: [ss_laboratorio, mb_quarto, mb_rua, mt_vila, ss_cidade]
+  direcao: >
+    O objeto aberto é o astro: mostre a coisa inteira e depois a peça de dentro, grande, com a Dona Lupa apontando.
+    Um passo por plano, na ordem em que a coisa funciona. O laboratório abre e explica; a vila e a rua
+    mostram de onde a coisa vem; o quarto e o telhado mostram o uso no dia a dia.

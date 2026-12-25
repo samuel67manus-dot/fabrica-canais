@@ -49,6 +49,8 @@ export const PALETAS: Record<string, { filtro?: string; lua: string; destaque: s
   map: { lua: "#FFF4D8", destaque: "#FF6B35", numero: "#F7E9C4" },
   price: { lua: "#F7EBC8", destaque: "#F2C14E", numero: "#9BE7A5" },
   mind: { lua: "#F2EEFF", destaque: "#FF4F8B", numero: "#7EE0FF" },
+  tiny: { lua: "#F4EEFF", destaque: "#FFD23F", numero: "#3BCEAC" },
+  corte: { lua: "#FFF1DC", destaque: "#FF8C42", numero: "#FFD166" },
 };
 // cenários de céu roxo: a noite inteira troca de cor junto, seja qual for a luz do boneco
 const CEU_NOITE = new Set("arena babilonia bazar biblioteca capim castelo cerca ceu chao clareira deserto floresta_russa forja japao_rio japao_sala japao_vila labirinto mar morro navio nevada nilo nuvens palacio_grego pampa penhasco pinheiros ponte praia quarto redacao rio rua vila".split(" "));
