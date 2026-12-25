@@ -3,3 +3,4 @@
 {"data": "2026-12-25", "resultado": "ruido", "motivo": "ensaio com o mesmo código dos dois lados", "antes": [5.3, 7.0], "depois": [5.4, 6.9]}
 {"data": "2026-12-25", "resultado": "ruido", "motivo": "ensaio com o mesmo código dos dois lados", "antes": [5.5, 7.7], "depois": [5.0, 7.9]}
 {"data": "2026-12-25", "resultado": "recusada", "motivo": "os testes falharam com o patch", "antes": [], "depois": []}
+{"data": "2026-12-25", "resultado": "recusada", "motivo": "os testes falharam com o patch", "antes": [], "depois": []}
