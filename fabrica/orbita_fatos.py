@@ -32,9 +32,13 @@ FPS = 30
 # objetos prontos: os da lenda + os do dia a dia (render/src/orbita/objetos25d.tsx)
 OBJETOS_25D = ("relogio", "ampulheta", "porta", "bandeira", "carrinho", "celular", "camisa", "dinheiro", "moedas", "ouro",
                "predio", "planeta", "regua", "lupa", "globo", "mapa", "pino", "cerebro", "bolo", "mamute", "sofa", "grafico",
-               "holofote", "cartao", "trofeu", "lampada_ideia")
+               "holofote", "cartao", "trofeu", "lampada_ideia",
+               "carro", "caneta", "tampa_caneta", "garrafa", "lata", "copo", "panela_pressao", "fosforo", "isqueiro", "ziper",
+               "fita_adesiva", "microondas", "geladeira", "vaso_sanitario", "torneira", "gota", "gelo", "lampada_led", "pao_forma",
+               "codigo_barras", "pote_mel", "banana", "coracao", "lua")
 OBJETOS = orbita.OBJETOS + OBJETOS_25D
-NO_AR = orbita.NO_AR | {"planeta", "lampada_ideia", "bandeira", "pino", "relogio", "dinheiro", "cartao", "celular", "mapa", "grafico"}
+NO_AR = orbita.NO_AR | {"planeta", "lampada_ideia", "bandeira", "pino", "relogio", "dinheiro", "cartao", "celular", "mapa", "grafico",
+                          "gota", "lua", "coracao", "codigo_barras"}
 CATALOGO = json.loads((Path(__file__).parent / "cenarios_25d.json").read_text(encoding="utf-8"))
 
 
@@ -249,7 +253,7 @@ def _pedido(canal: dict, rot: dict, cenas: list[dict], dr: dict | None) -> str:
             f"Figura: {ap.model_dump_json(exclude={'id'})}\n\n"
             f"Direção do canal: {m.get('direcao', '').strip()}\n\n"
             f"Fala, uma cena por linha (corte cada uma em trechos de 1 a 6 palavras):\n" + "\n".join(linhas) + "\n\n"
-            f"Cenários do canal (use só estes nomes):\n{cat}\n\nObjetos prontos: {', '.join(OBJETOS)}. ('carrinho' é carrinho de supermercado; carro, moto ou outro veículo se desenha em 'desenhos'.)\n"
+            f"Cenários do canal (use só estes nomes):\n{cat}\n\nObjetos prontos: {', '.join(OBJETOS)}. ('carrinho' é carrinho de supermercado e 'carro' é automóvel; moto ou outro veículo se desenha em 'desenhos'. 'garrafa' e 'lata' são de refrigerante, 'copo' é de vidro com água, 'lampada_led' é lâmpada de casa apagada, 'lampada' é a de gênio.)\n"
             + ("\n" + _texto_direcao(dr) if dr else ""))
 
 
