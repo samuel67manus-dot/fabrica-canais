@@ -216,7 +216,11 @@ def escrever(canal: dict, tema: str) -> RoteiroLongo:
             erros = _claude(
                 "Revise os fatos deste roteiro de vídeo sobre lendas. Pesquise cada ano, nome, povo, lugar e autor citado. Liste em "
                 "`erros` só afirmação concreta e falsa, com a correção e o link. Crença contada com 'they say' não é erro; exagero "
-                "de humor na voz da criatura também não. Aponte também trecho com religião viva, sangue ou morte.\n\n" + rot.model_dump_json(),
+                "de humor na voz da criatura também não. Fora fato falso, só entra em `erros` quebra clara da regra do canal: morte "
+                "ou sangue DITOS na fala (matou, devorou, morreu) ou divindade, santo ou entidade de religião cultuada hoje citada "
+                "pelo nome. Insinuação (alguém some, não volta), pajé, xamã ou curandeiro como personagem do conto, fonte que "
+                "discorda de outra fonte, aviso e dúvida sua NÃO são erro: não liste. Roteiro sem erro: `erros` vazio.\n\n"
+                + rot.model_dump_json(),
                 Revisao, "Você é revisor de fatos de um canal de folclore. Seja exato e curto.", 30, 25, "revisão de fatos").erros
             if not erros:
                 return rot
