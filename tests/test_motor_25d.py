@@ -96,3 +96,14 @@ def test_palavras_sem_tempo_da_voz_sao_repartidas_na_fala_da_cena():
     toks = [{"t": 1.0 + i * 0.4, "d": 0.3, "w": w} for i, w in enumerate(["So", "relax", "not", "you"])]
     ws = o.palavras_por_cena(cenas, toks)[0]
     assert [w for *_, w in ws] == ["So", "relax —", "not", "you."] and ws[2][0] == 1.8
+
+
+def test_quadro_0_mostra_o_objeto_inteiro_e_sem_tapar(piloto):
+    canal, rot, cenas, palavras, total, wav, d = piloto
+    c0 = d["planos"][0]["coisas"][0]
+    host = next(a for a in d["planos"][0]["atores"] if a["fig"] == "host")
+    c0 |= {"atras": True, "x": host.get("x", 540)}
+    d["planos"][0]["coisas"].append({"obj": "lupa", "x": c0["x"], "y": 900, "tam": 0.5})
+    erros = " | ".join(o.validar(o.PranchetaFato.model_validate(d), canal, cenas, o.direcao(date(2026, 12, 24))))
+    for trecho in ("inteiro na tela desde o quadro 0", "se tapam no quadro 0", "pequeno ou escondido"):
+        assert trecho in erros, trecho

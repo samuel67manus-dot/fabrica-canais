@@ -302,7 +302,7 @@ def orcamento(canal: dict) -> dict:
     n_min, n_max = faixa_cenas(canal)
     n_med = (n_min + n_max) // 2
     pausas = 0.18 * (n_med - 1) + 0.35
-    return {"min": int((lo - pausas) * pps) + 1, "max": int((hi - pausas) * pps),
+    return {"min": int((lo - pausas) * pps) + 1, "max": int((hi - pausas - 1.5) * pps),  # 25/12: 1,5 s de folga; 3 vídeos passaram do alvo por 1,3 a 1,5 s e o juiz travou em 7
             "gancho": int(2.6 * pps), "cena": int(7 * pps), "pps": pps}
 
 
