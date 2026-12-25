@@ -507,6 +507,9 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
                 break
         if not 1 <= _palavras(rot.cenas[0].texto) <= 5 or len(rot.cenas[0].texto) > 28:
             erros.append("texto do gancho precisa ter 1 a 5 palavras e até 28 letras (ler mudo no 1º segundo, sem cobrir a legenda)")
+        if len(_raizes(rot.cenas[0].texto) - _raizes(rot.cenas[0].fala)) > 1:
+            # 25/12: o juiz reclamou 3 vezes de texto telegráfico que a fala não diz ('HALF RANGE' x 'fly half as far')
+            erros.append("texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz")
     if n and rot.cenas[0].fala.strip() and rot.cenas[0].fala.strip()[-1] not in ".!?…\"'”":
         # 22/12: o juiz pegou "Se você riscar fósforo na parede," sem o resultado; gancho é frase inteira
         erros.append("gancho com frase cortada: a fala do gancho termina com o resultado e ponto (. ! ?), sem vírgula no fim")
