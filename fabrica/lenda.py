@@ -38,7 +38,7 @@ PALAVRAS = {"pt": (68, 95), "en": (68, 98)}  # ep01: 87 palavras PT = 40 s no ed
 # Teste de formato (24/12/2026): "Você nasceu como X" / "You Were Born as X". Narrador em 2ª pessoa, título de regra
 # fixa com número de série, 60 a 75 s. Liga pelo yaml do canal que escreve (`formato_teste` ou `formato: nasceu`).
 # Palavras medidas em 23/12: PT 2,85 por segundo de fala, EN 3,5 (3,2 com a taxa de -12% do yaml), mais 0,28 s por batida.
-NASCEU = {"duracao": [60, 75], "minimo": 51, "palavras": {"pt": (160, 188), "en": (168, 200)}, "batidas": (16, 26), "numeros": 3}
+NASCEU = {"duracao": [60, 75], "minimo": 51, "palavras": {"pt": (160, 184), "en": (168, 194)}, "batidas": (16, 26), "numeros": 3}
 CLASSICO = {"palavras": PALAVRAS, "batidas": (8, 14), "numeros": 2}
 
 Gesto = Literal["parado", "olhaPe", "riso", "orgulho", "conta", "abre", "assobia", "tcharam", "aponta", "tras",

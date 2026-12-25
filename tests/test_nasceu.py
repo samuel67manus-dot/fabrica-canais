@@ -1,4 +1,4 @@
-"""Formato "Você nasceu como X" / "You Were Born as X" (teste de 24/12/2026): fabrica/lenda.py e fabrica/orbita.py."""
+﻿"""Formato "Você nasceu como X" / "You Were Born as X" (teste de 24/12/2026): fabrica/lenda.py e fabrica/orbita.py."""
 import json
 from datetime import date
 
@@ -29,7 +29,7 @@ def test_nasceu_valida_segunda_pessoa_tamanho_e_titulo_fixo():
     longa = _nasceu_ok()
     longa["batidas"][0]["fala_en"] += " and nobody can ever follow your tracks"
     assert any("passa de 11 palavras" in e for e in lenda.validar(lenda.RoteiroLenda.model_validate(longa)))
-    for trecho in ("Você nasceu como X", "9 batidas; este formato pede de 16 a 26", "o alvo é 160 a 188", "nasceu_pt"):
+    for trecho in ("Você nasceu como X", "9 batidas; este formato pede de 16 a 26", "o alvo é 160 a 184", "nasceu_pt"):
         assert trecho in erros, trecho
     antigo = lenda.RoteiroLenda.model_validate(_nasceu_ok() | dict(formato="primeira"))   # o formato antigo continua curto
     assert any("este formato pede de 8 a 14" in e for e in lenda.validar(antigo))
@@ -99,7 +99,7 @@ def test_nasceu_produz_60_a_75_s_com_titulo_da_serie_e_marca_o_estado(monkeypatc
     assert json.loads((pasta / "roteiro_lenda.json").read_text(encoding="utf-8"))["formato"] == "nasceu"
     par = lenda.produzir("living-legend-tales", dia)            # reaproveita o roteiro; o número é o do canal dele
     assert pedidos == ["nasceu"] and (par["formato"], par["titulo"]) == ("nasceu", "You Were Born as the Curupira | Part 1")
-    assert visto["en"]["alvo"] == [60, 75] and visto["en"]["taxa"] == "-12%"
+    assert visto["en"]["alvo"] == [60, 75] and visto["en"]["taxa"] == "-10%"
 
 
 def test_formato_antigo_nao_muda_sem_a_chave(monkeypatch, tmp_path):
