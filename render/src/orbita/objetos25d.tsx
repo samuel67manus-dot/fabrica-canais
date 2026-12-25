@@ -60,14 +60,16 @@ export const OBJETOS_25D: Record<string, (p: Pr) => React.ReactNode> = {
     <path d="M4 -66 V60 M30 -30 h34" stroke={K} strokeWidth={6} opacity={0.5} fill="none" /><Pc d={elipse([238, -14], 14, 20)} cor={OURO} w={28} rim={0} k={5} /><Pc d={poli([[-250, 6], [-232, 6], [-232, 34], [-250, 34]])} cor="#B5241C" w={18} rim={0} k={5} />
     {[-140, 140].map((x) => <g key={x}><Pc d={elipse([x, 74], 60, 60)} cor="#2E2A40" w={120} rim={5} /><Pc d={elipse([x, 74], 24, 24)} cor={CINZA} w={48} rim={0} k={5} /></g>)}</g>,
   caneta: ({ c }) => <g transform="rotate(40)"><Pc d={poli([[-110, -32], [150, -32], [150, 32], [-110, 32]])} cor="#F4F6FA" w={64} rim={0} /><rect x={-104} y={-9} width={250} height={18} fill={c ?? "#2F5FD0"} />
-    <Pc d={poli([[150, -32], [214, -11], [214, 11], [150, 32]])} cor="#E0B04A" w={64} rim={0} k={6} /><Pc d={poli([[214, -10], [262, 0], [214, 10]])} cor={CINZA} w={20} rim={0} k={5} />
+    <Pc d={poli([[150, -32], [236, -9], [236, 9], [150, 32]])} cor="#E0B04A" w={64} rim={0} k={6} /><Pc d={poli([[236, -8], [296, 0], [236, 8]])} cor={CINZA} w={20} rim={0} k={5} />
     <Pc d={caixa(-262, -42, -100, 42, 16)} cor={c ?? "#2F5FD0"} w={84} rim={5} /><Pc d={caixa(-250, -72, -110, -48, 8)} cor={c ?? "#2F5FD0"} w={24} rim={0} k={6} /></g>,
-  tampa_caneta: ({ c }) => <g transform="rotate(14)"><Pc d="M56 -196 L132 -196 Q146 -196 146 -180 L140 60 Q138 92 118 92 Q100 92 100 60 L100 -150 L56 -150 Z" cor={c ?? "#2F5FD0"} w={60} rim={0} />
-    <Pc d="M-84 200 L-48 -176 Q-44 -226 0 -226 Q44 -226 48 -176 L84 200 Z" cor={c ?? "#2F5FD0"} w={168} /><Pc d={elipse([0, 200], 84, 22)} cor="#101A3C" w={168} rim={0} /><Pc d={elipse([0, -200], 18, 8)} cor="#101A3C" w={30} rim={0} k={5} />
-    <path d="M-40 150 L-22 -120" stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" opacity={0.55} /></g>,
+  // 25/12: fina, com o furo claro no topo e um toco de caneta saindo: sozinha e larga, o juiz leu garrafa térmica
+  tampa_caneta: ({ c }) => <g transform="rotate(14)"><Pc d={poli([[-38, 100], [38, 100], [38, 250], [-38, 250]])} cor="#F4F6FA" w={64} rim={0} /><rect x={-8} y={110} width={16} height={136} fill={c ?? "#2F5FD0"} />
+    <Pc d="M34 -214 L60 -214 Q70 -214 70 -204 L64 40 Q63 54 57 54 Q51 54 51 40 L51 -188 L34 -188 Z" cor={c ?? "#2F5FD0"} w={20} rim={0} />
+    <Pc d="M-50 110 L-34 -200 Q-32 -240 0 -240 Q32 -240 34 -200 L50 110 Z" cor={c ?? "#2F5FD0"} w={100} /><Pc d={elipse([0, 110], 50, 14)} cor="#101A3C" w={100} rim={0} />
+    <Pc d={elipse([0, -222], 20, 9)} cor="#FFFFFF" w={30} rim={0} k={5} /><Pc d={elipse([0, -222], 12, 5)} cor="#101A3C" w={30} rim={0} k={5} /></g>,
   garrafa: ({ c }) => <g><Pc d="M-32 -196 L-32 -160 C-32 -110 -104 -100 -104 -30 L-104 186 Q-104 222 -70 222 L70 222 Q104 222 104 186 L104 -30 C104 -100 32 -110 32 -160 L32 -196 Z" cor="#D6F3F8" w={208} />
-    <Pc d="M-96 -52 L96 -52 L96 186 Q96 214 70 214 L-70 214 Q-96 214 -96 186 Z" cor="#4A2618" w={200} rim={0} k={5} /><Pc d={poli([[-104, 10], [104, 10], [104, 110], [-104, 110]])} cor={c ?? "#E8443A"} w={208} rim={0} k={6} />
-    <Pc d={caixa(-40, -236, 40, -192, 8)} cor={c ?? "#E8443A"} w={80} rim={4} /><path d="M-70 -30 V-10 M-70 130 V180" stroke="#FFFFFF" strokeWidth={12} strokeLinecap="round" opacity={0.7} /></g>,
+    <Pc d="M-96 -52 L96 -52 L96 186 Q96 214 70 214 L-70 214 Q-96 214 -96 186 Z" cor="#4A2618" w={200} rim={0} k={5} /><Pc d={poli([[-104, 10], [104, 10], [104, 110], [-104, 110]])} cor={c ?? "#F2B233"} w={208} rim={0} k={6} />
+    <Pc d={caixa(-40, -236, 40, -192, 8)} cor={c ?? "#F2B233"} w={80} rim={4} /><path d="M-70 -30 V-10 M-70 130 V180" stroke="#FFFFFF" strokeWidth={12} strokeLinecap="round" opacity={0.7} /></g>,
   lata: ({ c }) => <g><Pc d="M-112 -170 L-112 172 A112 30 0 0 0 112 172 L112 -170 Z" cor={c ?? "#2FA36B"} w={224} /><path d="M-112 -20 L112 -20 L112 50 L-112 50 Z" fill="#FFFFFF" opacity={0.85} />
     <path d="M-112 150 A112 30 0 0 0 112 150" stroke={K} strokeWidth={6} fill="none" opacity={0.5} /><Pc d={elipse([0, -170], 112, 30)} cor={CINZA} w={224} rim={0} /><Pc d={elipse([0, -168], 86, 20)} cor="#DDE3EE" w={170} rim={0} k={5} />
     <Pc d={elipse([12, -170], 34, 11)} cor="#8E98B0" w={60} rim={0} k={5} /><ellipse cx={-34} cy={-166} rx={16} ry={7} fill={K} /></g>,
