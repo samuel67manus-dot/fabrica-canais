@@ -50,14 +50,16 @@ tiktok:
   handle: tinybigfacts.ofc
   horario: "20:40"
   modo: inbox            # inbox = rascunho no app (sem auditoria) | direto = posta sozinho (pede auditoria do app)
-motor_25d:               # 25/12: motor 2.5D ligado depois da prova (juiz subiu de 5-6 para 8); cenários emprestados até pintar os próprios
+motor_25d:               # 25/12: motor 2.5D com cenários próprios do canal
   ligado: true
   paleta: tiny
   numero: blocos
   quem: "Bit, criança curiosa de gorro amarelo e colete verde-água: pega o objeto do fato na mão, testa e leva susto com o resultado."
   apresentador: {porte: crianca, jeito: nervoso, pele: "#B97A56", cabelo: gorro, cor_cabelo: "#2A1A3A", cor_cabeca: "#FFD23F", barba: nenhuma, roupa: colete, cor_roupa: "#3BCEAC", cor_detalhe: "#1B1464"}
-  cenarios: [ss_laboratorio, mb_quarto, ss_salar, mt_vila, ss_cidade]
+  cenarios: [tbf_quarto, tbf_quintal, tbf_cozinha, tbf_bancada, tbf_ceu]
   direcao: >
     O objeto do fato é o astro: ele aparece grande no primeiro plano, na mão do Bit ou ao lado dele, nunca como
-    ícone pequeno. Mostre o antes e o depois lado a lado (liso x amassado, cheio x vazio). O quarto
-    é o dia a dia; o laboratório mede e prova; a vila e o telhado mostram o fato no mundo; o salar mostra distância e tamanho.
+    ícone pequeno. Mostre o antes e o depois lado a lado (liso x amassado, cheio x vazio). O quarto (tbf_quarto)
+    é onde o Bit descobre o fato; a bancada (tbf_bancada) mede, compara e prova; a cozinha (tbf_cozinha) é para coisas
+    de casa e comida; o quintal (tbf_quintal) é para bichos e natureza; o campo ao entardecer (tbf_ceu) mostra
+    distância, voo e tamanho.

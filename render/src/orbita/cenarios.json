@@ -112,6 +112,46 @@
 "luz": "#DDB28F",
 "sombra": "#20141C"
 },
+"cdc_banheiro": {
+"h": 0.7,
+"lado": 0,
+"chao": "#9CC0B3",
+"longe": "#DEEFE7",
+"luz": "#FFF6E9",
+"sombra": "#393F48"
+},
+"cdc_cozinha": {
+"h": 0.68,
+"lado": 0,
+"chao": "#C5B092",
+"longe": "#A37A51",
+"luz": "#FEF1DB",
+"sombra": "#453B3E"
+},
+"cdc_fabrica": {
+"h": 0.7,
+"lado": 0,
+"chao": "#7B8C7E",
+"longe": "#24624E",
+"luz": "#EDE3C4",
+"sombra": "#2F3038"
+},
+"cdc_oficina": {
+"h": 0.7,
+"lado": 0,
+"chao": "#9C7C55",
+"longe": "#92673D",
+"luz": "#F7E9CD",
+"sombra": "#392B2B"
+},
+"cdc_rua": {
+"h": 0.66,
+"lado": 0,
+"chao": "#BAA992",
+"longe": "#BEBB9F",
+"luz": "#FBF5E7",
+"sombra": "#42393E"
+},
 "cerca": {
 "h": 0.68,
 "lado": 0,
@@ -625,6 +665,46 @@
 "longe": "#DBA37C",
 "luz": "#FBDDBA",
 "sombra": "#2F2438"
+},
+"tbf_bancada": {
+"h": 0.66,
+"lado": 0,
+"chao": "#B0A8D0",
+"longe": "#8874BA",
+"luz": "#F8EDE5",
+"sombra": "#3F3850"
+},
+"tbf_ceu": {
+"h": 0.72,
+"lado": 0,
+"chao": "#79927F",
+"longe": "#79568A",
+"luz": "#FBE0BE",
+"sombra": "#2E3238"
+},
+"tbf_cozinha": {
+"h": 0.68,
+"lado": 0,
+"chao": "#B1A4D6",
+"longe": "#6045AF",
+"luz": "#FBF2E8",
+"sombra": "#3F3752"
+},
+"tbf_quarto": {
+"h": 0.7,
+"lado": 0,
+"chao": "#7267B4",
+"longe": "#574299",
+"luz": "#EFE2DE",
+"sombra": "#2C2548"
+},
+"tbf_quintal": {
+"h": 0.64,
+"lado": 0,
+"chao": "#67AE6A",
+"longe": "#A2BAB0",
+"luz": "#FAF1E8",
+"sombra": "#293A32"
 },
 "templo_egito": {
 "h": 0.75,

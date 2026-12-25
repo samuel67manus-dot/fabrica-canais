@@ -86,3 +86,21 @@ export const Longe = ({ blur = 2, children }: { blur?: number; children: React.R
   const id = React.useMemo(() => novoId("l"), []);
   return <g><defs><filter id={id}><feGaussianBlur stdDeviation={blur} /></filter></defs><g filter={`url(#${id})`}>{children}</g></g>;
 };
+
+/** Parede de azulejo: malha reta de rejunte entre y0 e y1. */
+export const Azulejo = ({ y0, y1, t = 100, cor = "#000", op = 0.25 }: { y0: number; y1: number; t?: number; cor?: string; op?: number }) => (
+  <g stroke={cor} strokeWidth={4} opacity={op}>{[...Array(Math.ceil(W / t) + 1)].map((_, i) => <line key={`v${i}`} x1={i * t} y1={y0} x2={i * t} y2={y1} />)}
+    {[...Array(Math.floor((y1 - y0) / t) + 1)].map((_, i) => <line key={`h${i}`} x1={0} y1={y0 + i * t} x2={W} y2={y0 + i * t} />)}</g>);
+
+/** Piso xadrez em perspectiva (a conta da lanchonete, cobrindo a largura toda); larg < 1 dá ladrilho miúdo. */
+export const Xadrez = ({ h, a, b, n = 9, larg = 1 }: { h: number; a: string; b: string; n?: number; larg?: number }) => {
+  const m = Math.ceil(W / 2 / (30 * larg)) + 1, x = (k: number, u: number) => W / 2 + k * (30 + 330 * u * u) * larg;
+  return (<g><rect x={0} y={h} width={W} height={H - h} fill={a} />
+    {[...Array(n)].map((_, r) => { const u0 = r / n, u1 = (r + 1) / n, y0 = h + (H - h) * u0 * u0, y1 = h + (H - h) * u1 * u1;
+      return [...Array(2 * m)].map((_, c) => { const k = c - m; if ((r + c) % 2 || x(k + 1, u1) < 0 || x(k, u1) > W) return null;
+        return <path key={`${r}-${c}`} d={`M${x(k, u0)} ${y0} L${x(k + 1, u0)} ${y0} L${x(k + 1, u1)} ${y1} L${x(k, u1)} ${y1} Z`} fill={b} />; }); })}</g>);
+};
+
+/** Nuvem fofa de dia. */
+export const Nuvem = ({ x, y, s = 1, cor = "#FFFFFF", op = 0.9 }: { x: number; y: number; s?: number; cor?: string; op?: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} fill={cor} opacity={op}><ellipse rx={150} ry={50} /><ellipse cx={-60} cy={-36} rx={70} ry={50} /><ellipse cx={40} cy={-52} rx={90} ry={64} /><ellipse cx={120} cy={-16} rx={70} ry={40} /></g>);
