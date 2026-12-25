@@ -16,7 +16,7 @@ MOTORES = [s for s in config.canais_cadastrados() if config.carregar_canal(s).ge
 
 def test_os_quatro_canais_novos_tem_motor_e_seguem_sem_publicar():
     assert {"scale-shock", "map-twist", "price-time-machine", "mind-bugs"} <= set(MOTORES)
-    for slug in MOTORES:
+    for slug in ("scale-shock", "map-twist", "price-time-machine", "mind-bugs"):
         assert config.carregar_canal(slug)["publicar"] is False, slug
 
 

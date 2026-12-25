@@ -50,3 +50,14 @@ tiktok:
   handle: tinybigfacts.ofc
   horario: "20:40"
   modo: inbox            # inbox = rascunho no app (sem auditoria) | direto = posta sozinho (pede auditoria do app)
+motor_25d:               # 25/12: motor 2.5D ligado depois da prova (juiz subiu de 5-6 para 8); cenários emprestados até pintar os próprios
+  ligado: true
+  paleta: tiny
+  numero: blocos
+  quem: "Bit, criança curiosa de gorro amarelo e colete verde-água: pega o objeto do fato na mão, testa e leva susto com o resultado."
+  apresentador: {porte: crianca, jeito: nervoso, pele: "#B97A56", cabelo: gorro, cor_cabelo: "#2A1A3A", cor_cabeca: "#FFD23F", barba: nenhuma, roupa: colete, cor_roupa: "#3BCEAC", cor_detalhe: "#1B1464"}
+  cenarios: [ss_laboratorio, mb_quarto, ss_salar, mt_vila, ss_cidade]
+  direcao: >
+    O objeto do fato é o astro: ele aparece grande no primeiro plano, na mão do Bit ou ao lado dele, nunca como
+    ícone pequeno. Mostre o antes e o depois lado a lado (liso x amassado, cheio x vazio). O quarto
+    é o dia a dia; o laboratório mede e prova; a vila e o telhado mostram o fato no mundo; o salar mostra distância e tamanho.
