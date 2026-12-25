@@ -18,5 +18,15 @@
  "mb_auditorio": "auditório de faculdade: lousa com gráfico no fundo, fileiras de cadeiras roxas dos dois lados; luz baixa",
  "mb_palco": "palco com cortinas vermelhas e um holofote que cai no centro do chão; plateia em silhueta embaixo (é noite)",
  "mb_cerebro": "dentro do cérebro: dobras rosadas, neurônios acesos ligados por fios no céu, chão ondulado rosa",
- "mb_rua": "rua da cidade à noite com néons rosa e ciano nas fachadas laterais e asfalto molhado (é noite)"
+ "mb_rua": "rua da cidade à noite com néons rosa e ciano nas fachadas laterais e asfalto molhado (é noite)",
+ "tbf_quarto": "quarto de criança curiosa à noite: janela com lua cheia e cortina verde-água no fundo, estante com potes, livros e lupa à esquerda, luneta no tripé à direita, bandeirinhas no alto, piso lilás com tapete claro no centro (é noite)",
+ "tbf_quintal": "quintal de casa de dia: cerca branca de ripas no fundo, girassóis e arbusto florido à esquerda, árvore com casinha de passarinho à direita, gramado claro e livre no meio; sol forte, bom para bichos e natureza",
+ "tbf_cozinha": "cozinha de casa de dia: parede de azulejo claro, janela no fundo, bancada verde-água corrida com chaleira à esquerda e fruteira à direita, prateleira de potes e canecas à direita, piso xadrez lilás; bom para coisas de casa e comida",
+ "tbf_bancada": "bancada de experimento neutra: fundo liso roxo com um clarão no centro, luminária amarela articulada à esquerda, cubos coloridos à direita, tampo claro com malha de medir; luz de luminária, bom para mostrar um objeto grande e comparar tamanho",
+ "tbf_ceu": "campo aberto ao entardecer: céu enorme do roxo ao laranja com nuvens, sol baixo à direita, colinas e uma árvore pequena ao longe, capim nas bordas; bom para distância, voo, altura e tamanho",
+ "cdc_oficina": "oficina de inventora: painel de madeira com ferramentas penduradas no fundo (martelo, chave, serrote, alicate), bancada com morsa à esquerda e caixa de ferramentas à direita, luminária pendente laranja, piso de tábua clara; luz quente de dentro, é onde se abre e explica o objeto",
+ "cdc_cozinha": "cozinha de casa: fogão branco com panela no fogo e coifa à esquerda, parede de azulejo creme, panelas penduradas no meio, janela e potes à direita, piso xadrez creme e laranja; luz de dia, para coisas de cozinha",
+ "cdc_banheiro": "banheiro de casa: parede de azulejo verde-claro, pia de coluna com espelho e luz à esquerda, vaso sanitário e toalha laranja à direita, piso de ladrilho miúdo; luz branca de dentro, para coisas de banheiro e de água",
+ "cdc_fabrica": "chão de fábrica: engrenagens enormes e janelões no fundo, esteira com caixas à esquerda, tanque com manômetro à direita, tubos laranja no alto, piso de cimento claro com faixa amarela e preta; luz de galpão, para mostrar como a coisa é feita",
+ "cdc_rua": "rua de bairro de dia: casas coloridas de telhado laranja do outro lado da rua, poste de madeira com fios à esquerda, árvore e hidrante à direita, calçada clara na frente; sol, para coisas da rua e de onde a coisa vem"
 }

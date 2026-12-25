@@ -1,7 +1,7 @@
 """Pinta os cenários 2.5D dos canais de fatos (src/canais25d) em public/fundos/orbita/<id>.jpg e grava a ficha de cada
 um em src/orbita/cenarios.json, com a mesma conta de cenarios.py. Rode dentro de render/:  python pintar_cenarios.py [id ...]
 Precisa do Chrome do Remotion (ou REMOTION_CHROME=/caminho/do/chrome) e de numpy + Pillow."""
-import json, os, re, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 import numpy as np
 from PIL import Image
 
@@ -14,7 +14,7 @@ LADO = dict(mb_quarto=1, ptm_cofre=1, mt_ilha=-1, ss_cidade=-1, mt_vila=1)
 ids = sys.argv[1:] or sorted(H)
 chrome = os.environ.get("REMOTION_CHROME")
 for n in ids:
-    cmd = ["npx", "remotion", "still", "src/index.ts", "PintaCenario", f"{B}{n}.jpg", f"--props={json.dumps({'id': n})}", "--jpeg-quality=90", "--log=error"]
+    cmd = [shutil.which("npx") or "npx", "remotion", "still", "src/index.ts", "PintaCenario", f"{B}{n}.jpg", f"--props={json.dumps({'id': n})}", "--jpeg-quality=90", "--log=error"]
     if chrome:
         cmd += [f"--browser-executable={chrome}", "--chrome-mode=headless-shell"]
     subprocess.run(cmd, check=True)
