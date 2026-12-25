@@ -68,7 +68,7 @@ export const OBJETOS_25D: Record<string, (p: Pr) => React.ReactNode> = {
   garrafa: ({ c }) => <g><Pc d="M-32 -196 L-32 -160 C-32 -110 -104 -100 -104 -30 L-104 186 Q-104 222 -70 222 L70 222 Q104 222 104 186 L104 -30 C104 -100 32 -110 32 -160 L32 -196 Z" cor="#D6F3F8" w={208} />
     <Pc d="M-96 -52 L96 -52 L96 186 Q96 214 70 214 L-70 214 Q-96 214 -96 186 Z" cor="#4A2618" w={200} rim={0} k={5} /><Pc d={poli([[-104, 10], [104, 10], [104, 110], [-104, 110]])} cor={c ?? "#E8443A"} w={208} rim={0} k={6} />
     <Pc d={caixa(-40, -236, 40, -192, 8)} cor={c ?? "#E8443A"} w={80} rim={4} /><path d="M-70 -30 V-10 M-70 130 V180" stroke="#FFFFFF" strokeWidth={12} strokeLinecap="round" opacity={0.7} /></g>,
-  lata: ({ c }) => <g><Pc d="M-112 -170 L-112 172 A112 30 0 0 0 112 172 L112 -170 Z" cor={c ?? "#E8443A"} w={224} /><path d="M-112 60 C-40 20 40 -120 112 -110 L112 -50 C40 -60 -40 80 -112 120 Z" fill="#FFFFFF" opacity={0.85} />
+  lata: ({ c }) => <g><Pc d="M-112 -170 L-112 172 A112 30 0 0 0 112 172 L112 -170 Z" cor={c ?? "#2FA36B"} w={224} /><path d="M-112 -20 L112 -20 L112 50 L-112 50 Z" fill="#FFFFFF" opacity={0.85} />
     <path d="M-112 150 A112 30 0 0 0 112 150" stroke={K} strokeWidth={6} fill="none" opacity={0.5} /><Pc d={elipse([0, -170], 112, 30)} cor={CINZA} w={224} rim={0} /><Pc d={elipse([0, -168], 86, 20)} cor="#DDE3EE" w={170} rim={0} k={5} />
     <Pc d={elipse([12, -170], 34, 11)} cor="#8E98B0" w={60} rim={0} k={5} /><ellipse cx={-34} cy={-166} rx={16} ry={7} fill={K} /></g>,
   copo: () => <g><Pc d={poli([[-124, -190], [124, -190], [96, 196], [-96, 196]])} cor="#E2F7FB" w={248} /><Pc d={poli([[-108, -90], [108, -90], [88, 184], [-88, 184]])} cor="#3FA9F5" w={216} rim={0} k={5} />
