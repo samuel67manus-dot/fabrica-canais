@@ -1,3 +1,4 @@
 {"data": "2026-12-25", "resultado": "ruido", "motivo": "ensaio com o mesmo código dos dois lados", "antes": [5.4, 7.0], "depois": [null, 7.2]}
 {"data": "2026-12-25", "resultado": "ruido", "motivo": "ensaio com o mesmo código dos dois lados", "antes": [null, null], "depois": [null, 7.0]}
 {"data": "2026-12-25", "resultado": "ruido", "motivo": "ensaio com o mesmo código dos dois lados", "antes": [5.3, 7.0], "depois": [5.4, 6.9]}
+{"data": "2026-12-25", "resultado": "ruido", "motivo": "ensaio com o mesmo código dos dois lados", "antes": [5.5, 7.7], "depois": [5.0, 7.9]}
