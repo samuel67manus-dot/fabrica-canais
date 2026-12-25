@@ -102,7 +102,8 @@ jobs:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       FABRICA_ROTEIRO: claude-code
       FABRICA_SAIDA: saida
-      FABRICA_ITERACOES: "1"     # prova: uma volta de roteiro, render e juiz por vídeo
+      FABRICA_ITERACOES: "4"     # prova: até 4 roteiros para passar nas regras do código...
+      FABRICA_UMA_JULGADA: "1"   # ...e para no primeiro vídeo julgado (um render e um juiz por vídeo)
       APLICAR: ${{ github.event_name == 'schedule' && 'sim' || github.event.inputs.aplicar }}
       ENSAIO: ${{ github.event.inputs.ensaio || 'nao' }}
     steps:

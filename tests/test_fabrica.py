@@ -1810,3 +1810,12 @@ def test_toda_skill_listada_nos_canais_existe():
 def test_juiz_so_le_a_pasta_dos_quadros():
     fonte = (DADOS.parent.parent / "fabrica" / "juiz.py").read_text(encoding="utf-8")
     assert '"--allowedTools", "Read(./**)"' in fonte and "cwd=pasta" in fonte
+
+
+def test_prova_da_melhoria_para_no_primeiro_video_julgado():
+    raiz = DADOS.parent.parent
+    yml = (raiz / ".github" / "workflows" / "melhoria.yml").read_text(encoding="utf-8")
+    assert 'FABRICA_UMA_JULGADA: "1"' in yml and 'FABRICA_ITERACOES: "4"' in yml
+    for arq in ("__main__.py", "lenda.py"):
+        assert "if UMA_JULGADA" in (raiz / "fabrica" / arq).read_text(encoding="utf-8") or "UMA_JULGADA and melhor" in (raiz / "fabrica" / arq).read_text(encoding="utf-8")
+    assert "FABRICA_UMA_JULGADA" not in (raiz / ".github" / "workflows" / "fabrica.yml").read_text(encoding="utf-8")

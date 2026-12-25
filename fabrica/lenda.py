@@ -33,6 +33,7 @@ ITERACOES = max(1, min(9, int(os.environ.get("FABRICA_ITERACOES", "6"))))
 FPS = 30
 TAXA = 24000
 INICIO, PAUSA, CAUDA = 0.15, 0.28, 0.7
+UMA_JULGADA = bool(os.environ.get("FABRICA_UMA_JULGADA"))  # prova da rotina de melhoria: para no primeiro vídeo julgado
 PRAZO_MIN = float(os.environ.get("FABRICA_LENDA_MIN", "70"))  # com um vídeo pronto na mão, não abre volta nova depois disto
 PALAVRAS = {"pt": (68, 95), "en": (68, 98)}  # ep01: 87 palavras PT = 40 s no edge (2,2 palavras/s)
 # Teste de formato (24/12/2026): "Você nasceu como X" / "You Were Born as X". Narrador em 2ª pessoa, título de regra
@@ -621,7 +622,7 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
             melhor = (nota, rot, res, pr)
             shutil.copy(video, pasta / "melhor.mp4")
             shutil.copy(pasta / "narracao.wav", pasta / "melhor.wav")
-        if res["reprovacao"] is None:
+        if res["reprovacao"] is None or (UMA_JULGADA and melhor):
             break
         feedback = res["reprovacao"]
         print(f"[volta {volta}] reprovada: {feedback}", flush=True)

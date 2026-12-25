@@ -30,6 +30,7 @@ from .voz import narrar
 NOTA_MINIMA = 6.0  # nota de retenção calculada em código (portão barato antes do render)
 INTERVALO_MIN_H = 4  # horas mínimas entre dois Shorts do mesmo canal
 ITERACOES = max(1, min(9, int(os.environ.get("FABRICA_ITERACOES", "6"))))  # pedido dele (22/12): mais voltas (era 3)
+UMA_JULGADA = bool(os.environ.get("FABRICA_UMA_JULGADA"))  # prova da rotina de melhoria: para no primeiro vídeo julgado
 PACIENCIA = 2  # 24/12: voltas julgadas seguidas sem superar a melhor nota antes de parar cedo
 
 
@@ -319,6 +320,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                             (pasta / "prancheta.json").write_text(pr25.model_dump_json(indent=1, exclude_defaults=True), encoding="utf-8")
                     else:
                         sem_subir += 1
+                    if UMA_JULGADA:
+                        break
                     if pr25:  # a próxima prancheta corrige o que o juiz viu no visual
                         feedback_visual = f"o juiz deu {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
                     if ver.nota >= juiz.NOTA_APROVA and not ver.erro_de_fato:
