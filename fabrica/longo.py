@@ -378,19 +378,24 @@ def capitulos(rot: RoteiroLongo, durs: list[float], corte: float) -> list[tuple[
     return marcas + [(round(t), "What they share")]
 
 
-def capa(trechos: list[dict], texto: str, destino: Path) -> bool:
-    """Miniatura 1280x720: o plano com mais gente em cena (corpo ou médio), com o texto da capa. Sem ela o vídeo sai igual."""
-    def gente(par):
-        p = par[1]
-        return (p["quadro"] in ("corpo", "medio"), len(p["atores"]), -len(p["coisas"]))
-    t, p = max(((t, p) for t in trechos for p in t["props"]["planos"][1:]), key=gente)
-    props = {**t["props"], "capitulo": None, "capa": {"texto": texto}}
+def capa(pasta: Path, rot: RoteiroLongo, destino: Path) -> bool:
+    """Miniatura 1280x720: um plano fechado do capítulo que mais fala as palavras da capa, com o texto à esquerda e a cena
+    à direita. Lê os props gravados de cada trecho: dá para refazer sem renderizar o vídeo. Sem ela o vídeo sai igual."""
+    alvo = set(re.findall(r"[a-z]{3,}", rot.capa.lower())) - {"the", "and"}
+    falam = [sum(w in alvo for f in c.falas for w in re.findall(r"[a-z]+", f.fala.lower())) for c in rot.capitulos]
+    sub = pasta / f"c{falam.index(max(falam)) + 1}"
+    if not (sub / "props.json").exists():
+        return False
+    base = json.loads((sub / "props.json").read_text(encoding="utf-8"))
+    p = max(base["planos"][1:], key=lambda p: (p["quadro"] == "medio", p["quadro"] == "corpo", any(a["fig"] == "heroi" for a in p["atores"]),
+                                               len(p["atores"]) <= 2, -len(p["coisas"])))
+    props = {**base, "capitulo": None, "capa": {"texto": rot.capa}}
     arq = destino.with_name("props-capa.json")
     arq.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
     wav = PASTA_RENDER / "public" / props["audio"]  # o áudio não toca num quadro parado, mas o arquivo precisa existir
     criou = not wav.exists()
     if criou:
-        wav.write_bytes((t["video"].parent / "narracao.wav").read_bytes())
+        wav.write_bytes((sub / "narracao.wav").read_bytes())
     try:
         r = subprocess.run(["npx", "remotion", "still", "src/index.ts", "OrbitaLongo", str(destino.resolve()), f"--props={arq.resolve()}",
                             f"--frame={int((p['t'] + p['d'] * 0.6) * lenda.FPS)}", "--scale=0.6667", "--image-format=jpeg", "--jpeg-quality=88",
@@ -452,9 +457,12 @@ def produzir(slug: str, dia: date, tema: str | None = None) -> dict:
         raise ErroFabrica(f"{slug}.yaml sem o bloco 'longo'")
     pasta, reg = pasta_longo(slug, dia), registro(slug, dia)
     video, arq_meta, arq_rot = pasta / "video.mp4", pasta / "meta.json", pasta / "roteiro.json"
-    if reg.get("status") == "pronto" and video.exists() and arq_meta.exists():
+    if video.exists() and arq_meta.exists():  # meta.json só é gravado depois da checagem: o longo veio pronto no artefato
+        meta = json.loads(arq_meta.read_text(encoding="utf-8"))
+        if arq_rot.exists():  # um quadro parado, segundos: leva uma correção da capa a um longo pronto e ainda não agendado
+            capa(pasta, RoteiroLongo.model_validate_json(arq_rot.read_text(encoding="utf-8")), pasta / "capa.jpg")
         print(f"[longo] {slug} {dia}: já pronto, pulando", flush=True)
-        return reg
+        return atualizar(slug, dia, status="pronto", titulo=meta["titulo"], duracao=meta["duracao"], minutos=meta.get("minutos"))
     tema = tema or reg.get("tema") or escolher_tema(slug, dia)
     atualizar(slug, dia, tema=tema, status="produzindo")
     print(f"[longo] {slug} {dia}: tema = {tema}", flush=True)
@@ -477,7 +485,7 @@ def produzir(slug: str, dia: date, tema: str | None = None) -> dict:
     problemas, volume = checar(video, sum(durs))
     if problemas:
         raise ErroFabrica("longo reprovado na checagem: " + "; ".join(problemas))
-    tem_capa = capa(trechos, rot.capa, pasta / "capa.jpg")
+    tem_capa = capa(pasta, rot, pasta / "capa.jpg")
     for t in trechos:  # o artefato guarda só o vídeo final (prancheta, voz e props de cada trecho ficam)
         t["video"].unlink(missing_ok=True)
     t3 = time.time()

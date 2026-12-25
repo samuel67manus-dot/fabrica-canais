@@ -244,7 +244,8 @@ const LegendaLarga = ({ s, L, cor }: { s: number; L: V6Props["legendas"]; cor: s
 };
 const Cartela = ({ c, s, cor }: { c: NonNullable<OrbitaProps["capitulo"]>; s: number; cor: string }) => { const u = suaviza(s / 0.3) * (1 - suaviza((s - 3.4) / 0.3)); return s > 3.7 ? null :
   <div style={{ position: "absolute", left: 70 - (1 - u) * 420, top: 56, opacity: u, display: "flex", alignItems: "center", gap: 26, filter: "drop-shadow(0 6px 0 rgba(24,15,33,.75))" }}><div style={{ ...TXT(170, 0.14), color: cor }}>{c.n}</div><div><div style={{ ...TXT(66), textTransform: "uppercase" }}>{c.nome}</div><div style={{ ...TXT(34), fontWeight: 800 }}>{c.origem}</div></div></div>; };
-const Capa = ({ texto, cor }: { texto: string; cor: string }) => { const ws = texto.toUpperCase().split(" "), m = Math.ceil(ws.length / 2), ls = ws.length > 2 ? [ws.slice(0, m).join(" "), ws.slice(m).join(" ")] : ws, tam = Math.min(250, 1650 / Math.max(...ls.map((l) => l.length)));
+// a cena fica à direita (a janela desloca 380, como no número) e o texto ocupa a coluna da esquerda: linhas de até 9 letras
+const Capa = ({ texto, cor }: { texto: string; cor: string }) => { const ls = texto.toUpperCase().split(" ").reduce<string[]>((a, w) => (a.length && (a[a.length - 1] + " " + w).length <= 9 ? [...a.slice(0, -1), a[a.length - 1] + " " + w] : [...a, w]), []), tam = Math.min(250, 1300 / Math.max(...ls.map((l) => l.length)));
   return <div style={{ position: "absolute", left: 70, top: 70, transform: "rotate(-3deg)", transformOrigin: "0 0", ...TXT(tam, 0.15), filter: "drop-shadow(0 12px 0 rgba(24,15,33,.85))" }}>{ls.map((l, k) => <div key={k} style={{ color: k === ls.length - 1 ? cor : "#fff" }}>{l}</div>)}</div>; };
 
 const entra = (tr: string, u: number): React.CSSProperties => tr === "iris" ? { clipPath: `circle(${u * 118}% at 50% 50%)` } : tr === "cortina" ? { clipPath: `polygon(0 0, ${u * 150}% 0, ${u * 150 - 50}% 100%, 0 100%)` } : { transform: `translateX(${(1 - u) * 100}%)` };
@@ -259,7 +260,7 @@ export const Orbita: React.FC<OrbitaProps> = (props) => {
   const ut = passa.has(i) ? suaviza((s - PL[i].t + 0.034) / 0.24) : 1;
   const sons: [number, string, number][] = PL.flatMap((p, k) => [...(k ? [[p.t - 0.1, "corte", 0.28] as [number, string, number]] : []), ...(p.numero ? [[p.t + 0.12, "numero", 0.85] as [number, string, number]] : []), ...p.sons.map((x): [number, string, number] => [p.t + x.q * p.d, x.nome, x.nome === "assobio" ? 0.4 : 0.65])]);
   const destaque = (PALETAS[props.direcao?.paleta ?? "roxa"] ?? PALETAS.roxa).destaque, L = !!props.largo;
-  const jan = (p: PlanoO): React.CSSProperties | undefined => { if (!L) return undefined; const [k, topo] = janela(p, elenco); return { position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transformOrigin: "0 0", transform: `translate(${960 + (p.numero ? 380 : 0) - 540 * k}px, ${-topo * k}px) scale(${k})` }; };
+  const jan = (p: PlanoO): React.CSSProperties | undefined => { if (!L) return undefined; const [k, topo] = janela(p, elenco); return { position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transformOrigin: "0 0", transform: `translate(${960 + (p.numero || props.capa ? 380 : 0) - 540 * k}px, ${-topo * k}px) scale(${k})` }; };
   return (<LargoCtx.Provider value={L}><AbsoluteFill style={{ background: "#1B1236" }}>
     <Audio src={staticFile(props.audio)} />
     {props.musica && <Audio src={staticFile(props.musica.arquivo)} volume={(q) => (props.silencio?.some(([a, b]) => q / fps >= a && q / fps < b) ? 0 : 1) * (props.musica?.volume ?? 0.1) * interpolate(q / fps, [0, 0.3, props.duracao - 1, props.duracao], [0.4, 1, 1, 0.4], C)} />}

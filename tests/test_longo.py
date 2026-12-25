@@ -148,8 +148,9 @@ def test_publicar_sem_real_e_ensaio_e_metadados_do_longo(estado_tmp, monkeypatch
     with pytest.raises(config.ErroFabrica):
         longo.publicar(SLUG, dia, real=True)                                     # sem vídeo pronto
     (pasta / "video.mp4").write_bytes(b"x")
-    (pasta / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
-    longo.atualizar(SLUG, dia, status="pronto")
+    (pasta / "meta.json").write_text(json.dumps(meta | {"duracao": 599.5}), encoding="utf-8")
+    longo.atualizar(SLUG, dia, status="produzindo")                              # outra rodada gravou um estado velho por cima
+    assert longo.produzir(SLUG, dia)["status"] == "pronto"                       # vídeo e meta do artefato bastam: não refaz nada
     assert longo.publicar(SLUG, dia, real=False)["ensaio"] is True
     assert "youtube" not in longo.registro(SLUG, dia)
     corpo = publicar_youtube.corpo(canal, meta, config.horario_publicacao(dia, canal["longo"]["horario"]))
