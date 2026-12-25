@@ -188,6 +188,19 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
         erros.append("plano 1: câmera 'chicote' ou 'afasta' borra ou esconde o quadro 0; use outra")
     if not P[0].coisas:
         erros.append("plano 1: o quadro 0 mostra O OBJETO do assunto, grande (coisas com tam 1.6 ou mais), ao lado do apresentador")
+    # 25/12: quadro 0 foi a queixa de 7 em 7 vídeos julgados (objeto tapado, cortado, pequeno ou entrando depois)
+    if P[0].coisas:
+        maior = max(P[0].coisas, key=lambda c: c.tam)
+        h0 = next((a for a in P[0].atores if a.fig == 'host'), None)
+        if maior.tam < 1.6 or maior.atras or maior.q > 0 or maior.mov in ('surge', 'cai', 'cruza_dir', 'cruza_esq', 'voa_camera', 'chove'):
+            erros.append(f"plano 1: '{maior.obj}' tem que estar inteiro na tela desde o quadro 0: tam 1.6 ou mais, q 0, sem 'atras' e sem entrar depois (surge, cai, cruza)")
+        if h0 and abs(maior.x - h0.x) < 90 + 110 * maior.tam:
+            erros.append(f"plano 1: o apresentador e '{maior.obj}' se tapam no quadro 0; ponha um em cada lado (dupla em 320 e 770)")
+        for c in P[0].coisas:
+            if c is not maior and (c.tam < 1.0 or abs(c.x - maior.x) < 110 * (c.tam + maior.tam)):
+                erros.append(f"plano 1: '{c.obj}' fica pequeno ou escondido atrás de '{maior.obj}' no quadro 0; aumente e afaste, ponha na mão do apresentador (mao_dir) ou tire")
+        if len(P[0].coisas) > 3:
+            erros.append('plano 1: no máximo 3 objetos no quadro 0; quem vê mudo tem 1 segundo para entender')
     if len({p.fundo for p in P}) < 4:
         erros.append("menos de 4 cenários diferentes")
     if len({p.quadro for p in P}) < 3:
@@ -229,7 +242,9 @@ def _pedido(canal: dict, rot: dict, cenas: list[dict], dr: dict | None) -> str:
     cat = "\n".join(f"- {n}: {t}" for n, t in cenarios(canal).items())
     ap = apresentador(canal)
     return (f"Canal: {canal['nome']} ({canal['idioma']}). Estilo: {canal['estilo'].strip()}\n"
-            f"Título do vídeo: {rot.get('titulo', '')}\nPalavra-chave (o OBJETO do quadro 0): {rot.get('palavra_chave', '')}\n\n"
+            f"Título do vídeo: {rot.get('titulo', '')}\nPalavra-chave (o OBJETO do quadro 0): {rot.get('palavra_chave', '')}\n"
+            "Quadro 0 (plano 1): esse objeto inteiro e grande (tam 1.6+, q 0, sem 'atras', sem surgir depois), o apresentador ao lado sem tapar "
+            "(um em 320, outro em 770), no máximo 3 objetos, e a cena já mostra o que o texto do gancho diz (texto 'escuro' pede luz 'noite').\n\n"
             f"Apresentador fixo do canal (id 'host'; não muda de roupa): {m.get('quem', '')} "
             f"Figura: {ap.model_dump_json(exclude={'id'})}\n\n"
             f"Direção do canal: {m.get('direcao', '').strip()}\n\n"
