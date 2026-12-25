@@ -234,7 +234,7 @@ def _pedido(canal: dict, rot: dict, cenas: list[dict], dr: dict | None) -> str:
             f"Figura: {ap.model_dump_json(exclude={'id'})}\n\n"
             f"Direção do canal: {m.get('direcao', '').strip()}\n\n"
             f"Fala, uma cena por linha (corte cada uma em trechos de 1 a 6 palavras):\n" + "\n".join(linhas) + "\n\n"
-            f"Cenários do canal (use só estes nomes):\n{cat}\n\nObjetos prontos: {', '.join(OBJETOS)}.\n"
+            f"Cenários do canal (use só estes nomes):\n{cat}\n\nObjetos prontos: {', '.join(OBJETOS)}. ('carrinho' é carrinho de supermercado; carro, moto ou outro veículo se desenha em 'desenhos'.)\n"
             + ("\n" + _texto_direcao(dr) if dr else ""))
 
 
