@@ -445,25 +445,61 @@
       }
     },
     "2026-12-26": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.4,
+        "valores": {
+          "batida_s": 2.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "B",
       "cenas_tipos": [
         "gancho",
+        "lista",
+        "numero",
         "numero",
         "comparacao",
-        "lista",
         "revelacao",
         "passos",
         "lista",
         "final"
       ],
-      "duracao": 34.81,
+      "conferencia": {
+        "motivo": "pronto",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 34.865,
       "estrutura": "Mito x verdade: o que todo mundo acha que acontece x o que acontece de verdade",
+      "juiz_problemas": [
+        "9a 0 s (q00): o objeto está certo (vaso sanitário), mas é pequeno, fica no topo e está parado. O centro é ocupado por texto e um círculo vazio. Não há água, redemoinho nem sucção.",
+        "9b 0-3 s (q00): texto e fala combinam ('SUGA'), mas a frase é morna. Todo mundo já acha que o vaso suga, então não há surpresa nem risco. O contraste forte do título (25 copos x 1 balde) não aparece no quadro 0 nem na fala, e só começa aos 7,7 s.",
+        "3-7,6 s (q01, q02): o mito chega depois da verdade. O gancho já disse que o vaso suga, e a cena seguinte pergunta se a água empurra. Isso entrega a resposta e enfraquece o 'mito x verdade'."
+      ],
+      "mecanismo_gancho": "cenario_voce",
       "nota": 10.0,
-      "nota_juiz": 6.0,
-      "pauta": "Como o zíper foi inventado e por que ele nunca solta",
+      "nota_juiz": 6.4,
+      "palavra_chave": "descarga",
+      "pauta": "Como a descarga do vaso funciona (sifão)",
       "recuperado_do_artefato": true,
       "roteiro_por": "claude-code",
+      "skills_faltando": [],
       "status": "pronto",
-      "titulo": "O primeiro zíper abria sozinho. O de hoje não solta"
+      "titulo": "Descarga: 25 copos não fazem o que 1 balde faz",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-26T21:46:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "Sj3AKvEfksg",
+        "ok": true,
+        "url": "https://youtube.com/shorts/Sj3AKvEfksg"
+      }
     }
   },
   "lenda-viva": {
@@ -567,17 +603,29 @@
       }
     },
     "2026-12-26": {
-      "duracao": 69.11191666666667,
+      "conferencia": {
+        "motivo": "pronto",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 40.194208333333336,
       "formato": "nasceu",
       "metodo": "orbita-v6",
       "motor_voz": "edge",
-      "nota_juiz": 7.7,
+      "nota_juiz": 7.6,
       "pauta": "Leprechaun: o duende irlandês e o pote de ouro no fim do arco-íris",
       "roteiro_por": "claude-code",
       "serie_parte": 1,
       "status": "pronto",
-      "titulo": "Você nasceu como um Leprechaun | Parte 1",
-      "voltas": 6
+      "titulo": "Leprechaun: pegaram o duende, mas nunca o ouro dele",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-26T22:01:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "2H0EGWn_plc",
+        "ok": true,
+        "url": "https://youtube.com/shorts/2H0EGWn_plc"
+      }
     },
     "2026-12-27": {
       "duracao": 71.55783333333333,
@@ -690,17 +738,29 @@
       }
     },
     "2026-12-26": {
-      "duracao": 71.28204166666667,
+      "conferencia": {
+        "motivo": "pronto",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 33.519041666666666,
       "formato": "nasceu",
       "metodo": "orbita-v6",
       "motor_voz": "edge",
-      "nota_juiz": 7.0,
+      "nota_juiz": 7.8,
       "pauta": "Leprechaun: o duende irlandês e o pote de ouro no fim do arco-íris",
       "roteiro_por": "par",
       "serie_parte": 1,
       "status": "pronto",
-      "titulo": "You Were Born as a Leprechaun | Part 1",
-      "voltas": 1
+      "titulo": "Leprechaun: They Caught Me, But Never My Gold",
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2026-12-26T23:58:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "K3WkTCeARkM",
+        "ok": true,
+        "url": "https://youtube.com/shorts/K3WkTCeARkM"
+      }
     },
     "2026-12-27": {
       "duracao": 75.78304166666666,
@@ -1594,6 +1654,11 @@
       }
     },
     "2026-12-26": {
+      "conferencia": {
+        "motivo": "pronto",
+        "refeito": true,
+        "tentativas": 1
+      },
       "duracao": 35.109,
       "episodio": 5,
       "metodo": "serie",
@@ -1602,7 +1667,14 @@
       "pauta": "os-sem-manual episódio 05",
       "roteiro_por": "serie",
       "status": "pronto",
-      "titulo": "Ela PAROU o mundo inteiro. E travou junto | Os Sem-Manual #5"
+      "titulo": "Ela PAROU o mundo inteiro. E travou junto | Os Sem-Manual #5",
+      "youtube": {
+        "agendado_para": "2026-12-26T22:24:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "6XwqzdPn2NQ",
+        "ok": true,
+        "url": "https://youtube.com/shorts/6XwqzdPn2NQ"
+      }
     }
   },
   "price-time-machine": {
@@ -2708,6 +2780,63 @@
         "id": "gSTajVJ09_w",
         "ok": true,
         "url": "https://youtube.com/shorts/gSTajVJ09_w"
+      }
+    },
+    "2026-12-26": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.9,
+        "valores": {
+          "batida_s": 2.9,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "revelacao",
+        "lista",
+        "passos",
+        "numero",
+        "lista",
+        "revelacao",
+        "revelacao",
+        "mascote",
+        "final"
+      ],
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 37.745,
+      "estrutura": "Mito x verdade: abre com o que todo mundo acha, derruba com a prova",
+      "juiz_problemas": [
+        "9a 0 s (q00): o canguru é o objeto certo e reconhecível, mas pequeno (cerca de 1/10 da altura) e com a pata em cima do anel. O texto domina o quadro. É o mesmo defeito apontado no vídeo do flamingo.",
+        "9b 0 s (q00): o texto diz '4 legs? Try 5', mas a palavra da surpresa, 'tail', não está escrita nem dita no gancho. Quem vê mudo não sabe qual é a quinta perna.",
+        "7b 0-3 s: a fala 'If you count four kangaroo legs, recount' é completa e em 2ª pessoa, mas é um cenário fraco: dá uma ordem e não diz o resultado (a cauda empurra como uma perna)."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 6.3,
+      "palavra_chave": "kangaroo",
+      "pauta": "Why kangaroos walk with five legs (tail as a leg)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Kangaroo tail = leg #5, and it pushes like all four",
+      "voltas": 5,
+      "youtube": {
+        "agendado_para": "2026-12-26T23:08:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "KqQ6Mc3f96s",
+        "ok": true,
+        "url": "https://youtube.com/shorts/KqQ6Mc3f96s"
       }
     }
   }
