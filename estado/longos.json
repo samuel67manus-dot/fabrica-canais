@@ -1,8 +1,15 @@
 {
   "living-legend-tales": {
     "2026-12-26": {
-      "status": "produzindo",
-      "tema": "Brazilian folklore creatures: Saci-Pererê, Iara, Curupira, Mapinguari, Matinta Pereira, Boto"
+      "status": "pronto",
+      "tema": "Brazilian folklore creatures: Saci-Pererê, Iara, Curupira, Mapinguari, Matinta Pereira, Boto",
+      "duracao": 599.5,
+      "minutos": {
+        "pranchetas": 14.9,
+        "render": 165.3,
+        "roteiro": 7.3
+      },
+      "titulo": "6 Brazilian Folklore Creatures, Explained by the Creatures Themselves"
     }
   }
 }
