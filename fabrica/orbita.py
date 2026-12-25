@@ -358,7 +358,8 @@ def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None, dr: dict
         pedido += (f"\nFORMATO 'VOCÊ NASCEU COMO X' (leia a seção com este nome no guia): narrador em 2ª pessoa, vídeo de 60 a 75 s, "
                    f"{lo} a {hi} planos. O herói é o espectador: ele age e reage, não usa rosto `fala*`. "
                    "PLANO 1: só o herói, inteiro e no centro (x 380 a 700), já mostrando o fato estranho da batida 1 "
-                   "(o objeto dele grande, na mão). Sem perseguição e sem segunda figura no plano 1.\n")
+                   "(o objeto dele grande, na mão). Sem perseguição e sem segunda figura no plano 1. "
+                   "Nunca 3 planos seguidos no mesmo fundo com o mesmo enquadramento; 5 cenários ou mais nos 12 primeiros planos.\n")
     if dr:
         pedido += "\n" + _texto_direcao(dr)
     if anterior:
