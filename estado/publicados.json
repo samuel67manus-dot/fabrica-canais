@@ -578,6 +578,19 @@
       "status": "pronto",
       "titulo": "Você nasceu como um Leprechaun | Parte 1",
       "voltas": 6
+    },
+    "2026-12-27": {
+      "duracao": 71.55783333333333,
+      "formato": "nasceu",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.2,
+      "pauta": "Thor vestido de noiva: o disfarce para recuperar o martelo roubado",
+      "roteiro_por": "claude-code",
+      "serie_parte": 2,
+      "status": "pronto",
+      "titulo": "Você nasceu como Thor | Parte 2",
+      "voltas": 5
     }
   },
   "living-legend-tales": {
@@ -687,6 +700,19 @@
       "serie_parte": 1,
       "status": "pronto",
       "titulo": "You Were Born as a Leprechaun | Part 1",
+      "voltas": 1
+    },
+    "2026-12-27": {
+      "duracao": 75.78304166666666,
+      "formato": "nasceu",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.0,
+      "pauta": "Thor vestido de noiva: o disfarce para recuperar o martelo roubado",
+      "roteiro_por": "par",
+      "serie_parte": 2,
+      "status": "pronto",
+      "titulo": "You Were Born as Thor | Part 2",
       "voltas": 1
     }
   },
