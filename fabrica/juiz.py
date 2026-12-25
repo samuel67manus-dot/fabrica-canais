@@ -130,7 +130,8 @@ def julgar(canal: dict, roteiro: dict, cenas: list[dict], video: Path, duracao: 
         "--model", os.environ.get("FABRICA_MODELO_JUIZ", os.environ.get("FABRICA_MODELO_CC", "opus")),
         "--max-turns", "20",
         "--tools", "Read",
-        "--allowedTools", "Read",
+        # só a pasta dos quadros: roteiro contaminado não leva o juiz a ler arquivo de fora
+        "--allowedTools", "Read(./**)",
     ]
     try:
         r = subprocess.run(cmd, cwd=pasta, capture_output=True, text=True, timeout=900, stdin=subprocess.DEVNULL)

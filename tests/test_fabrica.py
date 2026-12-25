@@ -1805,3 +1805,8 @@ def test_toda_skill_listada_nos_canais_existe():
             assert "[skill cortada" not in pac.texto, f"{arq.name}: {etapa} passou do limite de tamanho"
             usadas |= set(pac.usadas)
     assert "metodo-viral-animado" in usadas
+
+
+def test_juiz_so_le_a_pasta_dos_quadros():
+    fonte = (DADOS.parent.parent / "fabrica" / "juiz.py").read_text(encoding="utf-8")
+    assert '"--allowedTools", "Read(./**)"' in fonte and "cwd=pasta" in fonte
