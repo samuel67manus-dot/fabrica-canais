@@ -636,7 +636,7 @@ def test_video_de_rodada_anterior_recupera_estado_sem_refazer(monkeypatch, tmp_p
 
 def test_orcamento_em_palavras_bate_com_a_checagem(canal, rot):
     orc = roteiro.orcamento(canal)
-    assert 60 < orc["min"] < orc["max"] < 115 and orc["gancho"] <= 8 and orc["cena"] == 18
+    assert 60 < orc["min"] < orc["max"] < 115 and orc["gancho"] <= 12 and orc["cena"] == 18
     longo = rot.model_copy(deep=True)
     longo.cenas[1].fala = " ".join(["word"] * 60)
     erros = roteiro.validar_roteiro(longo, canal)

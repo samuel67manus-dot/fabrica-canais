@@ -65,7 +65,8 @@ público; quem sai, sai no começo. A duração alvo vem no pedido (curta; a com
       fósforo, não só a chama); emoji genérico ou objeto errado (máx. 6); 
    b) gancho em camadas: visual + texto na tela + fala dizem a MESMA coisa forte no 1º segundo; a palavra que
       cria a surpresa está escrita no quadro 0, não cortada no meio da frase (máx. 7);
-   c) a fala do gancho é uma frase inteira até ~2,5 s; frase cortada no meio ("Se você riscar fósforo na
+   c) a fala do gancho é uma frase inteira até ~4 s (25/12: era 2,5 s; os virais medidos fecham regra e risco
+      na 1ª frase em até 4 s); frase cortada no meio ("Se você riscar fósforo na
       parede,") sem o resultado (máx. 6);
    d) a tela muda a cada 2 s no máximo e nunca fica vazia (fundo + legenda só) nas trocas de cena (máx. 7);
    e) o que a fala diz a tela mostra ao mesmo tempo (fala "fica amarelo" com o bicho verde é problema) (máx. 7);

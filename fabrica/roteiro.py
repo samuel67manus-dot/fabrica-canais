@@ -303,7 +303,7 @@ def orcamento(canal: dict) -> dict:
     n_med = (n_min + n_max) // 2
     pausas = 0.18 * (n_med - 1) + 0.35
     return {"min": int((lo - pausas) * pps) + 1, "max": int((hi - pausas) * pps),
-            "gancho": int(2.6 * pps), "cena": int(7 * pps), "pps": pps}
+            "gancho": int(4.0 * pps), "cena": int(7 * pps), "pps": pps}  # 25/12: gancho até 4 s (era 2,6): regra e risco na 1ª frase, como nos virais medidos
 
 
 def _chave_cache(canal: dict, pauta: str, feedback: str, contexto: str = "") -> str:
