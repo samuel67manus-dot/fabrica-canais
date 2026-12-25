@@ -461,13 +461,12 @@
       "braco": "B",
       "cenas_tipos": [
         "gancho",
+        "revelacao",
         "lista",
-        "numero",
-        "numero",
         "comparacao",
+        "numero",
         "revelacao",
         "passos",
-        "lista",
         "final"
       ],
       "conferencia": {
@@ -475,23 +474,23 @@
         "refeito": true,
         "tentativas": 1
       },
-      "duracao": 34.865,
+      "duracao": 37.585,
       "estrutura": "Mito x verdade: o que todo mundo acha que acontece x o que acontece de verdade",
       "juiz_problemas": [
-        "9a 0 s (q00): o objeto está certo (vaso sanitário), mas é pequeno, fica no topo e está parado. O centro é ocupado por texto e um círculo vazio. Não há água, redemoinho nem sucção.",
-        "9b 0-3 s (q00): texto e fala combinam ('SUGA'), mas a frase é morna. Todo mundo já acha que o vaso suga, então não há surpresa nem risco. O contraste forte do título (25 copos x 1 balde) não aparece no quadro 0 nem na fala, e só começa aos 7,7 s.",
-        "3-7,6 s (q01, q02): o mito chega depois da verdade. O gancho já disse que o vaso suga, e a cena seguinte pergunta se a água empurra. Isso entrega a resposta e enfraquece o 'mito x verdade'."
+        "9b/9c 0-2,9 s (q00): a tela já diz 'Descarga suga, copo não', mas a primeira frase falada ('Quando você dá descarga, o vaso suga.') é só o óbvio. A surpresa do copo só se completa na voz em 5,3 s ('e nada').",
+        "9e 6,8 s (q02): logo depois de 'e nada', na fala 'que empurrava?', o vaso aparece em redemoinho e sem o papel, como se a descarga tivesse funcionado. Isso contradiz o teste do copo que acabou de falhar.",
+        "0 s e 3,4 s (q00, q01): o copo flutua. Em q00 a mão da apresentadora está apoiada no vaso e, em q01, o copo despeja sozinho, sem mão. O teste 'você despeja' perde força para quem vê mudo."
       ],
       "mecanismo_gancho": "cenario_voce",
       "nota": 10.0,
-      "nota_juiz": 6.4,
+      "nota_juiz": 8.1,
       "palavra_chave": "descarga",
       "pauta": "Como a descarga do vaso funciona (sifão)",
       "recuperado_do_artefato": true,
       "roteiro_por": "claude-code",
       "skills_faltando": [],
       "status": "pronto",
-      "titulo": "Descarga: 25 copos não fazem o que 1 balde faz",
+      "titulo": "A descarga do vaso suga, e um copo de água não",
       "voltas": 6,
       "youtube": {
         "agendado_para": "2026-12-26T21:46:00Z",
@@ -2799,13 +2798,12 @@
       "braco": "B",
       "cenas_tipos": [
         "gancho",
-        "revelacao",
         "lista",
         "passos",
         "numero",
-        "lista",
         "revelacao",
-        "revelacao",
+        "comparacao",
+        "numero",
         "mascote",
         "final"
       ],
@@ -2814,22 +2812,22 @@
         "refeito": true,
         "tentativas": 1
       },
-      "duracao": 37.745,
+      "duracao": 40.865,
       "estrutura": "Mito x verdade: abre com o que todo mundo acha, derruba com a prova",
       "juiz_problemas": [
-        "9a 0 s (q00): o canguru é o objeto certo e reconhecível, mas pequeno (cerca de 1/10 da altura) e com a pata em cima do anel. O texto domina o quadro. É o mesmo defeito apontado no vídeo do flamingo.",
-        "9b 0 s (q00): o texto diz '4 legs? Try 5', mas a palavra da surpresa, 'tail', não está escrita nem dita no gancho. Quem vê mudo não sabe qual é a quinta perna.",
-        "7b 0-3 s: a fala 'If you count four kangaroo legs, recount' é completa e em 2ª pessoa, mas é um cenário fraco: dá uma ordem e não diz o resultado (a cauda empurra como uma perna)."
+        "9b (leve), 0 s (q00): o texto diz 'KANGAROO TAIL = 5TH LEG' e a fala diz 'your tail walks'. As duas combinam, mas a surpresa maior, a do título (empurra tanto quanto as quatro patas), não aparece no gancho e só chega aos 25 s.",
+        "0 s (q00): a cauda está curta, meio escondida atrás da coxa, e o tênis fica no chão ao lado do pé. Para quem vê mudo, pode parecer só mais uma perna. O apresentador ocupa mais tela que a cauda. A legenda 'If you're a' cobre a mão e o olho dele.",
+        "9e, 26,0 s (q07): na hora do pagamento, a fala já diz 'the front' e a caixa da direita está vazia. Falta o canguru que faz a comparação, e os dois ponteiros são pequenos demais para ler o empate no celular."
       ],
       "mecanismo_gancho": "cenario_voce",
       "nota": 10.0,
-      "nota_juiz": 6.3,
-      "palavra_chave": "kangaroo",
+      "nota_juiz": 8.1,
+      "palavra_chave": "kangaroo tail",
       "pauta": "Why kangaroos walk with five legs (tail as a leg)",
       "roteiro_por": "claude-code",
       "skills_faltando": [],
       "status": "pronto",
-      "titulo": "Kangaroo tail = leg #5, and it pushes like all four",
+      "titulo": "A kangaroo tail pushes as hard as all four legs",
       "voltas": 5,
       "youtube": {
         "agendado_para": "2026-12-26T23:08:00Z",

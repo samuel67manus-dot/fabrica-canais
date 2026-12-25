@@ -4,30 +4,30 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 9,
-      "n": 5,
+      "seguidores": 12,
+      "n": 6,
       "recentes": [
-        "Polifemo: o ciclope cegado por \"Ninguém\"",
+        "Leprechaun: pegaram o duende, mas nunca o ouro dele",
         "Momotarō: o menino que nasceu de um pêssego (ou não?)",
-        "Saci-Pererê: uma perna só e ninguém me alcança",
-        "Iara: antes da sereia, existia um homem-peixe",
-        "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?"
+        "Caipora: a guardiã da mata que cobra pedágio em fumo",
+        "Polifemo: o ciclope cegado por \"Ninguém\"",
+        "Saci-Pererê: uma perna só e ninguém me alcança"
       ],
-      "mediana_views": 14,
+      "mediana_views": 666.5,
       "top": [
+        [
+          "Saci-Pererê: uma perna só e ninguém me alcança",
+          1322,
+          67.43
+        ],
         [
           "O Curupira: por que nenhum caçador me acha",
           1319,
           62.28
         ],
         [
-          "Saci-Pererê: uma perna só e ninguém me alcança",
-          1309,
-          null
-        ],
-        [
-          "Polifemo: o ciclope cegado por \"Ninguém\"",
-          543,
+          "Momotarō: o menino que nasceu de um pêssego (ou não?)",
+          1298,
           null
         ]
       ],
@@ -35,7 +35,7 @@
         [
           "Iara: antes da sereia, existia um homem-peixe",
           14,
-          0
+          46.68
         ],
         [
           "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?",
@@ -43,15 +43,15 @@
           null
         ]
       ],
-      "retencao_media": 31.1,
-      "retencao_top": 62.3,
-      "retencao_fracos": 0.0,
-      "assistido_s": 12.5,
-      "engajamento_mediano": 1.76
+      "retencao_media": 58.8,
+      "retencao_top": 64.9,
+      "retencao_fracos": 46.7,
+      "assistido_s": 21.0,
+      "engajamento_mediano": 1.67
     }
   },
   "fabrica": {
-    "feitos": 6,
+    "feitos": 7,
     "problemas_recentes": []
   },
   "tendencias": [
@@ -62,17 +62,17 @@
     "Final: corte no instante da virada e emende na 1ª frase, sem despedida. Num caso relatado pela Toptal, tirar 1 s do fim levou a retenção de 83% para 88%. O replay soma view, mas só 'engaged views' con"
   ],
   "linhas": [
-    "youtube: mediana 14 views. O que mais funcionou: \"O Curupira: por que nenhum caçador me acha\" (1319 views, 62% assistido); \"Saci-Pererê: uma perna só e ninguém me alcança\" (1309 views); \"Polifemo: o ciclope cegado por \"Ninguém\"\" (543 views).",
+    "youtube: mediana 666 views. O que mais funcionou: \"Saci-Pererê: uma perna só e ninguém me alcança\" (1322 views, 67% assistido); \"O Curupira: por que nenhum caçador me acha\" (1319 views, 62% assistido); \"Momotarō: o menino que nasceu de um pêssego (ou não?)\" (1298 views).",
     "youtube: o que menos funcionou: \"Iara: antes da sereia, existia um homem-peixe\" (14); \"Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?\" (0).",
-    "youtube: os mais vistos seguram 62.3% do vídeo; os menos vistos, 0.0%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: os mais vistos seguram 64.9% do vídeo; os menos vistos, 46.7%. Gancho e ritmo pesam mais que o tema.",
     "tendência (2026-12-21): Tema: o terror folclórico em POV é a surpresa do ano no TikTok, segundo a Exolyt (abr/2026; dados em inglês, sem número para o Brasil). Abra com o personagem dando um aviso ao espectador, no molde 'vo",
     "tendência (2026-12-21): Data: 21/12 (solstício/Yule) foi o dia de maior volume de folclore em 2025, com quase 40 mil posts contra 19 mil no Halloween (Exolyt, dados em inglês). Se a lenda permitir, use a noite do solstício; ",
     "tendência (2026-12-21): Duração: mire em 25-30 s. Quase metade dos Shorts virais tem 20-40 s (Resourcera, via Toptal) e 53% de 507 criadores apontam menos de 30 s como melhor para views (Adobe, mar/2026; é opinião, não mediç"
   ],
   "avisos": [
-    "\"Polifemo: o ciclope cegado por \"Ninguém\"\" ganhou 543 views em um dia; os outros ganharam 0",
-    "\"Saci-Pererê: uma perna só e ninguém me alcança\" ganhou 88 views em um dia; os outros ganharam 0"
+    "\"Momotarō: o menino que nasceu de um pêssego (ou não?)\" ganhou 1298 views em um dia; os outros ganharam 0",
+    "\"Polifemo: o ciclope cegado por \"Ninguém\"\" ganhou 652 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798170164,
+  "em": 1798224985,
   "data": "2026-12-25"
 }
