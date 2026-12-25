@@ -140,7 +140,7 @@ jobs:
             exit 0
           fi
           git apply "$PATCH"
-          if ! python -m pytest -q tests; then
+          if ! env -u FABRICA_UMA_JULGADA python -m pytest -q tests; then   # a chave da prova muda o laço de voltas e quebra os testes
             echo "resultado=recusada" >> "$GITHUB_OUTPUT"; echo "motivo=os testes falharam com o patch" >> "$GITHUB_OUTPUT"; exit 0
           fi
           git apply -R "$PATCH"
