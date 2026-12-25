@@ -1819,3 +1819,10 @@ def test_prova_da_melhoria_para_no_primeiro_video_julgado():
     for arq in ("__main__.py", "lenda.py"):
         assert "if UMA_JULGADA" in (raiz / "fabrica" / arq).read_text(encoding="utf-8") or "UMA_JULGADA and melhor" in (raiz / "fabrica" / arq).read_text(encoding="utf-8")
     assert "FABRICA_UMA_JULGADA" not in (raiz / ".github" / "workflows" / "fabrica.yml").read_text(encoding="utf-8")
+
+
+def test_texto_do_gancho_usa_as_palavras_da_fala(canal, rot):
+    r = rot.model_copy(deep=True)
+    assert not any("outra coisa que a fala" in e for e in roteiro.validar_roteiro(r, canal))
+    r.cenas[0].fala, r.cenas[0].texto = "A smooth golf ball would fly half as far.", "SANDED SPHERE: REDUCED RANGE"
+    assert any("outra coisa que a fala" in e for e in roteiro.validar_roteiro(r, canal))
