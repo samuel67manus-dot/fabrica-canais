@@ -51,7 +51,11 @@ Só vale quando o pedido traz a linha FORMATO 'VOCÊ NASCEU COMO X'. O resto des
   descobre a si mesmo. Abra com o que a direção do dia pedir, mas nesta situação. O último plano volta a ela.
   É o quadro que o feed mostra: só o herói, inteiro e no centro (x 380 a 700), com o objeto do fato estranho grande na
   mão. Perseguição, segunda figura e plano geral ficam do plano 2 em diante.
-- **36 a 54 planos**, 1 a 5 palavras cada. 9 a 14 cenários. Uma cena (mesmo lugar e hora) dura de 3 a 6 planos, depois muda.
+- **36 a 54 planos**, 1 a 5 palavras cada. 9 a 14 cenários. Uma cena (mesmo lugar e hora) dura de 2 a 5 planos, depois muda.
+  Dentro da cena, cada plano troca o enquadramento ou o objeto: 3 planos seguidos no mesmo fundo com o mesmo
+  enquadramento contam como um só (regra 5 de `skills/metodo-viral-animado`). Nos 12 primeiros planos, 5 cenários ou mais.
+- **Escada e colheita:** os 3 degraus da escada do roteiro têm o mesmo desenho, cada vez maior (1 cauda, 5, 9). O objeto
+  plantado no começo aparece pequeno e sem destaque, e volta grande no último plano.
 - **A vida tem fases, e cada fase tem a sua cara:** lugar, luz e companhia mudam quando a história muda de fase (nascer,
   o lugar e o poder, o primeiro humano, a virada, a fraqueza, o fim). Quem olha só os quadros percebe 5 ou 6 capítulos.
 - **"Você" na tela:** mostre o que o herói vê e faz. "Seus pés" = close nos pés. "Um pescador te vê" = o pescador de frente,

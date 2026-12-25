@@ -158,19 +158,28 @@ It is your back."
 Regras:
 1) Batida 1 = premissa e gancho na mesma frase: começa com "Você nasceu como X" (PT) e "You were born as X" (EN) e já
    traz o fato mais estranho do corpo ou do poder dele. Nada antes disso. No máximo 11 palavras: a fórmula e o fato
-   em até 6 palavras. A batida 2 ou a 3 diz o porquê desse fato (ou o que ele causa); a última batida volta a ele.
+   em até 6 palavras. Melhor ainda se o fato já é a regra do jogo e o risco ("uma cauda nova a cada 100 anos").
+   A batida 2 ou a 3 diz o porquê desse fato (ou o que ele causa); a última batida volta a ele.
 2) Sempre 2ª pessoa e presente: "você acorda", "seus pés", "you wake up", "your feet". Nunca "eu"; nunca "ele" ou "ela"
    para o personagem. Crença é dita pelos outros: "os pescadores contam que você...", "sailors say you...".
-3) Uma frase por batida, 4 a 14 palavras, fácil de falar. De {bmin} a {bmax} batidas. Total PT entre {pmin} e {pmax}
+3) Uma frase por batida, 4 a 14 palavras, fácil de falar e ligada à anterior (nada de telegrama). Exceção: 1 ou 2
+   falas de reação de 1 a 4 palavras, com voz de gente ("Opa.", "Claro, a chuva."), na virada e no fim. De {bmin} a {bmax} batidas. Total PT entre {pmin} e {pmax}
    palavras; EN entre {emin} e {emax}. O EN vai para o canal líder: escreva natural, não traduza ao pé da letra.
 4) A história é uma vida, nesta ordem: (a) nascer e descobrir o corpo estranho; (b) o lugar onde você vive e a sua regra
-   ou poder; (c) o primeiro humano que cruza o seu caminho e o que você faz com ele; (d) a virada: o que quase ninguém
-   sabe sobre você, antes de 60% das batidas; (e) a sua fraqueza, o seu preço ou o que você nunca pode fazer; (f) o fim, que emenda na batida 1.
+   ou poder; (c) o primeiro humano que cruza o seu caminho e o que você faz com ele; (d) a virada, perto da metade
+   (antes de 55% das batidas): a situação vira contra você, ou aparece o que quase ninguém sabe sobre você; (e) a sua
+   fraqueza, o seu preço ou o que você nunca pode fazer; (f) perto do fim, uma batida marca o que é real no mundo de
+   hoje, com data ou número que a pesquisa confirmou ("E essa parte é real. Em 2022, a pedra rachou ao meio.");
+   (g) o fim, que emenda na batida 1.
+   O meio é uma ESCADA COM CONTADOR: a mesma coisa cresce em 3 degraus, com o número dito em cada um (1 cauda,
+   5 caudas, 9 caudas), cada degrau mais forte ou mais absurdo. Sem escada vira lista de fatos soltos.
+   PLANTA E COLHE: um objeto ou detalhe aparece nas 5 primeiras batidas sem explicação e volta na última, que muda o
+   sentido dele, de preferência com ironia. O vídeo acaba nessa frase: sem despedida, sem resumo, sem "siga".
 5) Para segurar 60 s: a cada 3 ou 4 batidas, uma batida abre uma pergunta que só a seguinte responde ("Mas tem uma coisa
-   que você não pode fazer."). Cada batida traz um fato, uma ação ou uma virada que se desenha (objeto, ação, lugar).
-   Nada abstrato: "você sente o peso do destino" não se desenha. Humor seco é bem-vindo.
-6) De 1 a 3 números verdadeiros (ano do 1º registro, tamanho, quantidade), cada um com `numero` preenchido na batida em
-   que é dito e escrito com algarismos na fala (ex.: "Em 1560, um padre escreve sobre você.").
+   que você não pode fazer."). Cada batida traz um fato, uma ação ou uma virada que se desenha, e muda de lugar, de
+   objeto ou de distância em relação à anterior. Nada abstrato: "você sente o peso do destino" não se desenha. Humor seco é bem-vindo.
+6) Números verdadeiros, escritos com algarismos na fala (ex.: "Em 1560, um padre escreve sobre você."). `numero` (o
+   número grande na tela) em 1 a 3 batidas: prefira o último degrau da escada e a data do fato real.
 7) Fatos de folclore verificáveis. Pelo menos 2 fontes reais e diferentes em `fontes` (de preferência uma da própria
    cultura). Lenda de outro país: conte como a cultura de origem conta (nome original, lugar, época), sem caricatura,
    sotaque forçado ou deboche.
