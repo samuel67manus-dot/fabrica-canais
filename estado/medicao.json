@@ -3,7 +3,7 @@
   "inicio": "2026-12-20",
   "canais": {
     "tiny-big-facts": {
-      "n": 4,
+      "n": 6,
       "fora_do_experimento": 0,
       "base_antes": 502,
       "base_queda": 4.0,
@@ -47,17 +47,38 @@
           "pct": null,
           "avd_s": null,
           "idade_h": 36.9
+        },
+        {
+          "em": "2026-12-26T12:05+00:00",
+          "id": "23BuvcgW-Go",
+          "titulo": "Hummingbird hover: 80 flaps a second to stay still",
+          "publicado": "2026-12-24T23:04:08Z",
+          "views": 12,
+          "pct": null,
+          "avd_s": null,
+          "idade_h": 37.0
+        },
+        {
+          "em": "2026-12-26T12:05+00:00",
+          "id": "KqQ6Mc3f96s",
+          "titulo": "Kangaroo tail = leg #5, and it pushes like all four",
+          "publicado": "2026-12-25T05:53:43Z",
+          "views": 0,
+          "pct": null,
+          "avd_s": null,
+          "idade_h": 30.2
         }
       ],
-      "veredito": "parcial (4 de 5): acima da queda",
-      "mediana_views_40h": 188.5,
-      "x_queda": 47.1,
-      "x_antes": 0.38,
-      "pct_mediano": null
+      "veredito": "melhorou, ainda abaixo de antes da queda",
+      "mediana_views_40h": 105.0,
+      "x_queda": 26.2,
+      "x_antes": 0.21,
+      "pct_mediano": null,
+      "acao": "manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou"
     },
     "corte-das-coisas": {
-      "n": 4,
-      "fora_do_experimento": 4,
+      "n": 6,
+      "fora_do_experimento": 5,
       "base_antes": 229.0,
       "base_queda": 65.0,
       "videos": [
@@ -100,16 +121,37 @@
           "pct": null,
           "avd_s": null,
           "idade_h": 38.6
+        },
+        {
+          "em": "2026-12-26T12:05+00:00",
+          "id": "uYAnD37URAo",
+          "titulo": "Fita adesiva gruda sem secar: a cola é quase líquida",
+          "publicado": "2026-12-24T21:43:04Z",
+          "views": 22,
+          "pct": null,
+          "avd_s": null,
+          "idade_h": 38.4
+        },
+        {
+          "em": "2026-12-26T12:05+00:00",
+          "id": "Sj3AKvEfksg",
+          "titulo": "Descarga: 25 copos não fazem o que 1 balde faz",
+          "publicado": "2026-12-25T03:57:33Z",
+          "views": 0,
+          "pct": null,
+          "avd_s": null,
+          "idade_h": 32.1
         }
       ],
-      "veredito": "parcial (4 de 5): ainda na faixa da queda",
-      "mediana_views_40h": 60.0,
-      "x_queda": 0.9,
-      "x_antes": 0.26,
-      "pct_mediano": null
+      "veredito": "não melhorou",
+      "mediana_views_40h": 25.5,
+      "x_queda": 0.4,
+      "x_antes": 0.11,
+      "pct_mediano": null,
+      "acao": "distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta"
     },
     "clean-gateway": {
-      "n": 3,
+      "n": 4,
       "fora_do_experimento": 0,
       "base_antes": 122,
       "base_queda": 19.5,
@@ -143,24 +185,34 @@
           "pct": null,
           "avd_s": null,
           "idade_h": 43.7
+        },
+        {
+          "em": "2026-12-26T12:05+00:00",
+          "id": "Xm8FWTxAqxQ",
+          "titulo": "€113M Green Vault heist began days before the raid",
+          "publicado": "2026-12-24T16:11:19Z",
+          "views": 5,
+          "pct": null,
+          "avd_s": null,
+          "idade_h": 43.9
         }
       ],
-      "veredito": "parcial (3 de 5): ainda na faixa da queda",
-      "mediana_views_40h": 4,
+      "veredito": "parcial (4 de 5): ainda na faixa da queda",
+      "mediana_views_40h": 4.5,
       "x_queda": 0.2,
-      "x_antes": 0.03,
+      "x_antes": 0.04,
       "pct_mediano": null
     }
   },
-  "em": "2026-12-26T02:39+00:00",
+  "em": "2026-12-26T17:49+00:00",
   "ab": {
     "variavel": "mecanismo do gancho (a 1ª frase); todo o resto segue as mesmas regras nos 2 braços",
     "regra": "decide com 6 Shorts ou mais em cada braço (somando os 3 canais). Um braço ganha se a mediana relativa for >= 1,2x a do outro e o % assistido não cair mais de 5 pontos. Senão é empate e o próximo teste troca de variável (título com pergunta x afirmação). Regra fixada em 19/12/2026, antes do 1º post do teste.",
     "bracos": {
       "A": {
-        "n": 5,
-        "mediana_rel": 1.0,
-        "mediana_views": 91,
+        "n": 6,
+        "mediana_rel": 2.73,
+        "mediana_views": 60.0,
         "pct_mediano": null,
         "videos": [
           {
@@ -169,7 +221,15 @@
             "titulo": "Great Train Robbery: the Monopoly board that gave them away",
             "views": 4,
             "pct": null,
-            "rel": 1.0
+            "rel": 0.89
+          },
+          {
+            "canal": "clean-gateway",
+            "id": "Xm8FWTxAqxQ",
+            "titulo": "€113M Green Vault heist began days before the raid",
+            "views": 5,
+            "pct": null,
+            "rel": 1.11
           },
           {
             "canal": "corte-das-coisas",
@@ -177,7 +237,7 @@
             "titulo": "Refrigerante sacudido espuma, mas a pressão não sobe",
             "views": 91,
             "pct": null,
-            "rel": 3.14
+            "rel": 4.14
           },
           {
             "canal": "corte-das-coisas",
@@ -185,7 +245,7 @@
             "titulo": "O zíper abria sozinho até perder os ganchos",
             "views": 29,
             "pct": null,
-            "rel": 1.0
+            "rel": 1.32
           },
           {
             "canal": "tiny-big-facts",
@@ -193,7 +253,7 @@
             "titulo": "A falling cat flips with nothing to push on",
             "views": 173,
             "pct": null,
-            "rel": 1.0
+            "rel": 4.68
           },
           {
             "canal": "tiny-big-facts",
@@ -201,12 +261,12 @@
             "titulo": "Flamingos are born gray, then they put on makeup",
             "views": 204,
             "pct": null,
-            "rel": 1.18
+            "rel": 5.51
           }
         ]
       },
       "B": {
-        "n": 4,
+        "n": 8,
         "mediana_rel": 0.6,
         "mediana_views": 8.0,
         "pct_mediano": null,
@@ -217,7 +277,7 @@
             "titulo": "The Mona Lisa got famous by being stolen",
             "views": 4,
             "pct": null,
-            "rel": 1.0
+            "rel": 0.89
           },
           {
             "canal": "clean-gateway",
@@ -225,7 +285,7 @@
             "titulo": "D.B. Cooper jumped. His cash got wet months later",
             "views": 11,
             "pct": null,
-            "rel": 2.75
+            "rel": 2.44
           },
           {
             "canal": "corte-das-coisas",
@@ -233,7 +293,23 @@
             "titulo": "O palito de fósforo não tem fósforo",
             "views": 5,
             "pct": null,
-            "rel": 0.17
+            "rel": 0.23
+          },
+          {
+            "canal": "corte-das-coisas",
+            "id": "uYAnD37URAo",
+            "titulo": "Fita adesiva gruda sem secar: a cola é quase líquida",
+            "views": 22,
+            "pct": null,
+            "rel": 1.0
+          },
+          {
+            "canal": "corte-das-coisas",
+            "id": "Sj3AKvEfksg",
+            "titulo": "Descarga: 25 copos não fazem o que 1 balde faz",
+            "views": 0,
+            "pct": null,
+            "rel": 0.0
           },
           {
             "canal": "tiny-big-facts",
@@ -241,11 +317,27 @@
             "titulo": "Chameleons fake their green with crystals",
             "views": 37,
             "pct": null,
-            "rel": 0.21
+            "rel": 1.0
+          },
+          {
+            "canal": "tiny-big-facts",
+            "id": "23BuvcgW-Go",
+            "titulo": "Hummingbird hover: 80 flaps a second to stay still",
+            "views": 12,
+            "pct": null,
+            "rel": 0.32
+          },
+          {
+            "canal": "tiny-big-facts",
+            "id": "KqQ6Mc3f96s",
+            "titulo": "Kangaroo tail = leg #5, and it pushes like all four",
+            "views": 0,
+            "pct": null,
+            "rel": 0.0
           }
         ]
       }
     },
-    "veredito": "parcial (A 5, B 4; decide com 6 em cada)"
+    "veredito": "A ganha: gancho de contradição/número segue padrão"
   }
 }

@@ -4,37 +4,37 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 12,
-      "n": 6,
+      "seguidores": 14,
+      "n": 7,
       "recentes": [
+        "Caipora: a guardiã da mata que cobra pedágio em fumo",
         "Leprechaun: pegaram o duende, mas nunca o ouro dele",
         "Momotarō: o menino que nasceu de um pêssego (ou não?)",
-        "Caipora: a guardiã da mata que cobra pedágio em fumo",
         "Polifemo: o ciclope cegado por \"Ninguém\"",
         "Saci-Pererê: uma perna só e ninguém me alcança"
       ],
-      "mediana_views": 666.5,
+      "mediana_views": 1195,
       "top": [
         [
           "Saci-Pererê: uma perna só e ninguém me alcança",
-          1322,
-          67.43
+          1333,
+          66.63
         ],
         [
           "O Curupira: por que nenhum caçador me acha",
-          1319,
-          62.28
+          1320,
+          62.22
         ],
         [
           "Momotarō: o menino que nasceu de um pêssego (ou não?)",
-          1298,
+          1304,
           null
         ]
       ],
       "fracos": [
         [
           "Iara: antes da sereia, existia um homem-peixe",
-          14,
+          16,
           46.68
         ],
         [
@@ -43,11 +43,11 @@
           null
         ]
       ],
-      "retencao_media": 58.8,
-      "retencao_top": 64.9,
-      "retencao_fracos": 46.7,
-      "assistido_s": 21.0,
-      "engajamento_mediano": 1.67
+      "retencao_media": 53.0,
+      "retencao_top": 64.4,
+      "retencao_fracos": 41.5,
+      "assistido_s": 18.8,
+      "engajamento_mediano": 1.59
     }
   },
   "fabrica": {
@@ -62,17 +62,17 @@
     "Final: corte no instante da virada e emende na 1ª frase, sem despedida. Num caso relatado pela Toptal, tirar 1 s do fim levou a retenção de 83% para 88%. O replay soma view, mas só 'engaged views' con"
   ],
   "linhas": [
-    "youtube: mediana 666 views. O que mais funcionou: \"Saci-Pererê: uma perna só e ninguém me alcança\" (1322 views, 67% assistido); \"O Curupira: por que nenhum caçador me acha\" (1319 views, 62% assistido); \"Momotarō: o menino que nasceu de um pêssego (ou não?)\" (1298 views).",
-    "youtube: o que menos funcionou: \"Iara: antes da sereia, existia um homem-peixe\" (14); \"Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?\" (0).",
-    "youtube: os mais vistos seguram 64.9% do vídeo; os menos vistos, 46.7%. Gancho e ritmo pesam mais que o tema.",
+    "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
+    "youtube: mediana 1195 views. O que mais funcionou: \"Saci-Pererê: uma perna só e ninguém me alcança\" (1333 views, 67% assistido); \"O Curupira: por que nenhum caçador me acha\" (1320 views, 62% assistido); \"Momotarō: o menino que nasceu de um pêssego (ou não?)\" (1304 views).",
+    "youtube: o que menos funcionou: \"Iara: antes da sereia, existia um homem-peixe\" (16); \"Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?\" (0).",
+    "youtube: os mais vistos seguram 64.4% do vídeo; os menos vistos, 41.5%. Gancho e ritmo pesam mais que o tema.",
     "tendência (2026-12-21): Tema: o terror folclórico em POV é a surpresa do ano no TikTok, segundo a Exolyt (abr/2026; dados em inglês, sem número para o Brasil). Abra com o personagem dando um aviso ao espectador, no molde 'vo",
     "tendência (2026-12-21): Data: 21/12 (solstício/Yule) foi o dia de maior volume de folclore em 2025, com quase 40 mil posts contra 19 mil no Halloween (Exolyt, dados em inglês). Se a lenda permitir, use a noite do solstício; ",
     "tendência (2026-12-21): Duração: mire em 25-30 s. Quase metade dos Shorts virais tem 20-40 s (Resourcera, via Toptal) e 53% de 507 criadores apontam menos de 30 s como melhor para views (Adobe, mar/2026; é opinião, não mediç"
   ],
   "avisos": [
-    "\"Momotarō: o menino que nasceu de um pêssego (ou não?)\" ganhou 1298 views em um dia; os outros ganharam 0",
-    "\"Polifemo: o ciclope cegado por \"Ninguém\"\" ganhou 652 views em um dia; os outros ganharam 0"
+    "\"Caipora: a guardiã da mata que cobra pedágio em fumo\" ganhou 1218 views em um dia; os outros ganharam 1"
   ],
-  "em": 1798252781,
-  "data": "2026-12-25"
+  "em": 1798307423,
+  "data": "2026-12-26"
 }

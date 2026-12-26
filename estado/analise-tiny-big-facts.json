@@ -5,15 +5,15 @@
     "youtube": {
       "plataforma": "youtube",
       "seguidores": 4,
-      "n": 10,
+      "n": 11,
       "recentes": [
+        "How a cat purrs both ways",
         "Kangaroo tail = leg , and it pushes like all four",
         "Hummingbird hover: 80 flaps a second to stay still",
-        "How a cat purrs both ways",
         "Flamingos are born gray, then they put on makeup",
         "Chameleons fake their green with crystals"
       ],
-      "mediana_views": 165.0,
+      "mediana_views": 173,
       "top": [
         [
           "Why does Velcro stick without glue?",
@@ -43,11 +43,11 @@
           10.84
         ]
       ],
-      "retencao_media": 41.1,
-      "retencao_top": 42.7,
-      "retencao_fracos": 39.6,
-      "assistido_s": 24.4,
-      "engajamento_mediano": 0.81
+      "retencao_media": 43.1,
+      "retencao_top": 45.8,
+      "retencao_fracos": 38.8,
+      "assistido_s": 24.0,
+      "engajamento_mediano": 0.79
     },
     "tiktok": {
       "plataforma": "tiktok",
@@ -74,26 +74,25 @@
     ]
   },
   "tendencias": [
-    "Duração: mire em 25–35 s (faixa de muitos Shorts de melhor desempenho; quase metade dos virais fica entre 20–40 s). Corte qualquer segundo morto no final, porque num Short de 30 s cada segundo pesa ce",
-    "Gancho em 0–3 s: diga o número ou o detalhe mais concreto e surpreendente logo na primeira frase, em 2ª pessoa (ex.: 'Your nose can remember 50,000 smells'). Deixe também uma promessa aberta ('wait un",
-    "Primeiro quadro: coloque a primeira frase em legenda grande e de alto contraste em até 0,5 s, porque cerca de 40% das primeiras exibições no TikTok rodam sem som. Tenha movimento na animação já no 1º ",
-    "Formato em alta para corpo humano: 'What happens to your body if...' com escalada por marcos de tempo (1 minuto → 1 dia → 1 semana), em que cada etapa traz uma surpresa nova. Use só cenários lúdicos e",
-    "Uma ideia por vídeo, com o fato logo de cara e a explicação rápida depois. Animais são um tema perene em Shorts. Se o roteiro tiver fatos demais, divida em dois Shorts. Termine a frase final num ponto"
+    "Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras",
+    "Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) ",
+    "Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c",
+    "Duração: não há número oficial nem dado sólido. A mean.ceo sugere 15-30 s para conteúdo rápido e 50-60 s para explicadores, sem citar fonte; teste um fato único na faixa curta e compare só com Shorts ",
+    "Tema a testar (sinal fraco, de um só criador): colocar o espectador na pele de um animal, como 'You are a barn owl hunting in total darkness'. A análise de 89 Shorts dele associa segunda pessoa e hist"
   ],
   "linhas": [
-    "experimento (Shorts curtos com loop, desde 2026-12-20): 4 Shorts novos, mediana 188 views em ~40 h (47.1x a fase da queda, 0.38x a de antes); parcial (4 de 5): acima da queda.",
-    "youtube: mediana 165 views. O que mais funcionou: \"Why does Velcro stick without glue?\" (577 views, 50% assistido); \"How does a cat's tongue clean its fur?\" (542 views, 44% assistido); \"A fish that spits bugs off leaves from 3 meters away\" (446 views, 41% assistido).",
+    "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 6 Shorts novos, mediana 105 views em ~40 h (26.2x a fase da queda, 0.21x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.",
+    "youtube: mediana 173 views. O que mais funcionou: \"Why does Velcro stick without glue?\" (577 views, 50% assistido); \"How does a cat's tongue clean its fur?\" (542 views, 44% assistido); \"A fish that spits bugs off leaves from 3 meters away\" (446 views, 41% assistido).",
     "youtube: o que menos funcionou: \"Why do golf balls have dimples?\" (5); \"Why can a gecko walk up glass?\" (3).",
-    "youtube: os mais vistos seguram 42.7% do vídeo; os menos vistos, 39.6%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: os mais vistos seguram 45.8% do vídeo; os menos vistos, 38.8%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto é uma asa branca solta, que lembra asa de anjo ou de pomba, e não um beija-flor. Só a palavra escrita diz do que é o vídeo. Teto 6.; 7a, vídeo inteiro (q00 a q11): em nenhum quadro visto aparece um pássaro. O POV é 'você é um beija-flor', mas a tela mostra asa, símbolo ∞, helicóptero, espiral, olho humano e flor.; 9b 0 s (q00): as três camadas não dizem a mesma coisa. O texto dá '80 flaps/second' e a fala diz 'hovering means sprinting'. A surpresa (bater 80 vezes para ficar parado) não está escrita no quadro 0, e o número só é falado depois dos 3 s.",
-    "tendência (2026-12-19): Duração: mire em 25–35 s (faixa de muitos Shorts de melhor desempenho; quase metade dos virais fica entre 20–40 s). Corte qualquer segundo morto no final, porque num Short de 30 s cada segundo pesa ce",
-    "tendência (2026-12-19): Gancho em 0–3 s: diga o número ou o detalhe mais concreto e surpreendente logo na primeira frase, em 2ª pessoa (ex.: 'Your nose can remember 50,000 smells'). Deixe também uma promessa aberta ('wait un",
-    "tendência (2026-12-19): Primeiro quadro: coloque a primeira frase em legenda grande e de alto contraste em até 0,5 s, porque cerca de 40% das primeiras exibições no TikTok rodam sem som. Tenha movimento na animação já no 1º "
+    "tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras",
+    "tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) ",
+    "tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c"
   ],
-  "avisos": [
-    "\"Flamingos are born gray, then they put on makeup\" ganhou 85 views em um dia; os outros ganharam 0"
-  ],
-  "em": 1798252781,
-  "data": "2026-12-25"
+  "avisos": [],
+  "em": 1798307458,
+  "data": "2026-12-26"
 }

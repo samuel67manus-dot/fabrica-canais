@@ -7,8 +7,10 @@
     "problemas_recentes": []
   },
   "tendencias": [],
-  "linhas": [],
+  "linhas": [
+    "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão."
+  ],
   "avisos": [],
-  "em": 1798252781,
-  "data": "2026-12-25"
+  "em": 1798307423,
+  "data": "2026-12-26"
 }

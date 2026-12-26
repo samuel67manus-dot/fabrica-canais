@@ -4,16 +4,16 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 4,
-      "n": 13,
+      "seguidores": 7,
+      "n": 14,
       "recentes": [
+        "Por que a bolha de sabão é redonda?",
+        "Seu isqueiro queima metal antes de acender o gás",
         "Descarga: 25 copos não fazem o que 1 balde faz",
         "Como a tela sabe onde você tocou?",
-        "Fita adesiva gruda sem secar: a cola é quase líquida",
-        "Seu isqueiro queima metal antes de acender o gás",
-        "Por que o pão cresce?"
+        "Fita adesiva gruda sem secar: a cola é quase líquida"
       ],
-      "mediana_views": 119,
+      "mediana_views": 71.5,
       "top": [
         [
           "A água passa dos 100 °C na panela de pressão",
@@ -26,9 +26,9 @@
           23.33
         ],
         [
-          "Como o micro-ondas esquenta a comida?",
-          463,
-          24.25
+          "Por que a bolha de sabão é redonda?",
+          945,
+          null
         ]
       ],
       "fracos": [
@@ -39,26 +39,26 @@
         ],
         [
           "O palito de fósforo não tem fósforo",
-          5,
+          6,
           69.03
         ]
       ],
-      "retencao_media": 31.4,
-      "retencao_top": 28.5,
-      "retencao_fracos": 49.5,
-      "assistido_s": 16.3,
-      "engajamento_mediano": 1.81
+      "retencao_media": 32.8,
+      "retencao_top": 29.8,
+      "retencao_fracos": 35.7,
+      "assistido_s": 17.4,
+      "engajamento_mediano": 1.22
     },
     "tiktok": {
       "plataforma": "tiktok",
       "seguidores": 0,
-      "n": 13,
+      "n": 14,
       "recentes": [
+        "Por que a bolha de sabão é redonda? Você pode soprar bolha por um aro quadrado, em forma de estrela, do jeito que quiser. Ela sempre sai redonda. Por quê? Narração com voz sintética e imagens geradas por IA.",
         "Como a tela sabe onde você tocou? Você toca a tela e ela obedece. Mas, com luva comum, muitas vezes não funciona. O que o seu dedo tem que a luva não tem? Narração com voz sintética e imagens geradas por IA.",
         "Por que o pão cresce? A massa do pão cresce e ninguém coloca nada a mais nela. Quem faz isso é um ser vivo. Que ser é esse? Narração com voz sintética e imagens geradas por IA.",
         "Como a geladeira gela? A geladeira não fabrica frio. Ela tira o calor de dentro e joga para fora. E para onde vai esse calor? Narração com voz sintética e imagens geradas por IA.",
-        "Como a chave abre a fechadura? Cada chave tem dentes de um jeito. Uma chave errada até entra na fechadura, mas não gira. O que lá dentro sabe a diferença? Narração com voz sintética e imagens geradas por IA.",
-        "Por que cortar cebola faz chorar? A cebola não te faz chorar por acaso. É uma defesa da planta. Mas como um legume consegue atacar o seu olho? Narração com voz sintética e imagens geradas por IA."
+        "Como a chave abre a fechadura? Cada chave tem dentes de um jeito. Uma chave errada até entra na fechadura, mas não gira. O que lá dentro sabe a diferença? Narração com voz sintética e imagens geradas por IA."
       ],
       "zerado": true
     }
@@ -74,26 +74,29 @@
     ]
   },
   "tendencias": [
-    "Duração: mire em 20–35 s. Quase metade dos Shorts virais fica entre 20 e 40 s, e abaixo de 30 s o replay faz a retenção passar de 100%. Corte qualquer segundo final fraco, porque um único segundo mort",
-    "Gancho no primeiro segundo: abra mostrando o resultado (o objeto já aberto por dentro), não a preparação. Use texto na tela de 3 a 7 palavras e uma fala de 5 a 10 palavras com a promessa. Entregue a p",
-    "Formatos de gancho de curiosidade que funcionam: fato surpreendente ('Você sabia que...'), revelação ('Descobri hoje que...'), 'X vs. Y' para testar uma crença comum ('Qual dura mais: ...?') e uma per",
-    "Tema: o TikTok aposta em 'curiosity detours' e em 'discovery mode' (gente seguindo a curiosidade de um assunto para o próximo). Termine com um gancho para o próximo objeto ou uma pergunta nos comentár",
-    "Ritmo de publicação: cada Short rende mais com 2 a 4 por semana. Não use hashtags no Short, porque elas estão associadas a cerca de 10% menos views."
+    "Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e",
+    "Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois.",
+    "Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal.",
+    "Ritmo: uma informação nova a cada 3 a 5 s (recomendação para vídeos de fatos rápidos). Não guarde o melhor 'uau' para depois dos 15 s; corte pausas e revelações demoradas.",
+    "Faça funcionar sem som: ponha o gancho e os nomes das peças em texto na tela, por pelo menos 2 s cada. Uma fonte estima mais de 60% das visualizações no celular sem áudio."
   ],
   "linhas": [
-    "experimento (Shorts curtos com loop, desde 2026-12-20): 4 Shorts novos, mediana 60 views em ~40 h (0.9x a fase da queda, 0.26x a de antes); parcial (4 de 5): ainda na faixa da queda.",
-    "youtube: mediana 119 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1080 views, 34% assistido); \"Como uma bolinha faz a caneta escrever?\" (995 views, 23% assistido); \"Como o micro-ondas esquenta a comida?\" (463 views, 24% assistido).",
-    "youtube: o que menos funcionou: \"Como a geladeira gela?\" (16); \"O palito de fósforo não tem fósforo\" (5).",
-    "youtube: os mais vistos seguram 28.5% do vídeo; os menos vistos, 49.5%. Gancho e ritmo pesam mais que o tema.",
-    "tiktok: os 13 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
+    "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 6 Shorts novos, mediana 26 views em ~40 h (0.4x a fase da queda, 0.11x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.",
+    "youtube: mediana 72 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1080 views, 34% assistido); \"Como uma bolinha faz a caneta escrever?\" (995 views, 23% assistido); \"Por que a bolha de sabão é redonda?\" (945 views).",
+    "youtube: o que menos funcionou: \"Como a geladeira gela?\" (16); \"O palito de fósforo não tem fósforo\" (6).",
+    "youtube: os mais vistos seguram 29.8% do vídeo; os menos vistos, 35.7%. Gancho e ritmo pesam mais que o tema.",
+    "tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto do quadro 0 é uma caixa de papelão pequena no topo, não um rolo ou pedaço de fita. A fita é só uma tira bege na caixa. Quem vê mudo pensa em encomenda ou mudança.; 9b 0-2,6 s (q00): texto e fala dizem coisas diferentes. A tela diz 'Fita adesiva gruda sem secar' e a voz diz 'Se você só encosta, a fita solta'. A surpresa mais forte, 'quase líquida', não está no quadro 0 e só aparece escrita perto dos 6 s.; 9e 0-2,6 s: a fala diz que a fita solta, mas o quadro 0 mostra uma caixa bem fechada, com a fita grudada. Nada se solta.",
-    "tendência (2026-12-19): Duração: mire em 20–35 s. Quase metade dos Shorts virais fica entre 20 e 40 s, e abaixo de 30 s o replay faz a retenção passar de 100%. Corte qualquer segundo final fraco, porque um único segundo mort",
-    "tendência (2026-12-19): Gancho no primeiro segundo: abra mostrando o resultado (o objeto já aberto por dentro), não a preparação. Use texto na tela de 3 a 7 palavras e uma fala de 5 a 10 palavras com a promessa. Entregue a p",
-    "tendência (2026-12-19): Formatos de gancho de curiosidade que funcionam: fato surpreendente ('Você sabia que...'), revelação ('Descobri hoje que...'), 'X vs. Y' para testar uma crença comum ('Qual dura mais: ...?') e uma per"
+    "tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e",
+    "tendência (2026-12-26): Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois.",
+    "tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal."
   ],
   "avisos": [
-    "2 dias abaixo de metade da média (435 views por dia)"
+    "\"Por que a bolha de sabão é redonda? #shorts\" ganhou 945 views em um dia; os outros ganharam 0",
+    "\"Seu isqueiro queima metal antes de acender o gás\" ganhou 161 views em um dia; os outros ganharam 0",
+    "2 dias abaixo de metade da média (441 views por dia)"
   ],
-  "em": 1798252781,
-  "data": "2026-12-25"
+  "em": 1798307423,
+  "data": "2026-12-26"
 }

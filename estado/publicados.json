@@ -499,6 +499,59 @@
         "ok": true,
         "url": "https://youtube.com/shorts/Sj3AKvEfksg"
       }
+    },
+    "2026-12-27": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 1.6,
+        "valores": {
+          "batida_s": 1.6,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "passos",
+        "lista",
+        "revelacao",
+        "revelacao",
+        "passos",
+        "lista",
+        "revelacao",
+        "passos",
+        "lista",
+        "final"
+      ],
+      "duracao": 36.5,
+      "estrutura": "Teste em casa: 'faz isso agora' e o resultado estranho, depois a explicação",
+      "juiz_problemas": [
+        "9a 0 s (q00): a vela está no quadro e se reconhece, mas é pequena, no canto inferior direito. A apresentadora ocupa bem mais tela que o objeto do assunto.",
+        "9b 0 s (q00): a legenda 'Sua vela reacende' encosta na ponta da chama, que é justamente a surpresa. O fio de fumaça é um tubo cinza de contorno grosso e, no mudo, pode parecer um pavio comprido ou um arame. A palavra 'fumaça' não está escrita no quadro 0.",
+        "9b 0-2 s: o título diz 'Vela acende longe do pavio' e a fala diz 'reacende pela fumaça'. São ideias próximas, mas a palavra que explica a imagem (fumaça) só chega depois de 1,3 s."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 6.5,
+      "nota_juiz": 7.6,
+      "palavra_chave": "vela",
+      "pauta": "Como a vela queima (vapor de cera, não o pavio)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Vela reacende sem tocar no pavio: o fogo vem pela fumaça",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-27T21:29:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "oJlvdemczsM",
+        "ok": true,
+        "url": "https://youtube.com/shorts/oJlvdemczsM"
+      }
     }
   },
   "lenda-viva": {
@@ -637,7 +690,14 @@
       "serie_parte": 2,
       "status": "pronto",
       "titulo": "Você nasceu como Thor | Parte 2",
-      "voltas": 5
+      "voltas": 5,
+      "youtube": {
+        "agendado_para": "2026-12-27T21:54:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "WOx-oAdMNXE",
+        "ok": true,
+        "url": "https://youtube.com/shorts/WOx-oAdMNXE"
+      }
     }
   },
   "living-legend-tales": {
@@ -772,7 +832,14 @@
       "serie_parte": 2,
       "status": "pronto",
       "titulo": "You Were Born as Thor | Part 2",
-      "voltas": 1
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2026-12-27T23:53:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "P6x2SoaFQb8",
+        "ok": true,
+        "url": "https://youtube.com/shorts/P6x2SoaFQb8"
+      }
     }
   },
   "map-twist": {
@@ -1673,6 +1740,24 @@
         "id": "6XwqzdPn2NQ",
         "ok": true,
         "url": "https://youtube.com/shorts/6XwqzdPn2NQ"
+      }
+    },
+    "2026-12-27": {
+      "duracao": 36.658,
+      "episodio": 6,
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "os-sem-manual episódio 06",
+      "roteiro_por": "serie",
+      "status": "pronto",
+      "titulo": "Toda porta dá no lugar ERRADO. Até em amanhã | Os Sem-Manual #6",
+      "youtube": {
+        "agendado_para": "2026-12-27T22:40:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "EG2SGBdt7nY",
+        "ok": true,
+        "url": "https://youtube.com/shorts/EG2SGBdt7nY"
       }
     }
   },
@@ -2835,6 +2920,57 @@
         "id": "KqQ6Mc3f96s",
         "ok": true,
         "url": "https://youtube.com/shorts/KqQ6Mc3f96s"
+      }
+    },
+    "2026-12-27": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "-",
+        "valor": 2.1,
+        "valores": {
+          "batida_s": 2.1,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "numero",
+        "mascote",
+        "revelacao",
+        "passos",
+        "numero",
+        "lista",
+        "final"
+      ],
+      "duracao": 37.54,
+      "estrutura": "E se...: imagina o mundo sem aquilo / com aquilo 1000x maior, depois explica o real",
+      "juiz_problemas": [
+        "Método 5, vídeo inteiro (q00, q01, q04, q06, q07, q09, q10, q11): 8 dos 12 quadros têm a mesma composição, com Bit à esquerda e o mesmo cachorro de perfil com a tigela vermelha à direita. Muda o fundo e a pose, mas não o enquadramento. No mudo parece o mesmo plano repetido.",
+        "3,8 a 8,2 s (q02): a hipótese da colher é fraca e confusa. Uma colher de metal segura água, então 'your dog would stay thirsty' não convence, e a fala não diz por quê. O 'E se' da estrutura de hoje dura só 4,5 s e não tem consequência absurda.",
+        "11 a 13,7 s (q04): 'most of the scooped water falls off' quase não se vê. A tigela mostra uma onda em zigue-zague e gotas soltas, sem água escorrendo da língua. O quadro se confunde com o do colapso da coluna aos 30 s (q09)."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 6.5,
+      "nota_juiz": 7.6,
+      "palavra_chave": "dogs drink water",
+      "pauta": "How dogs drink water (backward-curled tongue and water column)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Dogs drink water backward, at roller coaster force",
+      "voltas": 5,
+      "youtube": {
+        "agendado_para": "2026-12-27T23:15:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "3m5lo4J1Soc",
+        "ok": true,
+        "url": "https://youtube.com/shorts/3m5lo4J1Soc"
       }
     }
   }
