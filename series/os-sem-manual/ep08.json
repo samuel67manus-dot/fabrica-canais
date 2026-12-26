@@ -2232,7 +2232,14 @@
      "atras": false
     }
    ],
-   "efeitos": [],
+   "efeitos": [
+    {
+     "tipo": "velocidade",
+     "q": 0.05,
+     "x": 540,
+     "y": 900
+    }
+   ],
    "sons": [
     {
      "nome": "queda",
@@ -2244,15 +2251,7 @@
     }
    ],
    "numero": null,
-   "fx": [
-    {
-     "tipo": "velocidade",
-     "x": 540,
-     "y": 900,
-     "cor": "#F2A93B",
-     "q": 0.05
-    }
-   ],
+   "fx": [],
    "amb": {
     "rim": "#F2A93B"
    },

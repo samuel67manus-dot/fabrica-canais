@@ -1826,3 +1826,10 @@ def test_texto_do_gancho_usa_as_palavras_da_fala(canal, rot):
     assert not any("outra coisa que a fala" in e for e in roteiro.validar_roteiro(r, canal))
     r.cenas[0].fala, r.cenas[0].texto = "A smooth golf ball would fly half as far.", "SANDED SPHERE: REDUCED RANGE"
     assert any("outra coisa que a fala" in e for e in roteiro.validar_roteiro(r, canal))
+
+
+def test_validador_da_serie_recusa_efeito_comum_na_lista_de_poderes():
+    from fabrica import serie
+    ep = json.loads(serie.episodios("os-sem-manual")[8].read_text(encoding="utf-8"))
+    ep["planos"][0]["fx"] = [{"tipo": "velocidade", "x": 540, "y": 900, "cor": "#F2A93B", "q": 0.05}]
+    assert "fx 'velocidade' não existe" in " | ".join(serie.validar_episodio(ep, "os-sem-manual"))

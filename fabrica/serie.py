@@ -194,7 +194,7 @@ def vocabulario(slug: str) -> dict[str, set[str]]:
         "rosto": _chaves_ts(src / "orbita" / "poses.ts", "ROSTOS"),
         "fundo": set(json.loads((src / "orbita" / "cenarios.json").read_text(encoding="utf-8"))),
         "som": {p.stem for p in (RAIZ / "render" / "public" / "sfx").glob("*")},
-        "fx": casos, "efeito": casos, "objeto": objetos,
+        "fx": set(re.findall(r'case "([a-z_0-9]+)"', (src / "orbita" / "poderes.tsx").read_text(encoding="utf-8"))), "efeito": casos, "objeto": objetos,  # fx: só o que poderes.tsx desenha (ep08 saiu com 'velocidade' em fx)
         "quadro": {"geral", "corpo", "medio", "close"},
         "camera": vistos.get("camera", set()) | {"parada", "aproxima"},
         "luz": vistos.get("luz", set()) | {"noite"},
