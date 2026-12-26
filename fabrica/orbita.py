@@ -276,7 +276,8 @@ def variedade(pr: Prancheta, dr: dict) -> list[str]:
     return erros
 
 
-def validar(pr: Prancheta, rot, dr: dict | None = None) -> list[str]:
+def validar(pr: Prancheta, rot, dr: dict | None = None, planos: tuple[int, int] = PLANOS, palavras: int = PALAVRAS_PLANO) -> list[str]:
+    """`planos` e `palavras` mudam só no vídeo longo (fabrica/longo.py): capítulo maior, plano um pouco mais longo."""
     erros: list[str] = []
     P, figs, des = pr.planos, {f.id for f in pr.elenco}, {d.id for d in pr.desenhos}
     if "heroi" not in figs:
@@ -292,7 +293,7 @@ def validar(pr: Prancheta, rot, dr: dict | None = None) -> list[str]:
         nums = [p for p in P if p.batida == i and p.numero]
         if b.numero and len(nums) != 1:
             erros.append(f"batida {i}: a fala tem número; um plano dela (só um) precisa de 'numero'")
-    lo, hi = PLANOS_NASCEU if getattr(rot, "formato", "") == "nasceu" else PLANOS
+    lo, hi = PLANOS_NASCEU if getattr(rot, "formato", "") == "nasceu" else planos
     if not lo <= len(P) <= hi:
         erros.append(f"{len(P)} planos; o alvo é {lo} a {hi}")
     if getattr(rot, "formato", "") == "nasceu" and not any(a.fig == "heroi" and 380 <= a.x <= 700 for a in P[0].atores):
@@ -301,8 +302,8 @@ def validar(pr: Prancheta, rot, dr: dict | None = None) -> list[str]:
         vazios = [x for x in ("pt", "en") if not _nucleo(getattr(p, f"trecho_{x}"))]
         if vazios:
             erros.append(f"plano {n}: trecho vazio em {vazios}")
-        if max(len(_nucleo(p.trecho_pt)), len(_nucleo(p.trecho_en))) > PALAVRAS_PLANO + 1:
-            erros.append(f"plano {n}: mais de {PALAVRAS_PLANO} palavras; divida em dois planos")
+        if max(len(_nucleo(p.trecho_pt)), len(_nucleo(p.trecho_en))) > palavras + 1:
+            erros.append(f"plano {n}: mais de {palavras} palavras; divida em dois planos")
         for a in p.atores:
             if a.fig not in figs:
                 erros.append(f"plano {n}: figura '{a.fig}' não está no elenco")
@@ -344,7 +345,9 @@ def _catalogo() -> str:
     return "\n".join(f"- {n}: {t}{FRENTE.get(n, '')}" for n, t in FUNDOS.items() if (PASTA_FUNDOS / f"{n}.jpg").exists())
 
 
-def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None, dr: dict | None = None) -> Prancheta:
+def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None, dr: dict | None = None, extra: str = "",
+            esquema: type[Prancheta] = Prancheta) -> Prancheta:
+    """`extra` (regras a mais no pedido) e `esquema` (prancheta com mais planos) são do vídeo longo."""
     pac = skills.carregar({"skills": {"roteiro": ["lenda-orbita"]}}, "roteiro")
     if pac.faltando:
         raise ErroFabrica("falta skills/lenda-orbita/SKILL.md")
@@ -366,8 +369,8 @@ def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None, dr: dict
         pedido += "\nPrancheta anterior (edite esta, mantenha o que está certo):\n" + anterior.model_dump_json(exclude_defaults=True) + "\n"
     if feedback:
         pedido += f"\nEla foi reprovada. Corrija tudo isto: {feedback}\n"
-    pedido += "\nMonte a prancheta completa no esquema pedido."
-    cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(Prancheta.model_json_schema(), ensure_ascii=False),
+    pedido += extra + "\nMonte a prancheta completa no esquema pedido."
+    cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(esquema.model_json_schema(), ensure_ascii=False),
            "--append-system-prompt", pac.texto, "--model", os.environ.get("FABRICA_MODELO_CC", "opus"), "--max-turns", "6", "--tools", ""]
     try:  # o pedido vai pela entrada padrão: com a prancheta anterior ele passa do limite de argumento do Windows
         r = subprocess.run(cmd, input=pedido, capture_output=True, text=True, timeout=1200, encoding="utf-8")
@@ -382,7 +385,7 @@ def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None, dr: dict
     if saida.get("is_error") or saida.get("subtype") not in (None, "success"):
         raise ErroFabrica(f"Claude Code falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
     try:
-        return Prancheta.model_validate(saida.get("structured_output"))
+        return esquema.model_validate(saida.get("structured_output"))
     except ValidationError as e:
         raise ErroFabrica(f"prancheta fora do esquema: {e.errors()[0]['loc']} {e.errors()[0]['msg']}") from e
 

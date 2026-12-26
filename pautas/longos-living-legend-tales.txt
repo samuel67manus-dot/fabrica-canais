@@ -1,0 +1,14 @@
+# Temas dos vídeos longos do Living Legend Tales (1 por semana; fabrica/longo.py usa o 1º que ainda não saiu).
+# Cada linha: o tema com as palavras da busca e 6 criaturas sugeridas. O roteirista pode trocar uma criatura se não achar
+# 2 fontes para ela. Regras do dono: folclore e mitos antigos sem culto vivo, nada de religião viva, sem sangue nem morte,
+# criatura humanoide (o desenho é um boneco de corpo humano).
+Brazilian folklore creatures: Saci-Pererê, Iara, Curupira, Mapinguari, Matinta Pereira, Boto
+Greek mythology monsters: Polyphemus the Cyclops, Medusa, the Minotaur, the Sirens, the Sphinx of Thebes, Talos the bronze giant
+Japanese yokai: Kappa, Tengu, Rokurokubi, Yuki-onna, Tanuki in human shape, Nurarihyon
+Slavic folklore creatures: Baba Yaga, Domovoi, Leshy, Rusalka, Vodyanoy, Kikimora
+Irish and Scottish folklore creatures: Leprechaun, Selkie, Púca, Clurichaun, Brownie, the Blue Men of the Minch
+Norse mythology giants and creatures: Ymir, Thrym, Skrymir, the dwarf Brokkr, Nøkken, Huldra
+Philippine folklore creatures: Tikbalang, Kapre, Duwende, Nuno sa punso, Sirena, Bernardo Carpio
+Giants of world mythology: Atlas, Antaeus, Balor of the Evil Eye, Daidarabotchi, Ymir, Paul Bunyan
+Tricksters of world folklore: Anansi in human shape, Loki, Pedro Malasartes, Till Eulenspiegel, Nasreddin Hodja, Sisyphus
+Mexican and Central American folklore creatures: Aluxes, Chaneques, El Sombrerón, La Xtabay, El Duende, Nahual

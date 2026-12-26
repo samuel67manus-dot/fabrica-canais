@@ -1,25 +1,158 @@
 name: longo
 
-# Vídeo longo 16:9 + cortes 9:16 de um piloto em longos/<piloto>/ (22/12). Só produz: nada é enviado ao YouTube.
-# As fotos vêm do Wikimedia Commons aqui no GitHub (só domínio público e CC; autor e licença na tela e na
-# descrição; sem foto livre a cena segue como texto). O resultado fica no artefato longo-<piloto> (7 dias).
+# Vídeo longo semanal (dono, 24/12/2026: 1 longo por semana, em inglês, nos canais de história). Horários em UTC.
+#  quinta 05:17 UTC = 02:17 SP -> escreve, desenha, renderiza e agenda o longo do sábado (yaml do canal, bloco `longo`).
+#                                 Longe do ciclo diário das 12:23 UTC: os dois dividem o mesmo limite do Claude.
+#  sexta  05:17 UTC = 02:17 SP -> conferência: se o longo do sábado não está agendado, refaz e avisa.
+# Se o longo não sair, fabrica/alerta.py grava o motivo e o último passo abre (ou comenta) a issue "Fábrica: atenção".
+# A conferência diária (fabrica.yml) também avisa, na véspera e no dia, se o longo não está agendado.
+# O vídeo fica no artefato longo-<canal>-<dia> (7 dias); a rodada seguinte do mesmo dia baixa e não refaz o que já existe.
+# comando=piloto é o formato antigo (22/12): explainer de fotos de longos/<piloto>/, só produz, nada é enviado.
 on:
+  schedule:
+    - cron: "17 5 * * 4"
+    - cron: "17 5 * * 5"
   workflow_dispatch:
     inputs:
+      comando:
+        description: "semanal (produz e agenda) | conferir | piloto"
+        default: semanal
+      canal:
+        description: "slug do canal (precisa do bloco longo no yaml)"
+        default: living-legend-tales
+      data:
+        description: "dia da publicação AAAA-MM-DD (vazio = o próximo dia de longo do canal)"
+        default: ""
+      publicar:
+        description: "sim = agenda no YouTube; nao = só produz e guarda o artefato"
+        default: "nao"
+      tema:
+        description: "tema forçado (vazio = o próximo de pautas/longos-<canal>.txt)"
+        default: ""
       piloto:
-        description: "pasta em longos/ (ex.: toys-r-us)"
+        description: "só para comando=piloto: pasta em longos/ (ex.: toys-r-us)"
         default: toys-r-us
 
 permissions:
   contents: read
 
-concurrency:
-  group: longo-${{ github.event.inputs.piloto }}
-  cancel-in-progress: false
-
 jobs:
-  longo:
+  semanal:
+    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.comando != 'piloto') || (github.event_name == 'schedule' && vars.FABRICA_LIGADA == 'sim')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # grava estado/longos.json de volta no repositório
+      actions: read     # baixa o artefato de uma rodada anterior do mesmo dia
+      issues: write     # abre ou comenta a issue de alerta
+    concurrency:
+      group: longo-semanal
+      cancel-in-progress: false
+    timeout-minutes: 330   # o GitHub para em 360
+    env:
+      TZ: America/Sao_Paulo
+      PUBLICAR: ${{ vars.PUBLICAR }}               # só "sim" libera envio real
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      FABRICA_SEGREDO: ${{ secrets.FABRICA_SEGREDO }}
+      FABRICA_SAIDA: saida
+      CANAL: ${{ github.event.inputs.canal || 'living-legend-tales' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: render/package-lock.json }
+      - name: Programas do sistema
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg fonts-noto-color-emoji
+      - name: Modelo de voz em cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-82m-v1
+      - name: Dependências Python (torch só CPU; 2.8 porque o torch 2.16 tirou o torch.jit.script que a voz Kokoro usa)
+        run: pip install "torch==2.8.0" --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt pytest
+      - run: npm ci
+        working-directory: render
+      - name: Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Testes antes de tudo
+        run: python -m pytest -q tests
+      - name: Dia da publicação
+        id: data
+        env: { ENTRADA_DATA: "${{ github.event.inputs.data || '' }}" }
+        run: |
+          [[ "$CANAL" =~ ^[a-z0-9-]{2,40}$ ]] || { echo "canal inválido"; exit 1; }
+          [[ -z "$ENTRADA_DATA" || "$ENTRADA_DATA" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "data inválida"; exit 1; }
+          D=$(python -m fabrica longo --canal "$CANAL" --data "$ENTRADA_DATA" --so-data)
+          [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "sem dia de publicação: $D"; exit 1; }
+          echo "dia=$D" >> "$GITHUB_OUTPUT"
+      - name: Longo já feito para este dia (artefato de rodada anterior)
+        env: { GH_TOKEN: "${{ github.token }}", NOME: "longo-${{ env.CANAL }}-${{ steps.data.outputs.dia }}" }
+        run: |
+          ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$NOME&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id // empty' || true)
+          if [ -n "$ID" ]; then gh run download "$ID" -n "$NOME" --dir saida || echo "não baixei o artefato"; else echo "sem artefato anterior"; fi
+          rm -f saida/alertas.txt   # alerta que veio no artefato é de outra rodada e já foi avisado
+      - name: Produzir e agendar o longo
+        # entradas passam por variáveis de ambiente, nunca coladas no script (evita injeção de comando)
+        env:
+          CMD: ${{ github.event.inputs.comando || (github.event.schedule == '17 5 * * 5' && 'conferir' || 'semanal') }}
+          REAL: ${{ github.event_name == 'schedule' && 'sim' || github.event.inputs.publicar }}
+          TEMA: ${{ github.event.inputs.tema || '' }}
+          DIA: ${{ steps.data.outputs.dia }}
+        run: |
+          case "$CMD" in semanal|conferir) ;; *) echo "comando inválido"; exit 1;; esac
+          ARGS=(--canal "$CANAL" --data "$DIA")
+          if [ "$REAL" = "sim" ]; then ARGS+=(--real); fi
+          if [ "$CMD" = "conferir" ]; then ARGS+=(--conferir); fi
+          if [ -n "$TEMA" ]; then ARGS+=(--tema "$TEMA"); fi
+          python -m fabrica longo "${ARGS[@]}"
+      - name: Guardar o longo (7 dias)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: longo-${{ env.CANAL }}-${{ steps.data.outputs.dia }}
+          path: saida/
+          retention-days: 7
+          overwrite: true
+          if-no-files-found: ignore
+      - name: Gravar estado no repositório
+        if: always()
+        run: |
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          # Só o estado do longo: esta rodada dura horas e o resto de estado/ que ela baixou no início já está velho.
+          # Outra rodada pode ter gravado no meio tempo: junta chave a chave em vez de rebase (igual ao fabrica.yml).
+          [ -f estado/longos.json ] || exit 0
+          rm -rf /tmp/estado-rodada && mkdir -p /tmp/estado-rodada/estado && cp estado/longos.json /tmp/estado-rodada/estado/
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python -m fabrica.mesclar /tmp/estado-rodada
+            git add estado/longos.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "estado longo: ${{ github.run_id }}"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Avisar por issue (falha ou alerta da rodada)
+        if: failure() || hashFiles('saida/alertas.txt') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          { echo "Vídeo longo. Execução: $LINK"; if [ -s saida/alertas.txt ]; then echo; cat saida/alertas.txt; fi; } > /tmp/aviso.md
+          N=$(gh issue list -R "$REPO" --state open --limit 100 --json number,title --jq '[.[] | select(.title | startswith("Fábrica: atenção"))][0].number // empty')
+          if [ -n "$N" ]; then gh issue comment "$N" -R "$REPO" --body-file /tmp/aviso.md
+          else gh issue create -R "$REPO" --title "Fábrica: atenção em $(date +%F)" --body-file /tmp/aviso.md; fi
+
+  piloto:
+    # Formato antigo: longo 16:9 + cortes 9:16 de longos/<piloto>/ com fotos do Wikimedia Commons (só domínio público e CC;
+    # autor e licença na tela e na descrição). Só produz: o resultado fica no artefato longo-<piloto> (7 dias).
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.comando == 'piloto'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: longo-${{ github.event.inputs.piloto }}
+      cancel-in-progress: false
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4

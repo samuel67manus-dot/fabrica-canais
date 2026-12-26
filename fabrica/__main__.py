@@ -6,6 +6,7 @@
   python -m fabrica aprovar  --canal clean-gateway --data 2026-12-20
   python -m fabrica ciclo    --data amanha [--real]       # analisar + produzir + agendar YouTube
   python -m fabrica piloto   --canal scale-shock --data 2026-12-01   # canal novo: vídeo piloto, nunca publica
+  python -m fabrica longo    --canal living-legend-tales [--real]    # vídeo longo da semana (fabrica/longo.py)
 Sem --real nada sai do computador: o envio vira ensaio e mostra o que seria mandado.
 """
 from __future__ import annotations
@@ -616,7 +617,18 @@ def main(argv=None) -> int:
         p.add_argument("--real", action="store_true")
         p.add_argument("--rascunho", action="store_true")
         p.add_argument("--plataforma", choices=["youtube", "tiktok"], default="youtube")
+    lg = sub.add_parser("longo")
+    lg.add_argument("--canal", default="todos")  # todos = canais no ar com o bloco `longo` no yaml
+    lg.add_argument("--data", default="")        # dia da publicação; vazio = o próximo dia de longo do canal
+    lg.add_argument("--tema", default="")
+    lg.add_argument("--real", action="store_true")
+    lg.add_argument("--conferir", action="store_true")
+    lg.add_argument("--so-data", action="store_true")  # só mostra o dia da publicação (o workflow usa no nome do artefato)
     args = ap.parse_args(argv)
+    if args.cmd == "longo":
+        from . import longo
+
+        return longo.cmd(args)
     if args.cmd == "analisar":
         return cmd_analisar(args)
     if args.cmd == "medir":
@@ -640,6 +652,12 @@ def main(argv=None) -> int:
     for slug in canais:
         try:
             if args.cmd == "conferir":
+                try:  # na véspera e no dia do vídeo longo, avisa se ele não está agendado (só avisa)
+                    from . import longo
+
+                    longo.avisar_falta(slug, dia)
+                except Exception as e:
+                    log(f"[aviso] conferência do longo de {slug} falhou: {e}")
                 for d in (dia, dia + timedelta(days=1)):  # hoje e o agendamento de amanhã
                     log(f"[conferir] {slug} {d}: {conferir(slug, d, args.real)}")
                 continue
