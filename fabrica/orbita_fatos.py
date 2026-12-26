@@ -155,12 +155,6 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
         for o in [c.obj for c in p.coisas] + [m for a in p.atores for m in (a.mao_esq, a.mao_dir) if m]:
             if o not in des and o not in OBJETOS:
                 erros.append(f"plano {n}: objeto '{o}' não existe; use a lista ou desenhe em 'desenhos'")
-        if n == 1:  # prova 7 (26/12): o juiz leu caneca no desenho próprio da tampa e viu a legenda sobre o olho do apresentador pequeno
-            for c in p.coisas:
-                if c.obj in des and (pronto := next((x for x in OBJETOS_25D if c.obj.startswith(x + "_")), None)):
-                    erros.append(f"plano 1: '{c.obj}' é desenho próprio de algo que já existe pronto; no quadro 0 use o pronto '{pronto}'")
-            if p.quadro == "corpo" and any(a.fig == "host" and a.tam < 0.95 and a.dy == 0 and not a.caido for a in p.atores):
-                erros.append("plano 1: 'host' com tam abaixo de 0.95 no quadro 'corpo' fica com o rosto na faixa da legenda; use tam 1 ou mais")
         if not p.atores and not p.coisas and not p.numero:
             erros.append(f"plano {n}: vazio, sem ator nem objeto")
         if p.numero and any(a.dy <= 0 and p.quadro != "geral" for a in p.atores):
@@ -259,7 +253,7 @@ def _pedido(canal: dict, rot: dict, cenas: list[dict], dr: dict | None) -> str:
             f"Figura: {ap.model_dump_json(exclude={'id'})}\n\n"
             f"Direção do canal: {m.get('direcao', '').strip()}\n\n"
             f"Fala, uma cena por linha (corte cada uma em trechos de 1 a 6 palavras):\n" + "\n".join(linhas) + "\n\n"
-            f"Cenários do canal (use só estes nomes):\n{cat}\n\nObjetos prontos: {', '.join(OBJETOS)}. ('carrinho' é carrinho de supermercado e 'carro' é automóvel; moto ou outro veículo se desenha em 'desenhos'. 'garrafa' e 'lata' são de refrigerante, 'copo' é de vidro com água, 'lampada_led' é lâmpada de casa apagada, 'lampada' é a de gênio.) No plano 1, o que existe pronto entra como pronto (não redesenhe uma versão sua) e o 'host' no quadro 'corpo' tem tam 1 ou mais.\n"
+            f"Cenários do canal (use só estes nomes):\n{cat}\n\nObjetos prontos: {', '.join(OBJETOS)}. ('carrinho' é carrinho de supermercado e 'carro' é automóvel; moto ou outro veículo se desenha em 'desenhos'. 'garrafa' e 'lata' são de refrigerante, 'copo' é de vidro com água, 'lampada_led' é lâmpada de casa apagada, 'lampada' é a de gênio.)\n"
             + ("\n" + _texto_direcao(dr) if dr else ""))
 
 
