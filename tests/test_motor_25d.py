@@ -107,3 +107,15 @@ def test_quadro_0_mostra_o_objeto_inteiro_e_sem_tapar(piloto):
     erros = " | ".join(o.validar(o.PranchetaFato.model_validate(d), canal, cenas, o.direcao(date(2026, 12, 24))))
     for trecho in ("inteiro na tela desde o quadro 0", "se tapam no quadro 0", "pequeno ou escondido"):
         assert trecho in erros, trecho
+
+
+def test_quadro_0_usa_o_objeto_pronto_e_deixa_o_rosto_fora_da_legenda(piloto):
+    canal, rot, cenas, palavras, total, wav, d = piloto
+    p0 = d["planos"][0]
+    p0["quadro"] = "corpo"
+    next(a for a in p0["atores"] if a["fig"] == "host")["tam"] = 0.78
+    d["desenhos"] = [{"id": "banana_fresca", "pecas": [{"d": "M-100 -100 L100 -100 L100 100 L-100 100 Z", "cor": "#F2D16B"}]}]
+    p0["coisas"][0]["obj"] = "banana_fresca"
+    erros = " | ".join(o.validar(o.PranchetaFato.model_validate(d), canal, cenas, o.direcao(date(2026, 12, 24))))
+    for trecho in ("no quadro 0 use o pronto 'banana'", "rosto na faixa da legenda"):
+        assert trecho in erros, trecho
