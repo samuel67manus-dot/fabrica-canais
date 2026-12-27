@@ -25,7 +25,7 @@ on:
   workflow_dispatch:
     inputs:
       comando:
-        description: "ciclo | produzir | publicar | aprovar | analisar | medir | lote | conferir | piloto"
+        description: "ciclo | produzir | publicar | aprovar | analisar | medir | lote | conferir | piloto | youtube"
         default: ciclo
       canal:
         description: "todos (canais no ar), novos (grupo novos) ou o slug do canal"
@@ -70,7 +70,10 @@ jobs:
       PREFIXO: ${{ (github.event.schedule == '13 15 * * *' || github.event.inputs.canal == 'novos') && 'videos-novos' || 'videos' }}
     timeout-minutes: 355   # até 7 voltas (render + juiz) por canal; o GitHub para em 360
     steps:
+      # 27/12: sem ref, o checkout pega o commit de quando a rodada foi CRIADA. A rodada das 12:23 foi criada às
+      # 18:09, esperou na fila a rodada manual terminar e partiu do estado velho: enviou de novo os 5 vídeos de 28/12.
       - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref }}" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - uses: actions/setup-node@v4
@@ -114,7 +117,8 @@ jobs:
           PLATAFORMA: ${{ github.event.inputs.plataforma || 'youtube' }}
           DIA: ${{ steps.data.outputs.dia }}
         run: |
-          case "$CMD" in ciclo|produzir|publicar|aprovar|analisar|medir|lote|conferir|piloto|amostra) ;; *) echo "comando inválido"; exit 1;; esac
+          case "$CMD" in ciclo|produzir|publicar|aprovar|analisar|medir|lote|conferir|piloto|amostra|youtube) ;; *) echo "comando inválido"; exit 1;; esac
+          if [ "$CMD" = "youtube" ]; then python -m fabrica.youtube_estado "$CANAL" "$DIA" "$ITENS"; exit $?; fi
           if [ "$CMD" = "analisar" ] || [ "$CMD" = "medir" ] || [ "$CMD" = "amostra" ]; then python -m fabrica "$CMD"; exit $?; fi
           if [ "$CMD" = "piloto" ]; then python -m fabrica piloto --canal "$CANAL" --data "$DIA"; exit $?; fi
           if [ "$CMD" = "lote" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; python -m fabrica lote --itens "$ITENS"; exit $?; fi
