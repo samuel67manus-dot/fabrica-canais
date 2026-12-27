@@ -64,13 +64,13 @@
     }
   },
   "fabrica": {
-    "feitos": 9,
+    "feitos": 10,
     "problemas_recentes": [
-      "9a 0 s (q00): o objeto é uma asa branca solta, que lembra asa de anjo ou de pomba, e não um beija-flor. Só a palavra escrita diz do que é o vídeo. Teto 6.",
-      "7a, vídeo inteiro (q00 a q11): em nenhum quadro visto aparece um pássaro. O POV é 'você é um beija-flor', mas a tela mostra asa, símbolo ∞, helicóptero, espiral, olho humano e flor.",
-      "9b 0 s (q00): as três camadas não dizem a mesma coisa. O texto dá '80 flaps/second' e a fala diz 'hovering means sprinting'. A surpresa (bater 80 vezes para ficar parado) não está escrita no quadro 0, e o número só é falado depois dos 3 s.",
       "9b (leve), 0 s (q00): o texto diz 'KANGAROO TAIL = 5TH LEG' e a fala diz 'your tail walks'. As duas combinam, mas a surpresa maior, a do título (empurra tanto quanto as quatro patas), não aparece no gancho e só chega aos 25 s.",
-      "0 s (q00): a cauda está curta, meio escondida atrás da coxa, e o tênis fica no chão ao lado do pé. Para quem vê mudo, pode parecer só mais uma perna. O apresentador ocupa mais tela que a cauda. A legenda 'If you're a' cobre a mão e o olho dele."
+      "0 s (q00): a cauda está curta, meio escondida atrás da coxa, e o tênis fica no chão ao lado do pé. Para quem vê mudo, pode parecer só mais uma perna. O apresentador ocupa mais tela que a cauda. A legenda 'If you're a' cobre a mão e o olho dele.",
+      "9e, 26,0 s (q07): na hora do pagamento, a fala já diz 'the front' e a caixa da direita está vazia. Falta o canguru que faz a comparação, e os dois ponteiros são pequenos demais para ler o empate no celular.",
+      "Método 5, vídeo inteiro (q00, q01, q04, q06, q07, q09, q10, q11): 8 dos 12 quadros têm a mesma composição, com Bit à esquerda e o mesmo cachorro de perfil com a tigela vermelha à direita. Muda o fundo e a pose, mas não o enquadramento. No mudo parece o mesmo plano repetido.",
+      "3,8 a 8,2 s (q02): a hipótese da colher é fraca e confusa. Uma colher de metal segura água, então 'your dog would stay thirsty' não convence, e a fala não diz por quê. O 'E se' da estrutura de hoje dura só 4,5 s e não tem consequência absurda."
     ]
   },
   "tendencias": [
@@ -87,12 +87,12 @@
     "youtube: o que menos funcionou: \"Why do golf balls have dimples?\" (5); \"Why can a gecko walk up glass?\" (3).",
     "youtube: os mais vistos seguram 45.8% do vídeo; os menos vistos, 38.8%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto é uma asa branca solta, que lembra asa de anjo ou de pomba, e não um beija-flor. Só a palavra escrita diz do que é o vídeo. Teto 6.; 7a, vídeo inteiro (q00 a q11): em nenhum quadro visto aparece um pássaro. O POV é 'você é um beija-flor', mas a tela mostra asa, símbolo ∞, helicóptero, espiral, olho humano e flor.; 9b 0 s (q00): as três camadas não dizem a mesma coisa. O texto dá '80 flaps/second' e a fala diz 'hovering means sprinting'. A surpresa (bater 80 vezes para ficar parado) não está escrita no quadro 0, e o número só é falado depois dos 3 s.",
+    "evite o que o juiz apontou nos últimos vídeos: 9b (leve), 0 s (q00): o texto diz 'KANGAROO TAIL = 5TH LEG' e a fala diz 'your tail walks'. As duas combinam, mas a surpresa maior, a do título (empurra tanto quanto as quatro patas), não aparece no gancho e só chega aos 25 s.; 0 s (q00): a cauda está curta, meio escondida atrás da coxa, e o tênis fica no chão ao lado do pé. Para quem vê mudo, pode parecer só mais uma perna. O apresentador ocupa mais tela que a cauda. A legenda 'If you're a' cobre a mão e o olho dele.; 9e, 26,0 s (q07): na hora do pagamento, a fala já diz 'the front' e a caixa da direita está vazia. Falta o canguru que faz a comparação, e os dois ponteiros são pequenos demais para ler o empate no celular.",
     "tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras",
     "tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) ",
     "tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c"
   ],
   "avisos": [],
-  "em": 1798307458,
+  "em": 1798336486,
   "data": "2026-12-26"
 }
