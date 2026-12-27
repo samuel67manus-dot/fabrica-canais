@@ -601,9 +601,9 @@
       "youtube": {
         "agendado_para": "2026-12-28T21:36:00Z",
         "ficou_sem_agendamento": false,
-        "id": "668TW46Juoo",
+        "id": "MOPYXlt9Hus",
         "ok": true,
-        "url": "https://youtube.com/shorts/668TW46Juoo"
+        "url": "https://youtube.com/shorts/MOPYXlt9Hus"
       }
     }
   },
@@ -753,11 +753,11 @@
       }
     },
     "2026-12-28": {
-      "duracao": 63.89491666666667,
+      "duracao": 67.434125,
       "formato": "nasceu",
       "metodo": "orbita-v6",
-      "motor_voz": "kokoro",
-      "nota_juiz": 7.0,
+      "motor_voz": "edge",
+      "nota_juiz": 8.1,
       "pauta": "Matinta Pereira: a velha que vira pássaro e assobia de madrugada",
       "roteiro_por": "claude-code",
       "serie_parte": 3,
@@ -767,9 +767,9 @@
       "youtube": {
         "agendado_para": "2026-12-28T21:50:00Z",
         "ficou_sem_agendamento": false,
-        "id": "CNK_uZ0iA90",
+        "id": "XHhqO72Am1o",
         "ok": true,
-        "url": "https://youtube.com/shorts/CNK_uZ0iA90"
+        "url": "https://youtube.com/shorts/XHhqO72Am1o"
       }
     }
   },
@@ -915,11 +915,11 @@
       }
     },
     "2026-12-28": {
-      "duracao": 63.006541666666664,
+      "duracao": 69.74666666666667,
       "formato": "nasceu",
       "metodo": "orbita-v6",
-      "motor_voz": "kokoro",
-      "nota_juiz": 7.6,
+      "motor_voz": "edge",
+      "nota_juiz": 7.8,
       "pauta": "Matinta Pereira: a velha que vira pássaro e assobia de madrugada",
       "roteiro_por": "par",
       "serie_parte": 3,
@@ -929,9 +929,9 @@
       "youtube": {
         "agendado_para": "2026-12-28T23:59:00Z",
         "ficou_sem_agendamento": false,
-        "id": "CVasQ5lsGuU",
+        "id": "jQdec-aAh7M",
         "ok": true,
-        "url": "https://youtube.com/shorts/CVasQ5lsGuU"
+        "url": "https://youtube.com/shorts/jQdec-aAh7M"
       }
     }
   },
@@ -1338,6 +1338,47 @@
       "status": "pronto",
       "titulo": "Russia Has 11 Time Zones. What If It Had 1?",
       "voltas": 6
+    },
+    "2026-12-28": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "+",
+        "valor": 7.0,
+        "valores": {
+          "palavras_plano": 7.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "mapa",
+        "numero",
+        "mapa",
+        "comparacao",
+        "numero",
+        "revelacao",
+        "personagem",
+        "final"
+      ],
+      "duracao": 41.09,
+      "estrutura": "Contagem: 3 lugares do mapa, do estranho ao mais estranho",
+      "juiz_problemas": [
+        "9b 0 s (q00): o texto 'LESOTHO: 1 / NEIGHBOUR, 360°' quebra entre o '1' e 'NEIGHBOUR' e lê como placar. '360°' é abstrato, e a palavra que cria a surpresa na fala ('trapped') só aparece na legenda pequena.",
+        "9a 0 s (q00): o mapa é grande e Lesoto está no lugar certo, mas a África do Sul é uma forma mostarda sem nome nem bandeira. Quem vê mudo pode não saber qual é o vizinho. A bandeira de Lesoto também está escurecida (branco virou cinza).",
+        "9e 3,7 s (q01): a fala é 'Whichever way you leave' e o quadro mostra Pina cortada na borda esquerda, uma estrada vazia e placas em branco (azul e vermelha). Nesse quadro não há Lesoto nem bandeira sul-africana, e o objeto do gancho some antes dos 6 s (7b)."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.0,
+      "nota_juiz": 7.6,
+      "palavra_chave": "Lesotho",
+      "pauta": "The country that is completely surrounded by another country: Lesotho",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "abaixo_da_nota",
+      "titulo": "Lesotho Has 1 Neighbour, and It's on Every Side",
+      "voltas": 4
     }
   },
   "mind-bugs": {
@@ -1737,6 +1778,46 @@
       "status": "pronto",
       "titulo": "The Doorway Effect May Not Need a Real Door",
       "voltas": 6
+    },
+    "2026-12-28": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "+",
+        "valor": 7.0,
+        "valores": {
+          "palavras_plano": 7.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "passos",
+        "revelacao",
+        "personagem",
+        "corrida",
+        "numero",
+        "final"
+      ],
+      "duracao": 37.335,
+      "estrutura": "Por que você faz isso: um hábito comum e o mecanismo por trás",
+      "juiz_problemas": [
+        "9a 0 s (q00): a foto da vergonha, objeto do assunto, está pequena, meio tapada pela mão e colada no coque. No celular não dá para ver que é uma foto constrangedora; o que se lê é um boneco de braços erguidos ao lado de uma cama.",
+        "9b 0 s (q00): o título 'EMBARRASSING MEMORIES: 11 PM' é um rótulo. A contradição prometida no título do vídeo (o dia ocupado passa em branco, a cama não) não está escrita no quadro 0, e a fala não diz '11 PM'. Texto e voz não batem.",
+        "0 a 3,4 s: 'Embarrassing memories ambush you.' é frase inteira e fala com 'you', mas descreve o que todos já sabem. A contradição ('All day, nothing. In bed...') só chega entre 3,5 e 5,4 s, embora o braço A do teste peça abrir com ela."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 10.0,
+      "nota_juiz": 6.6,
+      "palavra_chave": "embarrassing memories",
+      "pauta": "Why you remember embarrassing moments at night",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "abaixo_da_nota",
+      "titulo": "Embarrassing Memories Skip Your Busy Day and Wait for Bed",
+      "voltas": 6
     }
   },
   "os-sem-manual": {
@@ -1866,9 +1947,9 @@
       "youtube": {
         "agendado_para": "2026-12-28T22:38:00Z",
         "ficou_sem_agendamento": false,
-        "id": "CHATm79LSF0",
+        "id": "K72KGYlw8dI",
         "ok": true,
-        "url": "https://youtube.com/shorts/CHATm79LSF0"
+        "url": "https://youtube.com/shorts/K72KGYlw8dI"
       }
     }
   },
@@ -2267,6 +2348,48 @@
       "skills_faltando": [],
       "status": "pronto",
       "titulo": "Your $5 Coffee Habit Isn't Worth $2 Million",
+      "voltas": 6
+    },
+    "2026-12-28": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "+",
+        "valor": 7.0,
+        "valores": {
+          "palavras_plano": 7.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "grafico",
+        "numero",
+        "revelacao",
+        "passos",
+        "comparacao",
+        "numero",
+        "corrida",
+        "comparacao",
+        "final"
+      ],
+      "duracao": 42.82,
+      "estrutura": "Por que ficou caro: a história curta de por que o preço de uma coisa mudou tanto",
+      "juiz_problemas": [
+        "9c 0-2,7 s (q00): a fala do gancho é 'If you pay minimums, wait.' O 'wait' é ambíguo (parece 'espere aí') e não traz o resultado. A voz só diz '19 years' entre 5,2 e 7,7 s, tarde demais para o gancho.",
+        "9b 0 s (q00): o texto 'MINIMUM PAYMENT: 19 YEARS' está legível e tem o choque, mas a fala do primeiro segundo não diz a mesma coisa. Também falta o $5,000: quem vê mudo não sabe 19 anos de quê.",
+        "9a 0 s (q00), 3,9 s (q01), 23,4 s (q06) e 42,3 s (q11): o cartão de crédito aparece como um oval azul inflado, com a tarja saindo da borda. Só o chip e a tarja sugerem cartão; no celular parece uma pedra ou almofada. O objeto do assunto perde força justamente no quadro 0."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 6.0,
+      "palavra_chave": "minimum payment",
+      "pauta": "Why a minimum payment on a credit card can take decades to clear",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "abaixo_da_nota",
+      "titulo": "Minimum Payment Math: $5,000 Takes 19 Years to Clear",
       "voltas": 6
     }
   },
@@ -2673,6 +2796,46 @@
       "skills_faltando": [],
       "status": "pronto",
       "titulo": "Sunlight Takes 8 Minutes. The Next Star Takes 4 Years",
+      "voltas": 6
+    },
+    "2026-12-28": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "+",
+        "valor": 7.0,
+        "valores": {
+          "palavras_plano": 7.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "comparacao",
+        "personagem",
+        "passos",
+        "revelacao",
+        "numero",
+        "corrida",
+        "final"
+      ],
+      "duracao": 39.01,
+      "estrutura": "Se o mundo fosse pequeno: encolhe a Terra/o Sol/a história para o tamanho de algo da mão",
+      "juiz_problemas": [
+        "9c, 0 a 3,1 s: a frase do gancho ('If you picture car-sized whale hearts, stop.') só fecha aos 3,1 s, acima dos ~2,5 s. Ela manda parar, mas não diz o que é verdade. O choque (400 contra 1.800 libras) só começa a chegar aos 4,5 s.",
+        "9b, 0 s (q00): objeto certo e texto legível ('CAR-SIZED WHALE HEART? NOPE'), mas não há carro na imagem para comparar. Quem vê mudo enxerga um homem ao lado de um coração que bate no peito dele, sem a disputa coração contra carro que o título promete. O carro só entra na fala aos 6 s.",
+        "28,4 s (q08): a escala contradiz a fala. O texto diz '54 inches, bumper to bumper', mas o Peel aparece mais alto e bem mais largo que o apresentador, que está pequeno ao fundo. O carro ridiculamente pequeno parece um carro normal, justo no plano que devia provar o tamanho."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 6.8,
+      "palavra_chave": "whale heart",
+      "pauta": "A blue whale's heart vs a small car: which is bigger?",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "abaixo_da_nota",
+      "titulo": "A Whale Heart Loses to a Smart Car but Beats This One",
       "voltas": 6
     }
   },
@@ -3131,9 +3294,9 @@
       "youtube": {
         "agendado_para": "2026-12-28T23:16:00Z",
         "ficou_sem_agendamento": false,
-        "id": "rUW3pKlZLSA",
+        "id": "_hytzoSmq48",
         "ok": true,
-        "url": "https://youtube.com/shorts/rUW3pKlZLSA"
+        "url": "https://youtube.com/shorts/_hytzoSmq48"
       }
     }
   }

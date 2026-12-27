@@ -64,13 +64,13 @@
     }
   },
   "fabrica": {
-    "feitos": 8,
+    "feitos": 9,
     "problemas_recentes": [
-      "9a / 7a 0 s (q00): o objeto é uma vareta de faísca de festa (🎇) pequena no topo, não um isqueiro. Sem ler o texto, parece vídeo de fogos ou Ano-Novo. Repete o erro de objeto já apontado no vídeo do zíper.",
-      "9b 0 s (q00): texto e fala dizem a mesma coisa forte e 'METAL' está legível, mas a camada visual não mostra isqueiro nem metal queimando.",
-      "9e o vídeo inteiro: nenhum dos 12 quadros mostra isqueiro, pedrinha, mola ou rodinha raspando. O mecanismo é contado só em cartões de texto, e a estrutura do dia pedia o objeto aberto no 1º segundo.",
       "9b/9c 0-2,9 s (q00): a tela já diz 'Descarga suga, copo não', mas a primeira frase falada ('Quando você dá descarga, o vaso suga.') é só o óbvio. A surpresa do copo só se completa na voz em 5,3 s ('e nada').",
-      "9e 6,8 s (q02): logo depois de 'e nada', na fala 'que empurrava?', o vaso aparece em redemoinho e sem o papel, como se a descarga tivesse funcionado. Isso contradiz o teste do copo que acabou de falhar."
+      "9e 6,8 s (q02): logo depois de 'e nada', na fala 'que empurrava?', o vaso aparece em redemoinho e sem o papel, como se a descarga tivesse funcionado. Isso contradiz o teste do copo que acabou de falhar.",
+      "0 s e 3,4 s (q00, q01): o copo flutua. Em q00 a mão da apresentadora está apoiada no vaso e, em q01, o copo despeja sozinho, sem mão. O teste 'você despeja' perde força para quem vê mudo.",
+      "9a 0 s (q00): a vela está no quadro e se reconhece, mas é pequena, no canto inferior direito. A apresentadora ocupa bem mais tela que o objeto do assunto.",
+      "9b 0 s (q00): a legenda 'Sua vela reacende' encosta na ponta da chama, que é justamente a surpresa. O fio de fumaça é um tubo cinza de contorno grosso e, no mudo, pode parecer um pavio comprido ou um arame. A palavra 'fumaça' não está escrita no quadro 0."
     ]
   },
   "tendencias": [
@@ -87,7 +87,7 @@
     "youtube: o que menos funcionou: \"Como a geladeira gela?\" (16); \"O palito de fósforo não tem fósforo\" (6).",
     "youtube: os mais vistos seguram 31.5% do vídeo; os menos vistos, 34.1%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: 9a / 7a 0 s (q00): o objeto é uma vareta de faísca de festa (🎇) pequena no topo, não um isqueiro. Sem ler o texto, parece vídeo de fogos ou Ano-Novo. Repete o erro de objeto já apontado no vídeo do zíper.; 9b 0 s (q00): texto e fala dizem a mesma coisa forte e 'METAL' está legível, mas a camada visual não mostra isqueiro nem metal queimando.; 9e o vídeo inteiro: nenhum dos 12 quadros mostra isqueiro, pedrinha, mola ou rodinha raspando. O mecanismo é contado só em cartões de texto, e a estrutura do dia pedia o objeto aberto no 1º segundo.",
+    "evite o que o juiz apontou nos últimos vídeos: 9b/9c 0-2,9 s (q00): a tela já diz 'Descarga suga, copo não', mas a primeira frase falada ('Quando você dá descarga, o vaso suga.') é só o óbvio. A surpresa do copo só se completa na voz em 5,3 s ('e nada').; 9e 6,8 s (q02): logo depois de 'e nada', na fala 'que empurrava?', o vaso aparece em redemoinho e sem o papel, como se a descarga tivesse funcionado. Isso contradiz o teste do copo que acabou de falhar.; 0 s e 3,4 s (q00, q01): o copo flutua. Em q00 a mão da apresentadora está apoiada no vaso e, em q01, o copo despeja sozinho, sem mão. O teste 'você despeja' perde força para quem vê mudo.",
     "tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e",
     "tendência (2026-12-26): Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois.",
     "tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal."
@@ -96,6 +96,6 @@
     "\"Descarga: 25 copos não fazem o que 1 balde faz\" ganhou 75 views em um dia; os outros ganharam 0",
     "2 dias abaixo de metade da média (428 views por dia)"
   ],
-  "em": 1798397529,
+  "em": 1798397817,
   "data": "2026-12-27"
 }
