@@ -2,6 +2,10 @@ name: fabrica
 
 # Horários em UTC (São Paulo = UTC-3). 22/12: o agendador do GitHub atrasou 4 a 8 h e pulou rodadas marcadas na
 # hora cheia (pico de carga); os minutos agora são quebrados e há reserva de disparo fora do GitHub (ver README).
+#  03:41 UTC = 00:41 SP  -> 27/12: mesmo ciclo da linha abaixo, marcado de madrugada. De 23 a 27/12 o das 12:23 só
+#                         começou entre 17:46 e 18:53 UTC (5,4 a 6,5 h de atraso), depois da reserva das 10:40 SP;
+#                         de madrugada, mesmo com esse atraso, a rodada sai antes das 07:00 SP. O das 12:23 fica de
+#                         reserva: a fábrica não refaz nem reenvia o que já está pronto ("já pronto, pulando").
 #  12:23 UTC = 09:23 SP  -> analisa a central, produz os vídeos de AMANHÃ e agenda no YouTube (publishAt)
 #  18:07 UTC = 15:07 SP e 22:37 UTC = 19:37 SP -> conferência: cada canal tem post hoje e agendamento amanhã?
 #                         se faltar, refaz e agenda sozinha e grava o motivo (21/12: o Corte ficou sem post)
@@ -13,6 +17,7 @@ name: fabrica
 #                         não tem a permissão de envio). Volta quando a permissão sair.
 on:
   schedule:
+    - cron: "41 3 * * *"
     - cron: "23 12 * * *"
     - cron: "7 18 * * *"
     - cron: "37 22 * * *"
@@ -86,7 +91,7 @@ jobs:
         run: python -m pytest -q tests
       - name: Data alvo
         id: data
-        env: { ENTRADA_DATA: "${{ github.event.inputs.data || ((github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *') && 'amanha' || 'hoje') }}" }
+        env: { ENTRADA_DATA: "${{ github.event.inputs.data || ((github.event.schedule == '41 3 * * *' || github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *') && 'amanha' || 'hoje') }}" }
         run: |
           D="$ENTRADA_DATA"
           case "$D" in amanha) D=$(date -d tomorrow +%F);; hoje) D=$(date +%F);; esac
@@ -102,7 +107,7 @@ jobs:
       - name: Rodar a fábrica
         # entradas passam por variáveis de ambiente, nunca coladas no script (evita injeção de comando)
         env:
-          CMD: ${{ github.event.inputs.comando || ((github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *') && 'ciclo' || 'conferir') }}
+          CMD: ${{ github.event.inputs.comando || ((github.event.schedule == '41 3 * * *' || github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *') && 'ciclo' || 'conferir') }}
           ITENS: ${{ github.event.inputs.itens || '' }}
           CANAL: ${{ github.event.inputs.canal || (github.event.schedule == '13 15 * * *' && 'novos' || 'todos') }}
           PLATAFORMA: ${{ github.event.inputs.plataforma || 'youtube' }}

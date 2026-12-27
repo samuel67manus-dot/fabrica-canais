@@ -149,6 +149,8 @@ A descrição leva o `rodape` do canal ("Synthetic voice…"). No YouTube, `cont
 No TikTok, posts diretos vão com `is_aigc: true`.
 
 ## Disparo de reserva (22/12)
+
+27/12: o ciclo também é marcado às 03:41 UTC (00:41 SP). De 23 a 27/12 o das 12:23 UTC começou só entre 17:46 e 18:53 UTC; de madrugada, mesmo atrasado, sai antes das 07:00 SP. O das 12:23 fica de reserva e não duplica nada.
 O agendador do GitHub (schedule) atrasou 4 a 8 h e pulou rodadas marcadas na hora cheia. Os crons agora usam minutos
 quebrados (12:23, 15:13, 18:07, 21:41, 22:37 UTC) e há uma reserva fora do GitHub: uma rotina agendada do Claude Duet
 dispara `workflow_dispatch` (comando `ciclo` às 10:40 SP e `conferir` às 16:40 SP) só se a rodada do dia ainda não
