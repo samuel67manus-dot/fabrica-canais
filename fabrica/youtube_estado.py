@@ -61,7 +61,9 @@ def main(canal: str, dia: str, extra: str = "") -> int:
                   f"upload={s.get('uploadStatus')} rejeicao={s.get('rejectionReason') or s.get('failureReason') or '-'} "
                   f"processo={p.get('processingStatus', '-')} | {v['snippet'].get('title', '')[:60]}", flush=True)
             if v["id"] in alvo:
-                print(f"[youtube] {slug} {v['id']}: agendamento retirado (fica privado), HTTP {segurar(tok, v)}", flush=True)
+                cod = segurar(tok, v)
+                print(f"[youtube] {slug} {v['id']}: " + ("agendamento retirado (fica privado)" if cod == 200 else
+                      f"o YouTube recusou tirar o agendamento (HTTP {cod}); a permissão da central só cobre envio"), flush=True)
                 alvo.discard(v["id"])
     for i in sorted(alvo):
         print(f"[youtube] {i}: não achei em nenhum canal ativo; nada mudou", flush=True)
