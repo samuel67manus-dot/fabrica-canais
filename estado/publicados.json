@@ -592,6 +592,7 @@
       "nota_juiz": 7.0,
       "palavra_chave": "fone",
       "pauta": "Como o fone com cancelamento de ruído funciona (som contra som)",
+      "recuperado_do_artefato": true,
       "roteiro_por": "claude-code",
       "skills_faltando": [],
       "status": "pronto",
@@ -600,9 +601,9 @@
       "youtube": {
         "agendado_para": "2026-12-28T21:36:00Z",
         "ficou_sem_agendamento": false,
-        "id": "MOPYXlt9Hus",
+        "id": "668TW46Juoo",
         "ok": true,
-        "url": "https://youtube.com/shorts/MOPYXlt9Hus"
+        "url": "https://youtube.com/shorts/668TW46Juoo"
       }
     }
   },
@@ -752,11 +753,11 @@
       }
     },
     "2026-12-28": {
-      "duracao": 67.434125,
+      "duracao": 63.89491666666667,
       "formato": "nasceu",
       "metodo": "orbita-v6",
-      "motor_voz": "edge",
-      "nota_juiz": 8.1,
+      "motor_voz": "kokoro",
+      "nota_juiz": 7.0,
       "pauta": "Matinta Pereira: a velha que vira pássaro e assobia de madrugada",
       "roteiro_por": "claude-code",
       "serie_parte": 3,
@@ -766,9 +767,9 @@
       "youtube": {
         "agendado_para": "2026-12-28T21:50:00Z",
         "ficou_sem_agendamento": false,
-        "id": "XHhqO72Am1o",
+        "id": "CNK_uZ0iA90",
         "ok": true,
-        "url": "https://youtube.com/shorts/XHhqO72Am1o"
+        "url": "https://youtube.com/shorts/CNK_uZ0iA90"
       }
     }
   },
@@ -914,11 +915,11 @@
       }
     },
     "2026-12-28": {
-      "duracao": 69.74666666666667,
+      "duracao": 63.006541666666664,
       "formato": "nasceu",
       "metodo": "orbita-v6",
-      "motor_voz": "edge",
-      "nota_juiz": 7.8,
+      "motor_voz": "kokoro",
+      "nota_juiz": 7.6,
       "pauta": "Matinta Pereira: a velha que vira pássaro e assobia de madrugada",
       "roteiro_por": "par",
       "serie_parte": 3,
@@ -928,9 +929,9 @@
       "youtube": {
         "agendado_para": "2026-12-28T23:59:00Z",
         "ficou_sem_agendamento": false,
-        "id": "jQdec-aAh7M",
+        "id": "CVasQ5lsGuU",
         "ok": true,
-        "url": "https://youtube.com/shorts/jQdec-aAh7M"
+        "url": "https://youtube.com/shorts/CVasQ5lsGuU"
       }
     }
   },
@@ -1865,9 +1866,9 @@
       "youtube": {
         "agendado_para": "2026-12-28T22:38:00Z",
         "ficou_sem_agendamento": false,
-        "id": "K72KGYlw8dI",
+        "id": "CHATm79LSF0",
         "ok": true,
-        "url": "https://youtube.com/shorts/K72KGYlw8dI"
+        "url": "https://youtube.com/shorts/CHATm79LSF0"
       }
     }
   },
@@ -3121,6 +3122,7 @@
       "nota_juiz": 7.0,
       "palavra_chave": "spiderweb",
       "pauta": "Why spiders don't get stuck in their own web (hairs, careful steps, coating)",
+      "recuperado_do_artefato": true,
       "roteiro_por": "claude-code",
       "skills_faltando": [],
       "status": "pronto",
@@ -3129,9 +3131,9 @@
       "youtube": {
         "agendado_para": "2026-12-28T23:16:00Z",
         "ficou_sem_agendamento": false,
-        "id": "_hytzoSmq48",
+        "id": "rUW3pKlZLSA",
         "ok": true,
-        "url": "https://youtube.com/shorts/_hytzoSmq48"
+        "url": "https://youtube.com/shorts/rUW3pKlZLSA"
       }
     }
   }
