@@ -3,13 +3,13 @@
   "tem_dados": false,
   "plataformas": {},
   "fabrica": {
-    "feitos": 9,
+    "feitos": 10,
     "problemas_recentes": [
-      "9b 0 s (q00): a fala abre com o rótulo 'Rule of 72:' e o 'your $100 halves' só começa em 1,75 s. O texto da tela já traz o choque, mas a voz do primeiro segundo ainda soa como título de aula.",
-      "0-4,3 s (q00, q01): o gancho não diz por que nem em quanto tempo a nota cai pela metade. 'Your $100 halves' fica vago, e quem vê mudo não entende que é dinheiro parado perdendo valor.",
-      "0 s (q00): o Barão cobre o cifrão da nota de $100. O objeto ainda se reconhece, mas perde força.",
       "9a 0 s (q00): o objeto é um copo azul vazio com canudo, que parece água. O assunto é Coca (garrafa em 1950, lata hoje) e uma nota de 1 dólar. Mudo, só o texto conta que é Coca. O copo errado volta em q01, q02, q05, q06 e q11.",
-      "9b 0 s (q00): o texto '1950: $1 = 20 COKES' é legível e bate com a fala, mas mostra só metade da surpresa. O contraste '1 can now', que está no título, não aparece no quadro 0 e só é dito perto dos 7 s."
+      "9b 0 s (q00): o texto '1950: $1 = 20 COKES' é legível e bate com a fala, mas mostra só metade da surpresa. O contraste '1 can now', que está no título, não aparece no quadro 0 e só é dito perto dos 7 s.",
+      "9d 18,6 s (q05): tela praticamente vazia na troca para a cena do 7,5¢, só fundo e um copo minúsculo, sem texto nem legenda.",
+      "9c 0-3,1 s: a fala do gancho, 'If you skip coffee, two million?', é telegráfica. Falta o verbo que liga as partes, e quem só ouve não entende se você ganha, economiza ou perde os dois milhões. O '$5' só está no texto e no copo, não na fala. O resultado termina depois dos 2,5 s.",
+      "0 s (q00): o copo de $5 e o texto 'YOUR $5 COFFEE = $2M?' funcionam no mudo, mas o chute não se lê. A perna está escondida atrás do copo, e o Barão parece só estar de pé, de boca aberta. O '$5' do copo está em cinza meio sombreado, mais fraco que o título."
     ]
   },
   "tendencias": [
@@ -21,12 +21,12 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): a fala abre com o rótulo 'Rule of 72:' e o 'your $100 halves' só começa em 1,75 s. O texto da tela já traz o choque, mas a voz do primeiro segundo ainda soa como título de aula.; 0-4,3 s (q00, q01): o gancho não diz por que nem em quanto tempo a nota cai pela metade. 'Your $100 halves' fica vago, e quem vê mudo não entende que é dinheiro parado perdendo valor.; 0 s (q00): o Barão cobre o cifrão da nota de $100. O objeto ainda se reconhece, mas perde força.",
+    "evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto é um copo azul vazio com canudo, que parece água. O assunto é Coca (garrafa em 1950, lata hoje) e uma nota de 1 dólar. Mudo, só o texto conta que é Coca. O copo errado volta em q01, q02, q05, q06 e q11.; 9b 0 s (q00): o texto '1950: $1 = 20 COKES' é legível e bate com a fala, mas mostra só metade da surpresa. O contraste '1 can now', que está no título, não aparece no quadro 0 e só é dito perto dos 7 s.; 9d 18,6 s (q05): tela praticamente vazia na troca para a cena do 7,5¢, só fundo e um copo minúsculo, sem texto nem legenda.",
     "tendência (2026-12-21): Tema: comparações 'then vs now' de McDonald's, carrinho de mercado de US$ 50 ou US$ 100 e casa própria aparecem em várias páginas de busca do TikTok, com vídeos de 2026. Escolha um item concreto por v",
     "tendência (2026-12-21): Hábito pequeno que acumula: numa análise de maio/2026 de TikToks de finanças, o desafio de poupança teve o maior alcance entre os posts líderes de cada tipo de gancho (2,0 mi de views). Mostre a soma ",
     "tendência (2026-12-21): Gancho: na mesma análise, a versão sem idade ('5 things I would never do with my money') fez 325,9 mil views, contra 229,7 mil com 'If I were 40' e 60,3 mil com 'If I were 18'. Abra com 'you' e um núm"
   ],
   "avisos": [],
-  "em": 1798397817,
+  "em": 1798409174,
   "data": "2026-12-27"
 }
