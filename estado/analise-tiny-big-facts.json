@@ -5,15 +5,15 @@
     "youtube": {
       "plataforma": "youtube",
       "seguidores": 4,
-      "n": 11,
+      "n": 12,
       "recentes": [
-        "How a cat purrs both ways",
         "Kangaroo tail = leg , and it pushes like all four",
+        "Dogs drink water backward, at roller coaster force",
+        "How a cat purrs both ways",
         "Hummingbird hover: 80 flaps a second to stay still",
-        "Flamingos are born gray, then they put on makeup",
-        "Chameleons fake their green with crystals"
+        "Flamingos are born gray, then they put on makeup"
       ],
-      "mediana_views": 173,
+      "mediana_views": 165.0,
       "top": [
         [
           "Why does Velcro stick without glue?",
@@ -43,11 +43,11 @@
           10.84
         ]
       ],
-      "retencao_media": 43.1,
-      "retencao_top": 45.8,
-      "retencao_fracos": 38.8,
-      "assistido_s": 24.0,
-      "engajamento_mediano": 0.79
+      "retencao_media": 41.4,
+      "retencao_top": 44.4,
+      "retencao_fracos": 36.9,
+      "assistido_s": 22.6,
+      "engajamento_mediano": 0.64
     },
     "tiktok": {
       "plataforma": "tiktok",
@@ -82,17 +82,19 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "experimento (Shorts curtos com loop, desde 2026-12-20): 6 Shorts novos, mediana 105 views em ~40 h (26.2x a fase da queda, 0.21x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.",
-    "youtube: mediana 173 views. O que mais funcionou: \"Why does Velcro stick without glue?\" (577 views, 50% assistido); \"How does a cat's tongue clean its fur?\" (542 views, 44% assistido); \"A fish that spits bugs off leaves from 3 meters away\" (446 views, 41% assistido).",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 7 Shorts novos, mediana 37 views em ~40 h (9.2x a fase da queda, 0.07x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.",
+    "youtube: mediana 165 views. O que mais funcionou: \"Why does Velcro stick without glue?\" (577 views, 50% assistido); \"How does a cat's tongue clean its fur?\" (542 views, 44% assistido); \"A fish that spits bugs off leaves from 3 meters away\" (446 views, 41% assistido).",
     "youtube: o que menos funcionou: \"Why do golf balls have dimples?\" (5); \"Why can a gecko walk up glass?\" (3).",
-    "youtube: os mais vistos seguram 45.8% do vídeo; os menos vistos, 38.8%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: os mais vistos seguram 44.4% do vídeo; os menos vistos, 36.9%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 9b (leve), 0 s (q00): o texto diz 'KANGAROO TAIL = 5TH LEG' e a fala diz 'your tail walks'. As duas combinam, mas a surpresa maior, a do título (empurra tanto quanto as quatro patas), não aparece no gancho e só chega aos 25 s.; 0 s (q00): a cauda está curta, meio escondida atrás da coxa, e o tênis fica no chão ao lado do pé. Para quem vê mudo, pode parecer só mais uma perna. O apresentador ocupa mais tela que a cauda. A legenda 'If you're a' cobre a mão e o olho dele.; 9e, 26,0 s (q07): na hora do pagamento, a fala já diz 'the front' e a caixa da direita está vazia. Falta o canguru que faz a comparação, e os dois ponteiros são pequenos demais para ler o empate no celular.",
     "tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras",
     "tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) ",
     "tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c"
   ],
-  "avisos": [],
-  "em": 1798336486,
-  "data": "2026-12-26"
+  "avisos": [
+    "\"Kangaroo tail = leg #5, and it pushes like all four\" ganhou 75 views em um dia; os outros ganharam 0"
+  ],
+  "em": 1798385481,
+  "data": "2026-12-27"
 }

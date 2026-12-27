@@ -552,6 +552,58 @@
         "ok": true,
         "url": "https://youtube.com/shorts/oJlvdemczsM"
       }
+    },
+    "2026-12-28": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.4,
+        "valores": {
+          "batida_s": 2.4,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "revelacao",
+        "lista",
+        "lista",
+        "revelacao",
+        "passos",
+        "passos",
+        "revelacao",
+        "numero",
+        "final"
+      ],
+      "duracao": 43.12,
+      "estrutura": "Antes e depois: como era antes dessa invenção e o truque que mudou tudo",
+      "juiz_problemas": [
+        "9g: o vídeo tem 43,1 s e o alvo é 30 a 42 s. O trecho de 32 a 37 s (onze anos, 1989, pilotos) vem depois da resposta e alonga o fim.",
+        "9e 26,7-27,8 s (q07): a fala é 'a cópia desce', mas o quadro mostra uma única onda laranja com pico e vale, sobre uma nuvem lilás sem explicação. Não há a onda do ronco ao lado para comparar, e quem vê mudo não entende a inversão.",
+        "9e 18,5-20 s (q05): em 'som contra som', as duas ondas estão lado a lado, com o mesmo desenho e um vão entre elas. Parecem iguais, não opostas."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 7.0,
+      "palavra_chave": "fone",
+      "pauta": "Como o fone com cancelamento de ruído funciona (som contra som)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "O fone toca mais som para te dar silêncio",
+      "voltas": 4,
+      "youtube": {
+        "agendado_para": "2026-12-28T21:36:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "MOPYXlt9Hus",
+        "ok": true,
+        "url": "https://youtube.com/shorts/MOPYXlt9Hus"
+      }
     }
   },
   "lenda-viva": {
@@ -698,6 +750,26 @@
         "ok": true,
         "url": "https://youtube.com/shorts/WOx-oAdMNXE"
       }
+    },
+    "2026-12-28": {
+      "duracao": 67.434125,
+      "formato": "nasceu",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 8.1,
+      "pauta": "Matinta Pereira: a velha que vira pássaro e assobia de madrugada",
+      "roteiro_por": "claude-code",
+      "serie_parte": 3,
+      "status": "pronto",
+      "titulo": "Você nasceu como Matinta Pereira | Parte 3",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-28T21:50:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "XHhqO72Am1o",
+        "ok": true,
+        "url": "https://youtube.com/shorts/XHhqO72Am1o"
+      }
     }
   },
   "living-legend-tales": {
@@ -839,6 +911,26 @@
         "id": "P6x2SoaFQb8",
         "ok": true,
         "url": "https://youtube.com/shorts/P6x2SoaFQb8"
+      }
+    },
+    "2026-12-28": {
+      "duracao": 69.74666666666667,
+      "formato": "nasceu",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.8,
+      "pauta": "Matinta Pereira: a velha que vira pássaro e assobia de madrugada",
+      "roteiro_por": "par",
+      "serie_parte": 3,
+      "status": "pronto",
+      "titulo": "You Were Born as Matinta Pereira | Part 3",
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2026-12-28T23:59:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "jQdec-aAh7M",
+        "ok": true,
+        "url": "https://youtube.com/shorts/jQdec-aAh7M"
       }
     }
   },
@@ -1758,6 +1850,24 @@
         "id": "EG2SGBdt7nY",
         "ok": true,
         "url": "https://youtube.com/shorts/EG2SGBdt7nY"
+      }
+    },
+    "2026-12-28": {
+      "duracao": 45.235,
+      "episodio": 7,
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "os-sem-manual episódio 07",
+      "roteiro_por": "serie",
+      "status": "pronto",
+      "titulo": "Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual #7",
+      "youtube": {
+        "agendado_para": "2026-12-28T22:38:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "K72KGYlw8dI",
+        "ok": true,
+        "url": "https://youtube.com/shorts/K72KGYlw8dI"
       }
     }
   },
@@ -2971,6 +3081,57 @@
         "id": "3m5lo4J1Soc",
         "ok": true,
         "url": "https://youtube.com/shorts/3m5lo4J1Soc"
+      }
+    },
+    "2026-12-28": {
+      "animacao": {
+        "botao": "batida_s",
+        "braco": "+",
+        "valor": 2.9,
+        "valores": {
+          "batida_s": 2.9,
+          "deriva_px": 8.0,
+          "entrada": 0.16,
+          "legenda_px": 82.0,
+          "zoom_total": 1.07
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "lista",
+        "passos",
+        "passos",
+        "revelacao",
+        "lista",
+        "mascote",
+        "final"
+      ],
+      "duracao": 36.615,
+      "estrutura": "Contagem: 3 coisas sobre o tema, da menos à mais chocante; a última é a virada",
+      "juiz_problemas": [
+        "9a/7a, 0 s (q00): a teia está grande e reconhecível, mas a cola não toca a mão. O feixe azul termina numa bolinha solta perto do queixo do Bit e parece um estilingue ou uma ferramenta. Para quem vê mudo, 'mão grudada' não se lê.",
+        "9b, 0 s (q00): o texto diz 'ONLY YOU STICK', mas a aranha, que é o outro lado do contraste, não está no quadro 0. Ela só aparece no plano seguinte (1,6 s). A surpresa do título (lavar as pernas faz grudar mais) também não está no gancho; só há uma pista aos 5,9 s ('Her secret washes off').",
+        "9f, 25,9 a 28,8 s: a virada prometida no título ('the clean legs stuck harder') se completa aos 28,8 s de 36,6 s, cerca de 78% do vídeo. O teto é 70%."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 8.5,
+      "nota_juiz": 7.0,
+      "palavra_chave": "spiderweb",
+      "pauta": "Why spiders don't get stuck in their own web (hairs, careful steps, coating)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Spiderweb glue grabs harder if you wash the spider's legs",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-28T23:16:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "_hytzoSmq48",
+        "ok": true,
+        "url": "https://youtube.com/shorts/_hytzoSmq48"
       }
     }
   }

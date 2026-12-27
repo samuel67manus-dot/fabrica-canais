@@ -7,13 +7,13 @@
       "seguidores": 7,
       "n": 14,
       "recentes": [
+        "Descarga: 25 copos não fazem o que 1 balde faz",
+        "Vela reacende sem tocar no pavio: o fogo vem pela fumaça",
         "Por que a bolha de sabão é redonda?",
         "Seu isqueiro queima metal antes de acender o gás",
-        "Descarga: 25 copos não fazem o que 1 balde faz",
-        "Como a tela sabe onde você tocou?",
-        "Fita adesiva gruda sem secar: a cola é quase líquida"
+        "Como a tela sabe onde você tocou?"
       ],
-      "mediana_views": 71.5,
+      "mediana_views": 40,
       "top": [
         [
           "A água passa dos 100 °C na panela de pressão",
@@ -21,14 +21,14 @@
           34.48
         ],
         [
-          "Como uma bolinha faz a caneta escrever?",
-          995,
-          23.33
+          "Por que a bolha de sabão é redonda?",
+          956,
+          null
         ],
         [
-          "Por que a bolha de sabão é redonda?",
-          945,
-          null
+          "Como o micro-ondas esquenta a comida?",
+          465,
+          24.25
         ]
       ],
       "fracos": [
@@ -43,11 +43,11 @@
           69.03
         ]
       ],
-      "retencao_media": 32.8,
-      "retencao_top": 29.8,
-      "retencao_fracos": 35.7,
-      "assistido_s": 17.4,
-      "engajamento_mediano": 1.22
+      "retencao_media": 33.2,
+      "retencao_top": 31.5,
+      "retencao_fracos": 34.1,
+      "assistido_s": 16.8,
+      "engajamento_mediano": 0.49
     },
     "tiktok": {
       "plataforma": "tiktok",
@@ -82,10 +82,10 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "experimento (Shorts curtos com loop, desde 2026-12-20): 6 Shorts novos, mediana 26 views em ~40 h (0.4x a fase da queda, 0.11x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.",
-    "youtube: mediana 72 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1080 views, 34% assistido); \"Como uma bolinha faz a caneta escrever?\" (995 views, 23% assistido); \"Por que a bolha de sabão é redonda?\" (945 views).",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 7 Shorts novos, mediana 29 views em ~40 h (0.4x a fase da queda, 0.13x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.",
+    "youtube: mediana 40 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1080 views, 34% assistido); \"Por que a bolha de sabão é redonda?\" (956 views); \"Como o micro-ondas esquenta a comida?\" (465 views, 24% assistido).",
     "youtube: o que menos funcionou: \"Como a geladeira gela?\" (16); \"O palito de fósforo não tem fósforo\" (6).",
-    "youtube: os mais vistos seguram 29.8% do vídeo; os menos vistos, 35.7%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: os mais vistos seguram 31.5% do vídeo; os menos vistos, 34.1%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 9a / 7a 0 s (q00): o objeto é uma vareta de faísca de festa (🎇) pequena no topo, não um isqueiro. Sem ler o texto, parece vídeo de fogos ou Ano-Novo. Repete o erro de objeto já apontado no vídeo do zíper.; 9b 0 s (q00): texto e fala dizem a mesma coisa forte e 'METAL' está legível, mas a camada visual não mostra isqueiro nem metal queimando.; 9e o vídeo inteiro: nenhum dos 12 quadros mostra isqueiro, pedrinha, mola ou rodinha raspando. O mecanismo é contado só em cartões de texto, e a estrutura do dia pedia o objeto aberto no 1º segundo.",
     "tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e",
@@ -93,10 +93,9 @@
     "tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal."
   ],
   "avisos": [
-    "\"Por que a bolha de sabão é redonda? #shorts\" ganhou 945 views em um dia; os outros ganharam 0",
-    "\"Seu isqueiro queima metal antes de acender o gás\" ganhou 161 views em um dia; os outros ganharam 0",
-    "2 dias abaixo de metade da média (441 views por dia)"
+    "\"Descarga: 25 copos não fazem o que 1 balde faz\" ganhou 75 views em um dia; os outros ganharam 0",
+    "2 dias abaixo de metade da média (428 views por dia)"
   ],
-  "em": 1798336486,
-  "data": "2026-12-26"
+  "em": 1798385481,
+  "data": "2026-12-27"
 }
