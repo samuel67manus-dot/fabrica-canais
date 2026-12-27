@@ -1896,3 +1896,25 @@ def test_ciclo_com_dia_abaixo_da_nota_nao_marca_falha(monkeypatch):
     monkeypatch.setattr(m.estado, "registro", lambda s, d: {"status": "abaixo_da_nota", "nota_juiz": 7.6})
     monkeypatch.setattr(m, "publicar", lambda *a, **k: pytest.fail("não devia publicar"))
     assert m.main(["ciclo", "--canal", "map-twist", "--data", "2030-01-01", "--real"]) == 0
+
+
+def test_segurar_tira_o_agendamento_sem_apagar(monkeypatch):
+    from fabrica import youtube_estado as y
+    enviado = {}
+
+    class R:
+        status_code = 200
+    monkeypatch.setattr(y.requests, "put", lambda url, params, json, headers, timeout: enviado.update(json) or R())
+    v = {"id": "abc", "status": {"privacyStatus": "private", "publishAt": "2030-01-01T00:00:00Z", "uploadStatus": "processed",
+                                 "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}}
+    assert y.segurar("tok", v) == 200
+    assert enviado == {"id": "abc", "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
+                                               "containsSyntheticMedia": True}}
+
+
+def test_workflow_pega_a_main_atual_e_tem_o_comando_youtube():
+    import yaml
+    wf = yaml.safe_load((Path(__file__).parent.parent / ".github/workflows/fabrica.yml").read_text(encoding="utf-8"))
+    passos = wf["jobs"]["produzir"]["steps"]
+    assert passos[0]["uses"].startswith("actions/checkout") and passos[0]["with"]["ref"] == "${{ github.ref }}"
+    assert "youtube_estado" in next(p["run"] for p in passos if p.get("name") == "Rodar a fábrica")
