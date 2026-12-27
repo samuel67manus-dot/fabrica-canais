@@ -1887,3 +1887,12 @@ def test_pauta_dos_novos_se_renova_sem_repetir(monkeypatch, tmp_path):
     assert tema == "Livre um"
     txt = (tmp_path / "pautas" / "mind-bugs.txt").read_text(encoding="utf-8")
     assert "Nova dois" in txt and txt.count("Usada antes") == 1
+
+
+def test_ciclo_com_dia_abaixo_da_nota_nao_marca_falha(monkeypatch):
+    # 27/12: a 1ª rodada dos 4 novos saiu com exit 1 porque o publicar via "vídeo não está pronto"
+    from fabrica import __main__ as m
+    monkeypatch.setattr(m, "produzir_dia", lambda *a, **k: {"status": "abaixo_da_nota"})
+    monkeypatch.setattr(m.estado, "registro", lambda s, d: {"status": "abaixo_da_nota", "nota_juiz": 7.6})
+    monkeypatch.setattr(m, "publicar", lambda *a, **k: pytest.fail("não devia publicar"))
+    assert m.main(["ciclo", "--canal", "map-twist", "--data", "2030-01-01", "--real"]) == 0
