@@ -52,7 +52,7 @@ export const LegendaV6 = ({ s, W, destaque = "#E8501A" }: { s: number; W: Return
   const i = blocos.reduce((a, b, k) => (s >= b.t ? k : a), 0), b = blocos[i];
   if (s > b.fim + 0.25) return null;
   const f = Math.floor((s - b.t) * fps + 0.01), pop = i === 0 ? 1 : [0.84, 0.94, 1.03][Math.max(0, f)] ?? 1;
-  return <div style={{ position: "absolute", top: 1030, left: 0, width: 1080, textAlign: "center", transform: `translateY(-50%) scale(${pop})`, fontFamily: "Poppins", fontWeight: 800, fontSize: 68, lineHeight: 1,
+  return <div style={{ position: "absolute", top: 1540 /* 27/12: embaixo (0,80), como nas 5 referências virais medidas; no meio tapava rosto e objeto */, left: 0, width: 1080, textAlign: "center", transform: `translateY(-50%) scale(${pop})`, fontFamily: "Poppins", fontWeight: 800, fontSize: 68, lineHeight: 1,
     color: b.cor ? destaque : "#fff", WebkitTextStroke: `${b.cor ? 13 : 15}px ${b.cor ? "#fff" : "#180F21"}`, paintOrder: "stroke fill", filter: `drop-shadow(0 5px 0 ${b.cor ? "rgba(24,15,33,.55)" : "rgba(24,15,33,.8)"})` }}>{b.txt}</div>;
 };
 
