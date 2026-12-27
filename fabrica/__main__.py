@@ -682,6 +682,10 @@ def main(argv=None) -> int:
                 if args.cmd == "ciclo" and reg.get("status") == "aguardando_aprovacao":
                     log(f"[ciclo] {slug} {dia}: pronto, esperando sua aprovação antes de agendar")
                     continue
+                if args.cmd == "ciclo" and reg.get("status") == "abaixo_da_nota":
+                    # so_com_nota: o alerta já saiu na produção; dia sem post por escolha, não é falha da rodada
+                    log(f"[ciclo] {slug} {dia}: abaixo da nota do juiz ({reg.get('nota_juiz')}), dia sem post")
+                    continue
                 publicar(slug, dia, args.plataforma, args.real)
         except SemEpisodio as e:
             log(f"[aviso] {e}")  # minissérie sem episódio na fila: dia sem post, não é falha
