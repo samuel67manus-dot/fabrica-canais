@@ -47,6 +47,7 @@ skills:
   julgamento: [cartoon-3d-short, animation-principles, metodo-viral-animado]
 aprovacao_humana: false
 publicar: false
+so_com_nota: true        # 27/12: abaixo da nota mínima do juiz não vai ao ar (dia sem post); pedido de qualidade exemplar
 youtube:
   channel_id: UCHciSffC8a5nB464TDGnq7g
   horario: "15:40"

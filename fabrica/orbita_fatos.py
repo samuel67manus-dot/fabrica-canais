@@ -102,12 +102,18 @@ def _texto_direcao(dr: dict) -> str:
 _nucleo = orbita._nucleo
 
 
-def _profundidade(P: list[PlanoFato]) -> list[str]:
+def _alavancas(canal: dict) -> tuple[int, float]:
+    """(palavras por plano, alvo de profundidade): o ajuste automático (fabrica/ajuste.py) mexe nelas via canal.visual."""
+    vis = canal.get("visual") or {}
+    return int(round(float(vis.get("palavras_plano", PALAVRAS_PLANO)))), float(vis.get("prof_alvo", 0.35))
+
+
+def _profundidade(P: list[PlanoFato], alvo: float = 0.35) -> list[str]:
     erros = []
     abertos = [p for p in P if p.quadro != "close" and not p.numero]
     fundos = sum(1 for p in abertos if any(a.prof >= 0.2 or a.mov in ("vem", "vai") for a in p.atores) or any((c.prof or 0) >= 0.2 for c in p.coisas))
-    if abertos and fundos < 0.35 * len(abertos):
-        erros.append(f"só {fundos} de {len(abertos)} planos abertos usam a profundidade do cenário; o alvo é 35%: alguém ou algo com prof de 0.3 a 0.7, 'vem' ou 'vai'")
+    if abertos and fundos < alvo * len(abertos):
+        erros.append(f"só {fundos} de {len(abertos)} planos abertos usam a profundidade do cenário; o alvo é {alvo:.0%}: alguém ou algo com prof de 0.3 a 0.7, 'vem' ou 'vai'")
     if not any(a.mov in ("vem", "vai") for p in P for a in p.atores):
         erros.append("falta alguém andando pelo cenário em direção à câmera ou para longe ('vem' ou 'vai') em pelo menos 1 plano")
     for n, p in enumerate(P, 1):
@@ -133,14 +139,15 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
             erros.append(f"cena {i}: os trechos juntos dão \"{junto}\", mas a fala é \"{c['fala']}\"")
     if any(p.cena > len(cenas) for p in P):
         erros.append(f"o roteiro tem {len(cenas)} cenas; há plano com cena maior")
-    lo, hi = PLANOS
+    pp, alvo_prof = _alavancas(canal)
+    lo, hi = PLANOS[0], max(PLANOS[1], round(PLANOS[1] * PALAVRAS_PLANO / max(pp, 1)))  # menos palavras por plano = mais planos
     if not lo <= len(P) <= hi:
         erros.append(f"{len(P)} planos; o alvo é {lo} a {hi}")
     for n, p in enumerate(P, 1):
         if not _nucleo(p.trecho):
             erros.append(f"plano {n}: trecho vazio")
-        if len(_nucleo(p.trecho)) > PALAVRAS_PLANO + 1:
-            erros.append(f"plano {n}: mais de {PALAVRAS_PLANO} palavras; divida em dois planos")
+        if len(_nucleo(p.trecho)) > pp + 1:
+            erros.append(f"plano {n}: mais de {pp} palavras; divida em dois planos")
         if p.fundo not in fundos_ok:
             erros.append(f"plano {n}: cenário '{p.fundo}' não é do canal; use {', '.join(fundos_ok)}")
         elif p.luz == "dia" and "noite" in fundos_ok[p.fundo]:
@@ -228,7 +235,7 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
             erros.append(f"câmera 'aproxima' em {cams['aproxima']} de {len(P)} planos; o máximo é 40%")
         if faltam := [c for c in dr["cameras"] if not cams.get(c)]:
             erros.append(f"faltou usar a câmera do dia: {', '.join(faltam)}")
-        erros += _profundidade(P)
+        erros += _profundidade(P, alvo_prof)
     return erros
 
 
@@ -252,7 +259,7 @@ def _pedido(canal: dict, rot: dict, cenas: list[dict], dr: dict | None) -> str:
             f"Apresentador fixo do canal (id 'host'; não muda de roupa): {m.get('quem', '')} "
             f"Figura: {ap.model_dump_json(exclude={'id'})}\n\n"
             f"Direção do canal: {m.get('direcao', '').strip()}\n\n"
-            f"Fala, uma cena por linha (corte cada uma em trechos de 1 a 6 palavras):\n" + "\n".join(linhas) + "\n\n"
+            f"Fala, uma cena por linha (corte cada uma em trechos de 1 a {_alavancas(canal)[0]} palavras):\n" + "\n".join(linhas) + "\n\n"
             f"Cenários do canal (use só estes nomes):\n{cat}\n\nObjetos prontos: {', '.join(OBJETOS)}. ('carrinho' é carrinho de supermercado e 'carro' é automóvel; moto ou outro veículo se desenha em 'desenhos'. 'garrafa' e 'lata' são de refrigerante, 'copo' é de vidro com água, 'lampada_led' é lâmpada de casa apagada, 'lampada' é a de gênio.)\n"
             + ("\n" + _texto_direcao(dr) if dr else ""))
 
