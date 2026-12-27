@@ -1478,7 +1478,7 @@ def test_workflow_sem_as_rodadas_cortadas_e_com_alerta():
     import yaml
     wf = yaml.safe_load((Path(__file__).parent.parent / ".github/workflows/fabrica.yml").read_text(encoding="utf-8"))
     crons = [c["cron"] for c in wf[True]["schedule"]]
-    assert crons == ["41 3 * * *", "23 12 * * *", "7 18 * * *", "37 22 * * *"]      # 24/12: saíram a dos canais novos e a do TikTok
+    assert crons == ["41 3 * * *", "23 12 * * *", "13 15 * * *", "7 18 * * *", "37 22 * * *"]  # 24/12 saiu o TikTok; 27/12 voltaram os novos
     assert "tiktok" in wf["jobs"] and wf["permissions"]["issues"] == "write"
     passos = wf["jobs"]["produzir"]["steps"]
     assert passos[-2]["name"].startswith("Gravar estado") and "alertas.txt" in passos[-1]["if"] and "failure()" in passos[-1]["if"]
@@ -1833,3 +1833,57 @@ def test_validador_da_serie_recusa_efeito_comum_na_lista_de_poderes():
     ep = json.loads(serie.episodios("os-sem-manual")[8].read_text(encoding="utf-8"))
     ep["planos"][0]["fx"] = [{"tipo": "velocidade", "x": 540, "y": 900, "cor": "#F2A93B", "q": 0.05}]
     assert "fx 'velocidade' não existe" in " | ".join(serie.validar_episodio(ep, "os-sem-manual"))
+
+
+def test_canal_novo_abaixo_da_nota_nao_vai_ao_ar(monkeypatch, tmp_path, rot):
+    # 27/12: nos 4 canais novos (so_com_nota) vídeo abaixo do juiz não publica; o dia fica sem post e vira alerta
+    m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [5.0, 7.0, 6.0])
+    monkeypatch.setattr(m, "carregar_canal", lambda s: {**config.carregar_canal("tiny-big-facts"), "so_com_nota": True})
+    res = m.produzir("tiny-big-facts", date(2026, 12, 25))
+    assert res["status"] == "abaixo_da_nota" and res["nota_juiz"] == 7.0
+    assert "dia sem post" in (tmp_path / "alertas.txt").read_text(encoding="utf-8")
+    m2, _ = _ciclo_falso(monkeypatch, tmp_path / "b", rot, [8.5])
+    monkeypatch.setattr(m2, "carregar_canal", lambda s: {**config.carregar_canal("tiny-big-facts"), "so_com_nota": True})
+    assert m2.produzir("tiny-big-facts", date(2026, 12, 25))["status"] == "pronto"
+
+
+def test_os_4_canais_novos_so_com_nota_e_sem_publicar():
+    for s in ("scale-shock", "map-twist", "price-time-machine", "mind-bugs"):
+        c = config.carregar_canal(s)
+        assert c["so_com_nota"] is True and c["publicar"] is False and config.grupo_canal(s) == "novos"
+        assert (c.get("motor_25d") or {}).get("ligado")
+    assert set(config.todos_canais("novos")) >= {"scale-shock", "map-twist", "price-time-machine", "mind-bugs"}
+
+
+def test_ajuste_25d_usa_alavancas_da_prancheta(monkeypatch, tmp_path):
+    from fabrica import ajuste, orbita_fatos
+    monkeypatch.setattr(ajuste, "ESTADO", tmp_path)
+    canal = {"motor_25d": {"ligado": True}, "visual": {"fundo": "x"}}
+    # estado antigo com as alavancas do Short: recomeça com as do 2.5D e guarda o antigo
+    ajuste.gravar("n", ajuste.ler("n", {}))
+    vis, reg = ajuste.visual_do_dia("n", canal, date(2026, 12, 28))
+    assert reg["botao"] == "palavras_plano" and vis["palavras_plano"] in (5.0, 7.0) and "batida_s" not in reg["valores"]
+    assert orbita_fatos._alavancas({"visual": vis})[0] == int(vis["palavras_plano"])
+    assert orbita_fatos._alavancas({}) == (6, 0.35)   # sem ajuste: o motor como está
+    med = [{"versao": reg["versao"], "botao": "palavras_plano", "braco": "-", "nota": 6.0}] * 3 + \
+          [{"versao": reg["versao"], "botao": "palavras_plano", "braco": "+", "nota": 4.0}] * 3
+    msg = ajuste.atualizar("n", canal, med)
+    st = ajuste.ler("n", canal)
+    assert "palavras_plano -> 5.0" in msg and st["vez"] == "prof_alvo" and st.get("motor_anterior")
+
+
+def test_pauta_dos_novos_se_renova_sem_repetir(monkeypatch, tmp_path):
+    # banco quase vazio: a pauta pede novas, anexa ao arquivo e não devolve tema já usado
+    from fabrica import pauta
+    monkeypatch.setattr(pauta, "RAIZ", tmp_path)
+    (tmp_path / "pautas").mkdir()
+    (tmp_path / "pautas" / "mind-bugs.txt").write_text("Usada antes\nLivre um\n", encoding="utf-8")
+    monkeypatch.setattr(pauta, "_banco", lambda s: [l for l in (tmp_path / "pautas" / f"{s}.txt").read_text(encoding="utf-8").splitlines() if l.strip()])
+    monkeypatch.setattr(estado, "pautas_usadas", lambda s: {"usada antes"})
+    monkeypatch.setattr(pauta, "_temas_dos_outros", lambda s: [])
+    monkeypatch.setattr(pauta, "palavras_dos_outros", lambda s: set())
+    monkeypatch.setattr(pauta, "_sugerir", lambda c, usadas, rotacao=False: ["Nova dois", "Nova três", "Usada antes"])
+    tema = pauta.escolher(config.carregar_canal("mind-bugs"))
+    assert tema == "Livre um"
+    txt = (tmp_path / "pautas" / "mind-bugs.txt").read_text(encoding="utf-8")
+    assert "Nova dois" in txt and txt.count("Usada antes") == 1

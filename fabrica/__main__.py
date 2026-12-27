@@ -138,7 +138,10 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         # vídeo de uma rodada anterior (baixado do artefato) cujo estado não chegou ao repositório
         meta = json.loads((pasta / "meta.json").read_text(encoding="utf-8"))
         if not pauta_forcada or meta.get("pauta") == pauta_forcada:
-            campos = dict(pauta=meta.get("pauta"), status="bloqueado_fato" if tem_erro_de_fato(meta) else "pronto",
+            abaixo = canal.get("so_com_nota") and not (isinstance(meta.get("nota_juiz"), (int, float))
+                                                       and meta["nota_juiz"] >= juiz.NOTA_APROVA)
+            campos = dict(pauta=meta.get("pauta"), status="bloqueado_fato" if tem_erro_de_fato(meta)
+                          else "abaixo_da_nota" if abaixo else "pronto",
                           titulo=meta.get("titulo"),
                           nota=meta.get("nota_retencao"), nota_juiz=meta.get("nota_juiz"), duracao=meta.get("duracao"),
                           roteiro_por=meta.get("roteiro_por"), estrutura=meta.get("estrutura"), braco=meta.get("braco", ""),
@@ -364,6 +367,10 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         log(f"[aviso] {slug} {dia}: nenhuma volta chegou à nota {juiz.NOTA_APROVA}; segue o melhor vídeo (juiz {nota_juiz})")
     precisa_ok = bool(canal.get("aprovacao_humana"))
     status = "rascunho" if rascunho else ("aguardando_aprovacao" if precisa_ok else "pronto")
+    if not rascunho and not aprovado_juiz and canal.get("so_com_nota") and status in ("pronto", "aguardando_aprovacao"):
+        # 27/12 (canais novos, pedido de qualidade exemplar): abaixo da nota mínima não vai ao ar; o dia fica sem post
+        status = "abaixo_da_nota"
+        alertar(f"{slug} {dia}: dia sem post, a melhor volta ficou com juiz {nota_juiz} (mínimo {juiz.NOTA_APROVA})")
     if not rascunho and tem_erro_de_fato(d):
         status = "bloqueado_fato"  # pedido dele (19/12): erro de fato não publica; o dia é pulado
         log(f"[bloqueado] {slug} {dia}: erro de fato em todas as voltas julgadas: {d['juiz'].get('erro_de_fato_qual', '')}")

@@ -9,16 +9,17 @@ name: fabrica
 #  12:23 UTC = 09:23 SP  -> analisa a central, produz os vídeos de AMANHÃ e agenda no YouTube (publishAt)
 #  18:07 UTC = 15:07 SP e 22:37 UTC = 19:37 SP -> conferência: cada canal tem post hoje e agendamento amanhã?
 #                         se faltar, refaz e agenda sozinha e grava o motivo (21/12: o Corte ficou sem post)
-# 24/12: dois horários saíram do agendador. As expressões que citam esses horários e os jobs ficam, para religar
-# basta devolver a linha do cron.
-#  15:13 UTC (canais novos, grupo: novos no yaml): com publicar: false eles produziam todo dia sem publicar e
-#                         gastavam metade das chamadas do Claude. Agora só por disparo manual com canal=novos.
+#  15:13 UTC = 12:13 SP -> canais novos (grupo: novos no yaml), fila própria. 24/12 saiu do agendador (gastava metade
+#                         das chamadas do Claude sem publicar); 27/12 voltou a pedido dele ("coloque os na fabrica").
+#                         Roda 3 h depois da rodada dos canais no ar; abaixo da nota do juiz não vai ao ar (so_com_nota).
+# 24/12: o horário do TikTok saiu do agendador (o job fica; para religar basta devolver a linha do cron).
 #  21:41 UTC (TikTok): o job nunca enviou vídeo, só falhava com 401 scope_not_authorized (o app do TikTok ainda
 #                         não tem a permissão de envio). Volta quando a permissão sair.
 on:
   schedule:
     - cron: "41 3 * * *"
     - cron: "23 12 * * *"
+    - cron: "13 15 * * *"
     - cron: "7 18 * * *"
     - cron: "37 22 * * *"
   workflow_dispatch:

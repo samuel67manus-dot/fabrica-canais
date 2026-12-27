@@ -31,7 +31,17 @@ BOTOES = {
     "deriva_px": (8.0, 4.0, 0.0, 20.0),      # balanço lateral da câmera
     "legenda_px": (82.0, 8.0, 66.0, 100.0),  # tamanho da legenda palavra a palavra
 }
+# 27/12: canais com motor 2.5D (motor_25d.ligado) não usam as alavancas do Short (o Orbita.tsx não lê canal.visual);
+# as deles são da prancheta, lidas em fabrica/orbita_fatos.py. Padrões = o motor como está hoje.
+BOTOES_25D = {
+    "palavras_plano": (6.0, 1.0, 4.0, 8.0),  # palavras por plano: menos = mais cortes (ritmo)
+    "prof_alvo": (0.35, 0.1, 0.2, 0.65),     # fração dos planos abertos que usam a profundidade do cenário
+}
 ORDEM = list(BOTOES)
+
+
+def botoes(canal: dict | None) -> dict:
+    return BOTOES_25D if ((canal or {}).get("motor_25d") or {}).get("ligado") else BOTOES
 MIN_POR_BRACO = 3
 GANHO = 1.10
 MIN_REVERSAO = 4
@@ -44,12 +54,22 @@ def _arq(slug: str):
 
 def ler(slug: str, canal: dict | None = None) -> dict:
     arq = _arq(slug)
+    B = botoes(canal) if canal is not None else None
     if arq.exists():
-        return json.loads(arq.read_text(encoding="utf-8"))
+        st = json.loads(arq.read_text(encoding="utf-8"))
+        if B is None or set(st.get("centro", {})) == set(B):
+            return st
+        velho = st  # o canal trocou de motor: as alavancas antigas não valem mais; recomeça e guarda o antigo
+    else:
+        velho = None
+    B = B or BOTOES
     vis = (canal or {}).get("visual") or {}
-    centro = {k: float(vis.get(k, d)) for k, (d, _, _, _) in BOTOES.items()}
-    return {"versao": 1, "centro": centro, "passo": {k: v[1] for k, v in BOTOES.items()}, "vez": ORDEM[0],
-            "anterior": None, "nota_anterior": None, "historico": []}
+    centro = {k: float(vis.get(k, d)) for k, (d, _, _, _) in B.items()}
+    st = {"versao": (velho or {}).get("versao", 0) + 1, "centro": centro, "passo": {k: v[1] for k, v in B.items()},
+          "vez": list(B)[0], "anterior": None, "nota_anterior": None, "historico": (velho or {}).get("historico", [])}
+    if velho:
+        st["motor_anterior"] = {"centro": velho.get("centro"), "passo": velho.get("passo")}
+    return st
 
 
 def gravar(slug: str, st: dict) -> None:
@@ -58,7 +78,7 @@ def gravar(slug: str, st: dict) -> None:
 
 
 def _limitar(k: str, v: float) -> float:
-    _, _, lo, hi = BOTOES[k]
+    _, _, lo, hi = BOTOES.get(k) or BOTOES_25D[k]
     return round(min(hi, max(lo, v)), 3)
 
 
@@ -126,7 +146,8 @@ def atualizar(slug: str, canal: dict | None = None, medidos: list[dict] | None =
         msg = f"{k} -> {st['centro'][k]} (braço {vencedor}: {mm:.2f} x {mn:.2f})"
     else:
         msg = f"{k} fica em {st['centro'][k]} (empate: {mm:.2f} x {mn:.2f})"
-    st["vez"] = ORDEM[(ORDEM.index(k) + 1) % len(ORDEM)]
+    ordem = list(st["centro"])
+    st["vez"] = ordem[(ordem.index(k) + 1) % len(ordem)]
     return _fechar(slug, st, msg)
 
 
