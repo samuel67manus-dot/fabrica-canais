@@ -659,4 +659,4 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
     print(f"[produzir] {slug} {dia}: {status}, {res['duracao']:.1f} s, juiz {meta['nota_juiz']}, \"{pac.titulo}\"", flush=True)
     return estado.atualizar(slug, dia.isoformat(), pauta=tema, status=status, titulo=pac.titulo,
                             nota_juiz=meta["nota_juiz"], duracao=res["duracao"], roteiro_por=meta["roteiro_por"],
-                            voltas=len(historico), metodo=res["visual"], motor_voz=res["motor_voz"], **serie)
+                            voltas=len(historico), metodo=res["visual"], motor_voz=res["motor_voz"], **(serie or {"formato": None, "serie_parte": None}))  # refeito fora da série perde a marca: o Leprechaun de 26/12 gastou a Parte 1 assim
