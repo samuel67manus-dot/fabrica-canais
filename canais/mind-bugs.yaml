@@ -60,6 +60,7 @@ tiktok:
   modo: inbox
 motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orbita_fatos.py, receita Órbita)
   ligado: true
+  regras_roteiro: true     # 27/12: resposta antes de 60%, até 30% depois dela, até 5 números (o que segurava o juiz em 7 a 8)
   paleta: mind
   numero: blocos
   quem: "Nox, moço ansioso de coque e jaqueta rosa: é a cobaia dos próprios vieses, cai em cada armadilha da mente e depois descobre."

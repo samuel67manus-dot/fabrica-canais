@@ -118,4 +118,10 @@ export const OBJETOS_25D: Record<string, (p: Pr) => React.ReactNode> = {
   coracao: ({ s, c }) => <g transform={`scale(${1 + 0.04 * Math.max(0, Math.sin(s * 8))})`}><Pc d="M0 196 C-90 116 -224 24 -224 -80 C-224 -170 -152 -212 -92 -212 C-42 -212 -10 -182 0 -140 C10 -182 42 -212 92 -212 C152 -212 224 -170 224 -80 C224 24 90 116 0 196 Z" cor={c ?? "#E8443A"} w={448} />
     <path d="M-160 -90 Q-156 -150 -100 -160" stroke="#FFFFFF" strokeWidth={20} fill="none" strokeLinecap="round" opacity={0.8} /></g>,
   lua: () => <g><Pc d={elipse([0, 0], 170, 170)} cor="#DCDFE9" w={340} />{[[-70, -60, 44], [60, -90, 26], [70, 40, 50], [-50, 80, 30], [-110, 20, 18], [10, -10, 16]].map(([x, y, r], i) => <Pc key={i} d={elipse([x, y], r, r * 0.9)} cor="#B4B9CA" w={r * 2} rim={0} k={5} />)}</g>,
+  // multidão: pessoinhas com cabeça, cabelo e corpo, em fileiras (o juiz leu a versão desenhada à mão como "dentinhos")
+  multidao: ({ s, c }) => { const P = ["#E8443A", "#3A7ACA", "#2FA67A", "#F2C94C", "#9B5DE5", "#FF8A3D"], PELE = ["#F2C6A0", "#C98E62", "#8A5A3C", "#F6D7B8"];
+    return <g>{[0, 1, 2, 3].map((f) => [...Array(6 - (f % 2))].map((_, j) => { const n = f * 6 + j, x = -190 + j * 76 + (f % 2) * 38, y = -150 + f * 92, b = Math.sin(s * 7 + n * 1.7) * 5, e = 0.78 + f * 0.08;
+      return <g key={n} transform={`translate(${x} ${y + b}) scale(${e})`}><Pc d={caixa(-30, 4, 30, 96, 26)} cor={n % 5 === 0 && c ? c : P[n % P.length]} w={60} rim={3} />
+        <Pc d={elipse([0, -22], 28, 30)} cor={PELE[n % PELE.length]} w={56} rim={3} /><path d={n % 3 ? "M-28 -30 Q0 -64 28 -30 Q12 -44 -28 -30 Z" : "M-30 -24 Q-26 -62 0 -56 Q28 -62 30 -24 Q14 -42 -30 -24 Z"} fill="#2B1E1A" />
+        <circle cx={-9} cy={-20} r={4} fill={K} /><circle cx={9} cy={-20} r={4} fill={K} /></g>; }))}</g>; },
 };
