@@ -1478,7 +1478,7 @@ def test_workflow_sem_as_rodadas_cortadas_e_com_alerta():
     import yaml
     wf = yaml.safe_load((Path(__file__).parent.parent / ".github/workflows/fabrica.yml").read_text(encoding="utf-8"))
     crons = [c["cron"] for c in wf[True]["schedule"]]
-    assert crons == ["23 12 * * *", "7 18 * * *", "37 22 * * *"]      # 24/12: saíram a dos canais novos e a do TikTok
+    assert crons == ["41 3 * * *", "23 12 * * *", "7 18 * * *", "37 22 * * *"]      # 24/12: saíram a dos canais novos e a do TikTok
     assert "tiktok" in wf["jobs"] and wf["permissions"]["issues"] == "write"
     passos = wf["jobs"]["produzir"]["steps"]
     assert passos[-2]["name"].startswith("Gravar estado") and "alertas.txt" in passos[-1]["if"] and "failure()" in passos[-1]["if"]
