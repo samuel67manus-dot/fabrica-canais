@@ -5,3 +5,4 @@
 {"data": "2026-12-25", "resultado": "recusada", "motivo": "os testes falharam com o patch", "antes": [], "depois": []}
 {"data": "2026-12-25", "resultado": "recusada", "motivo": "os testes falharam com o patch", "antes": [], "depois": []}
 {"data": "2026-12-25", "resultado": "recusada", "motivo": "[melhoria] recusada: média do juiz -0.2 (mínimo +0.5, ruído medido 0.15)", "antes": [7.0, 7.4], "depois": [7.0, 7.0]}
+{"data": "2026-12-27", "resultado": "recusada", "motivo": "[melhoria] recusada: média do juiz -0.1 (mínimo +0.5, ruído medido 0.15)", "antes": [7.2, 7.0], "depois": [7.0, 7.0]}
