@@ -107,3 +107,34 @@ def test_quadro_0_mostra_o_objeto_inteiro_e_sem_tapar(piloto):
     erros = " | ".join(o.validar(o.PranchetaFato.model_validate(d), canal, cenas, o.direcao(date(2026, 12, 24))))
     for trecho in ("inteiro na tela desde o quadro 0", "se tapam no quadro 0", "pequeno ou escondido"):
         assert trecho in erros, trecho
+
+
+def test_numeros_falados_contam_grupos():
+    from fabrica import roteiro
+
+    assert roteiro._numeros("Divide seventy two by 2.6 percent and you get twenty eight years") == ["seventy two", "2.6 percent", "twenty eight"]
+
+
+def test_regras_25d_pegam_resposta_tarde_e_numeros_demais():
+    from fabrica import roteiro
+    from fabrica.__main__ import carregar_piloto
+
+    rot = roteiro.Roteiro.model_validate(carregar_piloto("price-time-machine")["roteiro"])
+    erros = roteiro._regras_25d(rot)
+    assert any(e.startswith("números demais na fala") for e in erros)
+    assert all(roteiro.erro_leve(e) for e in erros)
+
+
+def test_pais_de_verdade_e_validado():
+    import yaml
+    from datetime import date
+    from pathlib import Path
+
+    from fabrica import orbita_fatos as o
+
+    canal = yaml.safe_load(open("canais/scale-shock.yaml"))
+    pr = o.PranchetaFato.model_validate_json(Path("tests/dados/prancheta-25d-scale-shock.json").read_text())
+    pr.planos[3].coisas[0].obj = "pais:Chile"
+    assert not any("pais" in e or "país" in e for e in o.validar(pr, canal, [], None) if "Chile" in e)
+    pr.planos[3].coisas[0].obj = "pais:Narnia"
+    assert any("país 'Narnia'" in e for e in o.validar(pr, canal, [], None))

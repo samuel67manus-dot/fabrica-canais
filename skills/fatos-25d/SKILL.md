@@ -115,3 +115,11 @@ sempre fechando com `Z`. Silhueta que se reconhece preenchida de preto.
 - Número curto: até 8 caracteres ("31,700", "11.5 DAYS"). Placa ou número maior que o apresentador só quando é o plano do número; nos planos que dizem "minúsculo", o objeto fica pequeno.
 - O objeto do plano 1 mostra o que o TÍTULO do gancho diz (o título é o texto da 1ª cena). Título, fala e objeto contam a mesma coisa; nada de um terceiro objeto que disputa atenção.
 - Comparação com lugar (campo, cidade, ilha): use o cenário inteiro e deixe-o visível; não cubra o lugar com objetos.
+
+## País e gente (27/12)
+
+- País é sempre `pais:<nome em inglês>` (ex.: `pais:Chile`, `pais:Belgium`): o motor desenha o contorno real do mapa (Natural Earth), pintado com `cor`. Nunca desenhe país em `desenhos`: o juiz leu o Chile feito à mão como "meia".
+- Para dois países lado a lado, um em x 320 e outro em 770, cada um com a cor da sua bandeira.
+- Multidão é o objeto `multidao` (pessoinhas com cabeça e corpo). Não desenhe gente em fileira à mão.
+- O objeto do gancho mantém a mesma `cor` no vídeo todo: é o mesmo objeto para quem vê mudo.
+- O apresentador fica ao lado do objeto do assunto, nunca na frente dele.

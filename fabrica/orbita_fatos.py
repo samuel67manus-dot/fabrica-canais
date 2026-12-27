@@ -22,7 +22,7 @@ from typing import Literal
 import numpy as np
 from pydantic import BaseModel, Field, ValidationError
 
-from . import orbita, skills
+from . import orbita, roteiro, skills
 from .config import ErroFabrica
 from .orbita import Ator, Camera, Coisa, Desenho, Efeito, Figura, Som
 
@@ -35,7 +35,7 @@ OBJETOS_25D = ("relogio", "ampulheta", "porta", "bandeira", "carrinho", "celular
                "holofote", "cartao", "trofeu", "lampada_ideia",
                "carro", "caneta", "tampa_caneta", "garrafa", "lata", "copo", "panela_pressao", "fosforo", "isqueiro", "ziper",
                "fita_adesiva", "microondas", "geladeira", "vaso_sanitario", "torneira", "gota", "gelo", "lampada_led", "pao_forma",
-               "codigo_barras", "pote_mel", "banana", "coracao", "lua")
+               "codigo_barras", "pote_mel", "banana", "coracao", "lua", "multidao")
 OBJETOS = orbita.OBJETOS + OBJETOS_25D
 NO_AR = orbita.NO_AR | {"planeta", "lampada_ideia", "bandeira", "pino", "relogio", "dinheiro", "cartao", "celular", "mapa", "grafico",
                           "gota", "lua", "coracao", "codigo_barras"}
@@ -113,7 +113,7 @@ def _profundidade(P: list[PlanoFato]) -> list[str]:
     for n, p in enumerate(P, 1):
         chao = 1400 if p.quadro in ("geral", "corpo") else 1500
         for c in p.coisas:
-            if (c.prof is None and not c.atras and c.mov in ("fica", "cai", "surge") and c.obj not in NO_AR and c.y + 190 * c.tam < chao
+            if (c.prof is None and not c.atras and c.mov in ("fica", "cai", "surge") and c.obj not in NO_AR and not c.obj.startswith("pais:") and c.y + 190 * c.tam < chao
                     and not p.numero and c.tam < 2.2):
                 erros.append(f"plano {n}: '{c.obj}' fica parado no ar; ponha na mão (mao_dir), no chão (prof), grande no centro (tam 2.2+) ou em movimento")
     return erros
@@ -153,7 +153,10 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
             if a.dy < -40 and a.mov != "flutua" and not orbita._apoiado(a, p):  # type: ignore[arg-type]
                 erros.append(f"plano {n}: '{a.fig}' está no ar (dy {a.dy}) sem apoio; use dy 0, 'salto', 'flutua' ou algo embaixo")
         for o in [c.obj for c in p.coisas] + [m for a in p.atores for m in (a.mao_esq, a.mao_dir) if m]:
-            if o not in des and o not in OBJETOS:
+            if o.startswith("pais:"):
+                if roteiro._norm_pais(o[5:]) not in roteiro.PAISES_NE:
+                    erros.append(f"plano {n}: país '{o[5:]}' não está no mapa; use o nome em inglês do Natural Earth (ex.: 'pais:Chile', 'pais:Belgium')")
+            elif o not in des and o not in OBJETOS:
                 erros.append(f"plano {n}: objeto '{o}' não existe; use a lista ou desenhe em 'desenhos'")
         if not p.atores and not p.coisas and not p.numero:
             erros.append(f"plano {n}: vazio, sem ator nem objeto")
@@ -176,9 +179,20 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
                 continue
             if abs(c.x - host.x) < 90 + 110 * c.tam and c.tam >= 1.1 and c.y + 150 * c.tam > 700:
                 erros.append(f"plano {n}: '{c.obj}' fica na frente do apresentador e cobre o rosto ou o corpo; afaste em x (dupla em 320 e 770), ponha mais longe (prof) ou 'atras'")
+        for c in p.coisas:  # o contrário também: o apresentador na frente do objeto do assunto (o juiz: "a Pina cobre a bandeira")
+            if c.atras and 1.4 <= c.tam < 4 and c.mov not in ("cruza_dir", "cruza_esq", "chove") and abs(c.x - host.x) < 60 + 100 * c.tam:
+                erros.append(f"plano {n}: o apresentador tapa '{c.obj}' (atrás dele em x {c.x}); ponha os dois lado a lado (dupla em 320 e 770)")
         for a in p.atores:
             if a is not host and not a.caido and a.prof <= host.prof and abs(a.x - host.x) < 220 * a.tam:
                 erros.append(f"plano {n}: '{a.fig}' fica na frente do apresentador; afaste em x (dupla em 320 e 770) ou ponha um deles mais longe (prof)")
+    # o objeto do gancho não troca de cor no meio do vídeo (o juiz: "a porta muda de verde para vermelha, quem vê mudo perde a ligação")
+    for c0 in P[0].coisas:
+        if not c0.cor:
+            continue
+        outras = {c.cor.lower() for p in P[1:] for c in p.coisas if c.obj == c0.obj and c.cor and sum(x.obj == c0.obj for x in p.coisas) == 1}
+        if outras - {c0.cor.lower()}:
+            erros.append(f"'{c0.obj}' do gancho muda de cor depois ({c0.cor} no plano 1, {', '.join(sorted(outras))} depois); "
+                         "use a mesma 'cor' para quem vê mudo saber que é o mesmo objeto")
     # objeto grande colado na borda sai cortado (o juiz cobrou mamute e cronômetro pela metade)
     for n, p in enumerate(P, 1):
         for c in p.coisas:
@@ -253,7 +267,7 @@ def _pedido(canal: dict, rot: dict, cenas: list[dict], dr: dict | None) -> str:
             f"Figura: {ap.model_dump_json(exclude={'id'})}\n\n"
             f"Direção do canal: {m.get('direcao', '').strip()}\n\n"
             f"Fala, uma cena por linha (corte cada uma em trechos de 1 a 6 palavras):\n" + "\n".join(linhas) + "\n\n"
-            f"Cenários do canal (use só estes nomes):\n{cat}\n\nObjetos prontos: {', '.join(OBJETOS)}. ('carrinho' é carrinho de supermercado e 'carro' é automóvel; moto ou outro veículo se desenha em 'desenhos'. 'garrafa' e 'lata' são de refrigerante, 'copo' é de vidro com água, 'lampada_led' é lâmpada de casa apagada, 'lampada' é a de gênio.)\n"
+            f"Cenários do canal (use só estes nomes):\n{cat}\n\nObjetos prontos: {', '.join(OBJETOS)}. ('carrinho' é carrinho de supermercado e 'carro' é automóvel; moto ou outro veículo se desenha em 'desenhos'. 'garrafa' e 'lata' são de refrigerante, 'copo' é de vidro com água, 'lampada_led' é lâmpada de casa apagada, 'lampada' é a de gênio. País de verdade: 'pais:<nome em inglês>' (ex.: 'pais:Chile'), silhueta real do mapa, pintada com 'cor'; nunca desenhe país à mão. 'multidao' é gente de verdade em fileiras.)\n"
             + ("\n" + _texto_direcao(dr) if dr else ""))
 
 

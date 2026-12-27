@@ -569,6 +569,8 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
         abertura = " ".join(c.fala for c in rot.cenas[:2]).lower()
         if not re.search(r"\b(you|your|you're|você|voce|seu|sua|te)\b", abertura):
             erros.append("gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena")
+    if n and (canal.get("motor_25d") or {}).get("regras_roteiro"):
+        erros += _regras_25d(rot)
     com_icone = [c for c in rot.cenas if c.icone.strip()]
     if n and not rot.cenas[0].icone.strip():
         erros.append("gancho sem 'icone': ponha 1 emoji do objeto/animal (aparece no quadro 0)")
@@ -643,9 +645,52 @@ def hashtags_txt(meta: dict, n: int = 4) -> str:
     return " ".join(out[:n])
 
 
+NUM_PALAVRA = set("""zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen
+seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion trillion
+half quarter percent dozen um uma dois duas três tres quatro cinco seis sete oito nove dez vinte trinta quarenta cinquenta
+cem cento mil milhão milhões bilhão bilhões trilhão metade""".split())
+
+
+def _numeros(fala: str) -> list[str]:
+    """Os números ditos, cada grupo de palavras-número ou dígitos contado uma vez ('seventy two' = 1)."""
+    grupos, atual = [], []
+    for w in re.findall(r"[\w.,%$]+", fala.lower()):
+        if re.fullmatch(r"[$]?\d[\d.,]*%?", w) or w.strip(".,") in NUM_PALAVRA or (atual and w in ("and", "e", "point")):
+            atual.append(w.strip(".,"))
+        elif atual:
+            grupos.append(atual); atual = []
+    if atual:
+        grupos.append(atual)
+    while any(g and g[-1] in ("and", "e", "point") for g in grupos):
+        grupos = [g[:-1] if g and g[-1] in ("and", "e", "point") else g for g in grupos]
+    grupos = [" ".join(g) for g in grupos if g]
+    return [g for g in grupos if g not in ("and", "e", "one", "um", "uma", "half", "metade")]
+
+
+def _regras_25d(rot: "Roteiro") -> list[str]:
+    """O que segurava os vídeos 2.5D em 7,2 a 8,2 no juiz (rodadas de 23/12): a resposta chegava depois de 70%,
+    um 2º assunto entrava depois da resposta e havia números demais para uma ideia só."""
+    erros: list[str] = []
+    pal = [_palavras(c.fala) for c in rot.cenas]
+    total = sum(pal) or 1
+    rev = next((i for i, c in enumerate(rot.cenas) if c.tipo == "revelacao"), None)
+    if rev is not None:
+        ini = sum(pal[:rev]) / total
+        if ini > 0.6:
+            erros.append(f"resposta tarde: a cena 'revelacao' começa em {ini:.0%} da fala; traga para antes de 60% (o juiz cobra a virada antes de 70%)")
+        depois = sum(pal[rev + 1:]) / total
+        if depois > 0.3:
+            erros.append(f"fim longo depois da resposta: {depois:.0%} da fala vem depois da 'revelacao'; até 30%, só a "
+                         "consequência e o loop, sem 2º assunto")
+    nums = {g for c in rot.cenas for g in _numeros(c.fala)}
+    if len(nums) > 5:
+        erros.append(f"números demais na fala ({len(nums)}: {', '.join(sorted(nums))}); até 5 números diferentes, uma ideia só")
+    return erros
+
+
 # Regras de forma/SEO: melhoram o vídeo, mas não valem um dia sem post. Só seguram enquanto ainda há volta
 # para reescrever; na última volta (ou com o escritor fora do ar) o vídeo sai e o aviso fica no log/meta.
-_LEVES = ("final não volta ao gancho", "gancho com frase cortada", "final com chamada", "mesma sequência de tipos", "título começa com",
+_LEVES = ("final não volta ao gancho", "resposta tarde", "fim longo depois da resposta", "números demais na fala", "gancho com frase cortada", "final com chamada", "mesma sequência de tipos", "título começa com",
           "gancho em 3ª pessoa", "gancho sem 'icone'", "só ", "'icone' precisa", "palavra_chave", "título sem a palavra_chave",
           "gancho não diz nem mostra", "1ª linha da descrição", "a 1ª tag", "escreva pelo menos 4 ganchos",
           "mecanismo_gancho", "2ª cena troca", "use 2 a 4 hashtags", "hashtag", "legenda_tiktok", "título com mais de 1 hashtag")

@@ -13,6 +13,7 @@ import { CORPOS } from "./poses";
 import CENARIOS from "./cenarios.json";
 import { Desenho, Livre, OBJETOS as OBJ_LENDA } from "./objetos";
 import { OBJETOS_25D } from "./objetos25d";
+import { Pais } from "./pais25d";
 import { Desliga } from "./desliga";
 import { Fx, Poder, Pos, PosImagem } from "./poderes";
 
@@ -119,7 +120,7 @@ const Plano1 = ({ p, t, s, ab, elenco, desenhos, dir: D }: { p: PlanoO; t: numbe
     amb: Amb = { ...base, ...(C && !girado && p.luz !== "agua" ? { tinta: C.chao, sombra: C.sombra, rim: C.luz, forca: noite || p.luz === "lampiao" ? 0.24 : 0.12 } : {}), ...(C?.lado ? { lado: C.lado as 1 | -1 } : {}), ...(noite && girado ? { ...cor.amb, forca: 0.2 } : {}), ...p.amb }, figs = p.atores.map((a) => elenco[a.fig]);
   const { alts, e0, chao } = enquadra(p, figs), largo = React.useContext(LargoCtx);
   const fxs = (tras: boolean) => (p.fx ?? []).filter((f) => !!f.atras === tras).map((f, i) => <Poder key={`${tras}${i}`} f={f} t={t} d={d} s={s} desenhaImg={(n) => staticFile(`fundos/orbita/${n}.jpg`)} />);
-  const desenha = (nome: string, cor?: string | null, t0 = t, some = 1) => (desenhos[nome] ? <Livre pecas={desenhos[nome]} /> : OBJETOS[nome]?.({ s, t: t0, c: cor ?? undefined, some }) ?? null);
+  const desenha = (nome: string, cor?: string | null, t0 = t, some = 1) => (desenhos[nome] ? <Livre pecas={desenhos[nome]} /> : nome.startsWith("pais:") ? <Pais nome={nome.slice(5)} cor={cor ?? undefined} /> : OBJETOS[nome]?.({ s, t: t0, c: cor ?? undefined, some }) ?? null);
   const naMao = (nome: string | null | undefined, lado: 1 | -1) => { if (!nome) return undefined; const [x, y, e] = PEGA[nome] ?? [0, -40, 0.62]; return <g transform={`rotate(${lado * 10}) translate(${x} ${y * e}) scale(${e})`}>{desenha(nome)}</g>; };
   // o chão da pintura manda: o tamanho cai em linha reta até zero no horizonte, e o pé sobe junto
   const folga = 40 + (p.camera === "afasta" ? 24 * d : 0), zf = Math.max(ZOOM[p.quadro], Math.min(ZMAX[p.quadro], (1920 - HORIZ[p.quadro]) / (1920 * (1 - (C?.h ?? 0.65)))))
