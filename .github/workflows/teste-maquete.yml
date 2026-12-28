@@ -1,0 +1,76 @@
+# Prova (27/12): a maquete 3D cabe no servidor grátis? Mesma cena curta em três formas, tempo medido no runner.
+# Roda só em push no ramo teste-maquete; grava a folha de quadros e os tempos no próprio ramo.
+name: teste-maquete
+on:
+  push:
+    branches: [teste-maquete]
+    paths: [testes/maquete/**, .github/workflows/teste-maquete.yml]
+permissions:
+  contents: write
+jobs:
+  blender:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        parte: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Blender como módulo (bpy 5.3.1)
+        run: pip install -q bpy==5.3.1
+      - name: Render Cycles CPU, 9 quadros desta parte
+        run: |
+          nproc; free -g | head -2
+          f0=$(( ${{ matrix.parte }} * 9 + 1 )); f1=$(( f0 + 8 ))
+          mkdir -p out
+          python testes/maquete/cena.py -- samples=16 f0=$f0 f1=$f1 out=$PWD/out/cy_ 2>&1 | grep -E "MEDIDA|rror" | tee medida.txt
+          if [ "${{ matrix.parte }}" = "0" ]; then python testes/maquete/cena.py -- samples=16 res=720x1280 f0=46 f1=48 out=$PWD/out720/c_ 2>&1 | grep MEDIDA | tee -a medida.txt; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cy-${{ matrix.parte }}
+          retention-days: 3
+          path: |
+            out/
+            medida.txt
+  three:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Remotion + three.js
+        working-directory: render
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund @remotion/three@4.0.550 three@0.180.0 @react-three/fiber@9 @react-three/postprocessing@3 postprocessing@6
+          npx remotion browser ensure
+          s=$(date +%s.%N); npx remotion render src/teste3d/index.ts Maquete3D ../m3d.mp4 --gl=swangle --log=error; e=$(date +%s.%N)
+          echo "MEDIDA engine=three+pos res=1080x1920 quadros=90 total=$(echo "$e - $s" | bc)s" | tee ../medida-three.txt
+          npx remotion still src/teste3d/index.ts Maquete3D ../m3d.png --frame=46 --gl=swangle --log=error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: three
+          retention-days: 3
+          path: |
+            m3d.mp4
+            m3d.png
+            medida-three.txt
+  junta:
+    needs: [blender, three]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: art }
+      - name: Juntar quadros, montar folha e gravar no ramo
+        run: |
+          sudo apt-get install -y -qq ffmpeg imagemagick > /dev/null
+          mkdir -p testes/maquete/resultado
+          cat art/cy-*/medida.txt art/three/medida-three.txt > testes/maquete/resultado/medidas.txt
+          mkdir -p q && cp art/cy-*/out/cy_*.jpg q/
+          ffmpeg -y -v error -framerate 30 -pattern_type glob -i 'q/cy_*.jpg' -c:v libx264 -crf 26 -pix_fmt yuv420p -vf scale=540:-2 testes/maquete/resultado/cycles.mp4
+          ffmpeg -y -v error -i art/three/m3d.mp4 -c:v libx264 -crf 26 -vf scale=540:-2 testes/maquete/resultado/three.mp4
+          convert q/cy_0046.jpg -resize 540x art/three/m3d.png -resize 540x +append testes/maquete/resultado/lado-a-lado.jpg
+          git config user.name fabrica-bot; git config user.email fabrica-bot@users.noreply.github.com
+          git add testes/maquete/resultado && git commit -m "teste-maquete: resultado ${{ github.run_id }}" && git push
