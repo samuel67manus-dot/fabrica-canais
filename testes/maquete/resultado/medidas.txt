@@ -1,0 +1,22 @@
+00:00.518  cycles           | WARNING CUEW initialization failed: Error opening the library
+MEDIDA engine=CYCLES res=1080x1920 samples=16 quadros=9 total=696.0s por_quadro=77.34s
+MEDIDA engine=CYCLES res=720x1280 samples=16 quadros=3 total=102.6s por_quadro=34.19s
+00:00.322  cycles           | WARNING CUEW initialization failed: Error opening the library
+MEDIDA engine=CYCLES res=1080x1920 samples=16 quadros=9 total=321.8s por_quadro=35.76s
+00:00.487  cycles           | WARNING CUEW initialization failed: Error opening the library
+MEDIDA engine=CYCLES res=1080x1920 samples=16 quadros=9 total=530.9s por_quadro=58.99s
+00:00.327  cycles           | WARNING CUEW initialization failed: Error opening the library
+MEDIDA engine=CYCLES res=1080x1920 samples=16 quadros=9 total=319.8s por_quadro=35.53s
+00:00.389  cycles           | WARNING CUEW initialization failed: Error opening the library
+MEDIDA engine=CYCLES res=1080x1920 samples=16 quadros=9 total=338.2s por_quadro=37.58s
+00:00.595  cycles           | WARNING CUEW initialization failed: Error opening the library
+MEDIDA engine=CYCLES res=1080x1920 samples=16 quadros=9 total=694.1s por_quadro=77.12s
+00:00.475  cycles           | WARNING CUEW initialization failed: Error opening the library
+MEDIDA engine=CYCLES res=1080x1920 samples=16 quadros=9 total=526.2s por_quadro=58.46s
+00:00.409  cycles           | WARNING CUEW initialization failed: Error opening the library
+MEDIDA engine=CYCLES res=1080x1920 samples=16 quadros=9 total=529.3s por_quadro=58.81s
+00:00.326  cycles           | WARNING CUEW initialization failed: Error opening the library
+MEDIDA engine=CYCLES res=1080x1920 samples=16 quadros=9 total=316.7s por_quadro=35.18s
+00:00.368  cycles           | WARNING CUEW initialization failed: Error opening the library
+MEDIDA engine=CYCLES res=1080x1920 samples=16 quadros=9 total=315.8s por_quadro=35.09s
+MEDIDA engine=three+pos res=1080x1920 quadros=90 total=631.711087342s
