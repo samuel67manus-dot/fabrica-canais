@@ -4,38 +4,38 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 17,
-      "n": 8,
+      "seguidores": 20,
+      "n": 10,
       "recentes": [
-        "Leprechaun: pegaram o duende, mas nunca o ouro dele",
+        "Você nasceu como o Rei Arthur | Parte 4",
         "Você nasceu como Thor | Parte 2",
-        "Caipora: a guardiã da mata que cobra pedágio em fumo",
-        "Momotarō: o menino que nasceu de um pêssego (ou não?)",
-        "Polifemo: o ciclope cegado por \"Ninguém\""
+        "Você nasceu como Matinta Pereira | Parte 3",
+        "Você nasceu como Matinta Pereira | Parte 3",
+        "Leprechaun: pegaram o duende, mas nunca o ouro dele"
       ],
-      "mediana_views": 1249.5,
+      "mediana_views": 1290,
       "top": [
         [
           "Saci-Pererê: uma perna só e ninguém me alcança",
           1333,
-          66.64
+          66.67
         ],
         [
           "O Curupira: por que nenhum caçador me acha",
           1325,
-          62.22
+          62.13999999999999
         ],
         [
-          "Momotarō: o menino que nasceu de um pêssego (ou não?)",
-          1305,
-          55.33
+          "Leprechaun: pegaram o duende, mas nunca o ouro dele",
+          1310,
+          null
         ]
       ],
       "fracos": [
         [
-          "Iara: antes da sereia, existia um homem-peixe",
-          21,
-          46.68
+          "Você nasceu como Matinta Pereira | Parte 3",
+          0,
+          null
         ],
         [
           "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?",
@@ -43,15 +43,15 @@
           null
         ]
       ],
-      "retencao_media": 54.1,
-      "retencao_top": 61.4,
-      "retencao_fracos": 43.1,
-      "assistido_s": 19.0,
-      "engajamento_mediano": 1.66
+      "retencao_media": 58.7,
+      "retencao_top": 62.9,
+      "retencao_fracos": 50.2,
+      "assistido_s": 20.7,
+      "engajamento_mediano": 1.73
     }
   },
   "fabrica": {
-    "feitos": 8,
+    "feitos": 9,
     "problemas_recentes": []
   },
   "tendencias": [
@@ -63,17 +63,17 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "youtube: mediana 1250 views. O que mais funcionou: \"Saci-Pererê: uma perna só e ninguém me alcança\" (1333 views, 67% assistido); \"O Curupira: por que nenhum caçador me acha\" (1325 views, 62% assistido); \"Momotarō: o menino que nasceu de um pêssego (ou não?)\" (1305 views, 55% assistido).",
-    "youtube: o que menos funcionou: \"Iara: antes da sereia, existia um homem-peixe\" (21); \"Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?\" (0).",
-    "youtube: os mais vistos seguram 61.4% do vídeo; os menos vistos, 43.1%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: mediana 1290 views. O que mais funcionou: \"Saci-Pererê: uma perna só e ninguém me alcança\" (1333 views, 67% assistido); \"O Curupira: por que nenhum caçador me acha\" (1325 views, 62% assistido); \"Leprechaun: pegaram o duende, mas nunca o ouro dele\" (1310 views).",
+    "youtube: o que menos funcionou: \"Você nasceu como Matinta Pereira | Parte 3\" (0); \"Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?\" (0).",
+    "youtube: os mais vistos seguram 62.9% do vídeo; os menos vistos, 50.2%. Gancho e ritmo pesam mais que o tema.",
     "tendência (2026-12-21): Tema: o terror folclórico em POV é a surpresa do ano no TikTok, segundo a Exolyt (abr/2026; dados em inglês, sem número para o Brasil). Abra com o personagem dando um aviso ao espectador, no molde 'vo",
     "tendência (2026-12-21): Data: 21/12 (solstício/Yule) foi o dia de maior volume de folclore em 2025, com quase 40 mil posts contra 19 mil no Halloween (Exolyt, dados em inglês). Se a lenda permitir, use a noite do solstício; ",
     "tendência (2026-12-21): Duração: mire em 25-30 s. Quase metade dos Shorts virais tem 20-40 s (Resourcera, via Toptal) e 53% de 507 criadores apontam menos de 30 s como melhor para views (Adobe, mar/2026; é opinião, não mediç"
   ],
   "avisos": [
-    "\"Leprechaun: pegaram o duende, mas nunca o ouro dele\" ganhou 1072 views em um dia; os outros ganharam 1",
-    "\"Caipora: a guardiã da mata que cobra pedágio em fumo\" ganhou 59 views em um dia; os outros ganharam 1"
+    "\"Você nasceu como Thor | Parte 2\" ganhou 1286 views em um dia; os outros ganharam 0",
+    "\"Leprechaun: pegaram o duende, mas nunca o ouro dele\" ganhou 238 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798433836,
+  "em": 1798461038,
   "data": "2026-12-28"
 }
