@@ -605,6 +605,54 @@
         "ok": true,
         "url": "https://youtube.com/shorts/MOPYXlt9Hus"
       }
+    },
+    "2026-12-29": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "-",
+        "valor": 5.0,
+        "valores": {
+          "palavras_plano": 5.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "revelacao",
+        "numero",
+        "comparacao",
+        "passos",
+        "passos",
+        "revelacao",
+        "final"
+      ],
+      "duracao": 37.215,
+      "estrutura": "Erro comum: o jeito que quase todo mundo usa errado e por quê",
+      "juiz_problemas": [
+        "9c 0-3,3 s (q00, q01): a frase do gancho só termina em 3,3 s, e o 'Por segundo!', que dá o tamanho do absurdo, só entra depois. O texto do quadro 0 diz 'QUIETO? TREME 32 MIL VEZES', sem a unidade: 32 mil vezes em quanto tempo?",
+        "7a 0 s (q00): 'quartzo', a palavra-chave do título, não está dita nem escrita no 1º segundo. Só aparece na fala em 7,7 s. O objeto (relógio) está grande e claro.",
+        "7b 3,3-6,9 s (q01, q02): ainda no gancho, o cenário troca de oficina para rua, cozinha e oficina, e o relógio some no close de 'Errado.' em 6,8 s, que mostra só o rosto da apresentadora."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.0,
+      "nota_juiz": 8.0,
+      "palavra_chave": "relógio de quartzo",
+      "pauta": "Como o relógio de quartzo conta os segundos (cristal que vibra 32.768 vezes)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Relógio de quartzo treme 32 mil vezes a cada tique",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-29T21:26:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "dgVj7J-3MWg",
+        "ok": true,
+        "url": "https://youtube.com/shorts/dgVj7J-3MWg"
+      }
     }
   },
   "lenda-viva": {
@@ -771,6 +819,26 @@
         "ok": true,
         "url": "https://youtube.com/shorts/XHhqO72Am1o"
       }
+    },
+    "2026-12-29": {
+      "duracao": 67.2035,
+      "formato": "nasceu",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 6.0,
+      "pauta": "Rei Arthur: a espada na pedra que só ele conseguiu tirar",
+      "roteiro_por": "claude-code",
+      "serie_parte": 4,
+      "status": "pronto",
+      "titulo": "Você nasceu como o Rei Arthur | Parte 4",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-29T22:06:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "Dped7Gvu_JI",
+        "ok": true,
+        "url": "https://youtube.com/shorts/Dped7Gvu_JI"
+      }
     }
   },
   "living-legend-tales": {
@@ -932,6 +1000,26 @@
         "id": "jQdec-aAh7M",
         "ok": true,
         "url": "https://youtube.com/shorts/jQdec-aAh7M"
+      }
+    },
+    "2026-12-29": {
+      "duracao": 71.71783333333333,
+      "formato": "nasceu",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 6.0,
+      "pauta": "Rei Arthur: a espada na pedra que só ele conseguiu tirar",
+      "roteiro_por": "par",
+      "serie_parte": 4,
+      "status": "pronto",
+      "titulo": "You Were Born as King Arthur | Part 4",
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2026-12-29T23:52:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "Ieu3t_i14wA",
+        "ok": true,
+        "url": "https://youtube.com/shorts/Ieu3t_i14wA"
       }
     }
   },
@@ -1950,6 +2038,24 @@
         "id": "K72KGYlw8dI",
         "ok": true,
         "url": "https://youtube.com/shorts/K72KGYlw8dI"
+      }
+    },
+    "2026-12-29": {
+      "duracao": 40.014,
+      "episodio": 8,
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "os-sem-manual episódio 08",
+      "roteiro_por": "serie",
+      "status": "pronto",
+      "titulo": "O chão NUNCA aguenta o peso dele. Ainda bem | Os Sem-Manual #8",
+      "youtube": {
+        "agendado_para": "2026-12-29T22:20:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "3kfaWBHi-ds",
+        "ok": true,
+        "url": "https://youtube.com/shorts/3kfaWBHi-ds"
       }
     }
   },
@@ -3297,6 +3403,54 @@
         "id": "_hytzoSmq48",
         "ok": true,
         "url": "https://youtube.com/shorts/_hytzoSmq48"
+      }
+    },
+    "2026-12-29": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "-",
+        "valor": 5.0,
+        "valores": {
+          "palavras_plano": 5.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "passos",
+        "revelacao",
+        "mascote",
+        "lista",
+        "passos",
+        "comparacao",
+        "final"
+      ],
+      "duracao": 38.115,
+      "estrutura": "POV: você é o objeto/animal e conta o que sente, na 2ª pessoa",
+      "juiz_problemas": [
+        "9e, 20,8 s (q06): na fala 'Scientists switched off', Bit e o interruptor aparecem só como silhuetas pretas sobre raios amarelos. O interruptor parece uma caixa preta, e meio segundo de um plano de 1 s passa sem mostrar o que foi desligado.",
+        "9e, 17,3 s (q05): na fala 'with my eyeballs?', a troca em diagonal mostra dois Bits cortados e nenhum olho empurrando grilo. A melhor piada do vídeo começa sem a imagem que a explica.",
+        "13,9 s (q04): a legenda 'and seem' cobre o grilo e a borda do olho, no momento em que o olho empurra a comida. O corte da boca é pequeno e Bit ocupa mais tela que ele."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 8.3,
+      "palavra_chave": "frogs",
+      "pauta": "Why frogs swallow with their eyes (eye retraction pushes prey)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Frogs push dinner down with their own eyeballs",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-29T23:20:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "wNRfi0oGLyQ",
+        "ok": true,
+        "url": "https://youtube.com/shorts/wNRfi0oGLyQ"
       }
     }
   }
