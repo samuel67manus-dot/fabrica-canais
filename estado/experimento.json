@@ -161,6 +161,7 @@
     "n_minimo": 6,
     "efeito_minimo": 1.2,
     "queda_max_pct": 5,
-    "fonte_skill": "social-media-skills:experimentation-and-ab-testing (TEST: 1 variável, regra antes, >= 20% de efeito, guarda, repetir)"
+    "fonte_skill": "social-media-skills:experimentation-and-ab-testing (TEST: 1 variável, regra antes, >= 20% de efeito, guarda, repetir)",
+    "foco_pauta": "29/12: Corte com tema corpo humano em 31/12, 01/01, 03/01 e 04/01 (2 dias no braço A e 2 no B); Tiny com hábitos de bichos comuns em todos os dias de 31/12 a 13/01 (os 2 braços igualmente). O estado marca esses dias com o campo 'foco', para separar tema de gancho na leitura."
   }
 }

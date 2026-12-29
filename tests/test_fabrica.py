@@ -2003,3 +2003,19 @@ def test_workflow_plano_leve_decide_a_rodada():
     assert "13 15 * * *" not in [c["cron"] for c in wf[True]["schedule"]]   # canais novos pausados até o motor novo
     texto = (Path(__file__).parent.parent / "fabrica/plano.py").read_text(encoding="utf-8")
     assert "from .__main__" not in texto                                      # o job leve só tem PyYAML
+
+
+def test_foco_de_pauta_por_dia(tmp_path, monkeypatch):
+    from fabrica import pauta
+    monkeypatch.setattr(estado, "ARQ", tmp_path / "p.json")
+    corte, tiny = config.carregar_canal("corte-das-coisas"), config.carregar_canal("tiny-big-facts")
+    nome, p = pauta.foco_do_dia(corte, date(2026, 12, 31))
+    assert nome == "corpo-humano" and "ouvido" in p
+    assert pauta.foco_do_dia(corte, date(2027, 1, 2)) is None            # dia fora do teste: pauta normal
+    # o teste do Corte fica equilibrado entre os braços do A/B do gancho
+    bracos = [pauta.braco_do_dia(corte, date.fromisoformat(d)) for d in corte["pauta_foco"]["dias"]]
+    assert sorted(bracos) == ["A", "A", "B", "B"]
+    assert pauta.foco_do_dia(tiny, date(2027, 1, 5))[0] == "bichos-comuns"
+    assert pauta.foco_do_dia(tiny, date(2027, 1, 14)) is None
+    estado.atualizar("corte-das-coisas", "2026-12-20", pauta=p)          # pauta usada não volta
+    assert pauta.foco_do_dia(corte, date(2027, 1, 1))[1] != p

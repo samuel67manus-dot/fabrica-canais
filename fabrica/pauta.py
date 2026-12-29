@@ -77,6 +77,25 @@ def braco_do_dia(canal: dict, dia) -> str:
     return "AB"[(dia.toordinal() + sum(map(ord, canal["slug"]))) % 2]
 
 
+def foco_do_dia(canal: dict, dia) -> tuple[str, str] | None:
+    """29/12/2026: foco de pauta do canal (bloco pauta_foco no yaml): num dia de foco, a pauta vem do arquivo do foco
+    e não do roteiro da central. `dias` lista os dias do teste (no Corte, 2 dias em cada braço do teste A/B do gancho,
+    para o tema não se misturar com o gancho); sem `dias`, vale de `de` até `ate`. Devolve (nome, pauta) ou None
+    quando o dia não é de foco ou o arquivo acabou (aí segue a pauta normal)."""
+    f = canal.get("pauta_foco") or {}
+    d = dia.isoformat()
+    if not f or (f.get("dias") and d not in f["dias"]) or (not f.get("dias") and not (f.get("de", "9999") <= d <= f.get("ate", "0000"))):
+        return None
+    arq = RAIZ / "pautas" / f["arquivo"]
+    linhas = [l.strip() for l in arq.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")] if arq.exists() else []
+    usadas = estado.pautas_usadas(canal["slug"])
+    outros, palavras = _temas_dos_outros(canal["slug"]), palavras_dos_outros(canal["slug"])
+    for l in linhas:
+        if l.lower() not in usadas and not repete_tema(l, outros, palavras):
+            return f["nome"], l
+    return None
+
+
 FEITOS = ("pronto", "aprovado", "aguardando_aprovacao")
 
 

@@ -167,7 +167,15 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     if pronto and pauta.repete_tema(pronto.get("pauta", ""), pauta._temas_dos_outros(slug), pauta.palavras_dos_outros(slug)):
         log(f"[produzir] {slug} {dia}: o roteiro da central repete tema de outro canal da conta; escolho outra pauta")
         pronto = None
-    tema = pauta_forcada or (pronto or {}).get("pauta") or reg.get("pauta") or reg_dia.get("pauta") or pauta.escolher(canal)
+    foco = None
+    if not pauta_forcada and not completa and not reg.get("pauta") and not reg_dia.get("pauta"):
+        foco = pauta.foco_do_dia(canal, dia)  # 29/12: dia de foco de pauta (pauta_foco no yaml)
+        if foco:
+            log(f"[produzir] {slug} {dia}: dia do foco '{foco[0]}'; não uso o roteiro da central")
+            pronto = None
+            estado.atualizar(slug, dia.isoformat(), foco=foco[0])
+    tema = (pauta_forcada or (foco or (None, None))[1] or (pronto or {}).get("pauta") or reg.get("pauta")
+            or reg_dia.get("pauta") or pauta.escolher(canal))
     log(f"[produzir] {slug} {dia}: pauta = {tema}")
     # 1º passo do ciclo: analisar os dados antes de escrever (refaz se a análise tiver mais de 20 h)
     if not analise.recente(slug):

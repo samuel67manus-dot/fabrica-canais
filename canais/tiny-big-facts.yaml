@@ -63,3 +63,9 @@ motor_25d:               # 25/12: motor 2.5D com cenários próprios do canal
     é onde o Bit descobre o fato; a bancada (tbf_bancada) mede, compara e prova; a cozinha (tbf_cozinha) é para coisas
     de casa e comida; o quintal (tbf_quintal) é para bichos e natureza; o campo ao entardecer (tbf_ceu) mostra
     distância, voo e tamanho.
+
+pauta_foco:              # 29/12: hábitos estranhos de bichos comuns (cachorro e teia passaram de 1.100 views); os 2 braços do A/B
+  nome: bichos-comuns
+  arquivo: tiny-big-facts-bichos-comuns.txt
+  de: "2026-12-31"
+  ate: "2027-01-13"
