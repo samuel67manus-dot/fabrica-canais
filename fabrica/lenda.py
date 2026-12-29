@@ -653,7 +653,7 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
             "palavra_chave": rot.palavra_chave, "mecanismo_gancho": rot.mecanismo_gancho,
             "pauta": tema, "roteiro_por": "par" if fixo else "claude-code", "metodo": res["visual"],
             "duracao": res["duracao"], "motor_voz": res["motor_voz"], "nota_juiz": nota if nota >= 0 else None,
-            "juiz": res["juiz"], "voltas": historico, "lenda": rot.lenda,
+            "juiz_versao": juiz.versao_ativa(), "juiz": res["juiz"], "voltas": historico, "lenda": rot.lenda,
             "falas": [getattr(b, f"fala_{lang}") for b in rot.batidas]}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     status = "aguardando_aprovacao" if canal.get("aprovacao_humana") else "pronto"
@@ -661,5 +661,5 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         status = "bloqueado_fato"
     print(f"[produzir] {slug} {dia}: {status}, {res['duracao']:.1f} s, juiz {meta['nota_juiz']}, \"{pac.titulo}\"", flush=True)
     return estado.atualizar(slug, dia.isoformat(), pauta=tema, status=status, titulo=pac.titulo,
-                            nota_juiz=meta["nota_juiz"], duracao=res["duracao"], roteiro_por=meta["roteiro_por"],
+                            nota_juiz=meta["nota_juiz"], juiz_versao=meta["juiz_versao"], duracao=res["duracao"], roteiro_por=meta["roteiro_por"],
                             voltas=len(historico), metodo=res["visual"], motor_voz=res["motor_voz"], **(serie or ({"formato": None, "serie_parte": None} if estado.ler().get(slug, {}).get(dia.isoformat(), {}).get("formato") else {})))  # refeito fora da série perde a marca: o Leprechaun de 26/12 gastou a Parte 1 assim

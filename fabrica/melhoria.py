@@ -156,7 +156,7 @@ def notas() -> list[dict]:
     out = []
     for slug, dia, _ in PROVAS:
         r = estado.registro(slug, dia.isoformat())
-        out.append({"canal": slug, "nota": r.get("nota_juiz"), "status": r.get("status")})
+        out.append({"canal": slug, "nota": r.get("nota_juiz"), "status": r.get("status"), "juiz": r.get("juiz_versao") or "v1"})
     return out
 
 
@@ -179,6 +179,8 @@ def decidir(antes: list[dict], depois: list[dict], ruido_medido: float | None) -
     minimo = max(GANHO_MINIMO, round(2 * ruido_medido, 2))   # ganho menor que duas vezes o ruído não prova nada
     if len(antes) != len(depois) or not antes:
         return False, "prova incompleta"
+    if len({x.get("juiz") or "v1" for x in [*antes, *depois]}) > 1:   # 29/12: o juiz tem versões e a escala pode mudar
+        return False, "a versão do juiz mudou no meio da prova"
     for a, d in zip(antes, depois):
         if not isinstance(a.get("nota"), (int, float)) or not isinstance(d.get("nota"), (int, float)):
             return False, f"{a.get('canal')}: vídeo de prova sem nota do juiz"

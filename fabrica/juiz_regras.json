@@ -1,0 +1,25 @@
+{
+ "ativa": "v1",
+ "versoes": {
+  "v1": {"desde": "2026-12-22", "base": null, "mudancas": [], "ajuste": 0.0, "prova": "regras de 22/12 e skills de cada canal"},
+  "v2": {
+   "desde": null, "base": "v1", "ajuste": 0.0, "prova": null,
+   "mudancas": [{"item": "escada", "tipo": "aliviar",
+    "texto": "Meio sem escada ou sem contador (item 2 da skill metodo-viral-animado): anote em 'problemas', mas não baixe a nota por isso nem conte no teto de três problemas."}]
+  }
+ },
+ "candidata": {"versao": "v2", "criada": "2026-12-29", "vence": "2027-02-02",
+  "motivo": "nos vídeos de 20 a 27/12, os criticados por falta de escada seguraram mais o público que os outros do mesmo canal"},
+ "em_teste": [
+  {"id": "curto", "medida": "menor_duracao", "texto": "vídeo mais curto que os outros do canal",
+   "entrou": "2026-12-29", "vence": "2027-01-26", "forca": "medido por terceiros em 27.710 Shorts de canais pequenos; associação, não causa",
+   "fontes": ["https://youmind.com/blog/why-youtube-shorts-get-stuck-at-0-to-500-views-study"]},
+  {"id": "adivinhar", "texto": "antes da resposta, a tela dá ao espectador algo para adivinhar, procurar ou escolher",
+   "entrou": "2026-12-29", "vence": "2027-01-26", "forca": "exemplos de vídeos muito vistos (outubro e dezembro de 2026); ninguém mediu a causa",
+   "fontes": ["https://fypnow.com/blog/geography-tiktok-trends", "https://blog.mean.ceo/youtube-shorts-trends-december-2026/"]},
+  {"id": "prova_cedo", "texto": "nos primeiros 5 segundos a tela mostra a coisa acontecendo (teste, efeito, antes e depois), não só alguém falando dela",
+   "entrou": "2026-12-29", "vence": "2027-01-26", "forca": "conselho repetido em guias de 2026, sem número",
+   "fontes": ["https://blog.mean.ceo/youtube-shorts-trends-december-2026/"]}
+ ],
+ "descartadas": []
+}

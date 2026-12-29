@@ -145,7 +145,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             campos = dict(pauta=meta.get("pauta"), status="bloqueado_fato" if tem_erro_de_fato(meta)
                           else "abaixo_da_nota" if abaixo else "pronto",
                           titulo=meta.get("titulo"),
-                          nota=meta.get("nota_retencao"), nota_juiz=meta.get("nota_juiz"), duracao=meta.get("duracao"),
+                          nota=meta.get("nota_retencao"), nota_juiz=meta.get("nota_juiz"), juiz_versao=meta.get("juiz_versao"), duracao=meta.get("duracao"),
                           roteiro_por=meta.get("roteiro_por"), estrutura=meta.get("estrutura"), braco=meta.get("braco", ""),
                           cenas_tipos=[c.get("tipo") for c in meta.get("cenas", [])], recuperado_do_artefato=True)
             log(f"[produzir] {slug} {dia} {versao}: vídeo pronto de rodada anterior, estado recuperado do meta.json")
@@ -369,7 +369,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     aprovado_juiz = nota_juiz is not None and nota_juiz >= juiz.NOTA_APROVA
     capa(video, min(1.2, duracao / 2), pasta / "capa.jpg")
     meta = {**rot.model_dump(), "pauta": tema, "roteiro_por": origem, "nota_retencao": nota, "motivos": motivos,
-            "duracao": duracao, "nota_juiz": nota_juiz, "juiz": d["juiz"], "voltas": historico,
+            "duracao": duracao, "nota_juiz": nota_juiz, "juiz_versao": juiz.versao_ativa(), "juiz": d["juiz"], "voltas": historico,
             "brief_dados": contexto, "estrutura": estrutura, "braco": braco, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando, "avisos_leves": avisos_leves,
             "emoji_animado": any(lottie_do_emoji(c.icone) for c in rot.cenas), "metodo": d.get("metodo", "short")}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -393,7 +393,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     if rascunho:
         return {"status": status}
     campos = dict(pauta=tema, status=status, titulo=rot.titulo, nota=nota,
-                  nota_juiz=nota_juiz, voltas=volta, juiz_problemas=((d["juiz"] or {}).get("problemas") or [])[:3],
+                  nota_juiz=nota_juiz, juiz_versao=juiz.versao_ativa(), voltas=volta, juiz_problemas=((d["juiz"] or {}).get("problemas") or [])[:3],
                   duracao=duracao, roteiro_por=origem, skills_faltando=faltando,
                   estrutura=estrutura, cenas_tipos=[c.tipo for c in rot.cenas], braco=braco,
                   mecanismo_gancho=rot.mecanismo_gancho, palavra_chave=rot.palavra_chave)
