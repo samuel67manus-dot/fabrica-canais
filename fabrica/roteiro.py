@@ -159,6 +159,10 @@ sai nos primeiros segundos. Por isso:
    "Did you know", "Have you ever", "Today", "In this video", "Você sabia", "Hoje", "Neste vídeo",
    "Já parou pra pensar". O 'texto' do gancho tem que funcionar sem som (muita gente vê mudo): a contradição
    ou o número escrito, até 5 palavras e 28 caracteres contando espaços (números contam como palavra).
+   O PRIMEIRO QUADRO MOSTRA A SURPRESA: a fala do gancho diz o resultado concreto e mais forte, o mesmo que o
+   título promete (o que acontece, com o quê), nunca só uma reação vaga como "ouch" ou "cuidado"; o porquê fica
+   para depois. Escreva o gancho como uma ação que se vê acontecendo, não como a apresentação de um objeto parado,
+   e, se ele é um contraste ("só você gruda"), a fala nomeia os dois lados para os dois aparecerem na tela.
 2) CURTO: cumpra a duração alvo. Corte apresentação, repetição e explicação dupla. Entregue a resposta
    até 80% do vídeo e saia logo depois.
 3) LOOP: a última frase do final termina de um jeito que emenda na primeira frase do gancho, como se o
