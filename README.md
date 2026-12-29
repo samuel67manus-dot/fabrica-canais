@@ -40,6 +40,23 @@ Para quando o juiz dá `FABRICA_NOTA_JUIZ` (padrão 8) ou mais. Se nenhuma volta
 melhor volta, que segue para a agenda com a nota registrada. O `meta.json` guarda a nota de cada volta e as skills usadas.
 Ver [skills/LEIA.md](skills/LEIA.md).
 
+## O juiz aprende com os resultados (29/12/2026)
+
+As regras do juiz têm versões em `fabrica/juiz_regras.json`. A v1 é o texto de 22/12, inteiro; cada versão nova soma poucas
+regras a ela. Cada vídeo guarda a versão que o julgou (`juiz_versao`), e notas de versões diferentes não se comparam.
+Tudo roda em `.github/workflows/juiz.yml`, com o código em `fabrica/juiz_aprende.py`:
+
+- **Todo dia:** os quadros e o pedido de cada vídeo publicado vão para o ramo `juiz-referencias` (até 150 vídeos).
+- **Domingo:** um leitor que não vê nota nem views preenche uma ficha por vídeo. O código compara a ficha com a retenção e
+  escolhe no máximo uma mudança: aliviar regra que engana, reforçar a que ajuda ou promover uma tendência em teste.
+- **Prova:** a mudança só vale depois de reler, junto com o juiz atual, vídeos publicados *depois* de ela ser escrita
+  (60 pares comparáveis no mínimo, uns 10 dias de vídeos, uma decisão só). Precisa ordenar melhor a retenção e não piorar nas views.
+- **Escala:** se a versão nova for mais generosa nos mesmos vídeos, a diferença vira desconto fixo. 8,5 não fica mais fácil.
+- **Fora do alcance:** fatos, originalidade e, enquanto durar o teste A/B, os itens de gancho.
+- **Tendências:** entram como pergunta da ficha, com fonte e 28 dias de prazo, sem mexer na nota. Promovida, é revista em 90 dias.
+
+Voltar atrás: troque `ativa` em `juiz_regras.json`. Ver o texto de uma versão: `python -m fabrica.juiz_aprende instrucoes v1`.
+
 ## Duração por plataforma (regra de 19/12/2026)
 
 "Os shorts podem ser curtos sempre, no tik tok, eles sao curtos ate os 10k". O YouTube recebe sempre a versão

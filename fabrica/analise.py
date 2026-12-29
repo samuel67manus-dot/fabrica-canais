@@ -106,10 +106,13 @@ def _historico_fabrica(slug: str, yt: dict | None) -> dict:
     for dia, r in sorted(regs.items()):
         if not r.get("titulo"):
             continue
-        feitos.append({"dia": dia, "nota_juiz": r.get("nota_juiz"), "views": views.get(titulo_limpo(r["titulo"]).lower()),
+        feitos.append({"dia": dia, "nota_juiz": r.get("nota_juiz"), "versao": r.get("juiz_versao") or "v1", "views": views.get(titulo_limpo(r["titulo"]).lower()),
                        "problemas": r.get("juiz_problemas") or []})
-    altos = [f["views"] for f in feitos if _ok(f["views"]) and _ok(f["nota_juiz"]) and f["nota_juiz"] >= 8]
-    baixos = [f["views"] for f in feitos if _ok(f["views"]) and _ok(f["nota_juiz"]) and f["nota_juiz"] < 8]
+    # notas de versões diferentes do juiz não se comparam: a conta usa só a versão do último vídeo julgado
+    ultima = next((f["versao"] for f in reversed(feitos) if _ok(f["nota_juiz"])), "v1")
+    julgados = [f for f in feitos if f["versao"] == ultima]
+    altos = [f["views"] for f in julgados if _ok(f["views"]) and _ok(f["nota_juiz"]) and f["nota_juiz"] >= 8]
+    baixos = [f["views"] for f in julgados if _ok(f["views"]) and _ok(f["nota_juiz"]) and f["nota_juiz"] < 8]
     out = {"feitos": len(feitos), "problemas_recentes": [p for f in feitos[-3:] for p in f["problemas"]][:5]}
     if len(altos) >= MIN_COMPARAR and len(baixos) >= MIN_COMPARAR:
         out["juiz_x_views"] = {"nota_8_ou_mais": median(altos), "abaixo_de_8": median(baixos)}

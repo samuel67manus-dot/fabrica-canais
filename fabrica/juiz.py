@@ -3,10 +3,15 @@
 É o passo "julgar e identificar" do ciclo fazer → julgar → identificar → melhorar (até 3 voltas).
 O código já reprovou o que tem regra (duração, cortes, tela preta, quadro congelado, volume);
 o juiz só entra no que pede olho: o gancho prende? a tela muda o tempo todo? dá vontade de rever?
+
+29/12: o juiz tem versões (fabrica/juiz_regras.json). INSTRUCOES é a v1 e não muda; cada versão nova soma poucas regras
+curtas a ela e só entra depois de provar, em vídeos já publicados, que acerta melhor (fabrica/juiz_aprende.py).
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import math
 import os
 import subprocess
 from pathlib import Path
@@ -17,6 +22,7 @@ from . import skills
 from .config import ErroFabrica
 
 QUADROS = 12
+REGRAS = Path(__file__).with_name("juiz_regras.json")
 NOTA_APROVA = float(os.environ.get("FABRICA_NOTA_JUIZ", "8.5"))
 
 
@@ -96,36 +102,52 @@ def quadros(video: Path, pasta: Path, duracao: float, n: int = QUADROS) -> list[
     return saida
 
 
-def julgar(canal: dict, roteiro: dict, cenas: list[dict], video: Path, duracao: float,
-           brief_dados: str = "") -> tuple[Veredito, list[str]]:
-    """Devolve (veredito, skills usadas). Sem o token do plano, levanta ErroFabrica (quem chama decide)."""
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        raise ErroFabrica("sem CLAUDE_CODE_OAUTH_TOKEN: juiz indisponível")
-    pasta = video.parent / "juiz"
-    imgs = quadros(video, pasta, duracao)
-    pac = skills.carregar(canal, "julgamento")
+def regras() -> dict:
+    return json.loads(REGRAS.read_text(encoding="utf-8"))
+
+
+def versao_ativa() -> str:
+    return regras()["ativa"]
+
+
+def instrucoes(versao: str | None = None, dados: dict | None = None) -> str:
+    """Texto do juiz numa versão: a v1 inteira mais as mudanças provadas, na ordem em que entraram."""
+    d = dados or regras()
+    mud = d["versoes"][versao or d["ativa"]]["mudancas"]
+    if not mud:
+        return INSTRUCOES
+    linhas = "\n".join(f"   {chr(97 + i)}) {m['texto']}" for i, m in enumerate(mud))
+    return (INSTRUCOES + "\n10) Aprendido com os resultados dos vídeos publicados (onde conflitar com os itens 1 a 9 ou com as "
+            "skills, vale o que está aqui; os itens de fatos e de originalidade não mudam):\n" + linhas)
+
+
+def montar_pedido(canal: dict, roteiro: dict, cenas: list[dict], imgs: list[str], duracao: float, brief_dados: str = "") -> str:
     resumo_cenas = [
         {"tipo": c["tipo"], "inicio": c["inicio"], "duracao": c["duracao"], "texto": c.get("texto", ""), "fala": c.get("fala", "")}
         for c in cenas
     ]
-    pedido = (
+    return (
         f"Canal: {canal['nome']} ({canal['idioma']}). Estilo: {canal['estilo'].strip()}\n"
-        f"Quadros (abra todos): {', '.join(p.name for p in imgs)}\n"
+        f"Quadros (abra todos): {', '.join(imgs)}\n"
         f"Título: {roteiro.get('titulo', '')}\n"
         f"Palavra-chave: {roteiro.get('palavra_chave', '')} | mecanismo do gancho: {roteiro.get('mecanismo_gancho', '')}\n"
         f"Duração alvo: {canal['duracao_alvo'][0]} a {canal['duracao_alvo'][1]} s (versão {canal.get('versao', 'curta')}); "
         f"este vídeo tem {duracao:.0f} s.\n"
         + (f"{brief_dados}\nUse esses dados: cobre do vídeo o que funcionou no canal e aponte se repete o que não funcionou.\n"
            if brief_dados else "")
-        + 
-        f"Cenas com tempos (s):\n{json.dumps(resumo_cenas, ensure_ascii=False)}\n"
+        + f"Cenas com tempos (s):\n{json.dumps(resumo_cenas, ensure_ascii=False)}\n"
         "Devolva o veredito no esquema pedido."
     )
-    sistema = INSTRUCOES + ("\n\n" + pac.texto if pac.texto else "")
+
+
+def chamar(pedido: str, sistema: str, esquema: type[BaseModel], pasta: Path) -> BaseModel:
+    """Uma leitura do Claude Code presa à pasta dos quadros, com resposta no esquema pedido."""
+    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        raise ErroFabrica("sem CLAUDE_CODE_OAUTH_TOKEN: juiz indisponível")
     cmd = [
         "claude", "-p", pedido,
         "--output-format", "json",
-        "--json-schema", json.dumps(Veredito.model_json_schema(), ensure_ascii=False),
+        "--json-schema", json.dumps(esquema.model_json_schema(), ensure_ascii=False),
         "--append-system-prompt", sistema,
         "--model", os.environ.get("FABRICA_MODELO_JUIZ", os.environ.get("FABRICA_MODELO_CC", "opus")),
         "--max-turns", "20",
@@ -146,6 +168,36 @@ def julgar(canal: dict, roteiro: dict, cenas: list[dict], video: Path, duracao: 
     if saida.get("is_error") or saida.get("subtype") not in (None, "success"):
         raise ErroFabrica(f"juiz falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
     try:
-        return Veredito.model_validate(saida.get("structured_output")), pac.usadas
+        return esquema.model_validate(saida.get("structured_output"))
     except ValidationError as e:
         raise ErroFabrica("juiz devolveu veredito fora do esquema") from e
+
+
+def aplicar_ajuste(nota: float, versao: str | None = None, dados: dict | None = None) -> float:
+    """O ajuste de cada versão nunca é positivo: segura a escala para 8,5 não ficar mais fácil que na v1."""
+    d = dados or regras()
+    aj = min(0.0, d["versoes"][versao or d["ativa"]].get("ajuste", 0.0))
+    # sem ajuste, a nota sai crua (8,46 não vira 8,5); com ajuste, arredonda para baixo
+    return max(0.0, math.floor((nota + aj) * 10 + 1e-6) / 10) if aj else nota
+
+
+def digital(video: Path) -> str:
+    return hashlib.sha256(video.read_bytes()).hexdigest()[:16]
+
+
+def julgar(canal: dict, roteiro: dict, cenas: list[dict], video: Path, duracao: float,
+           brief_dados: str = "") -> tuple[Veredito, list[str]]:
+    """Devolve (veredito, skills usadas). Sem o token do plano, levanta ErroFabrica (quem chama decide)."""
+    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        raise ErroFabrica("sem CLAUDE_CODE_OAUTH_TOKEN: juiz indisponível")
+    pasta = video.parent / "juiz"
+    imgs = quadros(video, pasta, duracao)
+    pac = skills.carregar(canal, "julgamento")
+    pedido = montar_pedido(canal, roteiro, cenas, [p.name for p in imgs], duracao, brief_dados)
+    # guarda o pedido exato: as versões novas do juiz releem este vídeo com a mesma entrada (fabrica/juiz_aprende.py)
+    guarda = video.parent / "juiz-entradas"
+    guarda.mkdir(exist_ok=True)
+    (guarda / f"{digital(video)}.json").write_text(json.dumps(
+        {"pedido": pedido, "skills": pac.usadas, "duracao": duracao, "versao": versao_ativa()}, ensure_ascii=False), encoding="utf-8")
+    ver = chamar(pedido, instrucoes() + ("\n\n" + pac.texto if pac.texto else ""), Veredito, pasta)
+    return ver.model_copy(update={"nota": aplicar_ajuste(ver.nota)}), pac.usadas

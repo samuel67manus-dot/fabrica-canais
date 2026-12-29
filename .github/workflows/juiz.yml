@@ -1,0 +1,95 @@
+name: juiz
+
+# O juiz aprende com os resultados (dono, 29/12/2026; desenho em fabrica/juiz_aprende.py). Horários em UTC.
+#  todo dia 16:47 (13:47 SP): guarda os quadros e o pedido dos vídeos publicados no ramo `juiz-referencias`, antes de o
+#                             artefato vencer (3 dias). Não usa o Claude.
+#  domingo 14:37 (11:37 SP):  revisão. Usa o Claude (até ~150 leituras na semana em que há prova, ~40 nas outras), longe do ciclo da madrugada.
+# Nada aqui publica, tira do ar ou muda vídeo. A versão ativa fica em fabrica/juiz_regras.json; voltar atrás é trocar
+# o campo "ativa". O log é público: só números de acerto, nenhum texto escrito por leitor.
+on:
+  schedule:
+    - cron: "47 16 * * *"
+    - cron: "37 14 * * 0"
+  workflow_dispatch:
+    inputs:
+      comando:
+        description: "coletar | revisar"
+        default: coletar
+
+permissions:
+  contents: write   # ramo juiz-referencias e, na revisão, juiz_regras.json e o registro no main
+  actions: read     # baixa os vídeos dos últimos dias
+
+concurrency:
+  group: juiz
+  cancel-in-progress: false
+
+jobs:
+  juiz:
+    if: github.event_name == 'workflow_dispatch' || vars.FABRICA_LIGADA == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TZ: America/Sao_Paulo
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      CMD: ${{ github.event.inputs.comando || (github.event.schedule == '37 14 * * 0' && 'revisar' || 'coletar') }}
+      JUIZ_REFS: referencias-juiz
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref }}" }
+      - uses: actions/checkout@v4
+        with: { ref: juiz-referencias, path: referencias-juiz }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pyyaml requests pydantic numpy pytest
+      - name: Vídeos dos últimos dias
+        run: |
+          case "$CMD" in coletar|revisar) ;; *) echo "comando inválido"; exit 1;; esac
+          for N in 0 1 2 3; do
+            D=$(date -d "-$N day" +%F)
+            for ID in $(gh api "repos/$REPO/actions/artifacts?name=videos-$D&per_page=30" --jq '.artifacts[] | select(.expired | not) | .workflow_run.id' | awk '!v[$0]++' | head -3); do
+              gh run download "$ID" -R "$REPO" -n "videos-$D" --dir "artefatos-juiz/$D/$ID" || echo "não baixei videos-$D de $ID"
+            done
+          done
+          mkdir -p artefatos-juiz
+          python -m fabrica.juiz_aprende coletar artefatos-juiz
+          rm -rf artefatos-juiz
+      - name: Claude Code
+        if: env.CMD == 'revisar'
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Revisão da semana
+        id: rev
+        if: env.CMD == 'revisar'
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: python -m fabrica.juiz_aprende revisar   # imprime só números, ids e categorias de erro
+      - name: Gravar as referências
+        if: always()   # leituras já feitas não se perdem se a revisão falhar no meio
+        run: |
+          cd referencias-juiz || exit 0
+          git config user.name "fabrica-bot" && git config user.email "fabrica-bot@users.noreply.github.com"
+          git add -A && git diff --cached --quiet && exit 0
+          # um commit só, sem histórico: são imagens, e o ramo não pode crescer para sempre
+          git checkout -q --orphan novo && git commit -q -m "referencias do juiz: ${{ github.run_id }}" && git push -q -f origin novo:juiz-referencias
+      - name: Conferir e gravar no main
+        if: env.CMD == 'revisar' && steps.rev.outcome == 'success'
+        run: |
+          python -m fabrica.juiz_aprende conferir   # um comando por linha: com && a falha não pararia o passo
+          python -m pytest -q tests/test_juiz_aprende.py
+          cp fabrica/juiz_regras.json /tmp/regras.json
+          tail -1 estado/juiz-aprende.jsonl > /tmp/linha.json
+          BASE=$(git rev-parse HEAD)
+          git config user.name "fabrica-bot" && git config user.email "fabrica-bot@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            # alguém mudou o juiz durante a revisão: a prova foi feita com outro texto, não grava as regras
+            git diff --quiet "$BASE" origin/main -- fabrica/juiz.py fabrica/juiz_regras.json || { echo "o juiz mudou no main durante a revisão"; exit 1; }
+            git reset -q --hard origin/main
+            cp /tmp/regras.json fabrica/juiz_regras.json
+            cat /tmp/linha.json >> estado/juiz-aprende.jsonl
+            git add fabrica/juiz_regras.json estado/juiz-aprende.jsonl
+            git commit -q -m "juiz: revisão da semana (${{ github.run_id }})"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
