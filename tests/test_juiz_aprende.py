@@ -5,15 +5,16 @@ from datetime import date, datetime, timedelta, timezone
 import pytest
 
 from fabrica import juiz, juiz_aprende as ja
+from fabrica.config import ErroFabrica
 
 
 def _v(i, canal="a", pct=50.0, views=500, dur=35.0, dia=1):
     return {"id": str(i), "canal": canal, "pct": pct, "views": views, "duracao": dur, "publicado": f"2027-01-{dia:02d}T20:00:00Z"}
 
 
-def _semana(n=16):
+def _semana(n=20):
     """n vídeos em 2 canais, retenção crescente."""
-    return [_v(i, "ab"[i % 2], pct=30 + 3 * i, views=100 * (i + 1), dia=1 + i // 2) for i in range(n)]
+    return [_v(i, "ab"[i % 2], pct=22 + 3 * i, views=100 * (i + 1), dia=1 + i // 2) for i in range(n)]
 
 
 @pytest.fixture
@@ -36,7 +37,7 @@ def test_v1_e_o_texto_de_sempre_e_toda_versao_o_mantem_inteiro():
 
 def test_ajuste_nunca_facilita():
     d = {"ativa": "v2", "versoes": {"v2": {"mudancas": [], "ajuste": -0.4}, "v3": {"mudancas": [], "ajuste": 0.9}}}
-    assert juiz.aplicar_ajuste(8.5, "v2", d) == 8.1 and juiz.aplicar_ajuste(8.5, "v3", d) == 8.5 and juiz.aplicar_ajuste(0.1, "v2", d) == 0
+    assert juiz.aplicar_ajuste(8.5, "v2", d) == 8.1 and juiz.aplicar_ajuste(8.46, "v3", d) == 8.46 and juiz.aplicar_ajuste(8.86, "v2", d) == 8.4 and juiz.aplicar_ajuste(8.5, "v3", d) == 8.5 and juiz.aplicar_ajuste(0.1, "v2", d) == 0
 
 
 def test_pares_so_comparam_o_comparavel():
@@ -58,9 +59,13 @@ def test_decidir_aceita_so_com_ganho_e_segura_a_escala():
     assert d["decide"] and d["aceita"] and d["acerto_depois"] == 1 and d["ajuste"] <= 0
     assert not ja.decidir(vs, boa, ruim)["aceita"] and not ja.decidir(vs, boa, boa)["aceita"]
     facil = {k: min(10, n + 1.5) for k, n in boa.items()}
-    aj = ja.ajuste_da_escala(list(boa.values()), list(facil.values()))
+    aj = ja.ajuste_da_escala(list(boa.values()), list(facil.values()), 8.5)
     assert sum(n + aj for n in facil.values()) <= sum(boa.values()) + 1e-9
-    assert ja.ajuste_da_escala([8, 7, 6], [6, 6, 6]) == 0
+    assert ja.ajuste_da_escala([8, 7, 6], [6, 6, 6], 8.5) == 0
+    # média e topo iguais, mas 13 vídeos passariam de 8,5 em vez de 3
+    v, n = [9.0] * 3 + [8.0] * 10 + [7.0] * 7, [9.0] * 3 + [8.6] * 10 + [6.0] * 7
+    aj = ja.ajuste_da_escala(v, n, 8.5)
+    assert aj < 0 and sum(x + aj >= 8.5 for x in n) <= 3
 
 
 def test_poucos_videos_nao_decidem():
@@ -129,7 +134,7 @@ def mundo(monkeypatch, tmp_path, regras):
         if esquema is juiz.Veredito:
             nota = pct[vid] / 10 if "10) Aprendido" in sistema else 7.0
             return juiz.Veredito(nota=nota, problemas=[], correcoes="", erro_de_fato=False)
-        return esquema(**{i: (2 if pct[vid] < 52 else 0) if i == "escada" else 1 for i in esquema.model_fields})
+        return esquema(**{i: (2 if pct[vid] < 52 else 0) if i == "i_escada" else 1 for i in esquema.model_fields})
 
     monkeypatch.setattr(juiz, "chamar", chamar)
     return arq
@@ -183,8 +188,8 @@ def test_coletar_guarda_so_video_ja_publico(monkeypatch, tmp_path):
     monkeypatch.setattr(juiz, "quadros", lambda v, p, d: (p / "q00-000.0s.jpg").write_bytes(b"x"))
     reg = lambda t, ag, i="x1": {"titulo": t, "youtube": {"id": i, "agendado_para": ag}}
     monkeypatch.setattr(ja.estado, "ler", lambda: {"tiny-big-facts": {
-        "2026-12-20": reg("A", "2026-12-20T22:00:00Z"), "2026-12-21": reg("B", "2099-01-01T22:00:00Z"), "2026-12-22": {"titulo": "C"}, "2026-12-23": reg("outro", None)}})
-    for dia, t in (("2026-12-20", "A"), ("2026-12-21", "B"), ("2026-12-22", "C"), ("2026-12-23", "D")):
+        "2026-12-20": reg("A", "2026-12-20T22:00:00Z"), "2026-12-21": reg("B", "2099-01-01T22:00:00Z"), "2026-12-22": {"titulo": "C"}, "2026-12-23": reg("outro", "2026-12-23T22:00:00Z"), "2026-12-24": reg("E", None)}})
+    for dia, t in (("2026-12-20", "A"), ("2026-12-21", "B"), ("2026-12-22", "C"), ("2026-12-23", "D"), ("2026-12-24", "E")):
         p = tmp_path / "s" / "tiny-big-facts" / dia
         (p / "juiz-entradas").mkdir(parents=True)
         (p / "video.mp4").write_bytes(t.encode())
@@ -229,3 +234,16 @@ def test_prova_da_melhoria_nao_mistura_versoes_do_juiz():
     lado = lambda v, n: [{"canal": "x", "nota": n, "status": "pronto", "juiz": v}]
     assert melhoria.decidir(lado("v1", 6), lado("v2", 9), 0.1) == (False, "a versão do juiz mudou no meio da prova")
     assert melhoria.decidir(lado("v1", 6), lado("v1", 9), 0.1)[0] is True
+
+
+def test_leitura_que_falha_nao_derruba_nem_vaza(mundo, monkeypatch):
+    def quebra(*a):
+        raise ErroFabrica("juiz falhou: You've hit your weekly limit, texto do modelo")
+    monkeypatch.setattr(juiz, "chamar", quebra)
+    r = ja.revisar(date(2027, 1, 19), com_tendencias=False)
+    assert r["ativa"] == "v1" and r["erro"] == "limite do Claude" and "modelo" not in ja.LOG.read_text()
+
+
+def test_referencias_saem_por_dia_e_nao_por_canal(mundo):
+    dias = [r["dia"] for r in ja.referencias()]
+    assert dias == sorted(dias)

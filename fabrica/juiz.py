@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import subprocess
 from pathlib import Path
@@ -175,7 +176,9 @@ def chamar(pedido: str, sistema: str, esquema: type[BaseModel], pasta: Path) -> 
 def aplicar_ajuste(nota: float, versao: str | None = None, dados: dict | None = None) -> float:
     """O ajuste de cada versão nunca é positivo: segura a escala para 8,5 não ficar mais fácil que na v1."""
     d = dados or regras()
-    return round(max(0.0, nota + min(0.0, d["versoes"][versao or d["ativa"]].get("ajuste", 0.0))), 1)
+    aj = min(0.0, d["versoes"][versao or d["ativa"]].get("ajuste", 0.0))
+    # sem ajuste, a nota sai crua (8,46 não vira 8,5); com ajuste, arredonda para baixo
+    return max(0.0, math.floor((nota + aj) * 10 + 1e-6) / 10) if aj else nota
 
 
 def digital(video: Path) -> str:

@@ -3,7 +3,7 @@ name: juiz
 # O juiz aprende com os resultados (dono, 29/12/2026; desenho em fabrica/juiz_aprende.py). Horários em UTC.
 #  todo dia 16:47 (13:47 SP): guarda os quadros e o pedido dos vídeos publicados no ramo `juiz-referencias`, antes de o
 #                             artefato vencer (3 dias). Não usa o Claude.
-#  domingo 14:37 (11:37 SP):  revisão. Usa o Claude (até ~70 leituras), longe do ciclo da madrugada.
+#  domingo 14:37 (11:37 SP):  revisão. Usa o Claude (até ~150 leituras na semana em que há prova, ~40 nas outras), longe do ciclo da madrugada.
 # Nada aqui publica, tira do ar ou muda vídeo. A versão ativa fica em fabrica/juiz_regras.json; voltar atrás é trocar
 # o campo "ativa". O log é público: só números de acerto, nenhum texto escrito por leitor.
 on:
@@ -52,7 +52,9 @@ jobs:
               gh run download "$ID" -R "$REPO" -n "videos-$D" --dir "artefatos-juiz/$D/$ID" || echo "não baixei videos-$D de $ID"
             done
           done
-          mkdir -p artefatos-juiz && python -m fabrica.juiz_aprende coletar artefatos-juiz && rm -rf artefatos-juiz
+          mkdir -p artefatos-juiz
+          python -m fabrica.juiz_aprende coletar artefatos-juiz
+          rm -rf artefatos-juiz
       - name: Claude Code
         if: env.CMD == 'revisar'
         run: npm install -g @anthropic-ai/claude-code
@@ -60,7 +62,7 @@ jobs:
         id: rev
         if: env.CMD == 'revisar'
         env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
-        run: python -m fabrica.juiz_aprende revisar > /tmp/revisao.json && cat /tmp/revisao.json
+        run: python -m fabrica.juiz_aprende revisar   # imprime só números, ids e categorias de erro
       - name: Gravar as referências
         if: always()   # leituras já feitas não se perdem se a revisão falhar no meio
         run: |
@@ -72,8 +74,10 @@ jobs:
       - name: Conferir e gravar no main
         if: env.CMD == 'revisar' && steps.rev.outcome == 'success'
         run: |
-          python -m fabrica.juiz_aprende conferir && python -m pytest -q tests/test_juiz_aprende.py
-          cp fabrica/juiz_regras.json /tmp/regras.json && tail -1 estado/juiz-aprende.jsonl > /tmp/linha.json
+          python -m fabrica.juiz_aprende conferir   # um comando por linha: com && a falha não pararia o passo
+          python -m pytest -q tests/test_juiz_aprende.py
+          cp fabrica/juiz_regras.json /tmp/regras.json
+          tail -1 estado/juiz-aprende.jsonl > /tmp/linha.json
           BASE=$(git rev-parse HEAD)
           git config user.name "fabrica-bot" && git config user.email "fabrica-bot@users.noreply.github.com"
           for i in 1 2 3; do
@@ -81,7 +85,8 @@ jobs:
             # alguém mudou o juiz durante a revisão: a prova foi feita com outro texto, não grava as regras
             git diff --quiet "$BASE" origin/main -- fabrica/juiz.py fabrica/juiz_regras.json || { echo "o juiz mudou no main durante a revisão"; exit 1; }
             git reset -q --hard origin/main
-            cp /tmp/regras.json fabrica/juiz_regras.json && cat /tmp/linha.json >> estado/juiz-aprende.jsonl
+            cp /tmp/regras.json fabrica/juiz_regras.json
+            cat /tmp/linha.json >> estado/juiz-aprende.jsonl
             git add fabrica/juiz_regras.json estado/juiz-aprende.jsonl
             git commit -q -m "juiz: revisão da semana (${{ github.run_id }})"
             git push -q origin HEAD:main && exit 0
