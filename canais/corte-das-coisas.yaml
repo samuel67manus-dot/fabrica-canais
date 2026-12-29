@@ -62,3 +62,8 @@ motor_25d:               # 25/12: motor 2.5D com cenários próprios do canal
     Um passo por plano, na ordem em que a coisa funciona. A oficina (cdc_oficina) abre e explica; a cozinha
     (cdc_cozinha) e o banheiro (cdc_banheiro) mostram o uso em casa; a fábrica (cdc_fabrica) mostra como a coisa
     é feita; a rua (cdc_rua) mostra a coisa no bairro e de onde ela vem.
+
+pauta_foco:              # 29/12: teste pequeno do tema corpo humano por dentro, 2 dias em cada braço do teste A/B do gancho
+  nome: corpo-humano
+  arquivo: corte-das-coisas-corpo-humano.txt
+  dias: ["2026-12-31", "2027-01-01", "2027-01-03", "2027-01-04"]
