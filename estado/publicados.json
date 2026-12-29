@@ -670,11 +670,11 @@
         "gancho",
         "lista",
         "passos",
-        "lista",
-        "lista",
-        "revelacao",
         "revelacao",
         "numero",
+        "lista",
+        "lista",
+        "revelacao",
         "final"
       ],
       "conferencia": {
@@ -682,22 +682,22 @@
         "refeito": true,
         "tentativas": 1
       },
-      "duracao": 36.24,
+      "duracao": 37.54,
       "estrutura": "Corte por dentro: abre o objeto no 1º segundo e mostra a peça que ninguém vê",
       "juiz_problemas": [
-        "9a/9b 0 s (q00): o tubo está grande e aberto ao meio, e o título 'SUPER COLA ENDURECE COM ÁGUA' se lê bem. Mas o jato azul parece sair da boca da Dona Lupa, não do copo erguido. No mudo, lê-se 'ela cospe no tubo' ou 'um bico comprido', e a causa (água do copo) se perde.",
-        "9a 0 s, 3,3 s, 6,6 s e 35,7 s (q00, q01, q02, q11): o rótulo 'COLA' do tubo é um borrão preto ilegível. Sem o título, o objeto pode passar por tinta ou frasco de laboratório.",
-        "9b 0 s (q00): a cola endurecida no bico parece mole e escorrendo, como mel. O 'endurece' está no texto, mas a imagem mostra o contrário."
+        "9b 0 s (q00): o quadro 0 mostra só o 'antes' (copo ao lado do tubo). A surpresa, a cola dura com o dedo preso, só aparece em 1,1 s. Quem vê mudo depende do texto para entender.",
+        "9a 0 s (q00): o rótulo diz só 'COLA' e o frasco largo parece cola comum. O objeto é grande e legível, mas 'super' só existe no título do topo.",
+        "9c 0-3,05 s: a frase do gancho é inteira, mas termina em cerca de 3 s, acima dos 2,5 s pedidos. Ela afirma o fato sem mostrar o que o espectador tem a perder: o dedo preso só está na imagem."
       ],
       "mecanismo_gancho": "cenario_voce",
       "nota": 10.0,
-      "nota_juiz": 7.4,
+      "nota_juiz": 7.6,
       "palavra_chave": "super cola",
       "pauta": "Como a super cola seca com água (umidade ativa o cianoacrilato)",
       "roteiro_por": "claude-code",
       "skills_faltando": [],
       "status": "pronto",
-      "titulo": "Super cola não seca: ela endurece quando você molha",
+      "titulo": "Super cola fica líquida até encontrar água",
       "voltas": 6,
       "youtube": {
         "agendado_para": "2026-12-30T21:26:00Z",
@@ -899,7 +899,7 @@
         "refeito": true,
         "tentativas": 1
       },
-      "duracao": 70.04625,
+      "duracao": 72.28954166666666,
       "formato": "nasceu",
       "metodo": "orbita-v6",
       "motor_voz": "edge",
@@ -909,7 +909,7 @@
       "serie_parte": 5,
       "status": "pronto",
       "titulo": "Você nasceu como Mulan | Parte 5",
-      "voltas": 2,
+      "voltas": 4,
       "youtube": {
         "agendado_para": "2026-12-30T22:01:00Z",
         "ficou_sem_agendamento": false,
@@ -1106,7 +1106,7 @@
         "refeito": true,
         "tentativas": 1
       },
-      "duracao": 70.38466666666666,
+      "duracao": 71.78608333333334,
       "formato": "nasceu",
       "metodo": "orbita-v6",
       "motor_voz": "edge",
@@ -3742,6 +3742,55 @@
         "id": "wNRfi0oGLyQ",
         "ok": true,
         "url": "https://youtube.com/shorts/wNRfi0oGLyQ"
+      }
+    },
+    "2026-12-30": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "+",
+        "valor": 7.0,
+        "valores": {
+          "palavras_plano": 7.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "passos",
+        "comparacao",
+        "numero",
+        "mascote",
+        "revelacao",
+        "passos",
+        "numero",
+        "final"
+      ],
+      "duracao": 39.845,
+      "estrutura": "Pergunta absurda + escalada: cada cena deixa o fato mais estranho, a resposta só na virada",
+      "juiz_problemas": [
+        "9f 32,5 a 37,6 s (q09, q10): o número do título (735 por segundo) só chega aos 32,5 s, 81% do vídeo. A resposta completa de 'why doesn't it cook itself?' (as pausas esfriam o besouro) só vem aos 35,7 s, 89%. Passa do limite de 70%.",
+        "9b/9c 0 a 2,5 s (q00): o texto diz 'BOMBARDIER BEETLE: 100°C', mas a fala diz só 'If you grab this beetle, ouch.' O resultado concreto (o traseiro dispara, 100 graus) fica para 2,5 a 6,4 s. 'Ouch' é vago, e o texto não diz que 100°C é um jato que sai do bicho. Quem vê mudo lê um nome e uma temperatura soltos.",
+        "7a 0 s (q00): o besouro está grande e reconhecível, mas parado e sem sinal de perigo. Bit sorri com a mão aberta no ar, acima do besouro, e parece apresentar o bicho, não prestes a agarrá-lo."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 7.0,
+      "palavra_chave": "bombardier beetle",
+      "pauta": "How the bombardier beetle fires boiling spray (two-chamber chemical reaction)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Bombardier beetle: up to 735 boiling blasts a second",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-30T23:09:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "zfF2hS4Gp1c",
+        "ok": true,
+        "url": "https://youtube.com/shorts/zfF2hS4Gp1c"
       }
     }
   }
