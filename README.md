@@ -155,3 +155,11 @@ O agendador do GitHub (schedule) atrasou 4 a 8 h e pulou rodadas marcadas na hor
 quebrados (12:23, 15:13, 18:07, 21:41, 22:37 UTC) e há uma reserva fora do GitHub: uma rotina agendada do Claude Duet
 dispara `workflow_dispatch` (comando `ciclo` às 10:40 SP e `conferir` às 16:40 SP) só se a rodada do dia ainda não
 começou. As duas são idempotentes: canal que já tem vídeo pronto ou enviado é pulado, então disparo em dobro não duplica post.
+
+### 29/12/2026: a fábrica se recupera sozinha
+- Mais horários de `ciclo` (03:41, 06:51, 09:17, 12:23 UTC) e de `conferir` (18:07, 22:37, 01:19 UTC). O job leve
+  `plano` (`fabrica/plano.py`) olha o estado antes: se todos os canais no ar já têm o vídeo enviado, a rodada termina em
+  ~1 min, sem gastar uso do Claude. Cada canal tenta no máximo 3 vezes por dia (`ciclo_tentativas`).
+- Tempo da rodada dividido entre os canais (`fabrica/prazo.py`): cada canal guarda tempo para os seguintes, e o
+  `ciclo` não refaz o vídeo de um canal já enviado. A nota mínima continua 8,5.
+- Rodada dos 4 canais novos pausada até o motor novo entrar: para religar, devolva o cron `13 15 * * *`.

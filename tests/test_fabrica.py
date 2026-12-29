@@ -1478,7 +1478,8 @@ def test_workflow_sem_as_rodadas_cortadas_e_com_alerta():
     import yaml
     wf = yaml.safe_load((Path(__file__).parent.parent / ".github/workflows/fabrica.yml").read_text(encoding="utf-8"))
     crons = [c["cron"] for c in wf[True]["schedule"]]
-    assert crons == ["41 3 * * *", "23 12 * * *", "13 15 * * *", "7 18 * * *", "37 22 * * *"]  # 24/12 saiu o TikTok; 27/12 voltaram os novos
+    # 24/12 saiu o TikTok; 29/12 mais horários de ciclo e conferência (a fábrica se recupera sozinha) e os novos pausados
+    assert crons == ["41 3 * * *", "51 6 * * *", "17 9 * * *", "23 12 * * *", "7 18 * * *", "37 22 * * *", "19 1 * * *"]
     assert "tiktok" in wf["jobs"] and wf["permissions"]["issues"] == "write"
     passos = wf["jobs"]["produzir"]["steps"]
     assert passos[-2]["name"].startswith("Gravar estado") and "alertas.txt" in passos[-1]["if"] and "failure()" in passos[-1]["if"]
@@ -1918,3 +1919,87 @@ def test_workflow_pega_a_main_atual_e_tem_o_comando_youtube():
     passos = wf["jobs"]["produzir"]["steps"]
     assert passos[0]["uses"].startswith("actions/checkout") and passos[0]["with"]["ref"] == "${{ github.ref }}"
     assert "youtube_estado" in next(p["run"] for p in passos if p.get("name") == "Rodar a fábrica")
+
+
+# ---------- 29/12: tempo por canal, pular o que já foi enviado, rodadas extras que terminam logo ----------
+def test_fatia_guarda_tempo_para_os_canais_seguintes(monkeypatch):
+    from fabrica import prazo
+    monkeypatch.setattr(prazo, "INICIO", 0.0)
+    monkeypatch.setattr(prazo, "PRAZO_MIN", 300.0)
+    # 5 canais no ar: o primeiro (Corte) deixa uma lenda, outra lenda, a série e o Tiny com o mínimo deles
+    fatia = prazo.abrir_canal(None, ["orbita-2d", "orbita-2d", "serie", None], agora=0.0)
+    assert fatia == 300 - (80 + 80 + 35 + 45)
+    assert not prazo.passou(0, agora=30 * 60)
+    assert prazo.passou(40 * 60, agora=30 * 60)          # mais uma volta de 40 min estoura a fatia de 60
+    # o último canal fica com tudo o que sobrou, nunca menos que o mínimo dele
+    assert prazo.abrir_canal(None, [], agora=250 * 60) == 50
+    assert prazo.abrir_canal(None, [], agora=290 * 60) == 45
+    prazo.fechar_canal()
+    assert not prazo.passou(10 ** 6, agora=100 * 60)     # sem fatia aberta, só o prazo da rodada conta
+    assert prazo.passou(0, agora=301 * 60)
+
+
+def test_ciclo_pula_canal_ja_enviado_e_limita_tentativas(tmp_path, monkeypatch):
+    from fabrica import __main__ as m
+    from fabrica import plano
+    monkeypatch.setattr(estado, "ARQ", tmp_path / "p.json")
+    dia = date(2026, 12, 30)
+    estado.atualizar("corte-das-coisas", dia.isoformat(), status="pronto", youtube={"ok": True, "id": "x"})
+    assert "já enviado" in m.pular_ciclo("corte-das-coisas", dia)
+    assert not plano.precisa_rodar("corte-das-coisas", dia)
+    assert m.pular_ciclo("tiny-big-facts", dia) == "" and plano.precisa_rodar("tiny-big-facts", dia)
+    estado.atualizar("tiny-big-facts", dia.isoformat(), ciclo_tentativas=3)
+    assert "3 vezes" in m.pular_ciclo("tiny-big-facts", dia) and not plano.precisa_rodar("tiny-big-facts", dia)
+    estado.atualizar("lenda-viva", dia.isoformat(), status="abaixo_da_nota")
+    assert not plano.precisa_rodar("lenda-viva", dia)
+
+
+def test_ciclo_nao_produz_canal_ja_enviado(tmp_path, monkeypatch):
+    from fabrica import __main__ as m
+    monkeypatch.setattr(estado, "ARQ", tmp_path / "p.json")
+    feitos = []
+    monkeypatch.setattr(m, "produzir_dia", lambda slug, dia, **k: feitos.append(slug) or {})
+    monkeypatch.setattr(m, "publicar", lambda *a, **k: {})
+    for s in config.todos_canais("principal"):
+        if s != "tiny-big-facts":
+            estado.atualizar(s, "2026-12-30", status="pronto", youtube={"ok": True})
+    assert m.main(["ciclo", "--canal", "todos", "--data", "2026-12-30", "--real"]) == 0
+    assert feitos == ["tiny-big-facts"]
+
+
+def test_falha_do_ciclo_conta_tentativa(tmp_path, monkeypatch):
+    from fabrica import __main__ as m
+    monkeypatch.setattr(estado, "ARQ", tmp_path / "p.json")
+
+    def falha(slug, dia, **k):
+        raise config.ErroFabrica("quebrou")
+    monkeypatch.setattr(m, "produzir_dia", falha)
+    m.main(["ciclo", "--canal", "tiny-big-facts", "--data", "2026-12-30", "--real"])
+    assert estado.registro("tiny-big-facts", "2026-12-30")["ciclo_tentativas"] == 1
+
+
+def test_plano_diz_se_ha_trabalho(tmp_path, monkeypatch):
+    from fabrica import plano
+    monkeypatch.setattr(estado, "ARQ", tmp_path / "p.json")
+    saida = tmp_path / "out"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(saida))
+    plano.main(["ciclo", "todos", "2026-12-30"])
+    assert saida.read_text().strip() == "precisa=sim"
+    for s in config.todos_canais("principal"):
+        for d in ("2026-12-30", "2026-12-31"):
+            estado.atualizar(s, d, youtube={"ok": True})
+    saida.unlink()
+    plano.main(["conferir", "todos", "2026-12-30"])
+    assert saida.read_text().strip() == "precisa=nao"
+
+
+def test_workflow_plano_leve_decide_a_rodada():
+    import yaml
+    wf = yaml.safe_load((Path(__file__).parent.parent / ".github/workflows/fabrica.yml").read_text(encoding="utf-8"))
+    pl, pr = wf["jobs"]["plano"], wf["jobs"]["produzir"]
+    assert pr["needs"] == "plano" and pr["if"] == "needs.plano.outputs.precisa == 'sim'"
+    assert "FABRICA_LIGADA" in pl["if"] and pl["timeout-minutes"] <= 10
+    assert "fabrica.plano" in pl["steps"][-1]["run"] and "workflow_dispatch" in pl["steps"][-1]["run"]
+    assert "13 15 * * *" not in [c["cron"] for c in wf[True]["schedule"]]   # canais novos pausados até o motor novo
+    texto = (Path(__file__).parent.parent / "fabrica/plano.py").read_text(encoding="utf-8")
+    assert "from .__main__" not in texto                                      # o job leve só tem PyYAML
