@@ -1467,6 +1467,47 @@
       "status": "abaixo_da_nota",
       "titulo": "Lesotho Has 1 Neighbour, and It's on Every Side",
       "voltas": 4
+    },
+    "2026-12-29": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "-",
+        "valor": 5.0,
+        "valores": {
+          "palavras_plano": 5.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "mapa",
+        "numero",
+        "personagem",
+        "mapa",
+        "comparacao",
+        "numero",
+        "revelacao",
+        "final"
+      ],
+      "duracao": 39.09,
+      "estrutura": "E se: muda uma coisa no mapa (um rio, uma montanha, um país) e mostra o efeito",
+      "juiz_problemas": [
+        "9b 0 s (q00): o texto 'EXIT POINT ROBERTS? PASSPORT' é legível, mas truncado. A surpresa (solo americano, saída só pelo Canadá, 4 travessias) não está escrita. Quem não conhece Point Roberts não entende o que há de estranho.",
+        "0 s (q00): a cena descreve Pina com o passaporte na mão, mas ele não aparece no quadro. As duas mãos estão abertas ou fora da tela, e o objeto citado no texto falta justamente no quadro que o feed mostra.",
+        "9c 0-3,4 s: 'If you exit Point Roberts, passport!' é telegráfica e não fecha como frase. Falta o verbo e falta o absurdo; o contraste EUA/Canadá só se completa aos 7,7 s."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 7.0,
+      "palavra_chave": "Point Roberts",
+      "pauta": "Point Roberts: the piece of the USA you can only reach by land through Canada",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "abaixo_da_nota",
+      "titulo": "Point Roberts: 4 Border Crossings in One School Day",
+      "voltas": 6
     }
   },
   "mind-bugs": {
@@ -1905,6 +1946,47 @@
       "skills_faltando": [],
       "status": "abaixo_da_nota",
       "titulo": "Embarrassing Memories Skip Your Busy Day and Wait for Bed",
+      "voltas": 6
+    },
+    "2026-12-29": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "-",
+        "valor": 5.0,
+        "valores": {
+          "palavras_plano": 5.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "passos",
+        "personagem",
+        "revelacao",
+        "lista",
+        "passos",
+        "lista",
+        "final"
+      ],
+      "duracao": 37.665,
+      "estrutura": "Teste agora: um pequeno truque que o espectador faz e o efeito na hora",
+      "juiz_problemas": [
+        "7a/9b 0 s (q00): o quadro 0 funciona (placa BAADER-MEINHOF, Nox assustado, texto 'LEARN BAADER-MEINHOF? RUN'), mas quem não conhece o termo não entende no mudo que se trata de uma palavra nova que persegue. 'New word' só é dito aos 3,5 s e não está escrito no gancho.",
+        "0 s (q00): os 'olhos' da placa parecem dois arcos cinza sem pupila, e metade das letras some na sombra sobre fundo escuro. A placa parece um letreiro apagado, não um perseguidor.",
+        "3,4 s (q01): no 'run.', Nox está pequeno e cortado na borda esquerda, a metade de cima do quadro é só prédio e a legenda cai em cima da placa. A perseguição perde força."
+      ],
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 8.0,
+      "nota_juiz": 7.6,
+      "palavra_chave": "Baader-Meinhof",
+      "pauta": "The Baader-Meinhof phenomenon: you learn a word and suddenly see it everywhere",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "abaixo_da_nota",
+      "titulo": "Baader-Meinhof: Why a New Word Suddenly Stalks You",
       "voltas": 6
     }
   },
@@ -2497,6 +2579,47 @@
       "status": "abaixo_da_nota",
       "titulo": "Minimum Payment Math: $5,000 Takes 19 Years to Clear",
       "voltas": 6
+    },
+    "2026-12-29": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "-",
+        "valor": 5.0,
+        "valores": {
+          "palavras_plano": 5.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "revelacao",
+        "grafico",
+        "passos",
+        "numero",
+        "corrida",
+        "comparacao",
+        "final"
+      ],
+      "duracao": 34.29,
+      "estrutura": "Mito de dinheiro: o que todo mundo acha x o que os números mostram",
+      "juiz_problemas": [
+        "0 s (q00): a legenda 'Movie tickets got' cobre o rótulo 'TODAY'S $' do ingresso de 1970. Sem esse rótulo, quem vê mudo lê '$1.55', '$13' e '$12' e não entende que os $13 são o preço de 1970 corrigido. O mesmo rótulo fica ilegível em q03 e q11.",
+        "0 s (q00): o ingresso de TODAY ($12), que prova o 'cheaper', é pequeno, e a mão do Barão cobre a palavra TODAY. O contraste 13 x 12 depende de dois números de tamanhos muito diferentes.",
+        "0 s (q00) e 33,8 s (q11): o gancho e o fim acontecem na lanchonete vazia, sem nada de cinema no fundo. A cortina e a tela com 'CINEMA' só aparecem aos 3 s. Só o texto e o ingresso dizem o assunto."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 7.8,
+      "palavra_chave": "movie ticket",
+      "pauta": "How much a movie ticket cost in 1970 vs today, adjusted for inflation",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "abaixo_da_nota",
+      "titulo": "The $1.55 Movie Ticket Cost More Than Today's",
+      "voltas": 6
     }
   },
   "scale-shock": {
@@ -2942,6 +3065,48 @@
       "skills_faltando": [],
       "status": "abaixo_da_nota",
       "titulo": "A Whale Heart Loses to a Smart Car but Beats This One",
+      "voltas": 6
+    },
+    "2026-12-29": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "-",
+        "valor": 5.0,
+        "valores": {
+          "palavras_plano": 5.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "personagem",
+        "corrida",
+        "numero",
+        "revelacao",
+        "comparacao",
+        "lista",
+        "numero",
+        "personagem",
+        "final"
+      ],
+      "duracao": 34.395,
+      "estrutura": "Mito de escala: o tamanho que todo mundo imagina x o tamanho real, com a prova em números",
+      "juiz_problemas": [
+        "9a 0 s (q00): as Terras cobrem quase todo o Sol. Sobra um aro dourado com pontas pequenas, que parece moeda ou bandeja. Sem ler o texto, quem vê mudo pode não reconhecer o Sol.",
+        "9b 0 s (q00): texto e fala dizem que 1 milhão de Terras transborda, mas falta a palavra 'whole'. Sem ela, o 1,3 milhão dos 9,8 s parece desmentir o gancho até a explicação dos 13,4 s.",
+        "9e 9,4 s (q03): a fileira de 109 Terras aparece como uma barra preta lisa cruzando o Sol. Só o balão, com 3 Terrinhas escuras, sugere que são planetas. A prova visual do número não se lê no celular."
+      ],
+      "mecanismo_gancho": "contradicao",
+      "nota": 10.0,
+      "nota_juiz": 7.8,
+      "palavra_chave": "Sun",
+      "pauta": "How many Earths fit inside the Sun: about 1.3 million",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "abaixo_da_nota",
+      "titulo": "The Sun Holds 1.3 Million Earths Only If You Blend Them",
       "voltas": 6
     }
   },
