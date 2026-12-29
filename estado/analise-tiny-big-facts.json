@@ -5,30 +5,30 @@
     "youtube": {
       "plataforma": "youtube",
       "seguidores": 5,
-      "n": 13,
+      "n": 14,
       "recentes": [
+        "Spiderweb glue grabs harder if you wash the spider's legs",
         "Frogs push dinner down with their own eyeballs",
         "Dogs drink water backward, at roller coaster force",
         "Spiderweb glue grabs harder if you wash the spider's legs",
-        "Spiderweb glue grabs harder if you wash the spider's legs",
         "Kangaroo tail = leg , and it pushes like all four"
       ],
-      "mediana_views": 97.5,
+      "mediana_views": 76,
       "top": [
         [
+          "Spiderweb glue grabs harder if you wash the spider's legs",
+          1191,
+          null
+        ],
+        [
           "Dogs drink water backward, at roller coaster force",
-          918,
+          1150,
           null
         ],
         [
           "How does a cat's tongue clean its fur?",
-          543,
+          544,
           43.72
-        ],
-        [
-          "A fish that spits bugs off leaves from 3 meters away",
-          446,
-          41.42
         ]
       ],
       "fracos": [
@@ -43,11 +43,11 @@
           null
         ]
       ],
-      "retencao_media": 40.5,
+      "retencao_media": 41.8,
       "retencao_top": 43.2,
-      "retencao_fracos": 37.9,
+      "retencao_fracos": 40.7,
       "assistido_s": 20.5,
-      "engajamento_mediano": 0.64
+      "engajamento_mediano": 0.61
     },
     "tiktok": {
       "plataforma": "tiktok",
@@ -64,13 +64,13 @@
     }
   },
   "fabrica": {
-    "feitos": 12,
+    "feitos": 13,
     "problemas_recentes": [
-      "Método 5, vídeo inteiro (q00, q01, q04, q06, q07, q09, q10, q11): 8 dos 12 quadros têm a mesma composição, com Bit à esquerda e o mesmo cachorro de perfil com a tigela vermelha à direita. Muda o fundo e a pose, mas não o enquadramento. No mudo parece o mesmo plano repetido.",
-      "3,8 a 8,2 s (q02): a hipótese da colher é fraca e confusa. Uma colher de metal segura água, então 'your dog would stay thirsty' não convence, e a fala não diz por quê. O 'E se' da estrutura de hoje dura só 4,5 s e não tem consequência absurda.",
-      "11 a 13,7 s (q04): 'most of the scooped water falls off' quase não se vê. A tigela mostra uma onda em zigue-zague e gotas soltas, sem água escorrendo da língua. O quadro se confunde com o do colapso da coluna aos 30 s (q09).",
       "9a/7a, 0 s (q00): a teia está grande e reconhecível, mas a cola não toca a mão. O feixe azul termina numa bolinha solta perto do queixo do Bit e parece um estilingue ou uma ferramenta. Para quem vê mudo, 'mão grudada' não se lê.",
-      "9b, 0 s (q00): o texto diz 'ONLY YOU STICK', mas a aranha, que é o outro lado do contraste, não está no quadro 0. Ela só aparece no plano seguinte (1,6 s). A surpresa do título (lavar as pernas faz grudar mais) também não está no gancho; só há uma pista aos 5,9 s ('Her secret washes off')."
+      "9b, 0 s (q00): o texto diz 'ONLY YOU STICK', mas a aranha, que é o outro lado do contraste, não está no quadro 0. Ela só aparece no plano seguinte (1,6 s). A surpresa do título (lavar as pernas faz grudar mais) também não está no gancho; só há uma pista aos 5,9 s ('Her secret washes off').",
+      "9f, 25,9 a 28,8 s: a virada prometida no título ('the clean legs stuck harder') se completa aos 28,8 s de 36,6 s, cerca de 78% do vídeo. O teto é 70%.",
+      "9e, 20,8 s (q06): na fala 'Scientists switched off', Bit e o interruptor aparecem só como silhuetas pretas sobre raios amarelos. O interruptor parece uma caixa preta, e meio segundo de um plano de 1 s passa sem mostrar o que foi desligado.",
+      "9e, 17,3 s (q05): na fala 'with my eyeballs?', a troca em diagonal mostra dois Bits cortados e nenhum olho empurrando grilo. A melhor piada do vídeo começa sem a imagem que a explica."
     ]
   },
   "tendencias": [
@@ -82,19 +82,20 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "experimento (Shorts curtos com loop, desde 2026-12-20): 7 Shorts novos, mediana 75 views em ~40 h (18.8x a fase da queda, 0.15x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.",
-    "youtube: mediana 98 views. O que mais funcionou: \"Dogs drink water backward, at roller coaster force\" (918 views); \"How does a cat's tongue clean its fur?\" (543 views, 44% assistido); \"A fish that spits bugs off leaves from 3 meters away\" (446 views, 41% assistido).",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 8 Shorts novos, mediana 124 views em ~40 h (31.0x a fase da queda, 0.25x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.",
+    "youtube: mediana 76 views. O que mais funcionou: \"Spiderweb glue grabs harder if you wash the spider's legs\" (1191 views); \"Dogs drink water backward, at roller coaster force\" (1150 views); \"How does a cat's tongue clean its fur?\" (544 views, 44% assistido).",
     "youtube: o que menos funcionou: \"Why can a gecko walk up glass?\" (3); \"Spiderweb glue grabs harder if you wash the spider's legs\" (0).",
-    "youtube: os mais vistos seguram 43.2% do vídeo; os menos vistos, 37.9%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: os mais vistos seguram 43.2% do vídeo; os menos vistos, 40.7%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: Método 5, vídeo inteiro (q00, q01, q04, q06, q07, q09, q10, q11): 8 dos 12 quadros têm a mesma composição, com Bit à esquerda e o mesmo cachorro de perfil com a tigela vermelha à direita. Muda o fundo e a pose, mas não o enquadramento. No mudo parece o mesmo plano repetido.; 3,8 a 8,2 s (q02): a hipótese da colher é fraca e confusa. Uma colher de metal segura água, então 'your dog would stay thirsty' não convence, e a fala não diz por quê. O 'E se' da estrutura de hoje dura só 4,5 s e não tem consequência absurda.; 11 a 13,7 s (q04): 'most of the scooped water falls off' quase não se vê. A tigela mostra uma onda em zigue-zague e gotas soltas, sem água escorrendo da língua. O quadro se confunde com o do colapso da coluna aos 30 s (q09).",
+    "evite o que o juiz apontou nos últimos vídeos: 9a/7a, 0 s (q00): a teia está grande e reconhecível, mas a cola não toca a mão. O feixe azul termina numa bolinha solta perto do queixo do Bit e parece um estilingue ou uma ferramenta. Para quem vê mudo, 'mão grudada' não se lê.; 9b, 0 s (q00): o texto diz 'ONLY YOU STICK', mas a aranha, que é o outro lado do contraste, não está no quadro 0. Ela só aparece no plano seguinte (1,6 s). A surpresa do título (lavar as pernas faz grudar mais) também não está no gancho; só há uma pista aos 5,9 s ('Her secret washes off').; 9f, 25,9 a 28,8 s: a virada prometida no título ('the clean legs stuck harder') se completa aos 28,8 s de 36,6 s, cerca de 78% do vídeo. O teto é 70%.",
     "tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras",
     "tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) ",
     "tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c"
   ],
   "avisos": [
-    "\"Dogs drink water backward, at roller coaster force\" ganhou 918 views em um dia; os outros ganharam 0"
+    "\"Spiderweb glue grabs harder if you wash the spider's legs\" ganhou 1191 views em um dia; os outros ganharam 0",
+    "\"Dogs drink water backward, at roller coaster force\" ganhou 232 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798544520,
+  "em": 1798573703,
   "data": "2026-12-29"
 }

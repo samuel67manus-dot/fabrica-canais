@@ -7,22 +7,22 @@
       "seguidores": 7,
       "n": 13,
       "recentes": [
+        "Super cola não seca: ela endurece quando você molha",
+        "O fone toca mais som para te dar silêncio",
         "Relógio de quartzo treme 32 mil vezes a cada tique",
         "Vela reacende sem tocar no pavio: o fogo vem pela fumaça",
-        "O fone toca mais som para te dar silêncio",
-        "O fone toca mais som para te dar silêncio",
-        "Descarga: 25 copos não fazem o que 1 balde faz"
+        "O fone toca mais som para te dar silêncio"
       ],
-      "mediana_views": 36.0,
+      "mediana_views": 32,
       "top": [
         [
           "Por que a bolha de sabão é redonda?",
-          960,
-          37.37
+          959,
+          37.51
         ],
         [
           "Vela reacende sem tocar no pavio: o fogo vem pela fumaça",
-          250,
+          369,
           null
         ],
         [
@@ -33,9 +33,9 @@
       ],
       "fracos": [
         [
-          "O palito de fósforo não tem fósforo",
-          6,
-          69.03
+          "O fone toca mais som para te dar silêncio",
+          0,
+          null
         ],
         [
           "O fone toca mais som para te dar silêncio",
@@ -43,11 +43,11 @@
           null
         ]
       ],
-      "retencao_media": 35.4,
-      "retencao_top": 29.8,
-      "retencao_fracos": 42.1,
-      "assistido_s": 17.4,
-      "engajamento_mediano": 0.3
+      "retencao_media": 38.2,
+      "retencao_top": 34.4,
+      "retencao_fracos": 45.9,
+      "assistido_s": 17.8,
+      "engajamento_mediano": 0.6
     },
     "tiktok": {
       "plataforma": "tiktok",
@@ -82,10 +82,10 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "experimento (Shorts curtos com loop, desde 2026-12-20): 7 Shorts novos, mediana 82 views em ~40 h (1.3x a fase da queda, 0.36x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.",
-    "youtube: mediana 36 views. O que mais funcionou: \"Por que a bolha de sabão é redonda?\" (960 views, 37% assistido); \"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" (250 views); \"Seu isqueiro queima metal antes de acender o gás\" (166 views, 34% assistido).",
-    "youtube: o que menos funcionou: \"O palito de fósforo não tem fósforo\" (6); \"O fone toca mais som para te dar silêncio\" (0).",
-    "youtube: os mais vistos seguram 29.8% do vídeo; os menos vistos, 42.1%. Gancho e ritmo pesam mais que o tema.",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 9 Shorts novos, mediana 82 views em ~40 h (1.3x a fase da queda, 0.36x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.",
+    "youtube: mediana 32 views. O que mais funcionou: \"Por que a bolha de sabão é redonda?\" (959 views, 38% assistido); \"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" (369 views); \"Seu isqueiro queima metal antes de acender o gás\" (166 views, 34% assistido).",
+    "youtube: o que menos funcionou: \"O fone toca mais som para te dar silêncio\" (0); \"O fone toca mais som para te dar silêncio\" (0).",
+    "youtube: os mais vistos seguram 34.4% do vídeo; os menos vistos, 45.9%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 9g: o vídeo tem 43,1 s e o alvo é 30 a 42 s. O trecho de 32 a 37 s (onze anos, 1989, pilotos) vem depois da resposta e alonga o fim.; 9e 26,7-27,8 s (q07): a fala é 'a cópia desce', mas o quadro mostra uma única onda laranja com pico e vale, sobre uma nuvem lilás sem explicação. Não há a onda do ronco ao lado para comparar, e quem vê mudo não entende a inversão.; 9e 18,5-20 s (q05): em 'som contra som', as duas ondas estão lado a lado, com o mesmo desenho e um vão entre elas. Parecem iguais, não opostas.",
     "tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e",
@@ -93,8 +93,8 @@
     "tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal."
   ],
   "avisos": [
-    "\"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" ganhou 250 views em um dia; os outros ganharam 0"
+    "\"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" ganhou 119 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798544520,
+  "em": 1798573703,
   "data": "2026-12-29"
 }
