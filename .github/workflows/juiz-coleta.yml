@@ -1,0 +1,30 @@
+name: juiz-coleta
+# Primeira medida do juiz com versões: relê as referências com a v1 e a v2. Não publica nada e não mexe no main.
+on:
+  push:
+    branches: [juiz-coleta]
+permissions:
+  contents: write
+concurrency: { group: juiz, cancel-in-progress: false }
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env: { JUIZ_REFS: referencias-juiz }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: juiz-referencias, path: referencias-juiz }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pyyaml requests pydantic numpy && npm install -g @anthropic-ai/claude-code
+      - run: if [ -d referencias-juiz/referencias ]; then mv referencias-juiz/referencias referencias-juiz/videos; fi
+      - name: Medir
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+        run: python -m fabrica.juiz_aprende medir v1 v2
+      - if: always()
+        run: |
+          cd referencias-juiz
+          git config user.name "fabrica-bot" && git config user.email "fabrica-bot@users.noreply.github.com"
+          git add -A && git diff --cached --quiet && exit 0
+          git checkout -q --orphan novo && git commit -q -m "referencias do juiz: ${{ github.run_id }}" && git push -q -f origin novo:juiz-referencias
