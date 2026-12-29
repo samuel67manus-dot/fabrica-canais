@@ -24,7 +24,7 @@ import numpy as np
 import soundfile as sf
 from pydantic import BaseModel, Field, ValidationError
 
-from . import estado, juiz, orbita, pauta
+from . import estado, juiz, orbita, pauta, prazo
 from .config import ErroFabrica, carregar_canal, pasta_video
 from .qualidade import checar_video
 from .render import capa, renderizar
@@ -628,6 +628,9 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         print(f"[volta {volta}] reprovada: {feedback}", flush=True)
         if melhor and (time.time() - inicio) / 60 > PRAZO_MIN:
             print(f"[lenda] {PRAZO_MIN:.0f} min: fico com a melhor volta", flush=True)
+            break
+        if melhor and prazo.passou((time.time() - inicio) / volta):  # 29/12: fatia do canal na rodada
+            print("[lenda] mais uma volta passaria do tempo deste canal na rodada; fico com a melhor volta", flush=True)
             break
     if melhor is None:
         raise ErroFabrica(f"nenhuma volta da lenda passou: {feedback}")

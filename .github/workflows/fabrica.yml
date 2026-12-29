@@ -15,13 +15,22 @@ name: fabrica
 # 24/12: o horário do TikTok saiu do agendador (o job fica; para religar basta devolver a linha do cron).
 #  21:41 UTC (TikTok): o job nunca enviou vídeo, só falhava com 401 scope_not_authorized (o app do TikTok ainda
 #                         não tem a permissão de envio). Volta quando a permissão sair.
+# 29/12: a fábrica se recupera sozinha. Até aqui o dia só ficava completo se alguém disparasse a rodada à mão quando
+#  o GitHub atrasava ou pulava o horário. Agora há mais horários de ciclo e de conferência; o job leve `plano`
+#  (fabrica/plano.py) olha o estado antes e a rodada termina em ~1 min se todos os canais já têm o vídeo enviado.
+#  ciclo (vídeos de AMANHÃ): 03:41, 06:51, 09:17 e 12:23 UTC. conferir (hoje e amanhã): 18:07, 22:37 e 01:19 UTC.
+#  Cada canal tenta no máximo 3 vezes por dia (ciclo_tentativas no estado), para não gastar uso do Claude sem fim.
+# 29/12: a rodada dos 4 canais novos (15:13 UTC) saiu do agendador até o motor novo entrar: gastava quase metade do
+#  uso do Claude com o visual antigo e nenhum vídeo chegava a 8,5. Para religar, devolva a linha "13 15 * * *".
 on:
   schedule:
     - cron: "41 3 * * *"
+    - cron: "51 6 * * *"
+    - cron: "17 9 * * *"
     - cron: "23 12 * * *"
-    - cron: "13 15 * * *"
     - cron: "7 18 * * *"
     - cron: "37 22 * * *"
+    - cron: "19 1 * * *"
   workflow_dispatch:
     inputs:
       comando:
@@ -57,9 +66,43 @@ env:
   FABRICA_NOTA_JUIZ: "8.5"      # 22/12: sarrafo do juiz para parar de refazer (era 8); o dia nunca fica sem post
 
 jobs:
+  plano:
+    # 29/12: job leve. Decide comando, canal e dia, e se há trabalho (horário agendado); disparo manual sempre roda.
+    if: github.event_name == 'workflow_dispatch' || (vars.FABRICA_LIGADA == 'sim' && github.event_name == 'schedule' && github.event.schedule != '41 21 * * *')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      cmd: ${{ steps.p.outputs.cmd }}
+      canal: ${{ steps.p.outputs.canal }}
+      dia: ${{ steps.p.outputs.dia }}
+      precisa: ${{ steps.v.outputs.precisa }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Comando, canal e dia
+        id: p
+        env:
+          CMD: ${{ github.event.inputs.comando || ((github.event.schedule == '41 3 * * *' || github.event.schedule == '51 6 * * *' || github.event.schedule == '17 9 * * *' || github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *') && 'ciclo' || 'conferir') }}
+          CANAL: ${{ github.event.inputs.canal || (github.event.schedule == '13 15 * * *' && 'novos' || 'todos') }}
+          ENTRADA_DATA: ${{ github.event.inputs.data || ((github.event.schedule == '41 3 * * *' || github.event.schedule == '51 6 * * *' || github.event.schedule == '17 9 * * *' || github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *') && 'amanha' || 'hoje') }}
+        run: |
+          D="$ENTRADA_DATA"
+          case "$D" in amanha) D=$(date -d tomorrow +%F);; hoje) D=$(date +%F);; esac
+          [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "data inválida"; exit 1; }
+          { echo "cmd=$CMD"; echo "canal=$CANAL"; echo "dia=$D"; } >> "$GITHUB_OUTPUT"
+      - name: Há trabalho para a rodada?
+        id: v
+        env: { EVENTO: "${{ github.event_name }}", CMD: "${{ steps.p.outputs.cmd }}", CANAL: "${{ steps.p.outputs.canal }}", DIA: "${{ steps.p.outputs.dia }}" }
+        run: |
+          if [ "$EVENTO" = "workflow_dispatch" ]; then echo "precisa=sim" >> "$GITHUB_OUTPUT"; echo "disparo manual: roda"; exit 0; fi
+          pip install -q pyyaml && python -m fabrica.plano "$CMD" "$CANAL" "$DIA"
+
   produzir:
     # os horários só rodam com a variável do repositório FABRICA_LIGADA = sim (desligada até o seu sim)
-    if: github.event_name == 'workflow_dispatch' || (vars.FABRICA_LIGADA == 'sim' && github.event_name == 'schedule' && github.event.schedule != '41 21 * * *')
+    needs: plano
+    if: needs.plano.outputs.precisa == 'sim'
     runs-on: ubuntu-latest
     # rodadas dos canais novos em fila própria: não ocupam a vaga pendente da fila dos canais no ar
     concurrency:
@@ -95,10 +138,8 @@ jobs:
         run: python -m pytest -q tests
       - name: Data alvo
         id: data
-        env: { ENTRADA_DATA: "${{ github.event.inputs.data || ((github.event.schedule == '41 3 * * *' || github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *') && 'amanha' || 'hoje') }}" }
+        env: { D: "${{ needs.plano.outputs.dia }}" }
         run: |
-          D="$ENTRADA_DATA"
-          case "$D" in amanha) D=$(date -d tomorrow +%F);; hoje) D=$(date +%F);; esac
           [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "data inválida"; exit 1; }
           echo "dia=$D" >> "$GITHUB_OUTPUT"
       - name: Vídeos já feitos para este dia (artefato de rodada anterior)
@@ -111,9 +152,9 @@ jobs:
       - name: Rodar a fábrica
         # entradas passam por variáveis de ambiente, nunca coladas no script (evita injeção de comando)
         env:
-          CMD: ${{ github.event.inputs.comando || ((github.event.schedule == '41 3 * * *' || github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *') && 'ciclo' || 'conferir') }}
+          CMD: ${{ needs.plano.outputs.cmd }}
           ITENS: ${{ github.event.inputs.itens || '' }}
-          CANAL: ${{ github.event.inputs.canal || (github.event.schedule == '13 15 * * *' && 'novos' || 'todos') }}
+          CANAL: ${{ needs.plano.outputs.canal }}
           PLATAFORMA: ${{ github.event.inputs.plataforma || 'youtube' }}
           DIA: ${{ steps.data.outputs.dia }}
         run: |

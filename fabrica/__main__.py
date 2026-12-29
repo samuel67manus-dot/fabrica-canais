@@ -27,6 +27,8 @@ from .qualidade import checar_video, minimo_do_canal, nota_retencao
 from .serie import SemEpisodio
 from .render import capa, lottie_do_emoji, montar_props, renderizar
 from .voz import narrar
+from . import prazo
+from .plano import FINAIS, MAX_TENTATIVAS_CICLO, precisa_rodar
 
 NOTA_MINIMA = 6.0  # nota de retenção calculada em código (portão barato antes do render)
 INTERVALO_MIN_H = 4  # horas mínimas entre dois Shorts do mesmo canal
@@ -229,10 +231,12 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     historico = []
     reserva = None     # roteiro que só falhou em regras leves: usado se o escritor sair do ar
     avisos_leves = []
+    t_voltas = __import__("time").time()
     for volta in range(1, ITERACOES + 1):
         ultima = volta == ITERACOES
-        if volta > 1 and melhor is not None and _passou_do_prazo():
-            log(f"[volta {volta}] rodada perto do limite de tempo do GitHub; fico com a melhor volta")
+        media_volta = (__import__("time").time() - t_voltas) / (volta - 1) if volta > 1 else 0.0
+        if volta > 1 and melhor is not None and _passou_do_prazo(media_volta):
+            log(f"[volta {volta}] mais uma volta passaria do tempo deste canal na rodada; fico com a melhor volta")
             break
         try:
             rot, origem = roteiro.gerar_roteiro(canal, tema, contexto, feedback, (pronto or {}).get("roteiro"))
@@ -560,14 +564,9 @@ def piloto(slug: str, dia) -> dict:
     return resumo
 
 
-_INICIO = __import__("time").time()
-PRAZO_MIN = float(os.environ.get("FABRICA_PRAZO_MIN", "300"))  # o job do GitHub para em 355 min
-
-
-def _passou_do_prazo() -> bool:
-    import time
-
-    return (time.time() - _INICIO) / 60 > PRAZO_MIN
+def _passou_do_prazo(media_volta_s: float = 0.0) -> bool:
+    """Prazo da rodada e fatia do canal (fabrica/prazo.py, 29/12)."""
+    return prazo.passou(media_volta_s)
 
 
 def conferir(slug: str, dia, real: bool) -> str:
@@ -606,6 +605,22 @@ def conferir(slug: str, dia, real: bool) -> str:
                                                                   "erro": str(e)[:300]})
             raise
     return "sem saída"
+
+
+def pular_ciclo(slug: str, dia) -> str:
+    """Motivo para o ciclo não produzir este canal hoje, ou "" para produzir."""
+    reg = estado.registro(slug, dia.isoformat())
+    if (reg.get("youtube") or {}).get("ok"):
+        return "já enviado ao YouTube, não refaço o vídeo"  # 29/12: refazia os 4 prontos (~2 h à toa)
+    if int(reg.get("ciclo_tentativas", 0)) >= MAX_TENTATIVAS_CICLO:
+        return f"já falhou {MAX_TENTATIVAS_CICLO} vezes neste dia; fica para a conferência"
+    return ""
+
+
+def _contar_tentativa(args, slug: str, dia) -> None:
+    if args.cmd == "ciclo" and not args.rascunho:
+        n = int(estado.registro(slug, dia.isoformat()).get("ciclo_tentativas", 0)) + 1
+        estado.atualizar(slug, dia.isoformat(), ciclo_tentativas=n)
 
 
 def main(argv=None) -> int:
@@ -656,7 +671,25 @@ def main(argv=None) -> int:
         log(f"[ERRO] canal desconhecido: {', '.join(desconhecidos)}")
         return 1
     falhas = 0
-    for slug in canais:
+    dias_cmd = (dia, dia + timedelta(days=1)) if args.cmd == "conferir" else (dia,)
+
+    def _pendente(s: str) -> bool:
+        return any(precisa_rodar(s, d, args.cmd) for d in dias_cmd)
+
+    for i, slug in enumerate(canais):
+        if args.cmd in ("ciclo", "conferir") and not args.rascunho:
+            # 29/12: fatia de tempo por canal, guardando para os canais seguintes que ainda não têm o vídeo
+            if not _pendente(slug):
+                prazo.fechar_canal()
+            else:
+                depois = [carregar_canal(s).get("metodo") for s in canais[i + 1:] if _pendente(s)]
+                fatia = prazo.abrir_canal(carregar_canal(slug).get("metodo"), depois)
+                log(f"[tempo] {slug}: até {fatia:.0f} min nesta rodada ({len(depois)} canal(is) depois)")
+        if args.cmd == "ciclo" and not args.rascunho:
+            motivo = pular_ciclo(slug, dia)
+            if motivo:
+                log(f"[ciclo] {slug} {dia}: {motivo}")
+                continue
         try:
             if args.cmd == "conferir":
                 try:  # na véspera e no dia do vídeo longo, avisa se ele não está agendado (só avisa)
@@ -700,10 +733,12 @@ def main(argv=None) -> int:
                 continue
             falhas += 1
             log(f"[ERRO] {slug} {dia}: {e}")
+            _contar_tentativa(args, slug, dia)
         except Exception:  # erro inesperado: mostra o rastro, segue para o próximo canal
             falhas += 1
             log(f"[ERRO] {slug} {dia}: inesperado")
             traceback.print_exc()
+            _contar_tentativa(args, slug, dia)
     return 1 if falhas else 0
 
 
