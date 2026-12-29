@@ -1,0 +1,4 @@
+RUN 50957890090 2026-12-22T02:52:11Z
+[publicar] lenda-viva tiktok: canal sem conta nessa plataforma, pulando
+[publicar] living-legend-tales tiktok: canal sem conta nessa plataforma, pulando
+[ERRO] tiny-big-facts 2026-12-21: TikTok /post/publish/inbox/video/init/ HTTP 401 scope_not_authorized

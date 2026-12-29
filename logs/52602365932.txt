@@ -1,0 +1,11 @@
+RUN 52602365932 2026-12-29T20:01:11Z
+[youtube] corte-das-coisas dgVj7J-3MWg: private publishAt=2026-12-29T21:26:00Z upload=processed rejeicao=- processo=succeeded | Relógio de quartzo treme 32 mil vezes a cada tique
+[youtube] corte-das-coisas lKJx6QeTOqk: private publishAt=2026-12-30T21:26:00Z upload=processed rejeicao=- processo=succeeded | Super cola não seca: ela endurece quando você molha
+[youtube] lenda-viva Dped7Gvu_JI: private publishAt=2026-12-29T22:06:00Z upload=processed rejeicao=- processo=succeeded | Você nasceu como o Rei Arthur | Parte 4
+[youtube] lenda-viva _A8oiDBAGNM: private publishAt=2026-12-30T22:01:00Z upload=processed rejeicao=- processo=succeeded | Você nasceu como Mulan | Parte 5
+[youtube] living-legend-tales Ieu3t_i14wA: private publishAt=2026-12-29T23:52:00Z upload=processed rejeicao=- processo=succeeded | You Were Born as King Arthur | Part 4
+[youtube] living-legend-tales 6BpAcg_5i54: private publishAt=2026-12-30T23:58:00Z upload=processed rejeicao=- processo=succeeded | You Were Born as Mulan | Part 5
+[youtube] os-sem-manual 3kfaWBHi-ds: private publishAt=2026-12-29T22:20:00Z upload=processed rejeicao=- processo=succeeded | O chão NUNCA aguenta o peso dele. Ainda bem | Os Sem-Manual 
+[youtube] os-sem-manual p2SVFRZshjY: private publishAt=2026-12-30T22:20:00Z upload=processed rejeicao=- processo=succeeded | A capa do vilão veio BUSCAR ela. Vazia | Os Sem-Manual #9
+[youtube] tiny-big-facts wNRfi0oGLyQ: private publishAt=2026-12-29T23:20:00Z upload=processed rejeicao=- processo=succeeded | Frogs push dinner down with their own eyeballs
+[youtube] tiny-big-facts zfF2hS4Gp1c: private publishAt=2026-12-30T23:09:00Z upload=processed rejeicao=- processo=succeeded | Bombardier beetle: up to 735 boiling blasts a second

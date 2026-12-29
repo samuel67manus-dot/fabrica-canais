@@ -1,0 +1,11 @@
+RUN 52260907655 2026-12-28T08:55:03Z
+[youtube] corte-das-coisas MOPYXlt9Hus: private publishAt=2026-12-28T21:36:00Z upload=processed rejeicao=- processo=succeeded | O fone toca mais som para te dar silêncio
+[youtube] corte-das-coisas dgVj7J-3MWg: private publishAt=2026-12-29T21:26:00Z upload=processed rejeicao=- processo=succeeded | Relógio de quartzo treme 32 mil vezes a cada tique
+[youtube] lenda-viva XHhqO72Am1o: private publishAt=2026-12-28T21:50:00Z upload=processed rejeicao=- processo=succeeded | Você nasceu como Matinta Pereira | Parte 3
+[youtube] lenda-viva Dped7Gvu_JI: private publishAt=2026-12-29T22:06:00Z upload=processed rejeicao=- processo=succeeded | Você nasceu como o Rei Arthur | Parte 4
+[youtube] living-legend-tales jQdec-aAh7M: private publishAt=2026-12-28T23:59:00Z upload=processed rejeicao=- processo=succeeded | You Were Born as Matinta Pereira | Part 3
+[youtube] living-legend-tales Ieu3t_i14wA: private publishAt=2026-12-29T23:52:00Z upload=processed rejeicao=- processo=succeeded | You Were Born as King Arthur | Part 4
+[youtube] os-sem-manual K72KGYlw8dI: private publishAt=2026-12-28T22:38:00Z upload=processed rejeicao=- processo=succeeded | Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual #7
+[youtube] os-sem-manual 3kfaWBHi-ds: private publishAt=2026-12-29T22:20:00Z upload=processed rejeicao=- processo=succeeded | O chão NUNCA aguenta o peso dele. Ainda bem | Os Sem-Manual 
+[youtube] tiny-big-facts _hytzoSmq48: private publishAt=2026-12-28T23:16:00Z upload=processed rejeicao=- processo=succeeded | Spiderweb glue grabs harder if you wash the spider's legs
+[youtube] tiny-big-facts wNRfi0oGLyQ: private publishAt=2026-12-29T23:20:00Z upload=processed rejeicao=- processo=succeeded | Frogs push dinner down with their own eyeballs

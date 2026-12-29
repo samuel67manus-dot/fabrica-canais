@@ -1,0 +1,21 @@
+RUN 52190009355 2026-12-27T23:44:45Z
+[youtube] corte-das-coisas oJlvdemczsM: public publishAt=None upload=processed rejeicao=- processo=succeeded | Vela reacende sem tocar no pavio: o fogo vem pela fumaça
+[youtube] corte-das-coisas MOPYXlt9Hus: private publishAt=2026-12-28T21:36:00Z upload=processed rejeicao=- processo=succeeded | O fone toca mais som para te dar silêncio
+[youtube] corte-das-coisas 668TW46Juoo: private publishAt=2026-12-28T21:36:00Z upload=processed rejeicao=- processo=succeeded | O fone toca mais som para te dar silêncio
+[youtube] corte-das-coisas 668TW46Juoo: agendamento retirado (fica privado), HTTP 403
+[youtube] lenda-viva WOx-oAdMNXE: public publishAt=None upload=processed rejeicao=- processo=succeeded | Você nasceu como Thor | Parte 2
+[youtube] lenda-viva XHhqO72Am1o: private publishAt=2026-12-28T21:50:00Z upload=processed rejeicao=- processo=succeeded | Você nasceu como Matinta Pereira | Parte 3
+[youtube] lenda-viva CNK_uZ0iA90: private publishAt=2026-12-28T21:50:00Z upload=processed rejeicao=- processo=succeeded | Você nasceu como Matinta Pereira | Parte 3
+[youtube] lenda-viva CNK_uZ0iA90: agendamento retirado (fica privado), HTTP 403
+[youtube] living-legend-tales P6x2SoaFQb8: private publishAt=2026-12-27T23:53:00Z upload=processed rejeicao=- processo=succeeded | You Were Born as Thor | Part 2
+[youtube] living-legend-tales jQdec-aAh7M: private publishAt=2026-12-28T23:59:00Z upload=processed rejeicao=- processo=succeeded | You Were Born as Matinta Pereira | Part 3
+[youtube] living-legend-tales CVasQ5lsGuU: private publishAt=2026-12-28T23:59:00Z upload=processed rejeicao=- processo=succeeded | You Were Born as Matinta Pereira | Part 3
+[youtube] living-legend-tales CVasQ5lsGuU: agendamento retirado (fica privado), HTTP 403
+[youtube] os-sem-manual EG2SGBdt7nY: public publishAt=None upload=processed rejeicao=- processo=succeeded | Toda porta dá no lugar ERRADO. Até em amanhã | Os Sem-Manual
+[youtube] os-sem-manual K72KGYlw8dI: private publishAt=2026-12-28T22:38:00Z upload=processed rejeicao=- processo=succeeded | Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual #7
+[youtube] os-sem-manual CHATm79LSF0: private publishAt=2026-12-28T22:38:00Z upload=processed rejeicao=- processo=succeeded | Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual #7
+[youtube] os-sem-manual CHATm79LSF0: agendamento retirado (fica privado), HTTP 403
+[youtube] tiny-big-facts 3m5lo4J1Soc: public publishAt=None upload=processed rejeicao=- processo=succeeded | Dogs drink water backward, at roller coaster force
+[youtube] tiny-big-facts _hytzoSmq48: private publishAt=2026-12-28T23:16:00Z upload=processed rejeicao=- processo=succeeded | Spiderweb glue grabs harder if you wash the spider's legs
+[youtube] tiny-big-facts rUW3pKlZLSA: private publishAt=2026-12-28T23:16:00Z upload=processed rejeicao=- processo=succeeded | Spiderweb glue grabs harder if you wash the spider's legs
+[youtube] tiny-big-facts rUW3pKlZLSA: agendamento retirado (fica privado), HTTP 403

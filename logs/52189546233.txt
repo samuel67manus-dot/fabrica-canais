@@ -1,0 +1,16 @@
+RUN 52189546233 2026-12-27T23:40:34Z
+[youtube] corte-das-coisas Sj3AKvEfksg: public publishAt=None upload=processed rejeicao=- processo=succeeded | Descarga: 25 copos não fazem o que 1 balde faz
+[youtube] corte-das-coisas oJlvdemczsM: public publishAt=None upload=processed rejeicao=- processo=succeeded | Vela reacende sem tocar no pavio: o fogo vem pela fumaça
+[youtube] corte-das-coisas MOPYXlt9Hus: private publishAt=2026-12-28T21:36:00Z upload=processed rejeicao=- processo=succeeded | O fone toca mais som para te dar silêncio
+[youtube] lenda-viva 2H0EGWn_plc: public publishAt=None upload=processed rejeicao=- processo=succeeded | Leprechaun: pegaram o duende, mas nunca o ouro dele
+[youtube] lenda-viva WOx-oAdMNXE: public publishAt=None upload=processed rejeicao=- processo=succeeded | Você nasceu como Thor | Parte 2
+[youtube] lenda-viva XHhqO72Am1o: private publishAt=2026-12-28T21:50:00Z upload=processed rejeicao=- processo=succeeded | Você nasceu como Matinta Pereira | Parte 3
+[youtube] living-legend-tales K3WkTCeARkM: public publishAt=None upload=processed rejeicao=- processo=succeeded | Leprechaun: They Caught Me, But Never My Gold
+[youtube] living-legend-tales P6x2SoaFQb8: private publishAt=2026-12-27T23:53:00Z upload=processed rejeicao=- processo=succeeded | You Were Born as Thor | Part 2
+[youtube] living-legend-tales jQdec-aAh7M: private publishAt=2026-12-28T23:59:00Z upload=processed rejeicao=- processo=succeeded | You Were Born as Matinta Pereira | Part 3
+[youtube] os-sem-manual 6XwqzdPn2NQ: public publishAt=None upload=processed rejeicao=- processo=succeeded | Ela PAROU o mundo inteiro. E travou junto | Os Sem-Manual #5
+[youtube] os-sem-manual EG2SGBdt7nY: public publishAt=None upload=processed rejeicao=- processo=succeeded | Toda porta dá no lugar ERRADO. Até em amanhã | Os Sem-Manual
+[youtube] os-sem-manual K72KGYlw8dI: private publishAt=2026-12-28T22:38:00Z upload=processed rejeicao=- processo=succeeded | Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual #7
+[youtube] tiny-big-facts KqQ6Mc3f96s: public publishAt=None upload=processed rejeicao=- processo=succeeded | Kangaroo tail = leg #5, and it pushes like all four
+[youtube] tiny-big-facts 3m5lo4J1Soc: public publishAt=None upload=processed rejeicao=- processo=succeeded | Dogs drink water backward, at roller coaster force
+[youtube] tiny-big-facts _hytzoSmq48: private publishAt=2026-12-28T23:16:00Z upload=processed rejeicao=- processo=succeeded | Spiderweb glue grabs harder if you wash the spider's legs

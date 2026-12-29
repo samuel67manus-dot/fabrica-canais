@@ -1,0 +1,217 @@
+RUN 51793521363 2026-12-25T13:37:31Z
+[analise] corte-das-coisas: experimento (Shorts curtos com loop, desde 2026-12-20): 4 Shorts novos, mediana 60 views em ~40 h (0.9x a fase da queda, 0.26x a de antes); parcial (4 de 5): ainda na faixa da queda. | youtube: mediana 119 views. O que mais funcionou: "A água passa dos 100 °C na panela de pressão" (1080 views, 34% assistido); "Como uma bolinha faz a caneta escrever?" (995 views, 23% assistido); "Como o micro-ondas esquenta a comida?" (463 views, 24% assistido). | youtube: o que menos funcionou: "Como a geladeira gela?" (16); "O palito de fósforo não tem fósforo" (5). | youtube: os mais vistos seguram 28.5% do vídeo; os menos vistos, 49.5%. Gancho e ritmo pesam mais que o tema. | tiktok: os 13 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona. | evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto do quadro 0 é uma caixa de papelão pequena no topo, não um rolo ou pedaço de fita. A fita é só uma tira bege na caixa. Quem vê mudo pensa em encomenda ou mudança.; 9b 0-2,6 s (q00): texto e fala dizem coisas diferentes. A tela diz 'Fita adesiva gruda sem secar' e a voz diz 'Se você só encosta, a fita solta'. A surpresa mais forte, 'quase líquida', não está no quadro 0 e só aparece escrita perto dos 6 s.; 9e 0-2,6 s: a fala diz que a fita solta, mas o quadro 0 mostra uma caixa bem fechada, com a fita grudada. Nada se solta. | tendência (2026-12-19): Duração: mire em 20–35 s. Quase metade dos Shorts virais fica entre 20 e 40 s, e abaixo de 30 s o replay faz a retenção passar de 100%. Corte qualquer segundo final fraco, porque um único segundo mort | tendência (2026-12-19): Gancho no primeiro segundo: abra mostrando o resultado (o objeto já aberto por dentro), não a preparação. Use texto na tela de 3 a 7 palavras e uma fala de 5 a 10 palavras com a promessa. Entregue a p | tendência (2026-12-19): Formatos de gancho de curiosidade que funcionam: fato surpreendente ('Você sabia que...'), revelação ('Descobri hoje que...'), 'X vs. Y' para testar uma crença comum ('Qual dura mais: ...?') e uma per
+[evolucao] corte-das-coisas: 5 linha(s) nova(s) no brief de dados
+[aviso] corte-das-coisas: 2 dias abaixo de metade da média (435 views por dia)
+[analise] lenda-viva: youtube: mediana 666 views. O que mais funcionou: "Saci-Pererê: uma perna só e ninguém me alcança" (1322 views, 67% assistido); "O Curupira: por que nenhum caçador me acha" (1319 views, 62% assistido); "Momotarō: o menino que nasceu de um pêssego (ou não?)" (1298 views). | youtube: o que menos funcionou: "Iara: antes da sereia, existia um homem-peixe" (14); "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?" (0). | youtube: os mais vistos seguram 64.9% do vídeo; os menos vistos, 46.7%. Gancho e ritmo pesam mais que o tema. | tendência (2026-12-21): Tema: o terror folclórico em POV é a surpresa do ano no TikTok, segundo a Exolyt (abr/2026; dados em inglês, sem número para o Brasil). Abra com o personagem dando um aviso ao espectador, no molde 'vo | tendência (2026-12-21): Data: 21/12 (solstício/Yule) foi o dia de maior volume de folclore em 2025, com quase 40 mil posts contra 19 mil no Halloween (Exolyt, dados em inglês). Se a lenda permitir, use a noite do solstício;  | tendência (2026-12-21): Duração: mire em 25-30 s. Quase metade dos Shorts virais tem 20-40 s (Resourcera, via Toptal) e 53% de 507 criadores apontam menos de 30 s como melhor para views (Adobe, mar/2026; é opinião, não mediç
+[evolucao] lenda-viva: 2 linha(s) nova(s) no brief de dados
+[aviso] lenda-viva: "Momotarō: o menino que nasceu de um pêssego (ou não?)" ganhou 1298 views em um dia; os outros ganharam 0
+[aviso] lenda-viva: "Polifemo: o ciclope cegado por "Ninguém"" ganhou 652 views em um dia; os outros ganharam 0
+[analise] living-legend-tales: youtube: mediana 637 views. O que mais funcionou: "The Curupira: why no hunter can find me" (1269 views); "Iara: Brazil's Mermaid Used to Be a Merman" (5 views). | tendência (2026-12-21): Tema: o solstício de inverno (Yule) foi o maior pico de folclore em redes em 2025 (quase 40 mil posts em 21/12, contra 19 mil no Halloween). O pico cai hoje: priorize já uma lenda de inverno. O próxim | tendência (2026-12-21): Personagem e gancho: o Yule Cat, da Islândia, come quem não ganhou roupa nova no Natal, um fato estranho que cabe no 1º segundo em primeira pessoa (ex.: "I eat people who got no new clothes for Christ | tendência (2026-12-21): Formato: o POV de terror regional ("POV: you live in Appalachia, don't look out the window") foi a surpresa do ano no folclore do TikTok. Adapte com um lugar específico e uma regra proibida, dita pela
+[aviso] living-legend-tales: "The Curupira: why no hunter can find me #shorts" ganhou 408 views em um dia; os outros ganharam 3
+[analise] map-twist: evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o Chile está no quadro 0, mas parece uma meia ou perna listrada. A bandeira aparece escurecida (branco virou cinza, estrela cinza) e não há contorno de mapa nem a palavra CHILE presa ao objeto. Quem vê mudo depende só do título.; 0 s (q00): a sobra amarela, que é a prova do gancho, está pequena e em mostarda escuro. A barra da rota tem só as bandeirinhas de Portugal e Rússia, sem os nomes das cidades, e o 'mais comprido' quase não se nota.; 0 s (q00): o texto 'CHILE > LISBON TO MOSCOW' usa um sinal de maior fino que lê como seta ou item de menu. A palavra da surpresa ('longer') não está escrita. | tendência (2026-12-21): Tema em alta: tamanho real dos países. Em setembro de 2026 a Assembleia Geral da ONU aprovou por 164 a 1 uma resolução não vinculante a favor do mapa Equal Earth. Fato pronto: no Mercator a Groenlândi | tendência (2026-12-21): Gancho: mapa com bandeiras e texto grande já no primeiro quadro, pergunta fechada até 0:03 e país revelado só no fim. O vídeo de geografia mais visto no ranking do TikTok de outubro de 2026 (5,9 mi de | tendência (2026-12-21): Formatos no topo desse ranking: escala mundial em que a pessoa procura o próprio país, rota mais rápida resolvida no mapa e fronteiras que sumiram (mapa antigo x atual). Neste último, fique na curiosi
+[analise] mind-bugs: evite o que o juiz apontou nos últimos vídeos: 0 s (q00): o objeto está certo (pote grande e estante de 24) e o título é legível, mas a surpresa do vídeo (50 experimentos, efeito quase zero) não aparece no gancho. 'Choice overload freezes you?' soa como o fato já conhecido, não como mito a derrubar.; 0 a 3,3 s (q00, q01): 'Choice overload freezes you, right?' abre com o termo técnico. Quem não conhece o nome só entende pela estante. O 'right?' é a única pista de que há virada.; 0 s (q00): a legenda 'Choice overload' repete o título e passa por cima do braço e da base do pote. O segundo pote sai cortado na borda esquerda. | tendência (2026-12-21): Tema do momento: ruminar uma mensagem ou um tom de voz. A trend 'Paid Me No Mind' (TikTok, dez/2026) repete a mesma fala mudando a ênfase. Adapte: a mesma frase lida 3 vezes, cada vez pior, e só então | tendência (2026-12-21): Duração: mire 16–30 s, um efeito por vídeo. Foi a faixa com maior mediana de views (36.970) em 16.537 vídeos curtos do YouTube, coletados de set a out/2026. É correlação, sem recorte por nicho; na med | tendência (2026-12-21): Ritmo: entregue o nome do efeito e a virada antes dos 15 s. A Metricool mede cerca de 16 s assistidos por Short em média, 32 s a menos que em 2025.
+[analise] os-sem-manual: sem dados ainda
+[analise] price-time-machine: evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): a fala abre com o rótulo 'Rule of 72:' e o 'your $100 halves' só começa em 1,75 s. O texto da tela já traz o choque, mas a voz do primeiro segundo ainda soa como título de aula.; 0-4,3 s (q00, q01): o gancho não diz por que nem em quanto tempo a nota cai pela metade. 'Your $100 halves' fica vago, e quem vê mudo não entende que é dinheiro parado perdendo valor.; 0 s (q00): o Barão cobre o cifrão da nota de $100. O objeto ainda se reconhece, mas perde força. | tendência (2026-12-21): Tema: comparações 'then vs now' de McDonald's, carrinho de mercado de US$ 50 ou US$ 100 e casa própria aparecem em várias páginas de busca do TikTok, com vídeos de 2026. Escolha um item concreto por v | tendência (2026-12-21): Hábito pequeno que acumula: numa análise de maio/2026 de TikToks de finanças, o desafio de poupança teve o maior alcance entre os posts líderes de cada tipo de gancho (2,0 mi de views). Mostre a soma  | tendência (2026-12-21): Gancho: na mesma análise, a versão sem idade ('5 things I would never do with my money') fez 325,9 mil views, contra 229,7 mil com 'If I were 40' e 60,3 mil com 'If I were 18'. Abra com 'you' e um núm
+[analise] scale-shock: evite o que o juiz apontou nos últimos vídeos: 9b, 0 s (q00): o cubo com gente até a metade está grande e o texto se lê inteiro, mas 'EVERY HUMAN FITS. HALF EMPTY' não diz onde cabem nem o tamanho. Falta '1 km', que é o que cria o choque. Quem vê mudo enxerga uma caixa com 15 bonecos.; 9c, 0 a 3,7 s: a frase do gancho ('Humanity fits inside this kilometer-wide cube.') só fecha aos 3,7 s, acima dos ~2,5 s. A palavra forte, 'kilometer', chega depois de 1,5 s, e o 'half empty' do texto só é falado aos 24,7 s.; 0 s e 24,4 s (q00, q07) contra 13,9 s (q04): a escala visual se contradiz. O cubo de 1 km mostra 15 a 30 pessoas grandes, e o de 100 m mostra 70 pequenas. O maior cubo parece ter menos gente, e no q00 cada cabeça tem quase metade da altura do apresentador, então 1 km parece poucos metros. | tendência (2026-12-21): TEMA: aposte em espaço e ciência. 'Science & space' teve a maior mediana de views por Short entre os nichos medidos (104 mil; amostra pequena e não aleatória de 34 canais, nov/2026). É um retrato do m | tendência (2026-12-21): DURAÇÃO: no Shorts, fique abaixo de 1 min e teste primeiro 10 a 29 s, a faixa que mais vezes passou de 10x a mediana da conta (6,5%). Acima de 1 min, o Short rendeu 0,81x. No TikTok, 1 a 3 min foi lev | tendência (2026-12-21): GANCHO (conselho de guia, sem dados): abra com o número ou a imagem mais absurda, já em escala cotidiana, sem introdução. Modelo: 'A teaspoon weighs 6 billion tons', nunca 'Let me tell you about neutr
+[analise] tiny-big-facts: experimento (Shorts curtos com loop, desde 2026-12-20): 4 Shorts novos, mediana 188 views em ~40 h (47.1x a fase da queda, 0.38x a de antes); parcial (4 de 5): acima da queda. | youtube: mediana 165 views. O que mais funcionou: "Why does Velcro stick without glue?" (577 views, 50% assistido); "How does a cat's tongue clean its fur?" (542 views, 44% assistido); "A fish that spits bugs off leaves from 3 meters away" (446 views, 41% assistido). | youtube: o que menos funcionou: "Why do golf balls have dimples?" (5); "Why can a gecko walk up glass?" (3). | youtube: os mais vistos seguram 42.7% do vídeo; os menos vistos, 39.6%. Gancho e ritmo pesam mais que o tema. | tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona. | evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto é uma asa branca solta, que lembra asa de anjo ou de pomba, e não um beija-flor. Só a palavra escrita diz do que é o vídeo. Teto 6.; 7a, vídeo inteiro (q00 a q11): em nenhum quadro visto aparece um pássaro. O POV é 'você é um beija-flor', mas a tela mostra asa, símbolo ∞, helicóptero, espiral, olho humano e flor.; 9b 0 s (q00): as três camadas não dizem a mesma coisa. O texto dá '80 flaps/second' e a fala diz 'hovering means sprinting'. A surpresa (bater 80 vezes para ficar parado) não está escrita no quadro 0, e o número só é falado depois dos 3 s. | tendência (2026-12-19): Duração: mire em 25–35 s (faixa de muitos Shorts de melhor desempenho; quase metade dos virais fica entre 20–40 s). Corte qualquer segundo morto no final, porque num Short de 30 s cada segundo pesa ce | tendência (2026-12-19): Gancho em 0–3 s: diga o número ou o detalhe mais concreto e surpreendente logo na primeira frase, em 2ª pessoa (ex.: 'Your nose can remember 50,000 smells'). Deixe também uma promessa aberta ('wait un | tendência (2026-12-19): Primeiro quadro: coloque a primeira frase em legenda grande e de alto contraste em até 0,5 s, porque cerca de 40% das primeiras exibições no TikTok rodam sem som. Tenha movimento na animação já no 1º 
+[evolucao] tiny-big-facts: 4 linha(s) nova(s) no brief de dados
+[aviso] tiny-big-facts: "Flamingos are born gray, then they put on makeup" ganhou 85 views em um dia; os outros ganharam 0
+[corte] corte-das-coisas: 15 de 30 Shorts com 40 h, 12 de 30 dias no ar
+[corte] lenda-viva: 4 de 30 Shorts com 40 h, 4 de 30 dias no ar
+[corte] living-legend-tales: 0 de 30 Shorts com 40 h, 0 de 30 dias no ar
+[corte] map-twist: 0 de 30 Shorts com 40 h, 0 de 30 dias no ar
+[corte] mind-bugs: 0 de 30 Shorts com 40 h, 0 de 30 dias no ar
+[corte] os-sem-manual: 0 de 30 Shorts com 40 h, 0 de 30 dias no ar
+[corte] price-time-machine: 0 de 30 Shorts com 40 h, 0 de 30 dias no ar
+[corte] scale-shock: 0 de 30 Shorts com 40 h, 0 de 30 dias no ar
+[corte] tiny-big-facts: 8 de 30 Shorts com 40 h, 11 de 30 dias no ar
+[produzir] tiny-big-facts 2099-01-03: pauta pedida no lote, sem roteiro da central
+[produzir] tiny-big-facts 2099-01-03: pauta = Why do golf balls have dimples?
+[animacao] tiny-big-facts: medindo batida_s (0 + / 1 -, preciso de 3 em cada)
+[animacao] batida_s + = 2.9
+[skills] roteiro: cartoon-3d-short, humanizer, metodo-viral-animado | julgamento: cartoon-3d-short, animation-principles, metodo-viral-animado
+[2.5D] motor do canal ligado: cenários tbf_quarto, tbf_quintal, tbf_cozinha, tbf_bancada, tbf_ceu
+[volta 1/3] roteiro escrito por claude-code
+[volta 1] reprovada: gancho longo demais: 11 palavras de fala; use até 11; final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop
+Versão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):
+Título: A smooth golf ball would only fly half as far
+1. [gancho] (11 palavras) fala: If your golf ball were smooth, it'd fly half as far. | tela: Smooth golf ball: half range
+2. [comparacao] (8 palavras) fala: A 300-yard drive would drop out around 150. | tela: Same swing, no dimples
+3. [revelacao] (6 palavras) fala: Weird, right? Smooth should be faster. | tela: Smooth = slower?!
+4. [passos] (15 palavras) fala: But air lets go of a smooth ball early, leaving a wide, swirling pocket behind. | tela: What air does to it
+5. [revelacao] (10 palavras) fala: That pocket drags your ball back like a tiny parachute. | tela: An invisible parachute
+6. [numero] (10 palavras) fala: Now add dimples, about a hundredth of an inch deep. | tela: Depth of one dimple
+7. [lista] (14 palavras) fala: They stir the air, so it hugs the ball longer and the pocket shrinks. | tela: Dimples make air cling
+8. [comparacao] (5 palavras) fala: Drag drops by about half. | tela: Air drag, smooth vs dimpled
+9. [revelacao] (17 palavras) fala: And golfers found this by accident. In the 1800s, their scratched-up old balls outflew the new ones. | tela: Old scratched balls beat new
+10. [mascote] (5 palavras) fala: Wait, the ugly ball won? | tela: Ugly ball: 1, shiny ball: 0
+11. [final] (8 palavras) fala: So makers dent new balls on purpose, because... | tela: Dented on purpose
+[volta 2/3] roteiro escrito por claude-code
+[volta 2] reprovada: gancho longo demais: 9 palavras de fala; use até 11
+Versão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):
+Título: A smooth golf ball would only fly half as far
+1. [gancho] (9 palavras) fala: If golf balls were smooth, shots would die halfway. | tela: Smooth golf ball: half range
+2. [comparacao] (8 palavras) fala: Your 300-yard drive would drop out around 150. | tela: Same swing, no dimples
+3. [revelacao] (6 palavras) fala: Weird, right? Smooth should be faster. | tela: Smooth = slower?!
+4. [passos] (15 palavras) fala: But air lets go of a smooth ball early, leaving a wide, swirling pocket behind. | tela: What air does to it
+5. [revelacao] (10 palavras) fala: That pocket drags your ball back like a tiny parachute. | tela: An invisible parachute
+6. [numero] (10 palavras) fala: Now add dimples, about a hundredth of an inch deep. | tela: Depth of one dimple
+7. [lista] (14 palavras) fala: They stir the air, so it hugs the ball longer and the pocket shrinks. | tela: Dimples make air cling
+8. [comparacao] (5 palavras) fala: Drag drops by about half. | tela: Air drag, smooth vs dimpled
+9. [revelacao] (16 palavras) fala: Golfers found this by accident. In the 1800s, their scratched old balls outflew the new ones. | tela: Old scratched balls beat new
+10. [mascote] (5 palavras) fala: Wait, the ugly ball won? | tela: Ugly ball: 1, shiny ball: 0
+11. [final] (10 palavras) fala: So today your golf balls come pre-dented, not smooth, because... | tela: Golf balls: dented on purpose
+[volta 3/3] roteiro escrito por claude-code
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 87.3 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+[volta 3] retenção (código) 8.5/10 (gancho sem número, pergunta ou contradição)
+[prancheta 2.5D 1] reprovada: plano 10: 'esteira_larga' fica na frente do apresentador e cobre o rosto ou o corpo; afaste em x (dupla em 320 e 770), ponha mais longe (prof) ou 'atras'; plano 13: 'bola_golfe' fica parado no ar; ponha na mão (mao_dir), no chão (prof), grande no centro (tam 2.2+) ou em movimento; plano 17: 'esteira_larga' fica parado no ar; ponha na mão (mao_dir), no chão (prof), grande no centro (tam 2.2+) ou em movimento; plano 25: 'coroa' fica parado no ar; ponha na mão (mao_dir), no chão (prof), grande no centro (tam 2.2+) ou em movimento
+[2.5D] prancheta: 28 planos, mediana 1.47 s, maior 3.10 s
+[volta 3] juiz 7.0/10 (9g, vídeo inteiro: a soma das cenas dá 43,35 s e o alvo é de 30 a 42 s. O canal já perde gente em vídeo longo. Teto 7.; Tema, 0 s: 'Why do golf balls have dimples?' é um dos piores do canal (5 views). O gancho por contradição é melhor que aquela pergunta, mas a explicação de 12 a 31 s (esteira de ar, furinhos, arrasto) é a mesma resposta conhecida. O detalhe menos contado, a bola velha e riscada que voava mais, só aparece aos 31 s.; 0 s (q00): o texto 'SMOOTH GOLF BALL: HALF RANGE' é seco e técnico. 'Half range' não é como se fala, e a fala diz 'fly half as far'. O sentido é o mesmo, mas quem vê mudo demora mais para entender.; 7c, 0 a 3 s: a primeira frase não fala com o espectador. O 'your' só chega aos 4,8 s ('your 300-yard drive').; 0 a 9 s: a mesma informação é dita duas vezes. 'Half as far' (1,3 s) e '300-yard drive would drop out around 150' (4,8 a 9 s) são o mesmo fato, e o segundo ocupa mais de 4 s sem surpresa nova.; 12 a 21 s (q04, q05): trecho mais lento, com 9 s de mecanismo abstrato. O plano de 'leaving a wide, swirling pocket behind' dura 3,1 s, acima do máximo de 2 s por plano. Em q04 a bola e o rastro ficam cortados no canto superior direito, e o rastro parece uma bandeira azul com luas cinza, não ar girando.; 7,9 s (q02): '150' aparece duas vezes, no número gigante e na legenda. A bola está parada, encostada na bandeira, e o plano não mostra que ela caiu na metade do caminho.; 23,6 s (q06): a régua está atrás da bola, e nenhum furinho é medido. O plano não mostra o 'quase nada fundo' que a fala diz. 'inch deep' também aparece duas vezes.; 31,5 s (q08): a fala é 'Golfers found this by accident', mas não há bola visível no quadro. O taco está pequeno, colado ao peito do golfista, e a descoberta não se lê.; 35,5 s (q09): a legenda já diz 'balls outflew' com Bit triste ao lado da bola velha parada. A imagem contradiz a fala nesse instante, porque o voo só entra no plano seguinte.; Método viral, regra 2: o meio não tem escada nem contador. São explicações em sequência, sem o espectador saber em que degrau está.)
+[volta 3] reprovada: nota do juiz 7.0/10. Problemas: 9g, vídeo inteiro: a soma das cenas dá 43,35 s e o alvo é de 30 a 42 s. O canal já perde gente em vídeo longo. Teto 7.; Tema, 0 s: 'Why do golf balls have dimples?' é um dos piores do canal (5 views). O gancho por contradição é melhor que aquela pergunta, mas a explicação de 12 a 31 s (esteira de ar, furinhos, arrasto) é a mesma resposta conhecida. O detalhe menos contado, a bola velha e riscada que voava mais, só aparece aos 31 s.; 0 s (q00): o texto 'SMOOTH GOLF BALL: HALF RANGE' é seco e técnico. 'Half range' não é como se fala, e a fala diz 'fly half as far'. O sentido é o mesmo, mas quem vê mudo demora mais para entender.; 7c, 0 a 3 s: a primeira frase não fala com o espectador. O 'your' só chega aos 4,8 s ('your 300-yard drive').; 0 a 9 s: a mesma informação é dita duas vezes. 'Half as far' (1,3 s) e '300-yard drive would drop out around 150' (4,8 a 9 s) são o mesmo fato, e o segundo ocupa mais de 4 s sem surpresa nova.; 12 a 21 s (q04, q05): trecho mais lento, com 9 s de mecanismo abstrato. O plano de 'leaving a wide, swirling pocket behind' dura 3,1 s, acima do máximo de 2 s por plano. Em q04 a bola e o rastro ficam cortados no canto superior direito, e o rastro parece uma bandeira azul com luas cinza, não ar girando.; 7,9 s (q02): '150' aparece duas vezes, no número gigante e na legenda. A bola está parada, encostada na bandeira, e o plano não mostra que ela caiu na metade do caminho.; 23,6 s (q06): a régua está atrás da bola, e nenhum furinho é medido. O plano não mostra o 'quase nada fundo' que a fala diz. 'inch deep' também aparece duas vezes.; 31,5 s (q08): a fala é 'Golfers found this by accident', mas não há bola visível no quadro. O taco está pequeno, colado ao peito do golfista, e a descoberta não se lê.; 35,5 s (q09): a legenda já diz 'balls outflew' com Bit triste ao lado da bola velha parada. A imagem contradiz a fala nesse instante, porque o voo só entra no plano seguinte.; Método viral, regra 2: o meio não tem escada nem contador. São explicações em sequência, sem o espectador saber em que degrau está.. Corrija: 1) Corte para 34 a 38 s. Tire 'Weird, right?' e junte o trecho do ar em uma frase curta: 'Air lets go of a smooth ball early, and the empty pocket behind drags it back like a parachute.'
+2) Gancho: passe para a segunda pessoa e use as mesmas palavras no texto e na fala. Fala: 'Smooth golf balls fly half as far as yours.' Texto do topo: 'SMOOTH BALL = HALF AS FAR'. Mantenha a bola lisa gigante no tee e a de furinhos na mão.
+3) Não repita o fato entre 3 e 9 s. Diga o número em uma frase só: 'Lose the dimples tonight and your 300-yard drive dies at 150.' Mostre as duas bolas no mesmo campo, a lisa caída na metade e a de furinhos perto da bandeira.
+4) Antecipe a história. Por volta de 8 a 10 s, plante a bola velha: 'Golfers in the 1800s noticed something weird: their scratched old balls outflew new ones.' Depois explique o porquê e volte à bola feia no fim ('the ugly ball won'). Isso abre uma pergunta e põe o ângulo menos batido antes da física.
+5) Plano do rastro: divida em dois de até 1,5 s. Mostre a bola inteira e centralizada, com redemoinhos girando atrás dela, sem forma de bandeira.
+6) Plano de 0.01 inch: close em um único furinho, com a régua encostada nele ou uma comparação concreta, como a espessura de umas três folhas de papel.
+7) 'Golfers found this by accident': mostre o golfista batendo na bola riscada e a bola saindo, com ela visível no quadro. Em 'outflew new ones', o voo da bola velha tem que entrar junto com a palavra 'outflew'.
+8) Mantenha o final 'So today your golf balls come dented on purpose, because...', que emenda bem no quadro 0. Se mudar a primeira frase, confira se ela ainda completa o 'because...'.
+Versão julgada (edite esta e continue dentro do orçamento de palavras):
+Título: A smooth golf ball would only fly half as far
+1. [gancho] (7 palavras) fala: Smooth golf balls fly half as far. | tela: Smooth golf ball: half range
+2. [comparacao] (12 palavras) fala: If dimples vanished tonight, your 300-yard drive would drop out around 150. | tela: Same swing, no dimples
+3. [revelacao] (6 palavras) fala: Weird, right? Smooth should be faster. | tela: Smooth = slower?!
+4. [passos] (15 palavras) fala: But air lets go of a smooth ball early, leaving a wide, swirling pocket behind. | tela: What air does to it
+5. [revelacao] (10 palavras) fala: That pocket drags your ball back like a tiny parachute. | tela: An invisible parachute
+6. [numero] (10 palavras) fala: Dimples are only about a hundredth of an inch deep. | tela: Depth of one dimple
+7. [lista] (14 palavras) fala: They stir the air, so it hugs the ball longer and the pocket shrinks. | tela: Dimples make air cling
+8. [comparacao] (5 palavras) fala: Drag drops by about half. | tela: Air drag, smooth vs dimpled
+9. [revelacao] (15 palavras) fala: Golfers found this by accident. In the 1800s, their scratched old balls outflew new ones. | tela: Old scratched balls beat new
+10. [mascote] (5 palavras) fala: Wait, the ugly ball won? | tela: Ugly ball: 1, shiny ball: 0
+11. [final] (10 palavras) fala: So today your golf balls come dented on purpose, because... | tela: Golf balls: pre-dented for you
+[aviso] tiny-big-facts 2099-01-03: nenhuma volta chegou à nota 8.5; segue o melhor vídeo (juiz 7.0)
+[produzir] tiny-big-facts 2099-01-03 curta: pronto, 43.4 s, retenção 8.5, juiz 7.0, título "A smooth golf ball would only fly half as far"
+[produzir] corte-das-coisas 2099-01-03: pauta pedida no lote, sem roteiro da central
+[produzir] corte-das-coisas 2099-01-03: pauta = Como a garrafa térmica mantém o café quente por horas?
+[animacao] corte-das-coisas: medindo batida_s (0 + / 1 -, preciso de 3 em cada)
+[animacao] batida_s + = 2.4
+[skills] roteiro: cartoon-3d-short, humanizer, metodo-viral-animado | julgamento: cartoon-3d-short, animation-principles, metodo-viral-animado
+[2.5D] motor do canal ligado: cenários cdc_oficina, cdc_cozinha, cdc_banheiro, cdc_fabrica, cdc_rua
+[volta 1/3] roteiro escrito por claude-code
+[volta 1] reprovada: gancho longo demais: 11 palavras de fala; use até 13
+Versão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):
+Título: Toque a garrafa térmica: o calor foge pela tampa
+1. [gancho] (11 palavras) fala: Encosta na sua garrafa térmica com café: lado frio, tampa morna. | tela: Garrafa térmica, lado frio
+2. [passos] (14 palavras) fala: Testa em casa, com ela bem fechada. O calor do café tem três fugas. | tela: Faça o teste da mão
+3. [numero] (16 palavras) fala: A primeira é atravessar a parede. Só que são duas, com quase nenhum ar entre elas. | tela: Fuga 1: a parede é dupla
+4. [revelacao] (13 palavras) fala: A segunda é pegar carona no ar. Cadê o ar? Tiraram na fábrica. | tela: Fuga 2: sem ar, sem carona
+5. [lista] (13 palavras) fala: A terceira é sair como luz invisível. Aí um espelho devolve o calor. | tela: Fuga 3: o espelho barra
+6. [comparacao] (13 palavras) fala: Num teste, água a 99 graus ainda estava a 57 doze horas depois. | tela: 12 horas na garrafa (°C)
+7. [passos] (15 palavras) fala: E a ideia nem era café: em 1892, James Dewar queria guardar gás líquido gelado. | tela: Ela nasceu para o gelado
+8. [revelacao] (13 palavras) fala: E a tampa morna? Ali não tem vácuo. O calor foge por ela. | tela: A fuga é pela tampa
+9. [final] (16 palavras) fala: Se o lado esquentar também, o vácuo já era. Quer saber se a sua ainda presta? | tela: Lado quente = vácuo perdido
+[volta 2/3] roteiro escrito por claude-code
+[volta 2] reprovada: gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena
+Versão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):
+Título: Garrafa térmica com café pelando fica fria por fora
+1. [gancho] (8 palavras) fala: Pega na garrafa térmica: café pelando, lado frio. | tela: Café pelando, garrafa fria
+2. [passos] (13 palavras) fala: Agora sobe até a tampa: morna. O calor do café tem três saídas. | tela: Faça o teste da mão
+3. [numero] (13 palavras) fala: Primeira: atravessar a parede. Só que são duas, quase sem ar no meio. | tela: Saída 1: a parede é dupla
+4. [revelacao] (12 palavras) fala: Segunda: pegar carona no ar. Que ar? Tiraram quase todo na fábrica. | tela: Saída 2: sem ar, sem carona
+5. [lista] (11 palavras) fala: Terceira: sair como luz invisível. Aí um espelho devolve o calor. | tela: Saída 3: o espelho barra
+6. [comparacao] (16 palavras) fala: Num teste, a água entrou a quase 89 graus. Doze horas depois, ainda passava de 69. | tela: 12 horas na garrafa (°C)
+7. [passos] (15 palavras) fala: E ela nasceu para o frio: em 1892, James Dewar queria guardar gás líquido gelado. | tela: Ela nasceu para o gelado
+8. [revelacao] (17 palavras) fala: E a tampa morna? Opa, ali não tem vácuo. A maior parte do calor foge por cima. | tela: A fuga é pela tampa
+9. [final] (17 palavras) fala: Se o meio esquentar, o vácuo já era. Quer testar a garrafa? Enche, espera cinco minutos e... | tela: Meio quente = vácuo perdido
+[volta 3/3] roteiro escrito por claude-code
+[volta 3] reprovada: gancho longo demais: 12 palavras de fala; use até 13; final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop
+Versão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):
+Título: Garrafa térmica com café pelando fica fria por fora
+1. [gancho] (12 palavras) fala: Você pega na garrafa térmica cheia de café pelando: por fora, fria. | tela: Café pelando, garrafa fria
+2. [passos] (11 palavras) fala: Agora sobe a mão até a tampa: ali costuma ficar morno. | tela: Faça o teste da mão
+3. [numero] (14 palavras) fala: O calor tem três saídas. A primeira é a parede, só que são duas. | tela: Saída 1: a parede é dupla
+4. [revelacao] (14 palavras) fala: A segunda é o ar entre elas. Que ar? A fábrica tirou quase todo. | tela: Saída 2: vácuo no meio
+5. [lista] (13 palavras) fala: A terceira é luz invisível. A parede espelhada manda boa parte de volta. | tela: Saída 3: o espelho barra
+6. [comparacao] (15 palavras) fala: Num teste, a água entrou a 66 graus. Doze horas depois, ainda estava a 51. | tela: 12 horas na garrafa (°C)
+7. [passos] (13 palavras) fala: Ela nasceu pro frio: em 1892, James Dewar queria guardar gás líquido gelado. | tela: Inventada para guardar gelado
+8. [revelacao] (17 palavras) fala: E a tampa morna? Opa, ali não tem vácuo. A maior parte do calor foge por cima. | tela: A fuga é pela tampa
+9. [final] (18 palavras) fala: Se o meio esquentar, o vácuo já era. Quer saber da sua? Enche, espera cinco minutos e testa: | tela: Meio quente = garrafa sem vácuo
+[erro] corte-das-coisas 2099-01-03: nenhuma das 3 voltas passou nas regras: gancho longo demais: 12 palavras de fala; use até 13; final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop
+Versão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):
+Título: Garrafa térmica com café pelando fica fria por fora
+1. [gancho] (12 palavras) fala: Você pega na garrafa térmica cheia de café pelando: por fora, fria. | tela: Café pelando, garrafa fria
+2. [passos] (11 palavras) fala: Agora sobe a mão até a tampa: ali costuma ficar morno. | tela: Faça o teste da mão
+3. [numero] (14 palavras) fala: O calor tem três saídas. A primeira é a parede, só que são duas. | tela: Saída 1: a parede é dupla
+4. [revelacao] (14 palavras) fala: A segunda é o ar entre elas. Que ar? A fábrica tirou quase todo. | tela: Saída 2: vácuo no meio
+5. [lista] (13 palavras) fala: A terceira é luz invisível. A parede espelhada manda boa parte de volta. | tela: Saída 3: o espelho barra
+6. [comparacao] (15 palavras) fala: Num teste, a água entrou a 66 graus. Doze horas depois, ainda estava a 51. | tela: 12 horas na garrafa (°C)
+7. [passos] (13 palavras) fala: Ela nasceu pro frio: em 1892, James Dewar queria guardar gás líquido gelado. | tela: Inventada para guardar gelado
+8. [revelacao] (17 palavras) fala: E a tampa morna? Opa, ali não tem vácuo. A maior parte do calor foge por cima. | tela: A fuga é pela tampa
+9. [final] (18 palavras) fala: Se o meio esquentar, o vácuo já era. Quer saber da sua? Enche, espera cinco minutos e testa: | tela: Meio quente = garrafa sem vácuo
+[produzir] map-twist 2099-01-03: pauta pedida no lote, sem roteiro da central
+[produzir] map-twist 2099-01-03: pauta = Why does Russia have 11 time zones but China only one?
+[animacao] map-twist: medindo batida_s (0 + / 0 -, preciso de 3 em cada)
+[animacao] batida_s + = 3.2
+[skills] roteiro: cartoon-3d-short, humanizer, metodo-viral-animado | julgamento: cartoon-3d-short, animation-principles, metodo-viral-animado
+[2.5D] motor do canal ligado: cenários mt_sala_mapas, mt_fronteira, mt_vila, mt_ilha, mt_montanha
+[volta 1/3] roteiro escrito por claude-code
+[volta 1] reprovada: gancho longo demais: 10 palavras de fala; use até 9; texto do gancho precisa ter 1 a 5 palavras e até 28 letras (ler mudo no 1º segundo, sem cobrir a legenda)
+Versão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):
+Título: The China Border Where You Lose 3.5 Hours
+1. [gancho] (10 palavras) fala: Cross this China border and you lose 3.5 hours. | tela: China border: lose 3.5 hours
+2. [mapa] (12 palavras) fala: Noon in Afghanistan is half past three in China. Same mountain pass. | tela: 🇦🇫 12:00 | 🇨🇳 15:30
+3. [mapa] (12 palavras) fala: In 1895, this Afghan strip kept the Russian and British empires apart. | tela: A buffer between two empires
+4. [numero] (12 palavras) fala: Russia's 11 time zones roughly follow the sun across 9,000 kilometres. | tela: Russia follows the sun
+5. [comparacao] (11 palavras) fala: China is wide enough for five, and had five until 1949. | tela: China's time zones
+6. [revelacao] (10 palavras) fala: The new government wanted one nation on one clock: Beijing's. | tela: One nation, one clock
+7. [personagem] (13 palavras) fala: So in western China, winter sunrise can be 10 a.m. Lovely lie-in. | tela: 10 a.m. and still dark?
+8. [revelacao] (7 palavras) fala: The catch? There's no official crossing here. | tela: No official crossing
+9. [final] (13 palavras) fala: The biggest clock jump on any land border, just waiting for you to... | tela: Biggest clock jump on land
+[volta 2/3] roteiro escrito por claude-code
+[volta 2] reprovada: gancho longo demais: 9 palavras de fala; use até 9
+Versão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):
+Título: The China Border Where You Lose 3.5 Hours
+1. [gancho] (9 palavras) fala: Cross this China border, you lose 3.5 hours. | tela: China border: 3.5h gone
+2. [mapa] (12 palavras) fala: Noon in Afghanistan is half past three in China. Same mountain pass. | tela: 🇦🇫 12:00 | 🇨🇳 15:30
+3. [mapa] (13 palavras) fala: In 1895, Britain and Russia drew this strip to keep their empires apart. | tela: 1895: a buffer between empires
+4. [numero] (9 palavras) fala: Modern Russia spreads its day across 11 time zones. | tela: Russia's clocks today
+5. [comparacao] (11 palavras) fala: China is wide enough for five, and had five until 1949. | tela: China's time zones
+6. [revelacao] (9 palavras) fala: Then Mao put everyone on Beijing time, for unity. | tela: One nation, one clock
+7. [personagem] (15 palavras) fala: So in China's far west, January sunrise can be after 10 a.m. Lovely lie-in. | tela: 10 a.m. and still dark?
+8. [revelacao] (9 palavras) fala: There's a road now, but still no official crossing. | tela: No official crossing
+9. [final] (13 palavras) fala: It's the biggest clock jump on any land border, and you can't officially... | tela: Biggest clock jump on land
+[volta 3/3] roteiro escrito por claude-code
+[volta 3] reprovada: gancho longo demais: 8 palavras de fala; use até 9; gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena
+Versão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):
+Título: The China Border Where You Lose 3.5 Hours
+1. [gancho] (8 palavras) fala: Cross this China border, lose 3.5 hours. | tela: China border: 3.5h gone
+2. [mapa] (12 palavras) fala: Noon in Afghanistan is half past three in China. Same mountain pass. | tela: 🇦🇫 12:00 | 🇨🇳 15:30
+3. [mapa] (13 palavras) fala: In 1895, Britain and Russia drew this strip to keep their empires apart. | tela: 1895: a buffer between empires
+4. [numero] (9 palavras) fala: Today, Russia spreads its day across 11 time zones. | tela: Russia's clocks today
+5. [comparacao] (11 palavras) fala: China is wide enough for five, and had five until 1949. | tela: China's time zones
+6. [revelacao] (9 palavras) fala: Then Mao put everyone on Beijing time, for unity. | tela: One nation, one clock
+7. [personagem] (14 palavras) fala: So in China's far west, January sunrise comes after 10 a.m. Lovely lie-in. | tela: 10 a.m. and still dark?
+8. [revelacao] (9 palavras) fala: There's a road now, but still no official crossing. | tela: New road, closed border
+9. [final] (12 palavras) fala: So the biggest clock jump on any land border happens when you... | tela: Biggest clock jump on land
+[erro] map-twist 2099-01-03: nenhuma das 3 voltas passou nas regras: gancho longo demais: 8 palavras de fala; use até 9; gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena
+Versão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):
+Título: The China Border Where You Lose 3.5 Hours
+1. [gancho] (8 palavras) fala: Cross this China border, lose 3.5 hours. | tela: China border: 3.5h gone
+2. [mapa] (12 palavras) fala: Noon in Afghanistan is half past three in China. Same mountain pass. | tela: 🇦🇫 12:00 | 🇨🇳 15:30
+3. [mapa] (13 palavras) fala: In 1895, Britain and Russia drew this strip to keep their empires apart. | tela: 1895: a buffer between empires
+4. [numero] (9 palavras) fala: Today, Russia spreads its day across 11 time zones. | tela: Russia's clocks today
+5. [comparacao] (11 palavras) fala: China is wide enough for five, and had five until 1949. | tela: China's time zones
+6. [revelacao] (9 palavras) fala: Then Mao put everyone on Beijing time, for unity. | tela: One nation, one clock
+7. [personagem] (14 palavras) fala: So in China's far west, January sunrise comes after 10 a.m. Lovely lie-in. | tela: 10 a.m. and still dark?
+8. [revelacao] (9 palavras) fala: There's a road now, but still no official crossing. | tela: New road, closed border
+9. [final] (12 palavras) fala: So the biggest clock jump on any land border happens when you... | tela: Biggest clock jump on land
