@@ -3,30 +3,30 @@
   "tem_dados": false,
   "plataformas": {},
   "fabrica": {
-    "feitos": 10,
+    "feitos": 11,
     "problemas_recentes": [
-      "9b 0 s (q00): o texto 'YOU CAN OUTWALK LIGHT' é forte e legível, mas a imagem é só a Terra sobre um anel vazio. Nada mostra alguém andando nem a luz, então quem vê mudo não liga a imagem à frase.",
-      "9e 2,9 s (q01): a fala diz 'shrink your Earth to a one-inch marble', mas a Terra aparece maior que no quadro 0 e sem nada que dê escala de bolinha. O único cartão visível diz 'Real: 7,900 miles', o oposto do encolhimento. A premissa do vídeo não é vista.",
-      "2,9 s (q01): metade de baixo quase vazia, com um só cartão, o título e a legenda.",
       "7e 0 s (q00): o gancho 'SUNLIGHT IS 8 MINUTES OLD' é o fato mais repetido do nicho. O detalhe novo (Sol a 1 polegada do nariz, estrela a mais de 4 milhas) só aparece aos 20 s.",
-      "9a 0 s (q00): o Sol é o objeto certo, mas aparece pequeno (cerca de 1/4 da largura) e com metade em sombra marrom. O roteiro pede 'Sol enorme', e no q11 ele tem o dobro do tamanho. O primeiro quadro é mais fraco que o último."
+      "9a 0 s (q00): o Sol é o objeto certo, mas aparece pequeno (cerca de 1/4 da largura) e com metade em sombra marrom. O roteiro pede 'Sol enorme', e no q11 ele tem o dobro do tamanho. O primeiro quadro é mais fraco que o último.",
+      "9b 0-2,6 s: o texto do topo diz '8 minutes old', mas a fala só diz 'it's old'. O número falado chega em 3,3-4,6 s, então a surpresa da fala fica vaga para quem ouve.",
+      "9c, 0 a 3,1 s: a frase do gancho ('If you picture car-sized whale hearts, stop.') só fecha aos 3,1 s, acima dos ~2,5 s. Ela manda parar, mas não diz o que é verdade. O choque (400 contra 1.800 libras) só começa a chegar aos 4,5 s.",
+      "9b, 0 s (q00): objeto certo e texto legível ('CAR-SIZED WHALE HEART? NOPE'), mas não há carro na imagem para comparar. Quem vê mudo enxerga um homem ao lado de um coração que bate no peito dele, sem a disputa coração contra carro que o título promete. O carro só entra na fala aos 6 s."
     ]
   },
   "tendencias": [
-    "TEMA: aposte em espaço e ciência. 'Science & space' teve a maior mediana de views por Short entre os nichos medidos (104 mil; amostra pequena e não aleatória de 34 canais, nov/2026). É um retrato do m",
-    "DURAÇÃO: no Shorts, fique abaixo de 1 min e teste primeiro 10 a 29 s, a faixa que mais vezes passou de 10x a mediana da conta (6,5%). Acima de 1 min, o Short rendeu 0,81x. No TikTok, 1 a 3 min foi lev",
-    "GANCHO (conselho de guia, sem dados): abra com o número ou a imagem mais absurda, já em escala cotidiana, sem introdução. Modelo: 'A teaspoon weighs 6 billion tons', nunca 'Let me tell you about neutr",
-    "RITMO (conselho de guia, sem amostra informada): entregue o gancho nos primeiros 2 s e uma informação nova a cada 3 a 5 s, ou seja, um 'wait, what?' por cena curta.",
-    "FORMATO: teste uma descida ou zoom contínuo com marcos conhecidos empilhados. A comparação de profundidade do oceano (Torre Eiffel, Burj Khalifa, Everest submerso) voltou a virar notícia em jan/2025. "
+    "Tema (formato já provado, não alta medida agora): descida única pela profundidade do oceano, trocando de referência conhecida a cada parada (Eiffel, Burj Khalifa) e fechando com o Everest submerso com",
+    "Gancho: mostre a comparação mais absurda já no primeiro quadro, sem introdução. O vidIQ pede tema, pergunta ou visual claros nos primeiros 1 a 3 s; a OpusClip diz que 50 a 60% das saídas ocorrem nos 3",
+    "Duração: as fontes divergem. OpusClip sugere 35 a 45 s para educativo com recompensa clara; numa pesquisa da Adobe, 46% dos criadores preferem menos de 30 s. Use a menor duração que entregue a ideia e",
+    "Ritmo: mude o visual a cada 2 a 4 s, use legenda grande palavra a palavra e faça a última cena voltar à primeira para puxar replay (recomendações da OpusClip, que vende ferramenta de edição). Replay s",
+    "Espaço: um guia de 2026 recomenda converter tamanhos cósmicos em objetos do dia a dia, mas refaça a conta. O exemplo dele (Sol = bola de basquete, Terra = grão de pimenta) exagera a Terra: pelo nosso "
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): o texto 'YOU CAN OUTWALK LIGHT' é forte e legível, mas a imagem é só a Terra sobre um anel vazio. Nada mostra alguém andando nem a luz, então quem vê mudo não liga a imagem à frase.; 9e 2,9 s (q01): a fala diz 'shrink your Earth to a one-inch marble', mas a Terra aparece maior que no quadro 0 e sem nada que dê escala de bolinha. O único cartão visível diz 'Real: 7,900 miles', o oposto do encolhimento. A premissa do vídeo não é vista.; 2,9 s (q01): metade de baixo quase vazia, com um só cartão, o título e a legenda.",
-    "tendência (2026-12-21): TEMA: aposte em espaço e ciência. 'Science & space' teve a maior mediana de views por Short entre os nichos medidos (104 mil; amostra pequena e não aleatória de 34 canais, nov/2026). É um retrato do m",
-    "tendência (2026-12-21): DURAÇÃO: no Shorts, fique abaixo de 1 min e teste primeiro 10 a 29 s, a faixa que mais vezes passou de 10x a mediana da conta (6,5%). Acima de 1 min, o Short rendeu 0,81x. No TikTok, 1 a 3 min foi lev",
-    "tendência (2026-12-21): GANCHO (conselho de guia, sem dados): abra com o número ou a imagem mais absurda, já em escala cotidiana, sem introdução. Modelo: 'A teaspoon weighs 6 billion tons', nunca 'Let me tell you about neutr"
+    "evite o que o juiz apontou nos últimos vídeos: 7e 0 s (q00): o gancho 'SUNLIGHT IS 8 MINUTES OLD' é o fato mais repetido do nicho. O detalhe novo (Sol a 1 polegada do nariz, estrela a mais de 4 milhas) só aparece aos 20 s.; 9a 0 s (q00): o Sol é o objeto certo, mas aparece pequeno (cerca de 1/4 da largura) e com metade em sombra marrom. O roteiro pede 'Sol enorme', e no q11 ele tem o dobro do tamanho. O primeiro quadro é mais fraco que o último.; 9b 0-2,6 s: o texto do topo diz '8 minutes old', mas a fala só diz 'it's old'. O número falado chega em 3,3-4,6 s, então a surpresa da fala fica vaga para quem ouve.",
+    "tendência (2026-12-29): Tema (formato já provado, não alta medida agora): descida única pela profundidade do oceano, trocando de referência conhecida a cada parada (Eiffel, Burj Khalifa) e fechando com o Everest submerso com",
+    "tendência (2026-12-29): Gancho: mostre a comparação mais absurda já no primeiro quadro, sem introdução. O vidIQ pede tema, pergunta ou visual claros nos primeiros 1 a 3 s; a OpusClip diz que 50 a 60% das saídas ocorrem nos 3",
+    "tendência (2026-12-29): Duração: as fontes divergem. OpusClip sugere 35 a 45 s para educativo com recompensa clara; numa pesquisa da Adobe, 46% dos criadores preferem menos de 30 s. Use a menor duração que entregue a ideia e"
   ],
   "avisos": [],
-  "em": 1798503235,
-  "data": "2026-12-28"
+  "em": 1798519078,
+  "data": "2026-12-29"
 }

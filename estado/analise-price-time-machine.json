@@ -3,30 +3,30 @@
   "tem_dados": false,
   "plataformas": {},
   "fabrica": {
-    "feitos": 10,
+    "feitos": 11,
     "problemas_recentes": [
-      "9a 0 s (q00): o objeto é um copo azul vazio com canudo, que parece água. O assunto é Coca (garrafa em 1950, lata hoje) e uma nota de 1 dólar. Mudo, só o texto conta que é Coca. O copo errado volta em q01, q02, q05, q06 e q11.",
-      "9b 0 s (q00): o texto '1950: $1 = 20 COKES' é legível e bate com a fala, mas mostra só metade da surpresa. O contraste '1 can now', que está no título, não aparece no quadro 0 e só é dito perto dos 7 s.",
-      "9d 18,6 s (q05): tela praticamente vazia na troca para a cena do 7,5¢, só fundo e um copo minúsculo, sem texto nem legenda.",
       "9c 0-3,1 s: a fala do gancho, 'If you skip coffee, two million?', é telegráfica. Falta o verbo que liga as partes, e quem só ouve não entende se você ganha, economiza ou perde os dois milhões. O '$5' só está no texto e no copo, não na fala. O resultado termina depois dos 2,5 s.",
-      "0 s (q00): o copo de $5 e o texto 'YOUR $5 COFFEE = $2M?' funcionam no mudo, mas o chute não se lê. A perna está escondida atrás do copo, e o Barão parece só estar de pé, de boca aberta. O '$5' do copo está em cinza meio sombreado, mais fraco que o título."
+      "0 s (q00): o copo de $5 e o texto 'YOUR $5 COFFEE = $2M?' funcionam no mudo, mas o chute não se lê. A perna está escondida atrás do copo, e o Barão parece só estar de pé, de boca aberta. O '$5' do copo está em cinza meio sombreado, mais fraco que o título.",
+      "9e 10,5 s (q03): a voz diz 'saved about' e a tela mostra '$39,700', um total errado no meio da contagem. O roteiro prometia o valor já pronto. Quem pausa ou vê mudo lê um número que não é o da fala ($55,000).",
+      "9c 0-2,7 s (q00): a fala do gancho é 'If you pay minimums, wait.' O 'wait' é ambíguo (parece 'espere aí') e não traz o resultado. A voz só diz '19 years' entre 5,2 e 7,7 s, tarde demais para o gancho.",
+      "9b 0 s (q00): o texto 'MINIMUM PAYMENT: 19 YEARS' está legível e tem o choque, mas a fala do primeiro segundo não diz a mesma coisa. Também falta o $5,000: quem vê mudo não sabe 19 anos de quê."
     ]
   },
   "tendencias": [
-    "Tema: comparações 'then vs now' de McDonald's, carrinho de mercado de US$ 50 ou US$ 100 e casa própria aparecem em várias páginas de busca do TikTok, com vídeos de 2026. Escolha um item concreto por v",
-    "Hábito pequeno que acumula: numa análise de maio/2026 de TikToks de finanças, o desafio de poupança teve o maior alcance entre os posts líderes de cada tipo de gancho (2,0 mi de views). Mostre a soma ",
-    "Gancho: na mesma análise, a versão sem idade ('5 things I would never do with my money') fez 325,9 mil views, contra 229,7 mil com 'If I were 40' e 60,3 mil com 'If I were 18'. Abra com 'you' e um núm",
-    "Duração: mire 25 a 35 s, faixa onde se concentram muitos Shorts de melhor desempenho; lição com conta pode ir a 35-45 s se a recompensa for clara. Corte o final que sobra: num caso relatado, tirar 1 s",
-    "Ritmo: ponha o preço antigo e o atual na tela nos primeiros 3 s, de modo que se entenda sem som, com legenda fixa e mudança visual a cada 2-4 s. (Os números de corte e legenda vêm de blog de fornecedo"
+    "Tema: a mesma quantia em duas épocas. 'US$ 50 ou US$ 100 de mercado, antes vs agora' e cardápios antigos do McDonald's aparecem como formatos recorrentes no TikTok (sem número de crescimento confirmad",
+    "Gancho atual com dado oficial: nos 12 meses até novembro de 2026, comer fora subiu 3,9% e comida em casa 3,1% (CPI geral: 3,7%). Compare os dois na mesma cena. O CPI de dezembro sai em 13/01/2027: atu",
+    "Tema de janeiro: o desafio 'no-spend' é descrito como viral pela imprensa em 16/12/2026. Transforme em microlição de hábito: um fim de semana ou uma semana sem gastos não essenciais e quanto isso soma",
+    "Duração: teste primeiro abaixo de 30 s. Em pesquisa da Adobe com 507 criadores (março de 2026), 53% apontaram essa faixa como a melhor para views; para ganhar inscritos, deu empate com 30 a 60 s (34% ",
+    "Ritmo: ponha o contraste de preço nos primeiros 1 a 3 segundos, corte introdução e pausas e não atrase a revelação (orientação da vidIQ). Use uma só comparação por vídeo, no menor tempo que explique a"
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto é um copo azul vazio com canudo, que parece água. O assunto é Coca (garrafa em 1950, lata hoje) e uma nota de 1 dólar. Mudo, só o texto conta que é Coca. O copo errado volta em q01, q02, q05, q06 e q11.; 9b 0 s (q00): o texto '1950: $1 = 20 COKES' é legível e bate com a fala, mas mostra só metade da surpresa. O contraste '1 can now', que está no título, não aparece no quadro 0 e só é dito perto dos 7 s.; 9d 18,6 s (q05): tela praticamente vazia na troca para a cena do 7,5¢, só fundo e um copo minúsculo, sem texto nem legenda.",
-    "tendência (2026-12-21): Tema: comparações 'then vs now' de McDonald's, carrinho de mercado de US$ 50 ou US$ 100 e casa própria aparecem em várias páginas de busca do TikTok, com vídeos de 2026. Escolha um item concreto por v",
-    "tendência (2026-12-21): Hábito pequeno que acumula: numa análise de maio/2026 de TikToks de finanças, o desafio de poupança teve o maior alcance entre os posts líderes de cada tipo de gancho (2,0 mi de views). Mostre a soma ",
-    "tendência (2026-12-21): Gancho: na mesma análise, a versão sem idade ('5 things I would never do with my money') fez 325,9 mil views, contra 229,7 mil com 'If I were 40' e 60,3 mil com 'If I were 18'. Abra com 'you' e um núm"
+    "evite o que o juiz apontou nos últimos vídeos: 9c 0-3,1 s: a fala do gancho, 'If you skip coffee, two million?', é telegráfica. Falta o verbo que liga as partes, e quem só ouve não entende se você ganha, economiza ou perde os dois milhões. O '$5' só está no texto e no copo, não na fala. O resultado termina depois dos 2,5 s.; 0 s (q00): o copo de $5 e o texto 'YOUR $5 COFFEE = $2M?' funcionam no mudo, mas o chute não se lê. A perna está escondida atrás do copo, e o Barão parece só estar de pé, de boca aberta. O '$5' do copo está em cinza meio sombreado, mais fraco que o título.; 9e 10,5 s (q03): a voz diz 'saved about' e a tela mostra '$39,700', um total errado no meio da contagem. O roteiro prometia o valor já pronto. Quem pausa ou vê mudo lê um número que não é o da fala ($55,000).",
+    "tendência (2026-12-29): Tema: a mesma quantia em duas épocas. 'US$ 50 ou US$ 100 de mercado, antes vs agora' e cardápios antigos do McDonald's aparecem como formatos recorrentes no TikTok (sem número de crescimento confirmad",
+    "tendência (2026-12-29): Gancho atual com dado oficial: nos 12 meses até novembro de 2026, comer fora subiu 3,9% e comida em casa 3,1% (CPI geral: 3,7%). Compare os dois na mesma cena. O CPI de dezembro sai em 13/01/2027: atu",
+    "tendência (2026-12-29): Tema de janeiro: o desafio 'no-spend' é descrito como viral pela imprensa em 16/12/2026. Transforme em microlição de hábito: um fim de semana ou uma semana sem gastos não essenciais e quanto isso soma"
   ],
   "avisos": [],
-  "em": 1798503235,
-  "data": "2026-12-28"
+  "em": 1798519033,
+  "data": "2026-12-29"
 }
