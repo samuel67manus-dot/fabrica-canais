@@ -1,0 +1,54 @@
+name: ritmo
+
+# Só mede: baixa os vídeos já prontos (artefatos dos últimos 3 dias), mede o ritmo da imagem e grava estado/ritmo.jsonl.
+# Não produz, não julga, não envia, não usa segredo nem o Claude. Para desligar: desative este workflow ou apague o arquivo.
+# 09:47 UTC = 06:47 SP. Os artefatos duram 3 dias: atraso ou rodada pulada do GitHub não perde vídeo.
+on:
+  schedule:
+    - cron: "47 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # grava estado/ritmo.jsonl
+  actions: read     # baixa os vídeos
+
+concurrency: { group: ritmo, cancel-in-progress: false }
+
+jobs:
+  medir:
+    if: github.event_name == 'workflow_dispatch' || vars.FABRICA_LIGADA == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q "numpy==2.3.5"
+      - name: Medir cada artefato e apagar antes do próximo
+        env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}" }
+        run: |
+          gh api "repos/$REPO/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.expired | not) | select(.name | test("^videos-[0-9]{4}-[0-9]{2}-[0-9]{2}$")) | "\(.name) \(.workflow_run.id)"' | sort -u > "$RUNNER_TEMP/lista"
+          while read -r NOME RODADA; do
+            rm -rf "$RUNNER_TEMP/v"
+            gh run download "$RODADA" -R "$REPO" -n "$NOME" --dir "$RUNNER_TEMP/v" < /dev/null || { echo "não baixei $NOME da rodada $RODADA"; continue; }
+            python -m fabrica.ritmo medir "$RUNNER_TEMP/v"
+          done < "$RUNNER_TEMP/lista"
+          python -m fabrica.ritmo comparar
+      - name: Gravar no repositório
+        run: |
+          [ -f estado/ritmo.jsonl ] || { echo "nada medido"; exit 0; }
+          git config user.name "fabrica-bot"
+          git config user.email "fabrica-bot@users.noreply.github.com"
+          mkdir -p "$RUNNER_TEMP/c/estado" && cp estado/ritmo.jsonl "$RUNNER_TEMP/c/estado/"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python -m fabrica.mesclar "$RUNNER_TEMP/c"
+            git add estado/ritmo.jsonl
+            git diff --cached --quiet && exit 0
+            git commit -q -m "ritmo: ${{ github.run_id }}"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
