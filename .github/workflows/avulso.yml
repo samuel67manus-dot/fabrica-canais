@@ -1,0 +1,65 @@
+name: avulso
+
+# 30/12/2026: agenda no YouTube um vídeo feito fora da rodada e aprovado pelo dono (avulsos/*.json). Só à mão.
+# O vídeo chega cifrado: esta rodada cria um par de chaves, põe a pública no ramo avulso-chave e espera o arquivo cifrado
+# no ramo avulso-video. Assim ele não fica aberto no repositório público antes da hora.
+on:
+  workflow_dispatch:
+    inputs:
+      pedido: { description: "arquivo em avulsos/, sem pasta", required: true }
+      ensaio: { description: "sim = confere tudo e não envia", default: "sim" }
+
+permissions:
+  contents: write   # grava estado/ e os dois ramos temporários
+
+concurrency: { group: fabrica-principal, cancel-in-progress: false }   # nunca junto com a rodada dos canais no ar
+
+env:
+  TZ: America/Sao_Paulo
+  PUBLICAR: ${{ vars.PUBLICAR }}
+  FABRICA_SEGREDO: ${{ secrets.FABRICA_SEGREDO }}
+
+jobs:
+  agendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pyyaml requests pydantic numpy pytest && python -m pytest -q tests/test_avulso.py
+      - name: Receber o vídeo cifrado
+        env: { PEDIDO: "${{ github.event.inputs.pedido }}" }
+        run: |
+          [[ "$PEDIDO" =~ ^[a-z0-9-]+\.json$ && -f "avulsos/$PEDIDO" ]] || { echo "pedido inválido"; exit 1; }
+          git config user.name "fabrica-bot"; git config user.email "fabrica-bot@users.noreply.github.com"
+          K="$RUNNER_TEMP/k"; mkdir -p "$K"; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$K/priv.pem" 2>/dev/null
+          mkdir "$K/pub"; openssl pkey -in "$K/priv.pem" -pubout -out "$K/pub/chave.pem"; echo "${{ github.run_id }}" > "$K/pub/rodada.txt"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          (cd "$K/pub" && git init -q -b avulso-chave && git add -A && git -c user.name=fabrica-bot -c user.email=fabrica-bot@users.noreply.github.com commit -qm chave && git push -q -f "$U" avulso-chave)
+          for i in $(seq 60); do
+            if git fetch -q --depth 1 origin avulso-video 2>/dev/null && [ "$(git show FETCH_HEAD:rodada.txt)" = "${{ github.run_id }}" ]; then break; fi
+            [ "$i" = 60 ] && { echo "o vídeo não chegou"; exit 1; }; sleep 10
+          done
+          git show FETCH_HEAD:senha.bin > "$K/senha.bin"; git show FETCH_HEAD:video.bin > "$K/video.bin"
+          openssl pkeyutl -decrypt -inkey "$K/priv.pem" -pkeyopt rsa_padding_mode:oaep -in "$K/senha.bin" -out "$K/senha.txt"
+          openssl enc -d -aes-256-cbc -pbkdf2 -in "$K/video.bin" -out "$RUNNER_TEMP/video.mp4" -pass "file:$K/senha.txt"
+          git push -q origin --delete avulso-video avulso-chave || true
+      - name: Agendar
+        env: { PEDIDO: "${{ github.event.inputs.pedido }}", ENSAIO: "${{ github.event.inputs.ensaio }}" }
+        run: |
+          A=(); [ "$ENSAIO" = "nao" ] || A=(--ensaio)
+          set -o pipefail; python ferramentas/agendar_avulso.py "avulsos/$PEDIDO" "$RUNNER_TEMP/video.mp4" "${A[@]}" 2>&1 | tail -20 | tee "$RUNNER_TEMP/saida.txt"
+      - name: Gravar estado
+        if: always()
+        run: |
+          mkdir -p /tmp/saida-avulso; cp "$RUNNER_TEMP/saida.txt" /tmp/saida-avulso/ 2>/dev/null || echo "parou antes" > /tmp/saida-avulso/saida.txt
+          (cd /tmp/saida-avulso && git init -q -b avulso-resultado && git add -A && git -c user.name=fabrica-bot -c user.email=fabrica-bot@users.noreply.github.com commit -qm "${{ github.run_id }}" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" avulso-resultado)
+          rm -rf /tmp/er && mkdir -p /tmp/er && cp -r estado /tmp/er/
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main && python -m fabrica.mesclar /tmp/er && git add estado
+            git diff --cached --quiet && exit 0
+            git commit -q -m "estado: avulso ${{ github.run_id }}" && git push -q origin HEAD:main && exit 0; sleep 5
+          done
+          exit 1
