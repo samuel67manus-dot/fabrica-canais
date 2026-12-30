@@ -706,6 +706,62 @@
         "ok": true,
         "url": "https://youtube.com/shorts/lKJx6QeTOqk"
       }
+    },
+    "2026-12-31": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "-",
+        "valor": 5.0,
+        "valores": {
+          "palavras_plano": 5.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "passos",
+        "revelacao",
+        "numero",
+        "lista",
+        "numero",
+        "comparacao",
+        "revelacao",
+        "passos",
+        "final"
+      ],
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 39.07,
+      "estrutura": "Mito x verdade: o que todo mundo acha que acontece x o que acontece de verdade",
+      "foco": "corpo-humano",
+      "juiz_problemas": [
+        "9b 0 s (q00): o ouvido gigante e o texto estão legíveis, mas a surpresa do título (um osso de 3 mm) não está na fala, no texto nem na imagem. 'Ouvido faz onda no líquido' soa como descrição, não como contradição ou número, que é o que o braço A pede.",
+        "0-3 s: a primeira frase não traz risco nem conflito. O mito ('o tímpano escuta') só começa aos 3 s, com 'Muita gente acha', uma ligação morna no trecho em que o público do canal mais sai.",
+        "7b 3,1 s (q01): o ouvido some da tela. O plano mostra só os dois personagens conversando na rua, e quem vê mudo perde o assunto dentro dos 6 s iniciais."
+      ],
+      "juiz_versao": "v1",
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 7.0,
+      "palavra_chave": "ouvido",
+      "pauta": "Por dentro do ouvido: o estribo, o menor osso do corpo, tem uns 3 milímetros",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Seu ouvido faz onda num líquido com um osso de 3 mm",
+      "voltas": 3,
+      "youtube": {
+        "agendado_para": "2026-12-31T21:39:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "sZ5byCRCLds",
+        "ok": true,
+        "url": "https://youtube.com/shorts/sZ5byCRCLds"
+      }
     }
   },
   "lenda-viva": {
@@ -917,6 +973,32 @@
         "ok": true,
         "url": "https://youtube.com/shorts/_A8oiDBAGNM"
       }
+    },
+    "2026-12-31": {
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 72.16829166666666,
+      "formato": "nasceu",
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 8.3,
+      "pauta": "El Dorado: o rei coberto de pó de ouro no lago Guatavita",
+      "roteiro_por": "claude-code",
+      "serie_parte": 6,
+      "status": "pronto",
+      "titulo": "Você nasceu como El Dorado | Parte 6",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2026-12-31T21:55:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "uVS5c0ptc6o",
+        "ok": true,
+        "url": "https://youtube.com/shorts/uVS5c0ptc6o"
+      }
     }
   },
   "living-legend-tales": {
@@ -1123,6 +1205,32 @@
         "id": "6BpAcg_5i54",
         "ok": true,
         "url": "https://youtube.com/shorts/6BpAcg_5i54"
+      }
+    },
+    "2026-12-31": {
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 65.78704166666667,
+      "formato": "nasceu",
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "kokoro",
+      "nota_juiz": 8.1,
+      "pauta": "El Dorado: o rei coberto de pó de ouro no lago Guatavita",
+      "roteiro_por": "par",
+      "serie_parte": 6,
+      "status": "pronto",
+      "titulo": "You Were Born as El Dorado | Part 6",
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2027-01-01T00:01:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "kE5HQpPnU7E",
+        "ok": true,
+        "url": "https://youtube.com/shorts/kE5HQpPnU7E"
       }
     }
   },
@@ -2264,6 +2372,29 @@
         "id": "p2SVFRZshjY",
         "ok": true,
         "url": "https://youtube.com/shorts/p2SVFRZshjY"
+      }
+    },
+    "2026-12-31": {
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 40.54,
+      "episodio": 10,
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "os-sem-manual episódio 10",
+      "roteiro_por": "serie",
+      "status": "pronto",
+      "titulo": "O novo vilão NÃO consegue dar ordens. De propósito | Os Sem-Manual #10",
+      "youtube": {
+        "agendado_para": "2026-12-31T22:27:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "135WAkk5Pjs",
+        "ok": true,
+        "url": "https://youtube.com/shorts/135WAkk5Pjs"
       }
     }
   },
@@ -3791,6 +3922,61 @@
         "id": "zfF2hS4Gp1c",
         "ok": true,
         "url": "https://youtube.com/shorts/zfF2hS4Gp1c"
+      }
+    },
+    "2026-12-31": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "-",
+        "valor": 5.0,
+        "valores": {
+          "palavras_plano": 5.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "mascote",
+        "numero",
+        "lista",
+        "passos",
+        "revelacao",
+        "mascote",
+        "comparacao",
+        "final"
+      ],
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 36.865,
+      "estrutura": "Mito x verdade: abre com o que todo mundo acha, derruba com a prova",
+      "foco": "bichos-comuns",
+      "juiz_problemas": [
+        "9a/7a, 0 s (q00): as duas vacas e o coração esticado se leem bem, mas o copo de leite, que é metade do gancho, fica espremido entre o braço do Bit e a vaca malhada. Braço e corpo tapam parte dele, e no mudo não se percebe que o leite caiu. Só o texto conta isso.",
+        "9f, 30,7 a 33,5 s: a prova numérica da promessa (8 libras a menos de leite) só chega a cerca de 83% do vídeo. Aos 15,3 s a queda é dita só como 'Less milk', em 0,5 s e sem número. O gancho é pago fraco cedo e forte tarde demais.",
+        "Estrutura, 28,4 a 33,5 s: o segundo estudo entra depois do clímax ('The old bond was gone', 23 s) e da piada da cadeira (26,8 s). Ele trata de vacas postas em um grupo novo, não de melhores amigas separadas. Parece um apêndice e esfria o vídeo no trecho final."
+      ],
+      "juiz_versao": "v1",
+      "mecanismo_gancho": "consequencia",
+      "nota": 8.5,
+      "nota_juiz": 7.3,
+      "palavra_chave": "cow best friends",
+      "pauta": "Cows have best friends, and they get stressed when they are apart",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Split up cow best friends and their milk drops",
+      "voltas": 5,
+      "youtube": {
+        "agendado_para": "2026-12-31T23:07:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "sCGLFEMHO1c",
+        "ok": true,
+        "url": "https://youtube.com/shorts/sCGLFEMHO1c"
       }
     }
   }

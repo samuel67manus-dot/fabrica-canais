@@ -1,16 +1,67 @@
 {
   "canal": "os-sem-manual",
-  "tem_dados": false,
-  "plataformas": {},
+  "tem_dados": true,
+  "plataformas": {
+    "youtube": {
+      "plataforma": "youtube",
+      "seguidores": 9,
+      "n": 8,
+      "recentes": [
+        "A capa do vilão veio BUSCAR ela. Vazia | Os Sem-Manual",
+        "Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual",
+        "O chão NUNCA aguenta o peso dele. Ainda bem | Os Sem-Manual",
+        "Toda porta dá no lugar ERRADO. Até em amanhã | Os Sem-Manual",
+        "Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual"
+      ],
+      "mediana_views": 1192,
+      "top": [
+        [
+          "E se cada botão do controle fosse um PODER? | Os Sem-Manual",
+          2140,
+          68.77
+        ],
+        [
+          "Ele perdeu 6 vezes. Na 7ª, decorou a LUTA | Os Sem-Manual",
+          1325,
+          53.900000000000006
+        ],
+        [
+          "Ela PAROU o mundo inteiro. E travou junto | Os Sem-Manual",
+          1192,
+          72.31
+        ]
+      ],
+      "fracos": [
+        [
+          "Toda porta dá no lugar ERRADO. Até em amanhã | Os Sem-Manual",
+          925,
+          46.81
+        ],
+        [
+          "Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual",
+          0,
+          null
+        ]
+      ],
+      "retencao_media": 62.7,
+      "retencao_top": 61.1,
+      "retencao_fracos": 66.0,
+      "assistido_s": 21.3,
+      "engajamento_mediano": 1.07
+    }
+  },
   "fabrica": {
     "feitos": 9,
     "problemas_recentes": []
   },
   "tendencias": [],
   "linhas": [
-    "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão."
+    "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
+    "youtube: mediana 1192 views. O que mais funcionou: \"E se cada botão do controle fosse um PODER? | Os Sem-Manual\" (2140 views, 69% assistido); \"Ele perdeu 6 vezes. Na 7ª, decorou a LUTA | Os Sem-Manual\" (1325 views, 54% assistido); \"Ela PAROU o mundo inteiro. E travou junto | Os Sem-Manual\" (1192 views, 72% assistido).",
+    "youtube: o que menos funcionou: \"Toda porta dá no lugar ERRADO. Até em amanhã | Os Sem-Manual\" (925); \"Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual\" (0).",
+    "youtube: os mais vistos seguram 61.1% do vídeo; os menos vistos, 66.0%. Gancho e ritmo pesam mais que o tema."
   ],
   "avisos": [],
-  "em": 1798573703,
-  "data": "2026-12-29"
+  "em": 1798617697,
+  "data": "2026-12-30"
 }

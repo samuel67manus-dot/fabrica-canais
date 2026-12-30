@@ -18,17 +18,17 @@
         [
           "Por que a bolha de sabão é redonda?",
           959,
-          37.51
+          37.7
         ],
         [
           "Vela reacende sem tocar no pavio: o fogo vem pela fumaça",
-          369,
-          null
+          393,
+          49.34
         ],
         [
           "Seu isqueiro queima metal antes de acender o gás",
           166,
-          33.56
+          33.13
         ]
       ],
       "fracos": [
@@ -43,10 +43,10 @@
           null
         ]
       ],
-      "retencao_media": 38.2,
-      "retencao_top": 34.4,
+      "retencao_media": 39.3,
+      "retencao_top": 36.9,
       "retencao_fracos": 45.9,
-      "assistido_s": 17.8,
+      "assistido_s": 17.7,
       "engajamento_mediano": 0.6
     },
     "tiktok": {
@@ -83,9 +83,9 @@
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
     "experimento (Shorts curtos com loop, desde 2026-12-20): 9 Shorts novos, mediana 82 views em ~40 h (1.3x a fase da queda, 0.36x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.",
-    "youtube: mediana 32 views. O que mais funcionou: \"Por que a bolha de sabão é redonda?\" (959 views, 38% assistido); \"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" (369 views); \"Seu isqueiro queima metal antes de acender o gás\" (166 views, 34% assistido).",
+    "youtube: mediana 32 views. O que mais funcionou: \"Por que a bolha de sabão é redonda?\" (959 views, 38% assistido); \"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" (393 views, 49% assistido); \"Seu isqueiro queima metal antes de acender o gás\" (166 views, 33% assistido).",
     "youtube: o que menos funcionou: \"O fone toca mais som para te dar silêncio\" (0); \"O fone toca mais som para te dar silêncio\" (0).",
-    "youtube: os mais vistos seguram 34.4% do vídeo; os menos vistos, 45.9%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: os mais vistos seguram 36.9% do vídeo; os menos vistos, 45.9%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 9g: o vídeo tem 43,1 s e o alvo é 30 a 42 s. O trecho de 32 a 37 s (onze anos, 1989, pilotos) vem depois da resposta e alonga o fim.; 9e 26,7-27,8 s (q07): a fala é 'a cópia desce', mas o quadro mostra uma única onda laranja com pico e vale, sobre uma nuvem lilás sem explicação. Não há a onda do ronco ao lado para comparar, e quem vê mudo não entende a inversão.; 9e 18,5-20 s (q05): em 'som contra som', as duas ondas estão lado a lado, com o mesmo desenho e um vão entre elas. Parecem iguais, não opostas.",
     "tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e",
@@ -93,8 +93,9 @@
     "tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal."
   ],
   "avisos": [
-    "\"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" ganhou 119 views em um dia; os outros ganharam 0"
+    "\"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" ganhou 143 views em um dia; os outros ganharam 0",
+    "2 dias abaixo de metade da média (568 views por dia)"
   ],
-  "em": 1798573703,
-  "data": "2026-12-29"
+  "em": 1798617697,
+  "data": "2026-12-30"
 }
