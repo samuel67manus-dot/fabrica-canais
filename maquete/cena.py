@@ -24,7 +24,18 @@ if P.get("encomendas"):  # peças que a IA fez (só passos conferidos, nunca có
         O.FEITOS[n_] = EN.montador(e_["peca"]); (e1, e2, d1, d2) = e_["mao"]; m_ = lambda e, d: (-(abs(e[0]) + abs(d[0])) / 2 - .01, e[1], e[2])
         O.PEGAS[(n_, "lado")] = (m_(e1, d1), m_(e2, d2)); O.PEGAS[(n_, "segura")] = O.PEGAS[(n_, "abraca")] = ((e1[0] - .01, *e1[1:]), (d1[0] + .01, *d1[1:]))
 CR.usa(P.get("cara"))  # identidade do canal; sem ela, o visual de sempre
-PLANOS = P["planos"]; N = max(1, int(round(P["duracao"] * FPS)))
+PLANOS = P["planos"]
+for p in PLANOS:  # dois jeitos de contar a mesma ideia do Map Twist: o próprio plano diz qual; aqui ele vira número interno (o "estrago" do pedido + 10)
+    cs_ = p.get("coisas") or []; tem_ = lambda n_, e_=None, m_=None: next((c_ for c_ in cs_ if c_["obj"] == n_ and (e_ is None or c_.get("estrago") == e_) and (m_ is None or c_.get("mov") == m_)), None)
+    if tem_("belgica", 5, "treme") and tem_("alasca_chao"):  # já de pé na neve, tremendo, soltando vapor ('treme'); com 'encaixa' ela ainda cai do céu
+        for c_ in cs_:
+            if c_["obj"] in ("belgica", "alasca_chao", "floco"): c_["estrago"] = 15
+    if tem_("belgica", 4, "encaixa") and tem_("vao_maior") and p["d"] >= 1.5:  # com tempo, o vão fica vazio meio segundo e ela desce em cima dele
+        tem_("belgica", 4)["estrago"] = tem_("vao_maior")["estrago"] = 14
+    if tem_("porta", 9, "arromba") and not tem_("prateleira") and not tem_("sombra_alasca"):  # sem prateleira nem sombra, quem conta as pancadas é a porta: estufa, solta poeira e joga a pessoa para trás
+        tem_("porta", 9, "arromba")["estrago"] = 19
+O.mapas.FIXAS.update({n_["n"]: c_["cor"] for p in PLANOS for c_ in p.get("coisas") or [] if c_["obj"] == "pais" and c_.get("cor") for n_ in O.mapas.M["pecas"] if n_["n"].lower() == (c_.get("rotulo") or "").rstrip(".").lower()})  # o país que aparece sozinho tem a mesma cor dentro da mala
+N = max(1, int(round(P["duracao"] * FPS)))
 # enquadramento: altura do quadro no plano dos atores e altura do centro, em metros
 HQ = {"geral": 4.4, "corpo": 2.7, "medio": 1.55, "close": 1.05}; ZC = {"geral": 1.65, "corpo": 1.0, "medio": 1.06, "close": 1.13}
 FOV = 38.0; TAN = math.tan(math.radians(FOV / 2)); FUNDO_Y = 5.0
@@ -118,7 +129,7 @@ cena = []  # por plano: o que ele usa
 for p in PLANOS:
     usados.clear(); c = dict(coisas=[], maos=[], fx=[], num=None)
     for o in p.get("coisas", []):
-        n = (9 if o["obj"] == "floco" and any(c_["obj"] == "alasca_chao" for c_ in p["coisas"]) else 26 if o["obj"] == "floco" else 6) if o.get("mov") == "chove" else 1
+        n = (9 if o["obj"] == "floco" and any(c_["obj"] == "alasca_chao" and c_.get("estrago") != 15 for c_ in p["coisas"]) else 26 if o["obj"] == "floco" else 6) if o.get("mov") == "chove" else 1
         c["coisas"].append([pega((o["obj"], o.get("cor"), None if o["obj"] in MT.VIVOS and o["obj"] != "bando" else o.get("rotulo"), o.get("estrago"), None if o["obj"] in ("texas", "alasca", "lua_mapa") or o["obj"] in MT.VIVOS else f"volta{o.get('andou') or ''}" if o.get("mov") == "volta" else o.get("andou") or None), lambda o=o: O.faz(o["obj"], o.get("cor"), None, o.get("rotulo"), o.get("estrago") or 0, f"volta{o.get('andou') or ''}" if o.get("mov") == "volta" else o.get("andou"))) for _ in range(n)])
     for a in p.get("atores", []):
         c["maos"].append([pega((a[m], None), lambda a=a, m=m: O.faz(a[m], None, None)) if a.get(m) else None for m in ("mao_esq", "mao_dir")])
@@ -130,6 +141,7 @@ for p in PLANOS:
         else: c["fx"].append(None)
     if p.get("numero"): c["num"] = numero3d(p["numero"])
     cena.append(c)
+M_BEL = O.mapas.meio(O.mapas.M["belgica"])[2] / .54  # tamanho da Bélgica para a mesma escala do Texas e do Alasca
 manchas = [vazio("mancha") for _ in range(28 if any(p["fundo"].startswith("tbf_") for p in PLANOS) else 14)]
 for o in manchas: plano("mancha_p", 1, 1, (0, 0, 0), mat("#000000", 1, alfa=.62, tex="sombra"), o)
 manchas_c = [mancha_curva() for _ in range(8)]
@@ -176,6 +188,18 @@ def pisca(t, sem):
     x = (t - q2) / .16 if k else 2; return S(math.pi * x) if 0 <= x <= 1 else 0
 
 
+PANCADAS, FIM_P, AMASSO_ATE = (.10, .38, .66), .905, 1.07  # as três pancadas de 'arromba', em segundos do plano; tudo assenta antes de a porta abrir
+
+
+def trancos(p): return any(c_.get("mov") == "arromba" and c_.get("estrago") == 19 for c_ in p.get("coisas", []))
+
+
+def pancadas(p, tl):
+    """(tranco de agora, [quanto cada pancada já fez], janela que zera tudo quando a porta abre) do plano com porta 'arromba'; None nos outros"""
+    if not trancos(p) or tl >= FIM_P: return None
+    w = suaviza((FIM_P - tl) / .09); return sum((.70 + .30 * i) * math.exp(-8.5 * (tl - q)) * (tl >= q) for i, q in enumerate(PANCADAS)) * w, [suaviza((tl - q) / .06) for q in PANCADAS], w
+
+
 def laje(p, wq, hq):
     """o Alasca deitado do plano: (x, y, escala) no mundo, ou None"""
     o = next((c_ for c_ in p.get("coisas", []) if c_["obj"] == "alasca_chao"), None)
@@ -207,7 +231,7 @@ def batidas(p):
     o = next((c_ for c_ in p.get("coisas", []) if c_["obj"] == "alasca_chao"), None)
     if not o: return []
     r = [(queda()[1] - p["t"], (.21, .14), .30, 1.0)] if o.get("mov") == "enche" else []
-    if any(c_["obj"] == "belgica" for c_ in p["coisas"]): r += [(POUSO, BEL, .075, .42)]
+    if any(c_["obj"] == "belgica" and c_.get("estrago") != 15 for c_ in p["coisas"]): r += [(POUSO, BEL, .075, .42)]
     return r
 
 
@@ -283,6 +307,21 @@ def cacos(o, r, p, tl, d, wq, hq):
 def deitada(o, s, wq):
     """meio da mala deitada: 1 = em cima da mesa, 2 = no tapete"""
     pr = o.get("prof") or 0; return chao_x(o["x"], pr, wq), pr * FUNDO_Y, (O.mapas.MESA_MT if o.get("estrago") == 1 else .052) * s + (.036 if o.get("estrago") == 2 else .034)
+
+
+def na_neve(o, r, p, tl, d, wq, hq, chao):
+    """a Bélgica de pé na parte livre do Alasca, no tamanho de verdade (quem chega perto é a câmera): treme e solta vapor; em 'coat' o casaco cai, fecha abaixo da boca e ela se abraça"""
+    L = laje(p, wq, hq); s = M_BEL * L[2]; q_ = O.mapas.laje_ponto(*BEL, .004); pe = V((L[0] + q_[0] * L[2], L[1] + q_[1] * L[2], q_[2] * L[2]))
+    a1 = hora_dita(p, "coat") - p["t"] + .10; a0 = a1 - .26; m = tl - a1; g_ = tl - a1 - .14; k = max(0, min(1, (tl - a0) / (a1 - a0))); com = k > 0
+    am = (.05 * math.exp(-9 * tl) * math.cos(17 * tl)) + (-.12 * math.exp(-10 * m) * math.cos(21 * m) if m > 0 else 0); frio = 1 if g_ < 0 else .25 + .75 * math.exp(-5 * g_); ez = 1 + am
+    r.location = (pe.x + frio * S(tl * 46) * .012 * s, pe.y - .03 * s, pe.z + .30 * s * ez); r.scale = (s * (1 - .45 * am), s, s * ez); r.rotation_euler = (-math.radians(4), frio * S(tl * 39) * .026 + (.035 * S(g_ * 6) * math.exp(-1.5 * g_) if g_ > 0 else 0), 0)
+    r.agasalho.scale = (1, 1, 1) if com else (0, 0, 0); r.agasalho.location = (0, 0, .95 * (1 - k * k)); gk = max(0, min(1, (tl - a0 - .10) / (a1 - a0))); r.mexe2[0].scale = (1, 1, 1) if gk > 0 else (0, 0, 0); r.mexe2[0].location = (0, 0, .75 * (1 - gk * gk))
+    b_ = "bracos_puxa" if g_ > 0 else "bracos_ar"; O.mapas.mostra_viva(r, b_, *([b_ + "_c"] if m > -.02 else []), "boca_ri" if g_ > .12 else "boca_frio", "neve_pes", *(["coxas"] if m <= -.02 else []))
+    for i, v in enumerate(r.vapor):  # um sopro a cada 0,48 s: cinco bolas macias que saem da boca, abrem para o lado e somem
+        c = (tl + .34 - .035 * (i % 5) - .48 * (i // 5)) % 1.44 / .70; f, h_ = ((0, 0), (.9, .5), (-.7, .9), (.5, -.8), (-.2, -.5))[i % 5]
+        if 0 < c < 1: a_ = 1 - (1 - c) ** 1.6; v.location = (.04 + .33 * a_ + .055 * f * c, -.13 - .10 * a_, .010 + .11 * c + .055 * h_ * c); e_ = (.018 + .062 * a_) * math.sin(math.pi * min(1, .10 + .90 * c)) ** .6; v.scale = (e_, e_, e_)
+        else: v.scale = (0, 0, 0)
+    for x_, (dy, lg) in zip(chao.sombras, ((-.010, .84), (-.016, .58))): x_.location = (BEL[0] - O.mapas.LAJE_X0, -.006, BEL[1] + dy); x_.scale = (lg * M_BEL, 1, lg * .60 * M_BEL)
 
 
 def mancha(x, y, alt, tam, chao=0):
@@ -394,6 +433,8 @@ def ator(a, b, p, tl, d, wq, hq, ab, maos, t=0, objs=None):
     L_ = laje(p, wq, hq); nl_ = L_ and na_laje(L_, x, y)
     if L_ and not nl_: z += O.mapas.laje_neve((x - L_[0]) / L_[2], (y - L_[1]) / L_[2]) * L_[2] - .01  # no monte de neve, ao lado ou atrás dele
     if nl_: z += nl_[2] + (.05 * e if any(k_['nome'] == 'cai' for k_ in a.get('acoes') or []) else 0); sombra_laje.append((nl_[0], nl_[1], voo, .95 * e / L_[2]))  # em cima do Alasca: o chão é o amarelo, não a neve
+    pn_ = pancadas(p, tl)
+    if pn_: x += (.17 - .045 * pn_[1][0] - .055 * pn_[1][1] - .07 * pn_[1][2]); voo += sum(.055 * S(math.pi * (tl - q_) / .15) for q_ in PANCADAS if 0 < tl - q_ < .15)  # cada pancada o joga um passo para trás
     viaja = mov in ("vem", "vai") or mov.startswith(("anda", "corre", "entra", "sai_d", "sai_e"))
     anda = None
     if viaja and not a.get("caido"):
@@ -415,6 +456,8 @@ def ator(a, b, p, tl, d, wq, hq, ab, maos, t=0, objs=None):
         if c > 0: n["ey"] -= .16 * math.exp(-9 * c) * math.cos(c * 20); n["ag"] += 80 * math.exp(-8 * c)
         else: n["ey"] += .1
     ps = pisca(t, len(b.fig["id"]) % 5) * min(1, max(0, n["pal"] / .06))  # olho arregalado (susto, admirado, grito) não pisca
+    if pn_ is None and tl < AMASSO_ATE and trancos(p): n["pal"], n["pal2"], n["sob"], n["mx"] = 0, 0, 27, .75; n["boca"] = "bico" if n["boca"] == "seria" else n["boca"]  # segue de olho arregalado até a cara de medo
+    if pn_: k_ = pn_[0]; n["inc"] -= 17 * k_; n["cab"] -= 9 * k_; j_ = min(1, pn_[1][0]); n["pal"] += (0 - n["pal"]) * j_; n["pal2"] += (0 - n["pal2"]) * j_; n["mx"] += (.75 - n["mx"]) * j_; n["sob"] += (27 - n["sob"]) * j_; n["boca"] = "bico" if j_ > .5 else n["boca"]  # o tranco dobra o corpo para trás e arregala os olhos
     if n["pal"] < .8: n["pal"] += (1 - n["pal"]) * ps; n["pal2"] += (1 - n["pal2"]) * ps
     if acs: f_ = 1 - max(k[2] for k in acs); n["y"] *= f_; ar *= f_
     if (a.get("toca") or "").endswith("agarra") and objs and objs[int(a["toca"][0])][0].nome_obj == "forno": ob_ = objs[int(a["toca"][0])][0]; x -= (FN.SAI - ob_.mente["parede"].location[0]) * ob_.scale[0]  # quem arranca a parede recua junto com ela
@@ -790,6 +833,16 @@ def vivos(p, c, tl, d, wq, hq, cam_x, ensaio, cam=None):
 
 def coisa(o, objs, p, tl, d, wq, hq, zc, dist):
     if o["obj"] in MT.VIVOS: return
+    if o["obj"] == "alasca_chao" and o.get("estrago") == 15: L_ = laje(p, wq, hq); objs[0].location = (L_[0], L_[1], 0); objs[0].scale = (L_[2],) * 3; objs[0].rotation_euler = (0, 0, 0); return
+    if o["obj"] == "belgica" and o.get("estrago") == 15: return na_neve(o, objs[0], p, tl, d, wq, hq, next(l_[0] for c_, l_ in zip(p["coisas"], cena[PLANOS.index(p)]["coisas"]) if c_["obj"] == "alasca_chao"))
+    if o["obj"] in ("vao_maior", "belgica") and o.get("estrago") == 14:  # o maior vão, vazio e aceso por 0,5 s; ela desce em cima dele, bate, para, e o que sobra fica aceso até o fim
+        a_ = next(c_ for c_ in p["coisas"] if c_["obj"] == "texas"); st = a_.get("tam", 1) * hq / 3.1; xt, yt, zt = chao_x(a_["x"], 0, wq), -.4, zc + (960 - a_["y"]) / 1920 * hq; r = objs[0]
+        if o["obj"] == "vao_maior": r.location = (xt, yt, zt); r.rotation_euler = (0, 0, .28); r.scale = (st,) * 3; return
+        V_, s = O.mapas.M["belgica_sobra"], M_BEL * st; q0, q1 = .52, .80; k = max(0, min(1, (tl - q0) / (q1 - q0))); r.sobra.scale = (1, 1, 1) if tl > q1 + .10 else (0, 0, 0)
+        if tl < q0: r.scale = (0, 0, 0); return
+        c, v = math.cos(.28), math.sin(.28); m = tl - q1; j = 1 - k * k; ap = math.exp(-((tl - q1) / .045) ** 2); u_, w_ = V_["x"] * st, -(.036 * st + .05 * s) - .30 * j
+        r.location = (xt + c * u_ - v * w_, yt + v * u_ + c * w_ + .02 * ap, zt + V_["y"] * st + .62 * hq * j + (.018 * hq * abs(S(m * 15)) * math.exp(-9 * m) if m > 0 else 0))
+        r.rotation_euler = (0, -math.radians(V_["a"]) + .45 * j + (.05 * S(m * 30) * math.exp(-9 * m) if m > 0 else 0), .28); r.scale = (s * (1 + .05 * ap), s, s * (1 - .09 * ap)); return
     if o["obj"] == "alasca_chao": return deita(o, objs[0], p, tl, d, wq, hq)
     if o["obj"] == "belgica" and o.get("estrago") == 5: return pousa(o, objs[0], p, tl, d, wq, hq)
     if o["obj"] == "belgica" and o.get("estrago") in (7, 8): return viva(o, objs[0], p, tl, d, wq, hq)
@@ -829,9 +882,21 @@ def coisa(o, objs, p, tl, d, wq, hq, zc, dist):
     if pe_ is not None: yaw += math.radians(o.get("rumo") or 0); EN.anima(objs[0], mov, tl, dt, d)
     bate = [.10, .32, .54, .76]  # pancadas do outro lado: a folha salta e a luz vaza
     if mov == "pancada": k = sum(math.exp(-7 * (tl - q * d)) * (1 if tl >= q * d else 0) for q in bate); x += S(tl * 70) * .006 * s * k * .3
+    if mov == "arromba" and o.get("estrago") == 19:  # três pancadas cada vez mais fortes: a porta salta no batente, estufa e solta poeira; na hora 'q' ela abre como a 'abre'
+        pn_ = pancadas(p, tl); r_ = objs[0]
+        if pn_:
+            x += S(tl * 74) * .010 * s * pn_[0]; gira += .030 * S(tl * 58) * pn_[0]
+            for a_, k in zip(r_.amassos, pn_[1]): a_.scale = (1, max(1e-3, k * (1.15 + .9 * pn_[0])), 1) if k > .01 else (0, 0, 0)
+        else:
+            for a_ in r_.amassos: a_.scale = (1, 1.15, 1) if tl < AMASSO_ATE else (0, 0, 0)  # a folha abre estufada; depois ela fica de costas e o calombo não se vê
+        for i, v in enumerate(r_.mexe2):
+            t_ = (tl - PANCADAS[i // 14]) / .25; j_ = i % 14; f_ = (i * 9 % 14) / 14; lado = -1 if j_ % 2 else 1
+            if not 0 < t_ < 1 or not pn_: v.scale = (0, 0, 0); continue
+            a_ = 1 - (1 - t_) ** 2; topo = j_ > 9; x0_, z0_ = ((f_ - .5) * .30, .29) if topo else (lado * .135, -.24 + .50 * f_)
+            v.location = (x0_ + (0 if topo else lado * .13 * a_), -.07 - .16 * a_, z0_ + (.07 * a_ if topo else .03 * a_)); e_ = (.016 + .018 * (i * 5 % 14) / 14) * (.8 + .25 * (i // 14)) * (.6 + .7 * a_) * math.sin(math.pi * (.12 + .88 * t_)) ** .7; v.scale = (e_,) * 3
     if o["obj"] == "estouro" and p["quadro"] in ("geral", "corpo"): x += miolo(p, hq, wq)
     if o["obj"] == "estouro": k = min((tl - q * d for q in bate if tl >= q * d), default=9); s *= back(k + .03) * (1 if k < .3 else max(0, 1 - (k - .3) * 6)); gira = .1 * S(tl * 3)
-    arr = next((c_ for c_ in p.get("coisas", []) if c_.get("mov") == "arromba"), None)  # três pancadas cada vez mais fortes: a porta treme, estufa e entorta; na hora 'q' ela arrebenta
+    arr = next((c_ for c_ in p.get("coisas", []) if c_.get("mov") == "arromba" and c_.get("estrago") != 19), None)  # três pancadas cada vez mais fortes: a porta treme, estufa e entorta; na hora 'q' ela arrebenta
     if arr:
         TB = (.03, .38, .555); soma = sum((.55 + .4 * i) * math.exp(-6.5 * (tl - q * d)) * (tl >= q * d) for i, q in enumerate(TB)); feitas = [suaviza((tl - q * d) / .07) for q in TB]
         if o["obj"] == "porta":
@@ -855,7 +920,7 @@ def coisa(o, objs, p, tl, d, wq, hq, zc, dist):
     ch_ = getattr(objs[0], "chave", None)
     if ch_: q_ = dt * 1.5; ch_.rotation_euler = (2 * math.pi * .5 * (int(q_) + suaviza((q_ - int(q_)) / .72)) if mov == "corda" else .4, 0, 0)  # meia volta, pausa, meia volta
     fl = getattr(objs[0], "folha", None)
-    if fl: fl.rotation_euler = (0, 0, -1.95 if mov == "aberta" else -1.95 * mola(dt * .55) if mov == "abre" else (-2.0 * mola(dt * .8) if tl >= t0 else -.10 * min(1.3, soma) - .03 * sum(feitas)) if mov == "arromba" else -1.95 * suaviza((junto - .12) / .88) if mov == "abre_junto" else -1.95 * (1 - (lambda u_: .45 * u_ + .55 * u_ * u_)(min(1, dt / (.60 * d)))) - .06 * abs(S((tl - .60 * d) * 16)) * math.exp(-9 * (tl - .60 * d)) * (tl > .60 * d) if mov == "fecha" and o["obj"] == "cofre" and not o.get("q") else -1.95 * (1 - min(1, dt / .42) ** 2) - (.10 * abs(S((dt - .42) * 16)) * math.exp(-9 * (dt - .42)) if dt > .42 else 0) if mov == "fecha" else -(.92 * suaviza(dt / (d * .70)) + .05 * S(tl * 23) * min(1, dt * 6)) if mov == "fresta" and o["obj"] == "cofre" else (-(.045 * abs(S(tl * 33)) * min(1, tl * 8)) if tl < TRANCO * d else -ABRE * porta_arco(tl - TRANCO * d)) if mov == "tranco" else -.8 * mola(dt * .8) if mov == "fresta" else -.2 * min(1.2, k) if mov == "pancada" else 0)
+    if fl: fl.rotation_euler = (0, 0, -1.95 if mov == "aberta" else (-1.95 * mola(dt * .55) if dt > 0 or not pancadas(p, tl) else -.13 * min(1.2, pancadas(p, tl)[0])) if mov == "abre" or (mov == "arromba" and o.get("estrago") == 19) else (-2.0 * mola(dt * .8) if tl >= t0 else -.10 * min(1.3, soma) - .03 * sum(feitas)) if mov == "arromba" else -1.95 * suaviza((junto - .12) / .88) if mov == "abre_junto" else -1.95 * (1 - (lambda u_: .45 * u_ + .55 * u_ * u_)(min(1, dt / (.60 * d)))) - .06 * abs(S((tl - .60 * d) * 16)) * math.exp(-9 * (tl - .60 * d)) * (tl > .60 * d) if mov == "fecha" and o["obj"] == "cofre" and not o.get("q") else -1.95 * (1 - min(1, dt / .42) ** 2) - (.10 * abs(S((dt - .42) * 16)) * math.exp(-9 * (dt - .42)) if dt > .42 else 0) if mov == "fecha" else -(.92 * suaviza(dt / (d * .70)) + .05 * S(tl * 23) * min(1, dt * 6)) if mov == "fresta" and o["obj"] == "cofre" else (-(.045 * abs(S(tl * 33)) * min(1, tl * 8)) if tl < TRANCO * d else -ABRE * porta_arco(tl - TRANCO * d)) if mov == "tranco" else -.8 * mola(dt * .8) if mov == "fresta" else -.2 * min(1.2, k) if mov == "pancada" else 0)
     if o["obj"] == "porta" and o.get("estrago") == 10: b_ = (tl * 3.6) % 1; fl.rotation_euler = (0, 0, -.045 - .075 * math.exp(-((b_ - .56) / .11) ** 2))
     if o["obj"] == "porta" and o.get("estrago") == 8: q_ = objs[0].mexe2[0]; q_.location = (.133 + .006 * S(tl * 31), -.034, .137 + .010 * abs(S(tl * 9))); q_.rotation_euler = (0, .10 * S(tl * 23), 0)  # ela sacode a porta, furiosa, do lado de fora
     fc = getattr(objs[0], "facho", None)
@@ -969,7 +1034,9 @@ def coisa(o, objs, p, tl, d, wq, hq, zc, dist):
     elif mov == "treme": k = .55 + .45 * S(tl * 5.2); x += (S(tl * 41) * .7 + S(tl * 63 + 1) * .3) * .0045 * hq * k; gira += S(tl * 37 + .6) * .022 * k
     elif mov == "balanca": gira += S(dt * 9) * .24
     for k, ob in enumerate(objs):
-        if mov == "chove":
+        if mov == "chove" and o.get("estrago") == 15:  # neve que cai em volta de quem está na laje, perto da câmera
+            r = lambda n: (S((k + 1) * 12.9 + n * 7.7) * 43758.5) % 1; L_ = laje(p, wq, hq); q_ = O.mapas.laje_ponto(*BEL); ob.location = (L_[0] + q_[0] * L_[2] + (r(1) - .5) * .75 + .02 * S(tl * 3 + k), L_[1] + q_[1] * L_[2] - .10 + .55 * r(5), q_[2] * L_[2] - .15 + .95 * (1 - (r(2) + tl * .42) % 1)); ob.rotation_euler = (r(3) * 6 + tl * 2, r(4) * 6, tl * 2); ob.scale = (.020 + .022 * r(6),) * 3
+        elif mov == "chove":
             r = lambda n: (S((k + 1) * 12.9 + n * 7.7) * 43758.5) % 1
             ob.location = ((r(1) - .5) * wq * 1.1, -.3 + r(5) * 1.5, zc + hq * (.6 - ((r(2) + tl * .9) % 1) * 1.2)); ob.rotation_euler = (r(3) * 6 + tl * 2.8, r(4) * 6, tl * 3); ob.scale = (s * (.8 if o["obj"] != "floco" else .5 + .5 * r(6)),) * 3
         else:
@@ -993,7 +1060,7 @@ def miolo(p, hq, wq):
     for a in p.get("atores", []):
         if a.get("mov", "fica") in ("fica", "cai", "sobe", "vem", "vai", "flutua"): pr = .04 if a.get("mov") == "vem" else a.get("prof", 0); pr < 1 and junta(chao_x(a.get("x", 540), pr, wq), pr * FUNDO_Y, .36 * a.get("tam", 1))
     for o in p.get("coisas", []):
-        if (o["obj"] in ("alasca", "texas") and any(c_.get("mov") == "arromba" or c_.get("mov") == "encaixa" and c_.get("estrago") for c_ in p["coisas"])): continue  # grande demais para caber: quem manda no quadro é gente e a peça
+        if (o["obj"] in ("alasca", "texas") and any(c_.get("mov") == "arromba" and c_.get("estrago") != 19 or c_.get("mov") == "encaixa" and c_.get("estrago") for c_ in p["coisas"])): continue  # grande demais para caber: quem manda no quadro é gente e a peça
         if (o.get("prof") or 0) < .6 and o.get("mov") not in ("cruza_dir", "cruza_esq", "chove", "voa_camera") and o["obj"] not in ("estouro", "pegada", "cabo", "plateia_viva", "bando", "rede", "cadeia", "trilha", "letreiro", "penas", "sombra_corvo", "folha_dia", "teia", "ano", "bloco") and not (o["obj"] in CV.CORVOS and (o["y"] < 1200 or o.get("mov") in ("rasante", "foge"))):
             s = o.get("tam", 1) * hq / 3.1; pr = o.get("prof") or 0; lg = (.06 if p.get("atores") else .19) if o["obj"] == "porta" else .33; wl = wq * (1 + pr * 1.1); x = chao_x(o["x"], pr, wq)
             if .68 * s < wl: x = max(-wl / 2 + .34 * s, min(wl / 2 - .34 * s, x))
@@ -1015,7 +1082,7 @@ def camera(p, tl, d, alvos, hq, zc, testa=None):
     if cam.startswith("segue") and vivos: cx = vivos[0].x * .9
     cy = vivos[0].y * .5 if vivos and q in ("medio", "close") else 0
     az, el, giro, dz, zalvo = (.16 if len(vivos) else .1), .07, 0, 0, zc
-    if p.get("numero"): dist *= (1.08 - .13 * u) if NOVO(p["fundo"]) else (1.06 - .04 * u)
+    if p.get("numero") and p["numero"].get("ate", 1) >= 1: dist *= (1.08 - .13 * u) if NOVO(p["fundo"]) else (1.06 - .04 * u)
     elif cam == "aproxima": dist *= 1 - min(.16, .055 * tl)
     elif cam == "afasta": dist *= .88 + min(.16, .055 * tl)
     elif cam == "parada": az += S(tl * .7) * .01
@@ -1033,6 +1100,7 @@ def camera(p, tl, d, alvos, hq, zc, testa=None):
     if L_: cx = L_[0]; cy = L_[1] + .5 * L_[2] * .85; zalvo = .42 * L_[2]  # a câmera mira o meio do Alasca deitado
     if any(c_["obj"] == "relogio_vida" for c_ in p.get("coisas") or []): zalvo += .38; cx = 0; dist *= .80  # o trilho do 12 fica no meio do quadro e o chão some
     tr = sum(tremor(tl - e.get("q", 0) * d, .012 * hq if e["tipo"] == "poeira" else .03 * hq) for e in p.get("efeitos", []) if e["tipo"] in ("treme", "impacto", "poeira")) + sum(tremor(tl - b_[0], .022 * hq * b_[3]) for b_ in batidas(p))
+    pn_ = pancadas(p, tl); tr += S(tl * 63) * .012 * hq * pn_[0] if pn_ else 0
     if (p.get("avanca") or 0) > 2:  # mergulho até um detalhe: a escala não muda, é a câmera que chega
         F_ = 1 + p["avanca"]; f_ = F_ ** suaviza(tl / d / .62); k = (1 - 1 / f_) / (1 - 1 / F_); dist /= f_; cx += (p.get("avanca_x") or 0) / 1920 * hq * k; zalvo -= (p.get("avanca_y") or 0) / 1920 * hq * k
     elif p.get("avanca"): k = suaviza(tl / d); dist /= 1 + p["avanca"] * k; cx += (p.get("avanca_x") or 0) / 1920 * hq * k; zalvo -= (p.get("avanca_y") or 0) / 1920 * hq * k
@@ -1041,7 +1109,7 @@ def camera(p, tl, d, alvos, hq, zc, testa=None):
         a_, b_ = p["cam_livre"], p.get("cam_fim") or p["cam_livre"]; k = suaviza(tl / d); cx, cy, zalvo, alt_, el, az = (u_ + (v_ - u_) * k for u_, v_ in zip(a_, b_)); el, az, dist, dz, giro = math.radians(el), math.radians(az), alt_ / 2 / TAN, 0, giro * .5; tr *= min(1, alt_ / hq)
     alvo = V((cx + tr, cy, zalvo + dz * .5 + tr * .6)); pos = alvo + V((S(az) * dist, -math.cos(az) * math.cos(el) * dist, S(el) * dist + dz * .5))
     pos.z = max(.12, pos.z)
-    return dict(pos=yup(pos), alvo=yup(alvo), fov=FOV, giro=round(giro, 4), foco=yup(alvo), desfoque=45 if p.get("cam_livre") and p["cam_livre"][3] < 1.2 else 0 if any(c["obj"] == "relogio_vida" for c in p.get("coisas") or []) else {"geral": 1.5, "corpo": 2.5, "medio": 1.5 if lua_ else 4, "close": 5}[q]), dist
+    return dict(pos=yup(pos), alvo=yup(alvo), fov=FOV, giro=round(giro, 4), foco=yup(alvo), desfoque=(30 if any(c["obj"] == "alasca_chao" and c.get("estrago") == 15 for c in p["coisas"]) else 45) if p.get("cam_livre") and p["cam_livre"][3] < 1.2 else 0 if any(c["obj"] == "relogio_vida" for c in p.get("coisas") or []) else {"geral": 1.5, "corpo": 2.5, "medio": 1.5 if lua_ else 4, "close": 5}[q]), dist
 
 
 def luz_nova(p, ls, cam, dist, hq, zc, wq, alvos, c=None):
@@ -1131,6 +1199,8 @@ for f in range(N):
             V3 = lambda v: V((v[0], -v[2], v[1])); a_, b_ = V3(cam["pos"]), V3(cam["alvo"]); f_ = (b_ - a_).normalized(); up_ = V((0, 0, 1)); up_ = (up_ - f_ * up_.dot(f_)).normalized(); D_ = .72 * (b_ - a_).length; alto = 2 * D_ * TAN; tam = min(.15 * alto, .62 * alto * LARG / ALT / larg) * g_ / .75
             r.location = a_ + f_ * D_ + up_ * (alto * .5 - .62 * tam - .03 * alto); r.scale = tuple(tam * back(tl - (p["numero"].get("q") or 0) * d) for _ in range(3)); r.rotation_euler = (-math.asin(max(-1, min(1, -f_[2]))), 0, 0)
         if (p.get("avanca") or 0) > 2: f_ = (1 + p["avanca"]) ** suaviza(tl / d / .62); r.location = (cam_x, -cam["alvo"][2] - .6 / f_, cam["alvo"][1] + hq / f_ * .285); r.scale = tuple(v / f_ for v in r.scale)  # a placa viaja com a câmera
+        if p["numero"].get("ate", 1) < 1:  # desce do alto na palavra, fica, e sobe antes do próximo plano; a câmera não sabe dela
+            q_ = tl - p["numero"].get("q", 0) * d; sai = max(0, (tl - p["numero"]["ate"] * d) / .16); alto = hq * .62 * ((1 - mola(q_ * .8)) if q_ > 0 else 1) + hq * .62 * sai * sai; r.location = (cam_x, -.6, zc + hq * .305 + .45 * tam * (1 / g_ - 1) + alto); r.scale = (tam,) * 3 if q_ > 0 and sai < 1.1 else (0, 0, 0)
         if p["numero"].get("nega"):  # palpite errado: na metade a placa cai de um lado e leva o X
             z = tl - d * (p["numero"].get("q_nega") or .42); r.rotation_euler = (math.radians(-4), .3 * mola(z * .8) if z > 0 else 0, 0)
             for b in xis: b.scale = (back(z),) * 3 if z > 0 else (0, 0, 0)

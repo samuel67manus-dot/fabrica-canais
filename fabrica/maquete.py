@@ -330,7 +330,7 @@ def _som(props: dict, wav: Path, saida: Path) -> None:
     n = len(entradas) // 2 if not mus else 2
     n = sum(1 for x in entradas if x == "-i")
     for p in props.get("planos", []):
-        for s in (p.get("sons") or []) + ([{"nome": "numero", "q": 0.05}] if p.get("numero") else []):
+        for s in (p.get("sons") or []) + ([{"nome": "numero", "q": p["numero"].get("q", 0) if p["numero"].get("ate", 1) < 1 else 0.05}] if p.get("numero") else []):
             arq = PUBLICO / "sfx" / f"{s['nome']}.mp3"
             if not arq.exists():
                 continue

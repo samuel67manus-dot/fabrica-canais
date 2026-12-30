@@ -134,6 +134,7 @@ class NumeroFato(BaseModel):
     q: float = Field(0, ge=0, le=.9, description="Só no 3D: em que ponto do plano (0 a 1) a placa desce; é a hora em que a fala diz o número, nunca antes.")
     desce: float = Field(0, ge=-.12, le=.7, description="Só no 3D: quanto a placa desce do alto (negativo = sobe), em alturas de tela (quando o alto é do que ela conta).")
     q_nega: float = Field(.42, ge=.1, le=.95, description="Só no 3D, com 'nega': em que ponto do plano vem o X (a hora do 'não' na fala).")
+    ate: float = Field(1, ge=.1, le=1, description="Só no 3D: em que ponto do plano (0 a 1) a placa sobe de volta para fora do quadro. Menor que 1, ela desce do alto na hora 'q' e a câmera do plano não muda.")
     tam: float = Field(1, ge=.5, le=1, description="Só no 3D: encolhe a placa quando a fala também cita algo que está atrás dela (pirâmide, prédio).")
     rotulo: str = Field(max_length=34, description="De onde vem o número, sem entregar a revelação antes da fala.")
 

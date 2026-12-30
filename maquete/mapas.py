@@ -31,9 +31,9 @@ def _cantos(b, passo=.02):
     return s
 
 
-def vao_aceso(r):
+def vao_aceso(r, lento=False):
     """contorno do maior vão preto do Texas, aceso; no mesmo espaço da mala"""
-    tubo("vao_b", [(x, -.0305, z) for x, z in _cantos(M["vao_maior"], .006)], .0042, mat("#35e6ff", .4, emite=1.1), r, True, lados=8, passos=1)
+    tubo("vao_b", [(x, -.0305, z) for x, z in _cantos(M["vao_maior"], .006)], .0062 if lento else .0042, mat("#fff27a", .4, emite=1.2) if lento else mat("#35e6ff", .4, emite=1.1), r, True, lados=8, passos=1)
 
 
 FIXAS = {"Qatar": "#3fc1a0", "Cyprus": "#4aa3ff"}  # quem aparece sozinho antes tem a mesma cor dentro da mala
@@ -83,21 +83,22 @@ def belgica(r, c, frio=0):
     if c:  # vão do tamanho da Bélgica: só o contorno, vazio por dentro
         placa_mapa("vao", B, -.03, .03, mat(c, .7), r, None, e, (x, y)); tubo("borda", [((p[0] - x) * e, -.034, (p[1] - y) * e) for p in _cantos(max(B, key=lambda z: len(z["p"]))["p"], .02)], .013, mat("#ff8a3a", .4, emite=.5), r, True, lados=8, passos=1); r.olhos = []; r.placa = r; r.area = (-.27, .27, -.2, .2); return
     if frio == 5: return _belgica_pousa(r, B, x, y, e)
+    if frio == 15: return _belgica_neve(r, B, x, y, e)
     if frio in (7, 8): return _belgica_viva(r, B, x, y, e, frio)
-    for z, cor in zip(M["belgica_faixas"], ("#26222e", "#ffd23c", "#f0364a")): placa_mapa("faixa", z, -.05, .05, mat(cor, .45, tex="vinil", verniz=.6), r, None, e, (x, y - (0 if frio in (4, 6) else .03)))
+    for z, cor in zip(M["belgica_faixas"], ("#26222e", "#ffd23c", "#f0364a")): placa_mapa("faixa", z, -.05, .05, mat(cor, .45, tex="vinil", verniz=.6), r, None, e, (x, y - (0 if frio in (4, 6, 14) else .03)))
     Br, Pr = mat("#ffffff", .25, verniz=1), mat("#1a1226", .2, verniz=1); r.olhos = []
     for sx in (-1, 1):
         esfera("olho", .062, (sx * .068, -.052, .105), Br, (1, .5, 1.12), r, 28); p = esfera("pupila", .031, (sx * .068 + .008, -.083, .098), Pr, (1, .4, 1.1), r, 20); esfera("brilho", .009, (sx * .068 + .018, -.096, .112), mat("#ffffff", .3, emite=1), (1, .5, 1), r, 10)
         caixa("sobr", (.085, .02, .018), (sx * .07, -.075, .188), Pr, .008, r, (0, sx * (-.42 if frio in (2, 6) else .34), 0))
-        if frio in (4, 6): continue
+        if frio in (4, 6, 14): continue
         if frio == 3 and sx < 0: r.sobra = vazio("pernas", (0, 0, 0), r)  # somem dentro da parca: o alto delas aparecia na gola
         tubo("perna", [(sx * .07, 0, -.0), (sx * .08, 0, -.14), (sx * .1, -.005, -.262)], .021, mat("#26222e", .5), r.sobra if frio == 3 else r, lados=12); esfera("sapato", .05, (sx * .105, -.03, -.272), mat("#ff6b35", .4, verniz=.6), (1, 1.45, .6), r, 20)
     r.placa = r; r.area = (-.13, .13, -.04, .2)  # a legenda desvia do rosto
     if frio == 6: esfera("boca", .034, (0, -.052, -.01), mat("#7a1226", .5), (1.5, .4, .55), r, 20); return  # só o busto furioso, na janela da porta
-    if frio == 4:  # só a peça, sem membros nem mala: contorno claro e grosso contra os vãos pretos; r.sobra = o que fica para fora do vão, em ciano (vermelho sumia na faixa vermelha dela)
-        tubo("borda", [((p[0] - x) * e, -.036, (p[1] - y) * e) for p in _cantos(max(B, key=lambda z: len(z["p"]))["p"], .008)], .021, mat("#fff6df", .4, emite=.55), r, True, lados=10, passos=1)
+    if frio in (4, 14):  # só a peça, sem membros nem mala: contorno claro e grosso contra os vãos pretos; r.sobra = o que fica para fora do vão, em ciano (vermelho sumia na faixa vermelha dela)
+        tubo("borda", [((p[0] - x) * e, -.036, (p[1] - y) * e) for p in _cantos(max(B, key=lambda z: len(z["p"]))["p"], .008)], .017 if frio == 14 else .021, mat("#fff6df", .4, emite=.55), r, True, lados=10, passos=1)
         r.sobra = vazio("sobra", (0, 0, 0), r); placa_mapa("sobra_m", M["belgica_sobra"]["m"], -.062, -.05, mat("#35e6ff", .6, emite=.75, tex="liso"), r.sobra, None, e, (x, y))
-        for z in M["belgica_sobra"]["m"]: tubo("sobra_b", [((p[0] - x) * e, -.05, (p[1] - y) * e) for p in _cantos(z["p"], .008)], .016, mat("#f4feff", .6, emite=.9, tex="liso"), r.sobra, True, lados=8, passos=1)
+        for z in M["belgica_sobra"]["m"]: tubo("sobra_b", [((p[0] - x) * e, -.05, (p[1] - y) * e) for p in _cantos(z["p"], .008)], .014 if frio == 14 else .016, mat("#f4feff", .6, emite=.9, tex="liso"), r.sobra, True, lados=8, passos=1)
         esfera("boca", .03, (0, -.052, .0), mat("#7a1226", .5), (1.25, .4, .8), r, 20); return
     esfera("boca", .03, (0, -.052, .0), mat("#7a1226", .5), (1.25, .4, .8), r, 20)
     if frio == 2:  # do lado de fora, os dois punhos no ar
@@ -194,6 +195,43 @@ def _belgica_pousa(r, B, x, y, e):
     r.placa = r; r.area = (-.2, .2, -.30, .32)
 
 
+def _belgica_neve(r, B, x, y, e):
+    """a Bélgica que pisa na parte livre do Alasca: treme, solta vapor pela boca e veste um casaco azul-claro de pelo branco que fecha logo abaixo da boca. Os pés ficam em z = -.30"""
+    y0 = y - .03; Pr, Br, Cl = mat("#1a1226", .2, verniz=1), mat("#ffffff", .25, verniz=1), mat("#fffaf0", .45, emite=.5); r.olhos = []
+    for z, cor in zip(M["belgica_faixas"], ("#26222e", "#ffd23c", "#f0364a")): placa_mapa("faixa", z, -.05, .05, mat(cor, .45, tex="vinil", verniz=.6), r, None, e, (x, y0))
+    tubo("borda", [((p[0] - x) * e, -.036, (p[1] - y0) * e) for p in _cantos(max(B, key=lambda z: len(z["p"]))["p"], .008)], .020, Cl, r, True, lados=10, passos=1)
+    for sx in (-1, 1):
+        esfera("olho", .066, (sx * .070, -.052, .108), Br, (1, .5, 1.12), r, 28); esfera("pupila", .033, (sx * .070, -.085, .108), Pr, (1, .4, 1.1), r, 20); esfera("brilho", .010, (sx * .070 + .010, -.099, .122), mat("#ffffff", .3, emite=1), (1, .5, 1), r, 10)
+        caixa("sobr", (.085, .02, .018), (sx * .072, -.077, .192), Pr, .008, r, (0, sx * .26, 0))
+        tubo("perna", [(sx * .080, 0, -.14), (sx * .0825, -.002, -.20), (sx * .085, -.005, -.262)], .028, mat("#26222e", .5), r, lados=12); esfera("bota", .062, (sx * .088, -.03, -.268), mat("#ff6b35", .4, verniz=.6), (1, 1.4, .62), r, 24)
+    q = r.trocas = {"coxas": vazio("coxas", (0, 0, 0), r)}  # somem dentro do casaco: apareciam no decote
+    for sx in (-1, 1): tubo("coxa", [(sx * .072, 0, .02), (sx * .076, 0, -.06), (sx * .08, 0, -.145)], .028, mat("#26222e", .5), q["coxas"], lados=12)
+    q["boca_frio"], q["boca_ri"] = _boca("boca_g", 0, r, .012, .042), _boca("boca_g", 1, r, .018, .055)
+    Cz, Cs, Pe, Bt = mat("#8fdcff", .6, tex="pano"), mat("#4fb2ea", .6, tex="pano"), mat("#ffffff", .9, tex="trico"), mat("#2f6fb8", .4, verniz=.6)
+    a = r.agasalho = vazio("agasalho", (0, 0, 0), r); n, m = 48, 15
+    # corpo do casaco: uma peça só, ombro mais alto que o decote, saia aberta; costuras rasas em vez de gomos
+    def anel(k, u):
+        t = k * W2 / n; c, s = math.cos(t), math.sin(t); f = (abs(c) ** 3.2 + abs(s) ** 3.2) ** (-1 / 3.2); rx, ry = (.262 + .042 * u ** 1.5) * (.90 + .10 * min(1, u / .16)), .098 + .022 * u; X, Y = rx * c * f, ry * s * f
+        topo = (-.040 if s < 0 else .02) + .085 * min(1, abs(X) / .27) ** 2 if s < 0 else .03 + .01 * abs(c); g = 1 + .030 * abs(math.sin(math.pi * u * 4)) ** .5; return X * g, Y * g, topo + (-.222 - topo) * u
+    malha("casaco", [anel(k, j / (m - 1)) for j in range(m) for k in range(n)], [(j * n + k, (j + 1) * n + k, (j + 1) * n + (k + 1) % n, j * n + (k + 1) % n) for j in range(m - 1) for k in range(n)], [Cz], a, True)
+    forro = [(x_ * .96, y_ * .96, z_ - .012) for x_, y_, z_ in (anel(k, 0) for k in range(n))] + [(0, 0, -.040)]; malha("forro", forro, [(k, (k + 1) % n, n) for k in range(n)], [Pe], a, True)
+    tubo("gola", [anel(k, 0) for k in range(0, n, 2)], .034, Pe, a, True, lados=14); tubo("barra_c", [anel(k, 1) for k in range(0, n, 2)], .030, Pe, a, True, lados=12)
+    fr = lambda u, w=.004: (0, anel(36, u)[1] - w, anel(36, u)[2]); tubo("fecho", [fr(j / 8) for j in range(1, 9)], .022, Pe, a, lados=12)
+    for u in (.34, .58, .82): p_ = fr(u, .024); cil("botao", .017, .014, p_, Bt, (math.pi / 2, 0, 0), a, 18)
+    for sx in (-1, 1): X, Y, Z = anel(36 + sx * 6, .66); caixa("bolso", (.105, .02, .066), (sx * .150, -.126, Z), Cs, .008, a); caixa("aba", (.115, .026, .020), (sx * .150, -.130, Z + .032), Pe, .008, a)
+    for nome, pts in (("bracos_ar", ((.24, -.03, .02), (.345, -.05, .02), (.372, -.07, .13))), ("bracos_puxa", ((.27, -.03, -.03), (.345, -.09, -.075), (.29, -.165, -.115)))):
+        v = q[nome] = vazio("bracos_g", (0, 0, 0), r)
+        for sx in (-1, 1): tubo("braco", [(sx * u, w, h) for u, w, h in pts], .024, mat("#26222e" if sx < 0 else "#f0364a", .5), v, lados=12); esfera("mao", .038, (sx * pts[2][0], pts[2][1], pts[2][2] + (.02 if nome == "bracos_ar" else 0)), mat("#fff3df", .5), pai=v, seg=16)
+        v = q[nome + "_c"] = vazio("bracos_g", (0, 0, 0), r); P2 = tuple(p + (k_ - p) * .78 for p, k_ in zip(pts[1], pts[2]))
+        for sx in (-1, 1): tubo("manga", [(sx * u, w, h) for u, w, h in (*pts[:2], P2)], .050, Cz, v, lados=14); esfera("punho", .048, (sx * P2[0], P2[1], P2[2]), Pe, (1, 1, .8), v, 16)
+    g = vazio("gorro_g", (0, 0, 0), r); esfera("gorro", .15, (.0, .0, .338), Cz, (1.12, .80, .70), g, 32); tubo("barra", [(.160 * math.cos(k * W2 / 24), .108 * math.sin(k * W2 / 24), .268) for k in range(24)], .032, Pe, g, True, lados=12); esfera("pompom", .050, (.0, 0, .452), Pe, pai=g, seg=18)
+    q["neve_pes"] = vazio("neve_g", (0, 0, 0), r)
+    for sx, u, w, h in ((-1, .085, -.062, .034), (1, .078, -.068, .032), (0, .10, -.030, .034), (-1.7, .035, -.04, .022), (1.7, .040, -.05, .026)): esfera("neve_pe", 1, (sx * .10, w, -.314), mat("#ffffff", .8, tex="neve"), (u * .85, .070, h * .72), q["neve_pes"], 20)
+    r.vapor = []
+    for k in range(15): v = vazio("vapor", (0, 0, 0), r); esfera("bafo", 1, (0, 0, 0), mat("#ffffff", 1, alfa=.30, emite=.5, tex="liso"), (1, .7, .85), v, 18); r.vapor.append(v)
+    r.mexe2 = [g] + list(q.values()) + r.vapor; r.placa = r; r.area = (-.2, .2, -.05, .22)
+
+
 LAJE, LAJE_H0, LAJE_X0 = math.radians(36), -.47, .335  # inclinação da laje, latitude que encosta na neve e longitude do meio
 
 
@@ -254,6 +292,27 @@ def alasca_chao(r, c):
     for sx in (-1, 1): cil("poste", .012, .64, (sx * .15, .012, .32), mat("#8a4a26", .7, tex="madeira"), pai=q, seg=12)
     caixa("et_m", (.44, .024, .125), (0, 0, .59), Ou, .012, q); caixa("et_f", (.418, .028, .103), (0, -.003, .59), mat("#0f3f3c", .5), .010, q); texto("et_t", "ALASKA", .088, (0, -.020, .59), mat("#ffffff", .5, emite=.3), prof=.005, pai=q)
     for sx in (-1, 0, 1): esfera("neve_pl", .035, (sx * .14, 0, .652), Ne, (2.2, .8, .5), q, 14)
+
+
+def alasca_neve(r, c):
+    """o Alasca deitado numa rampa de neve: chão em que se pisa, na mesma escala do Texas que está nele. c = cor da parte livre; r.sombras = sombras coladas na laje"""
+    Ge, La, Bo, Ne = mat(c or "#7fd6f7", .6, tex="neve", emite=.35 if c else 0), mat("#3f8fd0", .5, tex="neve"), mat("#1f5fb0", .5), mat("#f4faff", .7, tex="neve"); vs, ts, lv, lf = [], [], [], []
+    for z in M["alasca"]:
+        n = len(z["p"]); b = len(vs); vs += [laje_ponto(*q) for q in z["p"]]; ts += [tuple(b + k for k in t) for t in z["t"]]
+        a = len(lv); lv += [laje_ponto(*q) for q in z["p"]] + [laje_ponto(*q, -.075) for q in z["p"]]; lf += [(a + k, a + n + k, a + n + (k + 1) % n, a + (k + 1) % n) for k in range(n)]
+    malha("laje", vs, ts, [Ge], r); malha("laje_l", lv, lf, [La], r); b = max(M["alasca"], key=lambda z: len(z["p"]))["p"]; bs = []
+    for q in b:  # costa muito recortada vira um novelo de tubo: a borda pula os pontos colados
+        if not bs or math.hypot(q[0] - bs[-1][0], q[1] - bs[-1][1]) > .013: bs.append(q)
+    tubo("borda", [laje_ponto(x, h, .004) for x, h in _cantos(bs, .02)], .0072, Bo, r, True, lados=8, passos=1)
+    nx, ny = 72, 60; gx, gy = [-1.45 + 2.9 * i / nx for i in range(nx + 1)], [-.32 + 2.24 * j / ny for j in range(ny + 1)]  # o monte: a laje sai de dentro dele
+    malha("monte_neve", [(X, Y, laje_neve(X, Y)) for Y in gy for X in gx], [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)], [mat("#eef6ff", .6, tex="neve")], r, True)
+    g = vazio("inclina", (0, 0, 0), r); g.rotation_euler = (LAJE - math.pi / 2, 0, 0); g.location = laje_ponto(LAJE_X0, 0)
+    a, x, y = M["texas_no_alasca"]; o = vazio("texas", (x - LAJE_X0, 0, y), g); gi = vazio("giro", (0, 0, 0), o); gi.rotation_euler = (0, -math.radians(a), 0); Co = mat("#8a4a26", .55, tex="pano")
+    placa_mapa("fundo", M["texas"], -.026, 0, mat("#120c1c", .8), gi, Co); tubo("borda_t", [(p[0], -.030, p[1]) for p in _cantos(M["texas"][0]["p"])], .0042, Co, gi, True, lados=8, passos=1)
+    for k, p in enumerate(M["pecas"]): placa_mapa("pais", p["m"], -.044, -.022, mat("#3fc1a0" if p["n"] == "Qatar" else CORES[(k * 7 + k // 10 * 3) % len(CORES)], .45, tex="vinil", verniz=.6), gi)
+    r.sombras = []
+    for k in range(2): q = vazio("sombra_l", (0, 0, 0), g); plano("sombra_p", 1, 1, (0, 0, 0), mat("#000000", 1, alfa=.62, tex="sombra"), q, (math.pi / 2, 0, 0)); r.sombras.append(q)
+    r.mexe2 = r.sombras
 
 
 def alasca(r, c, nome=None):

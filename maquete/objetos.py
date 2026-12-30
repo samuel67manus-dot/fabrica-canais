@@ -378,6 +378,9 @@ def _porta(r, c, estrago=0):
     for k in range(3): cil("raio", .005, .11, (0, 0, 0), Am, (0, k * math.pi / 3, 0), v, 10)
     esfera("miolo", .015, (0, -.006, 0), Aco, pai=v, seg=16)
     caixa("trinco", (.05, .03, .022), (.245, -.02, 0), Aco, .004, f)
+    if estrago == 19:  # poeira que salta das frestas do batente em cada pancada
+        r.mexe2 = []
+        for k in range(42): q = vazio("po", (0, 0, 0), r); [esfera("po_m", r_, v_, mat("#ffe6bd", 1, tex="liso", alfa=.34, emite=.25), (1, 1, .85), q, 12) for r_, v_ in ((.62, (0, 0, 0)), (.46, (-.62, .1, .12)), (.40, (.60, -.1, .20)), (.36, (.12, .1, .62)), (.30, (-.30, 0, -.55)))]; r.mexe2.append(q)
     if estrago in (6, 7):  # tranca: duas barras de aço atravessadas e um cadeado; caem sozinhas quando a porta abre (6 = clarão atrás, 7 = clarão e sem folha solta)
         r.trava = t = vazio("trava", (0, 0, 0), r); Lj, Za = mat("#ffb400", .35, .2, verniz=.8), mat("#231a3a", .5)
         for z in (.205, -.235):
@@ -393,8 +396,8 @@ def _porta(r, c, estrago=0):
     if estrago in (4, 6): return
     # estrago 1 e 2: a pancada de fora estufa a chapa num calombo redondo; no 3 (sem calombo: ninguém entendia o que era) duas presas furam a chapa e abrem pétalas de metal
     Vi, Mf, Cl = mat("#2a1a5e", .7), mat("#fff0d0", .3, verniz=.7), mat(clareia(c or "#12a89a", .5), .5, emite=.45)
-    for x, z, q, g in (((.133, -.16, .1, 1),) if estrago == 1 else ((.133, .165, .105, 1), (.12, -.17, .09, 2)) if estrago == 2 else ((.10, .155, .085, 1), (.165, -.165, .095, 2), (.133, .0, .10, 3)) if estrago == 9 else ()):
-        if estrago == 9: pf = vazio("amasso", (0, 0, 0), f); r.amassos = getattr(r, "amassos", []) + [pf]  # 9: um calombo por pancada, na hora dela ('arromba')
+    for x, z, q, g in (((.133, -.16, .1, 1),) if estrago == 1 else ((.133, .165, .105, 1), (.12, -.17, .09, 2)) if estrago == 2 else ((.10, .155, .085, 1), (.165, -.165, .095, 2), (.133, .0, .10, 3)) if estrago in (9, 19) else ()):
+        if estrago in (9, 19): pf = vazio("amasso", (0, 0, 0), f); r.amassos = getattr(r, "amassos", []) + [pf]  # 9: um calombo por pancada, na hora dela ('arromba')
         else: pf = f
         n, m = 60, 12; borda = lambda a: q * (1 + .1 * math.sin(2 * a + g) + .06 * math.sin(3 * a + 2 * g)); vs = []
         for u in range(m):
@@ -584,10 +587,10 @@ def _texas(r, c, estrago=0): mapas.texas(r, c, estrago)
 def _alasca(r, c): mapas.alasca(r, c)
 
 
-def _alasca_chao(r, c): mapas.alasca_chao(r, c)
+def _alasca_chao(r, c, estrago=0): (mapas.alasca_neve if estrago == 15 else mapas.alasca_chao)(r, c)
 
 
-def _vao_maior(r, c): mapas.vao_aceso(r)
+def _vao_maior(r, c, estrago=0): mapas.vao_aceso(r, estrago == 14)
 
 
 def _vaos5(r, c): mapas.vaos5(r)
@@ -876,7 +879,7 @@ def etiqueta(r, s, cor):
 def faz(nome, cor, pai, rotulo=None, estrago=0, andou=None):
     """monta o objeto sob um vazio novo; nome fora da lista vira uma caixa de papelão (nunca quebra o vídeo)"""
     r = vazio("o_" + nome, pai=pai); r.rotation_mode = "XYZ"
-    FEITOS.get(nome, FEITOS.get(PARECIDOS.get(nome, ""), _caixa))(r, cor, *([estrago] if nome in ("porta", "belgica", "texas", "placa", "alce", "cofre", "cao", "corvo", "filhote", "mae_corvo", "cartaz", "plateia_viva") else [rotulo, estrago] if nome in ("lua_mapa", "folha_mapa", "preco") or nome in FN.FEITOS else [estrago] if nome == "relogio" and estrago else [rotulo] if nome in ("pais", "bando", "letreiro", "bloco", "compras") else []))
+    FEITOS.get(nome, FEITOS.get(PARECIDOS.get(nome, ""), _caixa))(r, cor, *([estrago] if nome in ("porta", "belgica", "texas", "alasca_chao", "vao_maior", "placa", "alce", "cofre", "cao", "corvo", "filhote", "mae_corvo", "cartaz", "plateia_viva") else [rotulo, estrago] if nome in ("lua_mapa", "folha_mapa", "preco") or nome in FN.FEITOS else [estrago] if nome == "relogio" and estrago else [rotulo] if nome in ("pais", "bando", "letreiro", "bloco", "compras") else []))
     r.nome_obj = nome
     if rotulo and nome not in ("corvo", "filhote", "mae_corvo", "letreiro", "bloco", "bando", "rede", "cabo", "plateia_viva", "pais", "alasca", "lua_mapa", "folha_mapa", "preco", "compras") and nome not in FN.FEITOS: etiqueta(r, rotulo, cor)
     if rotulo and nome == "alasca": mapas.cara_alasca(r)

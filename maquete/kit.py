@@ -91,7 +91,7 @@ def _unico(nome):
 
 
 class Obj:
-    __slots__ = ("name", "parent", "rotation_mode", "_l", "_r", "_q", "_s", "malha", "mats", "dimensions", "folha", "ponteiro", "nome_obj", "mexe", "arcos", "placa", "area", "vida", "risco", "presas", "conta", "pecas", "sinal", "tapa", "nomes", "olhos", "trava", "cadeado", "chave", "eixo_c", "medalhao", "facho", "lm", "mexe2", "tex0", "neve_v", "sombras", "linhas", "altos", "agasalho", "sobra", "numero", "amassos", "cai", "mente", "trocas", "cacos", "moldes", "nums", "livre", "pulo", "partes")
+    __slots__ = ("name", "parent", "rotation_mode", "_l", "_r", "_q", "_s", "malha", "mats", "dimensions", "folha", "ponteiro", "nome_obj", "mexe", "arcos", "placa", "area", "vida", "risco", "presas", "conta", "pecas", "sinal", "tapa", "nomes", "olhos", "trava", "cadeado", "chave", "eixo_c", "medalhao", "facho", "lm", "mexe2", "tex0", "neve_v", "sombras", "linhas", "altos", "agasalho", "sobra", "numero", "amassos", "cai", "mente", "trocas", "cacos", "moldes", "nums", "livre", "pulo", "partes", "vapor")
     def __init__(s, nome, malha=None, mats=(), pai=None, pos=(0, 0, 0), rot=(0, 0, 0)):
         s.name, s.malha, s.mats, s.parent = _unico(nome), malha, list(mats), pai; s.rotation_mode = "XYZ"
         s._l, s._r, s._q, s._s = V(pos), Euler(rot), Quaternion(), V((1, 1, 1))
