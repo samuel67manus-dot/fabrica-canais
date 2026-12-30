@@ -1,4 +1,4 @@
-"""Prova dos motores 3D no GitHub, sem canal, sem publicar nada: tempo de render de um vídeo inteiro em cada motor e, se pedido,
+"""Prova dos motores 3D no GitHub, sem canal, sem publicar nada: tempo de render de um trecho (12 s; PROVA_SEGUNDOS muda) em cada motor e, se pedido,
 uma encomenda de verdade ao Claude em cada um. uso: python ferramentas/prova_motores.py <pasta> [maquete|massinha|encomenda ...]"""
 import json
 import os
@@ -36,6 +36,11 @@ def props_massinha(pasta: Path):
     return {"duracao": total, "direcao": {"paleta": "tiny"}, "elenco": [host], "boca": [0] * (int(total * 30) + 2), "legendas": [], "planos": planos}
 
 
+def corta(pr: dict, s: float) -> dict:
+    s = min(s, pr["duracao"])
+    return {**pr, "duracao": s, "planos": [{**p, "d": min(p["d"], s - p["t"])} for p in pr["planos"] if p["t"] < s - .05]}
+
+
 def main() -> int:
     pasta = Path(sys.argv[1]).resolve(); pasta.mkdir(parents=True, exist_ok=True); quais = sys.argv[2:] or ["maquete", "massinha"]; linhas, falhas = [], 0
     for nome, motor, monta in (("maquete", maquete, props_maquete), ("massinha", massinha, props_massinha)):
@@ -43,8 +48,8 @@ def main() -> int:
             continue
         p = pasta / nome; p.mkdir(exist_ok=True)
         try:
-            pr = monta(p); ini = time.time(); motor.renderizar(pr, p / "narracao.wav", p / "video.mp4"); s = time.time() - ini
-            linhas.append(f"{nome}: vídeo de {pr['duracao']:.1f} s em {s / 60:.1f} min ({os.cpu_count()} núcleos), {(p / 'video.mp4').stat().st_size / 1e6:.1f} MB")
+            pr = corta(monta(p), float(os.environ.get("PROVA_SEGUNDOS", "12"))); ini = time.time(); motor.renderizar(pr, p / "narracao.wav", p / "video.mp4"); s = time.time() - ini
+            linhas.append(f"{nome}: vídeo de {pr['duracao']:.1f} s em {s / 60:.1f} min, {s / pr['duracao']:.0f} s por segundo de vídeo ({os.cpu_count()} núcleos), {(p / 'video.mp4').stat().st_size / 1e6:.1f} MB")
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(p / "video.mp4"), "-vf", "fps=0.5,scale=216:384,tile=8x3", "-frames:v", "1", str(pasta / f"{nome}.jpg")], check=True)
         except Exception as e:  # a prova conta o que falhou e segue para o próximo motor
             falhas += 1; linhas.append(f"{nome}: FALHOU: {str(e)[:900]}")
