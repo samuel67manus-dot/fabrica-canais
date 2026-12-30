@@ -124,3 +124,21 @@ def test_defeito_medido_volta_para_a_prancheta_antes_do_render(tmp_path):
     def sem_motor(p, pasta): raise config.ErroFabrica("sem node")
     assert m.sem_defeito(N(conferir=sem_motor), 0, {"v": 0}, tmp_path, None) == (0, {"v": 0})
     assert m.sem_defeito(N(), 0, {"v": 0}, tmp_path, None) == (0, {"v": 0})   # motor sem a medida: nada muda
+
+
+def test_afinar_fica_com_a_prancheta_de_maior_nota(tmp_path):
+    from types import SimpleNamespace as N
+    from fabrica import __main__ as m
+    def roda(notas, vezes=3, defeitos=0):
+        seq, feitas = iter(notas), []
+        def refaz(fb, pr): feitas.append((pr.k, fb)); n = N(k=len(feitas), planos=[N(trecho="t")]); return n, {"v": n.k}
+        motor = N(conferir=lambda p, pasta: [], parados=lambda p, pasta, maximo: [{"plano": 1}])
+        def julga(info):
+            assert info[0]["trecho"] == "t"; x = next(seq)
+            if x is None: raise config.ErroFabrica("sem juiz")
+            return N(nota=x, problemas=[f"p{x}"], correcoes="c")
+        (pr, p), ns = m.afinar(motor, N(k=0, planos=[N(trecho="t")]), {"v": 0}, tmp_path, refaz, julga, vezes)
+        return pr.k, [n["nota"] for n in ns], [k for k, _ in feitas]
+    assert roda([7, 8, 7.5]) == (1, [7, 8, 7.5], [0, 1])     # a 3ª parte da melhor (1) e perde
+    assert roda([8.6]) == (0, [8.6], [])                       # já passou: não gasta outra leitura
+    assert roda([7, None]) == (0, [7], [0]) and roda([None]) == (0, [], [])

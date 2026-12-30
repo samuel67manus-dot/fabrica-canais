@@ -159,6 +159,35 @@ def sem_defeito(motor, pr, p25: dict, pasta: Path, refaz) -> tuple:
     return melhor[1] if melhor else atual
 
 
+def afinar(motor, pr, p25: dict, pasta: Path, refaz, julga, vezes: int) -> tuple:
+    """30/12, massinha: a prancheta é julgada em quadros parados (uns 5 min) e refeita até `vezes` antes dos 25 min de render. Fica a de
+    maior nota; aqui nada é reprovado de vez: quem decide é o juiz do vídeo pronto, com a nota mínima de sempre."""
+    melhor, atual, notas = None, (pr, p25), []
+    for n in range(1, vezes + 1):
+        atual = sem_defeito(motor, *atual, pasta, refaz)
+        try:
+            info = motor.parados(atual[1], pasta, maximo=34)
+            for q in info:
+                q["trecho"] = atual[0].planos[q["plano"] - 1].trecho
+            v = julga(info)
+        except ErroFabrica as e:
+            log(f"[prancheta] sem nota nos parados ({str(e)[:200]}); sigo com a que tenho")
+            return (melhor[1] if melhor else atual), notas
+        log(f"[prancheta] quadros parados {n}/{vezes}: juiz {v.nota}/10" + (f" ({'; '.join(v.problemas)})" if v.problemas else ""))
+        notas.append({"etapa": "prancheta", "nota": v.nota, "problemas": v.problemas})
+        if melhor is None or v.nota > melhor[0]:
+            melhor = (v.nota, atual, v)
+        if v.nota >= juiz.NOTA_APROVA or n == vezes:
+            break
+        try:  # parte sempre da melhor, com o que o juiz viu nela
+            atual = refaz(f"o juiz viu um quadro parado por plano e deu {melhor[0]}/10. Problemas: {'; '.join(melhor[2].problemas)}. "
+                          f"Corrija: {melhor[2].correcoes}", melhor[1][0])
+        except ErroFabrica as e:
+            log(f"[prancheta] sem versão nova ({str(e)[:200]})")
+            break
+    return melhor[1], notas
+
+
 def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", pauta_forcada: str | None = None,
              roteiro_piloto: dict | None = None) -> dict:
     """versao 'curta' serve YouTube e TikTok; 'completa' (62-80 s) é só do TikTok, quando a conta de lá
@@ -295,7 +324,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     guardado = None    # (rot, origem, cenas, palavras, duracao, nota, motivos) do roteiro já aprovado: a volta refaz só a prancheta
     notas_etapas = []
     melhor_roteiro = None  # (nota, texto da versão, problemas, correções): a reescrita parte da melhor versão, não da última
-    contexto_escritor = contexto
+    contexto_escritor = contexto + ("\n" + motor3d.NOTA_ROTEIRO if em_maquete and not regras_novas and hasattr(motor3d, "NOTA_ROTEIRO") else "")
     if em_etapas:
         g = gancho.escolher(canal, tema, contexto, pasta, juiz_local, log)
         if g:
@@ -416,7 +445,13 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                                 def _refaz(fb, pr):
                                     n = orbita_fatos.montar(canal, rot.model_dump(), cenas, fb, pr, dr25)
                                     return n, orbita_fatos.props(n, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
-                                pr25, p25 = sem_defeito(motor3d, pr25, p25, pasta, _refaz)
+                                if hasattr(motor3d, "ETAPA_PRANCHETA") and not rascunho:
+                                    (pr25, p25), ns = afinar(motor3d, pr25, p25, pasta, _refaz, lambda info: juiz.julgar_prancheta(
+                                        canal, rot.model_dump(), info, pasta / "juiz-prancheta", duracao, contexto + "\n" + motor3d.CONTEXTO_JUIZ
+                                        + motor3d.ETAPA_PRANCHETA, local=juiz_local), PRANCHETAS if volta == 1 else 2)
+                                    notas_etapas += [{"volta": volta, **x} for x in ns]
+                                else:
+                                    pr25, p25 = sem_defeito(motor3d, pr25, p25, pasta, _refaz)
                             for tent in range(1, PRANCHETAS + 1) if em_etapas else ():
                                 info = motor3d.parados(p25, pasta)
                                 for q in info:
@@ -526,7 +561,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     meta = {**rot.model_dump(), "pauta": tema, "roteiro_por": origem, "nota_retencao": nota, "motivos": motivos,
             "duracao": duracao, "nota_juiz": nota_juiz, "juiz_versao": juiz.versao_ativa(), "juiz": d["juiz"], "voltas": historico,
             "brief_dados": contexto, "estrutura": estrutura, "braco": braco, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando, "avisos_leves": avisos_leves,
-            **({"etapas": notas_etapas} if em_etapas else {}),
+            **({"etapas": notas_etapas} if notas_etapas else {}),
             "emoji_animado": any(lottie_do_emoji(c.icone) for c in rot.cenas), "metodo": d.get("metodo", "short")}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     # pedido dele (19/12): nota baixa, juiz fora do ar ou skill faltando não seguram o vídeo; segue o melhor

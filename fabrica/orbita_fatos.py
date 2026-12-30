@@ -292,6 +292,7 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
         objs_3d = motor_3d(canal).catalogo(canal)
         encs = {e.nome for e in getattr(pr, "encomendas", [])} if oficina.ligada(canal) else set()
         erros += _encomendas(pr, encs, objs_3d, _motor(canal)) if oficina.ligada(canal) else []
+        erros += motor_3d(canal).regras(pr, canal) if hasattr(motor_3d(canal), "regras") else []
     if [p.cena for p in P] != sorted(p.cena for p in P):
         erros.append("os planos têm que seguir a ordem das cenas")
     for i, c in enumerate(cenas, 1):

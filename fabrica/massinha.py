@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import unicodedata
 from datetime import date
 from pathlib import Path
 from typing import Literal
@@ -39,6 +40,7 @@ def _catalogo() -> tuple[str, ...]:
 
 OBJETOS_3D = _catalogo()
 CENARIOS = tuple(re.findall(r"'(\w+)'", re.search(r"export const CENARIOS = \[(.*?)\]", (PASTA / "cenarios.js").read_text(encoding="utf-8")).group(1)))
+NATIVOS = frozenset("cachorro gato vaca coelho cavalo ovelha porco rato esquilo galinha pato pombo passaro corvo filhote mae_corvo sapo peixe abelha formiga aranha".split())
 BICHOS = "cachorro, gato, cavalo, vaca, ovelha, porco, coelho, rato, esquilo, galinha, pato, pombo, passaro, corvo, sapo, peixe, abelha, formiga, aranha"
 CONTEXTO_JUIZ = (
     "Visual deste canal (motor massinha, escolhido por comparação): stop motion de massa de modelar em 15 poses por segundo, com marcas de mão e "
@@ -56,9 +58,24 @@ NOTA_PRANCHETA = (
     "Tudo pisa no chão ('prof' 0 a 0.4); só sol, lua, nuvem, estrela, coracao e gota ficam no alto. Ave no alto pousa sozinha na cerca, no fio ou no 'mourao'. "
     "Tamanho: com 'tam' 1 o bicho ou objeto tem um terço da altura do quadro 'corpo'; protagonista de 1.4 a 2, coadjuvante de 0.7 a 1. "
     "Quem segura usa 'mao_dir' ou 'mao_esq' com 'segura_frente', 'oferece' ou 'segura_alto'; quem encosta usa 'toca' ('0:lado', '0:segura', '0:abraca'): o motor chega o ator perto e leva a mão até o objeto. "
+    "'cheiro' é nuvem verde de fedor que ondula (use para pum, lixo e bafo; nunca 'nuvem'). "
+    "O ASSUNTO é o astro: ao lado do apresentador, o bicho ou o objeto da fala fica da altura dele ou maior; nos 6 primeiros segundos pelo menos um plano é só a cara do assunto, em 'medio' ou 'close'. "
+    "QUANDO A FALA DIZ QUE ALGO MUDA (enche, aperta, incha, trava, quebra, estoura), a tela mostra a mudança: 'tam' maior a cada aparição, 'cresce', 'treme', outro 'rotulo' de humor ou uma 2ª peça do estado final. O mesmo objeto igual em 3 planos é erro. "
+    "O QUE É PLANTADO VOLTA IGUAL: o objeto que o apresentador mostra no começo (balde, chave, caixa) é o mesmo nome de 'coisas' na recompensa; nunca outro parecido nem embutido numa encomenda. "
+    "Quem segura algo no alto segura ao lado do gorro, nunca na frente dos olhos. "
     "Quadro 'medio' e 'close' mostram a cara (de quem fala ou do bicho); 'geral' só para o lugar ou a ação larga. Não repita fundo e quadro em planos seguidos, nem a mesma pose. "
     "Todo número dito na fala entra em 'numero' no plano em que é dito, com até 12 letras (a placa é pendurada no alto). O juiz olha sem som: em cada plano a tela mostra o que a fala diz naquele instante, "
     "a coisa citada muda de estado NA palavra e a mão do apresentador faz alguma coisa. No último plano ele toca o objeto do gancho.\n")
+
+
+NOTA_ROTEIRO = (
+    "Este vídeo é stop motion de massinha: o que segura é ver um PERSONAGEM (o bicho ou a coisa do assunto, com cara) passando por algo. Conte como uma historinha com quem quer o quê, o que dá errado e a virada, mesmo quando a estrutura do dia é lista ou contagem. "
+    "Cada frase tem de virar uma imagem concreta que dá para esculpir e que ACONTECE na tela (alguém faz, algo cresce, trava, cai, foge); órgão, válvula e processo por dentro do corpo em no máximo 2 frases, sempre com uma comparação que se vê. "
+    "O bicho do assunto aparece em mais da metade das frases. Não anuncie lista ('three weird things follow', 'watch this'): entre direto na primeira. O objeto plantado no começo volta no fim.")
+ETAPA_PRANCHETA = (
+    "\n\nETAPA PRANCHETA: nada foi renderizado. Você vê um quadro parado por plano, na ordem, com o trecho da fala. A nota é a chance de o vídeo pronto, com este roteiro e estes planos, segurar o público até o fim, na mesma régua do vídeo pronto. "
+    "Não cobre movimento, som nem o texto do roteiro. Em 'problemas' diga o plano e o que falta para a imagem contar o trecho sem som: assunto pequeno ou tapado, coisa que não muda quando a fala diz que muda, objeto trocado entre planos, "
+    "planos seguidos com a mesma composição, quadro 0 fraco. Em 'correcoes', diga plano a plano o que mostrar, com objetos simples de esculpir.")
 
 
 class CoisaMassa(CoisaFato):
@@ -86,6 +103,33 @@ ESQUEMA, ESQUEMA_ENCOMENDA = PranchetaMassa, PranchetaMassaEncomenda
 def catalogo(canal: dict) -> tuple[str, ...]:
     """os objetos da casa e, com `encomendas: true`, as peças de massinha que a oficina já guardou"""
     return OBJETOS_3D if not canal or not oficina.ligada(canal) else tuple(sorted({*OBJETOS_3D, *oficina.estante("massinha")}))
+
+
+def _palavras(t: str) -> set[str]:
+    t = "".join(c for c in unicodedata.normalize("NFD", t.lower()) if not unicodedata.combining(c))
+    return set(re.findall(r"[a-z]{4,}", t.replace("_", " ")))
+
+
+def regras(pr, canal: dict) -> list[str]:
+    """regras da prancheta só da massinha: o que o juiz cobrou no 1º ensaio automático e vale para qualquer vídeo"""
+    erros, P = [], pr.planos
+    soltos = {c.obj for p in P for c in p.coisas} | {m for p in P for a in p.atores for m in (a.mao_esq, a.mao_dir) if m}
+    encs = {e.nome: e for e in getattr(pr, "encomendas", [])}
+    guardadas = {n: d["descricao"] for n, d in oficina.estante("massinha").items()} if oficina.ligada(canal) else {}
+    for n in sorted(soltos & ({*encs, *guardadas})):
+        nome, tudo = _palavras(n), _palavras(n) | _palavras(encs[n].descricao if n in encs else guardadas[n])
+        if b := sorted(nome & NATIVOS):
+            erros.append(f"'{n}': o bicho '{b[0]}' já existe na casa, com rosto e movimento; use '{b[0]}' em 'coisas' e encomende só a outra parte, sem o bicho")
+        elif r := sorted(o for o in soltos - {n} if o in OBJETOS_3D and o not in NATIVOS and len(o) > 3 and o in tudo):
+            erros.append(f"'{n}' traz '{r[0]}' dentro, e '{r[0]}' também aparece solto: o público vê dois diferentes. Encomende sem ele e ponha '{r[0]}' ao lado")
+    vezes: dict[str, list] = {}
+    for p in P:
+        for c in p.coisas:
+            if c.obj in encs or c.obj in guardadas: vezes.setdefault(c.obj, []).append(c)
+    for n, l in sorted(vezes.items()):
+        if len(l) >= 3 and max(c.tam for c in l) < 1.25 * min(c.tam for c in l) and len({c.mov for c in l}) < 3:
+            erros.append(f"'{n}' aparece {len(l)} vezes do mesmo jeito; faça mudar com a fala: 'tam' que cresce a cada aparição (pelo menos 1.3x do menor para o maior), 'cresce', 'treme' ou outra peça para o estado final")
+    return erros
 
 
 # ---------- peça encomendada: o texto passa por uma peneira e a execução é sempre em caixa fechada
@@ -161,6 +205,7 @@ SISTEMA_PECA = ("Você é escultor de massinha em código. Escreve UMA função 
 NOTA_ENCOMENDA = (
     "ENCOMENDA DE OBJETO: se o objeto ou o bicho DO ASSUNTO não existe na lista acima nem nas peças prontas abaixo, declare em 'encomendas' (até 4) e use o nome em 'coisas' ou nas mãos. "
     "Só para o que a fala cita e ninguém reconheceria trocado por outro da lista; cenário, enfeite e o que já existe não se encomenda (demora e pode falhar). Prefira 1 ou 2, e use cada uma em vários planos. "
+    "Bicho da lista nunca se encomenda, nem junto com outra coisa (cavalo com mangueira): use o bicho da casa, que tem rosto, humor e movimento, e encomende só a outra parte. Uma encomenda é um objeto só: não descreva dentro dela outro objeto que também aparece solto no vídeo. "
     "A descrição diz o que faz reconhecer; 'tamanho_cm' é o de verdade (dá a proporção), visto de frente. Na cena vale 'tam' como nos outros: tam 1 = um terço da altura do quadro 'corpo', não importa o tamanho real. "
     "Peça de massinha é inteira: deixe 'mexe' vazio; se tem olhos, ela pisca, olha e respira sozinha. Aceita 'mov' fica, surge, cai, vem, vira, gira, treme, balanca, flutua, cresce, sobe, cruza_* e voa_camera; 'rumo' vira a peça (0 = de frente, 90 = de lado); "
     "'toca' só '0:lado', '0:segura' ou '0:abraca'. Não leva 'rotulo' nem 'estrago'. Se o juiz achou uma encomenda feia, declare de novo o mesmo nome com a descrição corrigida.\n")
@@ -281,7 +326,8 @@ def _frase(q: dict) -> str:
 def conferir(props: dict, pasta: Path) -> list[dict]:
     """Só a conferência, sem desenhar (segundos): pé no apoio, coisa flutuando, mão que não toca, rosto cortado ou tapado, coisa fora do quadro, texto cortado."""
     r = _desenha(props, Path(pasta).resolve() / "massinha", [{"plano": i, "tempos": [], "saida": None} for i in range(len(props["planos"]))], 270, 480, confere=True)
-    return [q for x in r for q in x["problemas"] if q["tipo"] != "ajuste"]
+    enc = props.get("encomendas") or {}
+    return [q for x in r for q in [*(q for q in x["problemas"] if q["tipo"] != "ajuste"), *_tamanhos(props["planos"][x["plano"]], x["plano"] + 1, x.get("ocupa"), enc)]]
 
 
 def parados(props: dict, pasta: Path, maximo: int = 16) -> list[dict]:
@@ -298,11 +344,34 @@ def parados(props: dict, pasta: Path, maximo: int = 16) -> list[dict]:
         nome = f"p{i + 1:02d}-{t:05.1f}s.jpg"
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(trab / "parados" / f"{i:02d}.png"), "-q:v", "3", str(saida / nome)], check=True)
         q = {"arquivo": nome, "plano": i + 1, "t": round(t, 1), "trecho": pl.get("trecho", ""), "quadro": pl.get("quadro", ""), "fundo": pl.get("fundo", ""), "numero": (pl.get("numero") or {}).get("texto", "")}
-        if ruins := [x for x in feitos[i]["problemas"] if x["tipo"] != "ajuste"]:
+        if ruins := [x for x in feitos[i]["problemas"] if x["tipo"] != "ajuste"] + _tamanhos(pl, i + 1, feitos[i].get("ocupa"), props.get("encomendas") or {}):
             q["conferencia"] = "; ".join(x["o"] for x in ruins)
             print("[massinha] " + "; ".join(map(_frase, ruins)), flush=True)
         info.append(q)
     return info
+
+
+LEGENDA = (.752, .812)  # faixa da legenda na altura do quadro (centro em 1500 de 1920)
+ASSUNTO_MIN = {"corpo": .5, "medio": .5, "geral": .4}  # o assunto perto de quem apresenta: fração da altura dele (medida no piloto do corvo: .5 a .9)
+
+
+def _tamanhos(plano: dict, n: int, ocupa: dict | None, encomendas: dict) -> list[dict]:
+    """assunto miúdo ao lado do apresentador (ou sozinho) e legenda em cima da cara do bicho: os dois pontos que o juiz mais cobrou no 1º ensaio"""
+    o, erros = ocupa or {}, []
+    vivas = {c["obj"] for c in plano.get("coisas") or [] if (c["obj"] in NATIVOS or c["obj"] in encomendas) and not c.get("atras") and (c.get("prof") or 0) < .5
+             and c.get("mov") not in ("foge", "decola", "cruza_dir", "cruza_esq", "rasante", "voa_camera", "chove", "cresce", "surge", "vem")}
+    tams = [(max(c["y1"] - c["y0"], (c["x1"] - c["x0"]) * .5625), c["n"]) for c in o.get("coisas", []) if c["n"] in vivas]
+    if tams:
+        maior, nome = max(tams); atores = [c["y1"] - c["y0"] for c in o.get("cabecas", [])]
+        if atores and plano.get("quadro") in ASSUNTO_MIN and maior < ASSUNTO_MIN[plano["quadro"]] * max(atores):
+            erros.append({"plano": n, "tipo": "assunto_pequeno", "o": f"'{nome}' é o assunto e tem só {maior / max(atores):.0%} da altura de quem apresenta; aumente o 'tam' dele em {ASSUNTO_MIN[plano['quadro']] * max(atores) / maior * 1.25:.1f}x ou tire o apresentador do plano"})
+        elif not atores and maior < .3:
+            erros.append({"plano": n, "tipo": "assunto_pequeno", "o": f"'{nome}' está sozinho e ocupa só {maior:.0%} da altura do quadro; aumente o 'tam' ou use quadro 'medio'"})
+    for r in o.get("rostos", []):
+        cobre = min(r["y1"], LEGENDA[1]) - max(r["y0"], LEGENDA[0])
+        if r["n"] in vivas and cobre > .35 * (r["y1"] - r["y0"]):
+            erros.append({"plano": n, "tipo": "legenda_no_rosto", "o": f"a legenda passa em cima dos olhos de '{r['n']}'; aumente o 'tam' dele, traga para mais perto ('prof' menor) ou use quadro 'medio'"})
+    return erros
 
 
 def _marca(props: dict, i: int) -> str:

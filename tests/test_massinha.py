@@ -269,3 +269,27 @@ def test_peca_encomendada_roda_em_caixa_fechada(tmp_path):
     assert "xyz" not in s.stdout and ",65534," in s.stdout, s.stdout + s.stderr
     p = filme({"coisas": [coisa("bolinha")]}, encomendas={"bolinha": {"massinha": PECA}})
     assert massinha.conferir(p, tmp_path / "c") == []
+
+
+def _pr(coisas, encs=()):
+    from types import SimpleNamespace as N
+    return N(planos=[N(coisas=[N(obj=o, tam=t, mov=v) for o, t, v in l], atores=[]) for l in coisas], encomendas=[N(nome=n, descricao=d) for n, d in encs])
+
+
+def test_regras_do_primeiro_ensaio():
+    c = {"motor_25d": {"ligado": True, "motor": "massinha", "encomendas": True}}
+    assert "use 'cavalo'" in massinha.regras(_pr([[("cavalo_sonda", 1, "fica")]], [("cavalo_sonda", "um cavalo com sonda no nariz")]), c)[0]
+    r = massinha.regras(_pr([[("balde", 1, "fica")], [("mangueira", 1, "fica")]], [("mangueira", "mangueira verde que cai num balde cinza")]), c)
+    assert len(r) == 1 and "'balde' também aparece solto" in r[0]
+    igual, muda = [[("estomago", 1.7, "fica")]] * 3, [[("estomago", 1.2, "fica")], [("estomago", 1.5, "treme")], [("estomago", 1.9, "fica")]]
+    e = [("estomago", "bolsa rosa com cara triste e tampa vermelha")]
+    assert "3 vezes do mesmo jeito" in massinha.regras(_pr(igual, e), c)[0] and massinha.regras(_pr(muda, e), c) == []
+
+
+def test_assunto_pequeno_e_legenda_na_cara():
+    p = {"quadro": "corpo", "coisas": [coisa("cavalo")]}
+    cx = lambda n, y0, y1: {"n": n, "x0": .3, "x1": .5, "y0": y0, "y1": y1}
+    o = {"coisas": [cx("cavalo", .6, .8)], "cabecas": [cx("host", .3, .8)], "rostos": [cx("cavalo", .76, .8)]}
+    assert [q["tipo"] for q in massinha._tamanhos(p, 1, o, {})] == ["assunto_pequeno", "legenda_no_rosto"]
+    o = {"coisas": [cx("cavalo", .3, .8)], "cabecas": [cx("host", .3, .8)], "rostos": [cx("cavalo", .35, .45)]}
+    assert massinha._tamanhos(p, 1, o, {}) == [] and massinha._tamanhos(p, 1, None, {}) == []
