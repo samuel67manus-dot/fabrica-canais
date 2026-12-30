@@ -107,6 +107,23 @@ def test_todas_as_poses_e_todo_o_catalogo_montam(tmp_path):
     assert pes == []
 
 
+NOVOS = ("cavalo", "ovelha", "porco", "rato", "esquilo", "pato", "pombo")
+
+
+def test_bichos_novos_estao_no_catalogo_e_na_nota():
+    for n in NOVOS:
+        assert n in massinha.OBJETOS_3D and n in massinha.BICHOS.split(", ") and n in massinha.NOTA_PRANCHETA
+
+
+@com_motor
+def test_bichos_novos_montam_sem_problema(tmp_path):
+    """de frente, de lado, comendo, sozinhos e com o apresentador encostando a mão; 'abraca' na raça nova vai com uma mão só"""
+    so = lambda n, **k: {"fundo": "tbf_quintal", "atores": [], "coisas": [coisa(n, x=540) | k]}
+    pl = [q for n in NOVOS for q in (so(n), so(n, mov="come"), so(n, mov="espia", rumo=90, rotulo="desconfia"), {"fundo": "tbf_quintal", "atores": [ator(toca="0:lado")], "coisas": [coisa(n)]})]
+    pl += [{"fundo": "tbf_quintal", "atores": [ator(toca="0:abraca")], "coisas": [coisa("cavalo", tam=t)]} for t in (1, 1.5, 2)] + [{"coisas": [coisa("cavalo", mov="bebe"), coisa("tigela", x=560, tam=1)]}]
+    assert massinha.conferir(filme(*pl), tmp_path) == []
+
+
 @com_motor
 def test_objeto_desconhecido_e_erro_claro(tmp_path):
     with pytest.raises(ErroFabrica, match="submarino"):

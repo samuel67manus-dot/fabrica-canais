@@ -33,13 +33,13 @@ def _catalogo() -> tuple[str, ...]:
     """nomes que o motor sabe esculpir (lidos dos arquivos)"""
     o, b, e = ((PASTA / n).read_text(encoding="utf-8") for n in ("objetos.js", "bichos.js", "especiais.js"))
     nomes = set(re.findall(r"^    (\w+): \(", o[o.index("  const O = {"):], re.M)) | set(re.findall(r"^  O\.(\w+) = (?!undefined)", o, re.M)) | set(re.findall(r", (moita|arbusto): \(", o))
-    nomes |= set(re.findall(r"(\w+): \{ cor:", b[b.index("RACAS = {"):])) | {"corvo", "filhote", "mae_corvo", "passaro", "galinha", "sapo", "peixe", "abelha", "formiga", "aranha", "cao"}
+    nomes |= set(re.findall(r"(\w+): \{ cor:", b[b.index("RACAS = {"):])) | {"corvo", "filhote", "mae_corvo", "passaro", "galinha", "pato", "pombo", "sapo", "peixe", "abelha", "formiga", "aranha", "cao"}
     return tuple(sorted(nomes | set(re.findall(r"^    (\w+): \(", e[e.index("  const E = {"):], re.M))))
 
 
 OBJETOS_3D = _catalogo()
 CENARIOS = tuple(re.findall(r"'(\w+)'", re.search(r"export const CENARIOS = \[(.*?)\]", (PASTA / "cenarios.js").read_text(encoding="utf-8")).group(1)))
-BICHOS = "cachorro, gato, vaca, coelho, galinha, passaro, corvo, sapo, peixe, abelha, formiga, aranha"
+BICHOS = "cachorro, gato, cavalo, vaca, ovelha, porco, coelho, rato, esquilo, galinha, pato, pombo, passaro, corvo, sapo, peixe, abelha, formiga, aranha"
 CONTEXTO_JUIZ = (
     "Visual deste canal (motor massinha, escolhido por comparação): stop motion de massa de modelar em 15 poses por segundo, com marcas de mão e "
     "movimento em trancos de propósito; um plano por pedaço de fala (1 a 2 s), o número dito pendurado numa placa de massinha e a legenda embaixo. "
