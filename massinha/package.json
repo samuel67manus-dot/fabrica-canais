@@ -1,0 +1,8 @@
+{
+  "name": "massinha",
+  "private": true,
+  "type": "module",
+  "description": "Motor de massinha da fábrica: lê o props.json da prancheta e desenha em stop motion (three.js, sem tela).",
+  "dependencies": { "gl": "10.0.0-rc.1", "pngjs": "^7.0.0", "three": "0.162.0" },
+  "engines": { "node": ">=22" }
+}

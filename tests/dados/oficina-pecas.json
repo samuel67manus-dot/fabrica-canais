@@ -1,0 +1,67 @@
+[
+ {
+  "encomenda": {
+   "nome": "sapo",
+   "descricao": "sapo verde de brejo sentado, de frente, gordo e baixo, olhos saltados no alto da cabeça, boca larguíssima com sorriso de canto a canto, papo claro que infla, barriga creme, pintas escuras nas costas, patas de trás dobradas dos lados e dedos com bolinhas na ponta",
+   "tamanho_cm": [
+    9.0,
+    8.0,
+    7.0
+   ],
+   "mexe": "o papo incha e murcha; os olhos piscam de leve não precisa"
+  },
+  "codigo": "def _sapo(r, c):\n    base = c or \"#4fb342\"\n    Vd, Cl, Es = mat(base, .45, verniz=.7), mat(\"#f6efb4\", .5, verniz=.5), mat(clareia(base, .6), .5, verniz=.5)\n    corpo, cr = (0, .06, -.10), (.215, .20, .165)\n    cab, hr = (0, -.07, -.015), (.225, .165, .125)\n    esfera(\"corpo\", 1, corpo, Vd, cr, r)\n    esfera(\"cabeca\", 1, cab, Vd, hr, r)\n    esfera(\"barriga\", 1, (0, -.055, -.15), Cl, (.165, .13, .125), r)\n    P = mexe(\"papo\", (0, -.13, -.075), r, eixo=\"X\", graus=9, ritmo=1.5)\n    esfera(\"bolsa\", 1, (0, -.01, -.01), Cl, (.15, .105, .075), P)\n    for x in (-1, 1):\n        esfera(\"palpebra\", 1, (x * .115, -.10, .10), Vd, (.078, .078, .078), r)\n        esfera(\"coxa\", 1, (x * .20, .09, -.19), Vd, (.095, .15, .105), r)\n        tubo(\"canela\", [(x * .24, .16, -.20), (x * .27, .04, -.255), (x * .25, -.06, -.275)], .034, Vd, r, fim=.8)\n        tubo(\"braco\", [(x * .15, -.09, -.10), (x * .20, -.16, -.17), (x * .155, -.19, -.265)], .036, Vd, r, fim=.8)\n        for k in (-1, 0, 1):\n            for nome, px, py in ((\"dedo_f\", x * .155, -.19), (\"dedo_t\", x * .25, -.07)):\n                q = (px + k * .046, py - .062 + abs(k) * .015, -.276)\n                tubo(nome, [(px, py, -.262), q], .019, Vd, r, passos=2)\n                esfera(\"bolinha\", .027, q, Es, (1, 1, .9), r, 12)\n        esfera(\"narina\", .010, casca(cab, hr, x * 9, 22), Es, pai=r, seg=12)\n    olhos((0, -.165, .105), .115, .056, r)\n    tubo(\"boca\", [casca(cab, hr, a, -4 + (abs(a) / 62) ** 2 * 16, .002) for a in range(-62, 63, 31)], .010, mat(\"#3a1420\", .5), r)\n    for lado, cima, t in ((150, 40, .045), (205, 52, .055), (180, 20, .05), (120, 48, .035), (235, 25, .04), (90, 62, .03)):\n        esfera(\"pinta\", t, casca(corpo, cr, lado, cima, -t * .3), Es, (1, 1, .5), r, 16)\n"
+ },
+ {
+  "encomenda": {
+   "nome": "frasco_perfume",
+   "descricao": "frasco de perfume de luxo dos anos 20: vidro retangular grosso com os cantos arredondados, líquido âmbar dentro, etiqueta branca com PARIS escrito, gargalo dourado e tampa facetada de cristal com fitinha preta no pescoço",
+   "tamanho_cm": [
+    6.0,
+    3.0,
+    9.0
+   ],
+   "mexe": "a tampa abre para trás"
+  },
+  "codigo": "def _frasco_perfume(r, c):\n    Vi = mat(\"#bfe4f2\", .06, alfa=.2, verniz=1)\n    Li = mat(c or \"#ffa51f\", .12, verniz=1)\n    Ou, Pr, Br = mat(\"#f2c14e\", .22, 1), mat(\"#1c1830\", .5, verniz=.5), mat(\"#fffaf0\", .6, tex=\"papel\")\n    caixa(\"vidro\", (.40, .19, .36), (0, 0, -.12), Vi, .045, r)\n    caixa(\"liquido\", (.37, .165, .27), (0, 0, -.145), Li, .035, r)\n    Cr = mat(\"#cfeaf7\", .08, verniz=1)\n    caixa(\"fundo\", (.40, .19, .045), (0, 0, -.2775), Cr, .015, r)\n    caixa(\"ombro\", (.36, .16, .035), (0, 0, .025), Cr, .015, r)\n    caixa(\"moldura\", (.262, .012, .152), (0, -.096, -.135), Pr, .005, r)\n    caixa(\"etiqueta\", (.245, .014, .135), (0, -.099, -.135), Br, .005, r)\n    texto(\"letras\", \"PARIS\", .064, (0, -.108, -.125), Pr, prof=.004, pai=r)\n    caixa(\"filete\", (.17, .012, .008), (0, -.103, -.175), Ou, .002, r)\n    torno(\"gargalo\", [(0, .04), (.095, .04), (.10, .055), (.085, .07), (.07, .08), (.07, .115), (.08, .12), (.08, .135), (0, .135)], Ou, pai=r)\n    tubo(\"fita\", roda(12, .078, (0, 0, .095)), .012, Pr, r, True)\n    for x in (-1, 1):\n        tubo(\"laco\", [(0, -.085, .095), (x * .05, -.10, .125), (x * .085, -.095, .095), (x * .05, -.10, .07), (0, -.085, .095)], .010, Pr, r)\n        tubo(\"ponta_fita\", [(0, -.088, .09), (x * .025, -.11, .055), (x * .04, -.112, .02)], .010, Pr, r)\n    esfera(\"no\", .018, (0, -.092, .095), Pr, pai=r)\n    T = mexe(\"tampa\", (0, .07, .135), r, eixo=\"X\", graus=-75, modo=\"abre\")\n    cil(\"cristal_a\", .075, .055, (0, -.07, .03), Cr, (0, 0, 0), T, 8, .115)\n    cil(\"cristal_b\", .115, .075, (0, -.07, .095), Cr, (0, 0, 0), T, 8, .06)\n    esfera(\"miolo\", .035, (0, -.07, .065), Ou, pai=T)\n"
+ },
+ {
+  "encomenda": {
+   "nome": "estante_livros",
+   "descricao": "estante de madeira de quatro prateleiras cheia de livros coloridos de alturas diferentes, alguns tombados e uma pilha deitada, um vaso de planta em cima",
+   "tamanho_cm": [
+    90.0,
+    30.0,
+    180.0
+   ],
+   "mexe": ""
+  },
+  "codigo": "def _estante_livros(r, c):\n    base = c or \"#a8622e\"\n    Md, Fu = mat(base, .5, tex=\"madeira\", verniz=.3), mat(clareia(base, .55), .7, tex=\"madeira\")\n    L, F = .30, .11\n    caixa(\"fundo\", (.29, .012, .50), (0, .045, -.04), Fu, .003, r)\n    for x in (-1, 1): caixa(\"lateral\", (.018, F, .53), (x * .146, 0, -.035), Md, .006, r)\n    pisos = [-.285, -.165, -.045, .075, .215]\n    for z in pisos: caixa(\"prateleira\", (.30, F, .018), (0, 0, z), Md, .005, r)\n    caixa(\"rodape\", (.30, .10, .02), (0, .004, -.29), Md, .004, r)\n    cores = [\"#e8413c\", \"#2f7fd0\", \"#ffb400\", \"#3bb46a\", \"#8b4fd8\", \"#ff7a3c\", \"#f4ead2\", \"#16a5a5\"]\n    n = 0\n    for p, z0 in enumerate(pisos[:4]):\n        chao, vao = z0 + .009, pisos[p + 1] - z0 - .018\n        x = -.132\n        fim = .02 if p == 1 else .06 if p == 2 else .118\n        while_ = 0\n        for k in range(14):\n            e = acaso(.016, .027); h = vao * acaso(.66, .94)\n            if x + e > fim: break\n            cor = cores[n % 8]; n += 3 if k % 2 else 1\n            caixa(\"livro\", (e, .080, h), (x + e / 2, -.008, chao + h / 2), mat(cor, .5, verniz=.4), .003, r)\n            caixa(\"faixa\", (e * 1.02, .082, .008), (x + e / 2, -.008, chao + h * .78), mat(\"#fff0c8\", .5), .001, r)\n            x += e + .001\n        if p == 1:\n            for j in range(3): caixa(\"deitado\", (.094 - j * .01, .078, .022), (.078, -.008, chao + .011 + j * .022), mat(cores[(j * 3 + 1) % 8], .5, verniz=.4), .003, r)\n            esfera(\"globo\", .017, (.078, -.01, chao + .080), mat(\"#ffb400\", .4, verniz=.6), pai=r)\n        if p == 2: caixa(\"tombado\", (.022, .080, .092), (x + .030, -.008, chao + .049), mat(\"#e8413c\", .5, verniz=.4), .003, r, (0, -.42, 0))\n    torno(\"vaso\", [(0, .224), (.026, .224), (.036, .262), (.040, .266), (.040, .276), (0, .276)], mat(\"#ff7a3c\", .6), (-.06, 0, 0), pai=r)\n    Vd = mat(\"#3bb46a\", .5, verniz=.4)\n    for k in range(7):\n        a = k * W2 / 7; tubo(\"folha\", [(-.06, 0, .27), (-.06 + .025 * math.cos(a), .02 * math.sin(a), .30), (-.06 + .055 * math.cos(a), .035 * math.sin(a), .285)], .010, Vd, r, fim=.4)\n"
+ },
+ {
+  "encomenda": {
+   "nome": "caranguejo",
+   "descricao": "caranguejo vermelho de praia, casca oval larga com pintinhas, duas pinças grandes erguidas abertas na frente, quatro pernas finas dobradas de cada lado, olhos em hastes e boca brava",
+   "tamanho_cm": [
+    22.0,
+    14.0,
+    12.0
+   ],
+   "mexe": "as pinças abrem e fecham batendo; as pernas balançam"
+  },
+  "codigo": "def _caranguejo(r, c):\n    base = c or \"#e8412c\"\n    Vm, Es, Cl = mat(base, .4, verniz=.75), mat(clareia(base, .68), .45, verniz=.6), mat(\"#ffd9a8\", .5, verniz=.5)\n    casco, cr = (0, .03, -.14), (.185, .125, .085)\n    esfera(\"casco\", 1, casco, Vm, cr, r)\n    esfera(\"barriga\", 1, (0, .02, -.175), Cl, (.165, .115, .065), r)\n    for lado, cima, t in ((0, 58, .018), (35, 45, .014), (-35, 45, .014), (150, 50, .016), (-150, 50, .016), (90, 62, .013), (-90, 62, .013)):\n        esfera(\"pinta\", t, casca(casco, cr, lado, cima), Cl, (1, 1, .5), r, 12)\n    for x in (-1, 1):\n        for k in range(4):\n            J = mexe(\"perna\", (x * (.135 - k * .012), -.02 + k * .042, -.165), r, eixo=\"Y\", graus=6, ritmo=2.2, fase=k * .25)\n            y = (k - 1.2) * .035\n            tubo(\"coxa\", [(0, 0, 0), (x * .07, y * .5, .045), (x * .125, y, .02)], .019, Vm, J, fim=.85)\n            tubo(\"pe\", [(x * .125, y, .02), (x * .145, y * 1.2, -.06), (x * .13, y * 1.3, -.13)], .016, Es, J, fim=.3)\n        tubo(\"braco\", [(x * .13, -.05, -.13), (x * .20, -.12, -.10), (x * .185, -.15, -.02)], .028, Vm, r, fim=1.1)\n        B = mexe(\"pinca\", (x * .185, -.15, -.01), r, eixo=\"Y\", graus=x * 8, ritmo=1.3, fase=.5 if x > 0 else 0)\n        esfera(\"palma\", 1, (0, 0, .035), Vm, (.062, .042, .058), B)\n        tubo(\"dedo_fixo\", [(x * .03, 0, .06), (x * .062, 0, .115), (x * .03, 0, .175)], .030, Vm, B, fim=.3)\n        D = mexe(\"dedo\", (-x * .032, 0, .065), B, eixo=\"Y\", graus=x * 16, ritmo=1.3)\n        tubo(\"dedo_solto\", [(0, 0, 0), (-x * .022, 0, .045), (x * .012, 0, .095)], .024, Es, D, fim=.3)\n        tubo(\"haste\", [(x * .055, -.06, -.08), (x * .062, -.085, -.02)], .015, Vm, r)\n    olhos((0, -.098, .005), .062, .040, r, bravo=1)\n    tubo(\"boca\", [casca(casco, cr, a, -4 - (abs(a) / 24) ** 2 * 9, .001) for a in (-24, -12, 0, 12, 24)], .008, mat(\"#4a0f16\", .5), r)\n"
+ },
+ {
+  "encomenda": {
+   "nome": "esponja",
+   "descricao": "esponja de louça de duas camadas: bloco amarelo macio cheio de furos de tamanhos diferentes embaixo e fibra verde áspera em cima, com espuma branca e bolhas escorrendo num canto",
+   "tamanho_cm": [
+    11.0,
+    7.0,
+    4.5
+   ],
+   "mexe": ""
+  },
+  "codigo": "def _esponja(r, c):\n    base = c or \"#ffd02e\"\n    Am, Fu = mat(base, .85, tex=\"reboco\"), mat(clareia(base, .62), .9)\n    Vd, Ve = mat(\"#2f9a4c\", .95, tex=\"trico\"), mat(\"#1f7438\", .95)\n    X, Y = .30, .19\n    caixa(\"bloco\", (2 * X, 2 * Y, .165), (0, 0, -.2175), Am, .035, r)\n    caixa(\"fibra\", (2 * X - .004, 2 * Y - .004, .062), (0, 0, -.108), Vd, .018, r)\n    for k in range(14):\n        t = acaso(.010, .026); x = -.255 + (k % 7) * .085 + acaso(-.018, .018); z = (-.175 if k < 7 else -.252) + acaso(-.014, .014)\n        esfera(\"furo\", 1, (x, -Y, z), Fu, (t, .006, t * acaso(.75, 1)), r, 14)\n    for s in (-1, 1):\n        for k in range(8):\n            t = acaso(.010, .024); esfera(\"furo\", 1, (s * X, -.13 + (k % 4) * .085, (-.178 if k < 4 else -.25) + acaso(-.01, .01)), Fu, (.006, t, t * .85), r, 14)\n    for k in range(10):\n        t = acaso(.010, .024); esfera(\"furo\", 1, (-.24 + (k % 5) * .12, Y, -.175 if k < 5 else -.25), Fu, (t, .006, t * .9), r, 14)\n    for k in range(16):\n        x, y = acaso(-.25, .25), acaso(-.15, .15); a = acaso(0, 3)\n        tubo(\"fio\", [(x, y, -.082), (x + .04 * math.cos(a), y + .04 * math.sin(a), -.070), (x + .08 * math.cos(a), y + .08 * math.sin(a), -.082)], .007, Ve, r, passos=3)\n    Es = mat(\"#ffffff\", .3, verniz=.8)\n    for x, y, z, t in ((.20, -.13, -.075, .055), (.26, -.10, -.09, .045), (.14, -.16, -.085, .04), (.25, -.17, -.12, .05), (.19, -.195, -.14, .042), (.23, -.20, -.19, .036), (.21, -.205, -.235, .026), (.28, -.15, -.16, .036)):\n        esfera(\"espuma\", t, (x, y, z), Es, pai=r)\n    Bo = mat(\"#bfeaff\", .05, alfa=.45, verniz=1)\n    for x, y, z, t in ((.13, -.10, -.045, .032), (.215, -.12, -.005, .030), (.27, -.21, -.10, .022)): esfera(\"bolha\", t, (x, y, z), Bo, pai=r)\n"
+ }
+]

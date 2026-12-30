@@ -18,6 +18,13 @@ class ErroFabrica(Exception):
     """Erro com mensagem curta e clara, sem dados sensíveis."""
 
 
+def regra(nome: str, reserva: str = "") -> str:
+    """Texto de regra do dono que não fica neste repositório público: vem de regras_privadas/ (ou da pasta em FABRICA_REGRAS).
+    Sem o arquivo, devolve a reserva e a fábrica segue com as regras de sempre."""
+    arq = Path(os.environ.get("FABRICA_REGRAS") or RAIZ / "regras_privadas") / f"{nome}.txt"
+    return arq.read_text(encoding="utf-8") if arq.is_file() else reserva
+
+
 def carregar_canal(slug: str) -> dict:
     if not re.fullmatch(r"[a-z0-9-]{2,40}", slug or ""):
         raise ErroFabrica("nome de canal inválido")
@@ -32,8 +39,9 @@ def carregar_canal(slug: str) -> dict:
 
 
 def canais_cadastrados() -> list[str]:
-    """Todos os yaml, inclusive os canais novos que ainda não existem no YouTube (ativo: false)."""
-    return sorted(p.stem for p in (RAIZ / "canais").glob("*.yaml"))
+    """Todos os yaml, inclusive os canais novos que ainda não existem no YouTube (ativo: false).
+    `amostra: true` não é canal (cópia de um yaml para testar visual): só abre por carregar_canal, nunca entra em rodada."""
+    return sorted(p.stem for p in (RAIZ / "canais").glob("*.yaml") if not re.search(r"^amostra:\s*true\b", p.read_text(encoding="utf-8"), re.M))
 
 
 def canal_ativo(slug: str) -> bool:

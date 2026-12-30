@@ -369,6 +369,14 @@
 "luz": "#ECC3C7",
 "sombra": "#371A32"
 },
+"mb_corredor": {
+"h": 0.63,
+"lado": 0,
+"chao": "#C4B07F",
+"longe": "#B5A783",
+"luz": "#FAEFCC",
+"sombra": "#453B38"
+},
 "mb_palco": {
 "h": 0.68,
 "lado": 0,
@@ -529,6 +537,22 @@
 "luz": "#F7E5C5",
 "sombra": "#23171C"
 },
+"ptm_biblioteca": {
+"h": 0.7,
+"lado": 0,
+"chao": "#8A4F3A",
+"longe": "#2F3F9A",
+"luz": "#FFD9A0",
+"sombra": "#1C1838"
+},
+"ptm_rua73": {
+"h": 0.7,
+"lado": 0,
+"chao": "#5A4F78",
+"longe": "#D98A5A",
+"luz": "#FFCF7A",
+"sombra": "#2A1C2E"
+},
 "ptm_cofre": {
 "h": 0.7,
 "lado": 1,
@@ -634,6 +658,22 @@
 "luz": "#DBC5A9",
 "sombra": "#1B192E"
 },
+"ss_deserto": {
+"h": 0.55,
+"lado": 0,
+"chao": "#E9C98A",
+"longe": "#D9C6A6",
+"luz": "#FFF1D6",
+"sombra": "#5A4630"
+},
+"ss_doca": {
+"h": 0.64,
+"lado": 0,
+"chao": "#565969",
+"longe": "#252A3A",
+"luz": "#C6C1BD",
+"sombra": "#242131"
+},
 "ss_espaco": {
 "h": 0.64,
 "lado": 0,
@@ -650,6 +690,14 @@
 "luz": "#EAEBDB",
 "sombra": "#1B2928"
 },
+"ss_gelo": {
+"h": 0.5,
+"lado": 0,
+"chao": "#E0EBF5",
+"longe": "#9DB9E6",
+"luz": "#EAF4FF",
+"sombra": "#3A4A5C"
+},
 "ss_laboratorio": {
 "h": 0.68,
 "lado": 0,
@@ -657,6 +705,14 @@
 "longe": "#1A4886",
 "luz": "#F9EBCE",
 "sombra": "#161A30"
+},
+"ss_sala": {
+"h": 0.6,
+"lado": 0,
+"chao": "#4B2FB0",
+"longe": "#C8402E",
+"luz": "#FFE3C2",
+"sombra": "#2A1640"
 },
 "ss_salar": {
 "h": 0.6,
@@ -777,5 +833,37 @@
 "longe": "#56505A",
 "luz": "#D3C8C3",
 "sombra": "#272030"
+},
+"tbf_rua": {
+"h": 0.62,
+"lado": 0,
+"chao": "#6A6488",
+"longe": "#A9C4D8",
+"luz": "#FFF0DA",
+"sombra": "#2A2440"
+},
+"tbf_campus": {
+"h": 0.66,
+"lado": 0,
+"chao": "#D98A62",
+"longe": "#C8745A",
+"luz": "#FFF0DA",
+"sombra": "#3A2028"
+},
+"tbf_ninho": {
+"h": 0.7,
+"lado": 0,
+"chao": "#8A5A3A",
+"longe": "#9FD0DC",
+"luz": "#FFF0DA",
+"sombra": "#2E1C14"
+},
+"tbf_bairro": {
+"h": 0.7,
+"lado": 0,
+"chao": "#5CB85A",
+"longe": "#9FD0DC",
+"luz": "#FFF0DA",
+"sombra": "#2E1C14"
 }
 }

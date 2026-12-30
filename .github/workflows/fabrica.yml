@@ -134,6 +134,40 @@ jobs:
         working-directory: render
       - name: Claude Code (reserva para escrever roteiros com o plano)
         run: npm install -g @anthropic-ai/claude-code
+      - name: Que motores 3D esta rodada usa?
+        id: motor
+        env: { CANAL: "${{ needs.plano.outputs.canal }}", ITENS: "${{ github.event.inputs.itens || '' }}" }
+        run: python -m fabrica.motores "$CANAL" "$ITENS" >> "$GITHUB_OUTPUT"
+      - name: Motor maquete em cache (bibliotecas do ffmpeg e o renderizador fframes)
+        if: steps.motor.outputs.maquete == 'sim'
+        uses: actions/cache@v4
+        with:
+          path: ~/maquete-motor
+          key: maquete-ffmpeg9.1-${{ hashFiles('maquete/ff/Cargo.toml', 'maquete/ff/src/**') }}
+      - name: Motor maquete (se falhar, a fábrica segue no visual 2.5D)
+        if: steps.motor.outputs.maquete == 'sim'
+        continue-on-error: true
+        run: |
+          set -e
+          M="$HOME/maquete-motor"
+          if [ ! -x "$M/ffmaquete" ]; then
+            rm -rf "$M"; mkdir -p "$M/ffmpeg"
+            curl -fsSL https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-lgpl-shared-9.1.tar.xz | tar -xJ --strip-components=1 -C "$M/ffmpeg"
+            sudo apt-get install -y -qq libclang-dev pkg-config
+            (cd maquete/ff && FFMPEG_DIR="$M/ffmpeg" LD_LIBRARY_PATH="$M/ffmpeg/lib" cargo build --release && cp target/release/ffmaquete "$M/ffmaquete")
+          fi
+          LD_LIBRARY_PATH="$M/ffmpeg/lib" "$M/ffmaquete" 2>&1 | head -2 || true
+          { echo "FABRICA_FFMAQUETE=$M/ffmaquete"; echo "FABRICA_FF_DLLS=$M/ffmpeg/lib"; } >> "$GITHUB_ENV"
+      - name: Motor massinha em cache (three e WebGL sem tela)
+        if: steps.motor.outputs.massinha == 'sim'
+        uses: actions/cache@v4
+        with:
+          path: massinha/node_modules
+          key: massinha-${{ hashFiles('massinha/package-lock.json', 'massinha/prepara.sh') }}
+      - name: Motor massinha (se falhar, a fábrica segue no visual antigo)
+        if: steps.motor.outputs.massinha == 'sim'
+        continue-on-error: true
+        run: bash massinha/prepara.sh
       - name: Testes antes de tudo
         run: python -m pytest -q tests
       - name: Data alvo

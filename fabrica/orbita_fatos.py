@@ -22,7 +22,7 @@ from typing import Literal
 import numpy as np
 from pydantic import BaseModel, Field, ValidationError
 
-from . import orbita, skills
+from . import oficina, orbita, skills
 from .config import ErroFabrica
 from .orbita import Ator, Camera, Coisa, Desenho, Efeito, Figura, Som
 
@@ -36,18 +36,160 @@ OBJETOS_25D = ("relogio", "ampulheta", "porta", "bandeira", "carrinho", "celular
                "carro", "caneta", "tampa_caneta", "garrafa", "lata", "copo", "panela_pressao", "fosforo", "isqueiro", "ziper",
                "fita_adesiva", "microondas", "geladeira", "vaso_sanitario", "torneira", "gota", "gelo", "lampada_led", "pao_forma",
                "codigo_barras", "pote_mel", "banana", "coracao", "lua")
+SO_3D = ("piramide", "relogio_vida", "calendario", "estouro", "pegada", "floco", "berco", "mamute_velho", "placa", "cofre", "compras", "nota100", "preco", "cao", "livro_1494", "conta_72", "cracha", "cartao3", "bolso", "pistola_preco", "vara_pesca", "lanterna", "etiqueta_fio", "folha_cal", "forno", "lasanha", "magnetron", "onda", "agua", "corte_lasanha", "pontos", "carrossel", "garfo", "leque")  # só o maquete monta
 OBJETOS = orbita.OBJETOS + OBJETOS_25D
 NO_AR = orbita.NO_AR | {"planeta", "lampada_ideia", "bandeira", "pino", "relogio", "dinheiro", "cartao", "celular", "mapa", "grafico",
-                          "gota", "lua", "coracao", "codigo_barras"}
+                          "gota", "lua", "coracao", "codigo_barras", "estouro", "floco"}
 CATALOGO = json.loads((Path(__file__).parent / "cenarios_25d.json").read_text(encoding="utf-8"))
 
 
+class CoisaFato(Coisa):
+    """objeto dos canais de fatos: no 3D ganha nome escrito e dois movimentos"""
+    mov: Literal["fica", "surge", "cai", "voa_camera", "gira", "flutua", "cruza_dir", "cruza_esq", "sobe", "cresce",
+                 "treme", "balanca", "chove", "abre", "fresta", "pancada", "vem", "volta", "alarme", "ataca", "bufa", "aberta", "fecha", "enche", "encaixa", "arromba", "entra", "esvazia", "bate", "espreme", "tranca", "abre_junto", "corda", "escorrega", "dobra", "vira", "mira", "corre", "tranco", "boceja", "de_costas", "acende", "aponta", "grita", "acena", "cochicha", "espia", "pousa", "foge", "rasante", "mostra", "ergue", "grava", "xinga", "aula", "acusa", "decola"] = Field(
+        "fica", description="Só no 3D: na 'porta', 'abre' escancara, 'aberta' já começa aberta, 'fecha' bate sozinha em 0,4 s (abertura do vídeo), 'fresta' entreabre, 'tranca' (com estrago 6) já nasce trancada com o cadeado balançando, 'abre_junto' abre na mesma medida em que o ponteiro da 'volta' anda e 'pancada' leva batidas do outro lado; 'vem' traz do fundo até 'prof'; "
+        "no 'relogio', 'volta' faz o ponteiro dar uma volta até o 12 'alarme' toca no 12 e 'corda' (com estrago 1) gira a chave de dar corda, com o ponteiro no 12; no 'mamute_velho', 'bufa' sacode a cabeça e 'ataca' corre do fundo até 'prof' e ergue a tromba; 'enche' faz os países entrarem no 'texas' (ou o Texas no 'alasca') de 'de' até 'andou'; 'encaixa' faz a 'belgica' tentar, bater e girar; no 'corvo' ('rotulo' é a cara: bravo, manso, desconfia, susto, triste, esnobe, dorme) e no 'bando' (rotulo fio, cerca, rede, fila ou longe): grita, aponta (a asa vai no 1º ator), acena, cochicha, espia, pousa, foge, rasante, 'enche' (filhote imita na hora q), 'acende' (de 'de' até 'andou' passam a gritar), 'vira' (viram a cabeça); no corvo com cartaz, 'mostra' estende o papel com a asa e 'ergue' levanta com as duas; 'grava' com estrago 8 é o olho de bem perto com o apresentador refletido; 'gaiola' cai (bate no chão na mão de quem segura) e abre (solta os sete).")
+    y: int = Field(ge=-200, le=3200)
+    rumo: int = Field(0, ge=-180, le=180, description="Só no 'mamute_velho' 3D: para que lado ele olha (0 = câmera).")
+    de: float = Field(1.0, ge=0, le=1.5, description="Só com 'ataca': de que prof ele sai correndo.")
+    tam: float = Field(1.0, ge=0.15, le=40)
+    andou: float | None = Field(None, ge=0, le=1, description="Só no 'relogio' 3D: quanto da volta o ponteiro já deu (0 = 12 em ponto). Use sempre que o relógio conta a história, para ele não marcar hora qualquer.")
+    estrago: int = Field(0, ge=0, le=63, description="Na 'porta' 3D: amassados das pancadas, 1 e 2; 3 = duas presas furam a chapa; 6 = barras e cadeado, que caem quando ela abre. No 'relogio', 1 = chave de dar corda. Na 'placa', 1 = riscada com X. Na porta: 4 = porta inteira que abre para um clarão (não mostra o que há fora); 5 = os dois furos das presas, sem as presas.")
+    rotulo: str | None = Field(None, max_length=16, description="Só no 3D: nome escrito no objeto ('MILLION' no relógio, '31' no bolo). Mesma coisa = mesma cor e mesmo nome no vídeo inteiro.")
+
+
+class Acao(BaseModel):
+    """movimento de corpo inteiro capturado de ator (só no 3D): por cima da pose, o rosto continua vindo de 'chaves'"""
+    nome: Literal["cai", "leva_no_peito", "leva_na_cabeca", "empurra_forte", "senta", "sentado", "rola", "ajoelha", "agachado", "agachado_anda", "mexe", "pega", "corre", "trota",
+                  "pula", "aterrissa", "debate", "soca", "danca_solta", "joga_as_maos", "anda_calmo", "conversa"] = Field(description="cai = despenca de costas e fica no chão; leva_no_peito e leva_na_cabeca = tranco; debate = braços e pernas no ar.")
+    q: float = Field(0, ge=0, le=1, description="quando começa (0 a 1 do plano)")
+    ate: float = Field(1, ge=0, le=1, description="quando volta para a pose")
+    vel: float = Field(1, ge=.2, le=3)
+    ini: float = Field(0, ge=0, le=5, description="segundo do movimento em que começa")
+    para: float = Field(9, ge=0, le=9, description="segundo do movimento em que congela (cai com 1.0 = sentado no chão de pernas para o ar)")
+    queixo: int = Field(0, ge=-40, le=50, description="graus que a cabeça ergue, para o rosto aparecer quando o corpo se dobra")
+    rumo: int = Field(0, ge=-180, le=180, description="para onde o corpo vira: 0 = câmera, 90 = direita, -90 = esquerda, 180 = de costas")
+    dx: int = Field(0, ge=-900, le=900, description="quanto o corpo é levado para o lado, em pontos de tela")
+    dprof: float = Field(0, ge=-1, le=1)
+    voa: int | None = Field(None, ge=0, le=900, description="altura do arco no ar, em pontos de tela")
+    dura: float = Field(.5, ge=.1, le=3, description="segundos que o empurrão ou o voo leva")
+
+
+class AtorFato(Ator):
+    tam: float = Field(1.0, ge=0.3, le=2.6)
+    x: int = Field(540, ge=-300, le=1380, description="Só no 3D passa da tela (abaixo de 0 ou acima de 1080): o corpo fica fora e só o braço entra para tocar o objeto.")
+    rumo: int = Field(0, ge=-180, le=180, description="Só no 3D: para onde o corpo vira (0 = câmera, 90 = direita, 180 = de costas).")
+    dispara: int = Field(0, ge=0, le=3600, description="Só no 3D, com mov corre_*, entra_* ou vem (com vem ele vira e foge para a câmera): corrida de verdade (de lado, inclinado, joelhos altos, os dois pés no ar, poeira atrás); o número é quantos pontos de tela ele atravessa no plano (1300 = o quadro inteiro).")
+    breca: float | None = Field(None, ge=.1, le=.95, description="Só no 3D, com 'dispara' e entra_*: em que ponto do plano (0 a 1) ele freia derrapando, com o chapéu balançando.")
+    veste: float | None = Field(None, ge=0, le=.9, description="Só no 3D, em figura com 'estampa': em que ponto do plano a camiseta feia cai nela; sem o campo ela já está vestida.")
+    lampada: float | None = Field(None, ge=0, le=1, description="Só no 3D, em figura com 'estampa': brilho da lâmpada na cabeça no começo do plano; sem o campo não há lâmpada.")
+    lampada_fim: float | None = Field(None, ge=0, le=1, description="Brilho da lâmpada no fim do plano.")
+    lampada_q: float = Field(.15, ge=0, le=.9, description="Quando o brilho começa a mudar.")
+    lampada_dura: float = Field(.6, ge=.05, le=1, description="Quanto do plano a mudança de brilho leva.")
+    cabeca: int = Field(0, ge=-110, le=110, description="Só no 3D: graus que a cabeça gira além do corpo (positivo = para a direita da tela quando ele está de frente); com 'rumo' faz o rosto olhar para a câmera por cima do ombro.")
+    cabeca_fim: int | None = Field(None, ge=-110, le=110, description="Só no 3D: até onde a cabeça gira durante o plano (parte de 'cabeca').")
+    cabeca_q: float = Field(.4, ge=0, le=.95, description="Quando a cabeça começa a virar para 'cabeca_fim'.")
+    cabeca_dura: float = Field(.2, ge=.05, le=1, description="Quanto do plano a virada da cabeça leva.")
+    lampada_nasce: float | None = Field(None, ge=0, le=.9, description="Só no 3D: em que ponto do plano a lâmpada brota da tomada na nuca e sobe até o alto da cabeça; antes disso não há lâmpada.")
+    encolhe: float | None = Field(None, ge=.3, le=1, description="Só no 3D: a que fração do tamanho ele murcha, em trancos, até 80% do plano (vergonha).")
+    cobre: float | None = Field(None, ge=0, le=.9, description="Só no 3D, em figura com 'estampa': em que ponto do plano as mãos correm para tapar a camiseta.")
+    queixo: int = Field(0, ge=-30, le=40, description="Só no 3D: graus que a cabeça ergue (olhar para cima, para a lâmpada).")
+    encosta: int = Field(0, ge=0, le=25, description="Só no 3D: graus que o corpo cai para trás, apoiado na parede ou no armário atrás dele.")
+    acoes: list[Acao] = Field(default_factory=list, max_length=4)
+    caverna: float | None = Field(None, ge=0, le=.9, description="Só no 3D: máscara de homem das cavernas. 0 = já está usando; acima de 0 = ela está nas mãos e vai para o rosto nesse ponto do plano.")
+    testa: float | None = Field(None, ge=0, le=.9, description="Só no 3D, com 'caverna': quando ele levanta a máscara até a testa (0 = já nasce lá), com as duas mãos; o rosto aparece.")
+    prof: float = Field(0, ge=0, le=3.5, description="Distância no cenário; acima de 0.9 só no 3D, para quem é visto de longe.")
+    dy: int = Field(0, ge=-900, le=3000, description="Sobe (negativo) ou desce o ator em px; no 3D, 655 no quadro 'geral' é o chão visto do ninho.")
+    mascara_vem: Literal["alto", "moita"] | None = Field(None, description="Só no 3D, com 'caverna' acima de 0 e as mãos livres: de onde ela vem. 'alto' = as duas mãos já a seguram acima da cabeça e ela desce no rosto; 'moita' = ela espera pousada na moita e as mãos descem, fecham nas laterais e puxam.")
+    pega: float = Field(.2, ge=0, le=.9, description="Com mascara_vem 'moita': em que ponto do plano as mãos fecham na máscara.")
+    gesto: Literal["si", "orelha", "bochechas", "cobre"] | None = Field(None, description="Só no 3D: 'cobre' = encolhe um tanto a cada grito do bando e acaba com as duas mãos no alto da cabeça; 'si' recua e aponta o próprio peito; 'orelha' inclina o corpo com a mão em concha na orelha; 'bochechas' as duas mãos no rosto.")
+    passo: Literal["largo", "foge", "recua"] | None = Field(None, description="Só no 3D: pernas. 'largo' = passada aberta de quem avança; 'foge' = pernas já correndo no lugar, corpo torto de pânico; 'recua' = pulo para trás de susto no começo do plano.")
+    labios: bool = Field(False, description="Só no 3D: o indicador da mão direita nos lábios (silêncio).")
+    ponta: bool = Field(False, description="Só no 3D: na ponta dos pés (quem se esgueira).")
+    toca_ate: float = Field(1.01, ge=0, le=1.01, description="Só no 3D: quando a mão solta o objeto (0 a 1 do plano).")
+    aparece: float | None = Field(None, ge=0, le=.9, description="Só no 3D: em que ponto do plano (0 a 1) ele entra em cena de uma vez (o velho que surge do outro lado da marca).")
+    perde_chapeu: float | None = Field(None, ge=0, le=1, description="Só no 3D: quando o capacete voa.")
+    chapeu_lado: int = Field(1, ge=-1, le=1)
+    toca: str | None = Field(None, pattern=r"^\d:(volante|folha|ouvido|lado|sino|placa|abraca|agarra|empurra|segura|risca|ponteiro|tromba|corda|crista|rolo|puxa|beirada|pino|cobre)$", description="Só no 3D: as mãos encostam neste objeto do plano. "
+                             "'0:volante' = 1º item de 'coisas', no volante. porta: volante, folha, ouvido; relogio: lado, sino, placa, abraca (os dois braços, corpo encostado), empurra (as duas mãos na borda, com a ação empurra_forte); porta: agarra (as duas mãos no volante), segura (as duas mãos na folha, com a ação empurra_forte); calendario: risca (a mão no último dia); relogio: ponteiro (a mão empurra o ponteiro), corda (as duas mãos na chave; relógio com estrago 1 e mov corda); caixa: lado; mamute_velho: tromba, agarra (as presas). O ator fica ao lado do objeto, na mesma prof.")
+
+
+class FiguraFato(Figura):
+    estampa: bool = Field(False, description="Só no 3D: usa a camiseta feia com o rosto de um cantor de desenho (sem semelhança com ninguém).")
+    mechas: bool = Field(False, description="Só no 3D: barba comprida em mechas (velho).")
+    mascara: bool = Field(False, description="Só no 3D: máscara de ladrão nos olhos.")
+    jaleco: bool = Field(False, description="Só no 3D: jaleco branco aberto, com crachá e canetas, por cima da roupa.")
+    oculos: bool = Field(False, description="Só no 3D: óculos redondos.")
+    listras: str | None = Field(None, pattern=r"^#[0-9a-fA-F]{6}$", description="Só no 3D: listras na roupa, desta cor.")
+    chupeta: bool = Field(False, description="Só no 3D: bebê (porte 'crianca', cabelo 'gorro', tam 0.6).")
+
+
+class SomFato(Som):
+    nome: Literal["pop", "passo", "brilho", "numero", "corte", "assobio", "susto", "fogo", "impacto", "tique", "portal", "queda", "vento", "soco"]
+
+
 class NumeroFato(BaseModel):
+    texto: str = Field(max_length=12, pattern=r"\d|^HALF$|^NEVER CAUGHT$", description="Como aparece na tela, curto: '31,700', '23%', '72'.")
+    nega: bool = Field(False, description="Só no 3D: palpite errado; na metade do plano a placa cai de um lado e leva um X vermelho.")
+    q: float = Field(0, ge=0, le=.9, description="Só no 3D: em que ponto do plano (0 a 1) a placa desce; é a hora em que a fala diz o número, nunca antes.")
+    desce: float = Field(0, ge=-.12, le=.7, description="Só no 3D: quanto a placa desce do alto (negativo = sobe), em alturas de tela (quando o alto é do que ela conta).")
+    q_nega: float = Field(.42, ge=.1, le=.95, description="Só no 3D, com 'nega': em que ponto do plano vem o X (a hora do 'não' na fala).")
+    tam: float = Field(1, ge=.5, le=1, description="Só no 3D: encolhe a placa quando a fala também cita algo que está atrás dela (pirâmide, prédio).")
+    rotulo: str = Field(max_length=34, description="De onde vem o número, sem entregar a revelação antes da fala.")
+
+
+CameraFato = Literal["aproxima", "afasta", "parada", "segue_dir", "segue_esq", "orbita", "mergulho", "inclina", "sobe", "desce", "chicote", "mao", "contra", "cima"]  # contra (de baixo) e cima só no 3D
+
+
+class PlanoFato(BaseModel):
+    cena: int = Field(ge=1, description="Número da cena do roteiro (começa em 1).")
+    trecho: str = Field(description="Pedaço exato da fala desta cena que toca neste plano.")
+    piada: str = Field(description="Em uma linha: o que se VÊ e por que combina com o trecho.")
+    fundo: str = Field(description="Um dos cenários do canal (lista no pedido).")
+    luz: Literal["noite", "lampiao", "por_do_sol", "dia", "agua"]
+    quadro: Literal["geral", "corpo", "medio", "close"]
+    camera: CameraFato = "aproxima"  # type: ignore[valid-type]
+    zoom: float = Field(1, ge=.5, le=2.5, description="Só no 3D: chega a câmera perto (1.2 = 20% maior no quadro) sem trocar o 'quadro'.")
+    mira_x: int = Field(0, ge=-700, le=700, description="Só no 3D: desloca a mira, em pontos de tela (positivo = olha mais para a direita).")
+    mira_y: int = Field(0, ge=-900, le=900, description="Só no 3D: desloca a mira na altura (positivo = olha mais para baixo, menos céu).")
+    legenda_y: int = Field(0, ge=0, le=1700, description="Só no 3D: altura fixa da legenda neste plano (860 a 1680); 0 = a fábrica escolhe.")
+    mira_fundo: float = Field(0, ge=-2, le=4, description="Só no 3D: leva a câmera para o fundo do cenário, em metros (plano rente ao chão na plateia).")
+    avanca: float = Field(0, ge=0, le=14, description="Só no 3D: aproximação lenta a mais até o fim do plano (0.4 = 40% maior), na direção de avanca_x e avanca_y. Acima de 2 vira mergulho até um detalhe pequeno.")
+    avanca_x: int = Field(0, ge=-700, le=700, description="Para onde a mira anda durante 'avanca', em pontos de tela (positivo = direita).")
+    avanca_y: int = Field(0, ge=-900, le=900, description="O mesmo na altura (positivo = para baixo).")
+    penumbra: float = Field(0, ge=0, le=.9, description="Só no 3D: escurece a sala (0 = normal); a lâmpada da cabeça passa a iluminar o plano, e quando ela cai a cena cai junto.")
+    preenche: float = Field(0, ge=0, le=3, description="Só no 3D: luz de preenchimento só no rosto do 1º ator, quando a sala está escura (1 = lê bem).")
+    cam_livre: list[float] = Field(default=[], max_length=6, description="Só no 3D, para poucos planos: câmera posta na mão: [x, fundo, altura do ponto mirado em metros, altura do quadro em metros, graus por cima, graus para o lado]. Ignora zoom, mira e angulo.")
+    cam_fim: list[float] = Field(default=[], max_length=6, description="Onde a 'cam_livre' chega no fim do plano, com os mesmos seis números.")
+    angulo: int = Field(0, ge=-15, le=50, description="Só no 3D: graus a mais de câmera por cima (mostra a tampa das coisas).")
+    ceu: list[Literal["estrelas", "raios", "brilho"]] = []
+    moldura: bool = False
+    atores: list[AtorFato] = Field(default=[], max_length=4)
+    coisas: list[CoisaFato] = Field(default=[], max_length=7)
+    efeitos: list[Efeito] = Field(default=[], max_length=4)
+    numero: NumeroFato | None = None
+    sons: list[SomFato] = Field(default=[], max_length=4)
+
+
+class PranchetaFato(BaseModel):
+    estampa: bool = Field(False, description="Só no 3D: o apresentador usa a camiseta feia no vídeo inteiro.")
+    extras: list[FiguraFato] = Field(default=[], max_length=3, description="Figuras além do apresentador (gente do fato), se precisar.")
+    desenhos: list[Desenho] = Field(default=[], max_length=8)
+    planos: list[PlanoFato] = Field(min_length=12, max_length=34)
+
+
+class PranchetaEncomenda(PranchetaFato):
+    """a prancheta do canal com `encomendas: true`: pode pedir objeto que o catálogo 3D não tem (fabrica/oficina.py)"""
+    encomendas: list[oficina.Encomenda] = Field(default=[], max_length=4, description="Objetos novos do assunto, que não existem na lista nem nas peças prontas. Vazio é o normal.")
+
+
+# O mesmo esquema sem os campos e valores do 3D: é o que os canais do motor 2.5D (Remotion) pedem ao Claude e mandam ao render.
+class Numero25D(BaseModel):
     texto: str = Field(max_length=12, pattern=r"\d", description="Como aparece na tela, curto: '31,700', '23%', '72'.")
     rotulo: str = Field(max_length=34, description="De onde vem o número, sem entregar a revelação antes da fala.")
 
 
-class PlanoFato(BaseModel):
+class Plano25D(BaseModel):
     cena: int = Field(ge=1, description="Número da cena do roteiro (começa em 1).")
     trecho: str = Field(description="Pedaço exato da fala desta cena que toca neste plano.")
     piada: str = Field(description="Em uma linha: o que se VÊ e por que combina com o trecho.")
@@ -60,14 +202,27 @@ class PlanoFato(BaseModel):
     atores: list[Ator] = Field(default=[], max_length=4)
     coisas: list[Coisa] = Field(default=[], max_length=7)
     efeitos: list[Efeito] = Field(default=[], max_length=4)
-    numero: NumeroFato | None = None
+    numero: Numero25D | None = None
     sons: list[Som] = Field(default=[], max_length=3)
 
 
-class PranchetaFato(BaseModel):
+class Prancheta25D(BaseModel):
     extras: list[Figura] = Field(default=[], max_length=3, description="Figuras além do apresentador (gente do fato), se precisar.")
     desenhos: list[Desenho] = Field(default=[], max_length=8)
-    planos: list[PlanoFato] = Field(min_length=12, max_length=34)
+    planos: list[Plano25D] = Field(min_length=12, max_length=34)
+
+
+def em_3d(canal: dict) -> bool:
+    return (canal.get("motor_25d") or {}).get("motor") in ("maquete", "massinha")
+
+
+def motor_3d(canal: dict):
+    """o módulo que desenha a prancheta deste canal: massinha (stop motion) ou maquete (vinil)"""
+    if (canal.get("motor_25d") or {}).get("motor") == "massinha":
+        from . import massinha as motor  # aqui dentro: os motores importam este módulo, e só carrega quem o canal usa
+    else:
+        from . import maquete as motor
+    return motor
 
 
 # ---------- perfil do canal ----------
@@ -131,6 +286,11 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
     figs = {"host"} | {f.id for f in pr.extras}
     des = {d.id for d in pr.desenhos}
     fundos_ok = cenarios(canal)
+    no_3d = em_3d(canal)
+    if no_3d:
+        objs_3d = motor_3d(canal).catalogo(canal)
+        encs = {e.nome for e in getattr(pr, "encomendas", [])} if oficina.ligada(canal) else set()
+        erros += _encomendas(pr, encs, objs_3d, _motor(canal)) if oficina.ligada(canal) else []
     if [p.cena for p in P] != sorted(p.cena for p in P):
         erros.append("os planos têm que seguir a ordem das cenas")
     for i, c in enumerate(cenas, 1):
@@ -160,8 +320,12 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
             if a.dy < -40 and a.mov != "flutua" and not orbita._apoiado(a, p):  # type: ignore[arg-type]
                 erros.append(f"plano {n}: '{a.fig}' está no ar (dy {a.dy}) sem apoio; use dy 0, 'salto', 'flutua' ou algo embaixo")
         for o in [c.obj for c in p.coisas] + [m for a in p.atores for m in (a.mao_esq, a.mao_dir) if m]:
-            if o not in des and o not in OBJETOS:
+            if no_3d and o not in objs_3d and o not in encs:  # no 3D não há desenho livre: só o que maquete/objetos.py monta
+                erros.append(f"plano {n}: objeto '{o}' não existe no 3D; use um destes: {', '.join(objs_3d)}")
+            elif not no_3d and o not in des and o not in OBJETOS:
                 erros.append(f"plano {n}: objeto '{o}' não existe; use a lista ou desenhe em 'desenhos'")
+        if not no_3d and (any(c.mov in ("abre", "fresta", "pancada", "vem", "volta", "alarme", "ataca", "bufa", "aberta") or c.rotulo or c.estrago or c.andou is not None for c in p.coisas) or p.camera in ("contra", "cima") or any(a.toca or a.acoes for a in p.atores)):
+            erros.append(f"plano {n}: 'abre', 'vem' e 'rotulo' só existem no motor 3D")
         if not p.atores and not p.coisas and not p.numero:
             erros.append(f"plano {n}: vazio, sem ator nem objeto")
         if p.numero and any(a.dy <= 0 and p.quadro != "geral" for a in p.atores):
@@ -178,8 +342,10 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
         host = next((a for a in p.atores if a.fig == "host" and not a.caido), None)
         if not host or p.quadro == "close":
             continue
-        for c in p.coisas:
-            if c.atras or c.mov in ("cruza_dir", "cruza_esq", "voa_camera", "chove") or c.obj in ("fumaca", "cheiro") or (c.prof or 0) > host.prof + 0.05:
+        for k, c in enumerate(p.coisas):
+            if host.toca and (int(host.toca[0]) == k or host.toca.endswith("crista")):  # encostado de propósito
+                continue
+            if c.atras or c.mov in ("cruza_dir", "cruza_esq", "voa_camera", "chove") or c.obj in ("fumaca", "cheiro", "pegada") or (c.prof or 0) > host.prof + 0.05:
                 continue
             if abs(c.x - host.x) < 90 + 110 * c.tam and c.tam >= 1.1 and c.y + 150 * c.tam > 700:
                 erros.append(f"plano {n}: '{c.obj}' fica na frente do apresentador e cobre o rosto ou o corpo; afaste em x (dupla em 320 e 770), ponha mais longe (prof) ou 'atras'")
@@ -193,21 +359,29 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
                     and (c.x - 140 * c.tam < -40 or c.x + 140 * c.tam > 1120):
                 erros.append(f"plano {n}: '{c.obj}' (tam {c.tam}) em x {c.x} sai cortado na borda; traga para perto do centro "
                              f"(entre {int(100 + 140 * c.tam)} e {int(980 - 140 * c.tam)}) ou diminua")
-    if len(_nucleo(P[0].trecho)) > 4:
-        erros.append("plano 1: no máximo 4 palavras; o quadro 0 troca rápido para o 2º plano (o juiz cobra plano 1 longo)")
+    # 28/12: com o teto de 4 a frase do gancho saía partida em dois planos e o juiz cobrou ('halves' / 'your $100')
+    teto1 = 6 if no_3d else 4
+    if len(_nucleo(P[0].trecho)) > teto1:
+        erros.append(f"plano 1: no máximo {teto1} palavras; o quadro 0 troca rápido para o 2º plano (o juiz cobra plano 1 longo)")
+    if no_3d and cenas and len(_nucleo(cenas[0]["fala"])) <= 6 and sum(1 for q in P if q.cena == 1) > 1:
+        erros.append("plano 1: a frase do gancho inteira fica num plano só (cena 1 = 1 plano); o juiz cobra frase partida")
+    if no_3d and len({q.fundo for q in P if q.cena <= 2}) > 1:
+        erros.append("os planos das cenas 1 e 2 ficam no mesmo cenário, com o objeto do gancho na tela: nos 6 s iniciais "
+                     "muda só o quadro (geral, corpo, medio, close), não o lugar")
     if P[0].camera in ("chicote", "afasta"):
         erros.append("plano 1: câmera 'chicote' ou 'afasta' borra ou esconde o quadro 0; use outra")
     if not P[0].coisas:
         erros.append("plano 1: o quadro 0 mostra O OBJETO do assunto, grande (coisas com tam 1.6 ou mais), ao lado do apresentador")
     # 25/12: quadro 0 foi a queixa de 7 em 7 vídeos julgados (objeto tapado, cortado, pequeno ou entrando depois)
-    if P[0].coisas:
-        maior = max(P[0].coisas, key=lambda c: c.tam)
+    perto = [c for c in P[0].coisas if not (no_3d and (c.prof or 0) >= 0.6)]  # no 3D o que está no fundo é cenário (a porta da sala)
+    if perto:
+        maior = max(perto, key=lambda c: c.tam)
         h0 = next((a for a in P[0].atores if a.fig == 'host'), None)
         if maior.tam < 1.6 or maior.atras or maior.q > 0 or maior.mov in ('surge', 'cai', 'cruza_dir', 'cruza_esq', 'voa_camera', 'chove'):
             erros.append(f"plano 1: '{maior.obj}' tem que estar inteiro na tela desde o quadro 0: tam 1.6 ou mais, q 0, sem 'atras' e sem entrar depois (surge, cai, cruza)")
-        if h0 and abs(maior.x - h0.x) < 90 + 110 * maior.tam:
+        if h0 and not (h0.toca or '').endswith('crista') and abs(maior.x - h0.x) < 90 + 110 * maior.tam:
             erros.append(f"plano 1: o apresentador e '{maior.obj}' se tapam no quadro 0; ponha um em cada lado (dupla em 320 e 770)")
-        for c in P[0].coisas:
+        for c in perto:
             if c is not maior and (c.tam < 1.0 or abs(c.x - maior.x) < 110 * (c.tam + maior.tam)):
                 erros.append(f"plano 1: '{c.obj}' fica pequeno ou escondido atrás de '{maior.obj}' no quadro 0; aumente e afaste, ponha na mão do apresentador (mao_dir) ou tire")
         if len(P[0].coisas) > 3:
@@ -226,7 +400,7 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
     if len(sem_host) > 0.45 * len(P):
         erros.append(f"o apresentador some em {len(sem_host)} de {len(P)} planos; ele é a cara do canal: no máximo 45% sem ele")
     if dr:
-        poses = collections.Counter(k.corpo for p in P for a in p.atores if a.fig == "host" for k in {k.corpo: k for k in a.chaves}.values())
+        poses = collections.Counter(k.corpo for p in P for a in p.atores if a.fig == "host" for k in {k.corpo: k for k in a.chaves}.values() if not (k.corpo == "parado" and (a.acoes or a.toca)))  # "parado" com ação por cima é só a base do rosto
         erros += [f"o apresentador usa a pose '{n}' em {q} planos; o máximo é {orbita.MAX_POSE}" for n, q in poses.items() if q > orbita.MAX_POSE]
         if len(set(poses) & set(dr["poses"])) < 3:
             erros.append(f"use pelo menos 3 das poses do dia no apresentador ({', '.join(dr['poses'])})")
@@ -236,6 +410,36 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
         if faltam := [c for c in dr["cameras"] if not cams.get(c)]:
             erros.append(f"faltou usar a câmera do dia: {', '.join(faltam)}")
         erros += _profundidade(P, alvo_prof)
+    return erros
+
+
+def _motor(canal: dict) -> str:
+    return (canal.get("motor_25d") or {}).get("motor") or "maquete"
+
+
+def _encomendas(pr: PranchetaFato, encs: set[str], catalogo: tuple[str, ...], motor: str = "maquete") -> list[str]:
+    """regras das peças novas e das guardadas: nome livre, usada em cena, sem letreiro, mão só onde dá para pegar"""
+    casa = motor_3d({"motor_25d": {"motor": motor}}).OBJETOS_3D
+    erros, nossas = [], encs | (set(catalogo) - set(casa)); usados = {c.obj for p in pr.planos for c in p.coisas} | {m for p in pr.planos for a in p.atores for m in (a.mao_esq, a.mao_dir) if m}
+    if len(encs) < len(getattr(pr, "encomendas", [])):
+        erros.append("duas encomendas com o mesmo nome")
+    for n in sorted(encs):
+        if n in casa:
+            erros.append(f"encomenda '{n}': esse objeto já existe no catálogo; use-o sem encomendar")
+        if oficina.falhou(n, motor):
+            erros.append(f"encomenda '{n}': já tentamos e não saiu; use objetos do catálogo")
+        if n not in usados:
+            erros.append(f"encomenda '{n}' não aparece em nenhum plano; use-a ou apague")
+    for e in getattr(pr, "encomendas", []):
+        if not all(0 < v <= 1e7 for v in e.tamanho_cm) or max(e.tamanho_cm) > 60 * min(e.tamanho_cm):
+            erros.append(f"encomenda '{e.nome}': tamanho_cm {e.tamanho_cm} não serve; largura, fundo e altura em cm, nenhum menor que 1/60 do maior")
+    for n, p in enumerate(pr.planos, 1):
+        for c in p.coisas:
+            if c.obj in nossas and (c.rotulo or c.estrago or c.andou is not None):
+                erros.append(f"plano {n}: '{c.obj}' é peça encomendada: não leva 'rotulo', 'estrago' nem 'andou'")
+        for a in p.atores:
+            if a.toca and a.toca[0].isdigit() and int(a.toca[0]) < len(p.coisas) and p.coisas[int(a.toca[0])].obj in nossas and a.toca[2:] not in ("lado", "segura", "abraca"):
+                erros.append(f"plano {n}: em '{p.coisas[int(a.toca[0])].obj}' a mão só pega com 'lado', 'segura' ou 'abraca'")
     return erros
 
 
@@ -261,7 +465,13 @@ def _pedido(canal: dict, rot: dict, cenas: list[dict], dr: dict | None) -> str:
             f"Direção do canal: {m.get('direcao', '').strip()}\n\n"
             f"Fala, uma cena por linha (corte cada uma em trechos de 1 a {_alavancas(canal)[0]} palavras):\n" + "\n".join(linhas) + "\n\n"
             f"Cenários do canal (use só estes nomes):\n{cat}\n\nObjetos prontos: {', '.join(OBJETOS)}. ('carrinho' é carrinho de supermercado e 'carro' é automóvel; moto ou outro veículo se desenha em 'desenhos'. 'garrafa' e 'lata' são de refrigerante, 'copo' é de vidro com água, 'lampada_led' é lâmpada de casa apagada, 'lampada' é a de gênio.)\n"
+            + (_nota_maquete() if m.get("motor") == "maquete" else motor_3d(canal).NOTA_PRANCHETA if em_3d(canal) else "") + (oficina.nota(_motor(canal)) if oficina.ligada(canal) else "")
             + ("\n" + _texto_direcao(dr) if dr else ""))
+
+
+def _nota_maquete() -> str:
+    from . import maquete
+    return maquete.NOTA_PRANCHETA
 
 
 def dirigir(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anterior: PranchetaFato | None = None,
@@ -275,8 +485,11 @@ def dirigir(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anter
     if feedback:
         pedido += f"\nEla foi reprovada. Corrija tudo isto: {feedback}\n"
     pedido += "\nMonte a prancheta completa no esquema pedido."
-    cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(PranchetaFato.model_json_schema(), ensure_ascii=False),
+    esquema = getattr(motor_3d(canal), "ESQUEMA_ENCOMENDA", PranchetaEncomenda) if oficina.ligada(canal) else getattr(motor_3d(canal), "ESQUEMA", PranchetaFato) if em_3d(canal) else Prancheta25D
+    cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(esquema.model_json_schema(), ensure_ascii=False),
            "--append-system-prompt", pac.texto, "--model", os.environ.get("FABRICA_MODELO_CC", "opus"), "--max-turns", "6", "--tools", ""]
+    if os.name == "nt":  # PC do dono: roda limpo, sem os plugins e conectores dele (como na nuvem)
+        cmd += ["--safe-mode", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"]
     try:
         r = subprocess.run(cmd, input=pedido, capture_output=True, text=True, timeout=1200, encoding="utf-8")
     except FileNotFoundError as e:
@@ -290,21 +503,28 @@ def dirigir(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anter
     if saida.get("is_error") or saida.get("subtype") not in (None, "success"):
         raise ErroFabrica(f"Claude Code falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
     try:
-        return PranchetaFato.model_validate(saida.get("structured_output"))
+        pr = esquema.model_validate(saida.get("structured_output"))
+        return pr if isinstance(pr, PranchetaFato) else PranchetaFato.model_validate(pr.model_dump())
     except ValidationError as e:
         raise ErroFabrica(f"prancheta 2.5D fora do esquema: {e.errors()[0]['loc']} {e.errors()[0]['msg']}") from e
 
 
 def montar(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anterior: PranchetaFato | None = None,
            dr: dict | None = None, tentativas: int = 4) -> PranchetaFato:
-    """Pede a prancheta e devolve só a que passa na validação; cada erro volta como correção."""
-    for n in range(1, tentativas + 1):
+    """Pede a prancheta e devolve só a que passa na validação; cada erro volta como correção. Encomenda que não saiu também volta:
+    a prancheta é refeita sem ela, com uma tentativa a mais. PecaPrincipal (objeto do quadro 0) sobe para a volta."""
+    refaz, n = bool(feedback and anterior), 0  # o juiz mandou voltar: peça redescrita é refeita
+    while (n := n + 1) <= tentativas:
         try:
             pr = dirigir(canal, rot, cenas, feedback, anterior, dr)
         except ErroFabrica as e:
             print(f"[prancheta 2.5D {n}] {e}", flush=True)
             continue
         erros = validar(pr, canal, cenas, dr)
+        if not erros and getattr(pr, "encomendas", None):
+            p1 = pr.planos[0]
+            erros = oficina.atender(pr.encomendas, {c.obj for c in p1.coisas} | {m for a in p1.atores for m in (a.mao_esq, a.mao_dir) if m}, refaz, motor=_motor(canal))
+            tentativas += 1 if erros and tentativas < 6 else 0
         if not erros:
             return pr
         feedback, anterior = "; ".join(erros[:14]), pr
@@ -396,14 +616,21 @@ def props(pr: PranchetaFato, canal: dict, rot: dict, cenas: list[dict], palavras
     pc = palavras_por_cena(cenas, palavras)
     planos = []
     for p, (t, d) in zip(pr.planos, tempos(pr, cenas, pc, total)):
-        x = p.model_dump(exclude={"cena", "trecho", "piada", "numero"})
-        x |= {"t": t, "d": d, "numero": p.numero.model_dump() if p.numero else None}
+        if em_3d(canal):
+            x, num = p.model_dump(exclude={"cena", "piada", "numero"}), p.numero
+        else:
+            q = Plano25D.model_validate(p.model_dump())
+            x, num = q.model_dump(exclude={"cena", "trecho", "piada", "numero"}), q.numero
+        x |= {"t": t, "d": d, "numero": num.model_dump() if num else None}
         planos.append(x)
     mus = canal.get("musica")
     gancho = (cenas[0].get("texto") or "").strip() if m.get("texto_gancho", True) else ""
-    return {"duracao": round(total, 3), "audio": wav.name, "musica": {"arquivo": mus["arquivo"], "volume": mus.get("volume", 0.1)} if mus else None,
+    pecas = oficina.para_o_video({c.obj for p in pr.planos for c in p.coisas} | {x for p in pr.planos for a in p.atores for x in (a.mao_esq, a.mao_dir) if x}, _motor(canal)) if oficina.ligada(canal) else {}
+    if falta := {e.nome for e in getattr(pr, "encomendas", [])} - set(pecas):
+        raise ErroFabrica(f"encomenda sem peça pronta: {', '.join(sorted(falta))}")  # nunca vira caixa de papelão
+    return ({"encomendas": pecas} if pecas else {}) | ({"cara": m["cara"]} if m.get("cara") and m.get("motor") == "maquete" else {}) | {"duracao": round(total, 3), "audio": wav.name, "musica": {"arquivo": mus["arquivo"], "volume": mus.get("volume", 0.1)} if mus else None,
             "legendas": legendas(pc), "boca": boca(wav, total),
-            "elenco": [apresentador(canal).model_dump()] + [f.model_dump() for f in pr.extras], "desenhos": [d.model_dump() for d in pr.desenhos],
+            "elenco": [apresentador(canal).model_dump() | ({"estampa": True} if pr.estampa else {})] + [(f if em_3d(canal) else Figura.model_validate(f.model_dump())).model_dump() for f in pr.extras], "desenhos": [d.model_dump() for d in pr.desenhos],
             "direcao": {"paleta": m["paleta"], "transicao": (dr or {}).get("transicao", "corte"), "numero": m.get("numero", "carimbo")},
             "ambiente": None, "gancho": gancho or None, "planos": planos}
 

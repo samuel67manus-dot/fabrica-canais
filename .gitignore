@@ -9,5 +9,9 @@ saida-longo/
 render/public/icones/
 render/public/fotos/
 render/public/longo/
+.cache-maquete/
+maquete/ff/target/
 referencias-juiz/
 artefatos-juiz/
+massinha/node_modules
+regras_privadas/

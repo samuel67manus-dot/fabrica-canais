@@ -6,7 +6,7 @@ ativo: true            # 22/12: canal criado no YouTube; roda no ciclo, publicar
 grupo: novos            # roda na rodada das 12:00 SP (fábrica.yml), separada dos canais no ar
 voz: af_bella           # Kokoro, voz própria
 lang_code: a
-velocidade: 1.05
+velocidade: 1.35          # 28/12: a voz fazia 1,9 palavra/s e o gancho de 2,5 s só cabia 5 palavras; os virais medidos falam 2,8 a 3,8
 handle: "@PriceTimeMachine-w3u"
 cta: ""
 formato: short
@@ -34,7 +34,7 @@ cenas_extras: [grafico, corrida]   # 22/12: cenas próprias do canal (render/src
 mascote: false
 paleta: {fundo1: "#0f2a1d", fundo2: "#1f5135", acento: "#f2c14e", acento2: "#9be7a5", texto: "#ffffff"}
 rodape: "Synthetic voice. Education only, not financial advice."
-musica: null
+musica: {arquivo: "estilo:retro", volume: 0.2}  # trilha própria, feita em código (sem licença de terceiros)
 estilo: >
   Money then vs now and money micro-lessons: what things cost in the past in today's dollars
   (official CPI calculators), how small habits compound, simple rules like the rule of 72.
@@ -49,6 +49,7 @@ skills:
 aprovacao_humana: false
 publicar: false
 so_com_nota: true        # 27/12: abaixo da nota mínima do juiz não vai ao ar (dia sem post); pedido de qualidade exemplar
+etapas: true             # 28/12 (dono): roteiro e prancheta julgados antes de renderizar; nota baixa refaz só a etapa
 youtube:
   channel_id: UCtwOcoKuuQ0Gl0s6bXiSoZw
   horario: "12:30"
@@ -61,11 +62,20 @@ tiktok:
   modo: inbox
 motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orbita_fatos.py, receita Órbita)
   ligado: true
+  motor: maquete          # 28/12: a prancheta é renderizada em 3D pelo fframes (fabrica/maquete.py)
   paleta: price
   numero: contador
   quem: "Barão Tic, viajante do tempo de cartola e casaco verde: compra a mesma coisa em épocas diferentes e se espanta com o preço."
   apresentador: {porte: adulto, jeito: sereno, pele: "#F0C8A0", cabelo: cartola, cor_cabelo: "#5A3A22", cor_cabeca: "#1F5135", barba: bigode, roupa: manto, cor_roupa: "#2E7A4E", cor_detalhe: "#F2C14E"}
-  cenarios: [ptm_maquina, ptm_armazem, ptm_lanchonete, ptm_mercado, ptm_cofre]
+  cara:                   # 30/12: identidade própria (maquete/cara.py): anúncio antigo de loja; público de 25 a 44: menos boneco, mais filme
+    legenda: {fonte: YoungSerifLF-Regular.ttf, tam: 86, caixa: frase, cor: "#FFF4DC", vao: 2, contorno: 5, cor_contorno: "#241A12", sombra: 3, entrada: suave, altura: 1520, destaque: {cor: "#241A12", fundo: "#F0BE46", canto: 6}}
+    placa: {forma: etiqueta, fundo: "#F1E0B8", letra: "#2B2018", rotulo: "#9C2F22"}
+    letra_3d: YoungSerifLF-Regular.ttf
+    boneco: {cabeca: [0.86, 0.90, 0.97], bochecha: nada, olho: {larg: 0.80, alt: 0.76, iris: 1.05, cor_iris: "#4A5A4A", abre: 0.96}, nariz: [1.0, 1.35, 1.25], sobrancelha: [0.95, 1, 1.15], sobe_sobrancelha: -0.014, gola: camisa, cor_gola: "#7A2230", punho: camisa}
+    acabamento: {verniz: 0.25, aspereza: 1.25}
+    luz: {chave: 1.05, contra: 0.55, rosto: 0.8, ambiente: 0.9, cor_chave: "#FFD9A0", cor_contra: "#FFC27A", tinge: 0.5, halo: 1.6}
+    cor: {contraste: 1.06, saturacao: 0.78, gama: 1.08, temperatura: 5500, mistura: 0.7, sombras: [0.02, 0.01, -0.03], preto: 0.03, branco: 1, vinheta: "PI/7"}
+  cenarios: [ptm_maquina, ptm_armazem, ptm_lanchonete, ptm_mercado, ptm_cofre, ptm_biblioteca, ptm_rua73]
   direcao: >
     Cada época é um cenário: armazém (por volta de 1900), lanchonete (anos 50), mercado (hoje), máquina do tempo para
     viajar entre eles (use 'fumaca' e câmera 'chicote' na viagem) e cofre para guardar ou perder dinheiro. O mesmo

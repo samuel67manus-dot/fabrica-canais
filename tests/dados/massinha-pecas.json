@@ -1,0 +1,41 @@
+[
+ {
+  "encomenda": {
+   "nome": "lingua_cachorro",
+   "descricao": "Língua de cachorro gigante e molhada, rosa vivo, larga e gorda, em pé: sai de baixo e a ponta redonda se curva para trás como uma colher. Sulco mais escuro no meio, do pé até a ponta, e uma bolota de água azul brilhante presa na curva.",
+   "tamanho_cm": [
+    9,
+    8,
+    14
+   ],
+   "mexe": ""
+  },
+  "codigo": "(kit) => { const { THREE, sd, op, piece } = kit; const g = new THREE.Group(); const ROSA = 0xf56a8c, liso = { shine: .8 };\n  const folha = (rx, ry, rz, inc, y, z) => op.move(op.rotateX(sd.ellipsoid(0, 0, 0, rx, ry, rz), inc), 0, y, z);\n  const corpo = op.blend(.12, folha(.24, .22, .16, 0, .16, -.06), folha(.27, .36, .11, .25, .42, .04), folha(.33, .26, .11, -.35, .74, .06), folha(.3, .2, .1, -1.15, .9, -.12));\n  g.add(piece(corpo, [-.46, -.1, -.5, .46, 1.12, .36], ROSA, { seed: 1, detail: 55, floor: 0, material: liso }));\n  g.add(piece(op.skin(corpo, sd.box(0, .5, .2, .026, .36, .3, .02), .018, .02), [-.12, .06, -.2, .12, .94, .42], 0xc23a63, { seed: 2, detail: 90, floor: null, material: liso }));\n  g.add(piece(sd.ellipsoid(.1, .82, .13, .13, .1, .09), [-.08, .67, 0, .28, .97, .27], 0x49b4ee, { seed: 3, detail: 80, floor: null, material: { shine: 1 } }));\n  g.add(piece(sd.drop(.15, .5, .15, .055, .015, .17), [.05, .38, .04, .26, .74, .26], 0x49b4ee, { seed: 4, detail: 100, floor: null, material: { shine: 1 } }));\n  return g; }"
+ },
+ {
+  "encomenda": {
+   "nome": "camaleao",
+   "descricao": "Camaleão verde de perfil, em cima de um galho marrom, cabeça para a direita: crista de dentinhos nas costas, capacete pontudo na cabeça, olho enorme em forma de cone que aponta para a câmera, boca longa, listras amarelas no corpo e rabo enrolado em espiral.",
+   "tamanho_cm": [
+    30,
+    9,
+    20
+   ],
+   "mexe": ""
+  },
+  "codigo": "(kit) => { const { THREE, sd, op, piece, eye } = kit; const g = new THREE.Group();\n  const V = 0x58b947, A = 0xf5cf3a;\n  g.add(piece(sd.capsule([-.5, .07, 0], [.5, .08, 0], .07, .06), [-.62, -.05, -.12, .62, .2, .12], 0x7a4a26, { seed: 1, detail: 60, floor: 0 }));\n  const corpo = op.blend(.06, sd.ellipsoid(-.02, .36, 0, .27, .17, .13), sd.ellipsoid(.3, .42, 0, .16, .13, .12), sd.cone(.25, .46, 0, .11, .03, .17, .02));\n  g.add(piece(corpo, [-.38, .12, -.2, .54, .72, .2], V, { seed: 2, detail: 60, floor: null }));\n  const espiral = []; for (let i = 0; i < 22; i++) { const a = i * .42, r = .15 - i * .0055; espiral.push([-.36 - Math.sin(a) * r, .26 - .15 + .15 + Math.cos(a) * r - .0, 0]); }\n  g.add(piece(sd.coil(espiral, .055, .025), [-.6, .02, -.09, -.12, .5, .09], V, { seed: 3, detail: 90, floor: null }));\n  [[-.15, 1], [.13, 1], [-.1, -1], [.17, -1]].forEach(([x, s], i) => g.add(piece(op.blend(.02, sd.capsule([x, .3, s * .1], [x + .05, .2, s * .14], .045, .035), sd.capsule([x + .05, .2, s * .14], [x, .11, s * .06], .035, .04)), [x - .1, .02, s > 0 ? 0 : -.24, x + .15, .4, s > 0 ? .24 : 0], V, { seed: 4 + i, detail: 90, floor: null })));\n  [-.16, -.03, .1].forEach((x, i) => g.add(piece(op.skin(corpo, sd.box(x, .36, 0, .025, .3, .3, .01), .02, .01), [x - .08, .12, -.2, x + .08, .62, .2], A, { seed: 10 + i, detail: 90, floor: null })));\n  for (let i = 0; i < 6; i++) { const x = -.2 + i * .07; g.add(piece(sd.cone(x, .36 + .16 * Math.sqrt(1 - x * x / .08) - .01, 0, .03, .01, .07, .01), [x - .08, .3, -.08, x + .08, .7, .08], A, { seed: 20 + i, detail: 100, floor: null })); }\n  g.add(piece(sd.ellipsoid(.33, .45, .11, .085, .085, .07), [.2, .3, 0, .46, .58, .24], 0x8fd86a, { seed: 30, detail: 90, floor: null }));\n  const e = eye(.05); e.position.set(.33, .45, .16); g.add(e);\n  g.add(piece(sd.coil([[.24, .36, .11], [.36, .35, .1], [.45, .39, .05]], .012, .012), [.18, .3, 0, .5, .45, .17], 0x2c5a25, { seed: 31, detail: 120, floor: null }));\n  return g; }"
+ },
+ {
+  "encomenda": {
+   "nome": "casco_tartaruga",
+   "descricao": "Casco de tartaruga vazio, sem o bicho: cúpula verde-escura alta, com placas grandes de seis lados mais claras e separadas, borda grossa bege em volta e o buraco escuro da cabeça na frente.",
+   "tamanho_cm": [
+    30,
+    34,
+    17
+   ],
+   "mexe": ""
+  },
+  "codigo": "(kit) => { const { THREE, sd, op, piece } = kit; const g = new THREE.Group();\n  const cupula = op.intersect(sd.ellipsoid(0, .06, 0, .42, .42, .46), sd.box(0, .32, 0, .6, .26, .6, .02));\n  g.add(piece(op.carve(.02, cupula, sd.ellipsoid(0, .14, .46, .15, .09, .14)), [-.5, .01, -.54, .5, .55, .54], 0x2f6b3a, { seed: 1, detail: 50, floor: null }));\n  g.add(piece(op.carve(.02, sd.torus(0, .07, 0, .42, .07), sd.ellipsoid(0, .15, .46, .15, .08, .2)), [-.56, -.05, -.56, .56, .2, .56], 0xe9d3a0, { seed: 2, detail: 50, floor: 0 }));\n  g.add(piece(sd.ellipsoid(0, .13, .33, .15, .085, .06), [-.22, .02, .2, .22, .26, .44], 0x1d1a22, { seed: 3, detail: 60, floor: null }));\n  const placa = (lado, cima, r, s) => { const a = lado * Math.PI / 180, b = cima * Math.PI / 180, x = .42 * Math.cos(b) * Math.sin(a), y = .06 + .42 * Math.sin(b), z = .46 * Math.cos(b) * Math.cos(a);\n    const hex = op.intersect(op.intersect(sd.box(0, 0, 0, r, .3, .06, .02), op.rotateZ(sd.box(0, 0, 0, r, .3, .06, .02), Math.PI / 3)), op.rotateZ(sd.box(0, 0, 0, r, .3, .06, .02), -Math.PI / 3));\n    g.add(piece(op.skin(cupula, op.move(op.rotateY(op.rotateX(hex, -b), a), x, y, z), .03, .015), [x - .22, Math.max(.05, y - .22), z - .22, x + .22, y + .22, z + .22], 0x7cc05a, { seed: s, detail: 70, floor: null })); };\n  placa(0, 90, .13, 10); [0, 60, 120, 180, 240, 300].forEach((l, i) => placa(l, 42, .13, 11 + i));\n  return g; }"
+ }
+]

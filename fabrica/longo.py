@@ -22,7 +22,7 @@ from types import SimpleNamespace
 
 from pydantic import BaseModel, Field, ValidationError
 
-from . import config, lenda, orbita
+from . import config, lenda, orbita, maquete
 from .alerta import alertar
 from .config import ESTADO, RAIZ, SP, ErroFabrica, carregar_canal, horario_publicacao, pode_publicar
 from .render import PASTA_RENDER, renderizar
@@ -314,7 +314,14 @@ def render_trecho(seg: dict, pr: orbita.Prancheta, canal: dict, pasta: Path) -> 
     props = {"lang": "en", "duracao": round(total, 3), "audio": wav.name, "musica": None, "largo": True, "capitulo": seg["capitulo"],
              "legendas": lenda.legendas(palavras, batidas), "boca": lenda.boca(wav, total)} | orbita.props(pr, seg["rot"], "en", palavras, total, seg["dr"])
     print(f"[longo] {seg['id']}: voz {motor} ({seg['voz']}), {total:.1f} s, {orbita.ritmo(props['planos'])}", flush=True)
-    renderizar(props, wav, video, composicao="OrbitaLongo")
+    if canal["longo"].get("motor") == "maquete":  # 28/12: a mesma prancheta, desenhada em 3D pelo fframes (fabrica/maquete.py)
+        try:
+            maquete.renderizar(props, wav, video)
+        except ErroFabrica as e:
+            print(f"[longo] {seg['id']}: sem o motor maquete neste trecho ({str(e)[:300]}); sigo no 2D", flush=True)
+            renderizar(props, wav, video, composicao="OrbitaLongo")
+    else:
+        renderizar(props, wav, video, composicao="OrbitaLongo")
     return {"video": video, "props": props}
 
 

@@ -180,3 +180,26 @@ começou. As duas são idempotentes: canal que já tem vídeo pronto ou enviado 
 - Tempo da rodada dividido entre os canais (`fabrica/prazo.py`): cada canal guarda tempo para os seguintes, e o
   `ciclo` não refaz o vídeo de um canal já enviado. A nota mínima continua 8,5.
 - Rodada dos 4 canais novos pausada até o motor novo entrar: para religar, devolva o cron `13 15 * * *`.
+
+## Visual por canal (30/12/2026)
+
+| Canal | Visual | Chave no yaml (`motor_25d`) |
+|---|---|---|
+| Lenda Viva, Living Legend Tales, Os Sem-Manual, Corte das Coisas | o de sempre (2.5D) | nenhuma |
+| Tiny Big Facts | 2.5D; massinha escolhida, espera o teste | `motor: massinha` + `encomendas: true` liga |
+| Map Twist, Scale Shock, Price Time Machine, Mind Bugs | maquete 3D, cada um com sua `cara` | `motor: maquete` (publicar segue false) |
+
+- **Voltar ao visual antigo:** apague a linha `motor:` do yaml. Se o motor 3D falhar numa rodada, o vídeo sai no visual antigo sozinho, como já acontece hoje com o 2.5D.
+- **Máquina:** `python -m fabrica.motores` diz o que a rodada usa; a rodada dos canais no 2.5D não baixa nem compila motor 3D.
+- **Regras do dono:** os textos de `config.regra()` ficam em `regras_privadas/`, fora deste repositório. Sem eles, valem as regras de sempre.
+
+## Encomenda de objetos (motor maquete, 30/12/2026)
+
+Objeto do assunto que não está no catálogo 3D: a prancheta declara em `encomendas` (nome, descrição, tamanho em cm, o que mexe) e
+`fabrica/oficina.py` pede a peça à IA (Claude Code do plano, a mesma porta do juiz), confere, mede e guarda.
+- **Ligar:** `encomendas: true` dentro de `motor_25d` no yaml do canal (`motor: maquete` ou `massinha`). Sem a chave, nada muda.
+- **Segurança:** o código da IA passa por uma lista do que pode, roda uma vez num processo sem segredo, sem arquivo, sem rede e com teto
+  de tempo e memória (`maquete/encomenda.py --caixa`), e só devolve passos em JSON. O `cena.py` monta os passos; nunca roda o código.
+- **Onde fica:** `estado/objetos/<nome>.json`, porque a rodada já grava `estado/` de volta. Para tirar uma peça feia, apague o arquivo.
+- **Se não sair em 3 tentativas:** a prancheta é refeita sem ela; se era o objeto do quadro 0, a volta é reprovada com o motivo.
+- **Ver as peças:** `python -m fabrica.oficina folha.png [nome ...]`.

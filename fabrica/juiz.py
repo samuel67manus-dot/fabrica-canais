@@ -19,7 +19,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field, ValidationError
 
 from . import skills
-from .config import ErroFabrica
+from .config import ErroFabrica, regra
 
 QUADROS = 12
 REGRAS = Path(__file__).with_name("juiz_regras.json")
@@ -36,6 +36,13 @@ class Veredito(BaseModel):
     segurar: float | None = Field(default=None, ge=0, le=10, description="Degrau 2: segura até o fim (ritmo, 1 ideia)?")
     angulo: float | None = Field(default=None, ge=0, le=10, description="Degrau 3: traz um detalhe novo, não o fato batido?")
     loop: float | None = Field(default=None, ge=0, le=10, description="Degrau 4: o fim emenda no começo e dá vontade de rever?")
+
+
+class VereditoMaquete(Veredito):
+    """O mesmo veredito mais a etapa que causou a nota: só no motor maquete, para refazer só ela."""
+    etapa: str = Field(default="", description="Onde está a causa principal da nota: 'roteiro' (fala, gancho, estrutura, fato), "
+                       "'prancheta' (o que aparece em cada plano: objeto, pose, cenário, enquadramento, letreiro) ou 'motor' "
+                       "(defeito de desenho que nenhuma prancheta resolve). Vazio se a nota aprova.")
 
 
 INSTRUCOES = """Você é o juiz de qualidade de Shorts animados em 2D feitos em código (Remotion).
@@ -86,6 +93,13 @@ tipos de cena, ordem, e o 'icone' de cada cena: diga qual emoji exato usar, ex.:
 visual de cada tipo de cena é fixo no código."""
 
 
+# 28/12: régua dos canais com motor 3D e das portas de etapa; o texto fica fora do repositório público (config.regra)
+CALIBRAGEM = regra("calibragem")
+
+
+MAQUETE = regra("maquete", "\n\nEste vídeo é do motor MAQUETE: animação 3D em código. Onde as regras acima dizem 2D, emoji ou ícone, leia o objeto 3D da cena.")
+
+
 def quadros(video: Path, pasta: Path, duracao: float, n: int = QUADROS) -> list[Path]:
     """Tira n quadros espalhados pelo vídeo (o 1º é o quadro 0, que o feed mostra antes do som)."""
     pasta.mkdir(parents=True, exist_ok=True)
@@ -110,8 +124,11 @@ def versao_ativa() -> str:
     return regras()["ativa"]
 
 
-def instrucoes(versao: str | None = None, dados: dict | None = None) -> str:
-    """Texto do juiz numa versão: a v1 inteira mais as mudanças provadas, na ordem em que entraram."""
+def instrucoes(versao: str | None = None, dados: dict | None = None, motor: str = "short") -> str:
+    """Texto do juiz numa versão: a v1 inteira mais as mudanças provadas, na ordem em que entraram. O motor maquete soma a
+    calibragem e as regras dele por cima da versão."""
+    if motor == "maquete":
+        return instrucoes(versao, dados) + CALIBRAGEM + MAQUETE
     d = dados or regras()
     mud = d["versoes"][versao or d["ativa"]]["mudancas"]
     if not mud:
@@ -121,7 +138,8 @@ def instrucoes(versao: str | None = None, dados: dict | None = None) -> str:
             "skills, vale o que está aqui; os itens de fatos e de originalidade não mudam):\n" + linhas)
 
 
-def montar_pedido(canal: dict, roteiro: dict, cenas: list[dict], imgs: list[str], duracao: float, brief_dados: str = "") -> str:
+def montar_pedido(canal: dict, roteiro: dict, cenas: list[dict], imgs: list[str], duracao: float, brief_dados: str = "",
+                  fontes: bool = False) -> str:
     resumo_cenas = [
         {"tipo": c["tipo"], "inicio": c["inicio"], "duracao": c["duracao"], "texto": c.get("texto", ""), "fala": c.get("fala", "")}
         for c in cenas
@@ -131,7 +149,9 @@ def montar_pedido(canal: dict, roteiro: dict, cenas: list[dict], imgs: list[str]
         f"Quadros (abra todos): {', '.join(imgs)}\n"
         f"Título: {roteiro.get('titulo', '')}\n"
         f"Palavra-chave: {roteiro.get('palavra_chave', '')} | mecanismo do gancho: {roteiro.get('mecanismo_gancho', '')}\n"
-        f"Duração alvo: {canal['duracao_alvo'][0]} a {canal['duracao_alvo'][1]} s (versão {canal.get('versao', 'curta')}); "
+        + (f"Fontes do roteiro (para conferir os fatos): {json.dumps(roteiro['fontes'], ensure_ascii=False)}\n"
+           if fontes and roteiro.get("fontes") else "")
+        + f"Duração alvo: {canal['duracao_alvo'][0]} a {canal['duracao_alvo'][1]} s (versão {canal.get('versao', 'curta')}); "
         f"este vídeo tem {duracao:.0f} s.\n"
         + (f"{brief_dados}\nUse esses dados: cobre do vídeo o que funcionou no canal e aponte se repete o que não funcionou.\n"
            if brief_dados else "")
@@ -140,37 +160,43 @@ def montar_pedido(canal: dict, roteiro: dict, cenas: list[dict], imgs: list[str]
     )
 
 
-def chamar(pedido: str, sistema: str, esquema: type[BaseModel], pasta: Path) -> BaseModel:
-    """Uma leitura do Claude Code presa à pasta dos quadros, com resposta no esquema pedido."""
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        raise ErroFabrica("sem CLAUDE_CODE_OAUTH_TOKEN: juiz indisponível")
+def chamar(pedido: str, sistema: str, esquema: type[BaseModel], pasta: Path, local: bool = False, ler: bool = True,
+           o_que: str = "juiz", arquivo: Path | None = None) -> BaseModel:
+    """Uma leitura do Claude Code presa à pasta dos quadros, com resposta no esquema pedido.
+    local=True: no PC do dono o Claude Code já está logado e não usa o token da nuvem. ler=False: só texto, sem ferramenta.
+    arquivo: as instruções vão por ele (no Windows a linha de comando tem limite de 32 mil caracteres)."""
+    if not local and not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        raise ErroFabrica(f"sem CLAUDE_CODE_OAUTH_TOKEN: {o_que} indisponível")
+    if arquivo:
+        arquivo.write_text(sistema, encoding="utf-8")
     cmd = [
         "claude", "-p", pedido,
         "--output-format", "json",
         "--json-schema", json.dumps(esquema.model_json_schema(), ensure_ascii=False),
-        "--append-system-prompt", sistema,
+        *(["--append-system-prompt-file", str(arquivo.resolve())] if arquivo else ["--append-system-prompt", sistema]),
         "--model", os.environ.get("FABRICA_MODELO_JUIZ", os.environ.get("FABRICA_MODELO_CC", "opus")),
-        "--max-turns", "20",
-        "--tools", "Read",
-        # só a pasta dos quadros: roteiro contaminado não leva o juiz a ler arquivo de fora
-        "--allowedTools", "Read(./**)",
+        "--max-turns", "20" if ler else "3",
     ]
+    # só a pasta dos quadros: roteiro contaminado não leva o juiz a ler arquivo de fora
+    cmd += ["--tools", "Read", "--allowedTools", "Read(./**)"] if ler else ["--tools", ""]
+    if local:  # o PC carrega plugins, skills e conectores do dono (mais de 1 milhão de tokens): o juiz roda limpo, como na nuvem
+        cmd += ["--safe-mode", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"]
     try:
-        r = subprocess.run(cmd, cwd=pasta, capture_output=True, text=True, timeout=900, stdin=subprocess.DEVNULL)
+        r = subprocess.run(cmd, cwd=pasta, capture_output=True, text=True, encoding="utf-8", timeout=900, stdin=subprocess.DEVNULL)
     except FileNotFoundError as e:
-        raise ErroFabrica("Claude Code não instalado (juiz)") from e
+        raise ErroFabrica(f"Claude Code não instalado ({o_que})") from e
     except subprocess.TimeoutExpired as e:
-        raise ErroFabrica("juiz passou de 15 min") from e
+        raise ErroFabrica(f"{o_que} passou de 15 min") from e
     try:
         saida = json.loads(r.stdout)
     except json.JSONDecodeError:
-        raise ErroFabrica(f"juiz sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
+        raise ErroFabrica(f"{o_que} sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
     if saida.get("is_error") or saida.get("subtype") not in (None, "success"):
-        raise ErroFabrica(f"juiz falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
+        raise ErroFabrica(f"{o_que} falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
     try:
         return esquema.model_validate(saida.get("structured_output"))
     except ValidationError as e:
-        raise ErroFabrica("juiz devolveu veredito fora do esquema") from e
+        raise ErroFabrica(f"{o_que} devolveu veredito fora do esquema") from e
 
 
 def aplicar_ajuste(nota: float, versao: str | None = None, dados: dict | None = None) -> float:
@@ -186,18 +212,84 @@ def digital(video: Path) -> str:
 
 
 def julgar(canal: dict, roteiro: dict, cenas: list[dict], video: Path, duracao: float,
-           brief_dados: str = "") -> tuple[Veredito, list[str]]:
+           brief_dados: str = "", motor: str = "short", local: bool = False, n_quadros: int = QUADROS) -> tuple[Veredito, list[str]]:
     """Devolve (veredito, skills usadas). Sem o token do plano, levanta ErroFabrica (quem chama decide)."""
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+    if not local and not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
         raise ErroFabrica("sem CLAUDE_CODE_OAUTH_TOKEN: juiz indisponível")
+    na_maquete = motor == "maquete"
     pasta = video.parent / "juiz"
-    imgs = quadros(video, pasta, duracao)
+    imgs = quadros(video, pasta, duracao, n_quadros)
     pac = skills.carregar(canal, "julgamento")
-    pedido = montar_pedido(canal, roteiro, cenas, [p.name for p in imgs], duracao, brief_dados)
+    pedido = montar_pedido(canal, roteiro, cenas, [p.name for p in imgs], duracao, brief_dados, fontes=na_maquete)
     # guarda o pedido exato: as versões novas do juiz releem este vídeo com a mesma entrada (fabrica/juiz_aprende.py)
     guarda = video.parent / "juiz-entradas"
     guarda.mkdir(exist_ok=True)
     (guarda / f"{digital(video)}.json").write_text(json.dumps(
-        {"pedido": pedido, "skills": pac.usadas, "duracao": duracao, "versao": versao_ativa()}, ensure_ascii=False), encoding="utf-8")
-    ver = chamar(pedido, instrucoes() + ("\n\n" + pac.texto if pac.texto else ""), Veredito, pasta)
+        {"pedido": pedido, "skills": pac.usadas, "duracao": duracao, "versao": versao_ativa(), **({"motor": motor} if na_maquete else {})},
+        ensure_ascii=False), encoding="utf-8")
+    extra = {"local": True, "arquivo": video.parent / "juiz-instrucoes.md"} if local else {}
+    ver = chamar(pedido, instrucoes(motor=motor) + ("\n\n" + pac.texto if pac.texto else ""),
+                 VereditoMaquete if na_maquete else Veredito, pasta, **extra)
     return ver.model_copy(update={"nota": aplicar_ajuste(ver.nota)}), pac.usadas
+
+
+# ---- Julgamento por etapa (dono, 28/12): o roteiro e a prancheta são julgados antes de renderizar; nota baixa refaz
+# só aquela etapa. A nota mínima é a mesma do vídeo (NOTA_APROVA).
+
+class VereditoEtapa(BaseModel):
+    nota: float = Field(ge=0, le=10, description="0 a 10: chance de esta etapa, com as outras bem feitas, dar um vídeo que segura até o fim.")
+    problemas: list[str] = Field(description="Cada problema, com a cena ou o plano onde acontece.")
+    correcoes: str = Field(description="O que mudar nesta etapa, em instruções curtas e concretas.")
+    erro_de_fato: bool = Field(default=False, description="true só se uma fala ou texto afirma algo concreto que é falso.")
+    erro_de_fato_qual: str = Field(default="", description="A afirmação falsa e o correto, se houver.")
+
+
+ETAPA_ROTEIRO = regra("etapa_roteiro")
+
+ETAPA_PRANCHETA = regra("etapa_prancheta")
+
+
+def _chamar(pedido: str, sistema: str, esquema: type[BaseModel], pasta: Path, local: bool, ler: bool, o_que: str) -> BaseModel:
+    pasta.mkdir(parents=True, exist_ok=True)
+    return chamar(pedido, sistema, esquema, pasta, local, ler, o_que, pasta.parent / f"{pasta.name}-instrucoes.md")
+
+
+def base_etapas() -> str:
+    """Régua das portas de texto (gancho e roteiro): a versão ativa do juiz com a calibragem, sem as regras de imagem."""
+    return instrucoes() + CALIBRAGEM
+
+
+def _com_ajuste(ver: VereditoEtapa) -> VereditoEtapa:
+    return ver.model_copy(update={"nota": aplicar_ajuste(ver.nota)})
+
+
+def _cabecalho(canal: dict, roteiro: dict, duracao: float, brief_dados: str) -> str:
+    return (f"Canal: {canal['nome']} ({canal['idioma']}). Estilo: {canal['estilo'].strip()}\n"
+            f"Título: {roteiro.get('titulo', '')}\n"
+            f"Palavra-chave: {roteiro.get('palavra_chave', '')} | mecanismo do gancho: {roteiro.get('mecanismo_gancho', '')}\n"
+            f"Duração alvo: {canal['duracao_alvo'][0]} a {canal['duracao_alvo'][1]} s; a narração tem {duracao:.0f} s.\n"
+            + (f"{brief_dados}\n" if brief_dados else ""))
+
+
+def julgar_roteiro(canal: dict, roteiro: dict, cenas: list[dict], duracao: float, pasta: Path, brief_dados: str = "",
+                   local: bool = False) -> VereditoEtapa:
+    """Porta 1: só o texto, com os tempos reais da narração. Custa uma chamada sem imagem."""
+    resumo = [{"n": i, "tipo": c["tipo"], "inicio": round(c["inicio"], 2), "duracao": round(c["duracao"], 2),
+               "fala": c.get("fala", ""), "texto": c.get("texto", "")} for i, c in enumerate(cenas, 1)]
+    pedido = (_cabecalho(canal, roteiro, duracao, brief_dados)
+              + (f"Fontes (para conferir os fatos): {json.dumps(roteiro['fontes'], ensure_ascii=False)}\n" if roteiro.get("fontes") else "")
+              + f"Cenas com tempos (s):\n{json.dumps(resumo, ensure_ascii=False)}\nDevolva o veredito no esquema pedido.")
+    pac = skills.carregar(canal, "julgamento")
+    return _com_ajuste(_chamar(pedido, base_etapas() + ETAPA_ROTEIRO + ("\n\n" + pac.texto if pac.texto else ""), VereditoEtapa,
+                   pasta / "juiz-roteiro", local, False, "juiz do roteiro"))
+
+
+def julgar_prancheta(canal: dict, roteiro: dict, planos: list[dict], pasta_quadros: Path, duracao: float,
+                     brief_dados: str = "", motor: str = "maquete", local: bool = False) -> VereditoEtapa:
+    """Porta 2: um quadro parado por plano (`planos`: arquivo, n, t, trecho, quadro, fundo). Sem render do vídeo."""
+    pedido = (_cabecalho(canal, roteiro, duracao, brief_dados)
+              + f"Quadros parados, um por plano (abra todos):\n{json.dumps(planos, ensure_ascii=False)}\n"
+              "Devolva o veredito no esquema pedido.")
+    pac = skills.carregar(canal, "julgamento")
+    return _com_ajuste(_chamar(pedido, instrucoes(motor=motor) + ETAPA_PRANCHETA + ("\n\n" + pac.texto if pac.texto else ""), VereditoEtapa,
+                   pasta_quadros, local, True, "juiz da prancheta"))

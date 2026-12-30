@@ -1,0 +1,148 @@
+{
+ "pauta": "1 million seconds vs 1 billion seconds vs 1 trillion seconds",
+ "roteiro": {
+  "titulo": "Trillion second clock: pick it and never get out",
+  "descricao": "A million seconds is 11.6 days, a billion is 31.7 years and a trillion is 31,700 years.\nThe math: seconds divided by 86,400 per day and 365.25 days per year. The room is made up; the numbers are not.",
+  "tags": [
+   "trillion seconds",
+   "billion seconds",
+   "million vs billion vs trillion",
+   "scale comparison",
+   "math facts"
+  ],
+  "palavra_chave": "trillion second",
+  "mecanismo_gancho": "consequencia",
+  "ganchos_alternativos": [
+   "Three clocks, one locked door. Pick wrong and it opens after you're gone. (cenario_voce)",
+   "A million seconds is a vacation. A trillion is a life sentence, times four hundred. (contradicao)",
+   "How long is a trillion seconds? Longer than writing has existed. (pergunta)"
+  ],
+  "hashtags": [
+   "#trillionseconds",
+   "#scalecomparison",
+   "#mathfacts"
+  ],
+  "legenda_tiktok": "million vs billion vs trillion second clock: pick the wrong one and you never leave the room",
+  "fontes": [
+   "https://simple.wikipedia.org/wiki/1_E6_s",
+   "https://simple.wikipedia.org/wiki/1_E9_s",
+   "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+   "https://en.wikipedia.org/wiki/Last_Glacial_Period",
+   "https://en.wikipedia.org/wiki/Woolly_mammoth"
+  ],
+  "cenas": [
+   {
+    "tipo": "gancho",
+    "fala": "Pick the trillion second clock, and this door won't open while you're alive.",
+    "texto": "TRILLION SECONDS = NEVER OUT",
+    "destaque": "NEVER",
+    "icone": "⏰"
+   },
+   {
+    "tipo": "corrida",
+    "fala": "Three clocks. One lap, and your door opens. Ignore the knocking.",
+    "texto": "One lap = door opens",
+    "destaque": "lap",
+    "icone": "⏰",
+    "barras": [
+     {
+      "rotulo": "Million",
+      "valor": 1000000,
+      "unidade": "s"
+     },
+     {
+      "rotulo": "Billion",
+      "valor": 1000000000,
+      "unidade": "s"
+     },
+     {
+      "rotulo": "Trillion",
+      "valor": 1000000000000,
+      "unidade": "s"
+     }
+    ]
+   },
+   {
+    "tipo": "numero",
+    "fala": "A million seconds? One lap takes eleven and a half days. Easy.",
+    "texto": "MILLION: 11.5 DAYS",
+    "destaque": "11.5",
+    "icone": "⏰",
+    "numero": {
+     "valor": 11.5,
+     "unidade": "days",
+     "casas": 1
+    }
+   },
+   {
+    "tipo": "personagem",
+    "fala": "A billion? Walk in as a baby, walk out at thirty one. Still knocking.",
+    "texto": "BILLION: 31 YEARS",
+    "destaque": "31",
+    "icone": "🎂",
+    "humor": "surpreso"
+   },
+   {
+    "tipo": "personagem",
+    "fala": "So a trillion is what, a hundred years? Nope.",
+    "texto": "100 years?",
+    "destaque": "100",
+    "icone": "❓",
+    "humor": "pensando"
+   },
+   {
+    "tipo": "revelacao",
+    "fala": "Thirty one thousand, seven hundred years.",
+    "texto": "31,700 YEARS",
+    "destaque": "31,700",
+    "icone": "⏰"
+   },
+   {
+    "tipo": "comparacao",
+    "fala": "Your whole life? The hand moves less than one degree.",
+    "texto": "Your life: under 1 degree",
+    "destaque": "1",
+    "icone": "⏰",
+    "a": {
+     "rotulo": "Your life",
+     "valor": 80
+    },
+    "b": {
+     "rotulo": "The clock",
+     "valor": 31700
+    }
+   },
+   {
+    "tipo": "numero",
+    "fala": "Start it at the pyramids? Still twenty seven thousand years left.",
+    "texto": "27,000 years left",
+    "destaque": "27,000",
+    "icone": "🔺",
+    "numero": {
+     "valor": 27000,
+     "unidade": "years left",
+     "casas": 0
+    }
+   },
+   {
+    "tipo": "lista",
+    "fala": "To finish today, it had to start in the ice age.",
+    "texto": "Started: ice age",
+    "destaque": "ice",
+    "icone": "🧊",
+    "itens": [
+     "No cities",
+     "No farms",
+     "No writing"
+    ]
+   },
+   {
+    "tipo": "final",
+    "fala": "Oh, that knocking? A mammoth picked the trillion. He's furious. His door opens today.",
+    "texto": "His door opens today",
+    "destaque": "today",
+    "icone": "🦣"
+   }
+  ]
+ }
+}

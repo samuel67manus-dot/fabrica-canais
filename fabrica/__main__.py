@@ -6,6 +6,7 @@
   python -m fabrica aprovar  --canal clean-gateway --data 2026-12-20
   python -m fabrica ciclo    --data amanha [--real]       # analisar + produzir + agendar YouTube
   python -m fabrica piloto   --canal scale-shock --data 2026-12-01   # canal novo: vídeo piloto, nunca publica
+  python -m fabrica julgar-video --canal price-time-machine --video v.mp4 --roteiro r.json   # vídeo feito fora (maquete)
   python -m fabrica longo    --canal living-legend-tales [--real]    # vídeo longo da semana (fabrica/longo.py)
 Sem --real nada sai do computador: o envio vira ensaio e mostra o que seria mandado.
 """
@@ -20,7 +21,7 @@ import traceback
 from datetime import timedelta
 from pathlib import Path
 
-from . import analise, central, corte, estado, juiz, medir, orbita_fatos, pauta, roteiro, skills
+from . import analise, central, corte, estado, gancho, juiz, maquete, medir, oficina, orbita_fatos, pauta, roteiro, skills
 from .alerta import alertar
 from .config import ErroFabrica, canais_ativos, canais_cadastrados, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
@@ -33,6 +34,7 @@ from .plano import FINAIS, MAX_TENTATIVAS_CICLO, precisa_rodar
 NOTA_MINIMA = 6.0  # nota de retenção calculada em código (portão barato antes do render)
 INTERVALO_MIN_H = 4  # horas mínimas entre dois Shorts do mesmo canal
 ITERACOES = max(1, min(9, int(os.environ.get("FABRICA_ITERACOES", "6"))))  # pedido dele (22/12): mais voltas (era 3)
+PRANCHETAS = max(1, int(os.environ.get("FABRICA_PRANCHETAS", "3")))  # tentativas de prancheta por volta, julgadas em quadros parados
 UMA_JULGADA = bool(os.environ.get("FABRICA_UMA_JULGADA"))  # prova da rotina de melhoria: para no primeiro vídeo julgado
 PACIENCIA = 2  # 24/12: voltas julgadas seguidas sem superar a melhor nota antes de parar cedo
 
@@ -112,6 +114,19 @@ def parar_cedo(sem_subir: int, melhor) -> bool:
     voltas julgadas seguidas sem superar a melhor nota, fica a melhor (são no mínimo 3 julgadas: a melhor e mais
     PACIENCIA). Volta sem nota do juiz não conta. Enquanto toda volta julgada tiver erro de fato, não para cedo."""
     return sem_subir >= PACIENCIA and melhor is not None and not tem_erro_de_fato(melhor[1])
+
+
+# Portas de etapa (texto e quadros parados): decidem só se vale gastar o render. Publicar continua exigindo
+# juiz.NOTA_APROVA no vídeo pronto. 28/12: com a porta em 8,5 os roteiros paravam em 8,2-8,3 e nada era renderizado.
+# Dono, 28/12: roteiro passa à prancheta com 8,0 (no texto, 4 dos 5 Shorts fortes de referência ficam abaixo de 8,5; o de
+# 10 M de views tira 8,0). Prancheta e vídeo pronto seguem em 8,5 (juiz.NOTA_APROVA). Uma etapa por vez.
+NOTA_ROTEIRO = float(os.environ.get("FABRICA_NOTA_ROTEIRO", "8.0"))
+
+
+class _PranchetaReprovada(Exception):
+    """A porta da prancheta gastou as tentativas: nada é renderizado e a próxima volta refaz só a prancheta."""
+    def __init__(self, pr, msg):
+        super().__init__(msg); self.pr = pr
 
 
 def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", pauta_forcada: str | None = None,
@@ -228,6 +243,10 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
 
     # motor 2.5D do canal (22/12): prancheta de planos no estilo Órbita em vez dos tipos de cena fixos do Short
     motor_25d = bool((canal.get("motor_25d") or {}).get("ligado")) and not completa
+    # motor maquete (28/12): a mesma prancheta, renderizada em 3D pelo fframes (fabrica/maquete.py)
+    em_maquete = motor_25d and orbita_fatos.em_3d(canal)
+    motor3d = orbita_fatos.motor_3d(canal) if em_maquete else maquete  # maquete ou massinha (30/12): a mesma prancheta e as mesmas portas
+    nome3d = motor3d.__name__.rsplit(".", 1)[-1]
     prancheta, feedback_visual, dr25 = None, "", orbita_fatos.direcao(dia) if motor_25d else None
     if motor_25d:
         log(f"[2.5D] motor do canal ligado: cenários {', '.join(orbita_fatos.cenarios(canal))}")
@@ -239,6 +258,20 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     historico = []
     reserva = None     # roteiro que só falhou em regras leves: usado se o escritor sair do ar
     avisos_leves = []
+    # dono, 28/12: roteiro e prancheta são julgados antes de renderizar; nota baixa refaz só aquela etapa (canal com `etapas: true`)
+    em_etapas = roteiro.regras_novas(canal) and em_maquete and not rascunho and not os.environ.get("FABRICA_SEM_ETAPAS")
+    regras_novas = roteiro.regras_novas(canal)  # os outros canais seguem o ciclo de sempre
+    juiz_local = bool(os.environ.get("FABRICA_JUIZ_LOCAL"))
+    guardado = None    # (rot, origem, cenas, palavras, duracao, nota, motivos) do roteiro já aprovado: a volta refaz só a prancheta
+    notas_etapas = []
+    melhor_roteiro = None  # (nota, texto da versão, problemas, correções): a reescrita parte da melhor versão, não da última
+    contexto_escritor = contexto
+    if em_etapas:
+        g = gancho.escolher(canal, tema, contexto, pasta, juiz_local, log)
+        if g:
+            notas_etapas.append({"etapa": "gancho", "nota": g[1], "fala": g[0].fala, "texto": g[0].texto, "objeto": g[0].objeto})
+            contexto_escritor = contexto + gancho.como_contexto(*g)
+            pronto = None  # o roteiro pronto do dia não foi escrito para este gancho
     t_voltas = __import__("time").time()
     for volta in range(1, ITERACOES + 1):
         ultima = volta == ITERACOES
@@ -246,43 +279,67 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         if volta > 1 and melhor is not None and _passou_do_prazo(media_volta):
             log(f"[volta {volta}] mais uma volta passaria do tempo deste canal na rodada; fico com a melhor volta")
             break
-        try:
-            rot, origem = roteiro.gerar_roteiro(canal, tema, contexto, feedback, (pronto or {}).get("roteiro"))
-        except ErroFabrica as e:
-            # ex.: cota do Claude Code acabou no meio das voltas. Se já há uma volta boa, fica com ela.
-            log(f"[volta {volta}] sem roteiro novo ({e})")
-            historico.append({"volta": volta, "sem_roteiro": str(e)[:200]})
-            if melhor is not None:
-                break
-            if reserva is None:
-                raise
-            rot, origem = reserva
-            ultima = True
-            log(f"[volta {volta}] uso o roteiro de {origem} que só falhou em regras leves")
+        if guardado is not None:
+            rot, origem, cenas, palavras, duracao, nota, motivos = guardado
+            erros, feedback = [], ""
+            log(f"[volta {volta}/{ITERACOES}] roteiro aprovado mantido; refaço só a prancheta")
         else:
-            if roteiro_piloto and origem == "central":
-                origem = "piloto"  # não marca nada na central: o roteiro veio do arquivo do piloto
-            log(f"[volta {volta}/{ITERACOES}] roteiro escrito por {origem}")
-        erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant, braco)
-        if erros and not roteiro.erros_duros(erros):
-            reserva = (rot, origem)
-            if ultima:
-                log(f"[volta {volta}] segue com avisos leves: {'; '.join(erros)}")
-                avisos_leves = erros
-                erros = []
+            try:
+                rot, origem = roteiro.gerar_roteiro(canal, tema, contexto_escritor, feedback, (pronto or {}).get("roteiro"))
+            except ErroFabrica as e:
+                # ex.: cota do Claude Code acabou no meio das voltas. Se já há uma volta boa, fica com ela.
+                log(f"[volta {volta}] sem roteiro novo ({e})")
+                historico.append({"volta": volta, "sem_roteiro": str(e)[:200]})
+                if melhor is not None:
+                    break
+                if reserva is None:
+                    raise
+                rot, origem = reserva
+                ultima = True
+                log(f"[volta {volta}] uso o roteiro de {origem} que só falhou em regras leves")
+            else:
+                if roteiro_piloto and origem == "central":
+                    origem = "piloto"  # não marca nada na central: o roteiro veio do arquivo do piloto
+                log(f"[volta {volta}/{ITERACOES}] roteiro escrito por {origem}")
+            if regras_novas:
+                roteiro.consertar_gancho(rot)
+            erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant, braco)
+            for extra in (1, 2) if regras_novas else ():
+                # 28/12: regra de código não gasta volta do juiz (na fila 3 o Mind Bugs perdeu as 5 voltas assim)
+                if not erros:
+                    break
+                log(f"[volta {volta}] reescrita {extra} sem gastar a volta: {'; '.join(erros)[:300]}")
+                try:
+                    rot2, origem = roteiro.gerar_roteiro(
+                        canal, tema, contexto_escritor, "; ".join(erros) + "\nVersão reprovada (edite esta: corte, troque ou junte "
+                        "cenas; mantenha o que já está certo):\n" + roteiro.versao_anterior(rot)
+                        + (("\nO juiz também cobrou antes:\n" + feedback[:3000]) if "juiz" in feedback else ""), None)
+                except ErroFabrica:
+                    break
+                rot = rot2
+                roteiro.consertar_gancho(rot)
+                erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant, braco)
+            if erros and not roteiro.erros_duros(erros):
+                reserva = (rot, origem)
+                # 28/12 (regras novas): regra leve que sobra depois das 2 reescritas vira aviso; antes segurava a volta e o juiz nem via o vídeo
+                if ultima or regras_novas:
+                    log(f"[volta {volta}] segue com avisos leves: {'; '.join(erros)}")
+                    avisos_leves = erros
+                    erros = []
         if erros:
             feedback = ("; ".join(erros) + "\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o "
                         "que já está certo):\n" + roteiro.versao_anterior(rot))
         else:
-            cenas, palavras, duracao = narrar([c.model_dump() for c in rot.cenas], canal, pasta / "narracao.wav")
-            nota, motivos = nota_retencao(rot.model_dump(), cenas, duracao, canal["duracao_alvo"])
-            log(f"[volta {volta}] retenção (código) {nota}/10" + (f" ({'; '.join(motivos)})" if motivos else ""))
-            lo, hi = canal["duracao_alvo"]
-            n_pal = sum(roteiro._palavras(c.fala) for c in rot.cenas)
-            fala_s = duracao - 0.18 * max(0, len(rot.cenas) - 1) - 0.35
-            if n_pal and fala_s > 3:
-                # aprende o ritmo real da voz: a estimativa da próxima volta usa o medido
-                canal = {**canal, "pps_medido": estado.guardar_ritmo_voz(slug, n_pal / fala_s)}
+            if guardado is None:
+                cenas, palavras, duracao = narrar([c.model_dump() for c in rot.cenas], canal, pasta / "narracao.wav")
+                nota, motivos = nota_retencao(rot.model_dump(), cenas, duracao, canal["duracao_alvo"])
+                log(f"[volta {volta}] retenção (código) {nota}/10" + (f" ({'; '.join(motivos)})" if motivos else ""))
+                lo, hi = canal["duracao_alvo"]
+                n_pal = sum(roteiro._palavras(c.fala) for c in rot.cenas)
+                fala_s = duracao - 0.18 * max(0, len(rot.cenas) - 1) - 0.35
+                if n_pal and fala_s > 3:
+                    # aprende o ritmo real da voz: a estimativa da próxima volta usa o medido
+                    canal = {**canal, "pps_medido": estado.guardar_ritmo_voz(slug, n_pal / fala_s)}
             # 22/12: o juiz cobrou 2 Clean de 58 s com alvo até 55 s; a folga para cima caiu de 15% para 5%
             if duracao < minimo_do_canal(canal) or not lo * 0.85 <= duracao <= hi * 1.05:
                 orc = roteiro.orcamento(canal)
@@ -295,57 +352,120 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             elif nota < NOTA_MINIMA:
                 feedback = "nota de retenção baixa: " + "; ".join(motivos)
             else:
-                pr25, cenas_vis = None, cenas
-                if motor_25d:  # motor 2.5D do canal (fabrica/orbita_fatos.py); se falhar, o visual antigo com o mesmo roteiro
+                segue = True
+                if em_etapas and guardado is None:
                     try:
-                        pr25 = orbita_fatos.montar(canal, rot.model_dump(), cenas, feedback_visual, prancheta, dr25)
-                        p25 = orbita_fatos.props(pr25, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
-                        log(f"[2.5D] prancheta: {orbita_fatos.ritmo(p25['planos'])}")
-                        renderizar(p25, pasta / "narracao.wav", video, rascunho=rascunho, composicao="Orbita")
-                        prancheta, cenas_vis = pr25, orbita_fatos.cenas_juiz(pr25, p25["planos"])
+                        vr = juiz.julgar_roteiro(canal, rot.model_dump(), cenas, duracao, pasta, contexto, local=juiz_local)
                     except ErroFabrica as e:
-                        log(f"[2.5D] sem o motor nesta volta ({str(e)[:200]}); uso o visual antigo")
-                        pr25 = None
-                if pr25 is None:
-                    props = montar_props(canal, cenas, palavras, "narracao.wav", duracao)
-                    renderizar(props, pasta / "narracao.wav", video, rascunho=rascunho)
-                problemas = [] if rascunho else checar_video(video, duracao, canal["duracao_alvo"], minimo_do_canal(canal))
-                if problemas:
-                    feedback = "vídeo reprovado na checagem: " + "; ".join(problemas)
-                elif rascunho:
-                    melhor = (None, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo="orbita-25d" if pr25 else "short"))
-                    break
-                else:
-                    try:
-                        ver, _ = juiz.julgar(canal, rot.model_dump(), cenas_vis, video, duracao,
-                                             contexto + ("\n" + orbita_fatos.CONTEXTO_JUIZ if pr25 else ""))
-                    except ErroFabrica as e:
-                        log(f"[volta {volta}] juiz indisponível ({e}); segue sem a nota dele")
-                        if melhor is None:  # sem juiz não dá para comparar: fica a melhor já julgada, se houver
-                            melhor = (-1.0, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo="orbita-25d" if pr25 else "short"))
-                        historico.append({"volta": volta, "juiz": "indisponivel"})
-                        break
-                    log(f"[volta {volta}] juiz {ver.nota}/10" + (f" ({'; '.join(ver.problemas)})" if ver.problemas else ""))
-                    historico.append({"volta": volta, "nota_juiz": ver.nota, "problemas": ver.problemas})
-                    dados = dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=ver.model_dump(),
-                                 metodo="orbita-25d" if pr25 else "short")
-                    if melhor_que(ver.nota, ver.erro_de_fato, melhor):
-                        melhor, sem_subir = (ver.nota, dados), 0
-                        shutil.copy(video, pasta / "melhor.mp4")
-                        if pr25:
-                            (pasta / "prancheta.json").write_text(pr25.model_dump_json(indent=1, exclude_defaults=True), encoding="utf-8")
+                        log(f"[volta {volta}] juiz do roteiro indisponível ({e}); sigo sem essa porta")
                     else:
-                        sem_subir += 1
-                    if UMA_JULGADA:
+                        log(f"[volta {volta}] etapa roteiro: juiz {vr.nota}/10" + (f" ({'; '.join(vr.problemas)})" if vr.problemas else ""))
+                        notas_etapas.append({"volta": volta, "etapa": "roteiro", "nota": vr.nota, "problemas": vr.problemas})
+                        if vr.nota < NOTA_ROTEIRO or vr.erro_de_fato:
+                            segue = False
+                            fato = f"ERRO DE FATO: {vr.erro_de_fato_qual}. " if vr.erro_de_fato else ""
+                            atual = (vr.nota, roteiro.versao_anterior(rot), vr.problemas, vr.correcoes)
+                            if melhor_roteiro is None or (vr.nota >= melhor_roteiro[0] and not vr.erro_de_fato):
+                                melhor_roteiro, piorou = atual, ""
+                            else:
+                                piorou = (f"A última reescrita caiu para {vr.nota} porque: {'; '.join(vr.problemas[:3])}. "
+                                          "Não repita isso. Volte à melhor versão (abaixo) e mude só o que o juiz apontou nela.\n")
+                            b = melhor_roteiro
+                            feedback = (f"{fato}etapa roteiro: nota do juiz {b[0]}/10 (mínimo {NOTA_ROTEIRO} nesta porta; nada foi renderizado). {piorou}"
+                                        f"Problemas: {'; '.join(b[2])}. Corrija: {b[3]}"
+                                        "\nMelhor versão até agora (edite esta, mantenha o que o juiz não criticou e continue dentro do "
+                                        "orçamento de palavras):\n" + b[1])
+                if segue:
+                    pr25, cenas_vis, reprovou_prancheta = None, cenas, ""
+                    if motor_25d:  # motor 2.5D do canal (fabrica/orbita_fatos.py); se falhar, o visual antigo com o mesmo roteiro
+                        try:
+                            pr25 = orbita_fatos.montar(canal, rot.model_dump(), cenas, feedback_visual, prancheta, dr25)
+                            p25 = orbita_fatos.props(pr25, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
+                            log(f"[2.5D] prancheta: {orbita_fatos.ritmo(p25['planos'])}")
+                            for tent in range(1, PRANCHETAS + 1) if em_etapas else ():
+                                info = motor3d.parados(p25, pasta)
+                                for q in info:
+                                    q["trecho"] = pr25.planos[q["plano"] - 1].trecho
+                                try:
+                                    vp = juiz.julgar_prancheta(canal, rot.model_dump(), info, pasta / "juiz-prancheta", duracao,
+                                                               contexto + "\n" + motor3d.CONTEXTO_JUIZ, local=juiz_local)
+                                except ErroFabrica as e:
+                                    log(f"[volta {volta}] juiz da prancheta indisponível ({e}); sigo sem essa porta")
+                                    break
+                                log(f"[volta {volta}] etapa prancheta {tent}/{PRANCHETAS}: juiz {vp.nota}/10"
+                                    + (f" ({'; '.join(vp.problemas)})" if vp.problemas else ""))
+                                notas_etapas.append({"volta": volta, "etapa": "prancheta", "nota": vp.nota, "problemas": vp.problemas})
+                                if vp.nota >= juiz.NOTA_APROVA:
+                                    break
+                                feedback_visual = (f"etapa prancheta: o juiz viu um quadro parado por plano e deu {vp.nota}/10 (mínimo "
+                                                   f"{juiz.NOTA_APROVA}). Problemas: {'; '.join(vp.problemas)}. Corrija: {vp.correcoes}")
+                                if tent == PRANCHETAS:
+                                    raise _PranchetaReprovada(pr25, feedback_visual)
+                                pr25 = orbita_fatos.montar(canal, rot.model_dump(), cenas, feedback_visual, pr25, dr25)
+                                p25 = orbita_fatos.props(pr25, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
+                            if em_maquete:
+                                motor3d.renderizar(p25, pasta / "narracao.wav", video, rascunho=rascunho)
+                            else:
+                                renderizar(p25, pasta / "narracao.wav", video, rascunho=rascunho, composicao="Orbita")
+                            prancheta, cenas_vis = pr25, orbita_fatos.cenas_juiz(pr25, p25["planos"])
+                        except _PranchetaReprovada as e:
+                            # só a prancheta é refeita na próxima volta: roteiro e narração ficam; nada foi renderizado
+                            guardado, prancheta, pr25 = (rot, origem, cenas, palavras, duracao, nota, motivos), e.pr, None
+                            reprovou_prancheta = str(e)
+                        except oficina.PecaPrincipal as e:  # objeto do gancho que não saiu: volta reprovada, nada de caixa de papelão nem visual antigo
+                            log(f"[volta {volta}] {e}")
+                            guardado, pr25 = (rot, origem, cenas, palavras, duracao, nota, motivos), None
+                            reprovou_prancheta = feedback_visual = str(e)
+                        except ErroFabrica as e:
+                            log(f"[2.5D] sem o motor nesta volta ({str(e)[:400]}); uso o visual antigo")
+                            pr25 = None
+                    if pr25 is None and not reprovou_prancheta:
+                        props = montar_props(canal, cenas, palavras, "narracao.wav", duracao)
+                        renderizar(props, pasta / "narracao.wav", video, rascunho=rascunho)
+                    problemas = [] if rascunho else checar_video(video, duracao, canal["duracao_alvo"], minimo_do_canal(canal)) if not reprovou_prancheta else []
+                    if reprovou_prancheta:
+                        feedback = reprovou_prancheta + " (nada foi renderizado; a próxima volta refaz só a prancheta)"
+                    elif problemas:
+                        feedback = "vídeo reprovado na checagem: " + "; ".join(problemas)
+                    elif rascunho:
+                        melhor = (None, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short"))
                         break
-                    if pr25:  # a próxima prancheta corrige o que o juiz viu no visual
-                        feedback_visual = f"o juiz deu {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
-                    if ver.nota >= juiz.NOTA_APROVA and not ver.erro_de_fato:
-                        break
-                    fato = f"ERRO DE FATO: {ver.erro_de_fato_qual}. " if ver.erro_de_fato else ""
-                    feedback = (f"{fato}nota do juiz {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
-                                "\nVersão julgada (edite esta e continue dentro do orçamento de palavras):\n"
-                                + roteiro.versao_anterior(rot))
+                    else:
+                        try:
+                            na_maquete = bool(pr25) and em_maquete
+                            ver, _ = juiz.julgar(canal, rot.model_dump(), cenas_vis, video, duracao,
+                                                 contexto + ("\n" + (motor3d.CONTEXTO_JUIZ if na_maquete else orbita_fatos.CONTEXTO_JUIZ) if pr25 else ""),
+                                                 motor="maquete" if na_maquete else "short", local=bool(os.environ.get("FABRICA_JUIZ_LOCAL")))
+                        except ErroFabrica as e:
+                            log(f"[volta {volta}] juiz indisponível ({e}); segue sem a nota dele")
+                            if melhor is None:  # sem juiz não dá para comparar: fica a melhor já julgada, se houver
+                                melhor = (-1.0, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short"))
+                            historico.append({"volta": volta, "juiz": "indisponivel"})
+                            break
+                        log(f"[volta {volta}] juiz {ver.nota}/10" + (f" ({'; '.join(ver.problemas)})" if ver.problemas else ""))
+                        historico.append({"volta": volta, "nota_juiz": ver.nota, "problemas": ver.problemas})
+                        dados = dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=ver.model_dump(),
+                                     metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short")
+                        if melhor_que(ver.nota, ver.erro_de_fato, melhor):
+                            melhor, sem_subir = (ver.nota, dados), 0
+                            shutil.copy(video, pasta / "melhor.mp4")
+                            if pr25:
+                                (pasta / "prancheta.json").write_text(pr25.model_dump_json(indent=1, exclude_defaults=True), encoding="utf-8")
+                        else:
+                            sem_subir += 1
+                        if UMA_JULGADA:
+                            break
+                        if pr25:  # a próxima prancheta corrige o que o juiz viu no visual
+                            feedback_visual = f"o juiz deu {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
+                        if ver.nota >= juiz.NOTA_APROVA and not ver.erro_de_fato:
+                            break
+                        fato = f"ERRO DE FATO: {ver.erro_de_fato_qual}. " if ver.erro_de_fato else ""
+                        feedback = (f"{fato}nota do juiz {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
+                                    "\nVersão julgada (edite esta e continue dentro do orçamento de palavras):\n"
+                                    + roteiro.versao_anterior(rot))
+                        # a causa está na imagem: a próxima volta mantém o roteiro aprovado e refaz só a prancheta
+                        guardado = ((rot, origem, cenas, palavras, duracao, nota, motivos)
+                                    if em_etapas and pr25 and getattr(ver, "etapa", "") in ("prancheta", "motor") and not ver.erro_de_fato else None)
         if feedback and origem == "central" and volta == 1:
             _avisar_central(slug, dia, "reprovado", feedback[:500])
         if feedback:
@@ -371,6 +491,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     meta = {**rot.model_dump(), "pauta": tema, "roteiro_por": origem, "nota_retencao": nota, "motivos": motivos,
             "duracao": duracao, "nota_juiz": nota_juiz, "juiz_versao": juiz.versao_ativa(), "juiz": d["juiz"], "voltas": historico,
             "brief_dados": contexto, "estrutura": estrutura, "braco": braco, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando, "avisos_leves": avisos_leves,
+            **({"etapas": notas_etapas} if em_etapas else {}),
             "emoji_animado": any(lottie_do_emoji(c.icone) for c in rot.cenas), "metodo": d.get("metodo", "short")}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     # pedido dele (19/12): nota baixa, juiz fora do ar ou skill faltando não seguram o vídeo; segue o melhor
@@ -572,6 +693,33 @@ def piloto(slug: str, dia) -> dict:
     return resumo
 
 
+def julgar_video(slug: str, video: Path, arq_roteiro: Path, motor: str = "maquete") -> dict:
+    """Vídeo feito fora do ciclo (a maquete 3D sai do Blender, no PC com placa de vídeo): passa pelas mesmas regras
+    de código e pelo mesmo juiz, com o mesmo mínimo. Não produz, não muda estado e não publica. Grava
+    <video>.juiz.json. roteiro.json: {titulo, palavra_chave, mecanismo_gancho, cenas: [{tipo, inicio, duracao,
+    fala, texto}], fontes: [...]}."""
+    canal = carregar_canal(slug)  # versão curta: é a que vai ao YouTube
+    rot = json.loads(arq_roteiro.read_text(encoding="utf-8"))
+    cenas = rot.get("cenas") or []
+    if not cenas or any(not {"tipo", "inicio", "duracao"} <= set(c) for c in cenas):
+        raise ErroFabrica("roteiro precisa de 'cenas' com tipo, inicio e duracao")
+    duracao = max(c["inicio"] + c["duracao"] for c in cenas)
+    erros = checar_video(video, duracao, canal["duracao_alvo"], minimo_do_canal(canal))
+    if canal.get("checar_fatos") and len(rot.get("fontes") or []) < int(canal.get("fontes_minimas", 1)):
+        erros.append(f"faltam fontes: o canal pede {canal.get('fontes_minimas', 1)}")
+    ver, usadas = juiz.julgar(canal, rot, cenas, video, duracao, motor=motor, local=True, n_quadros=16)
+    aprovado = not erros and ver.nota >= juiz.NOTA_APROVA and not ver.erro_de_fato
+    saida = {"canal": slug, "motor": motor, "video": video.name, "duracao": duracao, "erros_codigo": erros,
+             "juiz": ver.model_dump(), "skills_julgamento": usadas, "nota_minima": juiz.NOTA_APROVA, "aprovado": aprovado}
+    video.with_suffix(".juiz.json").write_text(json.dumps(saida, ensure_ascii=False, indent=2), encoding="utf-8")
+    log(f"[julgar-video] {slug} {video.name}: juiz {ver.nota}/10, {'APROVADO' if aprovado else 'reprovado'}"
+        + (f" | código: {'; '.join(erros)}" if erros else ""))
+    for pr in ver.problemas:
+        log(f"  - {pr}")
+    log(f"  correções: {ver.correcoes}")
+    return saida
+
+
 def _passou_do_prazo(media_volta_s: float = 0.0) -> bool:
     """Prazo da rodada e fatia do canal (fabrica/prazo.py, 29/12)."""
     return prazo.passou(media_volta_s)
@@ -647,6 +795,11 @@ def main(argv=None) -> int:
         p.add_argument("--real", action="store_true")
         p.add_argument("--rascunho", action="store_true")
         p.add_argument("--plataforma", choices=["youtube", "tiktok"], default="youtube")
+    jv = sub.add_parser("julgar-video")
+    jv.add_argument("--canal", required=True)
+    jv.add_argument("--video", required=True)
+    jv.add_argument("--roteiro", required=True)
+    jv.add_argument("--motor", default="maquete", choices=["maquete", "short"])
     lg = sub.add_parser("longo")
     lg.add_argument("--canal", default="todos")  # todos = canais no ar com o bloco `longo` no yaml
     lg.add_argument("--data", default="")        # dia da publicação; vazio = o próximo dia de longo do canal
@@ -655,6 +808,12 @@ def main(argv=None) -> int:
     lg.add_argument("--conferir", action="store_true")
     lg.add_argument("--so-data", action="store_true")  # só mostra o dia da publicação (o workflow usa no nome do artefato)
     args = ap.parse_args(argv)
+    if args.cmd == "julgar-video":
+        try:
+            return 0 if julgar_video(args.canal, Path(args.video), Path(args.roteiro), args.motor)["aprovado"] else 1
+        except ErroFabrica as e:
+            log(f"[erro] julgar-video: {e}")
+            return 2
     if args.cmd == "longo":
         from . import longo
 

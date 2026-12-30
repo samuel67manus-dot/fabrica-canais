@@ -206,7 +206,7 @@ def test_julgar_usa_a_versao_ativa_e_guarda_o_pedido(monkeypatch, tmp_path, regr
     (tmp_path / "r.json").write_text(json.dumps(regras))
     monkeypatch.setattr(juiz, "REGRAS", tmp_path / "r.json")
     monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "x")
-    monkeypatch.setattr(juiz, "quadros", lambda v, p, d: p.mkdir() or [p / "q00.jpg"])
+    monkeypatch.setattr(juiz, "quadros", lambda v, p, d, n=12: p.mkdir() or [p / "q00.jpg"])
     visto = {}
     monkeypatch.setattr(juiz, "chamar", lambda pedido, sistema, e, pasta: visto.update(s=sistema, p=pedido) or
                         juiz.Veredito(nota=8.5, problemas=[], correcoes="", erro_de_fato=False))

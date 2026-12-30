@@ -1,1 +1,1562 @@
-{"extras": [], "desenhos": [], "planos": [{"cena": 1, "trecho": "You will never live", "piada": "relógio gigante cai do céu no salar ao lado do Dr. Zoom, que pula de susto", "fundo": "ss_salar", "luz": "por_do_sol", "quadro": "corpo", "camera": "aproxima", "atores": [{"fig": "host", "x": 320, "chaves": [{"q": 0, "corpo": "assusta", "rosto": "susto", "vira": 0.5, "olha_x": 0.9, "olha_y": -0.4}, {"q": 0.55, "corpo": "mao_testa", "rosto": "medo", "vira": 0.5, "olha_x": 0.8}]}], "coisas": [{"obj": "relogio", "x": 760, "y": 1380, "tam": 2.4, "mov": "treme"}], "efeitos": [{"tipo": "exclama", "q": 0.1, "x": 200, "y": 480}], "sons": [{"nome": "susto", "q": 0}]}, {"cena": 1, "trecho": "a trillion seconds.", "piada": "o relógio estoura em 3 e o número aparece", "fundo": "ss_espaco", "luz": "noite", "quadro": "geral", "camera": "parada", "coisas": [{"obj": "relogio", "x": 540, "y": 1500, "tam": 1.2, "prof": 0.45, "mov": "gira"}], "numero": {"texto": "1 TRILLION", "rotulo": "seconds"}}, {"cena": 2, "trecho": "Start three timers at once:", "piada": "o Dr. Zoom vem do fundo do laboratório carregando um relógio", "fundo": "ss_laboratorio", "luz": "lampiao", "quadro": "corpo", "camera": "sobe", "atores": [{"fig": "host", "x": 540, "mov": "vem", "prof": 0.7, "mao_dir": "relogio", "chaves": [{"q": 0, "corpo": "carrega", "rosto": "esforco", "vira": 0.2}, {"q": 0.7, "corpo": "segura_alto", "rosto": "riso", "vira": -0.2}]}]}, {"cena": 2, "trecho": "a million, a billion", "piada": "dois relógios caem no chão, um pequeno perto e um maior no meio", "fundo": "ss_laboratorio", "luz": "lampiao", "quadro": "geral", "camera": "aproxima", "atores": [{"fig": "host", "x": 200, "chaves": [{"q": 0, "corpo": "aponta_dir", "rosto": "fala", "vira": 0.6, "olha_x": 0.8}]}], "coisas": [{"obj": "relogio", "x": 520, "y": 1500, "tam": 1.0, "prof": 0.1, "mov": "cai", "q": 0.05}, {"obj": "relogio", "x": 820, "y": 1400, "tam": 1.8, "prof": 0.35, "mov": "cai", "q": 0.45, "cor": "#00C8B0"}], "efeitos": [{"tipo": "poeira", "q": 0.6, "x": 820, "y": 1560}], "sons": [{"nome": "pop", "q": 0.05}, {"nome": "pop", "q": 0.45}]}, {"cena": 2, "trecho": "and a trillion seconds.", "piada": "o terceiro relógio é tão grande que o horizonte some atrás dele", "fundo": "ss_salar", "luz": "por_do_sol", "quadro": "geral", "camera": "inclina", "atores": [{"fig": "host", "x": 260, "chaves": [{"q": 0, "corpo": "equilibra", "rosto": "admirado", "vira": 0.5, "olha_x": 0.7, "olha_y": -0.8}]}], "coisas": [{"obj": "relogio", "x": 760, "y": 1200, "tam": 5.5, "prof": 0.55, "mov": "cresce", "cor": "#FFB400"}], "sons": [{"nome": "brilho", "q": 0.2}]}, {"cena": 3, "trecho": "The million timer rings first,", "piada": "o relógio pequeno toca e pula no chão, ele tapa os ouvidos", "fundo": "ss_cidade", "luz": "por_do_sol", "quadro": "corpo", "camera": "aproxima", "atores": [{"fig": "host", "x": 340, "chaves": [{"q": 0, "corpo": "mao_orelha", "rosto": "susto", "vira": 0.4, "olha_x": 0.8}, {"q": 0.5, "corpo": "encolhe", "rosto": "grito", "vira": 0.4}]}], "coisas": [{"obj": "relogio", "x": 760, "y": 1500, "tam": 1.3, "prof": 0.1, "mov": "treme"}], "efeitos": [{"tipo": "exclama", "q": 0, "x": 820, "y": 1150}]}, {"cena": 3, "trecho": "after eleven and a half days.", "piada": "o número 11.5 com o rótulo dias", "fundo": "ss_cidade", "luz": "por_do_sol", "quadro": "geral", "camera": "parada", "coisas": [{"obj": "bolo", "x": 540, "y": 1500, "tam": 1, "prof": 0.5, "mov": "surge"}], "numero": {"texto": "11.5", "rotulo": "days"}}, {"cena": 4, "trecho": "Start the billion timer at birth", "piada": "um bebê entra de lado no estádio com o relógio verde", "fundo": "ss_estadio", "luz": "noite", "quadro": "corpo", "camera": "segue_dir", "atores": [{"fig": "host", "x": 620, "mov": "anda_dir", "mao_dir": "relogio", "chaves": [{"q": 0, "corpo": "carrega", "rosto": "fala", "vira": 0.6}, {"q": 0.6, "corpo": "segura_frente", "rosto": "riso", "vira": 0.6}]}]}, {"cena": 4, "trecho": "and you hear it", "piada": "ele com a mão no ouvido no close", "fundo": "ss_estadio", "luz": "noite", "quadro": "close", "camera": "mergulho", "atores": [{"fig": "host", "x": 540, "chaves": [{"q": 0, "corpo": "mao_orelha", "rosto": "desconfia", "vira": 0.3, "olha_x": 0.6}, {"q": 0.6, "corpo": "mao_orelha", "rosto": "susto", "vira": -0.2, "olha_x": -0.5}]}]}, {"cena": 4, "trecho": "at thirty one.", "piada": "bolo de aniversário com velas cai no gramado e ele dança", "fundo": "ss_estadio", "luz": "noite", "quadro": "geral", "camera": "sobe", "atores": [{"fig": "host", "x": 300, "chaves": [{"q": 0, "corpo": "danca", "rosto": "gargalha", "vira": 0.5, "olha_x": 0.7}]}], "coisas": [{"obj": "bolo", "x": 760, "y": 1500, "tam": 1.6, "prof": 0.35, "mov": "cai"}], "numero": null, "efeitos": [{"tipo": "poeira", "q": 0.3, "x": 760, "y": 1620}]}, {"cena": 5, "trecho": "Next to the trillion timer,", "piada": "ele mede o relógio gigante com a régua pequena", "fundo": "ss_salar", "luz": "por_do_sol", "quadro": "corpo", "camera": "orbita", "atores": [{"fig": "host", "x": 280, "mao_dir": "regua", "chaves": [{"q": 0, "corpo": "segura_alto", "rosto": "esforco", "vira": 0.5, "olha_x": 0.8, "olha_y": -0.6}, {"q": 0.5, "corpo": "coca_cabeca", "rosto": "desconfia", "vira": 0.5, "olha_x": 0.8, "olha_y": -0.6}]}], "coisas": [{"obj": "relogio", "x": 800, "y": 1100, "tam": 4.5, "prof": 0.5, "cor": "#FFB400"}]}, {"cena": 5, "trecho": "that billion bar is basically nothing.", "piada": "o relógio de um bilhão encolhe até virar um pontinho na mão dele", "fundo": "ss_laboratorio", "luz": "lampiao", "quadro": "medio", "camera": "inclina", "atores": [{"fig": "host", "x": 540, "mao_dir": "relogio", "chaves": [{"q": 0, "corpo": "oferece", "rosto": "maroto", "vira": 0.3, "olha_x": 0.7}, {"q": 0.5, "corpo": "da_ombros", "rosto": "riso", "vira": 0.2}]}]}, {"cena": 6, "trecho": "The trillion timer needs", "piada": "ele empurra o relógio gigante pelo telhado", "fundo": "ss_cidade", "luz": "por_do_sol", "quadro": "corpo", "camera": "aproxima", "atores": [{"fig": "host", "x": 330, "chaves": [{"q": 0, "corpo": "empurra", "rosto": "esforco", "vira": 0.6, "olha_x": 0.8}]}], "coisas": [{"obj": "relogio", "x": 760, "y": 1400, "tam": 2.6, "prof": 0.1, "mov": "treme", "cor": "#FFB400"}]}, {"cena": 6, "trecho": "thirty one thousand, seven hundred years.", "piada": "o número enorme cai sobre a Lua", "fundo": "ss_espaco", "luz": "noite", "quadro": "geral", "camera": "parada", "coisas": [{"obj": "ampulheta", "x": 540, "y": 1500, "tam": 1.2, "prof": 0.5, "mov": "gira"}], "numero": {"texto": "31,700", "rotulo": "years"}}, {"cena": 7, "trecho": "Started back then,", "piada": "o Dr. Zoom se esconde atrás do relógio no salar", "fundo": "ss_salar", "luz": "por_do_sol", "quadro": "medio", "camera": "afasta", "atores": [{"fig": "host", "x": 540, "chaves": [{"q": 0, "corpo": "esconde_rosto", "rosto": "medo", "vira": 0.2}, {"q": 0.6, "corpo": "espreita", "rosto": "susto", "vira": 0.6, "olha_x": 0.9}]}]}, {"cena": 7, "trecho": "mammoths still walked the Earth,", "piada": "um mamute atravessa o salar lá no fundo enquanto ele olha", "fundo": "ss_salar", "luz": "por_do_sol", "quadro": "geral", "camera": "segue_esq", "atores": [{"fig": "host", "x": 220, "chaves": [{"q": 0, "corpo": "aponta_dir", "rosto": "admirado", "vira": 0.6, "olha_x": 0.9}]}], "coisas": [{"obj": "mamute", "x": 1200, "y": 1350, "tam": 1.4, "prof": 0.45, "mov": "cruza_esq"}]}, {"cena": 7, "trecho": "and nobody had written", "piada": "livro aberto cai com as páginas vazias", "fundo": "ss_laboratorio", "luz": "lampiao", "quadro": "corpo", "camera": "aproxima", "atores": [{"fig": "host", "x": 330, "chaves": [{"q": 0, "corpo": "segura_frente", "rosto": "desconfia", "vira": 0.5, "olha_x": 0.8, "olha_y": 0.4}]}], "coisas": [{"obj": "livro", "x": 760, "y": 1450, "tam": 1.4, "prof": 0.3, "mov": "cai", "cor": "#00C8B0"}]}, {"cena": 7, "trecho": "a single word.", "piada": "close: ele balança a cabeça, nada escrito", "fundo": "ss_laboratorio", "luz": "lampiao", "quadro": "close", "camera": "mao", "atores": [{"fig": "host", "x": 540, "chaves": [{"q": 0, "corpo": "bracos_cruzados", "rosto": "serio", "vira": -0.3}, {"q": 0.5, "corpo": "bracos_cruzados", "rosto": "triste", "vira": 0.3}]}]}, {"cena": 8, "trecho": "So relax.", "piada": "ele se espreguiça no telhado ao pôr do sol", "fundo": "ss_cidade", "luz": "por_do_sol", "quadro": "corpo", "camera": "afasta", "atores": [{"fig": "host", "x": 540, "chaves": [{"q": 0, "corpo": "espreguica", "rosto": "dorme", "vira": 0.2}]}]}, {"cena": 8, "trecho": "Not you, not anyone,", "piada": "ele aponta para quem assiste", "fundo": "ss_estadio", "luz": "noite", "quadro": "medio", "camera": "aproxima", "atores": [{"fig": "host", "x": 540, "chaves": [{"q": 0, "corpo": "aponta_voce", "rosto": "fala", "vira": 0}, {"q": 0.5, "corpo": "da_ombros", "rosto": "maroto", "vira": 0.3}]}]}, {"cena": 8, "trecho": "will ever live a trillion seconds.", "piada": "de volta ao salar: o relógio gigante treme e ele pula de susto de novo", "fundo": "ss_salar", "luz": "por_do_sol", "quadro": "corpo", "camera": "inclina", "atores": [{"fig": "host", "x": 320, "chaves": [{"q": 0, "corpo": "pensa", "rosto": "desconfia", "vira": 0.4, "olha_x": 0.8}, {"q": 0.6, "corpo": "assusta", "rosto": "susto", "vira": 0.5, "olha_x": 0.9, "olha_y": -0.4}]}], "coisas": [{"obj": "relogio", "x": 760, "y": 1380, "tam": 2.4, "mov": "treme"}]}]}
+{
+ "extras": [
+  {
+   "id": "bebe",
+   "porte": "crianca",
+   "jeito": "sereno",
+   "pele": "#F0C09A",
+   "cabelo": "gorro",
+   "cor_cabelo": "#5a3a22",
+   "cor_cabeca": "#7fd4f5",
+   "roupa": "tunica",
+   "cor_roupa": "#fff3df",
+   "cor_detalhe": "#7fd4f5",
+   "chupeta": true
+  },
+  {
+   "porte": "adulto",
+   "pele": "#E8B48A",
+   "cabelo": "capacete",
+   "cor_cabeca": "#FFB400",
+   "roupa": "colete",
+   "cor_roupa": "#00C8B0",
+   "cor_detalhe": "#0A1F44",
+   "id": "velho",
+   "jeito": "pesado",
+   "cor_cabelo": "#f6f6fa",
+   "mechas": true
+  },
+  {
+   "porte": "adulto",
+   "pele": "#E8B48A",
+   "cabelo": "capacete",
+   "cor_cabeca": "#FFB400",
+   "roupa": "colete",
+   "cor_roupa": "#00C8B0",
+   "cor_detalhe": "#0A1F44",
+   "id": "trinta",
+   "jeito": "malandro",
+   "cor_cabelo": "#3A2A1E",
+   "barba": "bigode"
+  }
+ ],
+ "desenhos": [],
+ "planos": [
+  {
+   "cena": 1,
+   "trecho": "Pick the trillion second clock,",
+   "piada": "sala trancada: ele abraçado no relógio TRILLION gigante, gritando, com a porta de cofre LOCKED atrás",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "aproxima",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 285,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "parado",
+       "rosto": "grito",
+       "vira": 0.15,
+       "olha_x": 0.1,
+       "olha_y": -0.2
+      },
+      {
+       "q": 0.5,
+       "corpo": "parado",
+       "rosto": "medo",
+       "vira": 0,
+       "olha_x": -0.4,
+       "olha_y": -0.4
+      }
+     ],
+     "toca": "0:abraca",
+     "tam": 1.4
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 720,
+     "y": 1400,
+     "tam": 2.1,
+     "prof": 0.14,
+     "cor": "#ffb400",
+     "rotulo": "TRILLION SECONDS",
+     "mov": "treme",
+     "andou": 0
+    },
+    {
+     "obj": "porta",
+     "x": 420,
+     "y": 1400,
+     "tam": 5.4,
+     "prof": 0.9,
+     "cor": "#a9bbdc",
+     "rotulo": "LOCKED"
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0
+    }
+   ]
+  },
+  {
+   "cena": 1,
+   "trecho": "and this door won't open",
+   "piada": "ele se pendura no volante com as duas mãos e puxa com o corpo todo; a mão escapa e ele despenca",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 420,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "puxa",
+       "rosto": "grito",
+       "vira": 0.12,
+       "olha_x": 0.2,
+       "olha_y": 0
+      },
+      {
+       "q": 0.7,
+       "corpo": "parado",
+       "rosto": "grito",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": -0.3
+      }
+     ],
+     "toca": "0:agarra",
+     "toca_ate": 0.68,
+     "acoes": [
+      {
+       "nome": "cai",
+       "q": 0.68,
+       "ini": 0.2,
+       "vel": 1.3,
+       "para": 0.75,
+       "rumo": 24,
+       "dx": -70,
+       "dura": 0.2,
+       "queixo": 14
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "porta",
+     "x": 740,
+     "y": 1400,
+     "tam": 4.1,
+     "prof": 0.12,
+     "cor": "#a9bbdc",
+     "mov": "treme",
+     "rotulo": "LOCKED"
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "impacto",
+     "q": 0.08
+    },
+    {
+     "nome": "impacto",
+     "q": 0.35
+    },
+    {
+     "nome": "queda",
+     "q": 0.7
+    }
+   ]
+  },
+  {
+   "cena": 1,
+   "trecho": "while you're alive.",
+   "piada": "close: ele de mãos na cara, pavor, e o LOCKED atrás dele",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 620,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "vitoria",
+       "rosto": "grito",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": -0.2
+      },
+      {
+       "q": 0.55,
+       "corpo": "mao_testa",
+       "rosto": "grito",
+       "vira": -0.05,
+       "olha_x": -0.1,
+       "olha_y": -0.2
+      }
+     ],
+     "tam": 1.2
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "porta",
+     "x": 40,
+     "y": 1400,
+     "tam": 4.4,
+     "prof": 0.7,
+     "cor": "#a9bbdc",
+     "rotulo": "LOCKED"
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": []
+  },
+  {
+   "cena": 2,
+   "trecho": "Three clocks.",
+   "piada": "os três relógios juntos, com nome e cor: um bate no joelho, um na cintura, o outro no teto",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "sobe",
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 140,
+     "y": 1400,
+     "tam": 0.68,
+     "prof": 0,
+     "cor": "#ff4a4a",
+     "rotulo": "MILLION SECONDS",
+     "andou": 0
+    },
+    {
+     "obj": "relogio",
+     "x": 1010,
+     "y": 1400,
+     "tam": 0.85,
+     "prof": 0,
+     "cor": "#12c4b4",
+     "rotulo": "BILLION SECONDS",
+     "mov": "surge",
+     "q": 0,
+     "andou": 0
+    },
+    {
+     "obj": "relogio",
+     "x": 470,
+     "y": 1400,
+     "tam": 3.7,
+     "prof": 0.75,
+     "cor": "#ffb400",
+     "rotulo": "TRILLION",
+     "andou": 0
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0
+    },
+    {
+     "nome": "pop",
+     "q": 0.1
+    },
+    {
+     "nome": "impacto",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "One lap, and your door opens.",
+   "piada": "o ponteiro do relógio completa a volta até o 12, a porta abre para um clarão e ele comemora de braços para o alto",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "aproxima",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 620,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "parado",
+       "rosto": "riso",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.45,
+       "corpo": "vitoria",
+       "rosto": "riso",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0.2
+      }
+     ],
+     "prof": 0.1,
+     "tam": 1.05
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 230,
+     "y": 1400,
+     "tam": 1.25,
+     "prof": 0,
+     "cor": "#ff4a4a",
+     "rotulo": "MILLION SECONDS",
+     "mov": "volta"
+    },
+    {
+     "obj": "porta",
+     "x": 700,
+     "y": 1400,
+     "tam": 4.8,
+     "prof": 0.75,
+     "cor": "#a9bbdc",
+     "mov": "abre",
+     "q": 0.42,
+     "estrago": 4
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.05
+    },
+    {
+     "nome": "tique",
+     "q": 0.25
+    },
+    {
+     "nome": "portal",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "Ignore the knocking.",
+   "piada": "de braços cruzados, ele finge que não ouve; KNOCK! a pancada joga ele para a frente",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 330,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "bracos_cruzados",
+       "rosto": "desconfia",
+       "vira": -0.25,
+       "olha_x": -0.8,
+       "olha_y": -0.2
+      },
+      {
+       "q": 0.76,
+       "corpo": "parado",
+       "rosto": "grito",
+       "vira": 0.2,
+       "olha_x": 0.6,
+       "olha_y": 0
+      }
+     ],
+     "acoes": [
+      {
+       "nome": "cai",
+       "q": 0.76,
+       "ini": 0.2,
+       "vel": 1.2,
+       "para": 0.7,
+       "dx": -80,
+       "dura": 0.2,
+       "rumo": 24,
+       "queixo": 14
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "porta",
+     "x": 740,
+     "y": 1400,
+     "tam": 5.0,
+     "prof": 0.12,
+     "cor": "#a9bbdc",
+     "mov": "pancada",
+     "rotulo": "LOCKED"
+    },
+    {
+     "obj": "estouro",
+     "x": 560,
+     "y": 400,
+     "tam": 1.25,
+     "rotulo": "KNOCK!"
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "impacto",
+     "q": 0.1
+    },
+    {
+     "nome": "impacto",
+     "q": 0.32
+    },
+    {
+     "nome": "impacto",
+     "q": 0.54
+    },
+    {
+     "nome": "impacto",
+     "q": 0.76
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "A million seconds? One lap takes",
+   "piada": "ele empurra o ponteiro do relógio MILLION com a mão, e a volta vai se pintando",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "mao_peito",
+       "rosto": "maroto",
+       "vira": 0.3,
+       "olha_x": 0.6,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.7,
+       "corpo": "mao_peito",
+       "rosto": "riso",
+       "vira": 0.2,
+       "olha_x": 0.3,
+       "olha_y": 0
+      }
+     ],
+     "toca": "0:ponteiro",
+     "tam": 1.1
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 660,
+     "y": 1400,
+     "tam": 1.75,
+     "prof": 0.05,
+     "cor": "#ff4a4a",
+     "rotulo": "MILLION SECONDS",
+     "mov": "volta"
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.1
+    },
+    {
+     "nome": "tique",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "eleven and a half days. Easy.",
+   "piada": "na rua: ele risca o último dia da folhinha, 11 dias e meio, e sorri de lado",
+   "fundo": "ss_cidade",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "aproxima",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 800,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "cintura",
+       "rosto": "maroto",
+       "vira": -0.3,
+       "olha_x": -0.5,
+       "olha_y": 0
+      },
+      {
+       "q": 0.5,
+       "corpo": "cintura",
+       "rosto": "riso",
+       "vira": 0,
+       "olha_x": -0.1,
+       "olha_y": 0
+      }
+     ],
+     "toca": "0:risca",
+     "tam": 1.4,
+     "prof": 0.1
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "calendario",
+     "x": 330,
+     "y": 1400,
+     "tam": 1.75,
+     "prof": 0.1
+    }
+   ],
+   "numero": {
+    "texto": "11.5",
+    "rotulo": "days",
+    "nega": false
+   },
+   "efeitos": [],
+   "sons": []
+  },
+  {
+   "cena": 4,
+   "trecho": "A billion? Walk in as a baby,",
+   "piada": "um bebê de chupeta entra agachadinho pela porta, com o relógio BILLION enorme do lado",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "bebe",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "parado",
+       "rosto": "admirado",
+       "vira": 0.1,
+       "olha_x": 0.2,
+       "olha_y": 0
+      }
+     ],
+     "tam": 1.0,
+     "prof": 0.05,
+     "acoes": [
+      {
+       "nome": "agachado_anda",
+       "q": 0,
+       "vel": 1.4,
+       "queixo": 28
+      }
+     ],
+     "mov": "vem"
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 790,
+     "y": 1400,
+     "tam": 1.9,
+     "prof": 0.16,
+     "cor": "#12c4b4",
+     "rotulo": "BILLION SECONDS",
+     "mov": "volta"
+    },
+    {
+     "obj": "porta",
+     "x": 260,
+     "y": 1400,
+     "tam": 5.6,
+     "prof": 0.8,
+     "cor": "#a9bbdc",
+     "mov": "abre",
+     "estrago": 4
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    },
+    {
+     "nome": "passo",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "walk out at thirty one.",
+   "piada": "ele sai pela mesma porta, já de bigode, e leva um susto com o bolo do 31",
+   "fundo": "ss_cidade",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "afasta",
+   "atores": [
+    {
+     "fig": "trinta",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "parado",
+       "rosto": "susto",
+       "vira": 0.2,
+       "olha_x": 0.5,
+       "olha_y": 0
+      },
+      {
+       "q": 0.35,
+       "corpo": "mao_testa",
+       "rosto": "susto",
+       "vira": 0.2,
+       "olha_x": 0.5,
+       "olha_y": 0
+      }
+     ],
+     "acoes": [
+      {
+       "nome": "anda_calmo",
+       "q": 0,
+       "ate": 0.35,
+       "dprof": -0.1
+      }
+     ],
+     "prof": 0.12
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "bolo",
+     "x": 800,
+     "y": 1400,
+     "tam": 1.45,
+     "prof": 0.02,
+     "rotulo": "31"
+    },
+    {
+     "obj": "porta",
+     "x": 400,
+     "y": 1400,
+     "tam": 4.7,
+     "prof": 0.45,
+     "cor": "#a9bbdc",
+     "mov": "abre",
+     "estrago": 4
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "Still knocking.",
+   "piada": "ele segura a porta fechada com o corpo todo; KNOCK! a chapa estufa em cima dele",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 250,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "parado",
+       "rosto": "grito",
+       "vira": 0.1,
+       "olha_x": 0.5,
+       "olha_y": 0
+      }
+     ],
+     "prof": 0.1,
+     "toca": "0:segura",
+     "acoes": [
+      {
+       "nome": "empurra_forte",
+       "q": 0,
+       "vel": 1.5,
+       "rumo": 48,
+       "queixo": 12
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "porta",
+     "x": 720,
+     "y": 1400,
+     "tam": 4.6,
+     "prof": 0.12,
+     "cor": "#a9bbdc",
+     "mov": "pancada",
+     "estrago": 2
+    },
+    {
+     "obj": "estouro",
+     "x": 470,
+     "y": 440,
+     "tam": 1.0,
+     "rotulo": "KNOCK!"
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "impacto",
+     "q": 0.1
+    },
+    {
+     "nome": "impacto",
+     "q": 0.32
+    },
+    {
+     "nome": "impacto",
+     "q": 0.54
+    },
+    {
+     "nome": "impacto",
+     "q": 0.76
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "So a trillion is what,",
+   "piada": "ele bate no vidro do relógio TRILLION, bem maior que ele, e pensa",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "contra",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 960,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": -0.3,
+       "olha_x": -0.5,
+       "olha_y": -0.6
+      },
+      {
+       "q": 0.6,
+       "corpo": "pensa",
+       "rosto": "susto",
+       "vira": -0.2,
+       "olha_x": -0.5,
+       "olha_y": -0.7
+      }
+     ],
+     "prof": 0.05,
+     "tam": 0.85,
+     "toca": "0:lado"
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 330,
+     "y": 1400,
+     "tam": 2.9,
+     "prof": 0.25,
+     "cor": "#ffb400",
+     "rotulo": "TRILLION SECONDS",
+     "andou": 0
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": []
+  },
+  {
+   "cena": 5,
+   "trecho": "a hundred years? Nope.",
+   "piada": "de perto: o palpite 100 YEARS? pende do teto, leva um X e despenca de um lado bem em cima dele, que se encolhe",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "aproxima",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 540,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "da_ombros",
+       "rosto": "riso",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.42,
+       "corpo": "parado",
+       "rosto": "grito",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": -0.7
+      }
+     ],
+     "tam": 1.45,
+     "acoes": [
+      {
+       "nome": "agachado",
+       "q": 0.4,
+       "queixo": 26
+      }
+     ]
+    }
+   ],
+   "coisas": [],
+   "numero": {
+    "texto": "100",
+    "rotulo": "years?",
+    "nega": true
+   },
+   "efeitos": [],
+   "sons": []
+  },
+  {
+   "cena": 6,
+   "trecho": "Thirty one thousand, seven hundred years.",
+   "piada": "de baixo para cima: o relógio do tamanho dos prédios com 31,700 YEARS na placa; ele leva a mão à cabeça, olha para cima e desmaia de costas, o capacete voa",
+   "fundo": "ss_cidade",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "contra",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 285,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "mao_testa",
+       "rosto": "grito",
+       "vira": 0.15,
+       "olha_x": 0.2,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.64,
+       "corpo": "parado",
+       "rosto": "grito",
+       "vira": 0.05,
+       "olha_x": 0,
+       "olha_y": -0.3
+      }
+     ],
+     "tam": 1.15,
+     "prof": 0.22,
+     "acoes": [
+      {
+       "nome": "ajoelha",
+       "q": 0.62,
+       "vel": 1.3,
+       "rumo": 12,
+       "queixo": 44
+      }
+     ],
+     "perde_chapeu": 0.74,
+     "chapeu_lado": 1
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 640,
+     "y": 1400,
+     "tam": 3.6,
+     "prof": 0.58,
+     "cor": "#ffb400",
+     "rotulo": "31,700 YEARS",
+     "mov": "cai",
+     "andou": 0
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "impacto",
+     "q": 0.1
+    },
+    {
+     "nome": "queda",
+     "q": 0.72
+    },
+    {
+     "nome": "impacto",
+     "q": 0.92
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Your whole life?",
+   "piada": "ele velhinho, barba branca, com o mesmo relógio enorme atrás, que não andou",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "aproxima",
+   "atores": [
+    {
+     "fig": "velho",
+     "x": 330,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "mao_peito",
+       "rosto": "susto",
+       "vira": 0.1,
+       "olha_x": 0.1,
+       "olha_y": 0
+      },
+      {
+       "q": 0.75,
+       "corpo": "da_ombros",
+       "rosto": "triste",
+       "vira": -0.1,
+       "olha_x": -0.2,
+       "olha_y": 0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 620,
+     "y": 1400,
+     "tam": 5.2,
+     "prof": 0.8,
+     "cor": "#ffb400",
+     "andou": 0
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": []
+  },
+  {
+   "cena": 7,
+   "trecho": "The hand moves less than one degree.",
+   "piada": "close no mostrador: linha de partida, ponteiro um fio adiante do 12 e a fatia vermelha <1° YOUR LIFE",
+   "fundo": "ss_laboratorio",
+   "luz": "lampiao",
+   "quadro": "close",
+   "camera": "aproxima",
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "relogio_vida",
+     "x": 400,
+     "y": 1330,
+     "tam": 4.6,
+     "cor": "#ffb400"
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": []
+  },
+  {
+   "cena": 8,
+   "trecho": "Start it at the pyramids?",
+   "piada": "a pirâmide inteira, enorme; ele bate no sino do relógio para dar a partida",
+   "fundo": "ss_deserto",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "aproxima",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "mao_peito",
+       "rosto": "maroto",
+       "vira": 0.3,
+       "olha_x": 0.6,
+       "olha_y": 0.1
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_peito",
+       "rosto": "riso",
+       "vira": 0.2,
+       "olha_x": 0.3,
+       "olha_y": 0
+      }
+     ],
+     "toca": "0:ponteiro",
+     "tam": 1.15
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 650,
+     "y": 1400,
+     "tam": 1.75,
+     "prof": 0.05,
+     "cor": "#ffb400",
+     "rotulo": "TRILLION SECONDS",
+     "mov": "volta",
+     "andou": 0.06
+    },
+    {
+     "obj": "piramide",
+     "x": 640,
+     "y": 1400,
+     "tam": 4.8,
+     "prof": 0.9
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "soco",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "Still twenty seven thousand years left.",
+   "piada": "as pirâmides prontas e o relógio só andou um sétimo da volta, pintado de vermelho",
+   "fundo": "ss_deserto",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "contra",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 830,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "cintura",
+       "rosto": "maroto",
+       "vira": -0.2,
+       "olha_x": -0.5,
+       "olha_y": -0.1
+      },
+      {
+       "q": 0.18,
+       "corpo": "parado",
+       "rosto": "grito",
+       "vira": -0.1,
+       "olha_x": -0.2,
+       "olha_y": -0.6
+      }
+     ],
+     "prof": 0.02,
+     "tam": 1.05,
+     "acoes": [
+      {
+       "nome": "senta",
+       "q": 0.36,
+       "vel": 1.6,
+       "queixo": 24
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 330,
+     "y": 1400,
+     "tam": 1.9,
+     "prof": 0.12,
+     "cor": "#ffb400",
+     "mov": "volta",
+     "andou": 0.143,
+     "de": 0.06
+    },
+    {
+     "obj": "piramide",
+     "x": 900,
+     "y": 1400,
+     "tam": 3.8,
+     "prof": 0.8
+    },
+    {
+     "obj": "piramide",
+     "x": 420,
+     "y": 1400,
+     "tam": 2.2,
+     "prof": 0.9
+    }
+   ],
+   "numero": {
+    "texto": "27,000",
+    "rotulo": "years left",
+    "nega": false
+   },
+   "efeitos": [],
+   "sons": []
+  },
+  {
+   "cena": 9,
+   "trecho": "To finish today, it had to",
+   "piada": "na neve: ele empurra o relógio TRILLION congelado com as duas mãos, e ele mal balança",
+   "fundo": "ss_gelo",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "aproxima",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 200,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "parado",
+       "rosto": "grito",
+       "vira": 0.1,
+       "olha_x": 0.5,
+       "olha_y": 0
+      }
+     ],
+     "prof": 0.1,
+     "toca": "0:empurra",
+     "acoes": [
+      {
+       "nome": "empurra_forte",
+       "q": 0,
+       "vel": 1.6,
+       "rumo": 48,
+       "queixo": 12
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 700,
+     "y": 1400,
+     "tam": 2.0,
+     "prof": 0.15,
+     "cor": "#ffb400",
+     "rotulo": "TRILLION SECONDS",
+     "gira": -6,
+     "mov": "volta"
+    },
+    {
+     "obj": "gelo",
+     "x": 60,
+     "y": 1400,
+     "tam": 2.4,
+     "prof": 0.6
+    },
+    {
+     "obj": "gelo",
+     "x": 1010,
+     "y": 1400,
+     "tam": 2.0,
+     "prof": 0.5
+    },
+    {
+     "obj": "floco",
+     "x": 840,
+     "y": 900,
+     "tam": 0.22,
+     "mov": "chove"
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": []
+  },
+  {
+   "cena": 9,
+   "trecho": "start in the ice age.",
+   "piada": "de cima: uma trilha de pegadas gigantes na neve sai do relógio TRILLION e passa por ele, que se encolhe dentro de uma delas",
+   "fundo": "ss_gelo",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "cima",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 430,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "parado",
+       "rosto": "susto",
+       "vira": 0.1,
+       "olha_x": 0.2,
+       "olha_y": -0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "espreita",
+       "rosto": "grito",
+       "vira": 0.1,
+       "olha_x": 0.2,
+       "olha_y": -0.9
+      }
+     ],
+     "tam": 1.75,
+     "prof": 0,
+     "acoes": [
+      {
+       "nome": "mexe",
+       "q": 0,
+       "ate": 0.98,
+       "queixo": 30
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 700,
+     "y": 1400,
+     "tam": 2.3,
+     "prof": 0.52,
+     "cor": "#ffb400",
+     "rotulo": "TRILLION SECONDS",
+     "gira": -6,
+     "andou": 0
+    },
+    {
+     "obj": "pegada",
+     "x": 430,
+     "y": 1400,
+     "tam": 3.6,
+     "prof": 0
+    },
+    {
+     "obj": "pegada",
+     "x": 960,
+     "y": 1400,
+     "tam": 2.8,
+     "prof": 0.34
+    },
+    {
+     "obj": "pegada",
+     "x": 250,
+     "y": 1400,
+     "tam": 2.6,
+     "prof": 0.66
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "vento",
+     "q": 0
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "Oh, that knocking?",
+   "piada": "ele encosta para ouvir; duas presas furam a chapa ao lado dele: KNOCK! e ele é jogado para trás",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 330,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "mao_orelha",
+       "rosto": "desconfia",
+       "vira": 0.25,
+       "olha_x": 0.7,
+       "olha_y": 0
+      },
+      {
+       "q": 0.32,
+       "corpo": "assusta",
+       "rosto": "grito",
+       "vira": 0.2,
+       "olha_x": 0.7,
+       "olha_y": 0
+      }
+     ],
+     "acoes": [
+      {
+       "nome": "cai",
+       "q": 0.32,
+       "ini": 0.2,
+       "vel": 0.9,
+       "para": 0.72,
+       "dx": -50,
+       "dura": 0.2,
+       "rumo": 30,
+       "queixo": 14
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "porta",
+     "x": 770,
+     "y": 1400,
+     "tam": 4.0,
+     "prof": 0.07,
+     "cor": "#a9bbdc",
+     "mov": "pancada",
+     "estrago": 3
+    },
+    {
+     "obj": "estouro",
+     "x": 280,
+     "y": 420,
+     "tam": 1.0,
+     "rotulo": "KNOCK!"
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "impacto",
+     "q": 0.1
+    },
+    {
+     "nome": "impacto",
+     "q": 0.32
+    },
+    {
+     "nome": "impacto",
+     "q": 0.54
+    },
+    {
+     "nome": "impacto",
+     "q": 0.76
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "A mammoth picked the trillion.",
+   "piada": "do outro lado da porta, na neve: um mamute de barba branca segura o relógio TRILLION com a tromba, ao lado da porta fechada",
+   "fundo": "ss_gelo",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "sobe",
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "mamute_velho",
+     "x": 330,
+     "y": 1400,
+     "tam": 3.0,
+     "prof": 0.3,
+     "mov": "treme",
+     "rotulo": "TRILLION",
+     "andou": 0.92
+    },
+    {
+     "obj": "porta",
+     "x": 690,
+     "y": 1400,
+     "tam": 5.2,
+     "prof": 0.85,
+     "cor": "#a9bbdc",
+     "estrago": 5,
+     "rotulo": "LOCKED"
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "He's furious.",
+   "piada": "close na cara do mamute: olhos cerrados, ele barre de tromba erguida e sacode a cabeça",
+   "fundo": "ss_gelo",
+   "luz": "noite",
+   "quadro": "medio",
+   "camera": "aproxima",
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "mamute_velho",
+     "x": 560,
+     "y": 1400,
+     "tam": 5.2,
+     "prof": 0.3,
+     "mov": "bufa",
+     "rotulo": "TRILLION",
+     "andou": 0.92
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "impacto",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "His door opens today.",
+   "piada": "OPEN: a porta escancara, o relógio dele fecha a volta em verde e o mamute entra correndo de tromba erguida; o apresentador, no chão, encolhido no canto",
+   "fundo": "ss_sala",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "afasta",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "parado",
+       "rosto": "grito",
+       "vira": 0.2,
+       "olha_x": 0.5,
+       "olha_y": -0.2
+      }
+     ],
+     "tam": 1.15,
+     "prof": 0.0,
+     "acoes": [
+      {
+       "nome": "cai",
+       "q": 0,
+       "ini": 0.3,
+       "vel": 1.6,
+       "ate": 0.3,
+       "rumo": 25,
+       "queixo": 20
+      },
+      {
+       "nome": "ajoelha",
+       "q": 0.24,
+       "rumo": 20,
+       "queixo": 48
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "mamute_velho",
+     "x": 840,
+     "y": 1400,
+     "tam": 3.1,
+     "prof": 0.36,
+     "mov": "ataca",
+     "de": 1.1,
+     "q": 0.1,
+     "rotulo": "TRILLION",
+     "andou": 1
+    },
+    {
+     "obj": "porta",
+     "x": 620,
+     "y": 1400,
+     "tam": 4.8,
+     "prof": 0.9,
+     "cor": "#a9bbdc",
+     "mov": "abre",
+     "estrago": 5,
+     "rotulo": "OPEN"
+    }
+   ],
+   "numero": null,
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "portal",
+     "q": 0
+    },
+    {
+     "nome": "queda",
+     "q": 0.15
+    },
+    {
+     "nome": "impacto",
+     "q": 0.6
+    }
+   ]
+  }
+ ]
+}

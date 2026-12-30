@@ -265,7 +265,7 @@ def _ciclo_falso(monkeypatch, tmp_path, rot, notas):
     monkeypatch.setattr(m, "capa", lambda v, s, d: d)
     fila = list(notas)
 
-    def julgar(canal, r, cenas, video, dur, brief=""):
+    def julgar(canal, r, cenas, video, dur, brief="", **_):
         n = fila.pop(0)
         if n is None:
             raise config.ErroFabrica("sem token")
@@ -340,7 +340,7 @@ def test_brief_chega_ao_roteiro_e_ao_juiz(monkeypatch, tmp_path, rot):
 
     visto = {}
     orig = juiz.julgar
-    monkeypatch.setattr(juiz, "julgar", lambda *a: visto.setdefault("brief", a[5]) and orig(*a))
+    monkeypatch.setattr(juiz, "julgar", lambda *a, **k: visto.setdefault("brief", a[5]) and orig(*a, **k))
     ctx = []
     monkeypatch.setattr(m.roteiro, "gerar_roteiro", lambda c, p, contexto, fb, pr: (ctx.append(contexto) or rot, "claude-code"))
     m.produzir("tiny-big-facts", date(2026, 12, 25))
@@ -1806,6 +1806,34 @@ def test_toda_skill_listada_nos_canais_existe():
             assert "[skill cortada" not in pac.texto, f"{arq.name}: {etapa} passou do limite de tamanho"
             usadas |= set(pac.usadas)
     assert "metodo-viral-animado" in usadas
+
+
+def test_juiz_da_maquete_soma_regras_sem_baixar_o_minimo():
+    from fabrica import juiz
+    m = juiz.instrucoes(motor="maquete")
+    assert m.startswith(juiz.INSTRUCOES) and "motor MAQUETE" in m and "8,5 é o mínimo" in m
+    assert juiz.instrucoes() == juiz.INSTRUCOES and juiz.NOTA_APROVA >= 8.5
+    for letra in "abcdefg" if juiz.CALIBRAGEM else "":  # o texto completo vem de regras_privadas/
+        assert f"\n   {letra}) " in juiz.MAQUETE
+
+
+def test_julgar_video_reprova_por_regra_de_codigo_mesmo_com_nota_alta(tmp_path, monkeypatch):
+    from fabrica import __main__ as m, juiz
+    rot = tmp_path / "r.json"
+    rot.write_text(json.dumps({"titulo": "t", "fontes": ["a", "b"], "cenas": [{"tipo": "plano", "inicio": 0, "duracao": 35, "fala": "x"}]}), encoding="utf-8")
+    video = tmp_path / "v.mp4"
+    visto = {}
+    def falso(canal, roteiro, cenas, v, duracao, **k):
+        visto.update(k, duracao=duracao)
+        return juiz.Veredito(nota=9.0, problemas=[], correcoes="", erro_de_fato=False), ["x"]
+    monkeypatch.setattr(juiz, "julgar", falso)
+    monkeypatch.setattr(m, "checar_video", lambda *a, **k: ["vídeo sem áudio"])
+    r = m.julgar_video("price-time-machine", video, rot)
+    assert r["aprovado"] is False and r["erros_codigo"] == ["vídeo sem áudio"]
+    assert visto["motor"] == "maquete" and visto["local"] is True and visto["duracao"] == 35
+    monkeypatch.setattr(m, "checar_video", lambda *a, **k: [])
+    assert m.julgar_video("price-time-machine", video, rot)["aprovado"] is True
+    assert json.loads(video.with_suffix(".juiz.json").read_text(encoding="utf-8"))["nota_minima"] >= 8.5
 
 
 def test_juiz_so_le_a_pasta_dos_quadros():

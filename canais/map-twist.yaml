@@ -6,7 +6,7 @@ ativo: true            # 22/12: canal criado no YouTube; roda no ciclo, publicar
 grupo: novos            # roda na rodada das 12:00 SP (fábrica.yml), separada dos canais no ar
 voz: bf_emma            # Kokoro, inglês britânico (lang_code b)
 lang_code: b
-velocidade: 1.05
+velocidade: 1.3          # 28/12: de 2,3 para ~2,65 palavras/s (ritmo dos virais medidos: 2,8 a 3,8)
 handle: "@MapTwist-n9m"
 cta: ""
 formato: short
@@ -27,6 +27,7 @@ visual:
   fundo: meridianos
   caixa_alta: false
   legenda: caixa
+  palavras_plano: 9     # 29/12: menos cenas e mais longas; dois acontecimentos no plano mais longo
   barra_progresso: false
   batida_s: 2.8
 gancho_segunda_pessoa: true
@@ -34,7 +35,7 @@ cenas_extras: [mapa, personagem]   # 22/12: cenas próprias do canal (render/src
 mascote: false
 paleta: {fundo1: "#06302e", fundo2: "#0f5c57", acento: "#ff6b35", acento2: "#f7e9c4", texto: "#ffffff"}
 rodape: "Synthetic voice. Animation made in code."
-musica: null
+musica: {arquivo: "estilo:aventura", volume: 0.2}  # trilha própria, feita em código (sem licença de terceiros)
 estilo: >
   Geography surprises: weird borders, map distortions, enclaves, countries that are bigger or smaller
   than they look, places with odd rules of nature. Friendly, curious British narrator. Use flag emoji
@@ -48,6 +49,7 @@ skills:
 aprovacao_humana: false
 publicar: false
 so_com_nota: true        # 27/12: abaixo da nota mínima do juiz não vai ao ar (dia sem post); pedido de qualidade exemplar
+etapas: true             # 28/12 (dono): roteiro e prancheta julgados antes de renderizar; nota baixa refaz só a etapa
 youtube:
   channel_id: UCHciSffC8a5nB464TDGnq7g
   horario: "15:40"
@@ -60,10 +62,19 @@ tiktok:
   modo: inbox
 motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orbita_fatos.py, receita Órbita)
   ligado: true
+  motor: maquete          # 28/12: a prancheta é renderizada em 3D pelo fframes (fabrica/maquete.py)
   paleta: map
   numero: carimbo
   quem: "Pina, cartógrafa aventureira de chapéu de explorador e colete laranja: aponta, mede no mapa e pisa nas fronteiras."
   apresentador: {porte: adulto, jeito: malandro, pele: "#C68A5E", cabelo: chapeu, cor_cabelo: "#2A1A12", cor_cabeca: "#C9A24A", barba: nenhuma, roupa: colete, cor_roupa: "#FF6B35", cor_detalhe: "#0F5C57"}
+  cara:                   # 30/12: identidade própria (maquete/cara.py): guia de trilha impresso, sol de fora, madeira fosca
+    legenda: {fonte: NationalPark-Bold.ttf, tam: 86, caixa: frase, cor: "#33200F", vao: 1, entrada: sobe, altura: 1500, tarja: {cor: "#FBEFD2", folga: 30, altura: 22, canto: 18, borda: "#6B3A1C"}, destaque: {cor: "#D2381A", sublinhado: "#D2381A"}}
+    placa: {forma: estrada, fundo: "#8A4A22", letra: "#FFF3D2", rotulo: "#FFC861"}
+    letra_3d: NationalPark-Bold.ttf
+    boneco: {cabeca: [1.0, 1.0, 0.96], bochecha: sardas, olho: {larg: 0.86, alt: 1.06, iris: 0.95, cor_iris: "#3F6B3A", abre: 1.06}, nariz: [1.35, 1.15, 1.15], gola: lenco, cor_gola: "#1F6F8B", punho: fino}
+    acabamento: {verniz: 0.15, aspereza: 1.35}
+    luz: {chave: 1.15, contra: 0.45, rosto: 0.9, ambiente: 1.15, maciez: 0.5, cor_chave: "#FFE9BE", cor_contra: "#FFF2D0", tinge: 0.6}
+    cor: {contraste: 1.0, saturacao: 0.96, temperatura: 6100, mistura: 0.6, luzes: [0.02, 0.01, -0.02], vinheta: null}
   cenarios: [mt_sala_mapas, mt_fronteira, mt_vila, mt_ilha, mt_montanha]
   direcao: >
     O mapa ganha corpo: a fronteira é uma linha no chão que a Pina cruza, pula ou pisa em cima (um pé em cada país).

@@ -12,7 +12,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from . import skills
-from .config import RAIZ, ErroFabrica
+from .config import RAIZ, ErroFabrica, regra
 
 MODELO = os.environ.get("FABRICA_MODELO", "claude-opus-5-5")
 CACHE = RAIZ / ".cache" / "roteiros"
@@ -229,6 +229,41 @@ def _raizes(txt: str) -> set[str]:
 ARTIGOS = {"o", "a", "os", "as", "um", "uma", "the", "an"}
 
 
+def regras_novas(canal: dict) -> bool:
+    """Regras de roteiro de 28/12 (1ª frase até 4,5 s, padrão 8,5, soco no fim): só nos canais com `etapas: true` (motor
+    maquete). Os outros canais no ar seguem as regras de antes, até a mudança ser provada neles."""
+    return bool(canal.get("etapas") and PADRAO_85)  # sem o texto do padrão (regras_privadas/), vale a regra de sempre
+
+
+def consertar_gancho(rot) -> bool:
+    """28/12: metade das voltas morria em 'texto do gancho diz outra coisa que a fala' ou 'gancho não diz nem mostra
+    a palavra-chave'. O texto sai da própria fala (palavras fortes, na ordem, até 5 palavras e 28 letras) e ganha a
+    palavra-chave quando ela não cabe na fala. Devolve True se trocou."""
+    if not rot.cenas:
+        return False
+    g, mudou = rot.cenas[0], False
+    chave = (getattr(rot, "palavra_chave", "") or "").strip()
+    caixa = g.texto.isupper()
+    if len(_raizes(g.texto) - _raizes(g.fala) - _raizes(chave)) > 1:
+        fortes = [w for w in re.findall(r"[$€£]?[\w'’.,%]*\w%?", g.fala)
+                  if any(ch.isdigit() for ch in w) or (len(w) >= 4 and w.lower() not in PARADAS)]
+        novo = ""
+        for w in fortes[:5]:
+            if len((novo + " " + w).strip()) > 28:
+                break
+            novo = (novo + " " + w).strip()
+        if novo:
+            g.texto, mudou = novo, True
+    if chave and len(chave) <= 28 and not tem_chave(chave, g.fala + " " + g.texto):
+        junto = f"{chave}: {g.texto}"
+        g.texto, mudou = (junto if len(junto) <= 28 and _palavras(junto) <= 5 else chave), True
+    if mudou:
+        g.texto = g.texto.upper() if caixa else g.texto
+        if g.destaque and g.destaque.lower() not in g.texto.lower():
+            g.destaque = ""
+    return mudou
+
+
 def primeira_palavra(titulo: str) -> str:
     """1ª palavra do título sem hashtag, fonte nem artigo ("O que o código..." -> "que")."""
     from .analise import titulo_limpo
@@ -291,6 +326,10 @@ def versao_anterior(rot: Roteiro) -> str:
     return f"Título: {rot.titulo}\n" + "\n".join(linhas)
 
 
+# 28/12: padrão de roteiro dos canais com `etapas: true`; o texto fica fora do repositório público (config.regra)
+PADRAO_85 = regra("padrao_85")
+
+
 def palavras_por_segundo(canal: dict) -> float:
     """Ritmo da voz: o medido nas narrações do canal, senão a tabela ajustada pela velocidade (a tabela
     é de 1,05). 19/12: o Clean (velocidade 1,0, nomes e anos) narrou 65-70 s com estimativa de 55 s."""
@@ -307,7 +346,7 @@ def orcamento(canal: dict) -> dict:
     n_med = (n_min + n_max) // 2
     pausas = 0.18 * (n_med - 1) + 0.35
     return {"min": int((lo - pausas) * pps) + 1, "max": int((hi - pausas - 1.5) * pps),  # 25/12: 1,5 s de folga; 3 vídeos passaram do alvo por 1,3 a 1,5 s e o juiz travou em 7
-            "gancho": int(2.6 * pps), "cena": int(7 * pps), "pps": pps}
+            "gancho": int((4.5 if regras_novas(canal) else 2.6) * pps), "cena": int(7 * pps), "pps": pps}  # 28/12: 4,5 s nos canais com etapas; nos virais medidos a 1ª frase fecha em 2,8 a 5,1 s
 
 
 def _chave_cache(canal: dict, pauta: str, feedback: str, contexto: str = "") -> str:
@@ -325,8 +364,12 @@ def _pedido(canal: dict, pauta: str, contexto_analise: str, feedback: str) -> st
         f"{faixa_cenas(canal)[0]} a {faixa_cenas(canal)[1]} cenas.\n"
         f"ORÇAMENTO DE PALAVRAS (obrigatório; conte antes de devolver): somando a 'fala' de todas as cenas, "
         f"entre {orcamento(canal)['min']} e {orcamento(canal)['max']} palavras. Gancho: até "
-        f"{orcamento(canal)['gancho']} palavras de fala. Cada cena: até {orcamento(canal)['cena']} palavras. "
+        f"{orcamento(canal)['gancho']} palavras de fala"
+        + (", em frase inteira e natural, com artigo e verbo ('A trillion seconds ago, mammoths ruled.'), nunca telegrama "
+           "('Trillion seconds ago, mammoths'), e sem palavra inventada" if regras_novas(canal) else "")
+        + f". Cada cena: até {orcamento(canal)['cena']} palavras. "
         f"Roteiro acima disso é reprovado sem leitura.\n"
+        + (PADRAO_85 if regras_novas(canal) else "") +
         f"Pauta: {pauta}\n"
     )
     extras = [t for t in canal.get("cenas_extras", []) if t in EXTRAS]
@@ -342,10 +385,15 @@ def _pedido(canal: dict, pauta: str, contexto_analise: str, feedback: str) -> st
     return pedido
 
 
+FINAL_LOOP = "- final: fecha o assunto e emenda de volta no gancho, para o vídeo rodar em loop."
+FINAL_SOCO = "- final: fecha o assunto com um soco (virada seca, piada ou ameaça) numa frase inteira, com o objeto do gancho de volta."
+
+
 def _sistema(canal: dict) -> str:
     """Instruções fixas + o texto das skills de roteiro do canal (carregadas de fato, não só citadas)."""
     pac = skills.carregar(canal, "roteiro")
-    return INSTRUCOES + ("\n\n" + pac.texto if pac.texto else "")
+    base = INSTRUCOES.replace(FINAL_LOOP, FINAL_SOCO) if regras_novas(canal) else INSTRUCOES
+    return base + ("\n\n" + pac.texto if pac.texto else "")
 
 
 def _via_claude_code(canal: dict, pedido: str) -> Roteiro:
@@ -353,7 +401,7 @@ def _via_claude_code(canal: dict, pedido: str) -> Roteiro:
     gerado com `claude setup-token`). Divide o limite de uso com as sessões do Claude Code do PC."""
     import subprocess
 
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+    if not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("FABRICA_CLAUDE_LOCAL")):  # local: PC com o Claude Code já logado
         raise ErroFabrica("sem CLAUDE_CODE_OAUTH_TOKEN para o Claude Code")
     ferramentas = "WebSearch,WebFetch" if canal.get("checar_fatos") else ""
     cmd = [
@@ -367,8 +415,15 @@ def _via_claude_code(canal: dict, pedido: str) -> Roteiro:
         "--tools", ferramentas,
         "--allowedTools", ferramentas,
     ]
+    entrada = None
+    if os.name == "nt":  # Windows corta a linha de comando em 32 mil caracteres: pedido e regras vão pela entrada padrão
+        i = cmd.index("--append-system-prompt")
+        entrada = cmd[i + 1] + "\n\n" + cmd[2]
+        cmd = [cmd[0], "-p"] + cmd[3:i] + cmd[i + 2:]
+        # o PC carrega plugins, skills e conectores do dono (mais de 1 milhão de tokens): roda limpo, como na nuvem
+        cmd += ["--safe-mode", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"]
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, stdin=subprocess.DEVNULL)
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, encoding="utf-8", **({"input": entrada} if entrada else {"stdin": subprocess.DEVNULL}))
     except FileNotFoundError as e:
         raise ErroFabrica("Claude Code não instalado (npm i -g @anthropic-ai/claude-code)") from e
     except subprocess.TimeoutExpired as e:
@@ -501,7 +556,8 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
         else:
             dica = f"escreva mais {max(1, orc['min'] - soma)} palavras (mínimo {orc['min']})"
         erros.append(f"fala estimada em {total:.0f} s (alvo {lo} a {hi} s): a fala tem {soma} palavras; {dica}")
-    if n and _palavras(rot.cenas[0].fala) / pps > 3.0:
+    novas = regras_novas(canal)
+    if n and (_palavras(rot.cenas[0].fala) > max(4, orc["gancho"]) if novas else _palavras(rot.cenas[0].fala) / pps > 3.0):
         erros.append(f"gancho longo demais: {_palavras(rot.cenas[0].fala)} palavras de fala; use até {orc['gancho']}")
     if n:
         abre = rot.cenas[0].fala.strip().lower()
@@ -511,19 +567,24 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
                 break
         if not 1 <= _palavras(rot.cenas[0].texto) <= 5 or len(rot.cenas[0].texto) > 28:
             erros.append("texto do gancho precisa ter 1 a 5 palavras e até 28 letras (ler mudo no 1º segundo, sem cobrir a legenda)")
-        if len(_raizes(rot.cenas[0].texto) - _raizes(rot.cenas[0].fala)) > 1:
+        if len(_raizes(rot.cenas[0].texto) - _raizes(rot.cenas[0].fala) - (_raizes(rot.palavra_chave) if novas else set())) > 1:  # regras novas: a palavra-chave pode vir só no texto
             # 25/12: o juiz reclamou 3 vezes de texto telegráfico que a fala não diz ('HALF RANGE' x 'fly half as far')
             erros.append("texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz")
     if n and rot.cenas[0].fala.strip() and rot.cenas[0].fala.strip()[-1] not in ".!?…\"'”":
         # 22/12: o juiz pegou "Se você riscar fósforo na parede," sem o resultado; gancho é frase inteira
         erros.append("gancho com frase cortada: a fala do gancho termina com o resultado e ponto (. ! ?), sem vírgula no fim")
     if n >= 2 and not (_raizes(rot.cenas[-1].fala) & _raizes(rot.cenas[0].fala + " " + rot.cenas[0].texto)):
-        erros.append("final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop")
+        erros.append("final não volta ao gancho: traga de volta no final o objeto ou a palavra-chave do gancho" if novas else
+                     "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop")
+    if novas and n >= 2 and rot.cenas[-1].fala.strip()[-1:] not in tuple(".!?\"'”"):
+        # 28/12: nos virais medidos o fim é um soco; o juiz deu 3 em 'loop' ao nosso final cortado em "because"
+        erros.append("final com frase cortada: a última fala é uma frase inteira que termina em ponto (. ! ?), com o soco da história")
     if n:
         fim = rot.cenas[-1].fala.lower()
         for c in CTA_PROIBIDO:
             if c in fim:
-                erros.append(f"final com chamada '{c}': quebra o loop; termine emendando no gancho")
+                erros.append(f"final com chamada '{c}': " + ("termine com o soco da história, não com pedido" if novas else
+                                                                  "quebra o loop; termine emendando no gancho"))
                 break
     if seq_anterior:
         atual = [c.tipo for c in rot.cenas]
@@ -583,11 +644,36 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
             erros.append(f"'icone' precisa ser só 1 emoji (veio {c.icone[:12]!r})")
             break
     erros += validar_redes(rot, braco)
+    if novas:
+        erros += validar_viral(rot)
     urls = {f.strip() for f in rot.fontes if f.strip().startswith("http")}
     if canal.get("checar_fatos") and not urls:
         erros.append("sem fontes: o fato precisa de pelo menos 1 URL")
     elif len(urls) < int(canal.get("fontes_minimas", 1)):
         erros.append(f"só {len(urls)} fonte(s); este canal pede {canal['fontes_minimas']} URLs diferentes")
+    return erros
+
+
+def validar_viral(rot: Roteiro) -> list[str]:
+    """28/12: o juiz cobra o método viral (skills/metodo-viral-animado) e o roteiro chegava sem ele em 3 filas
+    seguidas. Duas das seis regras dão para medir no texto: a virada antes de 60% e a fala de reação."""
+    erros: list[str] = []
+    pal = [_palavras(c.fala) for c in rot.cenas]
+    total = sum(pal) or 1
+    vir = next((i for i, c in enumerate(rot.cenas) if c.tipo == "revelacao"), None)
+    if vir is not None and sum(pal[:vir]) / total > 0.6:
+        erros.append(f"método viral 3: a virada (cena 'revelacao') começa em {sum(pal[:vir]) / total:.0%} da fala; "
+                     "traga para antes de 60% e deixe o fato real e a colheita para depois dela")
+    frases = [f for c in rot.cenas[1:] for f in re.split(r"(?<=[.!?…])\s+", c.fala.strip()) if f]
+    if not any(1 <= _palavras(f) <= 3 for f in frases):
+        erros.append("padrão 8,5 (5): falta uma fala de reação de 1 a 3 palavras, com ponto ('Sneaky.', 'Oops.', 'Claro.'), "
+                     "numa virada")
+    todas = [f for c in rot.cenas for f in re.split(r"(?<=[.!?…])\s+", c.fala.strip()) if f]
+    longas = [f for f in todas[1:] if _palavras(f) > 16]
+    if longas:
+        erros.append(f"padrão 8,5 (5): frase com mais de 16 palavras ('{longas[0][:60]}...'); parta em duas, uma imagem por frase")
+    if todas and _palavras(todas[-1]) > 8:
+        erros.append(f"padrão 8,5 (6): o soco final tem {_palavras(todas[-1])} palavras; feche em até 8, sem nada depois")
     return erros
 
 

@@ -6,7 +6,7 @@ ativo: true            # 22/12: canal criado no YouTube; roda no ciclo, publicar
 grupo: novos            # roda na rodada das 12:00 SP (fábrica.yml), separada dos canais no ar
 voz: bm_george          # Kokoro, inglês britânico grave e calmo (lang_code b)
 lang_code: b
-velocidade: 1.05
+velocidade: 1.35          # 28/12: a voz fazia 1,9 palavra/s e o gancho de 2,5 s só cabia 5 palavras; os virais medidos falam 2,8 a 3,8
 handle: "@MindBugs-p8g"
 cta: ""
 formato: short
@@ -34,7 +34,7 @@ cenas_extras: [personagem, corrida]   # 22/12: cenas próprias do canal (render/
 mascote: false
 paleta: {fundo1: "#1a0f2e", fundo2: "#3b1f5e", acento: "#ff4f8b", acento2: "#7ee0ff", texto: "#ffffff"}
 rodape: "Synthetic voice. Animation made in code. Not medical advice."
-musica: null
+musica: {arquivo: "estilo:sonho", volume: 0.2}  # trilha própria, feita em código (sem licença de terceiros)
 estilo: >
   Everyday psychology and cognitive biases: why your brain does weird things (spotlight effect,
   Zeigarnik, choice overload, the 3 AM cringe). Each video names the effect and the study behind it.
@@ -49,6 +49,7 @@ skills:
 aprovacao_humana: false
 publicar: false
 so_com_nota: true        # 27/12: abaixo da nota mínima do juiz não vai ao ar (dia sem post); pedido de qualidade exemplar
+etapas: true             # 28/12 (dono): roteiro e prancheta julgados antes de renderizar; nota baixa refaz só a etapa
 youtube:
   channel_id: UCweoDPBHjQ9DHt4ZETx9PbQ
   horario: "22:10"
@@ -61,11 +62,20 @@ tiktok:
   modo: inbox
 motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orbita_fatos.py, receita Órbita)
   ligado: true
+  motor: maquete          # 28/12: a prancheta é renderizada em 3D pelo fframes (fabrica/maquete.py)
   paleta: mind
   numero: blocos
   quem: "Nox, moço ansioso de coque e jaqueta rosa: é a cobaia dos próprios vieses, cai em cada armadilha da mente e depois descobre."
   apresentador: {porte: adulto, jeito: nervoso, pele: "#9A6440", cabelo: coque, cor_cabelo: "#21142E", cor_cabeca: "#21142E", barba: nenhuma, roupa: colete, cor_roupa: "#FF4F8B", cor_detalhe: "#3A1E5E"}
-  cenarios: [mb_quarto, mb_auditorio, mb_palco, mb_cerebro, mb_rua]
+  cara:                   # 30/12: identidade própria (maquete/cara.py): letreiro de néon na madrugada, sombra funda, cara de quem não dormiu
+    legenda: {fonte: Outfit-Bold.ttf, tam: 98, caixa: baixa, cor: "#FFF4FB", vao: 1, contorno: 5, cor_contorno: "#12061F", brilho: "#FF2F9E", entrada: pisca, altura: 1480, destaque: {cor: "#C9FBFF", brilho: "#12C8E8"}}
+    placa: {forma: neon, letra: "#FF2F96", rotulo: "#18DCF2"}
+    letra_3d: Outfit-Bold.ttf
+    boneco: {cabeca: [0.94, 0.97, 1.06], bochecha: nada, olheira: "#5A2F5E", olho: {larg: 1.12, alt: 1.12, iris: 0.78, cor_iris: "#6A4BC8", abre: 1.04}, nariz: [0.8, 0.8, 1.1], sobrancelha: [0.9, 1, 0.75], sobe_sobrancelha: 0.012, gola: fina, punho: fino}
+    acabamento: {verniz: 0.8, aspereza: 0.9}
+    luz: {chave: 0.72, contra: 1.7, rosto: 0.85, ambiente: 0.7, cor_chave: "#D8C4FF", cor_contra: "#FF3FA8", tinge: 0.55, halo: 2.2}
+    cor: {contraste: 1.14, saturacao: 1.08, sombras: [0.03, -0.05, 0.09], vinheta: "PI/5.4"}
+  cenarios: [mb_quarto, mb_auditorio, mb_corredor, mb_palco, mb_cerebro, mb_rua]
   direcao: >
     A mente vira lugar: o erro acontece primeiro na vida (rua, quarto, palco) e a explicação dentro do cérebro
     ('mb_cerebro', com 'cerebro' e 'lampada_ideia'). O Nox sente na pele (esconde_rosto, encolhe, mao_testa) e no fim

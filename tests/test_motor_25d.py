@@ -48,7 +48,7 @@ def test_objetos_novos_existem_no_desenho_e_nao_repetem_os_da_lenda():
 def piloto(monkeypatch, tmp_path):
     monkeypatch.setenv("FABRICA_VOZ", "teste")
     canal = config.carregar_canal("scale-shock")
-    rot = json.loads((config.RAIZ / "pilotos/scale-shock.json").read_text(encoding="utf-8"))["roteiro"]
+    rot = json.loads((config.RAIZ / "tests/dados/piloto-scale-shock-3d.json").read_text(encoding="utf-8"))["roteiro"]
     cenas, palavras, total = narrar(rot["cenas"], canal, tmp_path / "narracao.wav")
     d = json.loads((DADOS / "prancheta-25d-scale-shock.json").read_text(encoding="utf-8"))
     return canal, rot, cenas, palavras, total, tmp_path / "narracao.wav", d
@@ -56,7 +56,7 @@ def piloto(monkeypatch, tmp_path):
 
 def test_prancheta_boa_passa_e_cada_plano_comeca_na_sua_palavra(piloto):
     canal, rot, cenas, palavras, total, wav, d = piloto
-    dr = o.direcao(date(2026, 12, 24))
+    dr = o.direcao(date(2026, 12, 29))
     pr = o.PranchetaFato.model_validate(d)
     assert o.validar(pr, canal, cenas, dr) == []
     p = o.props(pr, canal, rot, cenas, palavras, total, wav, dr)
@@ -70,7 +70,7 @@ def test_prancheta_boa_passa_e_cada_plano_comeca_na_sua_palavra(piloto):
             assert abs(P[k]["t"] - c["inicio"]) < 0.06, i
         k += sum(1 for x in pr.planos if x.cena == i)
     assert sum(len(l[3]) for l in p["legendas"]) == sum(len(c["fala"].split()) for c in cenas)
-    assert p["elenco"][0]["id"] == "host" and p["direcao"]["paleta"] == "scale" and p["gancho"]
+    assert p["elenco"][0]["id"] == "host" and p["direcao"]["paleta"] == "scale" and bool(p["gancho"]) == canal["motor_25d"].get("texto_gancho", True)
     assert len(p["boca"]) >= int(total * 30)
 
 
@@ -82,8 +82,8 @@ def test_prancheta_ruim_diz_o_que_corrigir(piloto):
     d["planos"][3]["coisas"][0]["obj"] = "nave"
     d["planos"][4]["trecho"] = "outra coisa"
     d["planos"][-1]["fundo"] = "ss_cidade"
-    d["planos"][10]["coisas"][0] |= {"x": 300, "y": 900, "tam": 2, "prof": None}   # objeto grande na frente do host
-    erros = " | ".join(o.validar(o.PranchetaFato.model_validate(d), canal, cenas, o.direcao(date(2026, 12, 24))))
+    d["planos"][5]["coisas"][0] |= {"x": 250, "y": 900, "tam": 2, "prof": None}   # objeto grande na frente do host
+    erros = " | ".join(o.validar(o.PranchetaFato.model_validate(d), canal, cenas, o.direcao(date(2026, 12, 29))))
     for trecho in ("plano 1: câmera", "O OBJETO do assunto", "não é do canal", "objeto 'nave'", "cena 2: os trechos", "emenda no começo", "na frente do apresentador"):
         assert trecho in erros, trecho
 
