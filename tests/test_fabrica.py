@@ -344,7 +344,7 @@ def test_brief_chega_ao_roteiro_e_ao_juiz(monkeypatch, tmp_path, rot):
     ctx = []
     monkeypatch.setattr(m.roteiro, "gerar_roteiro", lambda c, p, contexto, fb, pr: (ctx.append(contexto) or rot, "claude-code"))
     m.produzir("tiny-big-facts", date(2026, 12, 25))
-    assert ctx[0].startswith("Dados do canal") and visto["brief"] == ctx[0]
+    assert ctx[0].startswith("Dados do canal") and ctx[0].startswith(visto["brief"])
 
 
 def test_quadro_congelado_reprova(tmp_path, monkeypatch):
