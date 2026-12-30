@@ -37,7 +37,8 @@ def test_liga_pelo_yaml_e_sem_a_chave_nada_muda():
     assert orbita_fatos.em_3d(c) and orbita_fatos.motor_3d(c) is massinha
     assert orbita_fatos.motor_3d({"motor_25d": {"motor": "maquete"}}) is maquete
     assert not orbita_fatos.em_3d({"motor_25d": {"ligado": True}}) and not orbita_fatos.em_3d({})
-    assert not [a.name for a in (RAIZ / "canais").glob("*.yaml") if "motor: massinha" in a.read_text(encoding="utf-8").split("motor_25d:")[-1]], "nenhum canal liga a massinha por este PR"
+    ligados = {a.stem for a in (RAIZ / "canais").glob("*.yaml") if "motor: massinha" in a.read_text(encoding="utf-8").split("motor_25d:")[-1]}
+    assert ligados <= {"tiny-big-facts"}, "massinha só no Tiny, e só depois do teste de 02/01 (dono, 30/12/2026)"
 
 
 def test_catalogo_e_nota():

@@ -138,7 +138,7 @@ def test_sem_a_chave_nada_muda():
     assert "encomendas" not in str(o.PranchetaFato.model_json_schema()) + str(o.Prancheta25D.model_json_schema())
     rot = {"titulo": "t"}; cenas = [{"fala": "a frog"}]
     assert "ENCOMENDA" not in o._pedido(c, rot, cenas, None) and "'sapo' (sapo verde" in o._pedido(_canal(), rot, cenas, None)
-    velho = config.carregar_canal("tiny-big-facts"); velho["motor_25d"] = {**(velho.get("motor_25d") or {}), "encomendas": True}
+    velho = config.carregar_canal("tiny-big-facts"); velho["motor_25d"] = {**(velho.get("motor_25d") or {}), "motor": None, "encomendas": True}
     assert not oficina.ligada(velho)  # canal 2.5D ignora a chave
 
 

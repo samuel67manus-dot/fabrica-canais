@@ -76,6 +76,7 @@ jobs:
       canal: ${{ steps.p.outputs.canal }}
       dia: ${{ steps.p.outputs.dia }}
       precisa: ${{ steps.v.outputs.precisa }}
+      faixas: ${{ steps.f.outputs.faixas }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref }}" }
@@ -92,6 +93,15 @@ jobs:
           case "$D" in amanha) D=$(date -d tomorrow +%F);; hoje) D=$(date +%F);; esac
           [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "data inválida"; exit 1; }
           { echo "cmd=$CMD"; echo "canal=$CANAL"; echo "dia=$D"; } >> "$GITHUB_OUTPUT"
+      - name: Uma máquina ou duas? (canal na massinha tem a dele)
+        id: f
+        env: { EVENTO: "${{ github.event_name }}", CMD: "${{ steps.p.outputs.cmd }}", CANAL: "${{ steps.p.outputs.canal }}", DIA: "${{ steps.p.outputs.dia }}" }
+        run: |
+          pip install -q pyyaml
+          python -m fabrica.faixas "$CMD" "$CANAL" "$DIA" "$EVENTO" && exit 0
+          # se a divisão falhar, a rodada sai inteira, como antes
+          N=principal; V=videos; if [ "$CANAL" = novos ]; then N=novos; V=videos-novos; fi
+          jq -cn --arg c "$CANAL" --arg n "$N" --arg v "$V" '[{canal: $c, grupo: $n, prefixo: $v, varias: false, propria: false}]' | sed 's/^/faixas=/' >> "$GITHUB_OUTPUT"
       - name: Há trabalho para a rodada?
         id: v
         env: { EVENTO: "${{ github.event_name }}", CMD: "${{ steps.p.outputs.cmd }}", CANAL: "${{ steps.p.outputs.canal }}", DIA: "${{ steps.p.outputs.dia }}" }
@@ -100,17 +110,21 @@ jobs:
           pip install -q pyyaml && python -m fabrica.plano "$CMD" "$CANAL" "$DIA"
 
   produzir:
+    name: produzir ${{ matrix.faixa.grupo }}
     # os horários só rodam com a variável do repositório FABRICA_LIGADA = sim (desligada até o seu sim)
     needs: plano
     if: needs.plano.outputs.precisa == 'sim'
+    # 30/12: uma faixa por máquina (fabrica/faixas.py). Sem canal na massinha é uma só, com a fila e o artefato de sempre
+    strategy: { fail-fast: false, matrix: { faixa: "${{ fromJSON(needs.plano.outputs.faixas) }}" } }
     runs-on: ubuntu-latest
     # rodadas dos canais novos em fila própria: não ocupam a vaga pendente da fila dos canais no ar
     concurrency:
-      group: fabrica-${{ (github.event.schedule == '13 15 * * *' || github.event.inputs.canal == 'novos') && 'novos' || 'principal' }}
+      group: fabrica-${{ matrix.faixa.grupo }}
       cancel-in-progress: false
     env:
       # nome do artefato separado: a conferência dos canais no ar baixa videos-DIA e não pode pegar o dos novos
-      PREFIXO: ${{ (github.event.schedule == '13 15 * * *' || github.event.inputs.canal == 'novos') && 'videos-novos' || 'videos' }}
+      PREFIXO: ${{ matrix.faixa.prefixo }}
+      FAIXA_PROPRIA: ${{ matrix.faixa.propria }}
     timeout-minutes: 355   # até 7 voltas (render + juiz) por canal; o GitHub para em 360
     steps:
       # 27/12: sem ref, o checkout pega o commit de quando a rodada foi CRIADA. A rodada das 12:23 foi criada às
@@ -136,7 +150,7 @@ jobs:
         run: npm install -g @anthropic-ai/claude-code
       - name: Que motores 3D esta rodada usa?
         id: motor
-        env: { CANAL: "${{ needs.plano.outputs.canal }}", ITENS: "${{ github.event.inputs.itens || '' }}" }
+        env: { CANAL: "${{ matrix.faixa.canal }}", ITENS: "${{ github.event.inputs.itens || '' }}" }
         run: python -m fabrica.motores "$CANAL" "$ITENS" >> "$GITHUB_OUTPUT"
       - name: Motor maquete em cache (bibliotecas do ffmpeg e o renderizador fframes)
         if: steps.motor.outputs.maquete == 'sim'
@@ -188,7 +202,7 @@ jobs:
         env:
           CMD: ${{ needs.plano.outputs.cmd }}
           ITENS: ${{ github.event.inputs.itens || '' }}
-          CANAL: ${{ needs.plano.outputs.canal }}
+          CANAL: ${{ matrix.faixa.canal }}
           PLATAFORMA: ${{ github.event.inputs.plataforma || 'youtube' }}
           DIA: ${{ steps.data.outputs.dia }}
         run: |
@@ -197,7 +211,8 @@ jobs:
           if [ "$CMD" = "analisar" ] || [ "$CMD" = "medir" ] || [ "$CMD" = "amostra" ]; then python -m fabrica "$CMD"; exit $?; fi
           if [ "$CMD" = "piloto" ]; then python -m fabrica piloto --canal "$CANAL" --data "$DIA"; exit $?; fi
           if [ "$CMD" = "lote" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; python -m fabrica lote --itens "$ITENS"; exit $?; fi
-          if [ "$CMD" = "ciclo" ] || [ "$CMD" = "conferir" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; fi
+          # a faixa própria não repete a análise de todos os canais: a do canal dela sai dentro da produção
+          if [ "$FAIXA_PROPRIA" != "true" ] && { [ "$CMD" = "ciclo" ] || [ "$CMD" = "conferir" ]; }; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; fi
           python -m fabrica "$CMD" --canal "$CANAL" --data "$DIA" --plataforma "$PLATAFORMA" --real
       - name: Guardar vídeos (3 dias)
         if: always()
@@ -209,16 +224,20 @@ jobs:
           if-no-files-found: ignore
       - name: Gravar estado no repositório
         if: always()
+        env: { VARIAS: "${{ matrix.faixa.varias }}" }
         run: |
           git config user.name "fabrica-bot"
           git config user.email "fabrica-bot@users.noreply.github.com"
           # outra rodada pode ter gravado no meio tempo: junta chave a chave em vez de rebase (dava conflito)
+          # 30/12, com duas faixas: guarda como o estado estava no começo, e cada faixa só leva o que ela mudou
+          INICIO=""
+          if [ "$VARIAS" = "true" ]; then INICIO=/tmp/estado-inicio; rm -rf $INICIO; mkdir -p $INICIO; git archive HEAD estado pautas series | tar -x -C $INICIO; fi
           for i in 1 2 3; do
             rm -rf /tmp/estado-rodada /tmp/previas && mkdir -p /tmp/estado-rodada && cp -r estado pautas series /tmp/estado-rodada/
             rm -f /tmp/estado-rodada/estado/longos.json   # é do longo.yml: a cópia desta rodada pode estar velha e voltaria o status
             if [ -d pilotos/previas ]; then cp -r pilotos/previas /tmp/previas; fi   # prévias dos pilotos (jpg + json)
             git fetch -q origin main && git reset -q --hard origin/main
-            python -m fabrica.mesclar /tmp/estado-rodada
+            python -m fabrica.mesclar /tmp/estado-rodada $INICIO
             if [ -d /tmp/previas ]; then mkdir -p pilotos/previas && cp -r /tmp/previas/. pilotos/previas/; fi
             git add estado pautas series
             if [ -d pilotos/previas ]; then git add pilotos/previas; fi

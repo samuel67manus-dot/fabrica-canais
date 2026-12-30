@@ -48,8 +48,12 @@ jobs:
           case "$CMD" in coletar|revisar) ;; *) echo "comando inválido"; exit 1;; esac
           for N in 0 1 2 3; do
             D=$(date -d "-$N day" +%F)
-            for ID in $(gh api "repos/$REPO/actions/artifacts?name=videos-$D&per_page=30" --jq '.artifacts[] | select(.expired | not) | .workflow_run.id' | awk '!v[$0]++' | head -3); do
-              gh run download "$ID" -R "$REPO" -n "videos-$D" --dir "artefatos-juiz/$D/$ID" || echo "não baixei videos-$D de $ID"
+            # 30/12: o canal na massinha tem a própria faixa e o próprio artefato (fabrica/faixas.py)
+            for V in videos $(python -c "from fabrica import config, faixas; print(*(f'videos-{s}' for s in config.canais_ativos() if faixas.propria(s)))"); do
+              for ID in $(gh api "repos/$REPO/actions/artifacts?name=$V-$D&per_page=30" --jq '.artifacts[] | select(.expired | not) | .workflow_run.id' | awk '!v[$0]++' | head -3); do
+                P="artefatos-juiz/$D/$ID"; if [ "$V" != videos ]; then P="$P-${V#videos-}"; fi
+                gh run download "$ID" -R "$REPO" -n "$V-$D" --dir "$P" || echo "não baixei $V-$D de $ID"
+              done
             done
           done
           mkdir -p artefatos-juiz

@@ -106,7 +106,7 @@ def test_novidades_da_maquete_nao_mudam_os_canais_no_ar():
     from fabrica import config, juiz, orbita_fatos, roteiro
     for slug in ("tiny-big-facts", "corte-das-coisas"):
         c = config.carregar_canal(slug)
-        assert not roteiro.regras_novas(c) and not orbita_fatos.em_3d(c)
+        assert not roteiro.regras_novas(c) and (slug == "tiny-big-facts" or not orbita_fatos.em_3d(c))  # o Tiny troca de visual pelo yaml
         assert "rodar em loop" in roteiro._sistema(c) and "PADRÃO 8,5" not in roteiro._pedido(c, "p", "", "")
         assert roteiro.orcamento(c)["gancho"] == int(2.6 * roteiro.palavras_por_segundo(c))
     for slug in ("map-twist", "mind-bugs", "price-time-machine", "scale-shock"):
@@ -293,8 +293,9 @@ def test_cara_muda_a_cena_e_a_letra_sai_inteira(tmp_path):
 
 def test_so_prepara_o_motor_3d_que_a_rodada_usa(monkeypatch):
     from fabrica import motores
-    assert motores.usados("todos") == set() and motores.usados("novos") == {"maquete"}
-    assert motores.usados("todos", "map-twist@2027-01-02=pauta") == {"maquete"} and motores.usados("nao-existe") == set()
+    sem = "corte-das-coisas,lenda-viva,living-legend-tales,os-sem-manual"   # o Tiny pode estar na massinha (ferramentas/trocar_visual.py)
+    assert motores.usados(sem) == set() and motores.usados("todos") <= {"massinha"} and motores.usados("novos") == {"maquete"}
+    assert motores.usados(sem, "map-twist@2027-01-02=pauta") == {"maquete"} and motores.usados("nao-existe") == set()
     original = motores.carregar_canal
     monkeypatch.setattr(motores, "carregar_canal", lambda s: {**original(s), "motor_25d": {"motor": "massinha"}} if s == "tiny-big-facts" else original(s))
     assert motores.usados("todos") == {"massinha"}
@@ -309,5 +310,6 @@ def test_tempo_exato_da_palavra_so_nos_canais_3d(monkeypatch, tmp_path):
         def __init__(self, *a): pass
         def falar(self, texto): vistos["exato"] = self.exato; return voz.np.zeros(voz.TAXA, dtype=voz.np.float32), None
     monkeypatch.setattr(voz, "Voz", Falsa)
-    for slug, quer in (("corte-das-coisas", False), ("tiny-big-facts", False), ("map-twist", True)):
+    tiny = (config.carregar_canal("tiny-big-facts")["motor_25d"].get("motor") == "massinha")
+    for slug, quer in (("corte-das-coisas", False), ("tiny-big-facts", tiny), ("map-twist", True)):
         voz.narrar([{"fala": "um dois"}], config.carregar_canal(slug), tmp_path / "v.wav"); assert vistos["exato"] is quer
