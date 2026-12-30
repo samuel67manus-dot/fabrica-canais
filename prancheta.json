@@ -1,0 +1,1407 @@
+{
+ "extras": [
+  {
+   "id": "vet",
+   "porte": "adulto",
+   "jeito": "sereno",
+   "pele": "#F0C39A",
+   "cabelo": "coque",
+   "cor_cabelo": "#C8502D",
+   "cor_cabeca": "#C8502D",
+   "roupa": "tunica",
+   "cor_roupa": "#4A7BD0",
+   "cor_detalhe": "#22335C",
+   "jaleco": true,
+   "oculos": true
+  }
+ ],
+ "planos": [
+  {
+   "cena": 1,
+   "trecho": "You can throw up. Horses can't.",
+   "piada": "Bit enjoado olha para dentro do balde e depois o oferece ao cavalo enorme, que só encara de boca trancada",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "mao_dir": "balde",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "triste",
+       "vira": 0.3,
+       "olha_x": 0.2,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "oferece",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 740,
+     "y": 1500,
+     "tam": 1.7,
+     "prof": 0.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "Bad dinner stays put.",
+   "piada": "ainda no quintal, agora de perto: o cavalo de boca trancada treme de enjoo enquanto Bit, na borda, mostra a maçã culpada",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "legenda_y": 1500,
+   "atores": [
+    {
+     "fig": "host",
+     "x": 190,
+     "prof": 0.2,
+     "mao_dir": "maca",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.6
+      },
+      {
+       "q": 0.45,
+       "corpo": "segura_frente",
+       "rosto": "fala",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 690,
+     "y": 1500,
+     "tam": 1.8,
+     "q": 0.2,
+     "mov": "treme",
+     "prof": 0.05
+    }
+   ],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "Three weird things follow,",
+   "piada": "a placa com o 3 desce sobre o quintal e Bit aplaude como apresentador de circo ao lado do cavalo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 310,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "maroto",
+       "vira": 0.3,
+       "olha_y": -0.5
+      },
+      {
+       "q": 0.4,
+       "corpo": "bate_palma",
+       "rosto": "fala",
+       "vira": 0.1
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 740,
+     "y": 1500,
+     "tam": 1.7,
+     "prof": 0.3
+    }
+   ],
+   "numero": {
+    "texto": "3",
+    "rotulo": "weird things"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "so keep the bucket.",
+   "piada": "Bit ergue o balde vazio como um troféu, com o cavalo desconfiado mais ao fundo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "mergulho",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 310,
+     "mao_dir": "balde",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "carrega",
+       "rosto": "fala",
+       "vira": 0.2,
+       "olha_x": 0.2,
+       "olha_y": 0.5
+      },
+      {
+       "q": 0.4,
+       "corpo": "segura_alto",
+       "rosto": "piscada",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 750,
+     "y": 1500,
+     "tam": 1.6,
+     "prof": 0.35
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "One: they can't",
+   "piada": "no campo enorme, Bit põe a mão na orelha e espera o arroto do cavalo, que não vem",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chama",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "mao_orelha",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 740,
+     "y": 1500,
+     "tam": 1.7,
+     "prof": 0.3
+    }
+   ],
+   "numero": {
+    "texto": "1",
+    "tam": 0.7,
+    "rotulo": "weird thing"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "burp either.",
+   "piada": "Bit enche as bochechas e segura o próprio arroto, que fica preso",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "host",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "esforco",
+       "vira": 0.1,
+       "olha_x": 0.0
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_peito",
+       "rosto": "susto",
+       "vira": -0.1,
+       "olha_x": 0.0
+      }
+     ],
+     "gesto": "bochechas"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "Gas has one exit,",
+   "piada": "o cavalo já está de costas, com o rabo em evidência no centro, quando a placa anuncia a única saída logo acima dele",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 540,
+     "y": 1500,
+     "tam": 1.7,
+     "q": 0.2,
+     "mov": "balanca",
+     "prof": 0.1,
+     "rumo": 155
+    }
+   ],
+   "numero": {
+    "texto": "1 EXIT",
+    "q": 0.35,
+    "tam": 0.8,
+    "rotulo": "for all the gas"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "under the tail.",
+   "piada": "uma nuvem verde sai debaixo do rabo e Bit pula para trás",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 260,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.35,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ],
+     "passo": "recua"
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 750,
+     "y": 1500,
+     "tam": 1.7,
+     "prof": 0.3,
+     "rumo": 145
+    },
+    {
+     "obj": "nuvem",
+     "x": 530,
+     "y": 1250,
+     "tam": 0.6,
+     "q": 0.25,
+     "mov": "surge",
+     "cor": "#A9CF54"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "vento",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "Oh. That explains the smell.",
+   "piada": "a nuvem verde envolve Bit por trás e pelo lado, com o traseiro do cavalo culpado ainda à vista; Bit entende tudo e murcha",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "legenda_y": 1560,
+   "atores": [
+    {
+     "fig": "host",
+     "x": 370,
+     "prof": 0.05,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "coca_cabeca",
+       "rosto": "fala",
+       "vira": 0.4,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.55,
+       "corpo": "encolhe",
+       "rosto": "triste",
+       "vira": -0.1,
+       "olha_x": -0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "nuvem",
+     "x": 380,
+     "y": 900,
+     "tam": 1.7,
+     "mov": "flutua",
+     "atras": true,
+     "cor": "#A9CF54"
+    },
+    {
+     "obj": "nuvem",
+     "x": 190,
+     "y": 1350,
+     "tam": 0.6,
+     "mov": "flutua",
+     "cor": "#BFDD6E"
+    },
+    {
+     "obj": "cavalo",
+     "x": 800,
+     "y": 1500,
+     "tam": 1.25,
+     "prof": 0.4,
+     "rumo": 145
+    }
+   ],
+   "sons": [
+    {
+     "nome": "vento",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "Two: food enters",
+   "piada": "Bit serve uma maçã ao estômago como garçom, na cozinha",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 310,
+     "prof": 0.1,
+     "mao_dir": "maca",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_alto",
+       "rosto": "fala",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": -0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "oferece",
+       "rosto": "riso",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "estomago",
+     "x": 740,
+     "y": 1500,
+     "tam": 1.7,
+     "prof": 0.3
+    }
+   ],
+   "numero": {
+    "texto": "2",
+    "tam": 0.7,
+    "rotulo": "weird thing"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "through a one-way valve.",
+   "piada": "a placa ONE WAY surge ao lado do estômago de válvula vermelha e Bit aponta como guarda de trânsito",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "mergulho",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 240,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "serio",
+       "vira": 0.2,
+       "olha_x": 0.6
+      },
+      {
+       "q": 0.3,
+       "corpo": "aponta_dir",
+       "rosto": "fala",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": -0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "estomago",
+     "x": 760,
+     "y": 1500,
+     "tam": 1.5,
+     "prof": 0.1
+    },
+    {
+     "obj": "placa",
+     "x": 450,
+     "y": 1550,
+     "tam": 0.8,
+     "q": 0.25,
+     "mov": "surge",
+     "prof": 0.1,
+     "rotulo": "ONE WAY"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "A gassy stomach",
+   "piada": "o estômago já inchado ocupa a cozinha em primeiro plano e balança como balão; Bit, pequeno lá atrás, se encolhe",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "legenda_y": 1600,
+   "atores": [
+    {
+     "fig": "host",
+     "x": 170,
+     "tam": 0.8,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chama",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": -0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "estomago",
+     "x": 640,
+     "y": 1500,
+     "tam": 2.1,
+     "mov": "balanca",
+     "prof": 0.0
+    }
+   ],
+   "sons": [
+    {
+     "nome": "vento",
+     "q": 0.15
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "squeezes it tighter.",
+   "piada": "só o estômago, de perto: a câmera sobe até a válvula vermelha, que treme e se espreme sem abrir",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "legenda_y": 1500,
+   "avanca": 0.35,
+   "avanca_y": -180,
+   "coisas": [
+    {
+     "obj": "estomago",
+     "x": 540,
+     "y": 1500,
+     "tam": 1.9,
+     "q": 0.3,
+     "mov": "treme",
+     "prof": 0.05
+    }
+   ],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.35
+    },
+    {
+     "nome": "tique",
+     "q": 0.65
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "It's like a door that locks",
+   "piada": "uma porta vermelha inteira no meio do quintal, com maçaneta e ferrolho enormes; Bit testa com a mão e desconfia",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "legenda_y": 1600,
+   "atores": [
+    {
+     "fig": "host",
+     "x": 310,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "aponta_dir",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.55,
+       "corpo": "da_ombros",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.9
+      }
+     ],
+     "toca": "0:lado"
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "porta_trancada",
+     "x": 700,
+     "y": 1500,
+     "tam": 1.95,
+     "prof": 0.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.75
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "harder when you push.",
+   "piada": "na palavra 'harder' a porta ganha três ferrolhos, corrente e cadeado gigante; Bit, colado nela, empurra a lateral do batente com toda a força e ela só treme",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "mao",
+   "legenda_y": 1600,
+   "atores": [
+    {
+     "fig": "host",
+     "x": 440,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.25,
+       "corpo": "empurra",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ],
+     "toca": "0:lado"
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "porta_cadeados",
+     "x": 680,
+     "y": 1500,
+     "tam": 1.95,
+     "q": 0.25,
+     "mov": "treme",
+     "prof": 0.1
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "impacto",
+     "q": 0.3,
+     "y": 1200
+    }
+   ],
+   "sons": [
+    {
+     "nome": "impacto",
+     "q": 0.05
+    },
+    {
+     "nome": "tique",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Three: a blockage",
+   "piada": "Bit carrega uma pedra pesada até o estômago, que espera mais ao fundo: é o entupimento",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 310,
+     "prof": 0.1,
+     "mao_dir": "pedra",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "carrega",
+       "rosto": "esforco",
+       "vira": 0.3,
+       "olha_x": 0.6
+      },
+      {
+       "q": 0.5,
+       "corpo": "segura_frente",
+       "rosto": "fala",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "estomago",
+     "x": 740,
+     "y": 1500,
+     "tam": 1.7,
+     "prof": 0.3
+    }
+   ],
+   "numero": {
+    "texto": "3",
+    "tam": 0.7,
+    "rotulo": "weird thing"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "can trap up to",
+   "piada": "a régua em pé, encostada no estômago estufado, não chega nem à metade dele; Bit a segura e olha para cima",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "sobe",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 210,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "assusta",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.7
+      }
+     ],
+     "toca": "1:lado"
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "estomago",
+     "x": 710,
+     "y": 1500,
+     "tam": 1.9,
+     "q": 0.3,
+     "mov": "balanca",
+     "prof": 0.1
+    },
+    {
+     "obj": "regua",
+     "x": 420,
+     "y": 1550,
+     "tam": 0.8,
+     "prof": 0.05
+    }
+   ],
+   "sons": [
+    {
+     "nome": "vento",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "five gallons of fluid.",
+   "piada": "cinco galões cheios surgem empilhados na frente, com o estômago estufado logo atrás: tudo isso cabe preso ali dentro",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "estomago",
+     "x": 725,
+     "y": 1500,
+     "tam": 1.9,
+     "prof": 0.3
+    },
+    {
+     "obj": "galoes",
+     "x": 290,
+     "y": 1550,
+     "tam": 1.2,
+     "q": 0.1,
+     "mov": "surge",
+     "prof": 0.05
+    }
+   ],
+   "numero": {
+    "texto": "5 GALLONS",
+    "rotulo": "up to this much fluid"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.05
+    },
+    {
+     "nome": "pop",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "That can burst the stomach.",
+   "piada": "o estômago treme no limite em primeiro plano e Bit, a uma distância segura no fundo do quarto, se abaixa com medo; nada estoura na tela",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "mao",
+   "preenche": 0.8,
+   "atores": [
+    {
+     "fig": "host",
+     "x": 240,
+     "prof": 0.35,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_testa",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "agacha",
+       "rosto": "medo",
+       "vira": 0.3,
+       "olha_x": 0.8,
+       "olha_y": -0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "estomago",
+     "x": 715,
+     "y": 1500,
+     "tam": 1.85,
+     "q": 0.1,
+     "mov": "treme",
+     "prof": 0.05
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.45,
+     "x": 260,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "So a vet slides",
+   "piada": "a veterinária de jaleco vem decidida lá do fundo do quintal até o cavalo, que treme",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "vet",
+     "x": 300,
+     "mov": "vem",
+     "prof": 0.6,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "serio",
+       "vira": 0.3,
+       "olha_x": 0.5
+      },
+      {
+       "q": 0.6,
+       "corpo": "chama",
+       "rosto": "maroto",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 740,
+     "y": 1500,
+     "tam": 1.7,
+     "q": 0.5,
+     "mov": "treme",
+     "prof": 0.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    },
+    {
+     "nome": "passo",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "a tube up the nose",
+   "piada": "perto do focinho: a mangueira azul já está na narina e a veterinária mostra, orgulhosa",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "camera": "parada",
+   "legenda_y": 1500,
+   "atores": [
+    {
+     "fig": "vet",
+     "x": 250,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "serio",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_dir",
+       "rosto": "riso",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo_sonda",
+     "x": 740,
+     "y": 1500,
+     "tam": 1.7,
+     "prof": 0.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.15
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "and drains it",
+   "piada": "cavalo, mangueira e balde numa linha só: o líquido desce da narina e Bit, um passo atrás, acompanha o caminho com o dedo",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 190,
+     "prof": 0.3,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "aponta_cima",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_dir",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.7,
+       "olha_y": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo_balde",
+     "x": 700,
+     "y": 1500,
+     "tam": 1.6,
+     "prof": 0.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "queda",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "into the bucket.",
+   "piada": "o balde prometido no começo finalmente tem função: Bit espia dentro dele e se arrepende",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "mergulho",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 200,
+     "prof": 0.05,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.6,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.1,
+       "olha_x": 0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo_balde",
+     "x": 700,
+     "y": 1500,
+     "tam": 1.6,
+     "q": 0.3,
+     "mov": "balanca",
+     "prof": 0.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "queda",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "Basically, the horse",
+   "piada": "Bit cochicha o segredo e aplaude o cavalo aliviado como um campeão",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "medio",
+   "legenda_y": 1500,
+   "atores": [
+    {
+     "fig": "host",
+     "x": 230,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "conta_segredo",
+       "rosto": "fala_malandro",
+       "vira": 0.2,
+       "olha_x": 0.0
+      },
+      {
+       "q": 0.5,
+       "corpo": "bate_palma",
+       "rosto": "riso",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo_balde",
+     "x": 720,
+     "y": 1500,
+     "tam": 1.6,
+     "prof": 0.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "throws up through a hose.",
+   "piada": "o cavalo treme e tudo desce pela mangueira até o balde, no mesmo quadro; Bit comemora por ele, longe dos respingos",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 190,
+     "prof": 0.3,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "fala",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "vitoria",
+       "rosto": "gargalha",
+       "vira": 0.3,
+       "olha_x": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo_balde",
+     "x": 700,
+     "y": 1500,
+     "tam": 1.6,
+     "q": 0.15,
+     "mov": "treme",
+     "prof": 0.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "queda",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "Next time you're",
+   "piada": "Bit aponta direto para quem assiste",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "close",
+   "preenche": 1.0,
+   "atores": [
+    {
+     "fig": "host",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "maroto",
+       "vira": 0.2,
+       "olha_x": 0.0
+      },
+      {
+       "q": 0.35,
+       "corpo": "aponta_voce",
+       "rosto": "fala",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "hugging a toilet,",
+   "piada": "Bit, com enjoo, se debruça agarrado à lateral da privada e desabafa com ela como melhor amiga",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 400,
+     "prof": 0.05,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "curva",
+       "rosto": "triste",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": 0.5
+      },
+      {
+       "q": 0.5,
+       "corpo": "conta_segredo",
+       "rosto": "fala",
+       "vira": 0.3,
+       "olha_x": 0.5
+      }
+     ],
+     "toca": "0:lado"
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "privada",
+     "x": 710,
+     "y": 1550,
+     "tam": 1.25,
+     "prof": 0.05
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "remember:",
+   "piada": "de volta ao quintal, com o balde aos pés, Bit põe a mão no cavalo de boca trancada: a frase emenda no começo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "fala",
+       "vira": 0.4,
+       "olha_x": 0.5
+      },
+      {
+       "q": 0.5,
+       "corpo": "curva",
+       "rosto": "triste",
+       "vira": 0.3,
+       "olha_y": 0.6
+      }
+     ],
+     "toca": "0:lado"
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 740,
+     "y": 1500,
+     "tam": 1.7,
+     "prof": 0.1
+    },
+    {
+     "obj": "balde",
+     "x": 420,
+     "y": 1600,
+     "tam": 0.7,
+     "prof": 0.0
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.2
+    }
+   ]
+  }
+ ]
+}
