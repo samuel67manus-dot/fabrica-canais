@@ -129,6 +129,36 @@ class _PranchetaReprovada(Exception):
         super().__init__(msg); self.pr = pr
 
 
+CONSERTOS = 2  # 30/12: vezes que a prancheta volta por defeito medido antes do render
+
+
+def sem_defeito(motor, pr, p25: dict, pasta: Path, refaz) -> tuple:
+    """30/12: a massinha mede cada plano em segundos (mão que não toca, rosto tapado, coisa flutuando ou fora do quadro). Sem isto o
+    defeito só aparecia depois de 25 min de render. refaz(feedback, prancheta) -> (prancheta, props). Fica a versão com menos defeitos;
+    se a medida ou o conserto falhar, segue com a que tem."""
+    if not hasattr(motor, "conferir"):
+        return pr, p25
+    melhor, atual = None, (pr, p25)
+    for n in range(CONSERTOS + 1):
+        try:
+            ruins = motor.conferir(atual[1], pasta)
+        except ErroFabrica as e:
+            log(f"[conferência] não deu para medir ({str(e)[:200]})")
+            break
+        log(f"[conferência] {len(ruins)} defeito(s)" + (": " + "; ".join(f"plano {q['plano']}: {q['o']}" for q in ruins[:8]) if ruins else ""))
+        if melhor is None or len(ruins) < melhor[0]:
+            melhor = (len(ruins), atual)
+        if not ruins or n == CONSERTOS:
+            break
+        try:
+            atual = refaz("a medida automática achou defeitos nestes planos; conserte só eles e mantenha o resto igual: "
+                          + "; ".join(f"plano {q['plano']}: {q['o']}" for q in ruins[:14]), atual[0])
+        except ErroFabrica as e:  # inclui o objeto principal que não saiu: a versão anterior já tinha ele
+            log(f"[conferência] sem conserto ({str(e)[:200]})")
+            break
+    return melhor[1] if melhor else atual
+
+
 def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", pauta_forcada: str | None = None,
              roteiro_piloto: dict | None = None) -> dict:
     """versao 'curta' serve YouTube e TikTok; 'completa' (62-80 s) é só do TikTok, quando a conta de lá
@@ -382,6 +412,11 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                             pr25 = orbita_fatos.montar(canal, rot.model_dump(), cenas, feedback_visual, prancheta, dr25)
                             p25 = orbita_fatos.props(pr25, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
                             log(f"[2.5D] prancheta: {orbita_fatos.ritmo(p25['planos'])}")
+                            if em_maquete and not em_etapas:  # com etapas, o juiz da prancheta já recebe a medida
+                                def _refaz(fb, pr):
+                                    n = orbita_fatos.montar(canal, rot.model_dump(), cenas, fb, pr, dr25)
+                                    return n, orbita_fatos.props(n, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
+                                pr25, p25 = sem_defeito(motor3d, pr25, p25, pasta, _refaz)
                             for tent in range(1, PRANCHETAS + 1) if em_etapas else ():
                                 info = motor3d.parados(p25, pasta)
                                 for q in info:

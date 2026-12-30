@@ -106,3 +106,21 @@ def test_troca_e_volta_em_um_passo_sem_deixar_marca():
     assert orbita_fatos.motor_3d(b) is massinha and oficina.ligada(b) and not orbita_fatos.em_3d(a) and not oficina.ligada(a)
     b["motor_25d"].pop("motor"); b["motor_25d"].pop("encomendas")
     assert a == b and trocar(nova, "atual") == hoje and trocar(nova, "massinha") == nova
+
+
+def test_defeito_medido_volta_para_a_prancheta_antes_do_render(tmp_path):
+    from types import SimpleNamespace as N
+    from fabrica import __main__ as m
+    q = lambda n: [{"plano": k + 1, "o": "a mão não toca o copo"} for k in range(n)]
+    def roda(defeitos, refaz=None):
+        seq, pedidos = iter(defeitos), []
+        def outra(fb, pr): pedidos.append(fb); return pr + 1, {"v": pr + 1}
+        return m.sem_defeito(N(conferir=lambda p, pasta: next(seq)), 0, {"v": 0}, tmp_path, refaz or outra), pedidos
+    assert roda([q(0)]) == ((0, {"v": 0}), [])
+    r, pedidos = roda([q(3), q(0)]); assert r == (1, {"v": 1}) and len(pedidos) == 1 and "plano 3: a mão não toca o copo" in pedidos[0]
+    assert roda([q(2), q(1), q(4)])[0] == (1, {"v": 1})          # não melhorou: fica a de menos defeitos, e para
+    def quebra(fb, pr): raise config.ErroFabrica("sem IA")
+    assert roda([q(2)], quebra)[0] == (0, {"v": 0})
+    def sem_motor(p, pasta): raise config.ErroFabrica("sem node")
+    assert m.sem_defeito(N(conferir=sem_motor), 0, {"v": 0}, tmp_path, None) == (0, {"v": 0})
+    assert m.sem_defeito(N(), 0, {"v": 0}, tmp_path, None) == (0, {"v": 0})   # motor sem a medida: nada muda
