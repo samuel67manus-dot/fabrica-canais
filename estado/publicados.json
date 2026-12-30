@@ -3978,6 +3978,34 @@
         "ok": true,
         "url": "https://youtube.com/shorts/sCGLFEMHO1c"
       }
+    },
+    "2027-01-02": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-02T23:20:00Z",
+        "quando": "2026-12-30T21:44:45+00:00",
+        "titulo": "Why a crow you've never met hates your face"
+      },
+      "duracao": 28.5,
+      "palavra_chave": "crow",
+      "pauta": "Crows remember the faces of people who were mean to them",
+      "status": "pronto",
+      "titulo": "Why a crow you've never met hates your face",
+      "visual": "massinha",
+      "youtube": {
+        "agendado_para": "2027-01-02T23:20:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "dIJyVw4OtZM",
+        "ok": true,
+        "url": "https://youtube.com/shorts/dIJyVw4OtZM"
+      }
     }
   }
 }
