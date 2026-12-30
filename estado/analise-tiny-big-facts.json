@@ -64,13 +64,13 @@
     }
   },
   "fabrica": {
-    "feitos": 13,
+    "feitos": 14,
     "problemas_recentes": [
-      "9a/7a, 0 s (q00): a teia está grande e reconhecível, mas a cola não toca a mão. O feixe azul termina numa bolinha solta perto do queixo do Bit e parece um estilingue ou uma ferramenta. Para quem vê mudo, 'mão grudada' não se lê.",
-      "9b, 0 s (q00): o texto diz 'ONLY YOU STICK', mas a aranha, que é o outro lado do contraste, não está no quadro 0. Ela só aparece no plano seguinte (1,6 s). A surpresa do título (lavar as pernas faz grudar mais) também não está no gancho; só há uma pista aos 5,9 s ('Her secret washes off').",
-      "9f, 25,9 a 28,8 s: a virada prometida no título ('the clean legs stuck harder') se completa aos 28,8 s de 36,6 s, cerca de 78% do vídeo. O teto é 70%.",
       "9e, 20,8 s (q06): na fala 'Scientists switched off', Bit e o interruptor aparecem só como silhuetas pretas sobre raios amarelos. O interruptor parece uma caixa preta, e meio segundo de um plano de 1 s passa sem mostrar o que foi desligado.",
-      "9e, 17,3 s (q05): na fala 'with my eyeballs?', a troca em diagonal mostra dois Bits cortados e nenhum olho empurrando grilo. A melhor piada do vídeo começa sem a imagem que a explica."
+      "9e, 17,3 s (q05): na fala 'with my eyeballs?', a troca em diagonal mostra dois Bits cortados e nenhum olho empurrando grilo. A melhor piada do vídeo começa sem a imagem que a explica.",
+      "13,9 s (q04): a legenda 'and seem' cobre o grilo e a borda do olho, no momento em que o olho empurra a comida. O corte da boca é pequeno e Bit ocupa mais tela que ele.",
+      "9f 32,5 a 37,6 s (q09, q10): o número do título (735 por segundo) só chega aos 32,5 s, 81% do vídeo. A resposta completa de 'why doesn't it cook itself?' (as pausas esfriam o besouro) só vem aos 35,7 s, 89%. Passa do limite de 70%.",
+      "9b/9c 0 a 2,5 s (q00): o texto diz 'BOMBARDIER BEETLE: 100°C', mas a fala diz só 'If you grab this beetle, ouch.' O resultado concreto (o traseiro dispara, 100 graus) fica para 2,5 a 6,4 s. 'Ouch' é vago, e o texto não diz que 100°C é um jato que sai do bicho. Quem vê mudo lê um nome e uma temperatura soltos."
     ]
   },
   "tendencias": [
@@ -87,7 +87,7 @@
     "youtube: o que menos funcionou: \"Why can a gecko walk up glass?\" (3); \"Spiderweb glue grabs harder if you wash the spider's legs\" (0).",
     "youtube: os mais vistos seguram 43.2% do vídeo; os menos vistos, 40.7%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: 9a/7a, 0 s (q00): a teia está grande e reconhecível, mas a cola não toca a mão. O feixe azul termina numa bolinha solta perto do queixo do Bit e parece um estilingue ou uma ferramenta. Para quem vê mudo, 'mão grudada' não se lê.; 9b, 0 s (q00): o texto diz 'ONLY YOU STICK', mas a aranha, que é o outro lado do contraste, não está no quadro 0. Ela só aparece no plano seguinte (1,6 s). A surpresa do título (lavar as pernas faz grudar mais) também não está no gancho; só há uma pista aos 5,9 s ('Her secret washes off').; 9f, 25,9 a 28,8 s: a virada prometida no título ('the clean legs stuck harder') se completa aos 28,8 s de 36,6 s, cerca de 78% do vídeo. O teto é 70%.",
+    "evite o que o juiz apontou nos últimos vídeos: 9e, 20,8 s (q06): na fala 'Scientists switched off', Bit e o interruptor aparecem só como silhuetas pretas sobre raios amarelos. O interruptor parece uma caixa preta, e meio segundo de um plano de 1 s passa sem mostrar o que foi desligado.; 9e, 17,3 s (q05): na fala 'with my eyeballs?', a troca em diagonal mostra dois Bits cortados e nenhum olho empurrando grilo. A melhor piada do vídeo começa sem a imagem que a explica.; 13,9 s (q04): a legenda 'and seem' cobre o grilo e a borda do olho, no momento em que o olho empurra a comida. O corte da boca é pequeno e Bit ocupa mais tela que ele.",
     "tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras",
     "tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) ",
     "tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c"
@@ -96,6 +96,6 @@
     "\"Spiderweb glue grabs harder if you wash the spider's legs\" ganhou 1191 views em um dia; os outros ganharam 0",
     "\"Dogs drink water backward, at roller coaster force\" ganhou 232 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798617697,
+  "em": 1798630900,
   "data": "2026-12-30"
 }
