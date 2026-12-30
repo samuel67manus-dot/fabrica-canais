@@ -1,7 +1,6 @@
 # 29/12/2026: pauta puxada para hábitos estranhos de bichos comuns (canal.pauta_foco), depois dos 2 Shorts
 # que passaram de 1.100 views (cachorro bebendo água e teia de aranha). Uma pauta por linha.
 Cows have best friends, and they get stressed when they are apart
-Pigeons can recognize individual human faces
 Horses can't throw up, even when they need to
 Squirrels plant trees by forgetting where they buried their nuts
 Ducks sleep with one eye open, keeping half the brain awake
@@ -12,3 +11,4 @@ Goldfish remember things for months, not 3 seconds
 Cats can't taste sweet things at all
 Sheep can remember 50 other sheep faces for 2 years
 Chickens have REM sleep, so they probably dream
+Pigeons can recognize individual human faces
