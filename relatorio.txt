@@ -1,0 +1,1 @@
+massinha: vídeo de 12.0 s em 10.0 min, 50 s por segundo de vídeo (4 núcleos), 11.9 MB
