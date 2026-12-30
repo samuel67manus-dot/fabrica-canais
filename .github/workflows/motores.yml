@@ -1,0 +1,71 @@
+name: motores
+
+# 30/12/2026: prova dos motores 3D na máquina do GitHub. Só à mão. Não lê nem grava estado, não abre canal, não publica nada.
+# O resultado (texto e uma folha pequena de quadros) vai para o ramo prova-motores.
+on:
+  workflow_dispatch:
+    inputs:
+      quais:
+        description: "maquete massinha encomenda (encomenda faz chamadas ao Claude do plano)"
+        default: "maquete massinha"
+
+permissions:
+  contents: write   # grava só o ramo prova-motores
+
+concurrency: { group: motores, cancel-in-progress: false }
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pyyaml requests pydantic numpy soundfile fonttools pillow edge-tts pytest
+      - uses: actions/cache@v4
+        with:
+          path: ~/maquete-motor
+          key: maquete-ffmpeg9.1-${{ hashFiles('maquete/ff/Cargo.toml', 'maquete/ff/src/**') }}
+      - name: Motor maquete
+        continue-on-error: true
+        run: |
+          set -e
+          M="$HOME/maquete-motor"
+          if [ ! -x "$M/ffmaquete" ]; then
+            rm -rf "$M"; mkdir -p "$M/ffmpeg"
+            curl -fsSL https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-lgpl-shared-9.1.tar.xz | tar -xJ --strip-components=1 -C "$M/ffmpeg"
+            sudo apt-get install -y -qq libclang-dev pkg-config
+            (cd maquete/ff && FFMPEG_DIR="$M/ffmpeg" LD_LIBRARY_PATH="$M/ffmpeg/lib" cargo build --release && cp target/release/ffmaquete "$M/ffmaquete")
+          fi
+          { echo "FABRICA_FFMAQUETE=$M/ffmaquete"; echo "FABRICA_FF_DLLS=$M/ffmpeg/lib"; } >> "$GITHUB_ENV"
+      - name: Motor massinha
+        continue-on-error: true
+        run: bash massinha/prepara.sh
+      - name: Testes com os dois motores
+        id: testes
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/prova"
+          python -m pytest -q -rs tests/test_maquete.py tests/test_massinha.py tests/test_oficina.py tests/test_motor_25d.py > "$RUNNER_TEMP/testes.txt" 2>&1 || true
+          tail -40 "$RUNNER_TEMP/testes.txt"
+      - name: Claude Code
+        if: contains(github.event.inputs.quais, 'encomenda')
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Prova
+        continue-on-error: true
+        env:
+          QUAIS: ${{ github.event.inputs.quais }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ contains(github.event.inputs.quais, 'encomenda') && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+        run: |
+          read -ra Q <<< "$QUAIS"
+          python ferramentas/prova_motores.py "$RUNNER_TEMP/prova" "${Q[@]}"
+      - name: Resultado no ramo prova-motores
+        run: |
+          cd "$RUNNER_TEMP/prova"
+          mkdir ../saida; cp relatorio.txt *.jpg ../saida/ 2>/dev/null || true; tail -40 ../testes.txt > ../saida/testes.txt
+          cd ../saida; git init -q -b prova-motores; git add -A
+          git -c user.name=fabrica -c user.email=fabrica@users.noreply.github.com commit -qm "prova ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" prova-motores
