@@ -170,18 +170,19 @@ def afinar(motor, pr, p25: dict, pasta: Path, refaz, julga, vezes: int) -> tuple
             for q in info:
                 q["trecho"] = atual[0].planos[q["plano"] - 1].trecho
             v = julga(info)
+            olhar = motor.folhas(info, pasta / "juiz-prancheta") if hasattr(motor, "folhas") else None
         except ErroFabrica as e:
             log(f"[prancheta] sem nota nos parados ({str(e)[:200]}); sigo com a que tenho")
             return (melhor[1] if melhor else atual), notas
         log(f"[prancheta] quadros parados {n}/{vezes}: juiz {v.nota}/10" + (f" ({'; '.join(v.problemas)})" if v.problemas else ""))
         notas.append({"etapa": "prancheta", "nota": v.nota, "problemas": v.problemas})
         if melhor is None or v.nota > melhor[0]:
-            melhor = (v.nota, atual, v)
+            melhor = (v.nota, atual, v, olhar)
         if v.nota >= juiz.NOTA_APROVA or n == vezes:
             break
         try:  # parte sempre da melhor, com o que o juiz viu nela
             atual = refaz(f"o juiz viu um quadro parado por plano e deu {melhor[0]}/10. Problemas: {'; '.join(melhor[2].problemas)}. "
-                          f"Corrija: {melhor[2].correcoes}", melhor[1][0])
+                          f"Corrija: {melhor[2].correcoes}", melhor[1][0], **({"olhar": melhor[3]} if melhor[3] else {}))
         except ErroFabrica as e:
             log(f"[prancheta] sem versão nova ({str(e)[:200]})")
             break
@@ -442,8 +443,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                             p25 = orbita_fatos.props(pr25, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
                             log(f"[2.5D] prancheta: {orbita_fatos.ritmo(p25['planos'])}")
                             if em_maquete and not em_etapas:  # com etapas, o juiz da prancheta já recebe a medida
-                                def _refaz(fb, pr):
-                                    n = orbita_fatos.montar(canal, rot.model_dump(), cenas, fb, pr, dr25)
+                                def _refaz(fb, pr, **k):
+                                    n = orbita_fatos.montar(canal, rot.model_dump(), cenas, fb, pr, dr25, **k)
                                     return n, orbita_fatos.props(n, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
                                 if hasattr(motor3d, "ETAPA_PRANCHETA") and not rascunho:
                                     (pr25, p25), ns = afinar(motor3d, pr25, p25, pasta, _refaz, lambda info: juiz.julgar_prancheta(

@@ -30,12 +30,17 @@ FPS_POSE = int(os.environ.get("FABRICA_MASSINHA_FPS", 15))  # poses por segundo;
 PROCESSOS = int(os.environ.get("FABRICA_MASSINHA_PROCESSOS", 0)) or min(4, os.cpu_count() or 1)
 
 
+CABOS = ("mangueira", "corda", "canudo")  # vivem entre dois pontos (campo `liga`)
+LUGARES = ("boca", "nariz", "cabeca", "costas", "patas")
+PONTA = re.compile(r"^(?:a\d|\d(?::(?:" + "|".join(LUGARES) + "))?)$")
+
+
 def _catalogo() -> tuple[str, ...]:
     """nomes que o motor sabe esculpir (lidos dos arquivos)"""
     o, b, e = ((PASTA / n).read_text(encoding="utf-8") for n in ("objetos.js", "bichos.js", "especiais.js"))
     nomes = set(re.findall(r"^    (\w+): \(", o[o.index("  const O = {"):], re.M)) | set(re.findall(r"^  O\.(\w+) = (?!undefined)", o, re.M)) | set(re.findall(r", (moita|arbusto): \(", o))
     nomes |= set(re.findall(r"(\w+): \{ cor:", b[b.index("RACAS = {"):])) | {"corvo", "filhote", "mae_corvo", "passaro", "galinha", "pato", "pombo", "sapo", "peixe", "abelha", "formiga", "aranha", "cao"}
-    return tuple(sorted(nomes | set(re.findall(r"^    (\w+): \(", e[e.index("  const E = {"):], re.M))))
+    return tuple(sorted(nomes | set(CABOS) | set(re.findall(r"^    (\w+): \(", e[e.index("  const E = {"):], re.M))))
 
 
 OBJETOS_3D = _catalogo()
@@ -58,7 +63,14 @@ NOTA_PRANCHETA = (
     "Tudo pisa no chão ('prof' 0 a 0.4); só sol, lua, nuvem, estrela, coracao e gota ficam no alto. Ave no alto pousa sozinha na cerca, no fio ou no 'mourao'. "
     "Tamanho: com 'tam' 1 o bicho ou objeto tem um terço da altura do quadro 'corpo'; protagonista de 1.4 a 2, coadjuvante de 0.7 a 1. "
     "Quem segura usa 'mao_dir' ou 'mao_esq' com 'segura_frente', 'oferece' ou 'segura_alto'; quem encosta usa 'toca' ('0:lado', '0:segura', '0:abraca'): o motor chega o ator perto e leva a mão até o objeto. "
+    "CONTATO: quando a fala diz que algo entra, sai, prende, abraça, segura ou carrega, os dois se ENCOSTAM na tela. Coisa no bicho: 'preso' ('0:boca', '0:nariz', '0:cabeca', '0:costas', '0:patas'). "
+    "Cano, sonda, mangueira, coleira, laço e canudo: 'mangueira', 'corda' ou 'canudo' com 'liga' ('0:nariz>1' vai do nariz do bicho até dentro do balde; '0:nariz>a0>1' passa pela mão do ator), com 'enche' para o conteúdo andar por dentro e 'cresce' para ela entrar; "
+    "nunca encomende tubo, corda ou cano. Bicho de quatro patas também faz: 'enjoa' (ânsia, não sai nada), 'abraca' (com a coisa em 'preso' '0:patas'), 'segura' (em pé, com a coisa pequena nas patas da frente, 'preso' '0:patas') e 'cava'. "
+    "'balde' nasce VAZIO; o rotulo cheio, leite, sujo, papa ou racao diz o que tem dentro, e 'enche' sobe o nível na palavra. "
     "'cheiro' é nuvem verde de fedor que ondula (use para pum, lixo e bafo; nunca 'nuvem'). "
+    "RITMO do vídeo de massinha com a maior nota: 23 planos em 28 s; o apresentador em 1 de cada 3 planos, só quando a fala é com quem assiste, e reagindo (medo, culpa, surpresa), nunca explicando; o bicho sozinho ou com outro bicho em mais da metade. "
+    "Cada plano é UM acontecimento: alguém faz algo com alguém (foge, acusa, cava, rouba, cochicha, abraça, cai). O apresentador nunca faz o papel do bicho: quem cava, morde, esconde e esquece é o bicho. "
+    "Planos 1 e 2 repartem a frase do gancho, no mesmo cenário e com quadros diferentes; o último volta a esse cenário com o apresentador. "
     "O ASSUNTO é o astro: ao lado do apresentador, o bicho ou o objeto da fala fica da altura dele ou maior; nos 6 primeiros segundos pelo menos um plano é só a cara do assunto, em 'medio' ou 'close'. "
     "QUANDO A FALA DIZ QUE ALGO MUDA (enche, aperta, incha, trava, quebra, estoura), a tela mostra a mudança: 'tam' maior a cada aparição, 'cresce', 'treme', outro 'rotulo' de humor ou uma 2ª peça do estado final. O mesmo objeto igual em 3 planos é erro. "
     "O QUE É PLANTADO VOLTA IGUAL: o objeto que o apresentador mostra no começo (balde, chave, caixa) é o mesmo nome de 'coisas' na recompensa; nunca outro parecido nem embutido numa encomenda. "
@@ -69,9 +81,9 @@ NOTA_PRANCHETA = (
 
 
 NOTA_ROTEIRO = (
-    "Este vídeo é stop motion de massinha: o que segura é ver um PERSONAGEM (o bicho ou a coisa do assunto, com cara) passando por algo. Conte como uma historinha com quem quer o quê, o que dá errado e a virada, mesmo quando a estrutura do dia é lista ou contagem. "
+    "Este vídeo é stop motion de massinha: o que segura é ver um PERSONAGEM (o bicho ou a coisa do assunto, com cara) passando por algo. Conte como uma historinha com quem quer o quê, o que dá errado e a virada, mesmo quando a estrutura do dia é lista ou contagem. O 'you' é sempre quem assiste (o menino do vídeo), nunca o bicho: 'you' entra no gancho ou na 2ª frase e no fim, e a história do meio é do bicho. "
     "Cada frase tem de virar uma imagem concreta que dá para esculpir e que ACONTECE na tela (alguém faz, algo cresce, trava, cai, foge); órgão, válvula e processo por dentro do corpo em no máximo 2 frases, sempre com uma comparação que se vê. "
-    "O bicho do assunto aparece em mais da metade das frases. Não anuncie lista ('three weird things follow', 'watch this'): entre direto na primeira. O objeto plantado no começo volta no fim.")
+    "O bicho sabe: comer, beber, correr, fugir, gritar, cavar, segurar e abraçar coisas, ter ânsia, espiar, dormir, levar coisa na boca, na cabeça ou nas costas, e ficar bravo, triste, assustado ou desconfiado; a imagem do título e a da virada têm de ser uma dessas ações, com objetos que uma criança reconhece. O bicho do assunto aparece em mais da metade das frases. Não anuncie lista ('three weird things follow', 'watch this'): entre direto na primeira. O objeto plantado no começo volta no fim.")
 ETAPA_PRANCHETA = (
     "\n\nETAPA PRANCHETA: nada foi renderizado. Você vê um quadro parado por plano, na ordem, com o trecho da fala. A nota é a chance de o vídeo pronto, com este roteiro e estes planos, segurar o público até o fim, na mesma régua do vídeo pronto. "
     "Não cobre movimento, som nem o texto do roteiro. Em 'problemas' diga o plano e o que falta para a imagem contar o trecho sem som: assunto pequeno ou tapado, coisa que não muda quando a fala diz que muda, objeto trocado entre planos, "
@@ -81,7 +93,9 @@ ETAPA_PRANCHETA = (
 class CoisaMassa(CoisaFato):
     mov: Literal["fica", "surge", "cai", "voa_camera", "gira", "flutua", "cruza_dir", "cruza_esq", "sobe", "cresce", "treme", "balanca", "chove", "vem", "vira", "volta", "alarme",  # type: ignore[assignment]
                  "bebe", "come", "lingua", "late", "grita", "acena", "espia", "corre", "foge", "pula", "boceja", "de_costas", "ataca", "pousa", "mostra", "ergue", "bate", "aponta", "cochicha", "rasante",
-                 "acende", "enche", "abre", "decola", "xinga", "aula", "acusa", "grava"] = Field("fica", description="O que o objeto ou o bicho faz (lista na nota do motor).")
+                 "acende", "enche", "abre", "decola", "xinga", "aula", "acusa", "grava", "enjoa", "abraca", "segura", "cava"] = Field("fica", description="O que o objeto ou o bicho faz (lista na nota do motor).")
+    preso: str = Field("", description="Coisa presa num bicho do mesmo plano, anda com ele: '0:boca' = na boca do 1º item de 'coisas'. Lugares: boca, nariz, cabeca, costas, patas (no chão entre as patas da frente, ou nas mãos se ele 'segura'). Vazio = solta.")
+    liga: str = Field("", description="Só para mangueira, corda e canudo: os pontos que ela liga, em ordem: '0:nariz>1' = do nariz do 1º item até dentro do 2º; 'a0' = a mão do 1º ator ('0:nariz>a0>1' passa pela mão dele).")
 
 
 class PlanoMassa(PlanoFato):
@@ -110,9 +124,65 @@ def _palavras(t: str) -> set[str]:
     return set(re.findall(r"[a-z]{4,}", t.replace("_", " ")))
 
 
+def _ligacoes(n: int, p) -> list[str]:
+    """o que está preso num bicho ou liga dois pontos aponta para algo que existe no plano"""
+    e, bicho = [], lambda k: k < len(p.coisas) and p.coisas[k].obj in NATIVOS
+    for i, c in enumerate(p.coisas):
+        if preso := getattr(c, "preso", ""):
+            m = re.fullmatch(r"(\d):(" + "|".join(LUGARES) + ")", preso)
+            if not m or not bicho(int(m[1])) or int(m[1]) == i:
+                e.append(f"plano {n}: 'preso' de '{c.obj}' é 'K:lugar', com K = posição de um bicho em 'coisas' (0 é o primeiro) e lugar entre {', '.join(LUGARES)}")
+        liga = getattr(c, "liga", "")
+        if c.obj in CABOS or liga:
+            pts = [x.strip() for x in liga.split(">")] if liga else []
+            ok = c.obj in CABOS and 2 <= len(pts) <= 3 and all(PONTA.match(x) and (int(x[1]) < len(p.atores) if x[0] == "a" else int(x[0]) < len(p.coisas) and p.coisas[int(x[0])].obj not in CABOS and (":" not in x or bicho(int(x[0])))) for x in pts)
+            if not ok:
+                e.append(f"plano {n}: '{c.obj}' " + ("precisa de 'liga' com 2 ou 3 pontos do plano, como '0:nariz>1' ou '0:boca>a0'" if c.obj in CABOS else "não usa 'liga' (só mangueira, corda e canudo)"))
+    return e
+
+
+def dispensa(erro: str, pr) -> bool:
+    """regra herdada da maquete que atrapalha a massinha: lá o apresentador é a cara do canal; aqui o astro é o bicho.
+    No vídeo de maior nota ele aparece em 1 de cada 3 planos, e a prancheta gastava tentativas (e uso do Claude) com contas de pose e câmera."""
+    if re.search(r"usam a profundidade do cenário|falta alguém andando pelo cenário|câmera 'aproxima' em|poses do dia|câmera do dia", erro):
+        return True
+    if m := re.search(r"o apresentador some em (\d+) de (\d+)", erro):
+        return int(m[1]) <= .72 * int(m[2])
+    if m := re.search(r"usa a pose '\w+' em (\d+) planos", erro):
+        return int(m[1]) <= 5
+    if m := re.match(r"plano (\d+): '(\w+)' (?:fica parado no ar|fica na frente do apresentador|fica pequeno ou escondido|sai cortado na borda)", re.sub(r"\(tam [\d.]+\) em x \d+ ", "", erro)):
+        return any(c.obj == m[2] and c.preso for c in pr.planos[int(m[1]) - 1].coisas if hasattr(c, "preso"))
+    return False
+
+
+def folhas(info: list[dict], pasta: Path) -> tuple[Path, list[str], str] | None:
+    """os quadros parados em folhas de 12, para quem monta a prancheta olhar gastando pouco"""
+    arqs = [pasta / q["arquivo"] for q in info]
+    if not arqs or not all(a.exists() for a in arqs):
+        return None
+    raiz = pasta.parent / "folhas"  # uma pasta por leitura: a de `parados` é apagada na leitura seguinte
+    destino = raiz / str(len(list(raiz.glob("*"))) + 1)
+    destino.mkdir(parents=True)
+    nomes = []
+    for k in range(0, len(arqs), 12):
+        lote, nome = arqs[k:k + 12], f"folha-{info[k]['plano']:02d}-a-{info[min(k + 11, len(info) - 1)]['plano']:02d}.jpg"
+        ent = [x for a in lote for x in ("-i", str(a))]
+        pre = ";".join(f"[{i}:v]scale=270:480,setsar=1[v{i}]" for i in range(len(lote)))
+        cols = min(4, len(lote))
+        lay = "|".join(f"{(i % cols) * 270}_{(i // cols) * 480}" for i in range(len(lote)))
+        fim = f";{''.join(f'[v{i}]' for i in range(len(lote)))}xstack=inputs={len(lote)}:layout={lay}:fill=white" if len(lote) > 1 else ";[v0]null"
+        r = subprocess.run(["ffmpeg", "-y", "-v", "error", *ent, "-filter_complex", pre + fim, "-frames:v", "1", str(destino.resolve() / nome)], capture_output=True)
+        if r.returncode:
+            return None
+        nomes.append(nome)
+    return destino, nomes, "um quadro parado por plano, na ordem, da esquerda para a direita e de cima para baixo, 4 por linha"
+
+
 def regras(pr, canal: dict) -> list[str]:
     """regras da prancheta só da massinha: o que o juiz cobrou no 1º ensaio automático e vale para qualquer vídeo"""
     erros, P = [], pr.planos
+    for n, p in enumerate(P, 1):
+        erros += _ligacoes(n, p)
     soltos = {c.obj for p in P for c in p.coisas} | {m for p in P for a in p.atores for m in (a.mao_esq, a.mao_dir) if m}
     encs = {e.nome: e for e in getattr(pr, "encomendas", [])}
     guardadas = {n: d["descricao"] for n, d in oficina.estante("massinha").items()} if oficina.ligada(canal) else {}
@@ -358,7 +428,7 @@ ASSUNTO_MIN = {"corpo": .5, "medio": .5, "geral": .4}  # o assunto perto de quem
 def _tamanhos(plano: dict, n: int, ocupa: dict | None, encomendas: dict) -> list[dict]:
     """assunto miúdo ao lado do apresentador (ou sozinho) e legenda em cima da cara do bicho: os dois pontos que o juiz mais cobrou no 1º ensaio"""
     o, erros = ocupa or {}, []
-    vivas = {c["obj"] for c in plano.get("coisas") or [] if (c["obj"] in NATIVOS or c["obj"] in encomendas) and not c.get("atras") and (c.get("prof") or 0) < .5
+    vivas = {c["obj"] for c in plano.get("coisas") or [] if (c["obj"] in NATIVOS or c["obj"] in encomendas) and not c.get("atras") and not c.get("preso") and (c.get("prof") or 0) < .5
              and c.get("mov") not in ("foge", "decola", "cruza_dir", "cruza_esq", "rasante", "voa_camera", "chove", "cresce", "surge", "vem")}
     tams = [(max(c["y1"] - c["y0"], (c["x1"] - c["x0"]) * .5625), c["n"]) for c in o.get("coisas", []) if c["n"] in vivas]
     if tams:

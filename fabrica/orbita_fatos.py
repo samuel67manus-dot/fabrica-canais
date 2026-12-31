@@ -477,7 +477,8 @@ def _nota_maquete() -> str:
 
 
 def dirigir(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anterior: PranchetaFato | None = None,
-            dr: dict | None = None) -> PranchetaFato:
+            dr: dict | None = None, olhar: tuple[Path, list[str], str] | None = None) -> PranchetaFato:
+    """olhar = (pasta, folhas, o que são): quem monta a prancheta abre os quadros da versão anterior antes de corrigir"""
     pac = skills.carregar({"skills": {"roteiro": ["fatos-25d"]}}, "roteiro")
     if pac.faltando:
         raise ErroFabrica("falta skills/fatos-25d/SKILL.md")
@@ -486,14 +487,16 @@ def dirigir(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anter
         pedido += "\nPrancheta anterior (edite esta, mantenha o que está certo):\n" + anterior.model_dump_json(exclude_defaults=True) + "\n"
     if feedback:
         pedido += f"\nEla foi reprovada. Corrija tudo isto: {feedback}\n"
+    if olhar:
+        pedido += f"\nAntes de corrigir, abra com Read estas folhas ({olhar[2]}): {', '.join(olhar[1])}. Veja o que cada quadro mostra de verdade e mude onde a imagem não conta o trecho sem som.\n"
     pedido += "\nMonte a prancheta completa no esquema pedido."
     esquema = getattr(motor_3d(canal), "ESQUEMA_ENCOMENDA", PranchetaEncomenda) if oficina.ligada(canal) else getattr(motor_3d(canal), "ESQUEMA", PranchetaFato) if em_3d(canal) else Prancheta25D
     cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(esquema.model_json_schema(), ensure_ascii=False),
-           "--append-system-prompt", pac.texto, "--model", os.environ.get("FABRICA_MODELO_CC", "opus"), "--max-turns", "6", "--tools", ""]
+           "--append-system-prompt", pac.texto, "--model", os.environ.get("FABRICA_MODELO_CC", "opus"), *(["--max-turns", "14", "--tools", "Read", "--allowedTools", "Read(./**)"] if olhar else ["--max-turns", "6", "--tools", ""])]
     if os.name == "nt":  # PC do dono: roda limpo, sem os plugins e conectores dele (como na nuvem)
         cmd += ["--safe-mode", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"]
     try:
-        r = subprocess.run(cmd, input=pedido, capture_output=True, text=True, timeout=1200, encoding="utf-8")
+        r = subprocess.run(cmd, input=pedido, capture_output=True, text=True, timeout=1200, encoding="utf-8", cwd=olhar[0] if olhar else None)
     except FileNotFoundError as e:
         raise ErroFabrica("Claude Code não instalado") from e
     except subprocess.TimeoutExpired as e:
@@ -512,17 +515,19 @@ def dirigir(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anter
 
 
 def montar(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anterior: PranchetaFato | None = None,
-           dr: dict | None = None, tentativas: int = 4) -> PranchetaFato:
+           dr: dict | None = None, tentativas: int = 4, olhar: tuple | None = None) -> PranchetaFato:
     """Pede a prancheta e devolve só a que passa na validação; cada erro volta como correção. Encomenda que não saiu também volta:
     a prancheta é refeita sem ela, com uma tentativa a mais. PecaPrincipal (objeto do quadro 0) sobe para a volta."""
     refaz, n = bool(feedback and anterior), 0  # o juiz mandou voltar: peça redescrita é refeita
     while (n := n + 1) <= tentativas:
         try:
-            pr = dirigir(canal, rot, cenas, feedback, anterior, dr)
+            pr = dirigir(canal, rot, cenas, feedback, anterior, dr, **({"olhar": olhar} if olhar and n == 1 else {}))  # depois da 1ª, a versão já é outra
         except ErroFabrica as e:
             print(f"[prancheta 2.5D {n}] {e}", flush=True)
             continue
         erros = validar(pr, canal, cenas, dr)
+        if dispensa := getattr(motor_3d(canal), "dispensa", None):
+            erros = [e for e in erros if not dispensa(e, pr)]
         if not erros and getattr(pr, "encomendas", None):
             p1 = pr.planos[0]
             erros = oficina.atender(pr.encomendas, {c.obj for c in p1.coisas} | {m for a in p1.atores for m in (a.mao_esq, a.mao_dir) if m}, refaz, motor=_motor(canal))

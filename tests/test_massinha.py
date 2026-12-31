@@ -279,7 +279,7 @@ def _pr(coisas, encs=()):
 def test_regras_do_primeiro_ensaio():
     c = {"motor_25d": {"ligado": True, "motor": "massinha", "encomendas": True}}
     assert "use 'cavalo'" in massinha.regras(_pr([[("cavalo_sonda", 1, "fica")]], [("cavalo_sonda", "um cavalo com sonda no nariz")]), c)[0]
-    r = massinha.regras(_pr([[("balde", 1, "fica")], [("mangueira", 1, "fica")]], [("mangueira", "mangueira verde que cai num balde cinza")]), c)
+    r = massinha.regras(_pr([[("balde", 1, "fica")], [("esguicho", 1, "fica")]], [("esguicho", "esguicho verde que cai num balde cinza")]), c)
     assert len(r) == 1 and "'balde' também aparece solto" in r[0]
     igual, muda = [[("estomago", 1.7, "fica")]] * 3, [[("estomago", 1.2, "fica")], [("estomago", 1.5, "treme")], [("estomago", 1.9, "fica")]]
     e = [("estomago", "bolsa rosa com cara triste e tampa vermelha")]
@@ -293,3 +293,35 @@ def test_assunto_pequeno_e_legenda_na_cara():
     assert [q["tipo"] for q in massinha._tamanhos(p, 1, o, {})] == ["assunto_pequeno", "legenda_no_rosto"]
     o = {"coisas": [cx("cavalo", .3, .8)], "cabecas": [cx("host", .3, .8)], "rostos": [cx("cavalo", .35, .45)]}
     assert massinha._tamanhos(p, 1, o, {}) == [] and massinha._tamanhos(p, 1, None, {}) == []
+
+
+def test_contato_preso_e_liga():
+    from types import SimpleNamespace as N
+    co = lambda obj, **k: N(obj=obj, tam=1, mov="fica", preso=k.get("preso", ""), liga=k.get("liga", ""))
+    p = lambda *c, a=0: N(coisas=list(c), atores=[N(mao_esq=None, mao_dir=None)] * a)
+    ok = [p(co("cavalo"), co("balde", preso="0:patas")), p(co("cavalo"), co("balde"), co("mangueira", liga="0:nariz>1")), p(co("cavalo"), co("balde"), co("mangueira", liga="0:nariz>a0>1"), a=1)]
+    assert all(massinha._ligacoes(1, x) == [] for x in ok)
+    ruim = [p(co("balde"), co("ovo", preso="0:boca")), p(co("cavalo"), co("ovo", preso="0:pe")), p(co("cavalo"), co("mangueira")), p(co("cavalo"), co("mangueira", liga="0:nariz>a0")), p(co("cavalo"), co("balde", liga="0>1"))]
+    assert all(len(massinha._ligacoes(1, x)) == 1 for x in ruim)
+    assert {"mangueira", "corda", "canudo"} <= set(massinha.OBJETOS_3D)
+
+
+def test_dispensa_regras_da_maquete_que_tiram_o_bicho_da_tela():
+    d = lambda e: massinha.dispensa(e, None)
+    assert d("falta alguém andando pelo cenário em direção à câmera") and d("o apresentador some em 16 de 26 planos; ele é") and d("o apresentador usa a pose 'oferece' em 5 planos; o máximo é 3")
+    assert not d("o apresentador some em 24 de 26 planos; ele é") and not d("plano 3: trecho vazio") and not d("o apresentador usa a pose 'oferece' em 7 planos; o máximo é 3")
+
+
+def test_quem_monta_a_prancheta_recebe_os_quadros_em_folhas(tmp_path):
+    import subprocess
+    d = tmp_path / "juiz-prancheta"; d.mkdir()
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=red:s=54x96", "-frames:v", "14", str(d / "p%02d.jpg")], check=True)
+    pasta, nomes, _ = massinha.folhas([{"arquivo": f"p{i:02d}.jpg", "plano": i} for i in range(1, 15)], d)
+    assert nomes == ["folha-01-a-12.jpg", "folha-13-a-14.jpg"] and all((pasta / n).exists() for n in nomes)
+    assert massinha.folhas([{"arquivo": "sumiu.jpg", "plano": 1}], d) is None
+
+
+def test_bicho_segura_e_mangueira_ligam_sem_defeito(tmp_path):
+    f = filme({"atores": [], "coisas": [coisa("esquilo", x=540, mov="segura"), coisa("ovo", tam=.4, preso="0:patas")]},
+              {"atores": [], "coisas": [coisa("cavalo", x=420), coisa("balde", x=850, tam=.8, mov="enche"), coisa("mangueira", mov="enche", liga="0:nariz>1")]})
+    assert massinha.conferir(f, tmp_path) == []
