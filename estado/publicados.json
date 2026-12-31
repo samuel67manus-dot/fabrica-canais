@@ -4038,6 +4038,49 @@
         "url": "https://youtube.com/shorts/dIJyVw4OtZM"
       }
     },
+    "2027-01-12": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "-",
+        "valor": 5.0,
+        "valores": {
+          "palavras_plano": 5.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "revelacao",
+        "passos",
+        "numero",
+        "lista",
+        "passos",
+        "revelacao",
+        "mascote",
+        "passos",
+        "final"
+      ],
+      "duracao": 35.77,
+      "estrutura": "Contagem: 3 coisas sobre o tema, da menos à mais chocante; a última é a virada",
+      "juiz_problemas": [
+        "9e 26,0 s (q08): a fala diz 'up his nose' e o tubo não está no nariz. As duas narinas aparecem vazias, e um pedaço de tubo azul com a ponta rasgada fica solto no canto inferior direito, perto do balde. É o plano da virada e a promessa do título, e a imagem desmente a fala.",
+        "9e 29,3 s (q09): 'It reaches his stomach' não mostra o caminho. Só se vê um anel azul na narina; nenhum tubo desce até o estômago. O estômago está pequeno, entre as patas, e a legenda cobre parte dele.",
+        "9e 9,8 s (q03): 'until his belly bulged' mostra um cavalo de corpo magro com uma bola laranja pequena no chão, entre as patas. Parece um brinquedo, não a barriga dele, e a legenda cobre a bola."
+      ],
+      "juiz_versao": "v1",
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 6.4,
+      "palavra_chave": "horse",
+      "pauta": "Horses can't throw up, even when they need to",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Horses can't throw up, so vets go in through the nose",
+      "voltas": 2
+    },
     "2027-01-13": {
       "animacao": {
         "botao": "palavras_plano",
