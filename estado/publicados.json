@@ -4094,6 +4094,11 @@
     },
     "2027-01-01": {
       "ciclo_tentativas": 2,
+      "conferencia": {
+        "erro": "nenhuma fonte de roteiro funcionou: claude-code: Claude Code falhou: You've hit your 5-hour limit · resets 9:10pm (America/Sao_Paulo)",
+        "motivo": "sem vídeo",
+        "tentativas": 1
+      },
       "foco": "bichos-comuns"
     },
     "2027-01-02": {
