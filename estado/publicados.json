@@ -764,12 +764,6 @@
       }
     },
     "2027-01-01": {
-      "ciclo_tentativas": 3,
-      "conferencia": {
-        "erro": "nenhuma fonte de roteiro funcionou: claude-code: Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
-        "motivo": "sem vídeo",
-        "tentativas": 2
-      },
       "foco": "corpo-humano"
     }
   },
@@ -1009,14 +1003,7 @@
         "url": "https://youtube.com/shorts/uVS5c0ptc6o"
       }
     },
-    "2027-01-01": {
-      "ciclo_tentativas": 3,
-      "conferencia": {
-        "erro": "Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
-        "motivo": "sem vídeo",
-        "tentativas": 2
-      }
-    }
+    "2027-01-01": {}
   },
   "living-legend-tales": {
     "2026-12-21": {
@@ -1250,14 +1237,7 @@
         "url": "https://youtube.com/shorts/kE5HQpPnU7E"
       }
     },
-    "2027-01-01": {
-      "ciclo_tentativas": 3,
-      "conferencia": {
-        "erro": "Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
-        "motivo": "sem vídeo",
-        "tentativas": 2
-      }
-    }
+    "2027-01-01": {}
   },
   "map-twist": {
     "2026-12-01": {
@@ -4028,12 +4008,6 @@
       }
     },
     "2027-01-01": {
-      "ciclo_tentativas": 3,
-      "conferencia": {
-        "erro": "nenhuma fonte de roteiro funcionou: claude-code: Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
-        "motivo": "sem vídeo",
-        "tentativas": 2
-      },
       "foco": "bichos-comuns"
     },
     "2027-01-02": {
