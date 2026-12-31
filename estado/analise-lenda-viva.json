@@ -4,31 +4,31 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 24,
-      "n": 11,
+      "seguidores": 26,
+      "n": 13,
       "recentes": [
         "Você nasceu como Mulan | Parte 5",
-        "Você nasceu como Matinta Pereira | Parte 3",
+        "Você nasceu como El Dorado | Parte 6",
         "Você nasceu como o Rei Arthur | Parte 4",
-        "Você nasceu como Thor | Parte 2",
-        "Você nasceu como Matinta Pereira | Parte 3"
+        "Você nasceu como Matinta Pereira | Parte 3",
+        "Você nasceu como Thor | Parte 2"
       ],
-      "mediana_views": 1297,
+      "mediana_views": 1300,
       "top": [
         [
+          "Você nasceu como Matinta Pereira | Parte 3",
+          1359,
+          53.949999999999996
+        ],
+        [
           "Saci-Pererê: uma perna só e ninguém me alcança",
-          1334,
+          1336,
           66.67
         ],
         [
           "O Curupira: por que nenhum caçador me acha",
           1325,
           62.57
-        ],
-        [
-          "Leprechaun: pegaram o duende, mas nunca o ouro dele",
-          1315,
-          91.46
         ]
       ],
       "fracos": [
@@ -43,11 +43,11 @@
           null
         ]
       ],
-      "retencao_media": 64.8,
-      "retencao_top": 68.9,
-      "retencao_fracos": 55.4,
-      "assistido_s": 23.6,
-      "engajamento_mediano": 1.78
+      "retencao_media": 60.6,
+      "retencao_top": 65.1,
+      "retencao_fracos": 56.4,
+      "assistido_s": 25.3,
+      "engajamento_mediano": 1.96
     }
   },
   "fabrica": {
@@ -63,16 +63,17 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "youtube: mediana 1297 views. O que mais funcionou: \"Saci-Pererê: uma perna só e ninguém me alcança\" (1334 views, 67% assistido); \"O Curupira: por que nenhum caçador me acha\" (1325 views, 63% assistido); \"Leprechaun: pegaram o duende, mas nunca o ouro dele\" (1315 views, 91% assistido).",
+    "youtube: mediana 1300 views. O que mais funcionou: \"Você nasceu como Matinta Pereira | Parte 3\" (1359 views, 54% assistido); \"Saci-Pererê: uma perna só e ninguém me alcança\" (1336 views, 67% assistido); \"O Curupira: por que nenhum caçador me acha\" (1325 views, 63% assistido).",
     "youtube: o que menos funcionou: \"Você nasceu como Matinta Pereira | Parte 3\" (0); \"Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?\" (0).",
-    "youtube: os mais vistos seguram 68.9% do vídeo; os menos vistos, 55.4%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: os mais vistos seguram 65.1% do vídeo; os menos vistos, 56.4%. Gancho e ritmo pesam mais que o tema.",
     "tendência (2026-12-28): Duração: mire em 20 a 30 s e corte o último segundo parado. Estudos de 2026 acharam a maior mediana de views em 11-20 s (108 mil Shorts) e em 16-30 s (16,5 mil vídeos); é correlação, não garantia.",
     "tendência (2026-12-28): Gancho: abra já no desenho mais estranho da lenda, entendível no mudo, sem vinheta nem 'oi, eu sou'. Ponha de 2 a 4 palavras de legenda no 1º quadro (dica de guias do setor).",
     "tendência (2026-12-28): Ritmo: troque o desenho, o zoom ou o texto a cada 1,5-2 s, ou seja, um objeto ou ação nova por pedaço de fala. No fim, repita a composição, a cor ou o movimento do 1º quadro para emendar o loop (recom"
   ],
   "avisos": [
-    "\"Você nasceu como Matinta Pereira | Parte 3\" ganhou 1301 views em um dia; os outros ganharam 0"
+    "\"Você nasceu como Mulan | Parte 5\" ganhou 430 views em um dia; os outros ganharam 1",
+    "\"Você nasceu como o Rei Arthur | Parte 4\" ganhou 67 views em um dia; os outros ganharam 1"
   ],
-  "em": 1798630900,
-  "data": "2026-12-30"
+  "em": 1798737293,
+  "data": "2026-12-31"
 }

@@ -3,7 +3,7 @@
   "inicio": "2026-12-20",
   "canais": {
     "tiny-big-facts": {
-      "n": 8,
+      "n": 10,
       "fora_do_experimento": 1,
       "base_antes": 502,
       "base_queda": 4.0,
@@ -87,17 +87,37 @@
           "pct": null,
           "avd_s": null,
           "idade_h": 36.8
+        },
+        {
+          "em": "2026-12-30T12:05+00:00",
+          "id": "_hytzoSmq48",
+          "titulo": "Spiderweb glue grabs harder if you wash the spider's legs",
+          "publicado": "2026-12-28T23:16:31Z",
+          "views": 1215,
+          "pct": null,
+          "avd_s": null,
+          "idade_h": 36.8
+        },
+        {
+          "em": "2026-12-31T12:05+00:00",
+          "id": "wNRfi0oGLyQ",
+          "titulo": "Frogs push dinner down with their own eyeballs",
+          "publicado": "2026-12-29T23:20:29Z",
+          "views": 1246,
+          "pct": null,
+          "avd_s": null,
+          "idade_h": 36.7
         }
       ],
       "veredito": "melhorou, ainda abaixo de antes da queda",
-      "mediana_views_40h": 124.0,
-      "x_queda": 31.0,
-      "x_antes": 0.25,
+      "mediana_views_40h": 188.5,
+      "x_queda": 47.1,
+      "x_antes": 0.38,
       "pct_mediano": null,
       "acao": "manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou"
     },
     "corte-das-coisas": {
-      "n": 9,
+      "n": 10,
       "fora_do_experimento": 7,
       "base_antes": 229.0,
       "base_queda": 65.0,
@@ -183,18 +203,28 @@
           "idade_h": 38.6
         },
         {
-          "em": "2026-12-29T12:05+00:00",
-          "id": "dgVj7J-3MWg",
-          "titulo": "Relógio de quartzo treme 32 mil vezes a cada tique",
-          "publicado": "2026-12-28T05:53:48Z",
+          "em": "2026-12-30T12:05+00:00",
+          "id": "MOPYXlt9Hus",
+          "titulo": "O fone toca mais som para te dar silêncio",
+          "publicado": "2026-12-28T21:36:12Z",
           "views": 0,
           "pct": null,
           "avd_s": null,
-          "idade_h": 30.2
+          "idade_h": 38.5
+        },
+        {
+          "em": "2026-12-31T12:05+00:00",
+          "id": "dgVj7J-3MWg",
+          "titulo": "Relógio de quartzo treme 32 mil vezes a cada tique",
+          "publicado": "2026-12-29T21:26:09Z",
+          "views": 81,
+          "pct": null,
+          "avd_s": null,
+          "idade_h": 38.6
         }
       ],
       "veredito": "não melhorou",
-      "mediana_views_40h": 82,
+      "mediana_views_40h": 81.5,
       "x_queda": 1.3,
       "x_antes": 0.36,
       "pct_mediano": null,
@@ -254,15 +284,15 @@
       "pct_mediano": null
     }
   },
-  "em": "2026-12-30T23:22+00:00",
+  "em": "2026-12-31T17:14+00:00",
   "ab": {
     "variavel": "mecanismo do gancho (a 1ª frase); todo o resto segue as mesmas regras nos 2 braços",
     "regra": "decide com 6 Shorts ou mais em cada braço (somando os 3 canais). Um braço ganha se a mediana relativa for >= 1,2x a do outro e o % assistido não cair mais de 5 pontos. Senão é empate e o próximo teste troca de variável (título com pergunta x afirmação). Regra fixada em 19/12/2026, antes do 1º post do teste.",
     "bracos": {
       "A": {
-        "n": 11,
-        "mediana_rel": 1.64,
-        "mediana_views": 91,
+        "n": 12,
+        "mediana_rel": 1.12,
+        "mediana_views": 127.5,
         "pct_mediano": null,
         "videos": [
           {
@@ -287,7 +317,7 @@
             "titulo": "Refrigerante sacudido espuma, mas a pressão não sobe",
             "views": 91,
             "pct": null,
-            "rel": 1.64
+            "rel": 1.12
           },
           {
             "canal": "corte-das-coisas",
@@ -295,7 +325,7 @@
             "titulo": "O zíper abria sozinho até perder os ganchos",
             "views": 29,
             "pct": null,
-            "rel": 0.52
+            "rel": 0.36
           },
           {
             "canal": "corte-das-coisas",
@@ -303,7 +333,7 @@
             "titulo": "Seu isqueiro queima metal antes de acender o gás",
             "views": 164,
             "pct": null,
-            "rel": 2.95
+            "rel": 2.02
           },
           {
             "canal": "corte-das-coisas",
@@ -311,15 +341,15 @@
             "titulo": "Vela reacende sem tocar no pavio: o fogo vem pela fumaça",
             "views": 369,
             "pct": null,
-            "rel": 6.65
+            "rel": 4.56
           },
           {
             "canal": "corte-das-coisas",
             "id": "dgVj7J-3MWg",
             "titulo": "Relógio de quartzo treme 32 mil vezes a cada tique",
-            "views": 0,
+            "views": 81,
             "pct": null,
-            "rel": 0.0
+            "rel": 1.0
           },
           {
             "canal": "tiny-big-facts",
@@ -327,7 +357,7 @@
             "titulo": "A falling cat flips with nothing to push on",
             "views": 173,
             "pct": null,
-            "rel": 2.31
+            "rel": 1.0
           },
           {
             "canal": "tiny-big-facts",
@@ -335,7 +365,7 @@
             "titulo": "Flamingos are born gray, then they put on makeup",
             "views": 204,
             "pct": null,
-            "rel": 2.72
+            "rel": 1.18
           },
           {
             "canal": "tiny-big-facts",
@@ -343,7 +373,7 @@
             "titulo": "How a cat purrs both ways",
             "views": 24,
             "pct": null,
-            "rel": 0.32
+            "rel": 0.14
           },
           {
             "canal": "tiny-big-facts",
@@ -351,13 +381,21 @@
             "titulo": "Dogs drink water backward, at roller coaster force",
             "views": 1150,
             "pct": null,
-            "rel": 15.33
+            "rel": 6.65
+          },
+          {
+            "canal": "tiny-big-facts",
+            "id": "wNRfi0oGLyQ",
+            "titulo": "Frogs push dinner down with their own eyeballs",
+            "views": 1246,
+            "pct": null,
+            "rel": 7.2
           }
         ]
       },
       "B": {
-        "n": 8,
-        "mediana_rel": 0.69,
+        "n": 10,
+        "mediana_rel": 0.35,
         "mediana_views": 17.0,
         "pct_mediano": null,
         "videos": [
@@ -383,7 +421,7 @@
             "titulo": "O palito de fósforo não tem fósforo",
             "views": 5,
             "pct": null,
-            "rel": 0.09
+            "rel": 0.06
           },
           {
             "canal": "corte-das-coisas",
@@ -391,7 +429,7 @@
             "titulo": "Fita adesiva gruda sem secar: a cola é quase líquida",
             "views": 22,
             "pct": null,
-            "rel": 0.4
+            "rel": 0.27
           },
           {
             "canal": "corte-das-coisas",
@@ -399,7 +437,15 @@
             "titulo": "Descarga: 25 copos não fazem o que 1 balde faz",
             "views": 82,
             "pct": null,
-            "rel": 1.48
+            "rel": 1.01
+          },
+          {
+            "canal": "corte-das-coisas",
+            "id": "MOPYXlt9Hus",
+            "titulo": "O fone toca mais som para te dar silêncio",
+            "views": 0,
+            "pct": null,
+            "rel": 0.0
           },
           {
             "canal": "tiny-big-facts",
@@ -407,7 +453,7 @@
             "titulo": "Chameleons fake their green with crystals",
             "views": 37,
             "pct": null,
-            "rel": 0.49
+            "rel": 0.21
           },
           {
             "canal": "tiny-big-facts",
@@ -415,7 +461,7 @@
             "titulo": "Hummingbird hover: 80 flaps a second to stay still",
             "views": 12,
             "pct": null,
-            "rel": 0.16
+            "rel": 0.07
           },
           {
             "canal": "tiny-big-facts",
@@ -423,7 +469,15 @@
             "titulo": "Kangaroo tail = leg #5, and it pushes like all four",
             "views": 75,
             "pct": null,
-            "rel": 1.0
+            "rel": 0.43
+          },
+          {
+            "canal": "tiny-big-facts",
+            "id": "_hytzoSmq48",
+            "titulo": "Spiderweb glue grabs harder if you wash the spider's legs",
+            "views": 1215,
+            "pct": null,
+            "rel": 7.02
           }
         ]
       }
