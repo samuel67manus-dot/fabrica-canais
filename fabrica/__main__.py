@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 import traceback
@@ -144,7 +145,16 @@ def sem_defeito(motor, pr, p25: dict, pasta: Path, refaz) -> tuple:
             ruins = motor.conferir(atual[1], pasta)
         except ErroFabrica as e:
             log(f"[conferência] não deu para medir ({str(e)[:200]})")
-            break
+            quebrou = sorted({int(x) for x in re.findall(r"plano (\d+):", str(e))})
+            if not quebrou or n == CONSERTOS:
+                break
+            try:  # plano que o motor não desenha também não renderiza: refaz antes, senão são 25 min e o visual antigo no fim
+                atual = refaz(f"o motor não conseguiu desenhar o(s) plano(s) {', '.join(map(str, quebrou))}. Refaça só esse(s), mais simples: "
+                              "menos coisas, movimentos comuns ('fica', 'surge', 'treme') e sem 'preso' nem 'liga'; mantenha o resto igual", atual[0])
+                continue
+            except ErroFabrica as e2:
+                log(f"[conferência] sem conserto ({str(e2)[:200]})")
+                break
         log(f"[conferência] {len(ruins)} defeito(s)" + (": " + "; ".join(f"plano {q['plano']}: {q['o']}" for q in ruins[:8]) if ruins else ""))
         if melhor is None or len(ruins) < melhor[0]:
             melhor = (len(ruins), atual)

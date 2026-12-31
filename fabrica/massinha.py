@@ -81,7 +81,7 @@ NOTA_PRANCHETA = (
 
 
 NOTA_ROTEIRO = (
-    "Este vídeo é stop motion de massinha: o que segura é ver um PERSONAGEM (o bicho ou a coisa do assunto, com cara) passando por algo. Conte como uma historinha com quem quer o quê, o que dá errado e a virada, mesmo quando a estrutura do dia é lista ou contagem. O 'you' é sempre quem assiste (o menino do vídeo), nunca o bicho: 'you' entra no gancho ou na 2ª frase e no fim, e a história do meio é do bicho. "
+    "Este vídeo é stop motion de massinha: o que segura é ver o bicho (ou a coisa do assunto, com cara) passando por algo. Isso muda a história, não o esquema: siga os tipos de cena e os campos pedidos, com 'palavra_chave' preenchida, e no fim repita uma palavra do gancho. Conte como uma historinha com quem quer o quê, o que dá errado e a virada, mesmo quando a estrutura do dia é lista ou contagem. O 'you' é sempre quem assiste (o menino do vídeo), nunca o bicho: 'you' entra no gancho ou na 2ª frase e no fim, e a história do meio é do bicho. "
     "Cada frase tem de virar uma imagem concreta que dá para esculpir e que ACONTECE na tela (alguém faz, algo cresce, trava, cai, foge); órgão, válvula e processo por dentro do corpo em no máximo 2 frases, sempre com uma comparação que se vê. "
     "O bicho sabe: comer, beber, correr, fugir, gritar, cavar, segurar e abraçar coisas, ter ânsia, espiar, dormir, levar coisa na boca, na cabeça ou nas costas, e ficar bravo, triste, assustado ou desconfiado; a imagem do título e a da virada têm de ser uma dessas ações, com objetos que uma criança reconhece. O bicho do assunto aparece em mais da metade das frases. Não anuncie lista ('three weird things follow', 'watch this'): entre direto na primeira. O objeto plantado no começo volta no fim.")
 ETAPA_PRANCHETA = (
@@ -151,7 +151,7 @@ def dispensa(erro: str, pr) -> bool:
     if m := re.search(r"usa a pose '\w+' em (\d+) planos", erro):
         return int(m[1]) <= 5
     if m := re.match(r"plano (\d+): '(\w+)' (?:fica parado no ar|fica na frente do apresentador|fica pequeno ou escondido|sai cortado na borda)", re.sub(r"\(tam [\d.]+\) em x \d+ ", "", erro)):
-        return any(c.obj == m[2] and c.preso for c in pr.planos[int(m[1]) - 1].coisas if hasattr(c, "preso"))
+        return m[2] in CABOS or any(c.obj == m[2] and c.preso for c in pr.planos[int(m[1]) - 1].coisas if hasattr(c, "preso"))
     return False
 
 

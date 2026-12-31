@@ -142,3 +142,15 @@ def test_afinar_fica_com_a_prancheta_de_maior_nota(tmp_path):
     assert roda([7, 8, 7.5]) == (1, [7, 8, 7.5], [0, 1])     # a 3ª parte da melhor (1) e perde
     assert roda([8.6]) == (0, [8.6], [])                       # já passou: não gasta outra leitura
     assert roda([7, None]) == (0, [7], [0]) and roda([None]) == (0, [], [])
+
+
+def test_plano_que_o_motor_nao_desenha_volta_para_a_prancheta(tmp_path):
+    from types import SimpleNamespace as N
+    from fabrica import __main__ as m
+    pedidos = []
+    def conferir(p, pasta):
+        if p["v"] == 0: raise config.ErroFabrica("motor massinha: plano 23: Cannot read properties")
+        return []
+    def refaz(fb, pr): pedidos.append(fb); return N(k=1), {"v": 1}
+    pr, p = m.sem_defeito(N(conferir=conferir), N(k=0), {"v": 0}, tmp_path, refaz)
+    assert p == {"v": 1} and "plano(s) 23" in pedidos[0]
