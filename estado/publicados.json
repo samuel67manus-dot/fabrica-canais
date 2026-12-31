@@ -762,6 +762,14 @@
         "ok": true,
         "url": "https://youtube.com/shorts/sZ5byCRCLds"
       }
+    },
+    "2027-01-01": {
+      "conferencia": {
+        "erro": "nenhuma fonte de roteiro funcionou: claude-code: Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
+        "motivo": "sem vídeo",
+        "tentativas": 1
+      },
+      "foco": "corpo-humano"
     }
   },
   "lenda-viva": {
@@ -999,6 +1007,13 @@
         "ok": true,
         "url": "https://youtube.com/shorts/uVS5c0ptc6o"
       }
+    },
+    "2027-01-01": {
+      "conferencia": {
+        "erro": "Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
+        "motivo": "sem vídeo",
+        "tentativas": 1
+      }
     }
   },
   "living-legend-tales": {
@@ -1231,6 +1246,13 @@
         "id": "kE5HQpPnU7E",
         "ok": true,
         "url": "https://youtube.com/shorts/kE5HQpPnU7E"
+      }
+    },
+    "2027-01-01": {
+      "conferencia": {
+        "erro": "Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
+        "motivo": "sem vídeo",
+        "tentativas": 1
       }
     }
   },
@@ -2395,6 +2417,29 @@
         "id": "135WAkk5Pjs",
         "ok": true,
         "url": "https://youtube.com/shorts/135WAkk5Pjs"
+      }
+    },
+    "2027-01-01": {
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 48.654,
+      "episodio": 11,
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "os-sem-manual episódio 11",
+      "roteiro_por": "serie",
+      "status": "pronto",
+      "titulo": "Ela apanhou de SI MESMA. A de ontem | Os Sem-Manual #11",
+      "youtube": {
+        "agendado_para": "2027-01-01T22:22:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "6KQCyd8KXeo",
+        "ok": true,
+        "url": "https://youtube.com/shorts/6KQCyd8KXeo"
       }
     }
   },
@@ -3978,6 +4023,14 @@
         "ok": true,
         "url": "https://youtube.com/shorts/sCGLFEMHO1c"
       }
+    },
+    "2027-01-01": {
+      "conferencia": {
+        "erro": "nenhuma fonte de roteiro funcionou: claude-code: Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
+        "motivo": "sem vídeo",
+        "tentativas": 1
+      },
+      "foco": "bichos-comuns"
     },
     "2027-01-02": {
       "aprovado_pelo_dono": true,

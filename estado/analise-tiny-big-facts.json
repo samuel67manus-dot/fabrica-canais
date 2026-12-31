@@ -4,31 +4,31 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 5,
-      "n": 14,
+      "seguidores": 7,
+      "n": 13,
       "recentes": [
-        "Spiderweb glue grabs harder if you wash the spider's legs",
+        "Split up cow best friends and their milk drops",
         "Frogs push dinner down with their own eyeballs",
-        "Dogs drink water backward, at roller coaster force",
+        "Bombardier beetle: up to 735 boiling blasts a second",
         "Spiderweb glue grabs harder if you wash the spider's legs",
-        "Kangaroo tail = leg , and it pushes like all four"
+        "Dogs drink water backward, at roller coaster force"
       ],
-      "mediana_views": 76,
+      "mediana_views": 39,
       "top": [
         [
+          "Frogs push dinner down with their own eyeballs",
+          1246,
+          null
+        ],
+        [
           "Spiderweb glue grabs harder if you wash the spider's legs",
-          1191,
+          1215,
           null
         ],
         [
           "Dogs drink water backward, at roller coaster force",
           1150,
-          null
-        ],
-        [
-          "How does a cat's tongue clean its fur?",
-          544,
-          43.72
+          66.03
         ]
       ],
       "fracos": [
@@ -43,11 +43,11 @@
           null
         ]
       ],
-      "retencao_media": 41.8,
-      "retencao_top": 43.2,
-      "retencao_fracos": 40.7,
-      "assistido_s": 20.5,
-      "engajamento_mediano": 0.61
+      "retencao_media": 44.1,
+      "retencao_top": 49.0,
+      "retencao_fracos": 37.9,
+      "assistido_s": 19.4,
+      "engajamento_mediano": 0.58
     },
     "tiktok": {
       "plataforma": "tiktok",
@@ -64,13 +64,13 @@
     }
   },
   "fabrica": {
-    "feitos": 14,
+    "feitos": 15,
     "problemas_recentes": [
-      "9e, 20,8 s (q06): na fala 'Scientists switched off', Bit e o interruptor aparecem só como silhuetas pretas sobre raios amarelos. O interruptor parece uma caixa preta, e meio segundo de um plano de 1 s passa sem mostrar o que foi desligado.",
-      "9e, 17,3 s (q05): na fala 'with my eyeballs?', a troca em diagonal mostra dois Bits cortados e nenhum olho empurrando grilo. A melhor piada do vídeo começa sem a imagem que a explica.",
-      "13,9 s (q04): a legenda 'and seem' cobre o grilo e a borda do olho, no momento em que o olho empurra a comida. O corte da boca é pequeno e Bit ocupa mais tela que ele.",
       "9f 32,5 a 37,6 s (q09, q10): o número do título (735 por segundo) só chega aos 32,5 s, 81% do vídeo. A resposta completa de 'why doesn't it cook itself?' (as pausas esfriam o besouro) só vem aos 35,7 s, 89%. Passa do limite de 70%.",
-      "9b/9c 0 a 2,5 s (q00): o texto diz 'BOMBARDIER BEETLE: 100°C', mas a fala diz só 'If you grab this beetle, ouch.' O resultado concreto (o traseiro dispara, 100 graus) fica para 2,5 a 6,4 s. 'Ouch' é vago, e o texto não diz que 100°C é um jato que sai do bicho. Quem vê mudo lê um nome e uma temperatura soltos."
+      "9b/9c 0 a 2,5 s (q00): o texto diz 'BOMBARDIER BEETLE: 100°C', mas a fala diz só 'If you grab this beetle, ouch.' O resultado concreto (o traseiro dispara, 100 graus) fica para 2,5 a 6,4 s. 'Ouch' é vago, e o texto não diz que 100°C é um jato que sai do bicho. Quem vê mudo lê um nome e uma temperatura soltos.",
+      "7a 0 s (q00): o besouro está grande e reconhecível, mas parado e sem sinal de perigo. Bit sorri com a mão aberta no ar, acima do besouro, e parece apresentar o bicho, não prestes a agarrá-lo.",
+      "9a/7a, 0 s (q00): as duas vacas e o coração esticado se leem bem, mas o copo de leite, que é metade do gancho, fica espremido entre o braço do Bit e a vaca malhada. Braço e corpo tapam parte dele, e no mudo não se percebe que o leite caiu. Só o texto conta isso.",
+      "9f, 30,7 a 33,5 s: a prova numérica da promessa (8 libras a menos de leite) só chega a cerca de 83% do vídeo. Aos 15,3 s a queda é dita só como 'Less milk', em 0,5 s e sem número. O gancho é pago fraco cedo e forte tarde demais."
     ]
   },
   "tendencias": [
@@ -82,20 +82,19 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "experimento (Shorts curtos com loop, desde 2026-12-20): 8 Shorts novos, mediana 124 views em ~40 h (31.0x a fase da queda, 0.25x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.",
-    "youtube: mediana 76 views. O que mais funcionou: \"Spiderweb glue grabs harder if you wash the spider's legs\" (1191 views); \"Dogs drink water backward, at roller coaster force\" (1150 views); \"How does a cat's tongue clean its fur?\" (544 views, 44% assistido).",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 9 Shorts novos, mediana 173 views em ~40 h (43.2x a fase da queda, 0.34x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.",
+    "youtube: mediana 39 views. O que mais funcionou: \"Frogs push dinner down with their own eyeballs\" (1246 views); \"Spiderweb glue grabs harder if you wash the spider's legs\" (1215 views); \"Dogs drink water backward, at roller coaster force\" (1150 views, 66% assistido).",
     "youtube: o que menos funcionou: \"Why can a gecko walk up glass?\" (3); \"Spiderweb glue grabs harder if you wash the spider's legs\" (0).",
-    "youtube: os mais vistos seguram 43.2% do vídeo; os menos vistos, 40.7%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: os mais vistos seguram 49.0% do vídeo; os menos vistos, 37.9%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: 9e, 20,8 s (q06): na fala 'Scientists switched off', Bit e o interruptor aparecem só como silhuetas pretas sobre raios amarelos. O interruptor parece uma caixa preta, e meio segundo de um plano de 1 s passa sem mostrar o que foi desligado.; 9e, 17,3 s (q05): na fala 'with my eyeballs?', a troca em diagonal mostra dois Bits cortados e nenhum olho empurrando grilo. A melhor piada do vídeo começa sem a imagem que a explica.; 13,9 s (q04): a legenda 'and seem' cobre o grilo e a borda do olho, no momento em que o olho empurra a comida. O corte da boca é pequeno e Bit ocupa mais tela que ele.",
+    "evite o que o juiz apontou nos últimos vídeos: 9f 32,5 a 37,6 s (q09, q10): o número do título (735 por segundo) só chega aos 32,5 s, 81% do vídeo. A resposta completa de 'why doesn't it cook itself?' (as pausas esfriam o besouro) só vem aos 35,7 s, 89%. Passa do limite de 70%.; 9b/9c 0 a 2,5 s (q00): o texto diz 'BOMBARDIER BEETLE: 100°C', mas a fala diz só 'If you grab this beetle, ouch.' O resultado concreto (o traseiro dispara, 100 graus) fica para 2,5 a 6,4 s. 'Ouch' é vago, e o texto não diz que 100°C é um jato que sai do bicho. Quem vê mudo lê um nome e uma temperatura soltos.; 7a 0 s (q00): o besouro está grande e reconhecível, mas parado e sem sinal de perigo. Bit sorri com a mão aberta no ar, acima do besouro, e parece apresentar o bicho, não prestes a agarrá-lo.",
     "tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras",
     "tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) ",
     "tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c"
   ],
   "avisos": [
-    "\"Spiderweb glue grabs harder if you wash the spider's legs\" ganhou 1191 views em um dia; os outros ganharam 0",
-    "\"Dogs drink water backward, at roller coaster force\" ganhou 232 views em um dia; os outros ganharam 0"
+    "\"Frogs push dinner down with their own eyeballs\" ganhou 1246 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798630900,
-  "data": "2026-12-30"
+  "em": 1798686253,
+  "data": "2026-12-31"
 }

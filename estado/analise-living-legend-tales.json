@@ -5,15 +5,15 @@
     "youtube": {
       "plataforma": "youtube",
       "seguidores": 5,
-      "n": 11,
+      "n": 12,
       "recentes": [
+        "You Were Born as El Dorado | Part 6",
+        "You Were Born as King Arthur | Part 4",
         "You Were Born as Mulan | Part 5",
         "You Were Born as Matinta Pereira | Part 3",
-        "You Were Born as King Arthur | Part 4",
-        "You Were Born as Thor | Part 2",
-        "You Were Born as Matinta Pereira | Part 3"
+        "You Were Born as Thor | Part 2"
       ],
-      "mediana_views": 1077.0,
+      "mediana_views": 1080.0,
       "top": [
         [
           "You Were Born as Thor | Part 2",
@@ -27,8 +27,8 @@
         ],
         [
           "Caipora: The Forest Guardian Who Takes Tobacco as a Toll",
-          1200,
-          46.76
+          1199,
+          46.84
         ]
       ],
       "fracos": [
@@ -44,10 +44,10 @@
         ]
       ],
       "retencao_media": 55.0,
-      "retencao_top": 54.1,
+      "retencao_top": 54.2,
       "retencao_fracos": 57.5,
       "assistido_s": 20.9,
-      "engajamento_mediano": 1.14
+      "engajamento_mediano": 1.33
     }
   },
   "fabrica": {
@@ -63,21 +63,16 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "youtube: mediana 1077 views. O que mais funcionou: \"You Were Born as Thor | Part 2\" (1274 views, 55% assistido); \"The Curupira: why no hunter can find me\" (1271 views, 59% assistido); \"Caipora: The Forest Guardian Who Takes Tobacco as a Toll\" (1200 views, 47% assistido).",
+    "youtube: mediana 1080 views. O que mais funcionou: \"You Were Born as Thor | Part 2\" (1274 views, 55% assistido); \"The Curupira: why no hunter can find me\" (1271 views, 59% assistido); \"Caipora: The Forest Guardian Who Takes Tobacco as a Toll\" (1199 views, 47% assistido).",
     "youtube: o que menos funcionou: \"You Were Born as Matinta Pereira | Part 3\" (0); \"6 Brazilian Folklore Creatures, Explained by the Creatures Themselves\" (0).",
-    "youtube: os mais vistos seguram 54.1% do vídeo; os menos vistos, 57.5%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: os mais vistos seguram 54.2% do vídeo; os menos vistos, 57.5%. Gancho e ritmo pesam mais que o tema.",
     "tendência (2026-12-28): Tema: folk horror e lendas regionais dos EUA estão em alta no TikTok; o 'POV: you live in Appalachia, don't look out the window' foi a surpresa do ano na análise da Exolyt (abr/2025 a abr/2026). Conte",
     "tendência (2026-12-28): Calendário: folclore sobe em picos nas datas pagãs. O solstício de inverno (21/12/2025) foi o maior dia do ano, com quase 40 mil posts, e Beltane (1/5) teve 30 mil, contra 19 mil do Halloween. O pico ",
     "tendência (2026-12-28): Duração: mire menos de 30 s. É a faixa que 48% dos criadores apontam como a melhor em entretenimento e comédia (pesquisa Adobe com 507 criadores, mar/2026; é opinião declarada, não medição). Corte tod"
   ],
   "avisos": [
-    "\"You Were Born as Matinta Pereira | Part 3\" ganhou 816 views em um dia; os outros ganharam 99",
-    "\"You Were Born as Thor | Part 2\" ganhou 1274 views em um dia; os outros ganharam 99",
-    "\"Leprechaun: They Caught Me, But Never My Gold\" ganhou 1016 views em um dia; os outros ganharam 99",
-    "\"Caipora: The Forest Guardian Who Takes Tobacco as a Toll\" ganhou 1200 views em um dia; os outros ganharam 99",
-    "\"Momotarō: The Boy Born From a Giant Peach (Or Was He?)\" ganhou 1138 views em um dia; os outros ganharam 99",
-    "\"Polyphemus: The Cyclops Blinded by \"Nobody\"\" ganhou 1155 views em um dia; os outros ganharam 99"
+    "\"You Were Born as King Arthur | Part 4\" ganhou 503 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798630900,
-  "data": "2026-12-30"
+  "em": 1798686253,
+  "data": "2026-12-31"
 }
