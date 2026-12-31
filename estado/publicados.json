@@ -767,7 +767,7 @@
       "conferencia": {
         "erro": "nenhuma fonte de roteiro funcionou: claude-code: Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
         "motivo": "sem vídeo",
-        "tentativas": 1
+        "tentativas": 2
       },
       "foco": "corpo-humano"
     }
@@ -1012,7 +1012,7 @@
       "conferencia": {
         "erro": "Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
         "motivo": "sem vídeo",
-        "tentativas": 1
+        "tentativas": 2
       }
     }
   },
@@ -1252,7 +1252,7 @@
       "conferencia": {
         "erro": "Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
         "motivo": "sem vídeo",
-        "tentativas": 1
+        "tentativas": 2
       }
     }
   },
@@ -4028,7 +4028,7 @@
       "conferencia": {
         "erro": "nenhuma fonte de roteiro funcionou: claude-code: Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
         "motivo": "sem vídeo",
-        "tentativas": 1
+        "tentativas": 2
       },
       "foco": "bichos-comuns"
     },
