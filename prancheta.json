@@ -1,0 +1,1274 @@
+{
+ "planos": [
+  {
+   "cena": 1,
+   "trecho": "Squirrels forget lunch, oaks grow.",
+   "piada": "Bit mostra o carvalhinho que nasceu da bolota esquecida e o esquilo gigante, dono do almoço, leva um susto",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "mao_dir": "broto_carvalho",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "oferece",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "segura_frente",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 760,
+     "y": 1600,
+     "tam": 1.7,
+     "prof": 0.0,
+     "rotulo": "susto"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.1
+    },
+    {
+     "nome": "brilho",
+     "q": 0.55
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "The squirrel you're watching",
+   "piada": "só a cara do esquilo, enorme, encarando quem assiste",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 540,
+     "y": 1600,
+     "tam": 2.0,
+     "prof": 0.0,
+     "rotulo": "manso"
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "wants one acorn",
+   "piada": "ele fica em pé com a única bolota nas patas, como um tesouro",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 540,
+     "y": 1600,
+     "tam": 1.9,
+     "mov": "segura",
+     "prof": 0.0,
+     "rotulo": "manso"
+    },
+    {
+     "obj": "bolota",
+     "x": 540,
+     "y": 1400,
+     "tam": 0.6,
+     "preso": "0:patas"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "safe for winter.",
+   "piada": "no mesmo quintal, o esquilo já cochila abraçado na bolota como num cofre, e Bit pede silêncio com o dedo nos lábios",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "encolhe",
+       "rosto": "maroto",
+       "vira": 0.1,
+       "olha_x": 0.1
+      }
+     ],
+     "labios": true
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 740,
+     "y": 1600,
+     "tam": 1.7,
+     "mov": "abraca",
+     "prof": 0.0,
+     "rotulo": "dorme"
+    },
+    {
+     "obj": "bolota",
+     "x": 740,
+     "y": 1450,
+     "tam": 0.6,
+     "preso": "0:patas"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "zzz",
+     "q": 0.2,
+     "x": 860,
+     "y": 600
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "Uh-oh.",
+   "piada": "Bit vê algo fora do quadro e tapa o rosto com as mãos",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "host",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.6,
+       "olha_x": 1.0
+      },
+      {
+       "q": 0.5,
+       "corpo": "esconde_rosto",
+       "rosto": "medo",
+       "vira": 0.3,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.1,
+     "x": 820,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "A hungry neighbor is peeking.",
+   "piada": "um corvo espichado espia de trás da árvore, de olho na bolota do esquilo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "coisas": [
+    {
+     "obj": "corvo",
+     "x": 360,
+     "y": 1600,
+     "tam": 1.5,
+     "mov": "espia",
+     "prof": 0.05,
+     "rotulo": "desconfia"
+    },
+    {
+     "obj": "arvore",
+     "x": 690,
+     "y": 1500,
+     "tam": 2.0,
+     "prof": 0.2,
+     "atras": true
+    }
+   ],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "So it digs,",
+   "piada": "o esquilo cava com pressa e o monte de terra cresce na frente dele",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "mao",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 400,
+     "y": 1600,
+     "tam": 1.7,
+     "mov": "cava",
+     "prof": 0.0,
+     "rotulo": "bravo"
+    },
+    {
+     "obj": "monte_terra",
+     "x": 760,
+     "y": 1620,
+     "tam": 0.9,
+     "mov": "cresce",
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.1,
+     "x": 640,
+     "y": 1640
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "pretends to bury the acorn,",
+   "piada": "debruçado no buraco, ele olha de lado com a bolota ainda presa na boca",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "camera": "inclina",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 480,
+     "y": 1600,
+     "tam": 1.7,
+     "mov": "espia",
+     "prof": 0.05,
+     "rotulo": "desconfia"
+    },
+    {
+     "obj": "bolota",
+     "x": 480,
+     "y": 1300,
+     "tam": 0.45,
+     "preso": "0:boca"
+    },
+    {
+     "obj": "monte_terra",
+     "x": 740,
+     "y": 1620,
+     "q": 0.3,
+     "mov": "treme",
+     "prof": 0.0
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "and pats the dirt.",
+   "piada": "o esquilo pula em cima do monte para socar a terra, e o corvo acredita em tudo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 350,
+     "y": 1600,
+     "tam": 1.5,
+     "mov": "pula",
+     "prof": 0.1,
+     "rotulo": "esnobe"
+    },
+    {
+     "obj": "monte_terra",
+     "x": 430,
+     "y": 1630,
+     "tam": 0.9,
+     "mov": "treme",
+     "prof": 0.0
+    },
+    {
+     "obj": "corvo",
+     "x": 820,
+     "y": 1500,
+     "mov": "espia",
+     "prof": 0.3,
+     "rotulo": "desconfia"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.4,
+     "x": 430
+    }
+   ],
+   "sons": [
+    {
+     "nome": "impacto",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "The acorn's still in its mouth!",
+   "piada": "a cara esnobe do esquilo enche a tela com a bolota na boca",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "camera": "chicote",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 540,
+     "y": 1600,
+     "tam": 2.0,
+     "prof": 0.0,
+     "rotulo": "esnobe"
+    },
+    {
+     "obj": "bolota",
+     "x": 540,
+     "y": 1300,
+     "tam": 0.6,
+     "preso": "0:boca"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "The thief finds",
+   "piada": "o corvo corre até o monte e revira a terra",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "segue_dir",
+   "coisas": [
+    {
+     "obj": "corvo",
+     "x": 380,
+     "y": 1600,
+     "tam": 1.6,
+     "mov": "corre",
+     "prof": 0.05,
+     "rotulo": "bravo"
+    },
+    {
+     "obj": "monte_terra",
+     "x": 740,
+     "y": 1620,
+     "tam": 1.1,
+     "q": 0.4,
+     "mov": "vira",
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.45,
+     "x": 740,
+     "y": 1640
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "nothing.",
+   "piada": "o corvo arrasado, sozinho diante do buraco vazio",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "coisas": [
+    {
+     "obj": "corvo",
+     "x": 500,
+     "y": 1600,
+     "tam": 1.6,
+     "prof": 0.05,
+     "rotulo": "triste"
+    },
+    {
+     "obj": "monte_terra",
+     "x": 700,
+     "y": 1640,
+     "tam": 0.7,
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.2,
+     "x": 860,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "queda",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "Far away,",
+   "piada": "o esquilo dispara pelo campo ao entardecer com a bolota na boca",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "chicote",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 520,
+     "y": 1600,
+     "tam": 1.5,
+     "mov": "corre",
+     "prof": 0.1,
+     "rotulo": "manso"
+    },
+    {
+     "obj": "bolota",
+     "x": 520,
+     "y": 1400,
+     "tam": 0.45,
+     "preso": "0:boca"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "velocidade",
+     "q": 0.1,
+     "x": 300,
+     "y": 1500
+    }
+   ],
+   "sons": [
+    {
+     "nome": "vento"
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "it buries the acorn for real,",
+   "piada": "agora a bolota cai mesmo dentro do buraco enquanto ele cava",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 370,
+     "y": 1600,
+     "tam": 1.6,
+     "mov": "cava",
+     "prof": 0.05,
+     "rotulo": "manso"
+    },
+    {
+     "obj": "monte_terra",
+     "x": 730,
+     "y": 1630,
+     "tam": 1.2,
+     "prof": 0.0
+    },
+    {
+     "obj": "bolota",
+     "x": 730,
+     "y": 1600,
+     "tam": 0.6,
+     "q": 0.3,
+     "mov": "cai",
+     "prof": 0.05
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "then thousands more.",
+   "piada": "montes de terra brotam pelo campo e o esquilo pula entre eles",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "sobe",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 540,
+     "y": 1600,
+     "tam": 2.0,
+     "mov": "pula",
+     "prof": 0.05,
+     "rotulo": "susto"
+    },
+    {
+     "obj": "monte_terra",
+     "x": 260,
+     "y": 1630,
+     "tam": 0.9,
+     "q": 0.15,
+     "mov": "surge",
+     "prof": 0.0
+    },
+    {
+     "obj": "monte_terra",
+     "x": 840,
+     "y": 1500,
+     "tam": 0.8,
+     "q": 0.4,
+     "mov": "surge",
+     "prof": 0.3
+    }
+   ],
+   "numero": {
+    "texto": "1,000s",
+    "q": 0.2,
+    "tam": 0.7,
+    "rotulo": "acorns hidden one by one"
+   },
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.15
+    },
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "In winter,",
+   "piada": "a neve invade o quarto do Bit de uma vez e despenca no tapete; ele, com frio, chuta o monte",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "parada",
+   "preenche": 1.0,
+   "atores": [
+    {
+     "fig": "host",
+     "x": 310,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.4,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "chuta",
+       "rosto": "esforco",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "monte_neve",
+     "x": 710,
+     "y": 1600,
+     "tam": 1.6,
+     "mov": "cai",
+     "prof": 0.05
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.3,
+     "x": 710,
+     "y": 1640
+    }
+   ],
+   "sons": [
+    {
+     "nome": "vento"
+    },
+    {
+     "nome": "impacto",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "it digs through snow",
+   "piada": "o esquilo cava a neve com tudo e o monte treme",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "mao",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 370,
+     "y": 1600,
+     "tam": 1.6,
+     "mov": "cava",
+     "prof": 0.0,
+     "rotulo": "bravo"
+    },
+    {
+     "obj": "monte_neve",
+     "x": 730,
+     "y": 1610,
+     "tam": 1.3,
+     "mov": "treme",
+     "prof": 0.05
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.2,
+     "x": 600,
+     "y": 1550
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "and munches.",
+   "piada": "cara feliz com a bolota nas patas e neve atrás",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 540,
+     "y": 1600,
+     "tam": 1.8,
+     "mov": "segura",
+     "prof": 0.0,
+     "rotulo": "manso"
+    },
+    {
+     "obj": "bolota",
+     "x": 540,
+     "y": 1350,
+     "tam": 0.6,
+     "mov": "treme",
+     "preso": "0:patas"
+    },
+    {
+     "obj": "monte_neve",
+     "x": 760,
+     "y": 1500,
+     "tam": 1.2,
+     "prof": 0.3,
+     "atras": true
+    }
+   ],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.2
+    },
+    {
+     "nome": "tique",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "But in huge acorn years,",
+   "piada": "a árvore balança e despeja uma bolota gigante, quase do tamanho do Bit, que se equilibra com o tranco",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "aponta_cima",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.4,
+       "corpo": "equilibra",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "arvore",
+     "x": 690,
+     "y": 1500,
+     "tam": 2.0,
+     "mov": "balanca",
+     "prof": 0.3,
+     "atras": true
+    },
+    {
+     "obj": "bolota",
+     "x": 740,
+     "y": 1620,
+     "tam": 1.7,
+     "q": 0.15,
+     "mov": "cai",
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.4,
+     "x": 740,
+     "y": 1660
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.15
+    },
+    {
+     "nome": "impacto",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "up to 75 percent",
+   "piada": "a placa do número desce sobre uma bolota gigante na bancada de medir",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "bolota",
+     "x": 540,
+     "y": 1600,
+     "tam": 1.6,
+     "q": 0.4,
+     "mov": "treme",
+     "prof": 0.1
+    }
+   ],
+   "numero": {
+    "texto": "75%",
+    "q": 0.15,
+    "rotulo": "up to this many stay buried"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "stay buried.",
+   "piada": "a bolota está metade enfiada na terra bem ao lado, e o esquilo procura para o lado errado",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 350,
+     "y": 1600,
+     "tam": 1.5,
+     "mov": "espia",
+     "prof": 0.1,
+     "rotulo": "desconfia"
+    },
+    {
+     "obj": "monte_terra",
+     "x": 740,
+     "y": 1630,
+     "tam": 1.4,
+     "prof": 0.0
+    },
+    {
+     "obj": "bolota",
+     "x": 740,
+     "y": 1600,
+     "tam": 0.7,
+     "prof": 0.08,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.3,
+     "x": 480,
+     "y": 600
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "Oops.",
+   "piada": "close no esquilo que acabou de lembrar do almoço",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "close",
+   "camera": "inclina",
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 540,
+     "y": 1600,
+     "tam": 2.0,
+     "prof": 0.0,
+     "rotulo": "susto"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.1,
+     "x": 860,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "In spring, one forgotten lunch",
+   "piada": "Bit se espreguiça ao sol e nota a bolota esquecida tremendo na terra",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreguica",
+       "rosto": "riso",
+       "vira": 0.1,
+       "olha_x": 0.2
+      },
+      {
+       "q": 0.55,
+       "corpo": "agacha",
+       "rosto": "desconfia",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "bolota",
+     "x": 720,
+     "y": 1590,
+     "tam": 1.2,
+     "q": 0.4,
+     "mov": "treme",
+     "prof": 0.08
+    },
+    {
+     "obj": "monte_terra",
+     "x": 720,
+     "y": 1630,
+     "tam": 1.4,
+     "prof": 0.0
+    }
+   ],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "sprouts into a baby oak.",
+   "piada": "o carvalhinho dispara da terra, maior que o esquilo, que pula para trás",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "sobe",
+   "ceu": [
+    "brilho"
+   ],
+   "coisas": [
+    {
+     "obj": "broto_carvalho",
+     "x": 640,
+     "y": 1600,
+     "tam": 2.0,
+     "q": 0.05,
+     "mov": "cresce",
+     "prof": 0.08
+    },
+    {
+     "obj": "monte_terra",
+     "x": 640,
+     "y": 1630,
+     "tam": 1.2,
+     "prof": 0.0
+    },
+    {
+     "obj": "esquilo",
+     "x": 260,
+     "y": 1600,
+     "tam": 1.1,
+     "q": 0.4,
+     "mov": "pula",
+     "prof": 0.05,
+     "rotulo": "susto"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "Years later,",
+   "piada": "o broto virou carvalho enorme e Bit faz reverência para ele",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "reverencia",
+       "rosto": "riso",
+       "vira": 0.5,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "arvore",
+     "x": 640,
+     "y": 1500,
+     "tam": 2.4,
+     "mov": "cresce",
+     "prof": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "that oak bonks your head",
+   "piada": "uma bolota gigante despenca do carvalho, dá um tranco na cabeça do Bit e pousa ao lado dele, que cambaleia com a mão na testa",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "parado",
+       "rosto": "riso",
+       "vira": 0.3,
+       "olha_x": 0.4
+      },
+      {
+       "q": 0.4,
+       "corpo": "mao_testa",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0.6,
+       "olha_y": -0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "arvore",
+     "x": 690,
+     "y": 1500,
+     "tam": 2.0,
+     "mov": "balanca",
+     "prof": 0.3,
+     "atras": true
+    },
+    {
+     "obj": "bolota",
+     "x": 720,
+     "y": 1620,
+     "tam": 1.65,
+     "q": 0.15,
+     "mov": "cai",
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "impacto",
+     "q": 0.35,
+     "x": 400,
+     "y": 620
+    },
+    {
+     "tipo": "tonto",
+     "q": 0.5,
+     "x": 300,
+     "y": 560
+    }
+   ],
+   "sons": [
+    {
+     "nome": "soco",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "with an acorn.",
+   "piada": "Bit ergue a bolota culpada ao lado do gorro e a encara, indignado",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "host",
+     "mao_dir": "bolota",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_x": 0.5,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "segura_alto",
+       "rosto": "bravo",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": -0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "Guess who grabs it for lunch?",
+   "piada": "o esquilo gigante já está com a bolota nas patas; Bit encosta nele e ri, na mesma situação do começo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.4,
+       "corpo": "oferece",
+       "rosto": "fala_malandro",
+       "vira": 0.3,
+       "olha_x": 0.6
+      }
+     ],
+     "toca": "0:lado"
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "esquilo",
+     "x": 760,
+     "y": 1600,
+     "tam": 1.7,
+     "mov": "segura",
+     "prof": 0.0,
+     "rotulo": "esnobe"
+    },
+    {
+     "obj": "bolota",
+     "x": 760,
+     "y": 1400,
+     "tam": 0.55,
+     "preso": "0:patas"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.2
+    }
+   ]
+  }
+ ],
+ "encomendas": [
+  {
+   "nome": "bolota",
+   "descricao": "Uma bolota de carvalho (acorn) em pé, sem rosto: corpo oval liso castanho-dourado brilhante com pontinha fina embaixo, chapéu redondo marrom-escuro em cima cobrindo um terço, com textura de escaminhas em relevo, e um cabinho curto e torto saindo do topo do chapéu. Uma só bolota, gorda e simpática, sem folhas.",
+   "tamanho_cm": [
+    2.6,
+    2.6,
+    3.6
+   ]
+  },
+  {
+   "nome": "monte_terra",
+   "descricao": "Montinho baixo e redondo de terra marrom-escura fofa recém-cavada, com um buraco raso e vazio bem visível no centro do topo, torrões e bolinhas de terra em volta da borda e três pedrinhas claras. Base larga e achatada, sem planta, sem bolota e sem rosto.",
+   "tamanho_cm": [
+    30.0,
+    24.0,
+    10.0
+   ]
+  },
+  {
+   "nome": "broto_carvalho",
+   "descricao": "Muda bebê de carvalho saindo de uma bolota aberta: embaixo, a casca castanha rachada ao meio com o chapeuzinho escuro de lado; dela sobe um caule fino verde, reto, com quatro folhas de carvalho verde-vivo bem grandes, de borda ondulada em lóbulos arredondados e nervura clara no meio. Uma raizinha branca aparece na base. Sem vaso e sem rosto.",
+   "tamanho_cm": [
+    16.0,
+    12.0,
+    22.0
+   ]
+  },
+  {
+   "nome": "monte_neve",
+   "descricao": "Monte arredondado de neve branca fofa com sombras azul-claras, formado por três calombos macios, o do meio mais alto, com bolinhas de neve soltas na base e pequenos pontos brilhantes azulados na superfície. Base larga e achatada, sem rosto, sem boneco e sem objetos dentro.",
+   "tamanho_cm": [
+    40.0,
+    28.0,
+    22.0
+   ]
+  }
+ ]
+}

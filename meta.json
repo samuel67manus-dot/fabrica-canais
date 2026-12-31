@@ -1,0 +1,372 @@
+{
+  "titulo": "Squirrels fake-bury nuts, then grow oaks by accident",
+  "descricao": "Squirrels fake-bury acorns to fool thieves, then leave some real ones behind that grow into oak trees.\nAfter a bumper acorn crop, as much as 75 percent of the buried stash can still be in the ground by spring. Some of those leftovers sprout.",
+  "tags": [
+    "squirrels",
+    "squirrel facts",
+    "acorns",
+    "oak trees",
+    "why squirrels bury nuts",
+    "deceptive caching",
+    "animal facts"
+  ],
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "fala": "Squirrels forget lunch, oaks grow.",
+      "texto": "SQUIRRELS FORGET, OAKS GROW",
+      "destaque": "OAKS",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [],
+      "icone": "🐿️",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "lista",
+      "fala": "The squirrel you're watching wants one acorn safe for winter.",
+      "texto": "One acorn to save",
+      "destaque": "acorn",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [
+        "One acorn",
+        "One long winter"
+      ],
+      "icone": "🐿️",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "mascote",
+      "fala": "Uh-oh. A hungry neighbor is peeking.",
+      "texto": "Thief behind the tree!",
+      "destaque": "Thief",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [],
+      "icone": "👀",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "passos",
+      "fala": "So it digs, pretends to bury the acorn, and pats the dirt.",
+      "texto": "The fake burial",
+      "destaque": "fake",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [
+        "Dig a hole",
+        "Pretend to drop it",
+        "Pat the dirt"
+      ],
+      "icone": "🐿️",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "revelacao",
+      "fala": "The acorn's still in its mouth! The thief finds nothing.",
+      "texto": "Empty hole, full cheeks",
+      "destaque": "Empty",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [],
+      "icone": "🌰",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "lista",
+      "fala": "Far away, it buries the acorn for real, then thousands more.",
+      "texto": "Hidden one by one",
+      "destaque": "Hidden",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [
+        "One acorn",
+        "One hole",
+        "Thousands of times"
+      ],
+      "icone": "🐿️",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "passos",
+      "fala": "In winter, it digs through snow and munches.",
+      "texto": "Snow day snack",
+      "destaque": "snack",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [
+        "Dig the snow",
+        "Munch the acorn"
+      ],
+      "icone": "❄️",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "numero",
+      "fala": "But in huge acorn years, up to 75 percent stay buried.",
+      "texto": "Left in the ground",
+      "destaque": "Left",
+      "numero": {
+        "valor": 75.0,
+        "unidade": "%",
+        "prefixo": "up to ",
+        "casas": 0
+      },
+      "a": null,
+      "b": null,
+      "itens": [],
+      "icone": "🌰",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "revelacao",
+      "fala": "Oops. In spring, one forgotten lunch sprouts into a baby oak.",
+      "texto": "Lunch became a tree",
+      "destaque": "tree",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [],
+      "icone": "🌱",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "final",
+      "fala": "Years later, that oak bonks your head with an acorn. Guess who grabs it for lunch?",
+      "texto": "Bonk! Here we go again",
+      "destaque": "Bonk!",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [],
+      "icone": "🐿️",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    }
+  ],
+  "fontes": [
+    "https://www.nwf.org/Magazines/National-Wildlife/1999/When-Nature-Goes-Nuts",
+    "https://www.sciencedaily.com/releases/1998/11/981126102802.htm",
+    "https://northernwoodlands.org/discoveries/sneaky_squirrels",
+    "https://www.nwf.org/Magazines/National-Wildlife/2008/Science-Sleuths-How-Squirrels-Hide-Nuts",
+    "https://www.farmersalmanac.com/why-squirrels-pretend-to-bury-nuts",
+    "https://research.fs.usda.gov/silvics/northern-red-oak"
+  ],
+  "palavra_chave": "squirrels",
+  "mecanismo_gancho": "contradicao",
+  "ganchos_alternativos": [
+    "Up to 75 percent stays buried.",
+    "You're walking under a squirrel's lunch.",
+    "Who planted that oak? A squirrel.",
+    "This squirrel is faking a burial."
+  ],
+  "hashtags": [
+    "#squirrels",
+    "#acorns",
+    "#animalfacts"
+  ],
+  "legenda_tiktok": "Squirrels plant oak trees by accident: how a fake burial and a forgotten acorn turn into a tree",
+  "pauta": "Squirrels plant trees by forgetting where they buried their nuts",
+  "roteiro_por": "claude-code",
+  "nota_retencao": 8.5,
+  "motivos": [
+    "gancho sem número, pergunta ou contradição"
+  ],
+  "duracao": 39.27,
+  "nota_juiz": 6.0,
+  "juiz_versao": "v1",
+  "juiz": {
+    "nota": 6.0,
+    "problemas": [
+      "9b/7e 0 a 3 s (q00): o gancho abre pelo fato mais batido ('Squirrels forget lunch, oaks grow'). O enterro falso, que é a novidade e abre o título, não está na fala nem no texto e só chega aos 10,4 s.",
+      "7a/9a 0 s (q00): não há bolota no quadro 0. Bit segura um broto com raiz meio escondido entre a mão e a cara do esquilo. Quem vê mudo não entende que o almoço esquecido virou carvalho.",
+      "0 s (q00): o texto do topo ('SQUIRRELS FORGET, OAKS GROW') e a legenda ('SQUIRRELS FORGET LUNCH,') repetem quase as mesmas palavras. O texto do topo não acrescenta surpresa.",
+      "10,7 s (q03): defeito grave no plano mais importante. Um pilar bege com tampo verde atravessa o esquilo e só a cara e a bolota saem do bloco. Parece erro de render e estraga o 'pretends to bury'.",
+      "14,3 s (q04) e 25,0 s (q07): o mesmo pilar de tampo verde aparece colado atrás do esquilo, sem função na história, e some em q00, q01 e q11. No q07 o corpo encosta e se mistura nele.",
+      "3,6 s (q01): a legenda cobre a parte de baixo da cara do esquilo, logo abaixo dos olhos. A cara está baixa no quadro e metade da tela é cerca e céu. Não é a 'cara enorme' prevista.",
+      "9e 7,1 s (q02): no 'Uh-oh' Bit não tapa o rosto. Estica o braço para fora do quadro com a mão cortada na borda, e o rosto está encostado na esquerda.",
+      "21,4 s (q06): a placa mostra '1.000S' com ponto. Em inglês isso se lê como 'um'; o certo é '1,000s'. A tela mostra só dois montes para 'thousands more'.",
+      "9e 25,0 s (q07): a fala é de inverno e neve, mas o quintal está verde, com céu azul e sol. Há só um montinho branco pequeno no fundo, que parece enfeite.",
+      "9e 32,1 s (q09): a fala já diz 'sprouts' e não há broto nenhum, só o monte de terra e o esquilo parado. A imagem que paga o gancho chega atrasada.",
+      "28,6 a 32,1 s (q08, q09): a primavera tem o mesmo pôr do sol roxo do outono, com o mesmo monte e o mesmo esquilo. A passagem de estação não se vê.",
+      "38,8 s (q11): Bit termina sério, de boca reta, e não rindo como previsto. A piada final fica sem reação.",
+      "Estrutura: o pedido era POV na 2ª pessoa ('você é o esquilo'), mas o roteiro narra em 3ª pessoa ('The squirrel you're watching', 'it digs'). O 'you' só volta na bolotada, aos 35 s.",
+      "9d 0 a 2,98 s: o primeiro plano dura quase 3 s sem corte, o mais longo do vídeo, justo onde o público sai.",
+      "3 a 7 s: 'The squirrel you're watching wants one acorn safe for winter' é apresentação morna depois do gancho. O conflito só começa aos 6,9 s.",
+      "Método viral 2: não há escada com contador. O enterro falso, os milhares, os 75% e o carvalho vêm em sequência, sem degraus que o espectador acompanhe."
+    ],
+    "correcoes": "1) Gancho: diga e mostre o enterro falso já no 1º segundo, em 2ª pessoa e numa frase inteira de até 2,5 s. Ex.: 'You're a squirrel, and you just fake-buried your lunch.' Texto do topo: 'FAKE BURIAL!', sem repetir a legenda.\n2) Quadro 0: esquilo grande sobre um monte de terra, bolota bem visível na boca, pata batendo na terra, corvo espiando ao fundo. Se o broto ficar, ponha-o num segundo plano aos ~1,5 s, inteiro e sem nada na frente.\n3) Passe o roteiro todo para POV: 'You dig, pretend to bury the acorn, and pat the dirt. It's still in your mouth!', 'You bury it for real, then thousands more', 'You forget one'. Corte 'The squirrel you're watching wants one acorn safe for winter' e vá direto a 'Uh-oh. A hungry neighbor is peeking.'\n4) Retire o pilar de tampo verde de todos os planos médios do quintal (10,4 s, 13,8 s, 23,6 s). No 'pretends to bury', mostre o esquilo inteiro debruçado no buraco, com a bolota na boca.\n5) Placa: troque '1.000S' por '1,000s' ou 'THOUSANDS' e encha o campo com muitos montes, não dois.\n6) Inverno: cubra o chão do quintal de neve e deixe o céu cinza-claro. O esquilo sai de dentro da neve com a bolota.\n7) Primavera: use luz de manhã e campo com flores, diferente do pôr do sol. O broto tem de já estar rompendo a terra na palavra 'sprouts'.\n8) 'Uh-oh': centralize o rosto de Bit, com as duas mãos no rosto dentro do quadro.\n9) Close do esquilo aos 3 s: suba a cara para o centro da tela, acima da legenda, e aproxime a câmera.\n10) Fim: Bit ri ou faz cara de espanto, e o esquilo já bate a pata num monte falso com a bolota na boca, igual ao novo quadro 0. Última fala: 'Guess who's pretending to bury it?'\n11) Crie uma escada curta com a bolota: 1 falsa, 1 de verdade, milhares, até 75% enterradas, 1 carvalho. Mostre cada número na placa.",
+    "erro_de_fato": false,
+    "erro_de_fato_qual": "",
+    "parar": 6.5,
+    "segurar": 6.5,
+    "angulo": 7.0,
+    "loop": 7.0,
+    "etapa": "roteiro"
+  },
+  "voltas": [
+    {
+      "volta": 1,
+      "reprovado": "texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Squirrels fake-bury nuts, then grow oaks by accident\n1. [gancho] (6 palavras) fala: Squirrels fo"
+    },
+    {
+      "volta": 2,
+      "nota_juiz": 6.0,
+      "problemas": [
+        "9b/7e 0 a 3 s (q00): o gancho abre pelo fato mais batido ('Squirrels forget lunch, oaks grow'). O enterro falso, que é a novidade e abre o título, não está na fala nem no texto e só chega aos 10,4 s.",
+        "7a/9a 0 s (q00): não há bolota no quadro 0. Bit segura um broto com raiz meio escondido entre a mão e a cara do esquilo. Quem vê mudo não entende que o almoço esquecido virou carvalho.",
+        "0 s (q00): o texto do topo ('SQUIRRELS FORGET, OAKS GROW') e a legenda ('SQUIRRELS FORGET LUNCH,') repetem quase as mesmas palavras. O texto do topo não acrescenta surpresa.",
+        "10,7 s (q03): defeito grave no plano mais importante. Um pilar bege com tampo verde atravessa o esquilo e só a cara e a bolota saem do bloco. Parece erro de render e estraga o 'pretends to bury'.",
+        "14,3 s (q04) e 25,0 s (q07): o mesmo pilar de tampo verde aparece colado atrás do esquilo, sem função na história, e some em q00, q01 e q11. No q07 o corpo encosta e se mistura nele.",
+        "3,6 s (q01): a legenda cobre a parte de baixo da cara do esquilo, logo abaixo dos olhos. A cara está baixa no quadro e metade da tela é cerca e céu. Não é a 'cara enorme' prevista.",
+        "9e 7,1 s (q02): no 'Uh-oh' Bit não tapa o rosto. Estica o braço para fora do quadro com a mão cortada na borda, e o rosto está encostado na esquerda.",
+        "21,4 s (q06): a placa mostra '1.000S' com ponto. Em inglês isso se lê como 'um'; o certo é '1,000s'. A tela mostra só dois montes para 'thousands more'.",
+        "9e 25,0 s (q07): a fala é de inverno e neve, mas o quintal está verde, com céu azul e sol. Há só um montinho branco pequeno no fundo, que parece enfeite.",
+        "9e 32,1 s (q09): a fala já diz 'sprouts' e não há broto nenhum, só o monte de terra e o esquilo parado. A imagem que paga o gancho chega atrasada.",
+        "28,6 a 32,1 s (q08, q09): a primavera tem o mesmo pôr do sol roxo do outono, com o mesmo monte e o mesmo esquilo. A passagem de estação não se vê.",
+        "38,8 s (q11): Bit termina sério, de boca reta, e não rindo como previsto. A piada final fica sem reação.",
+        "Estrutura: o pedido era POV na 2ª pessoa ('você é o esquilo'), mas o roteiro narra em 3ª pessoa ('The squirrel you're watching', 'it digs'). O 'you' só volta na bolotada, aos 35 s.",
+        "9d 0 a 2,98 s: o primeiro plano dura quase 3 s sem corte, o mais longo do vídeo, justo onde o público sai.",
+        "3 a 7 s: 'The squirrel you're watching wants one acorn safe for winter' é apresentação morna depois do gancho. O conflito só começa aos 6,9 s.",
+        "Método viral 2: não há escada com contador. O enterro falso, os milhares, os 75% e o carvalho vêm em sequência, sem degraus que o espectador acompanhe."
+      ]
+    },
+    {
+      "volta": 2,
+      "reprovado": "nota do juiz 6.0/10. Problemas: 9b/7e 0 a 3 s (q00): o gancho abre pelo fato mais batido ('Squirrels forget lunch, oaks grow'). O enterro falso, que é a novidade e abre o título, não está na fala nem no texto e só chega aos 10,4 s.; 7a/9a 0 s (q00): não há bolota no quadro 0. Bit segura um broto com"
+    },
+    {
+      "volta": 3,
+      "reprovado": "texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Squirrels fake-bury nuts, then grow oaks by accident\n1. [gancho] (6 palavras) fala: You're a squ"
+    }
+  ],
+  "brief_dados": "Dados do canal (2026-12-31):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 10 Shorts novos, mediana 188 views em ~40 h (47.1x a fase da queda, 0.38x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.\n- youtube: mediana 78 views. O que mais funcionou: \"Frogs push dinner down with their own eyeballs\" (1246 views); \"Spiderweb glue grabs harder if you wash the spider's legs\" (1213 views, 51% assistido); \"Dogs drink water backward, at roller coaster force\" (1151 views, 74% assistido).\n- youtube: o que menos funcionou: \"Why do golf balls have dimples?\" (5); \"Spiderweb glue grabs harder if you wash the spider's legs\" (0).\n- youtube: os mais vistos seguram 55.0% do vídeo; os menos vistos, 46.7%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: 9f 32,5 a 37,6 s (q09, q10): o número do título (735 por segundo) só chega aos 32,5 s, 81% do vídeo. A resposta completa de 'why doesn't it cook itself?' (as pausas esfriam o besouro) só vem aos 35,7 s, 89%. Passa do limite de 70%.; 9b/9c 0 a 2,5 s (q00): o texto diz 'BOMBARDIER BEETLE: 100°C', mas a fala diz só 'If you grab this beetle, ouch.' O resultado concreto (o traseiro dispara, 100 graus) fica para 2,5 a 6,4 s. 'Ouch' é vago, e o texto não diz que 100°C é um jato que sai do bicho. Quem vê mudo lê um nome e uma temperatura soltos.; 7a 0 s (q00): o besouro está grande e reconhecível, mas parado e sem sinal de perigo. Bit sorri com a mão aberta no ar, acima do besouro, e parece apresentar o bicho, não prestes a agarrá-lo.\n- tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras\n- tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) \n- tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c\nEstrutura de hoje (siga): POV: você é o objeto/animal e conta o que sente, na 2ª pessoa\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): Why a crow you've never met hates your face | Split up cow best friends and their milk drops | Bombardier beetle: up to 735 boiling blasts a second | Frogs push dinner down with their own eyeballs | Spiderweb glue grabs harder if you wash the spider's legs\nSequência de cenas do último vídeo (não repita): gancho > mascote > numero > lista > passos > revelacao > mascote > comparacao > final",
+  "estrutura": "POV: você é o objeto/animal e conta o que sente, na 2ª pessoa",
+  "braco": "",
+  "skills_roteiro": [
+    "cartoon-3d-short",
+    "humanizer",
+    "metodo-viral-animado"
+  ],
+  "skills_julgamento": [
+    "cartoon-3d-short",
+    "animation-principles",
+    "metodo-viral-animado"
+  ],
+  "skills_faltando": [],
+  "avisos_leves": [],
+  "etapas": [
+    {
+      "volta": 2,
+      "etapa": "prancheta",
+      "nota": 6.0,
+      "problemas": [
+        "9a/7a p01 (0 s), grave: não há bolota reconhecível no quadro 0. O broto sai de uma casca marrom partida, pequena, espremida entre a mão do menino e a boca do esquilo. Sem som, lê-se 'menino mostra uma planta ao esquilo', e não 'lanche esquecido virou carvalho'. O menino é maior que o esquilo e rouba o assunto.",
+        "9d p01 (0 a 3,7 s): é o plano mais longo do vídeo, justo onde o público sai, e tem uma única composição para duas ideias ('forget lunch' e 'oaks grow').",
+        "p02 (3,7 s): esquilo parado, sem bolota nem ação, no terço de baixo, com as patas cortadas. Metade do quadro é cerca e céu. É um plano morto logo depois do gancho.",
+        "p04 (6,2 s): 'safe for winter' não aparece. O esquilo está com os olhos caídos, com sono, e nada indica guardar nem inverno.",
+        "p05-p06 (7,2 a 10,1 s): 'Uh-oh' mostra só o menino, sem a ameaça. Em 'is peeking' o pássaro está inteiro, de frente e no meio do gramado, sem espiar de trás de nada. Falta também o que ele quer: não há esquilo nem bolota no quadro.",
+        "9e p08 (11,4 s), grave: é o truque central e está ilegível. A cara do esquilo atravessa um pilar branco de tampo verde, sem orelhas nem corpo, e parece erro de modelo. O pilar não tem função na história e ninguém finge enterrar nada.",
+        "p09 (13,1 s): 'pats the dirt' mostra o buraco ainda aberto e nenhuma pata na terra. A bolota sumiu da boca entre p08 e p10, o que contradiz a revelação 'still in its mouth'.",
+        "p10 (14,8 s): a revelação do golpe sai fraca. O esquilo está pequeno e apático, a bolota pende na frente do queixo em vez de presa na boca, e o pilar verde volta atrás dele. O buraco vazio e o ladrão enganado não aparecem.",
+        "p11-p12 (16 a 18 s): dois planos quase iguais do pássaro ao lado do buraco. Em 'nothing' não se vê o interior vazio, e o pássaro não mexe na terra em nenhum dos dois.",
+        "p14 e p21 (19,2 e 29,1 s): a bolota fica atrás do monte, só com a ponta da tampa de fora, e o buraco está vazio na frente. 'Buries for real' e 'stay buried' não se leem. Os dois planos têm a mesma composição e repetem o buraco falso de p09.",
+        "p15 (21,1 s): a placa diz '1,000s', mas há só dois buracos e nenhuma bolota. A escala não aparece.",
+        "p16 (22,3 s): 'In winter' vira um monte de neve em cima do tapete de um quarto, com o menino chutando. É sem sentido e tira o esquilo da história.",
+        "p17-p18 (23,2 a 26,1 s): o inverno é um gramado verde de céu azul com um monte branco de bolinhas azuis, que parece nuvem ou bolo. O esquilo não cava. Em 'munches' a bolota está inteira e a boca fechada, e o pilar verde aparece de novo.",
+        "p19-p20 (26,1 a 29,1 s): 'huge acorn years' mostra uma bolota gigante, que se lê como bolota enorme, e não como muitas bolotas. '75 percent' repete uma bolota só, numa bancada sem relação com a história, e a proporção não é mostrada.",
+        "p22 (30,1 s): marcado como close, mas o esquilo ocupa só a metade de baixo do quadro. O 'Oops' perde a força, e nada mostra o que ele esqueceu.",
+        "p23-p24 (31,4 a 34,6 s): a bolota está grande e fora da terra em 'forgotten lunch', e o broto nasce atrás do buraco vazio. A ligação entre bolota enterrada e carvalho, que é a promessa do título, fica quebrada.",
+        "p25 (34,6 s): 'Years later' mostra o menino dançando e uma faixa de tronco cortada na borda direita. O carvalho crescido, que é o resultado do vídeo, não aparece.",
+        "p26-p27 (35,5 a 38,4 s): a bolota está no chão, do tamanho do tronco do menino, e depois na mão dele, cortada pela borda. A pancada na cabeça, melhor piada do final, não é vista.",
+        "9h p28 (38,4 s): o esquilo já está parado com a bolota, sem agarrar nada. Não há carvalho nem broto no quadro para emendar com o p01.",
+        "Escala da bolota: do tamanho da cabeça do esquilo em p03, menor em p08, gigante em p19, p20 e p26. Parece outro objeto a cada plano.",
+        "Método viral 5: 16 dos 28 planos usam o mesmo quintal com casa laranja e cerca branca, quase todos de frente e na mesma altura. Não há nenhum plano de cima, corte da terra ou detalhe de pata.",
+        "Escada de retenção: parar 5,5, segurar 6, ângulo 8, loop 6,5."
+      ]
+    },
+    {
+      "volta": 2,
+      "etapa": "prancheta",
+      "nota": 6.0,
+      "problemas": [
+        "9a/9b plano 1 (0 s): o quadro 0 não conta o gancho. A muda está na mão do menino, na frente do gorro e tapando parte do rosto dele. A bolota está partida e irreconhecível, e o esquilo só mostra a língua. Sem som, lê-se 'menino com planta na cabeça e um bicho', sem esquecimento, sem bolota enterrada e sem carvalho nascendo do chão. O plano também fica 3,7 s na tela, o mais longo do vídeo.",
+        "Plano 2 (3,7 s): o esquilo está no terço de baixo, com as patas cortadas, e mais da metade do quadro é casa, cerca e céu. Não há ação nem bolota, e a legenda embaixo vai cair sobre a cara dele.",
+        "9e plano 3 (4,8 s): a fala diz que o esquilo quer a bolota, mas quem a segura é o menino, do lado oposto. O esquilo olha para a câmera e não para ela, então o desejo não aparece.",
+        "9e plano 8 (11,4 s): é o truque central ('pretends to bury'), mas a bolota está inteira na frente do monte e tapa a boca do esquilo e o buraco. Não se vê a pata fingindo soltar nem o buraco vazio. O pássaro aparece em pé, à vista, sem estar escondido como no plano 6.",
+        "9e planos 9 e 10 (13,1 e 14,8 s): a bolota já está à mostra na boca desde o plano 7, então a revelação do plano 10 não surpreende. No plano 10 ela flutua na frente do focinho e tapa a boca, em vez de estar presa nos dentes.",
+        "Plano 11 (16 s): o ladrão está com a cabeça dobrada e vira uma massa roxa sem bico legível, encostado na borda direita. Ele não toca no buraco, e a flor amarela do primeiro plano chama mais atenção.",
+        "9e plano 14 (19,2 s): 'buries the acorn for real' mostra a bolota no chão, fora da terra, na frente de um bloco de terra fechado. O enterro verdadeiro, que deveria contrastar com o falso, não acontece na imagem.",
+        "9e plano 15 (21,1 s): a placa diz 1.000S, mas há só 4 montinhos e metade do gramado está vazia. Não passa a ideia de milhares.",
+        "Plano 16 (22,3 s): o corte vai para o menino num quarto roxo, com um floco de neve gigante tapando a testa e parte do olho. O esquilo some e o lugar não tem ligação com a história.",
+        "9e planos 17 e 18 (23,2 e 24,4 s): o inverno é uma poça de neve num gramado verde com pôr do sol. No 17 a bolota já está fora da neve, sem buraco. No 18 ela está inteira e tapa a boca, sem mordida, e as patas da frente aparecem soltas do corpo, o que parece defeito.",
+        "9e plano 19 (26,1 s): 'huge acorn years' mostra só 3 bolotas em fila no chão e uma copa sem nenhuma. Não parece ano de fartura.",
+        "9e planos 20 e 21 (27,6 e 29,1 s): a fala é 'stay buried', mas as bolotas estão todas fora da terra, na frente do bloco. É o contrário do que se diz, no dado mais importante do vídeo. A bancada com luminária e azulejo não tem relação com o bosque, a luz é escura e o esquilo do plano 20 está pequeno e meio tapado.",
+        "9e plano 23 (31,4 s): a 'forgotten lunch' está fora da terra, encostada no esquilo, que está ao lado dela. Ela não parece esquecida nem enterrada. O bloco de terra vazio ocupa o centro.",
+        "9e planos 25 e 26 (34,6 e 35,5 s): 'Years later' mostra só o menino inclinado, sem árvore e sem passagem de tempo. No 26 a bolota gigante está ao lado do braço dele, não na cabeça, e a pancada não se lê.",
+        "Composição repetida nos planos 1, 3, 5, 24, 26, 27 e 28: menino em pé à esquerda, assunto à direita, mesma casa roxa e mesma cerca, na mesma distância. Os planos 26 e 27 são quase o mesmo quadro.",
+        "Objeto trocado: a bolota muda de tamanho sem motivo. Ela cabe na pata do esquilo no plano 6, fica maior que a cabeça do menino nos planos 26 e 27 e volta a ser pequena no 28.",
+        "9h plano 28 (38,4 s): o final mostra o esquilo com a bolota e o menino bravo, o que paga a pergunta. Mas não há muda nem buraco, e a pose não prepara a volta ao quadro 0."
+      ]
+    }
+  ],
+  "emoji_animado": true,
+  "metodo": "massinha"
+}
