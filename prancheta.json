@@ -1,0 +1,1289 @@
+{
+ "extras": [
+  {
+   "id": "vet",
+   "porte": "adulto",
+   "jeito": "sereno",
+   "pele": "#F0C39B",
+   "cabelo": "coque",
+   "cor_cabelo": "#B5482A",
+   "cor_cabeca": "#B5482A",
+   "roupa": "tunica",
+   "cor_roupa": "#4A6FD0",
+   "cor_detalhe": "#27356B",
+   "jaleco": true,
+   "oculos": true
+  }
+ ],
+ "planos": [
+  {
+   "cena": 1,
+   "trecho": "This stuffed horse can't throw up.",
+   "piada": "cavalo enorme com ânsia e tontura faz força e nada sai; Bit segura o balde vazio debaixo da boca dele, primeiro com susto, depois com medo, depois desconfiando do balde limpo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 340,
+     "tam": 1.2,
+     "mao_dir": "balde",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "oferece",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": -0.3
+      },
+      {
+       "q": 0.4,
+       "corpo": "oferece",
+       "rosto": "medo",
+       "vira": -0.2,
+       "olha_x": 0.9,
+       "olha_y": -0.2
+      },
+      {
+       "q": 0.75,
+       "corpo": "oferece",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 725,
+     "y": 1600,
+     "tam": 1.8,
+     "mov": "enjoa",
+     "prof": 0.1,
+     "rotulo": "triste"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "tonto",
+     "x": 725,
+     "y": 440
+    },
+    {
+     "tipo": "treme",
+     "q": 0.5
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.2
+    },
+    {
+     "nome": "pop",
+     "q": 0.7
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "You hold out a bucket.",
+   "piada": "visto pelos olhos do cavalo: Bit estende o balde vazio para nós e vira a cara",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "camera": "mao",
+   "angulo": 12,
+   "atores": [
+    {
+     "fig": "host",
+     "x": 500,
+     "tam": 1.2,
+     "mao_dir": "balde",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "carrega",
+       "rosto": "esforco",
+       "vira": 0.2,
+       "olha_x": 0.2
+      },
+      {
+       "q": 0.35,
+       "corpo": "oferece",
+       "rosto": "medo",
+       "vira": -0.3
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "He leans over it,",
+   "piada": "o cavalo dobra o pescoço e enfia o focinho no balde vazio",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 540,
+     "y": 1600,
+     "tam": 1.5,
+     "mov": "come",
+     "prof": 0.1,
+     "rotulo": "triste"
+    },
+    {
+     "obj": "balde",
+     "x": 750,
+     "y": 1650,
+     "tam": 0.7,
+     "prof": 0.0
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "and nothing comes.",
+   "piada": "visto de cima: o fundo limpo do balde embaixo da boca do cavalo, e nem uma gota",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "camera": "mergulho",
+   "angulo": 32,
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 540,
+     "y": 1600,
+     "tam": 1.6,
+     "mov": "enjoa",
+     "prof": 0.05,
+     "rotulo": "desconfia"
+    },
+    {
+     "obj": "balde",
+     "x": 560,
+     "y": 1500,
+     "tam": 0.7,
+     "preso": "0:boca"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "vento",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "He just raided the barn",
+   "piada": "flashback: o cavalo magro foge do celeiro vermelho com o balde de aveia na boca",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "mao",
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 690,
+     "y": 1600,
+     "tam": 1.4,
+     "mov": "foge",
+     "prof": 0.05,
+     "rotulo": "desconfia"
+    },
+    {
+     "obj": "balde",
+     "x": 690,
+     "y": 1500,
+     "tam": 0.55,
+     "rotulo": "racao",
+     "preso": "0:boca"
+    },
+    {
+     "obj": "casa",
+     "x": 390,
+     "y": 1450,
+     "tam": 2.0,
+     "prof": 0.4,
+     "atras": true,
+     "cor": "#B5342B"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.2,
+     "x": 480,
+     "y": 1660
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    },
+    {
+     "nome": "assobio",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "and ate oats",
+   "piada": "focinho enfiado no mesmo balde azul, agora cheio de aveia amarela, sem respirar",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "angulo": 12,
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 540,
+     "y": 1600,
+     "tam": 1.5,
+     "mov": "come",
+     "prof": 0.1,
+     "rotulo": "manso"
+    },
+    {
+     "obj": "balde",
+     "x": 750,
+     "y": 1650,
+     "tam": 0.75,
+     "prof": 0.0,
+     "rotulo": "racao"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "until his belly bulged.",
+   "piada": "o barrigão redondo salta para a frente e o cavalo o abraça assustado, com o balde de aveia vazio ao lado",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 600,
+     "y": 1600,
+     "tam": 1.7,
+     "mov": "abraca",
+     "prof": 0.1,
+     "rotulo": "susto"
+    },
+    {
+     "obj": "barriga_inchada",
+     "x": 600,
+     "y": 1500,
+     "tam": 0.85,
+     "q": 0.1,
+     "mov": "cresce",
+     "preso": "0:patas"
+    },
+    {
+     "obj": "balde",
+     "x": 200,
+     "y": 1660,
+     "tam": 0.6,
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.5
+    }
+   ],
+   "sons": [
+    {
+     "nome": "impacto",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "His stomach only holds",
+   "piada": "o cavalo mostra o próprio estômago no colo e Bit, de régua na mão, estranha o tamanho: só isso?",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 260,
+     "mao_dir": "regua",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 710,
+     "y": 1600,
+     "tam": 1.8,
+     "mov": "abraca",
+     "prof": 0.1,
+     "rotulo": "desconfia"
+    },
+    {
+     "obj": "estomago_aberto",
+     "x": 710,
+     "y": 1500,
+     "tam": 0.9,
+     "preso": "0:patas"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "about four gallons.",
+   "piada": "quatro galões iguais em fila surgem ao lado do estômago grande: é tudo o que cabe",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "estomago_aberto",
+     "x": 440,
+     "y": 1600,
+     "tam": 2.4,
+     "prof": 0.05
+    },
+    {
+     "obj": "quatro_galoes",
+     "x": 840,
+     "y": 1600,
+     "tam": 0.95,
+     "q": 0.1,
+     "mov": "surge",
+     "prof": 0.0
+    }
+   ],
+   "numero": {
+    "texto": "4 GALLONS",
+    "q": 0.2,
+    "rotulo": "horse stomach, about"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.25
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "So he tries to burp.",
+   "piada": "a cara do cavalo toma a tela, boca escancarada, fazendo força para arrotar",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "close",
+   "camera": "mao",
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 540,
+     "y": 1600,
+     "tam": 1.8,
+     "mov": "grita",
+     "prof": 0.0,
+     "rotulo": "bravo"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.4
+    }
+   ],
+   "sons": [
+    {
+     "nome": "vento",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "Horses almost never can.",
+   "piada": "a placa NO BURP cai na frente do cavalo, que treme de boca travada",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 700,
+     "y": 1600,
+     "tam": 1.6,
+     "mov": "treme",
+     "prof": 0.1,
+     "rotulo": "triste"
+    },
+    {
+     "obj": "placa",
+     "x": 270,
+     "y": 1620,
+     "tam": 1.2,
+     "q": 0.1,
+     "mov": "cai",
+     "prof": 0.0,
+     "rotulo": "NO BURP"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.3,
+     "x": 270,
+     "y": 1660
+    }
+   ],
+   "sons": [
+    {
+     "nome": "queda",
+     "q": 0.25
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "His belly swells",
+   "piada": "Bit põe a mão na orelha para ouvir a barriga roncar; ela incha bem maior que antes e ele leva um susto",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 230,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 690,
+     "y": 1600,
+     "tam": 1.8,
+     "mov": "abraca",
+     "prof": 0.1,
+     "rotulo": "susto"
+    },
+    {
+     "obj": "barriga_inchada",
+     "x": 690,
+     "y": 1500,
+     "tam": 1.2,
+     "q": 0.1,
+     "mov": "cresce",
+     "preso": "0:patas"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "vento",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "like a balloon.",
+   "piada": "o cavalo virou balão: a barriga gigante está amarrada num barbante e Bit segura a ponta",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 240,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": -0.4
+      },
+      {
+       "q": 0.5,
+       "corpo": "puxa",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.9,
+       "olha_y": -0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 690,
+     "y": 1600,
+     "tam": 1.8,
+     "mov": "abraca",
+     "prof": 0.1,
+     "rotulo": "desconfia"
+    },
+    {
+     "obj": "barriga_inchada",
+     "x": 690,
+     "y": 1500,
+     "tam": 1.45,
+     "q": 0.05,
+     "mov": "cresce",
+     "preso": "0:patas"
+    },
+    {
+     "obj": "corda",
+     "x": 450,
+     "y": 1400,
+     "liga": "a0>1"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.6
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "Food went in",
+   "piada": "o cavalo guloso com a boca no balde azul transbordando de aveia",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "medio",
+   "angulo": 18,
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 540,
+     "y": 1600,
+     "tam": 1.7,
+     "prof": 0.05,
+     "rotulo": "manso"
+    },
+    {
+     "obj": "balde",
+     "x": 560,
+     "y": 1400,
+     "tam": 0.75,
+     "rotulo": "racao",
+     "preso": "0:boca"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "through a one-way door.",
+   "piada": "a porta redonda no gargalo do estômago está aberta e a aveia escorrega para dentro, seguindo a seta",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "estomago_aberto",
+     "x": 540,
+     "y": 1600,
+     "tam": 2.5,
+     "prof": 0.0
+    }
+   ],
+   "sons": [
+    {
+     "nome": "portal",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "The fuller he gets,",
+   "piada": "o mesmo estômago incha, agora lotado de aveia até o topo, e toma a tela",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "estomago_trancado",
+     "x": 540,
+     "y": 1600,
+     "tam": 2.8,
+     "q": 0.05,
+     "mov": "cresce",
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.6
+    }
+   ],
+   "sons": [
+    {
+     "nome": "vento",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "the tighter it shuts.",
+   "piada": "de perto, a mesma porta amarela espremida e trancada treme com a aveia presa embaixo",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "close",
+   "camera": "mergulho",
+   "coisas": [
+    {
+     "obj": "estomago_trancado",
+     "x": 540,
+     "y": 1600,
+     "tam": 2.8,
+     "q": 0.1,
+     "mov": "treme",
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "impacto",
+     "q": 0.3,
+     "x": 440,
+     "y": 700
+    }
+   ],
+   "sons": [
+    {
+     "nome": "impacto",
+     "q": 0.25
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Then the vet",
+   "piada": "a pessoa de jaleco examina de lupa na mão a cara do cavalo, que desconfia do sorriso suspeito",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "vet",
+     "x": 300,
+     "mao_dir": "lupa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "serio",
+       "vira": 0.3,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "oferece",
+       "rosto": "maroto",
+       "vira": 0.3,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 780,
+     "y": 1600,
+     "tam": 1.6,
+     "prof": 0.1,
+     "rotulo": "desconfia"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "slides a long tube",
+   "piada": "o tubo comprido estica da mão de quem atende e atravessa a tela rumo ao focinho do cavalo desconfiado",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "vet",
+     "x": 270,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "serio",
+       "vira": 0.4,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "oferece",
+       "rosto": "esforco",
+       "vira": 0.4,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 740,
+     "y": 1600,
+     "tam": 1.7,
+     "prof": 0.1,
+     "rotulo": "desconfia"
+    },
+    {
+     "obj": "mangueira",
+     "x": 500,
+     "y": 1400,
+     "q": 0.3,
+     "mov": "cresce",
+     "liga": "a0>0:nariz"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "up his nose.",
+   "piada": "a cara do cavalo toma a tela, com o tubo enfiado na narina e os olhos arregalados",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "close",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 540,
+     "y": 1600,
+     "tam": 1.8,
+     "mov": "treme",
+     "prof": 0.0,
+     "rotulo": "susto"
+    },
+    {
+     "obj": "balde",
+     "x": 860,
+     "y": 1650,
+     "tam": 0.7,
+     "prof": 0.0
+    },
+    {
+     "obj": "mangueira",
+     "x": 700,
+     "y": 1300,
+     "ate": 0.4,
+     "mov": "cresce",
+     "liga": "1>0:nariz"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.4,
+     "x": 880,
+     "y": 420
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "Wait, his nose?",
+   "piada": "Bit pensa, entende e agarra o próprio rosto com as duas mãos",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "fala",
+       "vira": 0.3,
+       "olha_x": 0.6
+      },
+      {
+       "q": 0.45,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ],
+     "gesto": "bochechas"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.4,
+     "x": 870,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "It reaches his stomach,",
+   "piada": "o cavalo segura o próprio estômago cheio e o tubo desce da narina até dentro dele",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 540,
+     "y": 1600,
+     "tam": 1.9,
+     "mov": "abraca",
+     "prof": 0.05,
+     "rotulo": "susto"
+    },
+    {
+     "obj": "estomago_trancado",
+     "x": 540,
+     "y": 1500,
+     "tam": 1.1,
+     "preso": "0:patas"
+    },
+    {
+     "obj": "mangueira",
+     "x": 600,
+     "y": 1200,
+     "q": 0.05,
+     "ate": 0.6,
+     "mov": "cresce",
+     "liga": "0:nariz>1"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.6
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "and slop pours",
+   "piada": "a papa corre em caroços pelo tubo, do nariz do cavalo até o balde, que vai enchendo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "mergulho",
+   "angulo": 12,
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 370,
+     "y": 1600,
+     "tam": 1.7,
+     "prof": 0.1,
+     "rotulo": "susto"
+    },
+    {
+     "obj": "balde",
+     "x": 800,
+     "y": 1650,
+     "q": 0.1,
+     "mov": "enche",
+     "prof": 0.0,
+     "rotulo": "papa"
+    },
+    {
+     "obj": "mangueira",
+     "x": 600,
+     "y": 1400,
+     "mov": "enche",
+     "liga": "0:nariz>1"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.35,
+     "x": 800,
+     "y": 1450
+    }
+   ],
+   "sons": [
+    {
+     "nome": "queda",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "into your bucket.",
+   "piada": "o tubo ainda despeja no balde cheio de papa; Bit segura a borda e vira a cara de nojo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": 0.7
+      },
+      {
+       "q": 0.4,
+       "corpo": "segura_frente",
+       "rosto": "medo",
+       "vira": -0.6,
+       "olha_x": 0.7,
+       "olha_y": 0.5
+      }
+     ],
+     "toca": "1:lado"
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 725,
+     "y": 1600,
+     "tam": 1.8,
+     "prof": 0.15,
+     "rotulo": "manso"
+    },
+    {
+     "obj": "balde",
+     "x": 500,
+     "y": 1650,
+     "prof": 0.0,
+     "rotulo": "papa"
+    },
+    {
+     "obj": "mangueira",
+     "x": 620,
+     "y": 1300,
+     "mov": "enche",
+     "liga": "0:nariz>1"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.2,
+     "x": 500,
+     "y": 1400
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "With a stuffed horse,",
+   "piada": "o cavalo aliviado abraça a barriga, agora bem menor, ao lado do balde cheio",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 420,
+     "y": 1600,
+     "tam": 1.8,
+     "mov": "abraca",
+     "prof": 0.05,
+     "rotulo": "manso"
+    },
+    {
+     "obj": "barriga_inchada",
+     "x": 420,
+     "y": 1500,
+     "tam": 0.65,
+     "preso": "0:patas"
+    },
+    {
+     "obj": "balde",
+     "x": 830,
+     "y": 1650,
+     "tam": 0.9,
+     "prof": 0.0,
+     "rotulo": "papa"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "aim your bucket",
+   "piada": "Bit carrega o balde junto ao corpo e o estende na direção do focinho do cavalo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 340,
+     "tam": 1.3,
+     "mao_dir": "balde",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "carrega",
+       "rosto": "fala",
+       "vira": 0.4,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "oferece",
+       "rosto": "fala_malandro",
+       "vira": 0.4,
+       "olha_x": 0.9,
+       "olha_y": -0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 715,
+     "y": 1600,
+     "tam": 1.9,
+     "prof": 0.05,
+     "rotulo": "desconfia"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "at the nose.",
+   "piada": "mesma composição do começo, mas agora Bit está na ponta dos pés, com o balde estendido para as narinas, e o cavalo aprova",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 340,
+     "tam": 1.4,
+     "mao_dir": "balde",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "oferece",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": -0.5
+      },
+      {
+       "q": 0.5,
+       "corpo": "oferece",
+       "rosto": "riso",
+       "vira": 0.2,
+       "olha_x": 0.8,
+       "olha_y": -0.4
+      }
+     ],
+     "ponta": true
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cavalo",
+     "x": 725,
+     "y": 1600,
+     "tam": 1.8,
+     "mov": "acena",
+     "prof": 0.1,
+     "rotulo": "manso"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.5
+    }
+   ]
+  }
+ ],
+ "encomendas": [
+  {
+   "nome": "barriga_inchada",
+   "descricao": "Barriga redonda e inchada de desenho animado, esticada como um balão cheio: uma esfera gorda e lisa de massa marrom-castanho alaranjada (#A8561F), com uma mancha oval creme grande na frente. No centro da mancha, um umbigo saltado em forma de nó de balão, pequeno e marrom-escuro. Dois brilhos claros curvos no alto, de pele muito esticada. Visto de frente, inteiro, sem listras e sem gomos de bola de praia. Sem rosto, sem pernas, sem texto.",
+   "tamanho_cm": [
+    100.0,
+    90.0,
+    100.0
+   ]
+  },
+  {
+   "nome": "estomago_aberto",
+   "descricao": "Estômago de desenho animado cortado ao meio, visto de frente: saco gordo em forma de feijão, borda grossa rosa-claro e interior rosa-escuro liso, quase vazio, só com um montinho de aveia amarela no fundo. No alto, um gargalo largo com uma porta redonda grande: anel rosa-forte e folha amarela ABERTA para dentro, com duas dobradiças roxas. Uma seta verde grande na frente do gargalo aponta para baixo, e grãos de aveia amarelos descem pela porta. Cano fino embaixo à direita. Fica em pé. Limpo, sem sangue, sem veias, sem rosto, sem texto.",
+   "tamanho_cm": [
+    42.0,
+    24.0,
+    50.0
+   ]
+  },
+  {
+   "nome": "estomago_trancado",
+   "descricao": "O mesmo estômago de desenho animado cortado ao meio, visto de frente, agora inchado e bem redondo: borda rosa-claro esticada e interior LOTADO de aveia amarela em grãos até o topo. No alto, o mesmo gargalo com a mesma porta redonda: anel rosa-forte apertado e enrugado, folha amarela FECHADA tapando tudo, duas dobradiças roxas, sem volante. A aveia se espreme contra a porta por baixo. A mesma seta verde na frente do gargalo aponta para baixo. Cano fino embaixo à direita. Fica em pé. Limpo, sem sangue, sem veias, sem rosto, sem texto.",
+   "tamanho_cm": [
+    52.0,
+    30.0,
+    54.0
+   ]
+  },
+  {
+   "nome": "quatro_galoes",
+   "descricao": "Fila de quatro galões de leite de plástico iguais, lado a lado e encostados, vistos de frente, sobre uma base fina roxa. Cada galão é branco leitoso, de corpo quadrado e gordo, ombros arredondados, gargalo curto com tampa azul redonda e alça vazada no alto do lado direito. Os quatro aparecem inteiros, separados por um sulco bem marcado, para contar de longe: um, dois, três, quatro. Sem rosto, sem texto, sem rótulo.",
+   "tamanho_cm": [
+    64.0,
+    16.0,
+    27.0
+   ]
+  }
+ ]
+}

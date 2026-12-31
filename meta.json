@@ -1,0 +1,375 @@
+{
+  "titulo": "Horses can't throw up, so vets go in through the nose",
+  "descricao": "Why a horse can't throw up, even with a bursting belly, and how a vet empties it through the nose.\nA one-way door at the top of the stomach squeezes tighter as it fills, so the way out is a long tube and a bucket.",
+  "tags": [
+    "horse",
+    "horses can't throw up",
+    "can horses vomit",
+    "horse facts",
+    "horse stomach",
+    "animal facts",
+    "claymation"
+  ],
+  "cenas": [
+    {
+      "tipo": "gancho",
+      "fala": "This stuffed horse can't throw up.",
+      "texto": "HORSES CAN'T THROW UP",
+      "destaque": "CAN'T",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [],
+      "icone": "🐴",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "revelacao",
+      "fala": "You hold out a bucket. He leans over it, and nothing comes.",
+      "texto": "Exit 1: mouth? Nope",
+      "destaque": "Nope",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [],
+      "icone": "🐴",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "passos",
+      "fala": "He just raided the barn and ate oats until his belly bulged.",
+      "texto": "The great oat robbery",
+      "destaque": "oat",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [
+        "Sneaks into barn",
+        "Gobbles the oats",
+        "Belly bulges"
+      ],
+      "icone": "🐴",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "numero",
+      "fala": "His stomach only holds about four gallons.",
+      "texto": "Big horse, small stomach",
+      "destaque": "small",
+      "numero": {
+        "valor": 4.0,
+        "unidade": " gallons",
+        "prefixo": "~",
+        "casas": 0
+      },
+      "a": null,
+      "b": null,
+      "itens": [],
+      "icone": "🪣",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "lista",
+      "fala": "So he tries to burp. Horses almost never can. His belly swells like a balloon.",
+      "texto": "Exit 2: burp? Nope",
+      "destaque": "Nope",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [
+        "Throw up: nope",
+        "Burp: nope"
+      ],
+      "icone": "🎈",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "passos",
+      "fala": "Food went in through a one-way door. The fuller he gets, the tighter it shuts.",
+      "texto": "Fuller belly, tighter door",
+      "destaque": "tighter",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [
+        "Food goes in",
+        "Belly fills up",
+        "Door squeezes shut"
+      ],
+      "icone": "🚪",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "revelacao",
+      "fala": "Then the vet slides a long tube up his nose.",
+      "texto": "Exit 3: the nose",
+      "destaque": "nose",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [],
+      "icone": "🐴",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "mascote",
+      "fala": "Wait, his nose?",
+      "texto": "His NOSE?!",
+      "destaque": "NOSE",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [],
+      "icone": "👃",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "passos",
+      "fala": "It reaches his stomach, and slop pours into your bucket.",
+      "texto": "Finally, a full bucket",
+      "destaque": "full",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [
+        "Up the nose",
+        "Down to the stomach",
+        "Out to the bucket"
+      ],
+      "icone": "🪣",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    },
+    {
+      "tipo": "final",
+      "fala": "With a stuffed horse, aim your bucket at the nose.",
+      "texto": "Wrong end of the face",
+      "destaque": "Wrong",
+      "numero": null,
+      "a": null,
+      "b": null,
+      "itens": [],
+      "icone": "🐴",
+      "paises": [],
+      "pino": null,
+      "barras": [],
+      "serie": null,
+      "humor": "",
+      "plateia": 0
+    }
+  ],
+  "fontes": [
+    "https://www.countryfile.com/animals/horses/why-horses-cant-vomit",
+    "https://equusmagazine.com/horse-care/qa-horses-vomit-28006",
+    "https://madbarn.com/nasogastric-intubation-for-horses",
+    "https://thehorse.com/125258/belching-horse/",
+    "https://ohioline.osu.edu/factsheet/1022",
+    "https://njaes.rutgers.edu/fs038/",
+    "https://open.lib.umn.edu/giphysiolessons/chapter/causes-of-gas-colic-in-horses"
+  ],
+  "palavra_chave": "horse",
+  "mecanismo_gancho": "contradicao",
+  "ganchos_alternativos": [
+    "Your horse needs to vomit. He can't.",
+    "Four gallons, and no way back.",
+    "Where does a stuffed horse's dinner go?",
+    "Never wait for horses to vomit."
+  ],
+  "hashtags": [
+    "#horsefacts",
+    "#horses",
+    "#animalfacts",
+    "#claymation"
+  ],
+  "legenda_tiktok": "Horse can't throw up? Why a stuffed horse can't vomit, and why the vet goes in through the nose",
+  "pauta": "Horses can't throw up, even when they need to",
+  "roteiro_por": "claude-code",
+  "nota_retencao": 8.5,
+  "motivos": [
+    "gancho sem número, pergunta ou contradição"
+  ],
+  "duracao": 35.77,
+  "nota_juiz": 6.4,
+  "juiz_versao": "v1",
+  "juiz": {
+    "nota": 6.4,
+    "problemas": [
+      "9e 26,0 s (q08): a fala diz 'up his nose' e o tubo não está no nariz. As duas narinas aparecem vazias, e um pedaço de tubo azul com a ponta rasgada fica solto no canto inferior direito, perto do balde. É o plano da virada e a promessa do título, e a imagem desmente a fala.",
+      "9e 29,3 s (q09): 'It reaches his stomach' não mostra o caminho. Só se vê um anel azul na narina; nenhum tubo desce até o estômago. O estômago está pequeno, entre as patas, e a legenda cobre parte dele.",
+      "9e 9,8 s (q03): 'until his belly bulged' mostra um cavalo de corpo magro com uma bola laranja pequena no chão, entre as patas. Parece um brinquedo, não a barriga dele, e a legenda cobre a bola.",
+      "9b/7c 0 s (q00): o texto 'HORSES CAN'T THROW UP' é forte e o cavalo está grande, mas ele parece saudável: corpo magro, boca quase fechada, sem ânsia e sem barriga cheia. O balde está ao lado, não debaixo da boca. Quem vê mudo não percebe o enjoo.",
+      "0 s (fala): 'This stuffed horse' é ambíguo em inglês, porque também significa cavalo de pelúcia. Com um boneco de massinha na tela, a leitura errada é a mais provável. A expressão volta aos 32,8 s.",
+      "9f 25,6 a 29 s (q08): o nariz, que é a surpresa do título, só chega a 71% do vídeo, e o resultado (a papa no balde) só aos 30,4 s, 84%. Passa do limite de 70%.",
+      "Estrutura: o pedido de hoje é uma contagem de 3 coisas, da menos à mais chocante. O roteiro tem os três fatos (não arrota, porta de mão única, tubo no nariz), mas nenhum número falado ou escrito marca os degraus, e o meio parece uma lista solta.",
+      "3,3 s (q01): 'You hold out a bucket' mostra quase só o gorro e o rosto de Bit. O balde fica cortado no canto inferior direito, e a legenda cobre a boca de Bit.",
+      "13,0 s (q04): os quatro galões, que são a prova do número, estão minúsculos no canto inferior direito, e a legenda cobre o fundo do estômago. A placa diz 'HORSE STOMACH. ABOUT', com a frase quebrada e fora de ordem.",
+      "22,8 s (q07): 'the tighter it shuts' ainda traz a seta verde apontando para dentro, sinal de entrada aberta. A tampa amarela parece um botão em cima do estômago, não uma porta espremida. O plano é aberto, com metade da tela em parede roxa vazia, e não o close previsto.",
+      "35,3 s (q11): a fala diz 'aim your bucket at the nose', mas o balde está na altura do peito de Bit, ao lado do cavalo e longe das narinas. A composição emenda bem no quadro 0, mas a piada final não aparece."
+    ],
+    "correcoes": "1) 25,6 s, 'up his nose': close do focinho com o tubo azul inteiro e contínuo entrando em uma narina, no centro da tela e acima da legenda. Tirar o balde e o pedaço de tubo solto do canto. 2) 29 s, 'It reaches his stomach': cavalo de lado com a barriga em corte, e o tubo visível da narina ao estômago, grande e acima da legenda. 3) 8,6 s, 'belly bulged': inchar a barriga do próprio corpo do cavalo, vista de lado e quase tocando o chão. Nada de bola separada entre as patas. 4) Quadro 0: cavalo já de barriga inchada, boca aberta em ânsia, olhos tontos, focinho dentro do balde vazio que Bit segura. Manter o texto 'HORSES CAN'T THROW UP'. 5) Trocar a primeira fala por 'Your horse feels sick, but he can't throw up.' e a do fim por 'So when a horse feels sick, aim your bucket at the nose.' Assim some o 'stuffed horse', que soa como pelúcia. 6) Marcar a contagem na fala e em placas 1, 2 e 3: 'One: he can't burp.' / 'Two: his stomach has a one-way door.' / 'Three: the way out is his nose.' 7) Adiantar a virada para antes de 24 s: cortar 'He leans over it,' e juntar 'His belly swells like a balloon' ao plano do arroto, para a papa cair no balde até uns 25 s. 8) 3 s: afastar a câmera para o balde aparecer inteiro no centro, com o rosto de Bit livre da legenda. 9) 12 s: quatro galões grandes ao lado do estômago, na metade de cima da tela, e placa '4 GALLONS / THAT'S ALL HIS STOMACH HOLDS'. 10) 22 s: close da porta fechada e espremida, sem a seta verde, com a aveia empurrando por baixo. 11) Último plano: balde erguido e encostado nas narinas, na mesma composição do quadro 0.",
+    "erro_de_fato": false,
+    "erro_de_fato_qual": "",
+    "parar": 7.0,
+    "segurar": 6.5,
+    "angulo": 8.0,
+    "loop": 7.5,
+    "etapa": "prancheta"
+  },
+  "voltas": [
+    {
+      "volta": 1,
+      "nota_juiz": 6.4,
+      "problemas": [
+        "9e 26,0 s (q08): a fala diz 'up his nose' e o tubo não está no nariz. As duas narinas aparecem vazias, e um pedaço de tubo azul com a ponta rasgada fica solto no canto inferior direito, perto do balde. É o plano da virada e a promessa do título, e a imagem desmente a fala.",
+        "9e 29,3 s (q09): 'It reaches his stomach' não mostra o caminho. Só se vê um anel azul na narina; nenhum tubo desce até o estômago. O estômago está pequeno, entre as patas, e a legenda cobre parte dele.",
+        "9e 9,8 s (q03): 'until his belly bulged' mostra um cavalo de corpo magro com uma bola laranja pequena no chão, entre as patas. Parece um brinquedo, não a barriga dele, e a legenda cobre a bola.",
+        "9b/7c 0 s (q00): o texto 'HORSES CAN'T THROW UP' é forte e o cavalo está grande, mas ele parece saudável: corpo magro, boca quase fechada, sem ânsia e sem barriga cheia. O balde está ao lado, não debaixo da boca. Quem vê mudo não percebe o enjoo.",
+        "0 s (fala): 'This stuffed horse' é ambíguo em inglês, porque também significa cavalo de pelúcia. Com um boneco de massinha na tela, a leitura errada é a mais provável. A expressão volta aos 32,8 s.",
+        "9f 25,6 a 29 s (q08): o nariz, que é a surpresa do título, só chega a 71% do vídeo, e o resultado (a papa no balde) só aos 30,4 s, 84%. Passa do limite de 70%.",
+        "Estrutura: o pedido de hoje é uma contagem de 3 coisas, da menos à mais chocante. O roteiro tem os três fatos (não arrota, porta de mão única, tubo no nariz), mas nenhum número falado ou escrito marca os degraus, e o meio parece uma lista solta.",
+        "3,3 s (q01): 'You hold out a bucket' mostra quase só o gorro e o rosto de Bit. O balde fica cortado no canto inferior direito, e a legenda cobre a boca de Bit.",
+        "13,0 s (q04): os quatro galões, que são a prova do número, estão minúsculos no canto inferior direito, e a legenda cobre o fundo do estômago. A placa diz 'HORSE STOMACH. ABOUT', com a frase quebrada e fora de ordem.",
+        "22,8 s (q07): 'the tighter it shuts' ainda traz a seta verde apontando para dentro, sinal de entrada aberta. A tampa amarela parece um botão em cima do estômago, não uma porta espremida. O plano é aberto, com metade da tela em parede roxa vazia, e não o close previsto.",
+        "35,3 s (q11): a fala diz 'aim your bucket at the nose', mas o balde está na altura do peito de Bit, ao lado do cavalo e longe das narinas. A composição emenda bem no quadro 0, mas a piada final não aparece."
+      ]
+    },
+    {
+      "volta": 1,
+      "reprovado": "nota do juiz 6.4/10. Problemas: 9e 26,0 s (q08): a fala diz 'up his nose' e o tubo não está no nariz. As duas narinas aparecem vazias, e um pedaço de tubo azul com a ponta rasgada fica solto no canto inferior direito, perto do balde. É o plano da virada e a promessa do título, e a imagem desmente a "
+    },
+    {
+      "volta": 2,
+      "juiz": "indisponivel"
+    }
+  ],
+  "brief_dados": "Dados do canal (2026-12-31):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 10 Shorts novos, mediana 188 views em ~40 h (47.1x a fase da queda, 0.38x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.\n- youtube: mediana 78 views. O que mais funcionou: \"Frogs push dinner down with their own eyeballs\" (1246 views); \"Spiderweb glue grabs harder if you wash the spider's legs\" (1213 views, 51% assistido); \"Dogs drink water backward, at roller coaster force\" (1151 views, 74% assistido).\n- youtube: o que menos funcionou: \"Why do golf balls have dimples?\" (5); \"Spiderweb glue grabs harder if you wash the spider's legs\" (0).\n- youtube: os mais vistos seguram 55.0% do vídeo; os menos vistos, 46.7%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: 9f 32,5 a 37,6 s (q09, q10): o número do título (735 por segundo) só chega aos 32,5 s, 81% do vídeo. A resposta completa de 'why doesn't it cook itself?' (as pausas esfriam o besouro) só vem aos 35,7 s, 89%. Passa do limite de 70%.; 9b/9c 0 a 2,5 s (q00): o texto diz 'BOMBARDIER BEETLE: 100°C', mas a fala diz só 'If you grab this beetle, ouch.' O resultado concreto (o traseiro dispara, 100 graus) fica para 2,5 a 6,4 s. 'Ouch' é vago, e o texto não diz que 100°C é um jato que sai do bicho. Quem vê mudo lê um nome e uma temperatura soltos.; 7a 0 s (q00): o besouro está grande e reconhecível, mas parado e sem sinal de perigo. Bit sorri com a mão aberta no ar, acima do besouro, e parece apresentar o bicho, não prestes a agarrá-lo.\n- tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras\n- tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) \n- tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c\nEstrutura de hoje (siga): Contagem: 3 coisas sobre o tema, da menos à mais chocante; a última é a virada\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): Why a crow you've never met hates your face | Split up cow best friends and their milk drops | Bombardier beetle: up to 735 boiling blasts a second | Frogs push dinner down with their own eyeballs | Spiderweb glue grabs harder if you wash the spider's legs\nSequência de cenas do último vídeo (não repita): gancho > mascote > numero > lista > passos > revelacao > mascote > comparacao > final",
+  "estrutura": "Contagem: 3 coisas sobre o tema, da menos à mais chocante; a última é a virada",
+  "braco": "",
+  "skills_roteiro": [
+    "cartoon-3d-short",
+    "humanizer",
+    "metodo-viral-animado"
+  ],
+  "skills_julgamento": [
+    "cartoon-3d-short",
+    "animation-principles",
+    "metodo-viral-animado"
+  ],
+  "skills_faltando": [],
+  "avisos_leves": [],
+  "etapas": [
+    {
+      "volta": 1,
+      "etapa": "prancheta",
+      "nota": 5.3,
+      "problemas": [
+        "9e planos 7, 12 e 13 (9,8 a 19,7 s): a fala diz 'belly bulged', 'belly swells' e 'like a balloon', mas a barriga do cavalo é igual à do plano 1. O cavalo está de frente e o peito tapa a barriga. Este é o centro da história e não aparece em nenhum plano.",
+        "9e plano 13 (18,7 s): a fala diz 'balloon' e a tela mostra uma bola de praia no chão, longe do cavalo. É o objeto errado e não se liga à barriga.",
+        "9e plano 27 (35,2 s), final: a fala diz 'aim your bucket at the nose', mas o balde está à esquerda, do lado oposto ao focinho, e o cavalo está com a língua de fora. A imagem contradiz a última frase e estraga a volta ao gancho.",
+        "9e plano 26 (34,2 s): 'aim your bucket' mostra o rosto do menino em close, com o balde cortado no canto esquerdo e sem cavalo. Não há mira nenhuma.",
+        "9e plano 6 (8,3 s): a fala diz 'ate oats' e a tigela tem água azul. Sem som, o cavalo está bebendo água. No plano 5 a aveia estava no balde azul, então o objeto também troca.",
+        "9e plano 10 (14,5 s): 'he tries to burp' mostra o menino sorrindo, com a mão na testa, ocupando o centro. O cavalo, que deveria arrotar, está pequeno e cortado na borda direita.",
+        "Planos 16 e 9 (21,8 e 12,9 s): em 'the fuller he gets' o estômago tem o mesmo tamanho e o mesmo enquadramento do plano 9, vazio e sem comida. Nada mostra que encheu. A metade de cima do plano 16 é parede roxa vazia.",
+        "Planos 15 e 17 (20,7 e 23,3 s): a porta aparece solta na bancada, sem ligação com o estômago, e parece um cofre. No plano 15 ela é pequena, a maçã está caída fora e metade do quadro é parede vazia. No 17 a porta já tem outro desenho (volante e gomos), então não se lê como a mesma porta apertando.",
+        "7a/9b plano 1 (0 s): cavalo, balde e menino estão grandes e reconhecíveis, mas o cavalo está de pé, com cara neutra, e o balde está longe da boca. Sem som, parece que o menino vai dar comida ou água. Nada indica enjoo nem 'can't throw up'. O plano ainda dura 3,5 s, o mais longo do vídeo, na hora em que o público sai.",
+        "Plano 2 (3,5 s): o cavalo encolhe para o canto direito e parece um pônei mais baixo que o menino. No plano 1 ele era bem maior. O balde não está virado para ele.",
+        "Planos 3 e 4 (4,5 a 7,3 s): em 'leans over it' o cavalo está de cabeça erguida, com o balde no chão entre as patas, sem se debruçar. No plano 4 ('nothing comes') o balde some, e sem o balde vazio o 'nada' não se lê.",
+        "Plano 18 (24,3 s): a veterinária entra de costas para o cavalo, com o rosto e a prancheta cortados na borda direita. O rosto deveria aparecer inteiro.",
+        "Planos 19 e 20 (25,2 a 28,4 s): mesma composição, cavalo à esquerda e veterinária à direita no mesmo quintal. O plano da virada, 'up his nose', deixa o cavalo pequeno e o focinho longe, sem close na narina.",
+        "Plano 24 (32,1 s): a mancha verde de cheiro flutua sobre a cerca, longe do balde, e parece uma criatura ou um arbusto. O tubo e o cavalo somem justamente quando a gosma cai no balde.",
+        "Planos 11, 12, 13, 14 e 25: o cavalo aparece quase sempre na mesma pose, de frente em três quartos, com os mesmos olhos arregalados. Só o fundo muda, e por isso contam quase como um plano só.",
+        "Planos 25 e 27: a língua vermelha sai de baixo do queixo, separada da boca, e parece uma salsicha pendurada."
+      ]
+    },
+    {
+      "volta": 1,
+      "etapa": "prancheta",
+      "nota": 6.3,
+      "problemas": [
+        "9a/9b p01 (0 s): cavalo e balde estão grandes e reconhecíveis, mas nada mostra 'empanturrado' nem 'não consegue vomitar'. A barriga é normal, a boca está quase fechada e o cavalo só parece triste. Não há texto de gancho no quadro. Mudo, parece um menino oferecendo água a um cavalo. O plano ainda fica 3,5 s na tela, o mais longo do vídeo.",
+        "p07 (9,8 s), p12 (17,3 s), p13 (18,7 s) e p25 (33,4 s): a barriga cheia é uma bola solta no chão, entre as patas dianteiras, com um umbigo que parece buraco de fechadura. O corpo do cavalo continua magro. Lê-se como cavalo brincando com bola, e a piada central ('belly bulged', 'swells like a balloon') não chega sem som.",
+        "9e p17 (23,3 s) 'the tighter it shuts': é praticamente o mesmo quadro do p16, com mesma câmera, mesmo anel e mesma abertura. A fala diz que aperta e nada aperta. O anel ainda parece aberto, com um disco amarelo no meio. É o mecanismo do vídeo e fica sem prova visual.",
+        "p15 (20,7 s) 'one-way door': não há porta. Vê-se um anel vermelho, dois pinos roxos soltos e uma massa amarela pendurada sem função clara. A seta verde diz 'desce', mas nada mostra que a volta está bloqueada.",
+        "p08 (11,3 s): o estômago, assunto da fala, está minúsculo, escuro e meio tapado pelas patas do cavalo. A régua do menino não mede nada.",
+        "9e p20 (26,6 s) 'up his nose': na virada do vídeo, o tubo aparece só como um toco azul cortado na borda direita, encostado na narina. Outro pedaço de tubo surge solto no canto de baixo. A imagem mais surpreendente do roteiro quase não se vê.",
+        "p19 (25,2 s) 'a long tube': o tubo é curto, do tamanho do antebraço da veterinária, e aponta para o queixo ou a boca, não para o nariz. Contradiz 'long' e enfraquece o plano seguinte.",
+        "p22 (29,9 s) 'reaches his stomach': o tubo sai da narina, dá a volta por fora do focinho e entra num estômago pequeno que está no chão. Parece um canudo externo. Não mostra o caminho por dentro, que é a resposta do vídeo.",
+        "p27 (35,2 s) 'at the nose': o balde está na altura da cintura do menino, longe do focinho, e o cavalo põe a língua para fora, o que chama atenção para a boca. O fecho contradiz a fala e não paga a piada final.",
+        "p02 (3,5 s) 'You hold out a bucket': o balde está cortado no canto inferior direito, e o gorro e o rosto emburrado ocupam o quadro. O objeto da fala é o que menos aparece.",
+        "p10 (14,5 s) 'tries to burp': o cavalo só parece bravo, com a boca quase fechada. Não há bochecha inflada nem esforço. O p11 depende da placa 'NO BURP' para explicar.",
+        "p06 (8,3 s) 'and ate oats': o focinho está fora do balde e a boca não tem aveia. Ele olha para o balde, não come.",
+        "Composição repetida: p01, p12, p13, p19, p26 e p27 usam o mesmo esquema, com pessoa à esquerda e cavalo de três quartos à direita, quase sempre no mesmo quintal. De p23 a p27 são cinco planos seguidos no quintal, com cavalo e balde.",
+        "p24 (32,1 s) e p25 (33,4 s): o balde já está cheio no p23 e continua igual, sem gosma escorrendo visível. No p26 aparece vazio de novo, sem explicação."
+      ]
+    },
+    {
+      "volta": 2,
+      "etapa": "prancheta",
+      "nota": 6.0,
+      "problemas": [
+        "Plano 18 (24,4 s, 'up one nostril'): a imagem mais importante do vídeo não aparece. O quadro é só o rosto da veterinária, sem cavalo, sem narina e sem tubo. É a promessa do título, e sem som não se entende nada (9e).",
+        "Plano 19 (26,0 s, 'right into his stomach'): o tubo sai da narina, dobra na frente da boca e some. Não se vê chegar ao estômago. O estômago está largado no chão, atrás dos cascos e meio tapado por eles, e não parece estar dentro do cavalo.",
+        "Planos 28 e 29 (35,8 a 37 s, 'aim the bucket at his nose'): o balde continua na altura da barriga do Bit, longe do focinho. O plano 29 não mostra a ação da frase final, e a língua de fora puxa o olho para a boca, o contrário da piada. O fechamento fica sem imagem (9e).",
+        "Plano 1 (0 a 3,3 s): o cavalo e o balde estão grandes e reconhecíveis, mas ele parece só surpreso, não doente. O balde está ao lado, sem relação com a boca. Quem vê mudo lê 'menino mostra balde ao cavalo'. Não há sinal de enjoo nem de vômito que não sai, e é o plano mais longo do vídeo.",
+        "Plano 3 (4,9 s, 'and nothing comes'): há uma bola roxa escura dentro do balde. O balde deveria estar vazio, e a bola parece algo que saiu do cavalo, o contrário da fala.",
+        "Planos 6, 8 e 9 (8,6 a 14 s): a barriga inchada é uma bola solta na frente das patas, com um pino marrom no centro. Parece um brinquedo ou uma bola que o cavalo segura, não a barriga dele. A bola tem o mesmo tamanho nos três planos, então 'swells' não mostra crescimento.",
+        "Planos 6 e 8: mesma composição (cavalo de frente, bola embaixo, cerca e casa), separados só pelo plano 7. Contam como repetição.",
+        "Plano 9 (12,8 s, 'like a balloon'): não há balão para comparar. O tubo marrom entre o Bit e a boca do cavalo é confuso e antecipa o tubo da veterinária.",
+        "Plano 7 (10,2 s, 'he can't burp'): o cavalo está parado de pé numa cozinha, sem gesto de arroto preso. Só a placa conta o fato, e a cozinha não tem ligação com a história.",
+        "Planos 14 e 15 (19,0 a 22,1 s, 'the way out is his nose'): a revelação é um retrato comum do cavalo. Nada aponta para as narinas, e o plano 15 é quase igual aos closes 2 e 27. A virada passa sem destaque.",
+        "Plano 24 (32,1 s, 'sneaking back'): o cavalo está parado de frente para a parede do celeiro, sem pose de fuga e sem a aveia no quadro.",
+        "Plano 22 (29,7 s, 'His stomach only holds'): o estômago está pequeno, no chão e tapado pelos cascos. O cavalo e o Bit com a régua dominam o quadro.",
+        "Plano 23 (31,0 s): a placa e os quatro galões funcionam, mas o estômago está pequeno e quase vazio, com muito fundo roxo sobrando no meio. A relação 'quatro galões enchem o estômago' não se vê.",
+        "Plano 4 (6,1 s, 'He raided the barn'): o cavalo está do lado de fora, de costas para a parede, com o balde flutuando na ponta do focinho. Não se vê invasão nem porta.",
+        "Planos 2 e 25: há peças sem sentido atrás do cavalo (cilindro verde e bloco branco acima da cabeça no 2; cilindro verde e coluna branca entre as patas no 25). Parecem erro de cenário e sujam o close.",
+        "Planos 10 a 13: a porta muda de forma a cada plano (aba amarela solta, escotilha com pedestal, tampa redonda, flor com dobradiças). No plano 13 a aveia está fora, na frente da porta, e não se entende que ela está presa do lado de dentro."
+      ]
+    }
+  ],
+  "emoji_animado": true,
+  "metodo": "massinha"
+}
