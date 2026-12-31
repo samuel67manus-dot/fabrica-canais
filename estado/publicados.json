@@ -764,7 +764,7 @@
       }
     },
     "2027-01-01": {
-      "ciclo_tentativas": 2,
+      "ciclo_tentativas": 3,
       "conferencia": {
         "erro": "nenhuma fonte de roteiro funcionou: claude-code: Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
         "motivo": "sem vídeo",
@@ -1010,7 +1010,7 @@
       }
     },
     "2027-01-01": {
-      "ciclo_tentativas": 2,
+      "ciclo_tentativas": 3,
       "conferencia": {
         "erro": "Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
         "motivo": "sem vídeo",
@@ -1251,7 +1251,7 @@
       }
     },
     "2027-01-01": {
-      "ciclo_tentativas": 2,
+      "ciclo_tentativas": 3,
       "conferencia": {
         "erro": "Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
         "motivo": "sem vídeo",
@@ -4028,7 +4028,7 @@
       }
     },
     "2027-01-01": {
-      "ciclo_tentativas": 2,
+      "ciclo_tentativas": 3,
       "conferencia": {
         "erro": "nenhuma fonte de roteiro funcionou: claude-code: Claude Code falhou: You've hit your weekly limit · resets 4pm (America/Sao_Paulo)",
         "motivo": "sem vídeo",
