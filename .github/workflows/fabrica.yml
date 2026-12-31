@@ -108,7 +108,7 @@ jobs:
     needs: plano
     if: needs.plano.outputs.precisa == 'sim'
     # 30/12: uma faixa por máquina (fabrica/faixas.py). Sem canal na massinha é uma só, com a fila e o artefato de sempre
-    strategy: { fail-fast: false, max-parallel: 1, matrix: { faixa: [ {canal: tiny-big-facts, grupo: cavalo, prefixo: cavalo, varias: true, propria: true, item: "tiny-big-facts@2027-01-12=Horses can't throw up, even when they need to"}, {canal: tiny-big-facts, grupo: esquilo, prefixo: esquilo, varias: true, propria: true, item: "tiny-big-facts@2027-01-13=Squirrels plant trees by forgetting where they buried their nuts"} ] } }
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { faixa: [ {canal: tiny-big-facts, grupo: cavalo, prefixo: cavalo-c, varias: true, propria: true, item: "tiny-big-facts@2027-01-12=Horses can't throw up, even when they need to"}, {canal: tiny-big-facts, grupo: esquilo, prefixo: esquilo-c, varias: true, propria: true, item: "tiny-big-facts@2027-01-13=Squirrels plant trees by forgetting where they buried their nuts"} ] } }
     runs-on: ubuntu-latest
     # rodadas dos canais novos em fila própria: não ocupam a vaga pendente da fila dos canais no ar
     concurrency:
