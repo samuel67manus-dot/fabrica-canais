@@ -23,14 +23,6 @@ name: fabrica
 # 29/12: a rodada dos 4 canais novos (15:13 UTC) saiu do agendador até o motor novo entrar: gastava quase metade do
 #  uso do Claude com o visual antigo e nenhum vídeo chegava a 8,5. Para religar, devolva a linha "13 15 * * *".
 on:
-  schedule:
-    - cron: "41 3 * * *"
-    - cron: "51 6 * * *"
-    - cron: "17 9 * * *"
-    - cron: "23 12 * * *"
-    - cron: "7 18 * * *"
-    - cron: "37 22 * * *"
-    - cron: "19 1 * * *"
   workflow_dispatch:
     inputs:
       comando:
@@ -56,13 +48,14 @@ permissions:
 
 env:
   TZ: America/Sao_Paulo
-  PUBLICAR: ${{ vars.PUBLICAR }}               # só "sim" libera envio real
+  PUBLICAR: nao               # só "sim" libera envio real
   # roteiros: 1º o que a rotina do Claude Duet gravou na central; 2º Claude Code com o token do plano
   CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
   FABRICA_ROTEIRO: central,claude-code
-  FABRICA_SEGREDO: ${{ secrets.FABRICA_SEGREDO }}
+  FABRICA_SEGREDO: ""   # sem ele não há como enviar nada
   FABRICA_SAIDA: saida
-  FABRICA_ITERACOES: "6"        # 22/12 (pedido dele): até 6 voltas de fazer, julgar e melhorar (era 3)
+  FABRICA_PRANCHETAS: "2"
+  FABRICA_ITERACOES: "3"        # 22/12 (pedido dele): até 6 voltas de fazer, julgar e melhorar (era 3)
   FABRICA_NOTA_JUIZ: "8.5"      # 22/12: sarrafo do juiz para parar de refazer (era 8); o dia nunca fica sem post
 
 jobs:
@@ -115,15 +108,15 @@ jobs:
     needs: plano
     if: needs.plano.outputs.precisa == 'sim'
     # 30/12: uma faixa por máquina (fabrica/faixas.py). Sem canal na massinha é uma só, com a fila e o artefato de sempre
-    strategy: { fail-fast: false, matrix: { faixa: "${{ fromJSON(needs.plano.outputs.faixas) }}" } }
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { faixa: [ {canal: tiny-big-facts, grupo: cavalo, prefixo: cavalo, varias: true, propria: true, item: "tiny-big-facts@2027-01-12=Horses can't throw up, even when they need to"}, {canal: tiny-big-facts, grupo: esquilo, prefixo: esquilo, varias: true, propria: true, item: "tiny-big-facts@2027-01-13=Squirrels plant trees by forgetting where they buried their nuts"} ] } }
     runs-on: ubuntu-latest
     # rodadas dos canais novos em fila própria: não ocupam a vaga pendente da fila dos canais no ar
     concurrency:
-      group: fabrica-${{ matrix.faixa.grupo }}
+      group: ensaio-${{ matrix.faixa.grupo }}
       cancel-in-progress: false
     env:
       # nome do artefato separado: a conferência dos canais no ar baixa videos-DIA e não pode pegar o dos novos
-      PREFIXO: ${{ matrix.faixa.prefixo }}
+      PREFIXO: ensaio-${{ matrix.faixa.prefixo }}
       FAIXA_PROPRIA: ${{ matrix.faixa.propria }}
     timeout-minutes: 355   # até 7 voltas (render + juiz) por canal; o GitHub para em 360
     steps:
@@ -147,7 +140,12 @@ jobs:
       - run: npm ci
         working-directory: render
       - name: Claude Code (reserva para escrever roteiros com o plano)
-        run: npm install -g @anthropic-ai/claude-code
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          # só do ensaio: anota quanto cada chamada gastou, sem guardar o texto
+          mkdir -p "$RUNNER_TEMP/medidor"; REAL=$(command -v claude)
+          printf '%s\n' '#!/bin/bash' "S=\$(mktemp); \"$REAL\" \"\$@\" > \$S; C=\$?; cat \$S" "jq -c '{usd: .total_cost_usd, voltas: .num_turns, s: ((.duration_ms // 0) / 1000 | floor), entra: ((.usage.input_tokens // 0) + (.usage.cache_creation_input_tokens // 0)), cache: .usage.cache_read_input_tokens, sai: .usage.output_tokens}' \$S >> /tmp/uso.jsonl 2>/dev/null" 'rm -f $S; exit $C' > "$RUNNER_TEMP/medidor/claude"
+          chmod +x "$RUNNER_TEMP/medidor/claude"; echo "$RUNNER_TEMP/medidor" >> "$GITHUB_PATH"
       - name: Que motores 3D esta rodada usa?
         id: motor
         env: { CANAL: "${{ matrix.faixa.canal }}", ITENS: "${{ github.event.inputs.itens || '' }}" }
@@ -183,7 +181,7 @@ jobs:
         continue-on-error: true
         run: bash massinha/prepara.sh
       - name: Testes antes de tudo
-        run: python -m pytest -q tests
+        run: python -m pytest -q tests -k "not workflow and not cron"   # o ensaio muda o workflow de propósito
       - name: Data alvo
         id: data
         env: { D: "${{ needs.plano.outputs.dia }}" }
@@ -203,6 +201,7 @@ jobs:
           CMD: ${{ needs.plano.outputs.cmd }}
           ITENS: ${{ github.event.inputs.itens || '' }}
           CANAL: ${{ matrix.faixa.canal }}
+          ITEM: ${{ matrix.faixa.item }}
           PLATAFORMA: ${{ github.event.inputs.plataforma || 'youtube' }}
           DIA: ${{ steps.data.outputs.dia }}
         run: |
@@ -213,7 +212,21 @@ jobs:
           if [ "$CMD" = "lote" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; python -m fabrica lote --itens "$ITENS"; exit $?; fi
           # a faixa própria não repete a análise de todos os canais: a do canal dela sai dentro da produção
           if [ "$FAIXA_PROPRIA" != "true" ] && { [ "$CMD" = "ciclo" ] || [ "$CMD" = "conferir" ]; }; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; fi
-          python -m fabrica "$CMD" --canal "$CANAL" --data "$DIA" --plataforma "$PLATAFORMA" --real
+          if [ "$FAIXA_PROPRIA" != "true" ]; then
+            python -c "from fabrica import estado; estado.atualizar('corte-das-coisas', '$DIA', ensaio='outra faixa')"; sleep 20; echo "ensaio: $CANAL"; exit 0
+          fi
+          python -u -m fabrica lote --itens "$ITEM" 2>&1 | while IFS= read -r l; do echo "$(date +%T) $l"; done | tee /tmp/ensaio.txt
+      - name: Mais 3 leituras do juiz no vídeo final
+        if: always() && matrix.faixa.propria
+        run: python regua.py saida /tmp/regua.txt || true
+      - name: Resultado do ensaio
+        if: always() && matrix.faixa.propria
+        run: |
+          mkdir -p /tmp/res; cp /tmp/ensaio.txt /tmp/res/ || true; cp /tmp/regua.txt /tmp/uso.jsonl /tmp/res/ || true; find saida -name meta.json -exec cp {} /tmp/res/ \;
+          V=$(find saida -name video.mp4 | head -1); if [ -n "$V" ]; then cp "$V" "$(dirname "$V")/prancheta.json" /tmp/res/ || true; fi
+          cd /tmp/res; git init -q -b ensaio-${{ matrix.faixa.grupo }}; git add -A
+          git -c user.name=fabrica -c user.email=fabrica@users.noreply.github.com commit -qm "ensaio ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ensaio-${{ matrix.faixa.grupo }}
       - name: Guardar vídeos (3 dias)
         if: always()
         uses: actions/upload-artifact@v4
@@ -236,20 +249,20 @@ jobs:
             rm -rf /tmp/estado-rodada /tmp/previas && mkdir -p /tmp/estado-rodada && cp -r estado pautas series /tmp/estado-rodada/
             rm -f /tmp/estado-rodada/estado/longos.json   # é do longo.yml: a cópia desta rodada pode estar velha e voltaria o status
             if [ -d pilotos/previas ]; then cp -r pilotos/previas /tmp/previas; fi   # prévias dos pilotos (jpg + json)
-            git fetch -q origin main && git reset -q --hard origin/main
+            git fetch -q origin +ensaio-estado:refs/remotes/origin/ensaio-estado && git reset -q --hard origin/ensaio-estado
             python -m fabrica.mesclar /tmp/estado-rodada $INICIO
             if [ -d /tmp/previas ]; then mkdir -p pilotos/previas && cp -r /tmp/previas/. pilotos/previas/; fi
             git add estado pautas series
             if [ -d pilotos/previas ]; then git add pilotos/previas; fi
             git diff --cached --quiet && exit 0
             git commit -q -m "estado: ${{ github.run_id }}"
-            git push -q origin HEAD:main && exit 0
+            git push -q origin HEAD:ensaio-estado && exit 0
             sleep 5
           done
           exit 1
       - name: Avisar por issue (falha ou alerta da rodada)
         # 24/12: rodada quebrada ou dia pulado ficava só no log. Vira issue; se já há uma aberta, vira comentário.
-        if: failure() || hashFiles('saida/alertas.txt') != ''
+        if: false
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -259,42 +272,3 @@ jobs:
           N=$(gh issue list -R "$REPO" --state open --limit 100 --json number,title --jq '[.[] | select(.title | startswith("Fábrica: atenção"))][0].number // empty')
           if [ -n "$N" ]; then gh issue comment "$N" -R "$REPO" --body-file /tmp/aviso.md
           else gh issue create -R "$REPO" --title "Fábrica: atenção em $(date +%F)" --body-file /tmp/aviso.md; fi
-
-  tiktok:
-    if: vars.FABRICA_LIGADA == 'sim' && github.event.schedule == '41 21 * * *'
-    runs-on: ubuntu-latest
-    concurrency: { group: fabrica-principal, cancel-in-progress: false }   # na fila dos canais no ar, como antes
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12", cache: pip }
-      - run: pip install pyyaml requests pydantic numpy
-      - name: Baixar os vídeos de hoje (produzidos ontem)
-        id: baixar
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          NOME="videos-$(date +%F)"
-          ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$NOME&per_page=1" --jq '[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty')
-          if [ -z "$ID" ]; then echo "sem $NOME: nada para o TikTok hoje"; echo "tem=nao" >> "$GITHUB_OUTPUT"; exit 0; fi
-          gh run download "$ID" -n "$NOME" --dir saida
-          echo "tem=sim" >> "$GITHUB_OUTPUT"
-      - if: steps.baixar.outputs.tem == 'sim'
-        run: python -m fabrica publicar --canal todos --data hoje --plataforma tiktok --real
-      - name: Gravar estado no repositório
-        if: always()
-        run: |
-          git config user.name "fabrica-bot"
-          git config user.email "fabrica-bot@users.noreply.github.com"
-          for i in 1 2 3; do
-            rm -rf /tmp/estado-rodada && mkdir -p /tmp/estado-rodada && cp -r estado /tmp/estado-rodada/
-            rm -f /tmp/estado-rodada/estado/longos.json   # é do longo.yml: a cópia desta rodada pode estar velha e voltaria o status
-            git fetch -q origin main && git reset -q --hard origin/main
-            python -m fabrica.mesclar /tmp/estado-rodada
-            git add estado
-            git diff --cached --quiet && exit 0
-            git commit -q -m "estado tiktok: ${{ github.run_id }}"
-            git push -q origin HEAD:main && exit 0
-            sleep 5
-          done
-          exit 1

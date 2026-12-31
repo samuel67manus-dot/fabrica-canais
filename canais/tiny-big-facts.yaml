@@ -52,6 +52,8 @@ tiktok:
   modo: inbox            # inbox = rascunho no app (sem auditoria) | direto = posta sozinho (pede auditoria do app)
 motor_25d:               # 25/12: motor 2.5D com cenários próprios do canal
   ligado: true
+  motor: massinha
+  encomendas: true
   paleta: tiny
   numero: blocos
   quem: "Bit, criança curiosa de gorro amarelo e colete verde-água: pega o objeto do fato na mão, testa e leva susto com o resultado."
