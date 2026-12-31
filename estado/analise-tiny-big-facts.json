@@ -4,16 +4,16 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 7,
+      "seguidores": 8,
       "n": 13,
       "recentes": [
+        "Bombardier beetle: up to 735 boiling blasts a second",
+        "Why a crow you've never met hates your face",
         "Split up cow best friends and their milk drops",
         "Frogs push dinner down with their own eyeballs",
-        "Bombardier beetle: up to 735 boiling blasts a second",
-        "Spiderweb glue grabs harder if you wash the spider's legs",
-        "Dogs drink water backward, at roller coaster force"
+        "Spiderweb glue grabs harder if you wash the spider's legs"
       ],
-      "mediana_views": 39,
+      "mediana_views": 78,
       "top": [
         [
           "Frogs push dinner down with their own eyeballs",
@@ -22,20 +22,20 @@
         ],
         [
           "Spiderweb glue grabs harder if you wash the spider's legs",
-          1215,
-          null
+          1213,
+          51.36999999999999
         ],
         [
           "Dogs drink water backward, at roller coaster force",
-          1150,
-          66.03
+          1151,
+          73.89
         ]
       ],
       "fracos": [
         [
-          "Why can a gecko walk up glass?",
-          3,
-          10.84
+          "Why do golf balls have dimples?",
+          5,
+          80.23
         ],
         [
           "Spiderweb glue grabs harder if you wash the spider's legs",
@@ -43,11 +43,11 @@
           null
         ]
       ],
-      "retencao_media": 44.1,
-      "retencao_top": 49.0,
-      "retencao_fracos": 37.9,
-      "assistido_s": 19.4,
-      "engajamento_mediano": 0.58
+      "retencao_media": 48.9,
+      "retencao_top": 55.0,
+      "retencao_fracos": 46.7,
+      "assistido_s": 20.8,
+      "engajamento_mediano": 0.55
     },
     "tiktok": {
       "plataforma": "tiktok",
@@ -82,10 +82,10 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "experimento (Shorts curtos com loop, desde 2026-12-20): 9 Shorts novos, mediana 173 views em ~40 h (43.2x a fase da queda, 0.34x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.",
-    "youtube: mediana 39 views. O que mais funcionou: \"Frogs push dinner down with their own eyeballs\" (1246 views); \"Spiderweb glue grabs harder if you wash the spider's legs\" (1215 views); \"Dogs drink water backward, at roller coaster force\" (1150 views, 66% assistido).",
-    "youtube: o que menos funcionou: \"Why can a gecko walk up glass?\" (3); \"Spiderweb glue grabs harder if you wash the spider's legs\" (0).",
-    "youtube: os mais vistos seguram 49.0% do vídeo; os menos vistos, 37.9%. Gancho e ritmo pesam mais que o tema.",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 10 Shorts novos, mediana 188 views em ~40 h (47.1x a fase da queda, 0.38x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.",
+    "youtube: mediana 78 views. O que mais funcionou: \"Frogs push dinner down with their own eyeballs\" (1246 views); \"Spiderweb glue grabs harder if you wash the spider's legs\" (1213 views, 51% assistido); \"Dogs drink water backward, at roller coaster force\" (1151 views, 74% assistido).",
+    "youtube: o que menos funcionou: \"Why do golf balls have dimples?\" (5); \"Spiderweb glue grabs harder if you wash the spider's legs\" (0).",
+    "youtube: os mais vistos seguram 55.0% do vídeo; os menos vistos, 46.7%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 9f 32,5 a 37,6 s (q09, q10): o número do título (735 por segundo) só chega aos 32,5 s, 81% do vídeo. A resposta completa de 'why doesn't it cook itself?' (as pausas esfriam o besouro) só vem aos 35,7 s, 89%. Passa do limite de 70%.; 9b/9c 0 a 2,5 s (q00): o texto diz 'BOMBARDIER BEETLE: 100°C', mas a fala diz só 'If you grab this beetle, ouch.' O resultado concreto (o traseiro dispara, 100 graus) fica para 2,5 a 6,4 s. 'Ouch' é vago, e o texto não diz que 100°C é um jato que sai do bicho. Quem vê mudo lê um nome e uma temperatura soltos.; 7a 0 s (q00): o besouro está grande e reconhecível, mas parado e sem sinal de perigo. Bit sorri com a mão aberta no ar, acima do besouro, e parece apresentar o bicho, não prestes a agarrá-lo.",
     "tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras",
@@ -93,8 +93,8 @@
     "tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c"
   ],
   "avisos": [
-    "\"Frogs push dinner down with their own eyeballs\" ganhou 1246 views em um dia; os outros ganharam 0"
+    "\"Bombardier beetle: up to 735 boiling blasts a second\" ganhou 944 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798717131,
+  "em": 1798729265,
   "data": "2026-12-31"
 }
