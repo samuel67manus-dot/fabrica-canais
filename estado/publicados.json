@@ -764,7 +764,56 @@
       }
     },
     "2027-01-01": {
-      "foco": "corpo-humano"
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "+",
+        "valor": 7.0,
+        "valores": {
+          "palavras_plano": 7.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "passos",
+        "revelacao",
+        "passos",
+        "numero",
+        "comparacao",
+        "revelacao",
+        "revelacao",
+        "passos",
+        "numero",
+        "final"
+      ],
+      "duracao": 39.325,
+      "estrutura": "Teste em casa: 'faz isso agora' e o resultado estranho, depois a explicação",
+      "foco": "corpo-humano",
+      "juiz_problemas": [
+        "9b 0 s (q00): o texto 'SOLUÇO TRANCA: 35 MILÉSIMOS' não diz O QUE tranca. Falta 'garganta', a palavra da surpresa, e quem vê mudo lê uma frase truncada. A cabeça em corte com o cadeado ajuda, mas o texto e a fala não dizem a mesma coisa.",
+        "9c 0-2,8 s: a frase do gancho está inteira, mas só fecha em 2,83 s, um pouco acima dos 2,5 s. O resultado ('sua garganta tranca') só começa em 1,3 s.",
+        "0 s (q00): o título cobre a testa e o topo da cabeça em corte, que é o objeto do assunto."
+      ],
+      "juiz_versao": "v1",
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 8.1,
+      "palavra_chave": "soluço",
+      "pauta": "Por dentro do soluço: o diafragma dá um tranco e a glote fecha de repente",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Soluço: sua garganta tranca em 35 milésimos",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2027-01-01T21:37:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "QMjEfX4cv1A",
+        "ok": true,
+        "url": "https://youtube.com/shorts/QMjEfX4cv1A"
+      }
     }
   },
   "lenda-viva": {
@@ -1003,7 +1052,25 @@
         "url": "https://youtube.com/shorts/uVS5c0ptc6o"
       }
     },
-    "2027-01-01": {}
+    "2027-01-01": {
+      "duracao": 35.133291666666665,
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.9,
+      "pauta": "Simbá, o marujo: a ilha onde ele desembarcou era uma baleia",
+      "roteiro_por": "claude-code",
+      "status": "pronto",
+      "titulo": "Simbá, o Marujo: a ilha onde ele desembarcou abriu o olho",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2027-01-01T22:06:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "JqDdgIe-1fE",
+        "ok": true,
+        "url": "https://youtube.com/shorts/JqDdgIe-1fE"
+      }
+    }
   },
   "living-legend-tales": {
     "2026-12-21": {
@@ -1237,7 +1304,25 @@
         "url": "https://youtube.com/shorts/kE5HQpPnU7E"
       }
     },
-    "2027-01-01": {}
+    "2027-01-01": {
+      "duracao": 31.942291666666666,
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "Simbá, o marujo: a ilha onde ele desembarcou era uma baleia",
+      "roteiro_por": "par",
+      "status": "pronto",
+      "titulo": "Sinbad the Sailor Landed on an Island. It Opened Its Eye.",
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2027-01-02T00:07:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "TLcfzpIx9EM",
+        "ok": true,
+        "url": "https://youtube.com/shorts/TLcfzpIx9EM"
+      }
+    }
   },
   "map-twist": {
     "2026-12-01": {
@@ -4008,6 +4093,7 @@
       }
     },
     "2027-01-01": {
+      "ciclo_tentativas": 1,
       "foco": "bichos-comuns"
     },
     "2027-01-02": {
