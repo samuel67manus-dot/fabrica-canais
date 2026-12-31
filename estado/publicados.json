@@ -4037,6 +4037,49 @@
         "ok": true,
         "url": "https://youtube.com/shorts/dIJyVw4OtZM"
       }
+    },
+    "2027-01-13": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "+",
+        "valor": 7.0,
+        "valores": {
+          "palavras_plano": 7.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "mascote",
+        "passos",
+        "revelacao",
+        "lista",
+        "passos",
+        "numero",
+        "revelacao",
+        "final"
+      ],
+      "duracao": 39.27,
+      "estrutura": "POV: você é o objeto/animal e conta o que sente, na 2ª pessoa",
+      "juiz_problemas": [
+        "9b/7e 0 a 3 s (q00): o gancho abre pelo fato mais batido ('Squirrels forget lunch, oaks grow'). O enterro falso, que é a novidade e abre o título, não está na fala nem no texto e só chega aos 10,4 s.",
+        "7a/9a 0 s (q00): não há bolota no quadro 0. Bit segura um broto com raiz meio escondido entre a mão e a cara do esquilo. Quem vê mudo não entende que o almoço esquecido virou carvalho.",
+        "0 s (q00): o texto do topo ('SQUIRRELS FORGET, OAKS GROW') e a legenda ('SQUIRRELS FORGET LUNCH,') repetem quase as mesmas palavras. O texto do topo não acrescenta surpresa."
+      ],
+      "juiz_versao": "v1",
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 6.0,
+      "palavra_chave": "squirrels",
+      "pauta": "Squirrels plant trees by forgetting where they buried their nuts",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Squirrels fake-bury nuts, then grow oaks by accident",
+      "voltas": 3
     }
   }
 }
