@@ -173,21 +173,34 @@ class Voz:
 
 def narrar(cenas: list[dict], canal: dict, destino: Path) -> tuple[list[dict], list[dict], float]:
     """Gera um único WAV com todas as falas. Devolve (cenas com inicio/duracao, palavras, duração total)."""
+    from . import voz_supertonic
+
+    if voz_supertonic.ligada(canal) and os.environ.get("FABRICA_VOZ") != "teste":  # 31/12: voz nova em português, só com `voz_nova` no yaml
+        try:
+            prontas = [voz_supertonic.falar(c["fala"], canal) for c in cenas]
+            return _montar(cenas, lambda i, _: prontas[i], voz_supertonic.TAXA, destino)
+        except Exception as e:  # sem pacote, sem modelo ou áudio estranho: o vídeo inteiro sai na voz de sempre
+            print(f"[voz] Supertonic indisponível ({e}); uso {canal['voz']}", flush=True)
     voz = Voz(canal["lang_code"], canal["voz"], canal.get("velocidade", 1.0))
     voz.exato = getattr(voz, "exato", False) or (canal.get("motor_25d") or {}).get("motor") in ("maquete", "massinha")
+    return _montar(cenas, lambda _, fala: voz.falar(fala), TAXA, destino)
+
+
+def _montar(cenas: list[dict], falar, taxa: int, destino: Path) -> tuple[list[dict], list[dict], float]:
+    """Junta as falas num WAV só, com as pausas da fábrica. `falar(i, texto)` devolve (áudio, tempos) na taxa dada."""
     blocos, palavras, saida_cenas = [], [], []
     t = INICIO  # 19/12: quase sem respiro: a voz do gancho entra no 1º segundo e o loop não fica mudo
-    blocos.append(np.zeros(int(t * TAXA), dtype=np.float32))
+    blocos.append(np.zeros(int(t * taxa), dtype=np.float32))
     for i, c in enumerate(cenas):
-        audio, tempos = voz.falar(c["fala"])
-        dur = len(audio) / TAXA
+        audio, tempos = falar(i, c["fala"])
+        dur = len(audio) / taxa
         if tempos:
             palavras += [{"t": round(t + p["t"], 3), "d": round(max(0.08, p["d"]), 3), "w": p["w"]} for p in tempos]
         else:
             palavras += _tempos_proporcionais(c["fala"], t, dur)
         pausa = PAUSA if i < len(cenas) - 1 else 0.0  # sem pausa depois da última fala (emenda no gancho)
         saida_cenas.append({**c, "inicio": round(t, 3), "duracao": round(dur + pausa, 3)})
-        blocos += [audio, np.zeros(int(pausa * TAXA), dtype=np.float32)]
+        blocos += [audio, np.zeros(int(pausa * taxa), dtype=np.float32)]
         t += dur + pausa
     final = np.concatenate(blocos)
     pico = float(np.max(np.abs(final))) or 1.0
@@ -196,9 +209,9 @@ def narrar(cenas: list[dict], canal: dict, destino: Path) -> tuple[list[dict], l
     with wave.open(str(destino), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
-        w.setframerate(TAXA)
+        w.setframerate(taxa)
         w.writeframes((final * 32767).astype(np.int16).tobytes())
-    total = len(final) / TAXA + CAUDA  # a cauda curta é onde o vídeo congela no quadro 0 (loop)
+    total = len(final) / taxa + CAUDA  # a cauda curta é onde o vídeo congela no quadro 0 (loop)
     # a última cena segura até o fim (respiro para o loop)
     if saida_cenas:
         saida_cenas[-1]["duracao"] = round(total - saida_cenas[-1]["inicio"], 3)

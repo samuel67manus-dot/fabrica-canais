@@ -10,6 +10,7 @@ voz_edge: pt-BR-AntonioNeural   # a mesma dos episódios 1 e 2
 taxa_edge: "-4%"
 voz: pm_alex                    # Kokoro, só se o edge cair
 lang_code: p
+# voz_nova: {motor: supertonic, voz: M4, velocidade: 0.95}   # 31/12: pronta e desligada; tire o # para ligar, ponha de volta para desligar
 velocidade: 1.0
 handle: "@OsSemManual"
 duracao_alvo: [28, 45]

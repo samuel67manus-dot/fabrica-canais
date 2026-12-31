@@ -24,7 +24,7 @@ import numpy as np
 import soundfile as sf
 from pydantic import BaseModel, Field, ValidationError
 
-from . import estado, juiz, orbita, pauta, prazo
+from . import estado, juiz, orbita, pauta, prazo, voz_supertonic
 from .config import ErroFabrica, carregar_canal, pasta_video
 from .qualidade import checar_video
 from .render import capa, renderizar
@@ -391,30 +391,37 @@ def alinhar(fala: str, pal: list) -> list[tuple[float, float, str]]:
 
 def narrar(falas: list[str], canal: dict, destino: Path) -> tuple[list[dict], list[tuple[float, float, str]], float, str]:
     """Uma frase por vez (o tempo de cada batida sai exato). Edge com espera; se cair, Kokoro em tudo (voz única)."""
-    motor = "edge"
+    motor, taxa, clipes = "edge", TAXA, None
+    if voz_supertonic.ligada(canal):  # 31/12: voz nova em português, só com `voz_nova` no yaml
+        try:
+            clipes = [(a, [(x["t"], x["d"], x["w"]) for x in tp]) for a, tp in (voz_supertonic.falar(f, canal) for f in falas)]
+            motor, taxa = "supertonic", voz_supertonic.TAXA
+        except Exception as e:
+            print(f"[voz] Supertonic indisponível ({e}); uso o edge", flush=True)
+            clipes = None
     try:
-        clipes = _edge(falas, canal["voz_edge"], canal.get("taxa_edge", "-4%"))
+        clipes = clipes or _edge(falas, canal["voz_edge"], canal.get("taxa_edge", "-4%"))
     except Exception as e:
         print(f"[voz] edge indisponível ({e}); uso Kokoro", flush=True)
         clipes, motor = _kokoro(falas, canal), "kokoro"
-    blocos, batidas, palavras, t = [np.zeros(int(INICIO * TAXA), np.float32)], [], [], INICIO
+    blocos, batidas, palavras, t = [np.zeros(int(INICIO * taxa), np.float32)], [], [], INICIO
     for fala, (audio, pal) in zip(falas, clipes):
         pal = alinhar(fala, pal)
         on = np.flatnonzero(np.abs(audio) > 0.012)
         a0, a1 = (on[0], on[-1] + 1) if len(on) else (0, len(audio))
-        a0 = max(0, a0 - int(0.03 * TAXA))
+        a0 = max(0, a0 - int(0.03 * taxa))
         trecho = audio[a0:a1]
-        corte = a0 / TAXA
-        batidas.append({"t": round(t, 3), "d": round(len(trecho) / TAXA, 3)})
+        corte = a0 / taxa
+        batidas.append({"t": round(t, 3), "d": round(len(trecho) / taxa, 3)})
         for (pt, pd, w) in pal:
             palavras.append((round(t + max(0.0, pt - corte), 3), round(pd, 3), w))
-        blocos += [trecho, np.zeros(int(PAUSA * TAXA), np.float32)]
-        t += len(trecho) / TAXA + PAUSA
-    blocos[-1] = np.zeros(int(CAUDA * TAXA), np.float32)
+        blocos += [trecho, np.zeros(int(PAUSA * taxa), np.float32)]
+        t += len(trecho) / taxa + PAUSA
+    blocos[-1] = np.zeros(int(CAUDA * taxa), np.float32)
     voz = np.concatenate(blocos)
     voz = voz / max(1e-6, float(np.abs(voz).max())) * 0.89
-    sf.write(destino, voz, TAXA)
-    return batidas, palavras, len(voz) / TAXA, motor
+    sf.write(destino, voz, taxa)
+    return batidas, palavras, len(voz) / taxa, motor
 
 
 def boca(wav: Path, total: float) -> list[float]:
