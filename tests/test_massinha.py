@@ -303,6 +303,8 @@ def test_contato_preso_e_liga():
     assert all(massinha._ligacoes(1, x) == [] for x in ok)
     ruim = [p(co("balde"), co("ovo", preso="0:boca")), p(co("cavalo"), co("ovo", preso="0:pe")), p(co("cavalo"), co("mangueira")), p(co("cavalo"), co("mangueira", liga="0:nariz>a0")), p(co("cavalo"), co("balde", liga="0>1"))]
     assert all(len(massinha._ligacoes(1, x)) == 1 for x in ruim)
+    na_mao = N(coisas=[co("cavalo")], atores=[N(mao_esq=None, mao_dir="mangueira")])
+    assert "não vai na mão" in massinha._ligacoes(1, na_mao)[0]
     assert {"mangueira", "corda", "canudo"} <= set(massinha.OBJETOS_3D)
 
 

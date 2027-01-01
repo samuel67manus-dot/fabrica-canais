@@ -138,6 +138,10 @@ def _ligacoes(n: int, p) -> list[str]:
             ok = c.obj in CABOS and 2 <= len(pts) <= 3 and all(PONTA.match(x) and (int(x[1]) < len(p.atores) if x[0] == "a" else int(x[0]) < len(p.coisas) and p.coisas[int(x[0])].obj not in CABOS and (":" not in x or bicho(int(x[0])))) for x in pts)
             if not ok:
                 e.append(f"plano {n}: '{c.obj}' " + ("precisa de 'liga' com 2 ou 3 pontos do plano, como '0:nariz>1' ou '0:boca>a0'" if c.obj in CABOS else "não usa 'liga' (só mangueira, corda e canudo)"))
+    for i, a in enumerate(p.atores):
+        for m in (getattr(a, "mao_dir", ""), getattr(a, "mao_esq", "")):
+            if m in CABOS:
+                e.append(f"plano {n}: '{m}' não vai na mão; ponha em 'coisas' com 'liga' chegando no ator, como '0:nariz>a{i}'")
     return e
 
 
