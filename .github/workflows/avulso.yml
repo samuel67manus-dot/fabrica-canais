@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       pedido: { description: "arquivo em avulsos/, sem pasta", required: true }
-      ensaio: { description: "sim = confere tudo e não envia", default: "sim" }
+      ensaio: { description: "sim = confere tudo e não envia; nao = envia; capa = só põe a miniatura no vídeo já agendado (o arquivo cifrado é o JPG)", default: "sim" }
       fila: { description: "principal (canais no ar) ou novos", default: "principal" }
 
 permissions:
@@ -55,7 +55,7 @@ jobs:
       - name: Agendar
         env: { PEDIDO: "${{ github.event.inputs.pedido }}", ENSAIO: "${{ github.event.inputs.ensaio }}" }
         run: |
-          A=(); [ "$ENSAIO" = "nao" ] || A=(--ensaio)
+          A=(); case "$ENSAIO" in nao) ;; capa) A=(--so-capa);; *) A=(--ensaio);; esac
           if [ -f "$RUNNER_TEMP/capa.jpg" ]; then A+=("--capa=$RUNNER_TEMP/capa.jpg"); fi
           set -o pipefail; python ferramentas/agendar_avulso.py "avulsos/$PEDIDO" "$RUNNER_TEMP/video.mp4" "${A[@]}" 2>&1 | tail -20 | tee "$RUNNER_TEMP/saida.txt"
       - name: Gravar estado
