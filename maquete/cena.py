@@ -356,6 +356,7 @@ def pega_em(a, objs, x):
         T_ = Euler((O.LM.TOMBO[o.lm["nome"]], 0, 0)).to_matrix(); return [m @ (T_ @ V(O.LM.esf(o.lm["a"] - .02, k, O.LM.R * 1.06))) for k in (((.28, .10) if x > o.location.x else (.10, .28)) if onde == "agarra" else (-.34, .02))] + [True]  # puxando, as mãos pegam o canto de cima: o vão até o pino fica limpo
     if o.nome_obj == "maquina_moeda": k = m @ (o.mexe2[0].matrix_basis @ V((.02, -.03, .255))); return [k, m @ (o.mexe2[0].matrix_basis @ V((.02, -.03, .20))), True] if onde == "agarra" else [k, None, True] if x > k.x else [None, k, True]
     if o.nome_obj == "tomada": q_ = o.mexe2[0].matrix_basis; return [m @ (q_ @ V((-.085, -.02, .01))), m @ (q_ @ V((.085, -.02, .01))), True]
+    if o.nome_obj == "pensamento": kx, kz = (.055, -.17) if getattr(o, "solta", 0) else (.275, -.04); return [None, m @ V((0, -.05, -.17)), True] if onde == "lado" else [m @ V((-kx, -.06, kz)), m @ V((kx, -.06, kz)), True]  # o balão entre as duas mãos, ou a tesoura de verdade pelos anéis
     if o.nome_obj == "cabo": return [*o.mente["maos"], True] if o.mente["maos"] else None
     pts = O.PEGAS.get((o.nome_obj, onde))
     if not pts: return None
@@ -881,11 +882,14 @@ def coisa(o, objs, p, tl, d, wq, hq, zc, dist):
             if mov == "surge": z -= (1 - mola(max(0, tl - q_ * d))) * .7 * s
         else:  # flutua em cima da cabeça do 1º ator e anda com ele; 'bate' = na hora q bate na parede de cima, cai e quica
             y -= .46 * (mov == "fica" and pr_ == 0); a_ = p["atores"][min(o.get("estrago") or 0, len(p["atores"]) - 1)] if p["atores"] and mov != "fica" else None; c_ = tl - q_ * d; t_ = min(tl, q_ * d) if mov == "bate" else tl; am = a_.get("mov", "fica") if a_ else "fica"
-            if a_: ve = min(300, 640 / d) * (-1 if am.endswith("_esq") else 1) if am.startswith("anda") else 0; x, y = chao_x(a_.get("x", 540) + (t_ - d / 2) * ve, a_.get("prof") or 0, wq), (a_.get("prof") or 0) * FUNDO_Y
+            if a_ and mov != "preso": ve = min(300, 640 / d) * (-1 if am.endswith("_esq") else 1) if am.startswith("anda") else 0; x, y = chao_x(a_.get("x", 540) + (t_ - d / 2) * ve, a_.get("prof") or 0, wq), (a_.get("prof") or 0) * FUNDO_Y
             z = (o.get("y", 0) if 0 < o.get("y", 0) < 400 else 134 + 31 * s) / 100; g_ = .05 * S(tl * 5); z += .03 * S(tl * 4.2); achata = 1
             if mov == "surge": s *= back(c_) if c_ > 0 else 0
             if mov == "bate" and c_ > 0:  # pancada: achata na verga, escorrega e vai ao chão
                 achata = 1 - .45 * math.exp(-c_ / .07); cai = max(0, c_ - .10); ch = .24 * s; alto = z; z = max(ch, alto - 4.9 * cai * cai * 1.5); tq = math.sqrt(max(0, (alto - ch) / 7.35)); z += .16 * abs(S((cai - tq) * 9)) * math.exp(-5 * (cai - tq)) if cai > tq else 0; x -= (1 if ve >= 0 else -1) * min(.55, .9 * cai); g_ = -1.15 * (1 if ve >= 0 else -1) * min(1, cai / .45); r.mexe2[1].scale = (0, 0, 0)
+            if mov == "preso":  # na hora 'q' o porteiro arranca o balão e fica com ele na luva erguida
+                g0 = next((c__ for c__ in p["coisas"] if c__["obj"] == "porteiro"), None); sp = g0.get("tam", 1) * hq / 3.1; pp = g0.get("prof") or 0; a0 = math.radians(g0.get("rumo") or 0); kx, ky = .30 * sp, -.20 * sp; L_ = (chao_x(g0["x"], pp, wq) + kx * math.cos(a0) - ky * S(a0), pp * FUNDO_Y + kx * S(a0) + ky * math.cos(a0), .3 * sp + .17 * sp + .16 * s)
+                k = suaviza(c_ / .16) if c_ > 0 else 0; k = 1 if q_ == 0 else k; x0, y0 = chao_x(o["x"], pr_, wq), pr_ * FUNDO_Y; x, y, z = x0 + (L_[0] - x0) * k, y0 + (L_[1] - y0) * k, z + (L_[2] - z) * k; achata = 1 - .25 * math.exp(-((c_ - .1) / .08) ** 2)
             r.mexe2[0].scale = (achata, 1, 1 + .35 * (1 - achata))
             if mov == "espreme": k = math.exp(-((tl - q_ * d) / .28) ** 2); z -= .42 * k; r.mexe2[0].scale = (1 + .25 * k, 1, 1 - .38 * k)  # abaixa e se aperta para passar
         r.location = (x, y, z); r.rotation_euler = (0, g_, math.radians(o.get("rumo") or 0)); r.scale = (s, s, s)

@@ -87,7 +87,7 @@ def pensamento(r, c, nome=None):
     for x, z, q in ((0, .02, .155), (-.16, .0, .115), (.16, .0, .115), (-.09, .09, .105), (.09, .09, .105), (-.08, -.075, .10), (.09, -.075, .10)):
         esfera("n", q, (x, .02, z), N, (1, .55, 1), g, 30); esfera("b", q + .016, (x, .055, z), B, (1, .45, 1), g, 30)
     it = {"PHONE": "celular", "CAKE": "bolo"}.get(s)
-    if it: h = vazio("item", (0, -.10, .060), g); h.scale = (.52,) * 3; O.FEITOS[it](h, "#ff2f70" if it == "tesoura" else None)
+    if it: h = vazio("item", (0, -.10, .075), g); h.scale = (.44,) * 3; O.FEITOS[it](h, "#ff2f70" if it == "tesoura" else None)
     if s == "SCISSORS":
         h = vazio("item", (0, -.13, .035), g); La, Cb = mat("#56607a", .5), mat("#ff1f6a", .4, verniz=.6)
         for sx in (-1, 1):
@@ -96,7 +96,7 @@ def pensamento(r, c, nome=None):
     if s == "KEYS":
         O_ = mat("#ffb81f", .3, .8); h = vazio("item", (-.02, -.13, .05), g); tubo("aro", [(-.07 + .045 * C(6.2832 * k / 20), 0, .045 * S(6.2832 * k / 20)) for k in range(20)], .014, O_, h, True, lados=12); caixa("haste", (.15, .02, .024), (.05, 0, 0), O_, .005, h)
         for x in (.07, .11): caixa("dente", (.02, .02, .045), (x, 0, -.03), O_, .004, h)
-    if s == "SCISSORS!": g.scale = (0, 0, 0); h = vazio("solta", (0, 0, 0), r); O.FEITOS["tesoura"](h, "#ff2f70"); r.mexe2 = [h, vazio("nada", (0, 0, 0), r)]; return
+    if s == "SCISSORS!": r.solta = 1; g.scale = (0, 0, 0); h = vazio("solta", (0, 0, 0), r); O.FEITOS["tesoura"](h, "#ff2f70"); r.mexe2 = [h, vazio("nada", (0, 0, 0), r)]; return
     if len(s) <= 4 and s in ("?", "WHY?"): texto("w", s, .30 if s == "?" else .15, (0, -.118, .01), mat("#3a1470", .5), prof=.016, pai=g); h = vazio("rabicho", (0, 0, 0), r); [esfera("r", q, (0, 0, z), N, (1, .6, 1), h, 18) for z, q in ((-.215, .030), (-.270, .019))]; r.mexe2 = [g, h]; return
     texto("w", s, .084 if len(s) > 6 else .10, (0, -.118, -.105), mat("#3a1470", .5), prof=.012, pai=g)
     h = vazio("rabicho", (0, 0, 0), r)
