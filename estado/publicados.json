@@ -4580,6 +4580,34 @@
         "url": "https://youtube.com/shorts/B1p9LnFapR4"
       }
     },
+    "2027-01-09": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-09T19:40:00Z",
+        "quando": "2027-01-01T14:41:52+00:00",
+        "titulo": "He was shot dead over hat feathers"
+      },
+      "duracao": 39.98,
+      "palavra_chave": "migratory bird treaty act",
+      "pauta": "piloto: He was shot dead over hat feathers",
+      "status": "pronto",
+      "titulo": "He was shot dead over hat feathers",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-09T19:40:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "0Rx0bgVMXy4",
+        "ok": true,
+        "url": "https://youtube.com/shorts/0Rx0bgVMXy4"
+      }
+    },
     "2027-01-13": {
       "formato": "longo",
       "nota_juiz": 8.1,
