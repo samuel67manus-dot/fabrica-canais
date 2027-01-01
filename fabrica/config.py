@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import re
 from datetime import date, datetime, time, timedelta, timezone
@@ -23,6 +24,16 @@ def regra(nome: str, reserva: str = "") -> str:
     Sem o arquivo, devolve a reserva e a fábrica segue com as regras de sempre."""
     arq = Path(os.environ.get("FABRICA_REGRAS") or RAIZ / "regras_privadas") / f"{nome}.txt"
     return arq.read_text(encoding="utf-8") if arq.is_file() else reserva
+
+
+def exemplo(slug: str) -> dict:
+    """01/01/2027: vídeo do canal que o juiz aprovou ({nota, canal, roteiro, prancheta}), vindo do pacote do dono; {} se não há."""
+    pasta = os.environ.get("FABRICA_EXEMPLOS")
+    for nome in (slug, "map-twist") if pasta else ():
+        arq = Path(pasta) / f"{nome}.json"
+        if arq.is_file():
+            return json.loads(arq.read_text(encoding="utf-8"))
+    return {}
 
 
 def carregar_canal(slug: str) -> dict:

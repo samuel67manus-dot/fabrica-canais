@@ -298,12 +298,12 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     guardado = None    # (rot, origem, cenas, palavras, duracao, nota, motivos) do roteiro já aprovado: a volta refaz só a prancheta
     notas_etapas = []
     melhor_roteiro = None  # (nota, texto da versão, problemas, correções): a reescrita parte da melhor versão, não da última
-    contexto_escritor = contexto
+    contexto_escritor, texto_ok = contexto, ""
     if em_etapas:
         g = gancho.escolher(canal, tema, contexto, pasta, juiz_local, log)
         if g:
             notas_etapas.append({"etapa": "gancho", "nota": g[1], "fala": g[0].fala, "texto": g[0].texto, "objeto": g[0].objeto})
-            contexto_escritor = contexto + gancho.como_contexto(*g)
+            contexto_escritor, texto_ok = contexto + gancho.como_contexto(*g), g[0].texto
             pronto = None  # o roteiro pronto do dia não foi escrito para este gancho
     t_voltas = __import__("time").time()
     for volta in range(1, ITERACOES + 1):
@@ -338,8 +338,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                     origem = "piloto"  # não marca nada na central: o roteiro veio do arquivo do piloto
                 log(f"[volta {volta}/{ITERACOES}] roteiro escrito por {origem}")
             if regras_novas:
-                roteiro.consertar_gancho(rot)
-            erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant, braco)
+                roteiro.consertar_gancho(rot, texto_ok)
+            erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant, braco, **({"texto_ok": texto_ok} if texto_ok else {}))
             for extra in (1, 2) if regras_novas else ():
                 # 28/12: regra de código não gasta volta do juiz (na fila 3 o Mind Bugs perdeu as 5 voltas assim)
                 if not erros:
@@ -353,8 +353,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                 except ErroFabrica:
                     break
                 rot = rot2
-                roteiro.consertar_gancho(rot)
-                erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant, braco)
+                roteiro.consertar_gancho(rot, texto_ok)
+                erros = roteiro.validar_roteiro(rot, canal, recentes, seq_ant, braco, **({"texto_ok": texto_ok} if texto_ok else {}))
             if erros and not roteiro.erros_duros(erros):
                 reserva = (rot, origem)
                 # 28/12 (regras novas): regra leve que sobra depois das 2 reescritas vira aviso; antes segurava a volta e o juiz nem via o vídeo
@@ -427,6 +427,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                                     n = orbita_fatos.montar(canal, rot.model_dump(), cenas, fb, pr, dr25)
                                     return n, orbita_fatos.props(n, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
                                 pr25, p25 = sem_defeito(motor3d, pr25, p25, pasta, _refaz)
+                            melhor_pr = None  # 01/01: (nota, prancheta, props, correções): a próxima tentativa parte da melhor, não da última
                             for tent in range(1, PRANCHETAS + 1) if em_etapas else ():
                                 info = motor3d.parados(p25, pasta)
                                 for q in info:
@@ -442,14 +443,20 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                                 log(f"[volta {volta}] etapa prancheta {tent}/{PRANCHETAS}: juiz {vp.nota}/10"
                                     + (f" ({'; '.join(vp.problemas)})" if vp.problemas else ""))
                                 notas_etapas.append({"volta": volta, "etapa": "prancheta", "nota": vp.nota, "problemas": vp.problemas})
-                                # 01/01: a meta é 8,5; na última tentativa basta a nota que já pode ir ao ar (nota_publica)
-                                if vp.nota >= (juiz.NOTA_APROVA if tent < PRANCHETAS else juiz.minimo_para_ir_ao_ar(canal)):
+                                if vp.nota >= juiz.NOTA_APROVA:
                                     break
-                                feedback_visual = (f"etapa prancheta: o juiz viu um quadro parado por plano e deu {vp.nota}/10 (mínimo "
-                                                   f"{juiz.NOTA_APROVA}). Problemas: {'; '.join(vp.problemas)}. Corrija: {vp.correcoes}")
+                                if melhor_pr is None or vp.nota >= melhor_pr[0]:
+                                    melhor_pr, caiu = (vp.nota, pr25, p25, vp.problemas, vp.correcoes), ""
+                                else:
+                                    caiu = f" A última tentativa caiu para {vp.nota} porque: {'; '.join(vp.problemas[:3])}. Não repita isso: parta da prancheta abaixo."
+                                feedback_visual = (f"etapa prancheta: o juiz viu um quadro parado por plano e deu {melhor_pr[0]}/10 (mínimo "
+                                                   f"{juiz.NOTA_APROVA}). Problemas: {'; '.join(melhor_pr[3])}. Corrija: {melhor_pr[4]}{caiu}")
                                 if tent == PRANCHETAS:
-                                    raise _PranchetaReprovada(pr25, feedback_visual)
-                                pr25 = orbita_fatos.montar(canal, rot.model_dump(), cenas, feedback_visual, pr25, dr25)
+                                    if melhor_pr[0] >= juiz.minimo_para_ir_ao_ar(canal):  # a meta é 8,5; no fim basta a nota que já pode ir ao ar
+                                        pr25, p25 = melhor_pr[1:3]
+                                        break
+                                    raise _PranchetaReprovada(melhor_pr[1], feedback_visual)
+                                pr25 = orbita_fatos.montar(canal, rot.model_dump(), cenas, feedback_visual, melhor_pr[1], dr25)
                                 p25 = orbita_fatos.props(pr25, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
                             if em_maquete:
                                 motor3d.renderizar(p25, pasta / "narracao.wav", video, rascunho=rascunho)

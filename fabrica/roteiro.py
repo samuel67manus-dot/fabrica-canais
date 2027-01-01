@@ -12,7 +12,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from . import limite, skills
-from .config import RAIZ, ErroFabrica, regra
+from .config import RAIZ, ErroFabrica, exemplo, regra
 
 MODELO = os.environ.get("FABRICA_MODELO", "claude-opus-5-5")
 CACHE = RAIZ / ".cache" / "roteiros"
@@ -235,16 +235,20 @@ def regras_novas(canal: dict) -> bool:
     return bool(canal.get("etapas") and PADRAO_85)  # sem o texto do padrão (regras_privadas/), vale a regra de sempre
 
 
-def consertar_gancho(rot) -> bool:
+def consertar_gancho(rot, aprovado: str = "") -> bool:
     """28/12: metade das voltas morria em 'texto do gancho diz outra coisa que a fala' ou 'gancho não diz nem mostra
     a palavra-chave'. O texto sai da própria fala (palavras fortes, na ordem, até 5 palavras e 28 letras) e ganha a
-    palavra-chave quando ela não cabe na fala. Devolve True se trocou."""
+    palavra-chave quando ela não cabe na fala. Devolve True se trocou.
+    01/01/2027: se o juiz já aprovou um texto na etapa do gancho, é ele que volta. As primeiras palavras da fala saíam cortadas
+    ("WALK DEAD STRAIGHT ALONG" no lugar de "STRAIGHT BORDER, WRONG SIDE") e derrubaram as 6 voltas do Map Twist."""
     if not rot.cenas:
         return False
     g, mudou = rot.cenas[0], False
     chave = (getattr(rot, "palavra_chave", "") or "").strip()
     caixa = g.texto.isupper()
-    if len(_raizes(g.texto) - _raizes(g.fala) - _raizes(chave)) > 1:
+    if aprovado and g.texto != aprovado and len(_raizes(g.texto) - _raizes(g.fala) - _raizes(chave)) > 1:
+        g.texto, mudou = aprovado, True
+    elif g.texto != aprovado and len(_raizes(g.texto) - _raizes(g.fala) - _raizes(chave)) > 1:
         fortes = [w for w in re.findall(r"[$€£]?[\w'’.,%]*\w%?", g.fala)
                   if any(ch.isdigit() for ch in w) or (len(w) >= 4 and w.lower() not in PARADAS)]
         novo = ""
@@ -369,7 +373,7 @@ def _pedido(canal: dict, pauta: str, contexto_analise: str, feedback: str) -> st
            "('Trillion seconds ago, mammoths'), e sem palavra inventada" if regras_novas(canal) else "")
         + f". Cada cena: até {orcamento(canal)['cena']} palavras. "
         f"Roteiro acima disso é reprovado sem leitura.\n"
-        + (PADRAO_85 if regras_novas(canal) else "") +
+        + (PADRAO_85 + _modelo(canal) if regras_novas(canal) else "") +
         f"Pauta: {pauta}\n"
     )
     extras = [t for t in canal.get("cenas_extras", []) if t in EXTRAS]
@@ -383,6 +387,17 @@ def _pedido(canal: dict, pauta: str, contexto_analise: str, feedback: str) -> st
     if feedback:
         pedido += f"\nA versão anterior foi reprovada pela checagem automática. Corrija: {feedback}\n"
     return pedido
+
+
+def _modelo(canal: dict) -> str:
+    """01/01/2027: um roteiro que o juiz aprovou (pacote do dono) ensina o tom melhor que regra escrita."""
+    ex = exemplo(canal["slug"])
+    if not ex:
+        return ""
+    r = ex["roteiro"]
+    return (f"\nROTEIRO QUE O JUIZ APROVOU (canal {ex['canal']}, nota {ex['nota']}). Copie o jeito: alguém dentro da situação, frases curtas, uma coisa que se "
+            "opõe e volta, piada na escalada, soco no fim. Não copie o assunto, a piada, o personagem nem a ordem das cenas.\n"
+            f"Título: {r['titulo']}\n" + "\n".join(f"{i}. [{c['tipo']}] {c['fala']}   | tela: {c.get('texto', '')}" for i, c in enumerate(r["cenas"], 1)) + "\n\n")
 
 
 FINAL_LOOP = "- final: fecha o assunto e emenda de volta no gancho, para o vídeo rodar em loop."
@@ -530,7 +545,7 @@ def _palavras(t: str) -> int:
 
 
 def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
-                    seq_anterior: list[str] | tuple = (), braco: str = "") -> list[str]:
+                    seq_anterior: list[str] | tuple = (), braco: str = "", texto_ok: str = "") -> list[str]:
     """Regras em código. Devolve a lista de problemas (vazia = aprovado).
     `recentes`: títulos mais novos do canal, para não repetir o mesmo molde de título."""
     erros: list[str] = []
@@ -567,7 +582,7 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
                 break
         if not 1 <= _palavras(rot.cenas[0].texto) <= 5 or len(rot.cenas[0].texto) > 28:
             erros.append("texto do gancho precisa ter 1 a 5 palavras e até 28 letras (ler mudo no 1º segundo, sem cobrir a legenda)")
-        if len(_raizes(rot.cenas[0].texto) - _raizes(rot.cenas[0].fala) - (_raizes(rot.palavra_chave) if novas else set())) > 1:  # regras novas: a palavra-chave pode vir só no texto
+        if rot.cenas[0].texto != texto_ok and len(_raizes(rot.cenas[0].texto) - _raizes(rot.cenas[0].fala) - (_raizes(rot.palavra_chave) if novas else set())) > 1:  # regras novas: a palavra-chave pode vir só no texto
             # 25/12: o juiz reclamou 3 vezes de texto telegráfico que a fala não diz ('HALF RANGE' x 'fly half as far')
             erros.append("texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz")
     if n and rot.cenas[0].fala.strip() and rot.cenas[0].fala.strip()[-1] not in ".!?…\"'”":

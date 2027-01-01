@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from fabrica import __main__ as m, config, estado, plano  # noqa: E402
+from test_fabrica import rot  # noqa: E402,F401
 
 SEG = date(2027, 1, 4)
 
@@ -41,3 +42,34 @@ def test_canal_novo_sem_motor_para_antes_de_gastar(monkeypatch, tmp_path):
     monkeypatch.setattr(m.maquete, "_ffmaquete", lambda: (_ for _ in ()).throw(config.ErroFabrica("motor maquete: falta compilar")))
     with pytest.raises(config.ErroFabrica, match="falta compilar"): m.produzir("map-twist", date(2099, 1, 5))
     assert not gastos
+
+
+def test_texto_do_gancho_aprovado_nao_e_trocado(rot):  # noqa: F811
+    """01/01: 'STRAIGHT BORDER, WRONG SIDE' virava 'WALK DEAD STRAIGHT ALONG' e o roteiro parava em 7,9 nas 6 voltas."""
+    from fabrica import roteiro
+    c0 = rot.cenas[0]; rot.palavra_chave = "straight border"; c0.fala = "Walk dead straight along the USA-Canada border and you'll switch countries."
+    c0.texto = "STRAIGHT BORDER, WRONG SIDE"; outro = rot.model_copy(deep=True)
+    assert not roteiro.consertar_gancho(rot, "STRAIGHT BORDER, WRONG SIDE") and c0.texto == "STRAIGHT BORDER, WRONG SIDE"
+    outro.cenas[0].texto = "TOTALLY OTHER THING HERE"; assert roteiro.consertar_gancho(outro, "STRAIGHT BORDER, WRONG SIDE") and outro.cenas[0].texto == "STRAIGHT BORDER, WRONG SIDE"
+    diz = "texto do gancho diz outra coisa"; canal = config.carregar_canal("map-twist")
+    assert any(diz in e for e in roteiro.validar_roteiro(rot, canal)) and not any(diz in e for e in roteiro.validar_roteiro(rot, canal, texto_ok=c0.texto))
+
+
+def test_regra_de_forma_vira_conselho_so_no_canal_novo():
+    from fabrica import orbita_fatos as o
+    novo, tiny = config.carregar_canal("map-twist"), config.carregar_canal("tiny-big-facts")
+    for e in ("planos 9 e 10: mesmo fundo e mesmo quadro; troque um dos dois", "menos de 4 cenários diferentes", "plano 20: número e rosto no mesmo lugar; tire o ator"):
+        assert o._so_conselho(novo, e) and not o._so_conselho(tiny, e)
+    for e in ("plano 8: objeto 'prova' não existe no 3D; use um destes: agua", "cena 2: os trechos juntos dão \"a\", mas a fala é \"b\"", "plano 3: trecho vazio"):
+        assert not o._so_conselho(novo, e)
+
+
+def test_exemplo_aprovado_entra_so_com_o_pacote(monkeypatch, tmp_path):
+    import json
+    from fabrica import orbita_fatos as o, roteiro
+    c = config.carregar_canal("scale-shock"); monkeypatch.delenv("FABRICA_EXEMPLOS", raising=False)
+    assert o._modelo(c) == roteiro._modelo(c) == ""
+    (tmp_path / "map-twist.json").write_text(json.dumps({"canal": "Map Twist", "nota": 8.4, "roteiro": {"titulo": "T", "cenas": [{"tipo": "gancho", "fala": "F", "texto": "X"}]}, "prancheta": {"planos": []}}), encoding="utf-8")
+    monkeypatch.setenv("FABRICA_EXEMPLOS", str(tmp_path))
+    assert "nota 8.4" in o._modelo(c) and "[gancho] F" in roteiro._modelo(c)      # sem exemplo do próprio canal, vale o do Map Twist
+    assert o._modelo(config.carregar_canal("corte-das-coisas")) == ""

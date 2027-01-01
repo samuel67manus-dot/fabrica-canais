@@ -23,7 +23,7 @@ import numpy as np
 from pydantic import BaseModel, Field, ValidationError
 
 from . import limite, oficina, orbita, skills
-from .config import ErroFabrica
+from .config import ErroFabrica, exemplo
 from .orbita import Ator, Camera, Coisa, Desenho, Efeito, Figura, Som
 
 PLANOS = (14, 30)
@@ -475,12 +475,35 @@ def _nota_maquete() -> str:
     return maquete.NOTA_PRANCHETA
 
 
+# 01/01/2027: regra de forma da receita 2.5D. Os vídeos de maquete com 8,1 a 8,5 descumprem quase todas (um lugar só que muda, mesmo
+# quadro seguido, número ao lado do rosto, fim que não emenda). No canal com `etapas`, viram conselho: quem decide é o juiz dos quadros.
+CONSELHOS = ("mesmo fundo e mesmo quadro", "menos de 4 cenários", "o 1º e o último plano", "plano 1: no máximo", "número e rosto no mesmo lugar", "usa a pose '",
+             "câmera 'aproxima' em", "faltou usar a câmera", "pelo menos 3 das poses", "usam a profundidade", "falta alguém andando", "os planos das cenas 1 e 2",
+             "têm troca de pose", "o apresentador some", "; o alvo é", "palavras; divida em dois planos", "está no ar (dy", "tem que estar inteiro na tela",
+             "se tapam no quadro 0", "sai cortado na borda", "fica na frente do apresentador", "fica pequeno ou escondido", "pelo menos 3 quadros diferentes",
+             "fica parado no ar")
+
+
+def _so_conselho(canal: dict, erro: str) -> bool:
+    return bool(canal.get("etapas")) and em_3d(canal) and any(c in erro for c in CONSELHOS)
+
+
+def _modelo(canal: dict) -> str:
+    ex = exemplo(canal["slug"]) if em_3d(canal) else {}
+    if not ex:
+        return ""
+    return (f"\nPRANCHETA QUE O JUIZ APROVOU (canal {ex['canal']}, nota {ex['nota']}). Dirija neste nível: um lugar que muda com a história em vez de trocar de lugar "
+            "à toa, objeto com cara e vontade própria, uma ação clara por plano que mostra exatamente o que a fala diz, rosto sempre livre, objeto do assunto inteiro e "
+            "grande no quadro 0. Onde uma regra de forma acima contrariar este exemplo (número de cenários, quadro repetido, número ao lado do rosto, fim que emenda), vale "
+            "o exemplo. Não copie a história, as piadas nem os personagens dele.\n" + json.dumps(ex["prancheta"], ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
 def dirigir(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anterior: PranchetaFato | None = None,
             dr: dict | None = None) -> PranchetaFato:
-    pac = skills.carregar({"skills": {"roteiro": ["fatos-25d"]}}, "roteiro")
+    pac = skills.carregar({"skills": {"roteiro": ["fatos-25d"] + (["fotografia-e-atuacao"] if canal.get("etapas") and os.environ.get("FABRICA_SKILLS") else [])}}, "roteiro")
     if pac.faltando:
         raise ErroFabrica("falta skills/fatos-25d/SKILL.md")
-    pedido = _pedido(canal, rot, cenas, dr)
+    pedido = _pedido(canal, rot, cenas, dr) + _modelo(canal)
     if anterior:
         pedido += "\nPrancheta anterior (edite esta, mantenha o que está certo):\n" + anterior.model_dump_json(exclude_defaults=True) + "\n"
     if feedback:
@@ -523,7 +546,7 @@ def montar(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anteri
         except ErroFabrica as e:
             print(f"[prancheta 2.5D {n}] {e}", flush=True)
             continue
-        erros = validar(pr, canal, cenas, dr)
+        erros = [e for e in validar(pr, canal, cenas, dr) if not _so_conselho(canal, e)]
         if not erros and getattr(pr, "encomendas", None):
             p1 = pr.planos[0]
             erros = oficina.atender(pr.encomendas, {c.obj for c in p1.coisas} | {m for a in p1.atores for m in (a.mao_esq, a.mao_dir) if m}, refaz, motor=_motor(canal))

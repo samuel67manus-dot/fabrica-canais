@@ -4,8 +4,8 @@ O pacote cifrado `regras.bin` mora aqui; a senha é o FABRICA_SEGREDO, que só e
 mais, aleatório). A rodada dos canais novos abre o pacote numa pasta fora do repositório, usa e some com a máquina. Os canais
 no ar não abrem: a régua e as regras deles não mudam.
 
-  python -m fabrica.cofre abrir PASTA         abre e escreve FABRICA_REGRAS e FABRICA_SKILLS no GITHUB_ENV
-  python -m fabrica.cofre fechar PASTA SAIDA  cifra regras/ e skills/ da pasta (só na rodada regras.yml)
+  python -m fabrica.cofre abrir PASTA         abre e escreve FABRICA_REGRAS, FABRICA_SKILLS e FABRICA_EXEMPLOS no GITHUB_ENV
+  python -m fabrica.cofre fechar PASTA SAIDA  cifra regras/, skills/ e exemplos/ da pasta (só na rodada regras.yml)
   python -m fabrica.cofre conferir PASTA...   apaga da saída qualquer arquivo de texto que tenha copiado um trecho das regras
 """
 from __future__ import annotations
@@ -46,7 +46,7 @@ def _openssl(dados: bytes, *modo: str) -> bytes:
 def fechar(pasta: Path, saida: Path) -> None:
     m = io.BytesIO()
     with tarfile.open(fileobj=m, mode="w:gz") as t:
-        for p in sorted([*pasta.glob("regras/*.txt"), *pasta.glob("skills/*/SKILL.md")]):
+        for p in sorted([*pasta.glob("regras/*.txt"), *pasta.glob("skills/*/SKILL.md"), *pasta.glob("exemplos/*.json")]):
             t.add(p, p.relative_to(pasta).as_posix())
     saida.write_bytes(_openssl(m.getvalue(), "-salt"))
 
@@ -58,7 +58,7 @@ def abrir(pasta: Path) -> list[str]:
 
 
 def linhas(pasta: Path) -> set[str]:
-    return {t for p in pasta.rglob("*") if p.is_file() for l in p.read_text(encoding="utf-8").splitlines() if len(t := l.strip()) >= TRECHO}
+    return {t for p in pasta.rglob("*") if p.is_file() and p.suffix != ".json" for l in p.read_text(encoding="utf-8").splitlines() if len(t := l.strip()) >= TRECHO}
 
 
 def conferir(regras: Path, alvos: list[Path]) -> list[Path]:
@@ -80,7 +80,7 @@ if __name__ == "__main__":
         pasta.mkdir(parents=True, exist_ok=True)
         print("[cofre] regras abertas:", len(abrir(pasta)), "arquivos")
         with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
-            f.write(f"FABRICA_REGRAS={pasta / 'regras'}\nFABRICA_SKILLS={pasta / 'skills'}\n")
+            f.write(f"FABRICA_REGRAS={pasta / 'regras'}\nFABRICA_SKILLS={pasta / 'skills'}\nFABRICA_EXEMPLOS={pasta / 'exemplos'}\n")
     elif cmd == "fechar":
         fechar(pasta, Path(sys.argv[3])); print("[cofre] fechado:", Path(sys.argv[3]).stat().st_size, "bytes")
     elif cmd == "conferir":
