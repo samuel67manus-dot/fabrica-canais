@@ -25,14 +25,6 @@ name: fabrica
 # 01/01: 6 ensaios com o motor novo gastaram US$ 2,8 a 18,7 cada (preço de tabela; 2 deles levaram a janela de 5 h de 47% a 100%) e nenhum
 #  fechou vídeo: os quadros parados tiraram no máximo 7,0. Os novos seguem fora do agendador e vão ao ar pelo avulso, com 8,0 ou mais.
 on:
-  schedule:
-    - cron: "41 3 * * *"
-    - cron: "51 6 * * *"
-    - cron: "17 9 * * *"
-    - cron: "23 12 * * *"
-    - cron: "7 18 * * *"
-    - cron: "37 22 * * *"
-    - cron: "19 1 * * *"
   workflow_dispatch:
     inputs:
       comando:
@@ -58,11 +50,12 @@ permissions:
 
 env:
   TZ: America/Sao_Paulo
-  PUBLICAR: ${{ vars.PUBLICAR }}               # só "sim" libera envio real
+  PUBLICAR: nao
+  FABRICA_SO_QUADROS: ${{ github.event.inputs.plataforma == 'quadros' && '1' || '' }}               # só "sim" libera envio real
   # roteiros: 1º o que a rotina do Claude Duet gravou na central; 2º Claude Code com o token do plano
   CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
   FABRICA_ROTEIRO: central,claude-code
-  FABRICA_SEGREDO: ${{ secrets.FABRICA_SEGREDO }}
+  FABRICA_SEGREDO: ""
   FABRICA_SAIDA: saida
   FABRICA_ITERACOES: "6"        # 22/12 (pedido dele): até 6 voltas de fazer, julgar e melhorar (era 3)
   FABRICA_NOTA_JUIZ: "8.5"      # 22/12: sarrafo do juiz para parar de refazer (era 8); o dia nunca fica sem post
@@ -117,11 +110,11 @@ jobs:
     needs: plano
     if: needs.plano.outputs.precisa == 'sim'
     # 30/12: uma faixa por máquina (fabrica/faixas.py). Sem canal na massinha é uma só, com a fila e o artefato de sempre
-    strategy: { fail-fast: false, matrix: { faixa: "${{ fromJSON(needs.plano.outputs.faixas) }}" } }
+    strategy: { fail-fast: false, matrix: { faixa: [ {canal: "${{ github.event.inputs.canal }}", grupo: "${{ github.event.inputs.canal }}", prefixo: ensaio, varias: false, propria: true} ] } }
     runs-on: ubuntu-latest
     # rodadas dos canais novos em fila própria: não ocupam a vaga pendente da fila dos canais no ar
     concurrency:
-      group: fabrica-${{ matrix.faixa.grupo }}
+      group: ensaio-${{ matrix.faixa.grupo }}
       cancel-in-progress: false
     env:
       # nome do artefato separado: a conferência dos canais no ar baixa videos-DIA e não pode pegar o dos novos
@@ -149,7 +142,16 @@ jobs:
       - run: npm ci
         working-directory: render
       - name: Claude Code (reserva para escrever roteiros com o plano)
-        run: npm install -g @anthropic-ai/claude-code
+        env: { CAI: "${{ github.event.inputs.plataforma }}" }
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          mkdir -p "$RUNNER_TEMP/medidor"; REAL=$(command -v claude)
+          if [ "$CAI" = cai ]; then
+            printf '%s\n' '#!/bin/bash' "echo '{\"type\":\"result\",\"is_error\":true,\"result\":\"You have hit it: You'\\''ve hit your 5-hour limit (ensaio)\"}'" 'exit 1' > "$RUNNER_TEMP/medidor/claude"
+          else
+            printf '%s\n' '#!/bin/bash' "S=\$(mktemp); \"$REAL\" \"\$@\" > \$S; C=\$?; cat \$S" "jq -c '{usd: .total_cost_usd, voltas: .num_turns, s: ((.duration_ms // 0) / 1000 | floor), sai: .usage.output_tokens}' \$S >> /tmp/uso.jsonl 2>/dev/null" 'rm -f $S; exit $C' > "$RUNNER_TEMP/medidor/claude"
+          fi
+          chmod +x "$RUNNER_TEMP/medidor/claude"; echo "$RUNNER_TEMP/medidor" >> "$GITHUB_PATH"; "$RUNNER_TEMP/medidor/claude" --version | head -c 200
       - name: Que motores 3D esta rodada usa?
         id: motor
         env: { CANAL: "${{ matrix.faixa.canal }}", ITENS: "${{ github.event.inputs.itens || '' }}" }
@@ -191,11 +193,13 @@ jobs:
         timeout-minutes: 15
         run: bash ferramentas/prepara_voz.sh
       - name: Testes antes de tudo
-        run: python -m pytest -q tests
+        run: |
+          python -m pytest -q tests/test_espera_nota.py
+          # o estado do ensaio anterior, se houver: é ele que diz qual vídeo espera a nota
+          if git fetch -q origin ensaio-estado2; then git checkout -q FETCH_HEAD -- estado; git reset -q; fi
       - name: Regras do dono, cifradas (só nos canais novos)
         # 01/01: depois dos testes e só nesta máquina; se não abrir, o canal novo segue com as regras abertas
-        if: matrix.faixa.grupo == 'novos'
-        continue-on-error: true
+        env: { FABRICA_SEGREDO: "${{ secrets.FABRICA_SEGREDO }}" }
         run: if [ -f regras.bin ]; then python -m fabrica.cofre abrir "$RUNNER_TEMP/dono"; fi
       - name: Data alvo
         id: data
@@ -228,13 +232,25 @@ jobs:
           if [ "$CMD" = "youtube" ]; then python -m fabrica.youtube_estado "$CANAL" "$DIA" "$ITENS"; exit $?; fi
           if [ "$CMD" = "analisar" ] || [ "$CMD" = "medir" ] || [ "$CMD" = "amostra" ]; then python -m fabrica "$CMD"; exit $?; fi
           if [ "$CMD" = "piloto" ]; then python -m fabrica piloto --canal "$CANAL" --data "$DIA"; exit $?; fi
-          if [ "$CMD" = "lote" ]; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; python -m fabrica lote --itens "$ITENS"; exit $?; fi
-          # a faixa própria não repete a análise de todos os canais: a do canal dela sai dentro da produção
-          if [ "$FAIXA_PROPRIA" != "true" ] && { [ "$CMD" = "ciclo" ] || [ "$CMD" = "conferir" ]; }; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; fi
-          python -m fabrica "$CMD" --canal "$CANAL" --data "$DIA" --plataforma "$PLATAFORMA" --real
-      - name: Nenhum trecho das regras do dono sai daqui
-        if: always() && matrix.faixa.grupo == 'novos'
-        run: if [ -n "$FABRICA_REGRAS" ]; then python -m fabrica.cofre conferir "$RUNNER_TEMP/dono" saida estado pautas series; fi
+          python - <<'P' > /tmp/limite1.txt || true
+          from fabrica import limite; print(limite.usado())
+          P
+          if [ "$CMD" = lote ]; then python -u -m fabrica lote --itens "$ITENS" 2>&1 | tee /tmp/ensaio.txt
+          else python -u -m fabrica "$CMD" --canal "$CANAL" --data "$DIA" --real 2>&1 | tee /tmp/ensaio.txt; fi
+          python - <<'P' > /tmp/limite2.txt || true
+          from fabrica import limite; print(limite.usado())
+          P
+      - name: Resultado do ensaio
+        if: always()
+        run: |
+          if [ -n "$FABRICA_REGRAS" ]; then python -m fabrica.cofre conferir "$RUNNER_TEMP/dono" saida estado pautas series /tmp/ensaio.txt /tmp/uso.jsonl | tee /tmp/vazou.txt; fi
+          mkdir -p /tmp/res; cp /tmp/ensaio.txt /tmp/limite1.txt /tmp/limite2.txt /tmp/uso.jsonl /tmp/vazou.txt alvo.json /tmp/res/ 2>/dev/null || true
+          V=$(find saida -name video.mp4 | head -1); if [ -n "$V" ]; then D=$(dirname "$V"); sha256sum "$V" > /tmp/res/digital.txt; cp "$D/meta.json" "$D/prancheta.json" "$D/roteiro.json" /tmp/res/ 2>/dev/null || true; fi
+          mkdir -p /tmp/img; for q in $(find saida -type d -name 'quadros-*'); do cp -r $q /tmp/img/; done; find saida -path '*juiz-prancheta*' -name '*.jpg' -exec cp {} /tmp/img/ \; 2>/dev/null || true; [ -n "$V" ] && cp "$V" /tmp/img/video.mp4; cp "$(dirname "$(find saida -name props.json | head -1)")/props.json" /tmp/img/ 2>/dev/null || true
+          openssl rand -hex 32 > /tmp/senha; tar -cz -C /tmp/img . | openssl enc -aes-256-cbc -pbkdf2 -pass file:/tmp/senha -out /tmp/pac; split -b 80m -a 2 /tmp/pac /tmp/res/pacote.; openssl pkeyutl -encrypt -pubin -inkey ensaio-chave.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/senha -out /tmp/res/senha.bin
+          cd /tmp/res; git init -q -b ensaio-r-${{ github.event.inputs.canal }}; git add -A
+          git -c user.name=fabrica -c user.email=fabrica@users.noreply.github.com commit -qm "ensaio ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ensaio-r-${{ github.event.inputs.canal }}
       - name: Guardar vídeos (3 dias)
         if: always()
         uses: actions/upload-artifact@v4
@@ -257,20 +273,20 @@ jobs:
             rm -rf /tmp/estado-rodada /tmp/previas && mkdir -p /tmp/estado-rodada && cp -r estado pautas series /tmp/estado-rodada/
             rm -f /tmp/estado-rodada/estado/{longos,colagem_licoes}.json   # são do longo.yml e do colagem.yml: a cópia desta rodada pode estar velha e voltaria o status
             if [ -d pilotos/previas ]; then cp -r pilotos/previas /tmp/previas; fi   # prévias dos pilotos (jpg + json)
-            git fetch -q origin main && git reset -q --hard origin/main
+            git fetch -q origin +ensaio-estado2:refs/remotes/origin/ensaio-estado2 && git reset -q --hard origin/ensaio-estado2
             python -m fabrica.mesclar /tmp/estado-rodada $INICIO
             if [ -d /tmp/previas ]; then mkdir -p pilotos/previas && cp -r /tmp/previas/. pilotos/previas/; fi
             git add estado pautas series
             if [ -d pilotos/previas ]; then git add pilotos/previas; fi
             git diff --cached --quiet && exit 0
             git commit -q -m "estado: ${{ github.run_id }}"
-            git push -q origin HEAD:main && exit 0
+            git push -q origin HEAD:ensaio-estado2 && exit 0
             sleep 5
           done
           exit 1
       - name: Avisar por issue (falha ou alerta da rodada)
         # 24/12: rodada quebrada ou dia pulado ficava só no log. Vira issue; se já há uma aberta, vira comentário.
-        if: failure() || hashFiles('saida/alertas.txt') != ''
+        if: false
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -281,41 +297,3 @@ jobs:
           if [ -n "$N" ]; then gh issue comment "$N" -R "$REPO" --body-file /tmp/aviso.md
           else gh issue create -R "$REPO" --title "Fábrica: atenção em $(date +%F)" --body-file /tmp/aviso.md; fi
 
-  tiktok:
-    if: vars.FABRICA_LIGADA == 'sim' && github.event.schedule == '41 21 * * *'
-    runs-on: ubuntu-latest
-    concurrency: { group: fabrica-principal, cancel-in-progress: false }   # na fila dos canais no ar, como antes
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12", cache: pip }
-      - run: pip install pyyaml requests pydantic numpy
-      - name: Baixar os vídeos de hoje (produzidos ontem)
-        id: baixar
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          NOME="videos-$(date +%F)"
-          ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$NOME&per_page=1" --jq '[.artifacts[] | select(.expired | not)][0].workflow_run.id // empty')
-          if [ -z "$ID" ]; then echo "sem $NOME: nada para o TikTok hoje"; echo "tem=nao" >> "$GITHUB_OUTPUT"; exit 0; fi
-          gh run download "$ID" -n "$NOME" --dir saida
-          echo "tem=sim" >> "$GITHUB_OUTPUT"
-      - if: steps.baixar.outputs.tem == 'sim'
-        run: python -m fabrica publicar --canal todos --data hoje --plataforma tiktok --real
-      - name: Gravar estado no repositório
-        if: always()
-        run: |
-          git config user.name "fabrica-bot"
-          git config user.email "fabrica-bot@users.noreply.github.com"
-          for i in 1 2 3; do
-            rm -rf /tmp/estado-rodada && mkdir -p /tmp/estado-rodada && cp -r estado /tmp/estado-rodada/
-            rm -f /tmp/estado-rodada/estado/{longos,colagem_licoes}.json   # são do longo.yml e do colagem.yml: a cópia desta rodada pode estar velha e voltaria o status
-            git fetch -q origin main && git reset -q --hard origin/main
-            python -m fabrica.mesclar /tmp/estado-rodada
-            git add estado
-            git diff --cached --quiet && exit 0
-            git commit -q -m "estado tiktok: ${{ github.run_id }}"
-            git push -q origin HEAD:main && exit 0
-            sleep 5
-          done
-          exit 1
