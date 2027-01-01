@@ -1002,21 +1002,21 @@ def test_banco_de_lendas_tem_regiao_em_todas_as_linhas():
 NOVOS = ["map-twist", "mind-bugs", "price-time-machine", "scale-shock"]
 
 
-def test_canal_novo_roda_no_ciclo_mas_nao_publica():
-    # 22/12: os 4 canais existem no YouTube (ele criou). Entram no ciclo; publicar segue false até o sim dele.
+def test_canal_novo_roda_no_ciclo_e_so_publica_com_a_nota():
+    # 22/12: os 4 canais existem no YouTube (ele criou). 01/01/2027: ele liberou, com nota 8,0 ou mais.
     from fabrica import config as cfg
     for s in NOVOS:
         assert s in cfg.canais_cadastrados() and s in cfg.todos_canais("novos") and s in cfg.canais_ativos()
         assert s not in cfg.todos_canais()          # a rodada das 10:00 (canais no ar) não cresce
         c = cfg.carregar_canal(s)
-        assert c["ativo"] is True and c["publicar"] is False
+        assert c["ativo"] is True and c["so_com_nota"] is True and c["nota_publica"] == 8.0
         assert c["youtube"]["channel_id"].startswith("UC") and len(c["youtube"]["channel_id"]) == 24
         os.environ["PUBLICAR"] = "sim"
         try:
             pode, _ = cfg.pode_publicar(c, real=True)
         finally:
             os.environ.pop("PUBLICAR", None)
-        assert not pode
+        assert pode is c["publicar"]
 
 
 def test_canal_inativo_nunca_publica(monkeypatch):
@@ -1876,10 +1876,10 @@ def test_canal_novo_abaixo_da_nota_nao_vai_ao_ar(monkeypatch, tmp_path, rot):
     assert m2.produzir("tiny-big-facts", date(2026, 12, 25))["status"] == "pronto"
 
 
-def test_os_4_canais_novos_so_com_nota_e_sem_publicar():
+def test_os_4_canais_novos_so_com_nota():
     for s in ("scale-shock", "map-twist", "price-time-machine", "mind-bugs"):
         c = config.carregar_canal(s)
-        assert c["so_com_nota"] is True and c["publicar"] is False and config.grupo_canal(s) == "novos"
+        assert c["so_com_nota"] is True and c["nota_publica"] == 8.0 and config.grupo_canal(s) == "novos"
         assert (c.get("motor_25d") or {}).get("ligado")
     assert set(config.todos_canais("novos")) >= {"scale-shock", "map-twist", "price-time-machine", "mind-bugs"}
 

@@ -111,7 +111,7 @@ def test_novidades_da_maquete_nao_mudam_os_canais_no_ar():
         assert roteiro.orcamento(c)["gancho"] == int(2.6 * roteiro.palavras_por_segundo(c))
     for slug in ("map-twist", "mind-bugs", "price-time-machine", "scale-shock"):
         c = config.carregar_canal(slug)
-        assert orbita_fatos.em_3d(c) and c["publicar"] is False
+        assert orbita_fatos.em_3d(c) and c["so_com_nota"]
         if not roteiro.PADRAO_85:  # repositório público: sem regras_privadas/ o canal novo segue as regras de sempre
             assert not roteiro.regras_novas(c) and "rodar em loop" in roteiro._sistema(c); continue
         assert roteiro.regras_novas(c)

@@ -14,10 +14,11 @@ RENDER = config.RAIZ / "render"
 MOTORES = [s for s in config.canais_cadastrados() if config.carregar_canal(s).get("motor_25d")]
 
 
-def test_os_quatro_canais_novos_tem_motor_e_seguem_sem_publicar():
+def test_os_quatro_canais_novos_tem_motor_e_so_publicam_com_nota():
     assert {"scale-shock", "map-twist", "price-time-machine", "mind-bugs"} <= set(MOTORES)
     for slug in ("scale-shock", "map-twist", "price-time-machine", "mind-bugs"):
-        assert config.carregar_canal(slug)["publicar"] is False, slug
+        c = config.carregar_canal(slug)
+        assert c["so_com_nota"] and c["nota_publica"] == 8.0, slug   # 01/01/2027: liberados pelo dono no YouTube, só com nota 8,0 ou mais
 
 
 @pytest.mark.parametrize("slug", MOTORES)
