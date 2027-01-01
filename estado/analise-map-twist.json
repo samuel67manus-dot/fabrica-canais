@@ -13,13 +13,11 @@
     }
   },
   "fabrica": {
-    "feitos": 12,
+    "feitos": 13,
     "problemas_recentes": [
-      "9b 0 s (q00): o texto 'LESOTHO: 1 / NEIGHBOUR, 360°' quebra entre o '1' e 'NEIGHBOUR' e lê como placar. '360°' é abstrato, e a palavra que cria a surpresa na fala ('trapped') só aparece na legenda pequena.",
-      "9a 0 s (q00): o mapa é grande e Lesoto está no lugar certo, mas a África do Sul é uma forma mostarda sem nome nem bandeira. Quem vê mudo pode não saber qual é o vizinho. A bandeira de Lesoto também está escurecida (branco virou cinza).",
-      "9e 3,7 s (q01): a fala é 'Whichever way you leave' e o quadro mostra Pina cortada na borda esquerda, uma estrada vazia e placas em branco (azul e vermelha). Nesse quadro não há Lesoto nem bandeira sul-africana, e o objeto do gancho some antes dos 6 s (7b).",
       "9b 0 s (q00): o texto 'EXIT POINT ROBERTS? PASSPORT' é legível, mas truncado. A surpresa (solo americano, saída só pelo Canadá, 4 travessias) não está escrita. Quem não conhece Point Roberts não entende o que há de estranho.",
-      "0 s (q00): a cena descreve Pina com o passaporte na mão, mas ele não aparece no quadro. As duas mãos estão abertas ou fora da tela, e o objeto citado no texto falta justamente no quadro que o feed mostra."
+      "0 s (q00): a cena descreve Pina com o passaporte na mão, mas ele não aparece no quadro. As duas mãos estão abertas ou fora da tela, e o objeto citado no texto falta justamente no quadro que o feed mostra.",
+      "9c 0-3,4 s: 'If you exit Point Roberts, passport!' é telegráfica e não fecha como frase. Falta o verbo e falta o absurdo; o contraste EUA/Canadá só se completa aos 7,7 s."
     ]
   },
   "tendencias": [
@@ -31,12 +29,12 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): o texto 'LESOTHO: 1 / NEIGHBOUR, 360°' quebra entre o '1' e 'NEIGHBOUR' e lê como placar. '360°' é abstrato, e a palavra que cria a surpresa na fala ('trapped') só aparece na legenda pequena.; 9a 0 s (q00): o mapa é grande e Lesoto está no lugar certo, mas a África do Sul é uma forma mostarda sem nome nem bandeira. Quem vê mudo pode não saber qual é o vizinho. A bandeira de Lesoto também está escurecida (branco virou cinza).; 9e 3,7 s (q01): a fala é 'Whichever way you leave' e o quadro mostra Pina cortada na borda esquerda, uma estrada vazia e placas em branco (azul e vermelha). Nesse quadro não há Lesoto nem bandeira sul-africana, e o objeto do gancho some antes dos 6 s (7b).",
+    "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): o texto 'EXIT POINT ROBERTS? PASSPORT' é legível, mas truncado. A surpresa (solo americano, saída só pelo Canadá, 4 travessias) não está escrita. Quem não conhece Point Roberts não entende o que há de estranho.; 0 s (q00): a cena descreve Pina com o passaporte na mão, mas ele não aparece no quadro. As duas mãos estão abertas ou fora da tela, e o objeto citado no texto falta justamente no quadro que o feed mostra.; 9c 0-3,4 s: 'If you exit Point Roberts, passport!' é telegráfica e não fecha como frase. Falta o verbo e falta o absurdo; o contraste EUA/Canadá só se completa aos 7,7 s.",
     "tendência (2026-12-29): Tema quente: tamanho real vs. Mercator. Em 4/set/2026 a ONU aprovou (164 votos, não vinculante) incentivar o mapa Equal Earth. Número para o roteiro: a África 🌍 tem ~30,3 milhões de km², cerca de 14x ",
     "tendência (2026-12-29): Gancho: abra já no mapa com bandeiras e uma afirmação estranha em texto grande, e só revele o país no fim. O vídeo de geografia mais visto no ranking do TikTok de out/2026 (5,9 mi de views, 11 s) fez ",
     "tendência (2026-12-29): Formatos em alta no mesmo ranking: escala ou ranking em que o espectador procura o próprio país (5,0 mi), rota mais rápida resolvida no mapa (3,8 mi) e países ou fronteiras que sumiram, comparados ao "
   ],
   "avisos": [],
-  "em": 1798818378,
+  "em": 1798847038,
   "data": "2027-01-01"
 }
