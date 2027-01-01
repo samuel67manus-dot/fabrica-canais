@@ -21,9 +21,9 @@ name: fabrica
 #  ciclo (vídeos de AMANHÃ): 03:41, 06:51, 09:17 e 12:23 UTC. conferir (hoje e amanhã): 18:07, 22:37 e 01:19 UTC.
 #  Cada canal tenta no máximo 3 vezes por dia (ciclo_tentativas no estado), para não gastar uso do Claude sem fim.
 # 29/12: a rodada dos 4 canais novos (15:13 UTC) saiu do agendador até o motor novo entrar: gastava quase metade do
-#  uso do Claude com o visual antigo e nenhum vídeo chegava a 8,5.
-# 01/01: voltou, a pedido do dono, com reserva às 20:43 UTC. Cada canal novo tem 3 dias fixos por semana (`dias_semana` no yaml) e só
-#  roda com folga no limite do Claude (fabrica/limite.py); vai ao ar com 8,0 ou mais.
+#  uso do Claude com o visual antigo e nenhum vídeo chegava a 8,5. Para religar, devolva a linha "13 15 * * *".
+# 01/01: 6 ensaios com o motor novo gastaram US$ 2,8 a 18,7 cada (preço de tabela; 2 deles levaram a janela de 5 h de 47% a 100%) e nenhum
+#  fechou vídeo: os quadros parados tiraram no máximo 7,0. Os novos seguem fora do agendador e vão ao ar pelo avulso, com 8,0 ou mais.
 on:
   schedule:
     - cron: "41 3 * * *"
@@ -33,8 +33,6 @@ on:
     - cron: "7 18 * * *"
     - cron: "37 22 * * *"
     - cron: "19 1 * * *"
-    - cron: "13 15 * * *"   # canais novos
-    - cron: "43 20 * * *"   # canais novos, reserva
   workflow_dispatch:
     inputs:
       comando:
@@ -89,9 +87,9 @@ jobs:
       - name: Comando, canal e dia
         id: p
         env:
-          CMD: ${{ github.event.inputs.comando || ((github.event.schedule == '41 3 * * *' || github.event.schedule == '51 6 * * *' || github.event.schedule == '17 9 * * *' || github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *' || github.event.schedule == '43 20 * * *') && 'ciclo' || 'conferir') }}
-          CANAL: ${{ github.event.inputs.canal || ((github.event.schedule == '13 15 * * *' || github.event.schedule == '43 20 * * *') && 'novos' || 'todos') }}
-          ENTRADA_DATA: ${{ github.event.inputs.data || ((github.event.schedule == '41 3 * * *' || github.event.schedule == '51 6 * * *' || github.event.schedule == '17 9 * * *' || github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *' || github.event.schedule == '43 20 * * *') && 'amanha' || 'hoje') }}
+          CMD: ${{ github.event.inputs.comando || ((github.event.schedule == '41 3 * * *' || github.event.schedule == '51 6 * * *' || github.event.schedule == '17 9 * * *' || github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *') && 'ciclo' || 'conferir') }}
+          CANAL: ${{ github.event.inputs.canal || (github.event.schedule == '13 15 * * *' && 'novos' || 'todos') }}
+          ENTRADA_DATA: ${{ github.event.inputs.data || ((github.event.schedule == '41 3 * * *' || github.event.schedule == '51 6 * * *' || github.event.schedule == '17 9 * * *' || github.event.schedule == '23 12 * * *' || github.event.schedule == '13 15 * * *') && 'amanha' || 'hoje') }}
         run: |
           D="$ENTRADA_DATA"
           case "$D" in amanha) D=$(date -d tomorrow +%F);; hoje) D=$(date +%F);; esac

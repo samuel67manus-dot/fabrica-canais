@@ -61,3 +61,17 @@ def test_quadros_abaixo_do_piso_nao_sao_renderizados(mundo):
 def test_porta_aberta_nao_poe_no_ar_video_abaixo_de_8(mundo):
     mundo |= {"textos": [8.1, 8.1], "quadros": [7.8] * 2, "video": 7.9}
     assert m.produzir("map-twist", DIA)["status"] == "abaixo_da_nota"
+
+
+def test_canal_novo_para_no_meio_quando_gasta_a_parte_dele(mundo, monkeypatch):
+    """01/01: dois ensaios sem vídeo levaram a janela de 5 h de 47% a 100%; agora a conta é refeita a cada tentativa, e a do dia conta."""
+    mundo |= {"textos": [8.1], "quadros": [6.0, 6.0]}
+    lidas = iter(["", "55% da janela de 5 h já usada"]); monkeypatch.setattr(m.limite, "motivo", lambda *a, **k: next(lidas))
+    with pytest.raises(config.ErroFabrica, match="55%") as e: m.produzir("map-twist", DIA)
+    assert not isinstance(e.value, m.limite.LimiteClaude) and mundo["render"] == 0 and len(mundo["montadas"]) == 2
+
+
+def test_canal_novo_sem_video_para_em_3_voltas(mundo, monkeypatch):
+    monkeypatch.setattr(m, "ITERACOES", 6); mundo |= {"textos": [8.1], "quadros": [6.0] * 9}
+    with pytest.raises(config.ErroFabrica, match="3 voltas sem fechar"): m.produzir("map-twist", DIA)
+    assert mundo["quadros"] == []

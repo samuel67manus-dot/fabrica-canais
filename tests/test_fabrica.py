@@ -1479,7 +1479,7 @@ def test_workflow_sem_as_rodadas_cortadas_e_com_alerta():
     wf = yaml.safe_load((Path(__file__).parent.parent / ".github/workflows/fabrica.yml").read_text(encoding="utf-8"))
     crons = [c["cron"] for c in wf[True]["schedule"]]
     # 24/12 saiu o TikTok; 29/12 mais horários de ciclo e conferência (a fábrica se recupera sozinha) e os novos pausados
-    assert crons == ["41 3 * * *", "51 6 * * *", "17 9 * * *", "23 12 * * *", "7 18 * * *", "37 22 * * *", "19 1 * * *", "13 15 * * *", "43 20 * * *"]   # 01/01: os novos voltaram
+    assert crons == ["41 3 * * *", "51 6 * * *", "17 9 * * *", "23 12 * * *", "7 18 * * *", "37 22 * * *", "19 1 * * *"]
     assert "tiktok" in wf["jobs"] and wf["permissions"]["issues"] == "write"
     passos = wf["jobs"]["produzir"]["steps"]
     assert passos[-2]["name"].startswith("Gravar estado") and "alertas.txt" in passos[-1]["if"] and "failure()" in passos[-1]["if"]
@@ -2028,9 +2028,7 @@ def test_workflow_plano_leve_decide_a_rodada():
     assert pr["needs"] == "plano" and pr["if"] == "needs.plano.outputs.precisa == 'sim'"
     assert "FABRICA_LIGADA" in pl["if"] and pl["timeout-minutes"] <= 10
     assert "fabrica.plano" in pl["steps"][-1]["run"] and "workflow_dispatch" in pl["steps"][-1]["run"]
-    assert {"13 15 * * *", "43 20 * * *"} <= {c["cron"] for c in wf[True]["schedule"]}   # 01/01: canais novos de volta, a pedido do dono
-    env = next(p["env"] for p in pl["steps"] if p.get("id") == "p")
-    assert all(f"github.event.schedule == '{c}'" in env[k] for c in ("13 15 * * *", "43 20 * * *") for k in ("CMD", "CANAL", "ENTRADA_DATA"))
+    assert "13 15 * * *" not in [c["cron"] for c in wf[True]["schedule"]]   # canais novos pausados até o motor novo
     texto = (Path(__file__).parent.parent / "fabrica/plano.py").read_text(encoding="utf-8")
     assert "from .__main__" not in texto                                      # o job leve só tem PyYAML
 

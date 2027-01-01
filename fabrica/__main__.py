@@ -36,6 +36,7 @@ INTERVALO_MIN_H = 4  # horas mínimas entre dois Shorts do mesmo canal
 ITERACOES = max(1, min(9, int(os.environ.get("FABRICA_ITERACOES", "6"))))  # pedido dele (22/12): mais voltas (era 3)
 PRANCHETAS = max(1, int(os.environ.get("FABRICA_PRANCHETAS", "3")))  # tentativas de prancheta por volta, julgadas em quadros parados
 UMA_JULGADA = bool(os.environ.get("FABRICA_UMA_JULGADA"))  # prova da rotina de melhoria: para no primeiro vídeo julgado
+VOLTAS_SEM_VIDEO = 3  # 01/01: canal com etapas que não fechou vídeo em 3 voltas para (eram 6, e cada uma custa ~US$ 5 de uso)
 PACIENCIA = 2  # 24/12: voltas julgadas seguidas sem superar a melhor nota antes de parar cedo
 
 
@@ -128,6 +129,18 @@ PISO_ROTEIRO = float(os.environ.get("FABRICA_PISO_ROTEIRO", "7.5"))       # depo
 VOLTAS_ROTEIRO = 2
 NOTA_PRANCHETA = float(os.environ.get("FABRICA_NOTA_PRANCHETA", "7.8"))
 PISO_PRANCHETA = float(os.environ.get("FABRICA_PISO_PRANCHETA", "7.3"))   # na última tentativa da volta
+
+
+class _CanalNovoPara(ErroFabrica):
+    """Canal novo sem vídeo que já gastou a parte dele do uso do Claude: a tentativa do dia conta, para não recomeçar do zero em cada rodada."""
+
+
+def _canal_novo_para(slug: str, volta: int, conta_volta: bool = True) -> None:
+    """01/01: dois ensaios levaram a janela de 5 h de 47% a 100% porque a conta só era feita antes do vídeo ou depois da 1ª volta julgada."""
+    if conta_volta and volta > VOLTAS_SEM_VIDEO:
+        raise _CanalNovoPara(f"{VOLTAS_SEM_VIDEO} voltas sem fechar vídeo")
+    if grupo_canal(slug) == "novos" and (falta := limite.motivo(True)):
+        raise _CanalNovoPara(falta)
 
 
 class _PranchetaReprovada(Exception):
@@ -325,6 +338,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         if volta > 1 and melhor is not None and (falta := limite.motivo(grupo_canal(slug) == "novos")):
             log(f"[volta {volta}] {falta}; fico com a melhor volta")
             break
+        if em_etapas and volta > 1 and melhor is None:
+            _canal_novo_para(slug, volta)
         if guardado is not None:
             rot, origem, cenas, palavras, duracao, nota, motivos = guardado
             erros, feedback = [], ""
@@ -474,6 +489,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                                         pr25, p25 = melhor_pr[1:3]
                                         break
                                     raise _PranchetaReprovada(melhor_pr[1], feedback_visual)
+                                if melhor is None:
+                                    _canal_novo_para(slug, volta, conta_volta=False)
                                 pr25 = orbita_fatos.montar(canal, rot.model_dump(), cenas, feedback_visual, melhor_pr[1], dr25)
                                 p25 = orbita_fatos.props(pr25, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
                             if em_maquete:
@@ -494,6 +511,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                                 raise
                             log(f"[volta {volta}] {e}; fico com a melhor volta")
                             break
+                        except _CanalNovoPara:
+                            raise
                         except ErroFabrica as e:
                             pr25 = None
                             if em_etapas:  # 01/01: canal novo só vai ao ar no visual dele; motor que falhou refaz a prancheta na volta seguinte
