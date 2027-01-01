@@ -1,7 +1,7 @@
 # Voz H (fabrica/voz_voxcpm.py), num ambiente só dela. O pacote voxcpm entra com --no-deps: ele pede gradio, funasr e modelscope, que não usamos.
 # torch e torchaudio 2.8.0 vêm antes, do índice de CPU (o torch 2.16 tirou o torch.jit.script que ela usa).
 transformers==5.27.1
-librosa==1.1.0
+librosa==1.0.1
 einops==0.8.2
 safetensors==0.8.0
 pydantic==2.14.4
