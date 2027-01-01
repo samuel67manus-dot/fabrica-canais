@@ -65,3 +65,16 @@ def test_para_se_o_youtube_ja_tem_video_ou_o_arquivo_e_outro(mundo, monkeypatch)
 def test_ensaio_nao_envia(mundo):
     arq, v, envios = mundo
     assert av.main(str(arq), str(v), True) == 0 and envios == [] and not estado.registro("tiny-big-facts", "2099-01-02")
+
+
+def test_so_capa_exige_video_do_pedido(monkeypatch, tmp_path):
+    ped = {"canal": "quem-mandou-proibir", "dia": "2027-01-03", "titulo": "T"}
+    arq = tmp_path / "p.json"; arq.write_text(json.dumps(ped), encoding="utf-8")
+    jpg = tmp_path / "c.jpg"; jpg.write_bytes(b"\xff\xd8\xff" + b"0" * 10)
+    enviados = []
+    monkeypatch.setattr(av.py, "enviar_capa", lambda c, v, j: enviados.append(v) or False)
+    monkeypatch.setattr(av.estado, "ler", lambda: {})
+    with pytest.raises(av.ErroFabrica):
+        av.so_capa(str(arq), str(jpg))
+    monkeypatch.setattr(av.estado, "ler", lambda: {"quem-mandou-proibir": {"2027-01-03": {"avulso": True, "titulo": "T", "youtube": {"id": "X"}}}})
+    assert av.so_capa(str(arq), str(jpg)) == 1 and enviados == ["X"]

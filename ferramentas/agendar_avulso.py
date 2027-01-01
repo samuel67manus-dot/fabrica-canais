@@ -79,5 +79,19 @@ def main(arq: str, video: str, ensaio: bool = False, capa: str = "") -> int:
     return 1 if erros else 0
 
 
+def so_capa(arq: str, jpg: str) -> int:
+    """Miniatura de um vídeo avulso que já está no YouTube (o canal só aceita depois do telefone verificado)."""
+    ped = json.loads(Path(arq).read_text(encoding="utf-8")); slug, dia = ped["canal"], ped["dia"]; canal = carregar_canal(slug)
+    reg = estado.ler().get(slug, {}).get(dia, {}); vid = (reg.get("youtube") or {}).get("id")
+    if not vid or not reg.get("avulso") or reg.get("titulo") != ped["titulo"]: raise ErroFabrica(f"{slug} {dia}: o vídeo deste pedido não está no registro; nada foi enviado")
+    if Path(jpg).read_bytes()[:3] != b"\xff\xd8\xff" or Path(jpg).stat().st_size > 2_000_000: raise ErroFabrica("a miniatura precisa ser JPG de até 2 MB")
+    if not py.enviar_capa(canal, vid, Path(jpg)): return 1
+    time.sleep(10); v = next(iter(ye.ler(ye._tok(slug), [vid])), {}); erros = conferir(ped, v) if v else ["o YouTube não devolveu o vídeo"]
+    estado.atualizar(slug, dia, capa={"quando": datetime.now(timezone.utc).isoformat(timespec="seconds"), "erros": erros})
+    print(f"[avulso] miniatura aceita em {vid}; agendamento depois dela:", erros or "igual ao aprovado", "| tamanhos:", ", ".join((v.get("snippet") or {}).get("thumbnails", {})), flush=True)
+    return 1 if erros else 0
+
+
 if __name__ == "__main__":
+    if "--so-capa" in sys.argv: sys.exit(so_capa(sys.argv[1], sys.argv[2]))
     sys.exit(main(sys.argv[1], sys.argv[2], "--ensaio" in sys.argv, next((a[7:] for a in sys.argv if a.startswith("--capa=")), "")))
