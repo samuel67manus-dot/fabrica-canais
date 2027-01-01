@@ -221,3 +221,11 @@ Objeto do assunto que não está no catálogo 3D: a prancheta declara em `encome
 - **Onde fica:** `estado/objetos/<nome>.json`, porque a rodada já grava `estado/` de volta. Para tirar uma peça feia, apague o arquivo.
 - **Se não sair em 3 tentativas:** a prancheta é refeita sem ela; se era o objeto do quadro 0, a volta é reprovada com o motivo.
 - **Ver as peças:** `python -m fabrica.oficina folha.png [nome ...]`.
+
+## Abertura, variedade e curva de retenção (01/01/2027)
+
+- **Quadro 0 cheio.** Nas lendas, 3 das 7 aberturas pediam tela vazia ou herói entrando depois. Agora o herói já está inteiro no quadro 0 e `orbita.validar` recusa entrada tardia dele no plano 1. Duas leituras às cegas do mesmo quadro: Arthur 1 → 6,5; Matinta 3 → 6,8.
+- **Cenário e lado não se repetem.** O estado guarda `abre_em`; o motor 2.5D não abre nos 2 últimos cenários do canal e alterna o lado do apresentador por dia. Nota igual (7,5 → 7,8).
+- **Repetições no relatório** (`fabrica/molde.py`): música igual entre canais, títulos que começam igual e cenário repetido.
+- **Quem fica e onde sai** (`medir.passou`, `medir.onde_perde`): usa `views_engajadas`, `views_medidas` e a curva quando a central mandar; sem os campos, nada muda.
+- **Fontes:** nos canais em português, "Sources:" nos outros.

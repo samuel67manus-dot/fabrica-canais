@@ -51,13 +51,38 @@ def guardar_fotos(resumo: dict, quando: datetime | None = None) -> int:
                     continue
                 linhas.append({"em": em.isoformat(timespec="minutes"), "id": v.get("id"), "titulo": v.get("titulo"),
                                "publicado": v["publicado"], "views": v.get("views"), "pct": v.get("pct_assistido"),
-                               "avd_s": v.get("duracao_media_s")})
+                               "avd_s": v.get("duracao_media_s"), **({"passou": passou(v)} if passou(v) is not None else {})})
             if linhas:
                 with (ESTADO / f"fotos-{c.get('canal')}.jsonl").open("a", encoding="utf-8") as f:
                     for l in linhas:
                         f.write(json.dumps(l, ensure_ascii=False) + "\n")
                 n += len(linhas)
     return n
+
+
+def passou(v: dict) -> float | None:
+    """% das exibições em que a pessoa ficou depois do 1º instante: views engajadas ÷ views, as duas do mesmo relatório do YouTube
+    Analytics (a view pública conta qualquer começo desde 31/03/2025). Com menos de 100 exibições o erro passa de 9 pontos: devolve None."""
+    eng, tot = v.get("views_engajadas"), v.get("views_medidas")
+    if not isinstance(eng, (int, float)) or not isinstance(tot, (int, float)) or tot < 100:
+        return None
+    return round(100 * eng / tot, 1)
+
+
+def onde_perde(curva: dict, duracao: float) -> tuple[float, int] | None:
+    """(segundo, pontos perdidos) do trecho de 2 s em que mais gente sai, na curva de retenção do Short. Ignora o 1º segundo,
+    que é o dedo passando (`passou` mede isso)."""
+    r = curva.get("r") or []
+    if len(r) < 20 or duracao <= 4:
+        return None
+    passo = duracao / len(r)
+    jan = max(1, round(2 / passo))
+    ini = max(1, round(1 / passo))
+    quedas = [(r[i] - r[i + jan], i) for i in range(ini, len(r) - jan)]
+    if not quedas:
+        return None
+    q, i = max(quedas)
+    return round(i * passo, 1), round(100 * q)
 
 
 def _fotos(slug: str) -> list[dict]:
