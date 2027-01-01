@@ -7,3 +7,4 @@
 {"data": "2026-12-25", "resultado": "recusada", "motivo": "[melhoria] recusada: média do juiz -0.2 (mínimo +0.5, ruído medido 0.15)", "antes": [7.0, 7.4], "depois": [7.0, 7.0]}
 {"data": "2026-12-27", "resultado": "recusada", "motivo": "[melhoria] recusada: média do juiz -0.1 (mínimo +0.5, ruído medido 0.15)", "antes": [7.2, 7.0], "depois": [7.0, 7.0]}
 {"data": "2026-12-29", "resultado": "aceita", "motivo": "[melhoria] aceita: média do juiz +0.5 (mínimo +0.5, ruído medido 0.15)", "antes": [6.6, 7.0], "depois": [7.6, 7.0]}
+{"data": "2027-01-01", "resultado": "recusada", "motivo": "[melhoria] recusada: tiny-big-facts: vídeo de prova sem nota do juiz", "antes": [null, null], "depois": [null, null]}
