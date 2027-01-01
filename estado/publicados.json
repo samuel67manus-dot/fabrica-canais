@@ -4468,6 +4468,34 @@
     }
   },
   "uncle-sam-said-no": {
+    "2027-01-06": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-06T19:40:00Z",
+        "quando": "2027-01-01T14:32:56+00:00",
+        "titulo": "Why keeping a feather is a federal crime"
+      },
+      "duracao": 407.44,
+      "palavra_chave": "migratory bird treaty act",
+      "pauta": "piloto: Why keeping a feather is a federal crime",
+      "status": "pronto",
+      "titulo": "Why keeping a feather is a federal crime",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-06T19:40:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "wW_2Oj-llao",
+        "ok": true,
+        "url": "https://youtube.com/shorts/wW_2Oj-llao"
+      }
+    },
     "2027-01-13": {
       "formato": "longo",
       "nota_juiz": 8.1,
