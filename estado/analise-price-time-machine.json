@@ -6,18 +6,18 @@
       "plataforma": "youtube",
       "seguidores": 0,
       "n": 0,
-      "recentes": [],
+      "recentes": [
+        "Grocery money in a safe still loses half"
+      ],
       "sem_dados": true
     }
   },
   "fabrica": {
-    "feitos": 11,
+    "feitos": 13,
     "problemas_recentes": [
-      "9c 0-3,1 s: a fala do gancho, 'If you skip coffee, two million?', é telegráfica. Falta o verbo que liga as partes, e quem só ouve não entende se você ganha, economiza ou perde os dois milhões. O '$5' só está no texto e no copo, não na fala. O resultado termina depois dos 2,5 s.",
-      "0 s (q00): o copo de $5 e o texto 'YOUR $5 COFFEE = $2M?' funcionam no mudo, mas o chute não se lê. A perna está escondida atrás do copo, e o Barão parece só estar de pé, de boca aberta. O '$5' do copo está em cinza meio sombreado, mais fraco que o título.",
-      "9e 10,5 s (q03): a voz diz 'saved about' e a tela mostra '$39,700', um total errado no meio da contagem. O roteiro prometia o valor já pronto. Quem pausa ou vê mudo lê um número que não é o da fala ($55,000).",
-      "9c 0-2,7 s (q00): a fala do gancho é 'If you pay minimums, wait.' O 'wait' é ambíguo (parece 'espere aí') e não traz o resultado. A voz só diz '19 years' entre 5,2 e 7,7 s, tarde demais para o gancho.",
-      "9b 0 s (q00): o texto 'MINIMUM PAYMENT: 19 YEARS' está legível e tem o choque, mas a fala do primeiro segundo não diz a mesma coisa. Também falta o $5,000: quem vê mudo não sabe 19 anos de quê."
+      "0 s (q00): a legenda 'Movie tickets got' cobre o rótulo 'TODAY'S $' do ingresso de 1970. Sem esse rótulo, quem vê mudo lê '$1.55', '$13' e '$12' e não entende que os $13 são o preço de 1970 corrigido. O mesmo rótulo fica ilegível em q03 e q11.",
+      "0 s (q00): o ingresso de TODAY ($12), que prova o 'cheaper', é pequeno, e a mão do Barão cobre a palavra TODAY. O contraste 13 x 12 depende de dois números de tamanhos muito diferentes.",
+      "0 s (q00) e 33,8 s (q11): o gancho e o fim acontecem na lanchonete vazia, sem nada de cinema no fundo. A cortina e a tela com 'CINEMA' só aparecem aos 3 s. Só o texto e o ingresso dizem o assunto."
     ]
   },
   "tendencias": [
@@ -29,12 +29,12 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "evite o que o juiz apontou nos últimos vídeos: 9c 0-3,1 s: a fala do gancho, 'If you skip coffee, two million?', é telegráfica. Falta o verbo que liga as partes, e quem só ouve não entende se você ganha, economiza ou perde os dois milhões. O '$5' só está no texto e no copo, não na fala. O resultado termina depois dos 2,5 s.; 0 s (q00): o copo de $5 e o texto 'YOUR $5 COFFEE = $2M?' funcionam no mudo, mas o chute não se lê. A perna está escondida atrás do copo, e o Barão parece só estar de pé, de boca aberta. O '$5' do copo está em cinza meio sombreado, mais fraco que o título.; 9e 10,5 s (q03): a voz diz 'saved about' e a tela mostra '$39,700', um total errado no meio da contagem. O roteiro prometia o valor já pronto. Quem pausa ou vê mudo lê um número que não é o da fala ($55,000).",
+    "evite o que o juiz apontou nos últimos vídeos: 0 s (q00): a legenda 'Movie tickets got' cobre o rótulo 'TODAY'S $' do ingresso de 1970. Sem esse rótulo, quem vê mudo lê '$1.55', '$13' e '$12' e não entende que os $13 são o preço de 1970 corrigido. O mesmo rótulo fica ilegível em q03 e q11.; 0 s (q00): o ingresso de TODAY ($12), que prova o 'cheaper', é pequeno, e a mão do Barão cobre a palavra TODAY. O contraste 13 x 12 depende de dois números de tamanhos muito diferentes.; 0 s (q00) e 33,8 s (q11): o gancho e o fim acontecem na lanchonete vazia, sem nada de cinema no fundo. A cortina e a tela com 'CINEMA' só aparecem aos 3 s. Só o texto e o ingresso dizem o assunto.",
     "tendência (2026-12-29): Tema: a mesma quantia em duas épocas. 'US$ 50 ou US$ 100 de mercado, antes vs agora' e cardápios antigos do McDonald's aparecem como formatos recorrentes no TikTok (sem número de crescimento confirmad",
     "tendência (2026-12-29): Gancho atual com dado oficial: nos 12 meses até novembro de 2026, comer fora subiu 3,9% e comida em casa 3,1% (CPI geral: 3,7%). Compare os dois na mesma cena. O CPI de dezembro sai em 13/01/2027: atu",
     "tendência (2026-12-29): Tema de janeiro: o desafio 'no-spend' é descrito como viral pela imprensa em 16/12/2026. Transforme em microlição de hábito: um fim de semana ou uma semana sem gastos não essenciais e quanto isso soma"
   ],
   "avisos": [],
-  "em": 1798773270,
+  "em": 1798818378,
   "data": "2027-01-01"
 }

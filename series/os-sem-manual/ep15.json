@@ -1,0 +1,3461 @@
+{
+ "titulo": "Você pode se COPIAR, mas ENCOLHE toda vez | Os Sem-Manual",
+ "descricao": "Uma cópia faz a prova, outra lava a louça. Parece perfeito, até o Estagiário ficar menor que uma moeda com um gigante atrás dele.\n\nVolte ao primeiro segundo e olhe o canto da tela: tem alguém ali desde o começo.\n\nOs Sem-Manual, minissérie animada original. Dá para começar por este episódio.",
+ "palavra_chave": "os sem-manual",
+ "tags": [
+  "minissérie animada",
+  "clones",
+  "encolher",
+  "superpoderes",
+  "e se você pudesse",
+  "desenho animado",
+  "animação original"
+ ],
+ "hashtags": [
+  "OsSemManual",
+  "animação",
+  "superpoderes"
+ ],
+ "falas": [
+  "Você pode se copiar, mas encolhe a cada cópia.",
+  "Na escola, a cópia faz a prova. O Estagiário não alcança a mesa.",
+  "Em casa, outra lava a louça. Ele cai na pia.",
+  "Na rua, o gigante Standby quer o botão de copiar.",
+  "Mais uma cópia... e ele fica menor que uma moeda.",
+  "Standby agarra as cópias. Falta só o original.",
+  "Então ele encolhe de propósito e entra na bota do gigante.",
+  "Cócegas! Standby cai e larga tudo.",
+  "Mas ele também era cópia. O original está no canto da tela desde o começo."
+ ],
+ "desenhos": [
+  {
+   "id": "mini",
+   "pecas": [
+    {
+     "d": "M -40 92 L -6 92 L -8 138 L -38 138 Z",
+     "cor": "#4A4458"
+    },
+    {
+     "d": "M 6 92 L 40 92 L 38 138 L 8 138 Z",
+     "cor": "#4A4458"
+    },
+    {
+     "d": "M -52 132 L -6 132 L -6 150 L -56 150 Z",
+     "cor": "#2F2838"
+    },
+    {
+     "d": "M 6 132 L 52 132 L 56 150 L 6 150 Z",
+     "cor": "#2F2838"
+    },
+    {
+     "d": "M -40 36 L -88 74 L -76 90 L -34 64 Z",
+     "cor": "#EDE6F4"
+    },
+    {
+     "d": "M 40 36 L 90 2 L 100 18 L 42 66 Z",
+     "cor": "#EDE6F4"
+    },
+    {
+     "d": "M -92 70 C -106 74 -106 96 -90 98 C -76 98 -70 84 -76 74 Z",
+     "cor": "#F1BE98"
+    },
+    {
+     "d": "M 88 4 C 86 -14 108 -20 114 -4 C 118 10 108 20 98 18 Z",
+     "cor": "#F1BE98"
+    },
+    {
+     "d": "M -42 26 L 42 26 L 48 102 L -48 102 Z",
+     "cor": "#EDE6F4"
+    },
+    {
+     "d": "M -62 -56 L 62 -56 C 66 10 38 38 0 38 C -38 38 -66 10 -62 -56 Z",
+     "cor": "#F1BE98"
+    },
+    {
+     "d": "M -28 -38 C -14 -38 -8 -26 -8 -14 C -8 0 -16 8 -28 8 C -40 8 -48 0 -48 -14 C -48 -26 -42 -38 -28 -38 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 28 -38 C 42 -38 48 -26 48 -14 C 48 0 40 8 28 8 C 16 8 8 0 8 -14 C 8 -26 14 -38 28 -38 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -26 -24 C -18 -24 -14 -18 -14 -10 C -14 -2 -18 4 -26 4 C -34 4 -38 -2 -38 -10 C -38 -18 -34 -24 -26 -24 Z",
+     "cor": "#1D1220"
+    },
+    {
+     "d": "M 26 -24 C 34 -24 38 -18 38 -10 C 38 -2 34 4 26 4 C 18 4 14 -2 14 -10 C 14 -18 18 -24 26 -24 Z",
+     "cor": "#1D1220"
+    },
+    {
+     "d": "M -18 14 C -8 20 8 20 18 14 C 14 32 -14 32 -18 14 Z",
+     "cor": "#7A1A1A"
+    },
+    {
+     "d": "M -72 -60 C -76 -140 76 -140 72 -60 Z",
+     "cor": "#A9B2C6"
+    },
+    {
+     "d": "M -48 -76 C -46 -106 -24 -116 -6 -118 C -24 -106 -32 -94 -34 -76 Z",
+     "cor": "#E4E9F4"
+    },
+    {
+     "d": "M -84 -68 L 84 -68 L 84 -52 L -84 -52 Z",
+     "cor": "#7C859B"
+    },
+    {
+     "d": "M 80 -70 L 142 -80 L 144 -64 L 80 -54 Z",
+     "cor": "#4A4458"
+    }
+   ]
+  },
+  {
+   "id": "silhueta",
+   "pecas": [
+    {
+     "d": "M -150 -190 C -160 -380 160 -380 150 -190 L 180 -190 L 180 -160 L 140 -160 C 140 -60 100 -10 60 4 L 100 20 L 170 160 L 130 180 L 90 110 L 96 220 L 90 350 L 14 350 L 6 240 L -6 240 L -14 350 L -90 350 L -96 220 L -90 110 L -130 180 L -170 160 L -100 20 L -60 4 C -100 -10 -140 -60 -140 -160 L -180 -160 L -180 -190 Z",
+     "cor": "#BFE9FF"
+    },
+    {
+     "d": "M -128 -184 C -136 -350 136 -350 128 -184 L 124 -160 C 124 -70 84 -24 40 -8 L 82 32 L 72 330 L 24 330 L 16 220 L -16 220 L -24 330 L -72 330 L -82 32 L -40 -8 C -84 -24 -124 -70 -124 -160 Z",
+     "cor": "#4A78B0"
+    }
+   ]
+  },
+  {
+   "id": "botao_copiar",
+   "pecas": [
+    {
+     "d": "M -240 10 C -240 -50 -130 -90 0 -90 C 130 -90 240 -50 240 10 L 240 40 C 240 100 130 130 0 130 C -130 130 -240 100 -240 40 Z",
+     "cor": "#4A4458"
+    },
+    {
+     "d": "M -240 10 C -240 -50 -130 -90 0 -90 C 130 -90 240 -50 240 10 C 240 65 130 98 0 98 C -130 98 -240 65 -240 10 Z",
+     "cor": "#A9B2C6"
+    },
+    {
+     "d": "M -180 -30 L 180 -30 L 180 10 C 180 50 100 74 0 74 C -100 74 -180 50 -180 10 Z",
+     "cor": "#5B2F8F"
+    },
+    {
+     "d": "M -180 -30 C -180 -72 -100 -98 0 -98 C 100 -98 180 -72 180 -30 C 180 12 100 38 0 38 C -100 38 -180 12 -180 -30 Z",
+     "cor": "#A25BE8"
+    },
+    {
+     "d": "M -72 -76 L 20 -76 L 20 -18 L -72 -18 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -34 -56 L 76 -56 L 76 20 L -34 20 Z",
+     "cor": "#A25BE8"
+    },
+    {
+     "d": "M -22 -46 L 66 -46 L 66 12 L -22 12 Z",
+     "cor": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "carteira",
+   "pecas": [
+    {
+     "d": "M -200 -60 L -166 -60 L -176 170 L -206 170 Z",
+     "cor": "#4A4458"
+    },
+    {
+     "d": "M 166 -60 L 200 -60 L 206 170 L 176 170 Z",
+     "cor": "#4A4458"
+    },
+    {
+     "d": "M -190 -60 L 190 -60 L 180 10 L -180 10 Z",
+     "cor": "#7B4A2E"
+    },
+    {
+     "d": "M -240 -96 L 240 -96 L 240 -56 L -240 -56 Z",
+     "cor": "#C98A5B"
+    },
+    {
+     "d": "M -240 -96 L 240 -96 L 240 -84 L -240 -84 Z",
+     "cor": "#E8B07C"
+    }
+   ]
+  },
+  {
+   "id": "prova",
+   "pecas": [
+    {
+     "d": "M -90 -120 L 90 -120 L 90 120 L -90 120 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -64 -84 L 30 -84 L 30 -74 L -64 -74 Z",
+     "cor": "#6F7688"
+    },
+    {
+     "d": "M -64 -50 L 64 -50 L 64 -42 L -64 -42 Z",
+     "cor": "#A9B2C6"
+    },
+    {
+     "d": "M -64 -20 L 64 -20 L 64 -12 L -64 -12 Z",
+     "cor": "#A9B2C6"
+    },
+    {
+     "d": "M -50 50 L -32 34 L -10 58 L 46 6 L 62 24 L -10 92 Z",
+     "cor": "#3FCB7A"
+    }
+   ]
+  },
+  {
+   "id": "lousa",
+   "pecas": [
+    {
+     "d": "M -340 -180 L 340 -180 L 340 180 L -340 180 Z",
+     "cor": "#7B4A2E"
+    },
+    {
+     "d": "M -316 -156 L 316 -156 L 316 156 L -316 156 Z",
+     "cor": "#1F6E4A"
+    },
+    {
+     "d": "M -260 -100 L -40 -100 L -40 -88 L -260 -88 Z",
+     "cor": "#DDF3E4"
+    },
+    {
+     "d": "M -260 -56 L -90 -56 L -90 -44 L -260 -44 Z",
+     "cor": "#DDF3E4"
+    },
+    {
+     "d": "M 80 -80 L 200 -80 L 200 40 L 80 40 Z",
+     "cor": "#DDF3E4"
+    },
+    {
+     "d": "M 92 -68 L 188 -68 L 188 28 L 92 28 Z",
+     "cor": "#1F6E4A"
+    },
+    {
+     "d": "M -360 170 L 360 170 L 360 194 L -360 194 Z",
+     "cor": "#C98A5B"
+    }
+   ]
+  },
+  {
+   "id": "pia",
+   "pecas": [
+    {
+     "d": "M -330 -20 L 330 -20 L 310 260 L -310 260 Z",
+     "cor": "#5F83A6"
+    },
+    {
+     "d": "M -290 50 L -14 50 L -14 236 L -280 236 Z",
+     "cor": "#7FA6C9"
+    },
+    {
+     "d": "M 14 50 L 290 50 L 280 236 L 14 236 Z",
+     "cor": "#7FA6C9"
+    },
+    {
+     "d": "M -44 126 L -28 126 L -28 170 L -44 170 Z",
+     "cor": "#F4C13D"
+    },
+    {
+     "d": "M 28 126 L 44 126 L 44 170 L 28 170 Z",
+     "cor": "#F4C13D"
+    },
+    {
+     "d": "M 190 -60 L 190 -230 C 190 -300 60 -300 60 -230 L 60 -190 L 92 -190 L 92 -226 C 92 -258 156 -258 156 -226 L 156 -60 Z",
+     "cor": "#A9B2C6"
+    },
+    {
+     "d": "M -350 -70 L 350 -70 L 350 -14 L -350 -14 Z",
+     "cor": "#E4E9F4"
+    },
+    {
+     "d": "M -250 -66 C -250 -92 210 -92 210 -66 C 210 -34 -250 -34 -250 -66 Z",
+     "cor": "#4FD1E8"
+    },
+    {
+     "d": "M 66 -188 L 86 -188 L 90 -66 L 62 -66 Z",
+     "cor": "#BFE9FF"
+    }
+   ]
+  },
+  {
+   "id": "espuma",
+   "pecas": [
+    {
+     "d": "M -180 40 C -220 0 -180 -50 -130 -36 C -120 -90 -40 -96 -20 -50 C 10 -100 90 -84 92 -36 C 140 -56 196 -10 170 40 C 140 74 -150 74 -180 40 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -120 20 C -110 -4 -70 -4 -64 20 C -70 40 -112 40 -120 20 Z",
+     "cor": "#BFE9FF"
+    },
+    {
+     "d": "M 20 10 C 30 -20 80 -18 84 12 C 78 38 28 38 20 10 Z",
+     "cor": "#BFE9FF"
+    },
+    {
+     "d": "M -40 -100 C -22 -100 -10 -88 -10 -72 C -10 -56 -22 -44 -40 -44 C -58 -44 -70 -56 -70 -72 C -70 -88 -58 -100 -40 -100 Z",
+     "cor": "#D8F4FF"
+    }
+   ]
+  },
+  {
+   "id": "prato_louca",
+   "pecas": [
+    {
+     "d": "M -190 0 C -190 -40 190 -40 190 0 C 170 50 90 66 0 66 C -90 66 -170 50 -190 0 Z",
+     "cor": "#A9B2C6"
+    },
+    {
+     "d": "M -190 0 C -190 -40 190 -40 190 0 C 190 36 -190 36 -190 0 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -120 0 C -120 -20 120 -20 120 0 C 120 20 -120 20 -120 0 Z",
+     "cor": "#7FA6C9"
+    }
+   ]
+  },
+  {
+   "id": "moedona",
+   "pecas": [
+    {
+     "d": "M 14 -240 C 150 -240 254 -134 254 0 C 254 134 150 240 14 240 C -120 240 -226 134 -226 0 C -226 -134 -120 -240 14 -240 Z",
+     "cor": "#A8741C"
+    },
+    {
+     "d": "M 0 -240 C 134 -240 240 -134 240 0 C 240 134 134 240 0 240 C -134 240 -240 134 -240 0 C -240 -134 -134 -240 0 -240 Z",
+     "cor": "#F4C13D"
+    },
+    {
+     "d": "M 0 -196 C 110 -196 196 -110 196 0 C 196 110 110 196 0 196 C -110 196 -196 110 -196 0 C -196 -110 -110 -196 0 -196 Z",
+     "cor": "#D99F2B"
+    },
+    {
+     "d": "M -46 -76 L 26 -120 L 42 -120 L 42 90 L 78 90 L 78 122 L -52 122 L -52 90 L -6 90 L -6 -62 L -46 -40 Z",
+     "cor": "#FFE9A8"
+    }
+   ]
+  },
+  {
+   "id": "bota",
+   "pecas": [
+    {
+     "d": "M -130 -900 L 110 -900 L 96 -200 L -116 -200 Z",
+     "cor": "#174E55"
+    },
+    {
+     "d": "M -150 -240 L 130 -240 L 124 40 C 200 50 330 80 340 190 L 340 220 L -150 220 Z",
+     "cor": "#F4C13D"
+    },
+    {
+     "d": "M -150 -240 L -90 -240 L -90 220 L -150 220 Z",
+     "cor": "#D99F2B"
+    },
+    {
+     "d": "M -166 -266 L 146 -266 L 146 -206 L -166 -206 Z",
+     "cor": "#FFE08A"
+    },
+    {
+     "d": "M -160 210 L 350 210 L 350 256 L -160 256 Z",
+     "cor": "#7B4A2E"
+    },
+    {
+     "d": "M 230 92 C 280 104 306 130 314 168 L 290 168 C 280 138 256 120 222 110 Z",
+     "cor": "#FFE9A8"
+    }
+   ]
+  },
+  {
+   "id": "etiqueta",
+   "pecas": [
+    {
+     "d": "M -8 -230 L 8 -230 L 8 -120 L -8 -120 Z",
+     "cor": "#FF5A4A"
+    },
+    {
+     "d": "M -70 -150 L 70 -150 L 140 -80 L 140 150 L -140 150 L -140 -80 Z",
+     "cor": "#FFF6DC"
+    },
+    {
+     "d": "M 0 -124 C 14 -124 22 -114 22 -102 C 22 -90 14 -80 0 -80 C -14 -80 -22 -90 -22 -102 C -22 -114 -14 -124 0 -124 Z",
+     "cor": "#4A4458"
+    },
+    {
+     "d": "M -90 -50 L 30 -50 L 30 60 L -90 60 Z",
+     "cor": "#A25BE8"
+    },
+    {
+     "d": "M -44 -20 L 94 -20 L 94 114 L -44 114 Z",
+     "cor": "#FFF6DC"
+    },
+    {
+     "d": "M -28 -4 L 80 -4 L 80 100 L -28 100 Z",
+     "cor": "#5B2F8F"
+    }
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "b": 1,
+   "tr": "Você pode se copiar,",
+   "fundo": "tbf_rua",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "estagio",
+     "x": 370,
+     "dy": 0,
+     "tam": 0.58,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": -0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_testa",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "estagio",
+     "x": 770,
+     "dy": 0,
+     "tam": 1.1,
+     "mov": "surge",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "vitoria",
+       "rosto": "riso",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_esq",
+       "rosto": "gargalha",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0.6
+      }
+     ],
+     "espelho": true
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "silhueta",
+     "x": 370,
+     "y": 1150,
+     "tam": 1.05,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "mini",
+     "x": 100,
+     "y": 1470,
+     "tam": 0.32,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.05,
+     "x": 770,
+     "y": 1520
+    }
+   ],
+   "sons": [
+    {
+     "nome": "botao",
+     "q": 0.01
+    },
+    {
+     "nome": "pop",
+     "q": 0.08
+    },
+    {
+     "nome": "coco",
+     "q": 0.5
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "choque",
+     "x": 770,
+     "y": 1150,
+     "cor": "#B78BE8",
+     "q": 0.05,
+     "tam": 1.6
+    }
+   ],
+   "amb": {
+    "rim": "#B78BE8"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 770,
+      "y": 1000,
+      "r": 720,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     },
+     {
+      "x": 340,
+      "y": 1100,
+      "r": 600,
+      "cor": "#1F5A7A"
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.05,
+      "cor": "#E6D0FF"
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.05,
+      "f": 30
+     }
+    ]
+   }
+  },
+  {
+   "b": 1,
+   "tr": "mas encolhe a cada cópia.",
+   "fundo": "tbf_rua",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "estagio",
+     "x": 850,
+     "dy": 0,
+     "tam": 1.1,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "cintura",
+       "rosto": "riso",
+       "vira": 0.2,
+       "olha_x": 0.6,
+       "olha_y": 0.5
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "maroto",
+       "vira": 0.2,
+       "olha_x": 0.6,
+       "olha_y": 0.6
+      }
+     ],
+     "espelho": true
+    },
+    {
+     "fig": "estagio",
+     "x": 540,
+     "dy": 0,
+     "tam": 0.76,
+     "mov": "surge",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "parado",
+       "rosto": "riso",
+       "vira": 0.2,
+       "olha_x": 0.6,
+       "olha_y": 0.5
+      },
+      {
+       "q": 0.45,
+       "corpo": "coca_cabeca",
+       "rosto": "desconfia",
+       "vira": 0.2,
+       "olha_x": 0.6,
+       "olha_y": 0.6
+      }
+     ],
+     "espelho": true
+    },
+    {
+     "fig": "estagio",
+     "x": 290,
+     "dy": 0,
+     "tam": 0.48,
+     "mov": "surge",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.6,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "mini",
+     "x": 100,
+     "y": 1470,
+     "tam": 0.32,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.5,
+     "x": 290,
+     "y": 1060
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.05
+    },
+    {
+     "nome": "pop",
+     "q": 0.3
+    },
+    {
+     "nome": "susto",
+     "q": 0.5
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "amb": {
+    "rim": "#B78BE8"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 1050,
+      "r": 840,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     }
+    ],
+    "cam": [
+     {
+      "q": 0,
+      "z": 1,
+      "x": 540,
+      "y": 960,
+      "dur": 0.01
+     },
+     {
+      "q": 0.45,
+      "z": 1.2,
+      "x": 450,
+      "y": 1120,
+      "dur": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "b": 2,
+   "tr": "Na escola, a cópia faz a prova.",
+   "fundo": "sala",
+   "quadro": "corpo",
+   "camera": "aproxima",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "estagio",
+     "x": 700,
+     "dy": -60,
+     "tam": 1,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "pensa",
+       "rosto": "serio",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "segura_frente",
+       "rosto": "esforco",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.78,
+       "corpo": "vitoria",
+       "rosto": "riso",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ]
+    },
+    {
+     "fig": "estagio",
+     "x": 230,
+     "dy": 0,
+     "tam": 0.7,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "bracos_cruzados",
+       "rosto": "maroto",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": -0.3
+      },
+      {
+       "q": 0.6,
+       "corpo": "danca",
+       "rosto": "riso",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "lousa",
+     "x": 540,
+     "y": 520,
+     "tam": 1.05,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "carteira",
+     "x": 700,
+     "y": 1360,
+     "tam": 1.05,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "prova",
+     "x": 900,
+     "y": 960,
+     "tam": 0.9,
+     "gira": 10,
+     "mov": "surge",
+     "q": 0.75,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.15
+    },
+    {
+     "nome": "tique",
+     "q": 0.35
+    },
+    {
+     "nome": "brilho",
+     "q": 0.76
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "amb": {
+    "rim": "#3FCB7A"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 620,
+      "y": 900,
+      "r": 820,
+      "cor": "#1F6E4A",
+      "pulsa": true
+     }
+    ]
+   }
+  },
+  {
+   "b": 2,
+   "tr": "O Estagiário não alcança a mesa.",
+   "fundo": "sala",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "estagio",
+     "x": 280,
+     "dy": 0,
+     "tam": 0.55,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "aponta_cima",
+       "rosto": "esforco",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": -0.9
+      },
+      {
+       "q": 0.25,
+       "corpo": "salto",
+       "rosto": "esforco",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": -0.9
+      },
+      {
+       "q": 0.6,
+       "corpo": "sentado",
+       "rosto": "triste",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ],
+     "borra": "#A9B2C6",
+     "vai": [
+      {
+       "q": 0.25,
+       "x": 310,
+       "alto": 170,
+       "dur": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "carteira",
+     "x": 680,
+     "y": 1190,
+     "tam": 1.9,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "prova",
+     "x": 700,
+     "y": 810,
+     "tam": 1.3,
+     "gira": 4,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.58,
+     "x": 310,
+     "y": 1520
+    },
+    {
+     "tipo": "triste",
+     "q": 0.65,
+     "x": 310,
+     "y": 1060
+    }
+   ],
+   "sons": [
+    {
+     "nome": "zas",
+     "q": 0.25
+    },
+    {
+     "nome": "impacto",
+     "q": 0.58
+    },
+    {
+     "nome": "coco",
+     "q": 0.7
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "amb": {
+    "rim": "#FFB45A"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 400,
+      "y": 1150,
+      "r": 780,
+      "cor": "#6A4A1A",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.58,
+      "f": 18
+     }
+    ]
+   }
+  },
+  {
+   "b": 3,
+   "tr": "Em casa, outra lava a louça.",
+   "fundo": "tbf_cozinha",
+   "quadro": "corpo",
+   "camera": "aproxima",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "estagio",
+     "x": 330,
+     "dy": 0,
+     "tam": 0.85,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "segura_dir",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.5,
+       "corpo": "segura_frente",
+       "rosto": "riso",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.2
+      }
+     ]
+    },
+    {
+     "fig": "estagio",
+     "x": 860,
+     "dy": -365,
+     "tam": 0.38,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "danca",
+       "rosto": "riso",
+       "vira": 0.2,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.65,
+       "corpo": "equilibra",
+       "rosto": "susto",
+       "vira": 0.2,
+       "olha_x": 0.5,
+       "olha_y": 0.8
+      }
+     ],
+     "espelho": true
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "pia",
+     "x": 710,
+     "y": 1260,
+     "tam": 1,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "espuma",
+     "x": 620,
+     "y": 1180,
+     "tam": 0.75,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.15,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "prato_louca",
+     "x": 460,
+     "y": 1050,
+     "tam": 0.6,
+     "gira": -12,
+     "mov": "flutua",
+     "q": 0.05,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.66,
+     "x": 860,
+     "y": 790
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.15
+    },
+    {
+     "nome": "assobio",
+     "q": 0.3
+    },
+    {
+     "nome": "susto",
+     "q": 0.66
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "amb": {
+    "rim": "#4FD1E8"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 600,
+      "y": 1050,
+      "r": 820,
+      "cor": "#1F5A7A",
+      "pulsa": true
+     }
+    ]
+   }
+  },
+  {
+   "b": 3,
+   "tr": "Ele cai na pia.",
+   "fundo": "tbf_cozinha",
+   "quadro": "close",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "pia",
+     "x": 540,
+     "y": 1230,
+     "tam": 1.45,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "mini",
+     "x": 390,
+     "y": 560,
+     "tam": 0.9,
+     "gira": 150,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.2,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 400,
+     "y": 860,
+     "tam": 0.9,
+     "gira": 195,
+     "mov": "fica",
+     "q": 0.2,
+     "ate": 0.4,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 410,
+     "y": 1020,
+     "tam": 0.9,
+     "gira": -10,
+     "mov": "surge",
+     "q": 0.55,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "espuma",
+     "x": 420,
+     "y": 1120,
+     "tam": 1.2,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.4,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.4,
+     "x": 410,
+     "y": 1080
+    }
+   ],
+   "sons": [
+    {
+     "nome": "queda",
+     "q": 0.02
+    },
+    {
+     "nome": "impacto",
+     "q": 0.4
+    },
+    {
+     "nome": "pop",
+     "q": 0.57
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "choque",
+     "x": 410,
+     "y": 1110,
+     "cor": "#4FD1E8",
+     "q": 0.4,
+     "tam": 1.5
+    }
+   ],
+   "pos": {
+    "luz": [
+     {
+      "x": 480,
+      "y": 1050,
+      "r": 760,
+      "cor": "#1F5A7A",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.4,
+      "f": 34
+     }
+    ]
+   }
+  },
+  {
+   "seg": 0.9,
+   "fundo": "tbf_cozinha",
+   "quadro": "close",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "espuma",
+     "x": 300,
+     "y": 1240,
+     "tam": 1.6,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "espuma",
+     "x": 800,
+     "y": 1280,
+     "tam": 1.6,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "prato_louca",
+     "x": 250,
+     "y": 1100,
+     "tam": 1,
+     "gira": -18,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.33,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 250,
+     "y": 950,
+     "tam": 0.95,
+     "gira": -18,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.33,
+     "atras": false
+    },
+    {
+     "obj": "prato_louca",
+     "x": 540,
+     "y": 900,
+     "tam": 1,
+     "gira": 4,
+     "mov": "fica",
+     "q": 0.33,
+     "ate": 0.66,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 540,
+     "y": 745,
+     "tam": 0.95,
+     "gira": 4,
+     "mov": "fica",
+     "q": 0.33,
+     "ate": 0.66,
+     "atras": false
+    },
+    {
+     "obj": "prato_louca",
+     "x": 850,
+     "y": 640,
+     "tam": 1,
+     "gira": -28,
+     "mov": "fica",
+     "q": 0.66,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 810,
+     "y": 490,
+     "tam": 0.95,
+     "gira": -28,
+     "mov": "fica",
+     "q": 0.66,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.05,
+     "x": 260,
+     "y": 1180
+    },
+    {
+     "tipo": "velocidade",
+     "q": 0.33,
+     "x": 540,
+     "y": 850
+    }
+   ],
+   "sons": [
+    {
+     "nome": "zas",
+     "q": 0.05
+    },
+    {
+     "nome": "vento",
+     "q": 0.33
+    },
+    {
+     "nome": "zas",
+     "q": 0.66
+    }
+   ],
+   "numero": null,
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 900,
+      "r": 840,
+      "cor": "#1F5A7A",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.05,
+      "f": 16
+     },
+     {
+      "q": 0.66,
+      "f": 24
+     }
+    ]
+   }
+  },
+  {
+   "b": 4,
+   "tr": "Na rua, o gigante Standby",
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 740,
+     "dy": 0,
+     "tam": 1.1,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "salto",
+       "rosto": "bravo",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0.7
+      },
+      {
+       "q": 0.3,
+       "corpo": "forca",
+       "rosto": "fala_bravo",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0.8
+      }
+     ],
+     "espelho": true,
+     "borra": "#F4C13D",
+     "vai": [
+      {
+       "q": 0.02,
+       "x": 740,
+       "alto": 300,
+       "dur": 0.28
+      }
+     ]
+    },
+    {
+     "fig": "estagio",
+     "x": 220,
+     "dy": 0,
+     "tam": 0.42,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "parado",
+       "rosto": "riso",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.32,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.3,
+     "x": 740,
+     "y": 1520
+    }
+   ],
+   "sons": [
+    {
+     "nome": "queda",
+     "q": 0.02
+    },
+    {
+     "nome": "trovao",
+     "q": 0.3
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "choque",
+     "x": 740,
+     "y": 1480,
+     "cor": "#F4C13D",
+     "q": 0.3,
+     "tam": 1.8
+    }
+   ],
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 760,
+      "y": 850,
+      "r": 760,
+      "cor": "#1F6E73",
+      "pulsa": true
+     },
+     {
+      "x": 220,
+      "y": 1250,
+      "r": 480,
+      "cor": "#5B2F8F"
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.3,
+      "f": 50
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.3,
+      "cor": "#FFE9A8"
+     }
+    ]
+   }
+  },
+  {
+   "b": 4,
+   "tr": "quer o botão de copiar.",
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "aproxima",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 800,
+     "dy": 0,
+     "tam": 1.05,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "aponta_dir",
+       "rosto": "fala_bravo",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "puxa",
+       "rosto": "maroto",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.8
+      }
+     ],
+     "espelho": true
+    },
+    {
+     "fig": "estagio",
+     "x": 130,
+     "dy": 0,
+     "tam": 0.42,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "guarda",
+       "rosto": "medo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "empurra",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "botao_copiar",
+     "x": 400,
+     "y": 1440,
+     "tam": 0.85,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.08,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "botao",
+     "q": 0.08
+    },
+    {
+     "nome": "cresce",
+     "q": 0.4
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 400,
+     "y": 1410,
+     "cor": "#B78BE8",
+     "q": 0.12
+    }
+   ],
+   "amb": {
+    "rim": "#B78BE8"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 400,
+      "y": 1380,
+      "r": 620,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     },
+     {
+      "x": 820,
+      "y": 850,
+      "r": 680,
+      "cor": "#1F6E73"
+     }
+    ]
+   }
+  },
+  {
+   "seg": 1.0,
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 820,
+     "dy": 0,
+     "tam": 1.05,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "soco_prep",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.38,
+       "corpo": "soco_baixo",
+       "rosto": "grito",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.7
+      }
+     ],
+     "espelho": true,
+     "borra": "#F4C13D",
+     "vai": [
+      {
+       "q": 0.28,
+       "x": 700,
+       "dur": 0.12
+      }
+     ]
+    },
+    {
+     "fig": "estagio",
+     "x": 420,
+     "dy": 0,
+     "tam": 0.85,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "guarda",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.5
+      },
+      {
+       "q": 0.4,
+       "corpo": "arremessado",
+       "rosto": "grito",
+       "vira": 0.3,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ],
+     "borra": "#A9B2C6",
+     "vai": [
+      {
+       "q": 0.42,
+       "x": -250,
+       "alto": 380,
+       "dur": 0.45
+      }
+     ]
+    },
+    {
+     "fig": "estagio",
+     "x": 200,
+     "dy": 0,
+     "tam": 0.42,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.5
+      },
+      {
+       "q": 0.42,
+       "corpo": "abaixa",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0.4,
+       "olha_y": -0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.4,
+     "x": 480,
+     "y": 1520
+    }
+   ],
+   "sons": [
+    {
+     "nome": "zas",
+     "q": 0.28
+    },
+    {
+     "nome": "socao",
+     "q": 0.4
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "golpe",
+     "x": 470,
+     "y": 1200,
+     "cor": "#F4C13D",
+     "q": 0.4,
+     "tam": 1.7
+    }
+   ],
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 260,
+      "y": 1050,
+      "r": 620,
+      "cor": "#5B2F8F"
+     },
+     {
+      "x": 820,
+      "y": 900,
+      "r": 720,
+      "cor": "#1F6E73"
+     }
+    ],
+    "para": [
+     {
+      "q": 0.42,
+      "dur": 0.15
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.4,
+      "f": 52
+     }
+    ],
+    "aberra": [
+     {
+      "q": 0.4
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "b": 5,
+   "tr": "Mais uma cópia...",
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "estagio",
+     "x": 720,
+     "dy": 0,
+     "tam": 0.5,
+     "mov": "surge",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "vitoria",
+       "rosto": "riso",
+       "vira": 0.2,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_esq",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.6
+      }
+     ],
+     "espelho": true
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "botao_copiar",
+     "x": 350,
+     "y": 1430,
+     "tam": 0.95,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "mini",
+     "x": 350,
+     "y": 1260,
+     "tam": 1,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.35,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 350,
+     "y": 1310,
+     "tam": 0.68,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0.35,
+     "ate": 0.65,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 350,
+     "y": 1345,
+     "tam": 0.42,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0.65,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.05,
+     "x": 720,
+     "y": 1520
+    }
+   ],
+   "sons": [
+    {
+     "nome": "botao",
+     "q": 0.02
+    },
+    {
+     "nome": "pop",
+     "q": 0.35
+    },
+    {
+     "nome": "pop",
+     "q": 0.65
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 350,
+     "y": 1400,
+     "cor": "#B78BE8",
+     "q": 0.03
+    }
+   ],
+   "amb": {
+    "rim": "#B78BE8"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 420,
+      "y": 1300,
+      "r": 760,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.03,
+      "cor": "#E6D0FF"
+     }
+    ],
+    "cam": [
+     {
+      "q": 0,
+      "z": 1.1,
+      "x": 540,
+      "y": 1060,
+      "dur": 0.01
+     },
+     {
+      "q": 0.35,
+      "z": 1.45,
+      "x": 450,
+      "y": 1230,
+      "dur": 0.45
+     }
+    ]
+   }
+  },
+  {
+   "b": 5,
+   "tr": "e ele fica menor que uma moeda.",
+   "fundo": "chao",
+   "quadro": "close",
+   "camera": "aproxima",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "moedona",
+     "x": 640,
+     "y": 880,
+     "tam": 1.5,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.3,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "mini",
+     "x": 270,
+     "y": 1110,
+     "tam": 0.9,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.5,
+     "x": 270,
+     "y": 850
+    }
+   ],
+   "sons": [
+    {
+     "nome": "queda",
+     "q": 0.05
+    },
+    {
+     "nome": "impacto",
+     "q": 0.3
+    },
+    {
+     "nome": "coco",
+     "q": 0.6
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "choque",
+     "x": 640,
+     "y": 1230,
+     "cor": "#F4C13D",
+     "q": 0.3,
+     "tam": 1.4
+    }
+   ],
+   "pos": {
+    "luz": [
+     {
+      "x": 600,
+      "y": 900,
+      "r": 780,
+      "cor": "#6A4A1A",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.3,
+      "f": 36
+     }
+    ]
+   }
+  },
+  {
+   "seg": 0.9,
+   "fundo": "chao",
+   "quadro": "close",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "bota",
+     "x": 500,
+     "y": 260,
+     "tam": 1.3,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.35,
+     "atras": true
+    },
+    {
+     "obj": "bota",
+     "x": 500,
+     "y": 900,
+     "tam": 1.3,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.35,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "mini",
+     "x": 500,
+     "y": 1180,
+     "tam": 0.45,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.28,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 180,
+     "y": 1020,
+     "tam": 0.45,
+     "gira": -50,
+     "mov": "fica",
+     "q": 0.28,
+     "ate": 0.55,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 130,
+     "y": 1180,
+     "tam": 0.45,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.55,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.36,
+     "x": 560,
+     "y": 1240
+    }
+   ],
+   "sons": [
+    {
+     "nome": "queda",
+     "q": 0.03
+    },
+    {
+     "nome": "zas",
+     "q": 0.27
+    },
+    {
+     "nome": "socao",
+     "q": 0.36
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "choque",
+     "x": 560,
+     "y": 1230,
+     "cor": "#F4C13D",
+     "q": 0.36,
+     "tam": 1.9
+    }
+   ],
+   "pos": {
+    "luz": [
+     {
+      "x": 560,
+      "y": 950,
+      "r": 820,
+      "cor": "#1F6E73"
+     }
+    ],
+    "para": [
+     {
+      "q": 0.38,
+      "dur": 0.14
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.36,
+      "f": 58
+     }
+    ],
+    "aberra": [
+     {
+      "q": 0.36
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.36
+     }
+    ]
+   }
+  },
+  {
+   "b": 6,
+   "tr": "Standby agarra as cópias.",
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 540,
+     "dy": 0,
+     "tam": 1.05,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "puxa",
+       "rosto": "bravo",
+       "vira": 0.2,
+       "olha_x": 0.5,
+       "olha_y": 0.5
+      },
+      {
+       "q": 0.35,
+       "corpo": "segura_alto",
+       "rosto": "gargalha",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ],
+     "borra": "#F4C13D"
+    },
+    {
+     "fig": "estagio",
+     "x": 210,
+     "dy": -500,
+     "tam": 0.7,
+     "mov": "surge",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "assusta",
+       "rosto": "grito",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0
+      },
+      {
+       "q": 0.5,
+       "corpo": "chuta",
+       "rosto": "medo",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0
+      }
+     ]
+    },
+    {
+     "fig": "estagio",
+     "x": 880,
+     "dy": -560,
+     "tam": 0.5,
+     "mov": "surge",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0
+      },
+      {
+       "q": 0.55,
+       "corpo": "rema",
+       "rosto": "grito",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0
+      }
+     ],
+     "espelho": true
+    }
+   ],
+   "coisas": [],
+   "efeitos": [
+    {
+     "tipo": "tremida",
+     "q": 0.35,
+     "x": 540,
+     "y": 800
+    }
+   ],
+   "sons": [
+    {
+     "nome": "zas",
+     "q": 0.05
+    },
+    {
+     "nome": "zas",
+     "q": 0.3
+    },
+    {
+     "nome": "susto",
+     "q": 0.5
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 850,
+      "r": 840,
+      "cor": "#1F6E73",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.33,
+      "f": 26
+     }
+    ]
+   }
+  },
+  {
+   "b": 6,
+   "tr": "Falta só o original.",
+   "fundo": "ss_cidade",
+   "quadro": "close",
+   "camera": "aproxima",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 540,
+     "dy": 0,
+     "tam": 1,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "mao_testa",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.9,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.35,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": -0.4,
+       "olha_x": -0.9,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.7,
+       "corpo": "coca_cabeca",
+       "rosto": "bravo",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.4,
+     "x": 860,
+     "y": 430
+    }
+   ],
+   "sons": [
+    {
+     "nome": "grilo",
+     "q": 0.1
+    },
+    {
+     "nome": "tique",
+     "q": 0.5
+    }
+   ],
+   "numero": null,
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 800,
+      "r": 740,
+      "cor": "#1F6E73",
+      "pulsa": true
+     }
+    ]
+   }
+  },
+  {
+   "b": 7,
+   "tr": "Então ele encolhe de propósito",
+   "fundo": "chao",
+   "quadro": "close",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "botao_copiar",
+     "x": 540,
+     "y": 1190,
+     "tam": 1.5,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "mini",
+     "x": 540,
+     "y": 900,
+     "tam": 1.6,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.4,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 540,
+     "y": 995,
+     "tam": 0.95,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0.4,
+     "ate": 0.65,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 540,
+     "y": 1065,
+     "tam": 0.48,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0.65,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.12,
+     "x": 800,
+     "y": 620
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.1
+    },
+    {
+     "nome": "botao",
+     "q": 0.38
+    },
+    {
+     "nome": "pop",
+     "q": 0.42
+    },
+    {
+     "nome": "pop",
+     "q": 0.66
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 540,
+     "y": 1140,
+     "cor": "#B78BE8",
+     "q": 0.4
+    },
+    {
+     "tipo": "ondas",
+     "x": 540,
+     "y": 1140,
+     "cor": "#B78BE8",
+     "q": 0.65
+    }
+   ],
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 1050,
+      "r": 780,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.4,
+      "cor": "#E6D0FF"
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.4,
+      "f": 18
+     }
+    ]
+   }
+  },
+  {
+   "b": 7,
+   "tr": "e entra na bota do gigante.",
+   "fundo": "chao",
+   "quadro": "close",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "mini",
+     "x": 390,
+     "y": 640,
+     "tam": 0.38,
+     "gira": 160,
+     "mov": "fica",
+     "q": 0.5,
+     "ate": 0.68,
+     "atras": true
+    },
+    {
+     "obj": "bota",
+     "x": 560,
+     "y": 960,
+     "tam": 1.25,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "mini",
+     "x": 120,
+     "y": 1220,
+     "tam": 0.38,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.2,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 180,
+     "y": 860,
+     "tam": 0.38,
+     "gira": 25,
+     "mov": "fica",
+     "q": 0.2,
+     "ate": 0.36,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 300,
+     "y": 520,
+     "tam": 0.38,
+     "gira": 80,
+     "mov": "fica",
+     "q": 0.36,
+     "ate": 0.5,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "tremida",
+     "q": 0.72,
+     "x": 560,
+     "y": 950
+    }
+   ],
+   "sons": [
+    {
+     "nome": "zas",
+     "q": 0.2
+    },
+    {
+     "nome": "queda",
+     "q": 0.4
+    },
+    {
+     "nome": "pop",
+     "q": 0.68
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 550,
+     "y": 900,
+     "cor": "#F4C13D",
+     "q": 0.72
+    }
+   ],
+   "pos": {
+    "luz": [
+     {
+      "x": 500,
+      "y": 900,
+      "r": 800,
+      "cor": "#6A4A1A",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.72,
+      "f": 20
+     }
+    ]
+   }
+  },
+  {
+   "seg": 0.9,
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 540,
+     "dy": 0,
+     "tam": 1.05,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "parado",
+       "rosto": "susto",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0.9
+      },
+      {
+       "q": 0.25,
+       "corpo": "equilibra",
+       "rosto": "esforco",
+       "vira": 0.2,
+       "olha_x": 0,
+       "olha_y": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "chute_alto",
+       "rosto": "riso",
+       "vira": 0.3,
+       "olha_x": 0,
+       "olha_y": 0.5
+      },
+      {
+       "q": 0.75,
+       "corpo": "danca",
+       "rosto": "gargalha",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ],
+     "borra": "#F4C13D",
+     "vai": [
+      {
+       "q": 0.3,
+       "x": 380,
+       "alto": 120,
+       "dur": 0.2
+      },
+      {
+       "q": 0.6,
+       "x": 680,
+       "alto": 140,
+       "dur": 0.25
+      }
+     ]
+    }
+   ],
+   "coisas": [],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.5,
+     "x": 380,
+     "y": 1520
+    },
+    {
+     "tipo": "poeira",
+     "q": 0.85,
+     "x": 680,
+     "y": 1520
+    }
+   ],
+   "sons": [
+    {
+     "nome": "coco",
+     "q": 0.1
+    },
+    {
+     "nome": "impacto",
+     "q": 0.5
+    },
+    {
+     "nome": "impacto",
+     "q": 0.85
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 950,
+      "r": 840,
+      "cor": "#6A4A1A",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.5,
+      "f": 26
+     },
+     {
+      "q": 0.85,
+      "f": 30
+     }
+    ]
+   }
+  },
+  {
+   "b": 8,
+   "tr": "Cócegas!",
+   "fundo": "ss_cidade",
+   "quadro": "close",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 540,
+     "dy": 0,
+     "tam": 1.05,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "encolhe",
+       "rosto": "riso",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0.5
+      },
+      {
+       "q": 0.35,
+       "corpo": "assusta",
+       "rosto": "gargalha",
+       "vira": -0.1,
+       "olha_x": 0,
+       "olha_y": -0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [],
+   "efeitos": [
+    {
+     "tipo": "riso",
+     "q": 0.1,
+     "x": 840,
+     "y": 480
+    },
+    {
+     "tipo": "tremida",
+     "q": 0.15,
+     "x": 540,
+     "y": 800
+    }
+   ],
+   "sons": [
+    {
+     "nome": "coco",
+     "q": 0.1
+    },
+    {
+     "nome": "coco",
+     "q": 0.5
+    }
+   ],
+   "numero": null,
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 800,
+      "r": 760,
+      "cor": "#6A4A1A",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.1,
+      "f": 22
+     },
+     {
+      "q": 0.5,
+      "f": 26
+     }
+    ]
+   }
+  },
+  {
+   "b": 8,
+   "tr": "Standby cai e larga tudo.",
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 700,
+     "dy": 0,
+     "tam": 1,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "equilibra",
+       "rosto": "gargalha",
+       "vira": 0.2,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.25,
+       "corpo": "tomba",
+       "rosto": "gargalha",
+       "vira": 0.2,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.6,
+       "corpo": "sentado",
+       "rosto": "gargalha",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ],
+     "espelho": true,
+     "borra": "#F4C13D"
+    },
+    {
+     "fig": "estagio",
+     "x": 420,
+     "dy": 0,
+     "tam": 0.7,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "voa",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.55,
+       "corpo": "vitoria",
+       "rosto": "riso",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ],
+     "borra": "#A9B2C6",
+     "vai": [
+      {
+       "q": 0.1,
+       "x": 300,
+       "alto": 420,
+       "dur": 0.42
+      }
+     ]
+    },
+    {
+     "fig": "estagio",
+     "x": 300,
+     "dy": 0,
+     "tam": 0.48,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "voa",
+       "rosto": "grito",
+       "vira": 0.3,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.6,
+       "corpo": "bate_palma",
+       "rosto": "riso",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ],
+     "borra": "#A9B2C6",
+     "vai": [
+      {
+       "q": 0.15,
+       "x": 120,
+       "alto": 320,
+       "dur": 0.42
+      }
+     ]
+    }
+   ],
+   "coisas": [],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.42,
+     "x": 700,
+     "y": 1520
+    }
+   ],
+   "sons": [
+    {
+     "nome": "queda",
+     "q": 0.12
+    },
+    {
+     "nome": "socao",
+     "q": 0.42
+    },
+    {
+     "nome": "brilho",
+     "q": 0.65
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "choque",
+     "x": 700,
+     "y": 1480,
+     "cor": "#F4C13D",
+     "q": 0.42,
+     "tam": 1.9
+    }
+   ],
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 700,
+      "y": 1050,
+      "r": 740,
+      "cor": "#1F6E73"
+     },
+     {
+      "x": 220,
+      "y": 1150,
+      "r": 560,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     }
+    ],
+    "para": [
+     {
+      "q": 0.44,
+      "dur": 0.14
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.42,
+      "f": 56
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.42
+     }
+    ]
+   }
+  },
+  {
+   "b": 9,
+   "tr": "Mas ele também era cópia.",
+   "fundo": "chao",
+   "quadro": "close",
+   "camera": "aproxima",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "mini",
+     "x": 380,
+     "y": 980,
+     "tam": 2,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "etiqueta",
+     "x": 760,
+     "y": 900,
+     "tam": 1.25,
+     "gira": 10,
+     "mov": "surge",
+     "q": 0.38,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.5,
+     "x": 380,
+     "y": 600
+    }
+   ],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.1
+    },
+    {
+     "nome": "pop",
+     "q": 0.38
+    },
+    {
+     "nome": "susto",
+     "q": 0.5
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 760,
+     "y": 920,
+     "cor": "#B78BE8",
+     "q": 0.4
+    }
+   ],
+   "pos": {
+    "luz": [
+     {
+      "x": 560,
+      "y": 950,
+      "r": 800,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.38,
+      "f": 26
+     }
+    ]
+   }
+  },
+  {
+   "b": 9,
+   "tr": "O original está no canto da tela",
+   "fundo": "tbf_rua",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "estagio",
+     "x": 370,
+     "dy": 0,
+     "tam": 0.58,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": -0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_testa",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "estagio",
+     "x": 770,
+     "dy": 0,
+     "tam": 1.1,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "vitoria",
+       "rosto": "riso",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_esq",
+       "rosto": "gargalha",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0.6
+      }
+     ],
+     "espelho": true
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "silhueta",
+     "x": 370,
+     "y": 1150,
+     "tam": 1.05,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "mini",
+     "x": 100,
+     "y": 1470,
+     "tam": 0.32,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "fita",
+     "q": 0.02
+    },
+    {
+     "nome": "cresce",
+     "q": 0.35
+    },
+    {
+     "nome": "brilho",
+     "q": 0.75
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 100,
+     "y": 1470,
+     "cor": "#F4C13D",
+     "q": 0.65
+    }
+   ],
+   "amb": {
+    "rim": "#B78BE8"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 770,
+      "y": 1000,
+      "r": 720,
+      "cor": "#5B2F8F"
+     },
+     {
+      "x": 100,
+      "y": 1450,
+      "r": 420,
+      "cor": "#6A4A1A",
+      "pulsa": true
+     }
+    ],
+    "aberra": [
+     {
+      "q": 0.03
+     }
+    ],
+    "cam": [
+     {
+      "q": 0,
+      "z": 1,
+      "x": 540,
+      "y": 960,
+      "dur": 0.01
+     },
+     {
+      "q": 0.35,
+      "z": 2.2,
+      "x": 246,
+      "y": 1400,
+      "dur": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "b": 9,
+   "tr": "desde o começo.",
+   "fundo": "tbf_rua",
+   "quadro": "close",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "botao_copiar",
+     "x": 540,
+     "y": 1260,
+     "tam": 1.4,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "mini",
+     "x": 540,
+     "y": 900,
+     "tam": 2.1,
+     "gira": -4,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.4,
+     "atras": false
+    },
+    {
+     "obj": "mini",
+     "x": 540,
+     "y": 900,
+     "tam": 2.1,
+     "gira": 6,
+     "mov": "fica",
+     "q": 0.4,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.4,
+     "x": 860,
+     "y": 560
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.05
+    },
+    {
+     "nome": "botao",
+     "q": 0.5
+    },
+    {
+     "nome": "fita",
+     "q": 0.86
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 540,
+     "y": 1210,
+     "cor": "#B78BE8",
+     "q": 0.5
+    },
+    {
+     "tipo": "poeira_luz",
+     "cor": "#E6D0FF"
+    }
+   ],
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 1000,
+      "r": 820,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.52,
+      "cor": "#E6D0FF"
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.5,
+      "f": 24
+     }
+    ],
+    "cam": [
+     {
+      "q": 0,
+      "z": 1,
+      "x": 540,
+      "y": 960,
+      "dur": 0.01
+     },
+     {
+      "q": 0.45,
+      "z": 1.15,
+      "x": 540,
+      "y": 940,
+      "dur": 0.3
+     }
+    ],
+    "fita": [
+     0.87,
+     2
+    ]
+   }
+  }
+ ]
+}

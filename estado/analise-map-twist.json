@@ -6,18 +6,20 @@
       "plataforma": "youtube",
       "seguidores": 0,
       "n": 0,
-      "recentes": [],
+      "recentes": [
+        "I packed 56 countries into Texas. Belgium got left out"
+      ],
       "sem_dados": true
     }
   },
   "fabrica": {
-    "feitos": 11,
+    "feitos": 12,
     "problemas_recentes": [
-      "9b 0 s (q00): o quadro é forte (11 relógios na bandeira russa, título 'TIME ZONES: 11 VS 1' legível), mas nada escrito diz que o '1' é a China. O relógio vermelho com uma única estrela amarela lembra mais a bandeira do Vietnã. Quem vê mudo entende a Rússia e não entende o outro lado.",
-      "0 s e 41,5 s (q00, q11): os 11 relógios da bandeira marcam todos a mesma hora. Num vídeo sobre fusos, isso contradiz a ideia de 11 horas diferentes.",
-      "9c 0-4,9 s: a fala do gancho abre com um fato conhecido ('Russia has eleven time zones') que só fecha por volta de 3,2 s. O contraste com a China termina em 4,9 s e a pergunta do título ('just one?') só vem em 5,9-7,5 s.",
       "9b 0 s (q00): o texto 'LESOTHO: 1 / NEIGHBOUR, 360°' quebra entre o '1' e 'NEIGHBOUR' e lê como placar. '360°' é abstrato, e a palavra que cria a surpresa na fala ('trapped') só aparece na legenda pequena.",
-      "9a 0 s (q00): o mapa é grande e Lesoto está no lugar certo, mas a África do Sul é uma forma mostarda sem nome nem bandeira. Quem vê mudo pode não saber qual é o vizinho. A bandeira de Lesoto também está escurecida (branco virou cinza)."
+      "9a 0 s (q00): o mapa é grande e Lesoto está no lugar certo, mas a África do Sul é uma forma mostarda sem nome nem bandeira. Quem vê mudo pode não saber qual é o vizinho. A bandeira de Lesoto também está escurecida (branco virou cinza).",
+      "9e 3,7 s (q01): a fala é 'Whichever way you leave' e o quadro mostra Pina cortada na borda esquerda, uma estrada vazia e placas em branco (azul e vermelha). Nesse quadro não há Lesoto nem bandeira sul-africana, e o objeto do gancho some antes dos 6 s (7b).",
+      "9b 0 s (q00): o texto 'EXIT POINT ROBERTS? PASSPORT' é legível, mas truncado. A surpresa (solo americano, saída só pelo Canadá, 4 travessias) não está escrita. Quem não conhece Point Roberts não entende o que há de estranho.",
+      "0 s (q00): a cena descreve Pina com o passaporte na mão, mas ele não aparece no quadro. As duas mãos estão abertas ou fora da tela, e o objeto citado no texto falta justamente no quadro que o feed mostra."
     ]
   },
   "tendencias": [
@@ -29,12 +31,12 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): o quadro é forte (11 relógios na bandeira russa, título 'TIME ZONES: 11 VS 1' legível), mas nada escrito diz que o '1' é a China. O relógio vermelho com uma única estrela amarela lembra mais a bandeira do Vietnã. Quem vê mudo entende a Rússia e não entende o outro lado.; 0 s e 41,5 s (q00, q11): os 11 relógios da bandeira marcam todos a mesma hora. Num vídeo sobre fusos, isso contradiz a ideia de 11 horas diferentes.; 9c 0-4,9 s: a fala do gancho abre com um fato conhecido ('Russia has eleven time zones') que só fecha por volta de 3,2 s. O contraste com a China termina em 4,9 s e a pergunta do título ('just one?') só vem em 5,9-7,5 s.",
+    "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): o texto 'LESOTHO: 1 / NEIGHBOUR, 360°' quebra entre o '1' e 'NEIGHBOUR' e lê como placar. '360°' é abstrato, e a palavra que cria a surpresa na fala ('trapped') só aparece na legenda pequena.; 9a 0 s (q00): o mapa é grande e Lesoto está no lugar certo, mas a África do Sul é uma forma mostarda sem nome nem bandeira. Quem vê mudo pode não saber qual é o vizinho. A bandeira de Lesoto também está escurecida (branco virou cinza).; 9e 3,7 s (q01): a fala é 'Whichever way you leave' e o quadro mostra Pina cortada na borda esquerda, uma estrada vazia e placas em branco (azul e vermelha). Nesse quadro não há Lesoto nem bandeira sul-africana, e o objeto do gancho some antes dos 6 s (7b).",
     "tendência (2026-12-29): Tema quente: tamanho real vs. Mercator. Em 4/set/2026 a ONU aprovou (164 votos, não vinculante) incentivar o mapa Equal Earth. Número para o roteiro: a África 🌍 tem ~30,3 milhões de km², cerca de 14x ",
     "tendência (2026-12-29): Gancho: abra já no mapa com bandeiras e uma afirmação estranha em texto grande, e só revele o país no fim. O vídeo de geografia mais visto no ranking do TikTok de out/2026 (5,9 mi de views, 11 s) fez ",
     "tendência (2026-12-29): Formatos em alta no mesmo ranking: escala ou ranking em que o espectador procura o próprio país (5,0 mi), rota mais rápida resolvida no mapa (3,8 mi) e países ou fronteiras que sumiram, comparados ao "
   ],
   "avisos": [],
-  "em": 1798773270,
+  "em": 1798818378,
   "data": "2027-01-01"
 }

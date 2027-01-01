@@ -3,8 +3,8 @@
   "inicio": "2026-12-20",
   "canais": {
     "tiny-big-facts": {
-      "n": 10,
-      "fora_do_experimento": 1,
+      "n": 11,
+      "fora_do_experimento": 2,
       "base_antes": 502,
       "base_queda": 4.0,
       "videos": [
@@ -107,12 +107,22 @@
           "pct": null,
           "avd_s": null,
           "idade_h": 36.7
+        },
+        {
+          "em": "2027-01-01T12:05+00:00",
+          "id": "zfF2hS4Gp1c",
+          "titulo": "Bombardier beetle: up to 735 boiling blasts a second",
+          "publicado": "2026-12-30T23:09:00Z",
+          "views": 1022,
+          "pct": null,
+          "avd_s": null,
+          "idade_h": 36.9
         }
       ],
       "veredito": "melhorou, ainda abaixo de antes da queda",
-      "mediana_views_40h": 188.5,
-      "x_queda": 47.1,
-      "x_antes": 0.38,
+      "mediana_views_40h": 204,
+      "x_queda": 51.0,
+      "x_antes": 0.41,
       "pct_mediano": null,
       "acao": "manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou"
     },
@@ -284,14 +294,14 @@
       "pct_mediano": null
     }
   },
-  "em": "2027-01-01T03:14+00:00",
+  "em": "2027-01-01T15:46+00:00",
   "ab": {
     "variavel": "mecanismo do gancho (a 1ª frase); todo o resto segue as mesmas regras nos 2 braços",
     "regra": "decide com 6 Shorts ou mais em cada braço (somando os 3 canais). Um braço ganha se a mediana relativa for >= 1,2x a do outro e o % assistido não cair mais de 5 pontos. Senão é empate e o próximo teste troca de variável (título com pergunta x afirmação). Regra fixada em 19/12/2026, antes do 1º post do teste.",
     "bracos": {
       "A": {
         "n": 12,
-        "mediana_rel": 1.12,
+        "mediana_rel": 1.1,
         "mediana_views": 127.5,
         "pct_mediano": null,
         "videos": [
@@ -357,7 +367,7 @@
             "titulo": "A falling cat flips with nothing to push on",
             "views": 173,
             "pct": null,
-            "rel": 1.0
+            "rel": 0.92
           },
           {
             "canal": "tiny-big-facts",
@@ -365,7 +375,7 @@
             "titulo": "Flamingos are born gray, then they put on makeup",
             "views": 204,
             "pct": null,
-            "rel": 1.18
+            "rel": 1.08
           },
           {
             "canal": "tiny-big-facts",
@@ -373,7 +383,7 @@
             "titulo": "How a cat purrs both ways",
             "views": 24,
             "pct": null,
-            "rel": 0.14
+            "rel": 0.13
           },
           {
             "canal": "tiny-big-facts",
@@ -381,7 +391,7 @@
             "titulo": "Dogs drink water backward, at roller coaster force",
             "views": 1150,
             "pct": null,
-            "rel": 6.65
+            "rel": 6.1
           },
           {
             "canal": "tiny-big-facts",
@@ -389,14 +399,14 @@
             "titulo": "Frogs push dinner down with their own eyeballs",
             "views": 1246,
             "pct": null,
-            "rel": 7.2
+            "rel": 6.61
           }
         ]
       },
       "B": {
-        "n": 10,
-        "mediana_rel": 0.35,
-        "mediana_views": 17.0,
+        "n": 11,
+        "mediana_rel": 0.4,
+        "mediana_views": 22,
         "pct_mediano": null,
         "videos": [
           {
@@ -453,7 +463,7 @@
             "titulo": "Chameleons fake their green with crystals",
             "views": 37,
             "pct": null,
-            "rel": 0.21
+            "rel": 0.2
           },
           {
             "canal": "tiny-big-facts",
@@ -461,7 +471,7 @@
             "titulo": "Hummingbird hover: 80 flaps a second to stay still",
             "views": 12,
             "pct": null,
-            "rel": 0.07
+            "rel": 0.06
           },
           {
             "canal": "tiny-big-facts",
@@ -469,7 +479,7 @@
             "titulo": "Kangaroo tail = leg #5, and it pushes like all four",
             "views": 75,
             "pct": null,
-            "rel": 0.43
+            "rel": 0.4
           },
           {
             "canal": "tiny-big-facts",
@@ -477,7 +487,15 @@
             "titulo": "Spiderweb glue grabs harder if you wash the spider's legs",
             "views": 1215,
             "pct": null,
-            "rel": 7.02
+            "rel": 6.45
+          },
+          {
+            "canal": "tiny-big-facts",
+            "id": "zfF2hS4Gp1c",
+            "titulo": "Bombardier beetle: up to 735 boiling blasts a second",
+            "views": 1022,
+            "pct": null,
+            "rel": 5.42
           }
         ]
       }
