@@ -4384,27 +4384,31 @@
   "uncle-sam-said-no": {
     "2027-01-13": {
       "formato": "longo",
-      "nota_juiz": 7.8,
+      "nota_juiz": 8.1,
       "status": "abaixo_da_nota",
-      "titulo": "Why Were Monks Banned From Selling Caskets in Louisiana?"
+      "titulo": "Why Were Monks Banned From Selling Caskets in Louisiana?",
+      "vezes": 1
     },
     "2027-01-14": {
       "formato": "s1",
-      "nota_juiz": 7.4,
+      "nota_juiz": 7.8,
       "status": "abaixo_da_nota",
-      "titulo": "Monks Faced Jail for Selling a Box"
+      "titulo": "Monks Faced Jail for Selling Caskets",
+      "vezes": 1
     },
     "2027-01-16": {
       "formato": "s2",
-      "nota_juiz": 7.2,
+      "nota_juiz": 8.1,
       "status": "abaixo_da_nota",
-      "titulo": "No Casket Required, but Don't Sell One"
+      "titulo": "Why Monks Needed a Funeral Parlor",
+      "vezes": 1
     },
     "2027-01-18": {
       "formato": "s3",
-      "nota_juiz": 6.6,
+      "nota_juiz": 7.7,
       "status": "abaixo_da_nota",
-      "titulo": "8 of 9 Casket Cops Were in the Business"
+      "titulo": "Fined $4,000 for Caskets at a Fair",
+      "vezes": 1
     }
   }
 }
