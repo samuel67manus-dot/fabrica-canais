@@ -1,0 +1,40 @@
+# Uncle Sam Said No (dono, 01/01/2027): "configure tudo, coloque os na fabrica, programe os proximos videos".
+# 1 vídeo longo por semana e 3 Shorts do mesmo tema, em colagem de papel (fabrica/colagem.py, workflow colagem.yml).
+# Fora da rodada diária: grupo semanal.
+slug: uncle-sam-said-no
+nome: Uncle Sam Said No
+idioma: en
+metodo: colagem
+ativo: true
+grupo: semanal
+voz: am_michael          # a voz dos pilotos
+lang_code: a
+velocidade: 0.95
+velocidade_curto: 1.08
+handle: "@UncleSamSaidNo"
+duracao_alvo: [25, 45]     # dos Shorts
+paleta: {fundo1: "#1E1B22", fundo2: "#17605A", acento: "#E5432D", acento2: "#A9CFD0", texto: "#FBF5E6"}
+rodape: "Narrated with a synthetic voice. Animated in code. Icons: Fluent Emoji, Microsoft, MIT license. Hand cutout: vox-style-video by SousekiL, MIT license."
+estilo: >
+  Cut-paper collage. Every video takes one everyday thing America banned and tracks down who did it: the lobby, the scandal, the
+  vote, and who got paid. Audience: curious Americans, 16 to 45. No party side, no legal advice. Cite laws and rulings from the
+  official source (congress.gov, govinfo.gov, federal agencies, state legislatures, courts).
+checar_fatos: true
+aprovacao_humana: false
+publicar: false            # vira true com o sim dele à lista dos primeiros vídeos
+so_com_nota: true          # 8,5 ou não vai ao ar
+skills:
+  roteiro: [humanizer, metodo-viral-animado]
+  julgamento: [metodo-viral-animado]
+youtube:
+  channel_id: UC0niNh6tBMLP1he9757_Gaw
+  horario: "16:40"
+  categoria: "27"
+  idioma_audio: en-US
+  conteudo_sintetico: false
+tiktok: null
+colagem:
+  comeca: "2027-01-13"    # antes disso a semana é do piloto, feito à mão
+  dia_semana: 2            # quarta (0 = segunda)
+  horario: "16:40"
+  curtos: [[1, "16:40"], [3, "16:40"], [5, "16:40"]]   # quinta, sábado e segunda depois do longo
