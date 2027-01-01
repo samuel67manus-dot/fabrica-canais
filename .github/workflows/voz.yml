@@ -4,9 +4,6 @@ name: voz
 # O resultado (tempos e a narração em mp3) vai para o ramo prova-voz.
 on:
   workflow_dispatch:
-  push:
-    branches: [voz-h-corte]
-    paths: [".github/workflows/voz.yml", "fabrica/voz_voxcpm.py", "fabrica/voxcpm_trabalho.py", "ferramentas/prepara_voz.sh", "requirements-voxcpm.txt"]
 
 permissions:
   contents: write   # grava só o ramo prova-voz
