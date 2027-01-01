@@ -35,6 +35,7 @@ estilo: >
   impossible but are true. Second person, short punchy sentences, one surprise every
   few seconds. No gore, no medical advice, no politics.
 checar_fatos: true
+escrita_nova: true       # 01/01/2027: frases ligadas e 1ª frase até 5 s; para voltar ao jeito de antes, apague esta linha
 skills:                  # texto do SKILL.md entra no prompt da etapa; ver skills/LEIA.md
   roteiro: [cartoon-3d-short, humanizer, metodo-viral-animado]
   julgamento: [cartoon-3d-short, animation-principles, metodo-viral-animado]

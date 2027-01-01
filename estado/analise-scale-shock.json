@@ -6,18 +6,20 @@
       "plataforma": "youtube",
       "seguidores": 0,
       "n": 0,
-      "recentes": [],
+      "recentes": [
+        "Canada vs the Moon: 35 miles and one lost moose"
+      ],
       "sem_dados": true
     }
   },
   "fabrica": {
-    "feitos": 11,
+    "feitos": 12,
     "problemas_recentes": [
-      "7e 0 s (q00): o gancho 'SUNLIGHT IS 8 MINUTES OLD' é o fato mais repetido do nicho. O detalhe novo (Sol a 1 polegada do nariz, estrela a mais de 4 milhas) só aparece aos 20 s.",
-      "9a 0 s (q00): o Sol é o objeto certo, mas aparece pequeno (cerca de 1/4 da largura) e com metade em sombra marrom. O roteiro pede 'Sol enorme', e no q11 ele tem o dobro do tamanho. O primeiro quadro é mais fraco que o último.",
-      "9b 0-2,6 s: o texto do topo diz '8 minutes old', mas a fala só diz 'it's old'. O número falado chega em 3,3-4,6 s, então a surpresa da fala fica vaga para quem ouve.",
       "9c, 0 a 3,1 s: a frase do gancho ('If you picture car-sized whale hearts, stop.') só fecha aos 3,1 s, acima dos ~2,5 s. Ela manda parar, mas não diz o que é verdade. O choque (400 contra 1.800 libras) só começa a chegar aos 4,5 s.",
-      "9b, 0 s (q00): objeto certo e texto legível ('CAR-SIZED WHALE HEART? NOPE'), mas não há carro na imagem para comparar. Quem vê mudo enxerga um homem ao lado de um coração que bate no peito dele, sem a disputa coração contra carro que o título promete. O carro só entra na fala aos 6 s."
+      "9b, 0 s (q00): objeto certo e texto legível ('CAR-SIZED WHALE HEART? NOPE'), mas não há carro na imagem para comparar. Quem vê mudo enxerga um homem ao lado de um coração que bate no peito dele, sem a disputa coração contra carro que o título promete. O carro só entra na fala aos 6 s.",
+      "28,4 s (q08): a escala contradiz a fala. O texto diz '54 inches, bumper to bumper', mas o Peel aparece mais alto e bem mais largo que o apresentador, que está pequeno ao fundo. O carro ridiculamente pequeno parece um carro normal, justo no plano que devia provar o tamanho.",
+      "9a 0 s (q00): as Terras cobrem quase todo o Sol. Sobra um aro dourado com pontas pequenas, que parece moeda ou bandeja. Sem ler o texto, quem vê mudo pode não reconhecer o Sol.",
+      "9b 0 s (q00): texto e fala dizem que 1 milhão de Terras transborda, mas falta a palavra 'whole'. Sem ela, o 1,3 milhão dos 9,8 s parece desmentir o gancho até a explicação dos 13,4 s."
     ]
   },
   "tendencias": [
@@ -29,12 +31,12 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "evite o que o juiz apontou nos últimos vídeos: 7e 0 s (q00): o gancho 'SUNLIGHT IS 8 MINUTES OLD' é o fato mais repetido do nicho. O detalhe novo (Sol a 1 polegada do nariz, estrela a mais de 4 milhas) só aparece aos 20 s.; 9a 0 s (q00): o Sol é o objeto certo, mas aparece pequeno (cerca de 1/4 da largura) e com metade em sombra marrom. O roteiro pede 'Sol enorme', e no q11 ele tem o dobro do tamanho. O primeiro quadro é mais fraco que o último.; 9b 0-2,6 s: o texto do topo diz '8 minutes old', mas a fala só diz 'it's old'. O número falado chega em 3,3-4,6 s, então a surpresa da fala fica vaga para quem ouve.",
+    "evite o que o juiz apontou nos últimos vídeos: 9c, 0 a 3,1 s: a frase do gancho ('If you picture car-sized whale hearts, stop.') só fecha aos 3,1 s, acima dos ~2,5 s. Ela manda parar, mas não diz o que é verdade. O choque (400 contra 1.800 libras) só começa a chegar aos 4,5 s.; 9b, 0 s (q00): objeto certo e texto legível ('CAR-SIZED WHALE HEART? NOPE'), mas não há carro na imagem para comparar. Quem vê mudo enxerga um homem ao lado de um coração que bate no peito dele, sem a disputa coração contra carro que o título promete. O carro só entra na fala aos 6 s.; 28,4 s (q08): a escala contradiz a fala. O texto diz '54 inches, bumper to bumper', mas o Peel aparece mais alto e bem mais largo que o apresentador, que está pequeno ao fundo. O carro ridiculamente pequeno parece um carro normal, justo no plano que devia provar o tamanho.",
     "tendência (2026-12-29): Tema (formato já provado, não alta medida agora): descida única pela profundidade do oceano, trocando de referência conhecida a cada parada (Eiffel, Burj Khalifa) e fechando com o Everest submerso com",
     "tendência (2026-12-29): Gancho: mostre a comparação mais absurda já no primeiro quadro, sem introdução. O vidIQ pede tema, pergunta ou visual claros nos primeiros 1 a 3 s; a OpusClip diz que 50 a 60% das saídas ocorrem nos 3",
     "tendência (2026-12-29): Duração: as fontes divergem. OpusClip sugere 35 a 45 s para educativo com recompensa clara; numa pesquisa da Adobe, 46% dos criadores preferem menos de 30 s. Use a menor duração que entregue a ideia e"
   ],
   "avisos": [],
-  "em": 1798773270,
+  "em": 1798818421,
   "data": "2027-01-01"
 }

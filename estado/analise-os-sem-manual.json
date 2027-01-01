@@ -4,38 +4,38 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 11,
-      "n": 10,
+      "seguidores": 12,
+      "n": 11,
       "recentes": [
+        "SEIS capas vazias querem VESTIR os heróis | Os Sem-Manual",
+        "O novo vilão NÃO consegue dar ordens. De propósito | Os Sem-Manual",
         "Ela apanhou de SI MESMA. A de ontem | Os Sem-Manual",
         "A capa do vilão veio BUSCAR ela. Vazia | Os Sem-Manual",
-        "O novo vilão NÃO consegue dar ordens. De propósito | Os Sem-Manual",
-        "O chão NUNCA aguenta o peso dele. Ainda bem | Os Sem-Manual",
-        "Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual"
+        "O chão NUNCA aguenta o peso dele. Ainda bem | Os Sem-Manual"
       ],
-      "mediana_views": 1055.5,
+      "mediana_views": 1027,
       "top": [
         [
           "E se cada botão do controle fosse um PODER? | Os Sem-Manual",
-          2143,
-          68.77
+          2145,
+          68.76
         ],
         [
           "Ele perdeu 6 vezes. Na 7ª, decorou a LUTA | Os Sem-Manual",
-          1325,
-          53.900000000000006
+          1327,
+          53.92
         ],
         [
-          "Ela PAROU o mundo inteiro. E travou junto | Os Sem-Manual",
-          1199,
-          72.25
+          "A capa do vilão veio BUSCAR ela. Vazia | Os Sem-Manual",
+          1237,
+          null
         ]
       ],
       "fracos": [
         [
           "O chão NUNCA aguenta o peso dele. Ainda bem | Os Sem-Manual",
-          590,
-          null
+          602,
+          30.94
         ],
         [
           "Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual",
@@ -43,27 +43,28 @@
           null
         ]
       ],
-      "retencao_media": 59.2,
-      "retencao_top": 56.9,
-      "retencao_fracos": 65.2,
-      "assistido_s": 20.7,
-      "engajamento_mediano": 1.1
+      "retencao_media": 55.4,
+      "retencao_top": 64.8,
+      "retencao_fracos": 49.9,
+      "assistido_s": 19.5,
+      "engajamento_mediano": 1.13
     }
   },
   "fabrica": {
-    "feitos": 11,
+    "feitos": 12,
     "problemas_recentes": []
   },
   "tendencias": [],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "youtube: mediana 1056 views. O que mais funcionou: \"E se cada botão do controle fosse um PODER? | Os Sem-Manual\" (2143 views, 69% assistido); \"Ele perdeu 6 vezes. Na 7ª, decorou a LUTA | Os Sem-Manual\" (1325 views, 54% assistido); \"Ela PAROU o mundo inteiro. E travou junto | Os Sem-Manual\" (1199 views, 72% assistido).",
-    "youtube: o que menos funcionou: \"O chão NUNCA aguenta o peso dele. Ainda bem | Os Sem-Manual\" (590); \"Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual\" (0).",
-    "youtube: os mais vistos seguram 56.9% do vídeo; os menos vistos, 65.2%. Gancho e ritmo pesam mais que o tema."
+    "youtube: mediana 1027 views. O que mais funcionou: \"E se cada botão do controle fosse um PODER? | Os Sem-Manual\" (2145 views, 69% assistido); \"Ele perdeu 6 vezes. Na 7ª, decorou a LUTA | Os Sem-Manual\" (1327 views, 54% assistido); \"A capa do vilão veio BUSCAR ela. Vazia | Os Sem-Manual\" (1237 views).",
+    "youtube: o que menos funcionou: \"O chão NUNCA aguenta o peso dele. Ainda bem | Os Sem-Manual\" (602); \"Ele vestiu a capa do VILÃO. E ela serviu | Os Sem-Manual\" (0).",
+    "youtube: os mais vistos seguram 64.8% do vídeo; os menos vistos, 49.9%. Gancho e ritmo pesam mais que o tema."
   ],
   "avisos": [
-    "\"A capa do vilão veio BUSCAR ela. Vazia | Os Sem-Manual #9\" ganhou 1015 views em um dia; os outros ganharam 1"
+    "\"O novo vilão NÃO consegue dar ordens. De propósito | Os Sem-Manual #10\" ganhou 1184 views em um dia; os outros ganharam 2",
+    "\"A capa do vilão veio BUSCAR ela. Vazia | Os Sem-Manual #9\" ganhou 222 views em um dia; os outros ganharam 2"
   ],
-  "em": 1798773270,
+  "em": 1798818378,
   "data": "2027-01-01"
 }

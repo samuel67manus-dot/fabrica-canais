@@ -21,7 +21,7 @@ import traceback
 from datetime import timedelta
 from pathlib import Path
 
-from . import analise, central, corte, estado, gancho, juiz, maquete, medir, oficina, orbita_fatos, pauta, roteiro, skills
+from . import analise, central, config, corte, estado, gancho, juiz, maquete, medir, oficina, orbita_fatos, pauta, roteiro, skills
 from .alerta import alertar
 from .config import ErroFabrica, canais_ativos, canais_cadastrados, canal_completo, grupo_canal, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
@@ -317,7 +317,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     em_etapas = roteiro.regras_novas(canal) and em_maquete and not rascunho and not os.environ.get("FABRICA_SEM_ETAPAS")
     if em_etapas and nome3d == "maquete":
         maquete._ffmaquete()  # 01/01: sem o motor 3D na máquina, para aqui, antes de gastar uso do Claude (o canal novo não sai no visual antigo)
-    regras_novas = roteiro.regras_novas(canal)  # os outros canais seguem o ciclo de sempre
+    regras_novas = roteiro.regras_novas(canal) or bool(config.escrita_nova(canal))  # os outros canais seguem o ciclo de sempre
     juiz_local = bool(os.environ.get("FABRICA_JUIZ_LOCAL"))
     guardado = None    # (rot, origem, cenas, palavras, duracao, nota, motivos) do roteiro já aprovado: a volta refaz só a prancheta
     notas_etapas = []
@@ -395,7 +395,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         else:
             if guardado is None:
                 cenas, palavras, duracao = narrar([c.model_dump() for c in rot.cenas], canal, pasta / "narracao.wav")
-                nota, motivos = nota_retencao(rot.model_dump(), cenas, duracao, canal["duracao_alvo"])
+                nota, motivos = nota_retencao(rot.model_dump(), cenas, duracao, canal["duracao_alvo"], *([5.7] if config.escrita_nova(canal) else []))
                 log(f"[volta {volta}] retenção (código) {nota}/10" + (f" ({'; '.join(motivos)})" if motivos else ""))
                 lo, hi = canal["duracao_alvo"]
                 n_pal = sum(roteiro._palavras(c.fala) for c in rot.cenas)
@@ -625,6 +625,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     meta = {**rot.model_dump(), "pauta": tema, "roteiro_por": origem, "nota_retencao": nota, "motivos": motivos,
             "duracao": duracao, "nota_juiz": nota_juiz, "juiz_versao": juiz.versao_ativa(), "juiz": d["juiz"], "voltas": historico,
             "brief_dados": contexto, "estrutura": estrutura, "braco": braco, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando, "avisos_leves": avisos_leves,
+            **({"escrita": "nova"} if config.escrita_nova(canal) else {}),
             **({"etapas": notas_etapas} if em_etapas else {}),
             "emoji_animado": any(lottie_do_emoji(c.icone) for c in rot.cenas), "metodo": d.get("metodo", "short")}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")

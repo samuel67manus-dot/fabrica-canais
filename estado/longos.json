@@ -19,8 +19,22 @@
       }
     },
     "2027-01-02": {
-      "status": "produzindo",
-      "tema": "Greek mythology monsters: Polyphemus the Cyclops, Medusa, the Minotaur, the Sirens, the Sphinx of Thebes, Talos the bronze giant"
+      "status": "pronto",
+      "tema": "Greek mythology monsters: Polyphemus the Cyclops, Medusa, the Minotaur, the Sirens, the Sphinx of Thebes, Talos the bronze giant",
+      "duracao": 589.1,
+      "minutos": {
+        "pranchetas": 14.3,
+        "render": 112.2,
+        "roteiro": 5.7
+      },
+      "titulo": "6 Greek Mythology Monsters, Explained by the Monsters Themselves",
+      "youtube": {
+        "agendado_para": "2027-01-02T16:00:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "EBNOcl2IwEs",
+        "ok": true,
+        "url": "https://youtube.com/watch?v=EBNOcl2IwEs"
+      }
     }
   }
 }

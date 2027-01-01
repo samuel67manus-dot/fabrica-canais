@@ -1149,6 +1149,28 @@
         "ok": true,
         "url": "https://youtube.com/shorts/5tzp5sqi4EU"
       }
+    },
+    "2027-01-03": {
+      "duracao": 35.51945833333333,
+      "formato": "casa",
+      "guardado": null,
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 6.6,
+      "pauta": "Curupira: as pegadas na varanda só saem da casa, nenhuma entra, e a porta está trancada por dentro (os pés dele são virados para trás: quem \"saiu\" na verdade entrou)",
+      "roteiro_por": "claude-code",
+      "serie_parte": 1,
+      "status": "pronto",
+      "titulo": "\"Por que as pegadas só saem de casa?\" #curupira",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2027-01-03T21:56:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "zTAcPH94l9A",
+        "ok": true,
+        "url": "https://youtube.com/shorts/zTAcPH94l9A"
+      }
     }
   },
   "living-legend-tales": {
@@ -1424,6 +1446,28 @@
         "id": "Ies78Cj-B6c",
         "ok": true,
         "url": "https://youtube.com/shorts/Ies78Cj-B6c"
+      }
+    },
+    "2027-01-03": {
+      "duracao": 36.420375,
+      "formato": "casa",
+      "guardado": null,
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 6.8,
+      "pauta": "Curupira: as pegadas na varanda só saem da casa, nenhuma entra, e a porta está trancada por dentro (os pés dele são virados para trás: quem \"saiu\" na verdade entrou)",
+      "roteiro_por": "par",
+      "serie_parte": 1,
+      "status": "pronto",
+      "titulo": "\"Why do the footprints only go out?\" #curupira",
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2027-01-04T00:06:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "agaBcMUdLAg",
+        "ok": true,
+        "url": "https://youtube.com/shorts/agaBcMUdLAg"
       }
     }
   },
@@ -1940,6 +1984,34 @@
         "ok": true,
         "url": "https://youtube.com/shorts/LXLdhDzVnG0"
       }
+    },
+    "2027-01-04": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-04T18:40:00Z",
+        "quando": "2027-01-01T15:44:25+00:00",
+        "titulo": "Throw a snowball in Alaska. It lands tomorrow"
+      },
+      "duracao": 30.739,
+      "nota_regua": 8.6,
+      "palavra_chave": "Alaska",
+      "pauta": "Throw a snowball in Alaska. It lands tomorrow",
+      "status": "pronto",
+      "titulo": "Throw a snowball in Alaska. It lands tomorrow",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-04T18:40:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "Uu4YjmvLH4U",
+        "ok": true,
+        "url": "https://youtube.com/shorts/Uu4YjmvLH4U"
+      }
     }
   },
   "mind-bugs": {
@@ -2448,6 +2520,34 @@
         "ok": true,
         "url": "https://youtube.com/shorts/8eiCd4RcXmE"
       }
+    },
+    "2027-01-04": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-05T01:10:00Z",
+        "quando": "2027-01-01T15:45:41+00:00",
+        "titulo": "Doorway effect: your brain has a bouncer"
+      },
+      "duracao": 26.733,
+      "nota_regua": 8.2,
+      "palavra_chave": "doorway effect",
+      "pauta": "Doorway effect: your brain has a bouncer",
+      "status": "pronto",
+      "titulo": "Doorway effect: your brain has a bouncer",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-05T01:10:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "GOm3j3zN3Ww",
+        "ok": true,
+        "url": "https://youtube.com/shorts/GOm3j3zN3Ww"
+      }
     }
   },
   "os-sem-manual": {
@@ -2690,6 +2790,26 @@
         "id": "BrFEZzqYQN4",
         "ok": true,
         "url": "https://youtube.com/shorts/BrFEZzqYQN4"
+      }
+    },
+    "2027-01-03": {
+      "duracao": 44.603,
+      "episodio": 13,
+      "guardado": null,
+      "juiz_versao": "v1",
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": 7.0,
+      "pauta": "os-sem-manual episódio 13",
+      "roteiro_por": "serie",
+      "status": "pronto",
+      "titulo": "Um DEDO gigante veio desligar o universo | Os Sem-Manual #13",
+      "youtube": {
+        "agendado_para": "2027-01-03T22:33:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "Aazv8-IPDtk",
+        "ok": true,
+        "url": "https://youtube.com/shorts/Aazv8-IPDtk"
       }
     }
   },
@@ -3199,6 +3319,34 @@
         "id": "klrHqaffjB4",
         "ok": true,
         "url": "https://youtube.com/shorts/klrHqaffjB4"
+      }
+    },
+    "2027-01-04": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-04T15:30:00Z",
+        "quando": "2027-01-01T15:42:33+00:00",
+        "titulo": "Every penny this machine makes loses you money"
+      },
+      "duracao": 29.167,
+      "nota_regua": 8.3,
+      "palavra_chave": "penny",
+      "pauta": "Every penny this machine makes loses you money",
+      "status": "pronto",
+      "titulo": "Every penny this machine makes loses you money",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-04T15:30:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "ku0VzpvXUQU",
+        "ok": true,
+        "url": "https://youtube.com/shorts/ku0VzpvXUQU"
       }
     }
   },

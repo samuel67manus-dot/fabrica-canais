@@ -64,13 +64,13 @@
     }
   },
   "fabrica": {
-    "feitos": 13,
+    "feitos": 14,
     "problemas_recentes": [
-      "9b 0 s (q00): o quadro 0 mostra só o 'antes' (copo ao lado do tubo). A surpresa, a cola dura com o dedo preso, só aparece em 1,1 s. Quem vê mudo depende do texto para entender.",
-      "9a 0 s (q00): o rótulo diz só 'COLA' e o frasco largo parece cola comum. O objeto é grande e legível, mas 'super' só existe no título do topo.",
-      "9c 0-3,05 s: a frase do gancho é inteira, mas termina em cerca de 3 s, acima dos 2,5 s pedidos. Ela afirma o fato sem mostrar o que o espectador tem a perder: o dedo preso só está na imagem.",
       "9b 0 s (q00): o ouvido gigante e o texto estão legíveis, mas a surpresa do título (um osso de 3 mm) não está na fala, no texto nem na imagem. 'Ouvido faz onda no líquido' soa como descrição, não como contradição ou número, que é o que o braço A pede.",
-      "0-3 s: a primeira frase não traz risco nem conflito. O mito ('o tímpano escuta') só começa aos 3 s, com 'Muita gente acha', uma ligação morna no trecho em que o público do canal mais sai."
+      "0-3 s: a primeira frase não traz risco nem conflito. O mito ('o tímpano escuta') só começa aos 3 s, com 'Muita gente acha', uma ligação morna no trecho em que o público do canal mais sai.",
+      "7b 3,1 s (q01): o ouvido some da tela. O plano mostra só os dois personagens conversando na rua, e quem vê mudo perde o assunto dentro dos 6 s iniciais.",
+      "9b 0 s (q00): o texto 'SOLUÇO TRANCA: 35 MILÉSIMOS' não diz O QUE tranca. Falta 'garganta', a palavra da surpresa, e quem vê mudo lê uma frase truncada. A cabeça em corte com o cadeado ajuda, mas o texto e a fala não dizem a mesma coisa.",
+      "9c 0-2,8 s: a frase do gancho está inteira, mas só fecha em 2,83 s, um pouco acima dos 2,5 s. O resultado ('sua garganta tranca') só começa em 1,3 s."
     ]
   },
   "tendencias": [
@@ -87,7 +87,7 @@
     "youtube: o que menos funcionou: \"O fone toca mais som para te dar silêncio\" (0); \"O fone toca mais som para te dar silêncio\" (0).",
     "youtube: os mais vistos seguram 37.9% do vídeo; os menos vistos, 38.8%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): o quadro 0 mostra só o 'antes' (copo ao lado do tubo). A surpresa, a cola dura com o dedo preso, só aparece em 1,1 s. Quem vê mudo depende do texto para entender.; 9a 0 s (q00): o rótulo diz só 'COLA' e o frasco largo parece cola comum. O objeto é grande e legível, mas 'super' só existe no título do topo.; 9c 0-3,05 s: a frase do gancho é inteira, mas termina em cerca de 3 s, acima dos 2,5 s pedidos. Ela afirma o fato sem mostrar o que o espectador tem a perder: o dedo preso só está na imagem.",
+    "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): o ouvido gigante e o texto estão legíveis, mas a surpresa do título (um osso de 3 mm) não está na fala, no texto nem na imagem. 'Ouvido faz onda no líquido' soa como descrição, não como contradição ou número, que é o que o braço A pede.; 0-3 s: a primeira frase não traz risco nem conflito. O mito ('o tímpano escuta') só começa aos 3 s, com 'Muita gente acha', uma ligação morna no trecho em que o público do canal mais sai.; 7b 3,1 s (q01): o ouvido some da tela. O plano mostra só os dois personagens conversando na rua, e quem vê mudo perde o assunto dentro dos 6 s iniciais.",
     "tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e",
     "tendência (2026-12-26): Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois.",
     "tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal."
@@ -95,6 +95,6 @@
   "avisos": [
     "\"Super cola não seca: ela endurece quando você molha\" ganhou 234 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798773270,
+  "em": 1798818378,
   "data": "2027-01-01"
 }

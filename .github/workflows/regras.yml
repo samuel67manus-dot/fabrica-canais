@@ -4,6 +4,8 @@ name: regras
 # uma chave que só vale nesta rodada e saem cifradas com a senha da fábrica; nada é escrito aberto no repositório nem no log.
 on:
   workflow_dispatch:
+    inputs:
+      so_escrita: { description: "sim = troca só o escrita.bin (jeito novo de escrever dos canais no ar); o regras.bin não muda", default: "nao" }
 
 permissions:
   contents: write
@@ -19,7 +21,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q pyyaml
       - name: Receber, cifrar com a senha da fábrica e conferir
-        env: { FABRICA_SEGREDO: "${{ secrets.FABRICA_SEGREDO }}", RAMO: "${{ github.ref_name }}" }
+        env: { FABRICA_SEGREDO: "${{ secrets.FABRICA_SEGREDO }}", RAMO: "${{ github.ref_name }}", SO_ESCRITA: "${{ github.event.inputs.so_escrita }}" }
         run: |
           K="$RUNNER_TEMP/k"; mkdir -p "$K/pub" "$K/r"; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$K/priv.pem" 2>/dev/null
           openssl pkey -in "$K/priv.pem" -pubout -out "$K/pub/chave.pem"; echo "${{ github.run_id }}" > "$K/pub/rodada.txt"
@@ -32,6 +34,10 @@ jobs:
           git show FETCH_HEAD:senha.bin > "$K/senha.bin"; git show FETCH_HEAD:pacote.bin > "$K/pacote.bin"
           openssl pkeyutl -decrypt -inkey "$K/priv.pem" -pkeyopt rsa_padding_mode:oaep -in "$K/senha.bin" -out "$K/senha.txt"
           openssl enc -d -aes-256-cbc -pbkdf2 -in "$K/pacote.bin" -pass "file:$K/senha.txt" | tar -xz -C "$K/r"
+          if [ "$SO_ESCRITA" = sim ]; then
+            python -m fabrica.cofre fecha1 "$K/r/escrita.txt" escrita.bin && python -m fabrica.cofre abre1 escrita.bin "$K/volta.txt" && cmp "$K/r/escrita.txt" "$K/volta.txt" && echo "ida e volta iguais"
+            git add escrita.bin; git $C commit -qm "regras: escrita cifrada ${{ github.run_id }}"; git fetch -q origin "$RAMO"; git $C rebase -q FETCH_HEAD; git push -q origin "HEAD:$RAMO"; exit 0
+          fi
           python -m fabrica.cofre fechar "$K/r" regras.bin
           GITHUB_ENV=/dev/null python -m fabrica.cofre abrir "$K/volta" && diff -r "$K/r" "$K/volta" && echo "ida e volta iguais"
           git add regras.bin; git $C commit -qm "regras: pacote cifrado ${{ github.run_id }}"; git fetch -q origin "$RAMO"; git $C rebase -q FETCH_HEAD; git push -q origin "HEAD:$RAMO"
