@@ -19,6 +19,8 @@ on:
       publicar: { description: "sim = agenda no YouTube; nao = só produz", default: "nao" }
       ate: { description: "parar depois de: roteiro, fotos, prancheta, narração, juiz (vazio = tudo)", default: "" }
       exemplos: { description: "sim = só recebe os exemplos cifrados (colagem/exemplos.bin) e para", default: "nao" }
+      chave: { description: "chave pública em base64: manda roteiro, notas e quadros cifrados para o ramo colagem-previa-<canal>", default: "" }
+      arquivos: { description: "sim = a prévia leva também os vídeos prontos", default: "nao" }
       sem_espera: { description: "sim = começa mesmo com o limite do Claude apertado", default: "nao" }
 
 permissions:
@@ -137,6 +139,17 @@ jobs:
           retention-days: 14
           overwrite: true
           if-no-files-found: ignore
+      - name: Prévia cifrada (só quem tem a chave abre)
+        if: always() && github.event.inputs.chave != '' && steps.data.outputs.falta == 'sim'
+        continue-on-error: true
+        env: { CHAVE: "${{ github.event.inputs.chave }}", ARQUIVOS: "${{ github.event.inputs.arquivos }}", DIA: "${{ steps.data.outputs.dia }}" }
+        run: |
+          K="$RUNNER_TEMP/previa"; rm -rf "$K"; mkdir -p "$K/p"; printf %s "$CHAVE" | base64 -d > "$K/pub.pem"; openssl rand -hex 32 > "$K/s.txt"
+          openssl pkeyutl -encrypt -pubin -inkey "$K/pub.pem" -pkeyopt rsa_padding_mode:oaep -in "$K/s.txt" -out "$K/p/senha.bin"
+          X=(--exclude=falas --exclude=fotos --exclude=folhas); [ "$ARQUIVOS" = "sim" ] || X+=("--exclude=*.mp4")
+          tar -cz -C saida/colagem/"$CANAL" "${X[@]}" "$DIA" | openssl enc -aes-256-cbc -pbkdf2 -pass "file:$K/s.txt" | split -b 90m -d - "$K/p/previa.bin."
+          cd "$K/p"; echo "${{ github.run_id }}" > rodada.txt; git init -q -b previa; git add -A; git -c user.name=fabrica-bot -c user.email=fabrica-bot@users.noreply.github.com commit -qm "${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:colagem-previa-$CANAL"
       - name: Gravar estado no repositório
         if: always() && steps.data.outputs.falta == 'sim'
         run: |
