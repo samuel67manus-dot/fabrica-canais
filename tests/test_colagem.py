@@ -73,8 +73,8 @@ def test_semana_dos_dois_canais():
         dias = [x.astimezone(config.SP).date() for x in q.values()]
         assert len(set(dias)) == 4 and dias == sorted(dias)   # um vídeo por dia, o longo primeiro
     br, eua = (c.proxima_data(config.carregar_canal(s), date(2027, 1, 4)) for s in DOIS)
-    assert (br, eua) == (date(2027, 1, 10), date(2027, 1, 6))
-    assert c.completo(DOIS[1], eua) and not c.completo(DOIS[1], date(2029, 1, 3))   # a semana do piloto não é refeita
+    assert (br, eua) == (date(2027, 1, 10), date(2027, 1, 13))
+    assert c.completo(DOIS[1], date(2027, 1, 6)) and not c.completo(DOIS[1], date(2029, 1, 3))   # a semana do piloto não é refeita
 
 
 def _semana(monkeypatch, tmp_path, publicar):
