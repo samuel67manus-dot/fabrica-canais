@@ -21,7 +21,7 @@ import traceback
 from datetime import timedelta
 from pathlib import Path
 
-from . import analise, central, config, corte, estado, gancho, juiz, maquete, medir, oficina, orbita_fatos, pauta, roteiro, skills
+from . import analise, central, config, corte, efeitos, estado, gancho, juiz, maquete, medir, oficina, orbita_fatos, pauta, roteiro, skills
 from .alerta import alertar
 from .config import ErroFabrica, canais_ativos, canais_cadastrados, canal_completo, grupo_canal, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
@@ -583,6 +583,9 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                         if melhor_que(ver.nota, ver.erro_de_fato, melhor):
                             melhor, sem_subir = (ver.nota, dados), 0
                             shutil.copy(video, pasta / "melhor.mp4")
+                            for de, para in (("props.json", "melhor-props.json"), ("narracao.wav", "melhor-som.wav")):  # 01/01: o som novo entra no fim, sobre a volta escolhida
+                                if (pasta / de).exists():
+                                    shutil.copy(pasta / de, pasta / para)
                             if pr25:
                                 (pasta / "prancheta.json").write_text(pr25.model_dump_json(indent=1, exclude_defaults=True), encoding="utf-8")
                         else:
@@ -619,6 +622,9 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     nota_juiz = None if nota_juiz is not None and nota_juiz < 0 else nota_juiz  # -1 = juiz indisponível
     if (pasta / "melhor.mp4").exists():
         shutil.move(pasta / "melhor.mp4", video)  # o vídeo final é o da melhor volta, não o da última
+        som = efeitos.aplicar(canal, pasta, video)  # `som: novo` no canal; se falhar, fica o som antigo
+    else:
+        som = None
     rot, cenas, duracao, nota, motivos = d["rot"], d["cenas"], d["duracao"], d["nota"], d["motivos"]
     aprovado_juiz = nota_juiz is not None and nota_juiz >= juiz.NOTA_APROVA
     capa(video, min(1.2, duracao / 2), pasta / "capa.jpg")
@@ -626,6 +632,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             "duracao": duracao, "nota_juiz": nota_juiz, "juiz_versao": juiz.versao_ativa(), "juiz": d["juiz"], "voltas": historico,
             "brief_dados": contexto, "estrutura": estrutura, "braco": braco, "skills_roteiro": skills_roteiro.usadas, "skills_julgamento": skills_juiz.usadas, "skills_faltando": faltando, "avisos_leves": avisos_leves,
             **({"escrita": "nova"} if config.escrita_nova(canal) else {}),
+            **({"som": som} if som else {}),
             **({"etapas": notas_etapas} if em_etapas else {}),
             "emoji_animado": any(lottie_do_emoji(c.icone) for c in rot.cenas), "metodo": d.get("metodo", "short")}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")

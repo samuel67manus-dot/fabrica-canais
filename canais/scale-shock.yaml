@@ -38,6 +38,7 @@ mascote: false
 paleta: {fundo1: "#0a1f44", fundo2: "#123f7a", acento: "#ffb400", acento2: "#00e0c6", texto: "#ffffff"}
 rodape: "Synthetic voice. Animation made in code."
 musica: {arquivo: "estilo:misterio", volume: 0.2}  # trilha própria, feita em código (sem licença de terceiros)
+som: novo                # 01/01/2027, dono: "muito melhor. pode usar" (fabrica/efeitos.py); apague a linha para voltar ao som antigo
 estilo: >
   Mind-bending scale comparisons: sizes, speeds, distances, time spans and huge numbers turned into
   something you can picture (marbles, football fields, stacked people, seconds on a clock). Every

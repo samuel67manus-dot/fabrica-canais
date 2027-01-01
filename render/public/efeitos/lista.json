@@ -1,0 +1,984 @@
+{
+"passo_neve": {
+"desc": "one footstep in fresh snow; also snow piling up",
+"db": -9,
+"arqs": [
+[
+"passo_neve-1.ogg",
+0.3
+],
+[
+"passo_neve-2.ogg",
+0.3
+],
+[
+"passo_neve-3.ogg",
+0.3
+]
+]
+},
+"passo_grama": {
+"desc": "one footstep on grass",
+"db": -10,
+"arqs": [
+[
+"passo_grama-1.ogg",
+0.015
+],
+[
+"passo_grama-2.ogg",
+0.015
+],
+[
+"passo_grama-3.ogg",
+0.012
+]
+]
+},
+"passo_folhas": {
+"desc": "one footstep in dry leaves",
+"db": -10,
+"arqs": [
+[
+"passo_folhas-1.ogg",
+0.074
+],
+[
+"passo_folhas-2.ogg",
+0.073
+],
+[
+"passo_folhas-3.ogg",
+0.084
+]
+]
+},
+"passo_calcada": {
+"desc": "one footstep on pavement",
+"db": -12,
+"arqs": [
+[
+"passo_calcada-1.ogg",
+0.171
+],
+[
+"passo_calcada-2.ogg",
+0.3
+],
+[
+"passo_calcada-3.ogg",
+0.016
+]
+]
+},
+"neve_aperta": {
+"desc": "a shovel or a hand pressing snow",
+"db": -7,
+"arqs": [
+[
+"neve_aperta.ogg",
+0.017
+]
+]
+},
+"queda_macia": {
+"desc": "something soft landing on the ground",
+"db": -9,
+"arqs": [
+[
+"queda_macia.ogg",
+0.029
+]
+]
+},
+"bola": {
+"desc": "a ball bouncing once",
+"db": -10,
+"arqs": [
+[
+"bola.ogg",
+0.008
+]
+]
+},
+"batida_madeira": {
+"desc": "a wooden board or post hitting something",
+"db": -7,
+"arqs": [
+[
+"batida_madeira-1.ogg",
+0.009
+],
+[
+"batida_madeira-2.ogg",
+0.004
+],
+[
+"batida_madeira-3.ogg",
+0.007
+]
+]
+},
+"batida_placa": {
+"desc": "a plastic or cardboard sign snapping into place",
+"db": -6,
+"arqs": [
+[
+"batida_placa-1.ogg",
+0.053
+],
+[
+"batida_placa-2.ogg",
+0.053
+]
+]
+},
+"carimbo": {
+"desc": "a stamp or a big X slammed on a sign",
+"db": -4,
+"arqs": [
+[
+"carimbo.ogg",
+0.006
+]
+]
+},
+"martelo_juiz": {
+"desc": "a gavel; a firm official NO",
+"db": -4,
+"arqs": [
+[
+"martelo_juiz.ogg",
+0.3
+]
+]
+},
+"metal_pesado": {
+"desc": "a heavy metal gate or door clanging shut",
+"db": -5,
+"arqs": [
+[
+"metal_pesado-1.ogg",
+0.004
+],
+[
+"metal_pesado-2.ogg",
+0.008
+]
+]
+},
+"porta_carro": {
+"desc": "a car door slammed",
+"db": -8,
+"arqs": [
+[
+"porta_carro.ogg",
+0.035
+]
+]
+},
+"porta_malas": {
+"desc": "a car body hit, a deep hollow thud",
+"db": -5,
+"arqs": [
+[
+"porta_malas.ogg",
+0.027
+]
+]
+},
+"porta_range": {
+"desc": "a hinge creaking for a moment",
+"db": -15,
+"arqs": [
+[
+"porta_range.ogg",
+0.3
+]
+]
+},
+"estrondo": {
+"desc": "a very large thing landing or a building-size hit",
+"db": -5,
+"arqs": [
+[
+"estrondo.ogg",
+0.3
+]
+]
+},
+"impacto_fundo": {
+"desc": "a deep cinematic hit",
+"db": -6,
+"arqs": [
+[
+"impacto_fundo.ogg",
+0.014
+]
+]
+},
+"avalanche": {
+"desc": "a mass of snow, sand or rubble surging, 1.5 s",
+"db": -8,
+"arqs": [
+[
+"avalanche.ogg",
+0.4
+]
+]
+},
+"carro_passa": {
+"desc": "a car driving past, 1 s",
+"db": -12,
+"arqs": [
+[
+"carro_passa-1.ogg",
+0.3
+],
+[
+"carro_passa-2.ogg",
+0.3
+]
+]
+},
+"pneu": {
+"desc": "tyres skidding, half a second",
+"db": -7,
+"arqs": [
+[
+"pneu.ogg",
+0
+]
+]
+},
+"trem_passa": {
+"desc": "a train passing, 1.5 s",
+"db": -10,
+"arqs": [
+[
+"trem_passa.ogg",
+1.1
+]
+]
+},
+"trem_apito": {
+"desc": "a train horn",
+"db": -15,
+"arqs": [
+[
+"trem_apito.ogg",
+0.044
+]
+]
+},
+"aviao_passa": {
+"desc": "a plane flying past, 2 s",
+"db": -12,
+"arqs": [
+[
+"aviao_passa.ogg",
+0.3
+]
+]
+},
+"choque": {
+"desc": "an electric shock",
+"db": -4,
+"arqs": [
+[
+"choque.ogg",
+0.009
+]
+]
+},
+"choque_leve": {
+"desc": "a tiny electric crackle",
+"db": -16,
+"arqs": [
+[
+"choque_leve.ogg",
+0.095
+]
+]
+},
+"moeda_mesa": {
+"desc": "a coin landing and spinning on a table",
+"db": -7,
+"arqs": [
+[
+"moeda_mesa-1.ogg",
+0.003
+],
+[
+"moeda_mesa-2.ogg",
+0.126
+],
+[
+"moeda_mesa-3.ogg",
+0.003
+]
+]
+},
+"moeda_fenda": {
+"desc": "a coin going into a slot or a cup",
+"db": -7,
+"arqs": [
+[
+"moeda_fenda-1.ogg",
+0.205
+],
+[
+"moeda_fenda-2.ogg",
+0.071
+],
+[
+"moeda_fenda-3.ogg",
+0.028
+]
+]
+},
+"moedas_chao": {
+"desc": "a handful of coins falling on the floor",
+"db": -7,
+"arqs": [
+[
+"moedas_chao.ogg",
+0.147
+]
+]
+},
+"caixa_registradora": {
+"desc": "a cash register opening",
+"db": -9,
+"arqs": [
+[
+"caixa_registradora.ogg",
+0.3
+]
+]
+},
+"vidro_toque": {
+"desc": "a glass or bottle touched",
+"db": -10,
+"arqs": [
+[
+"vidro_toque.ogg",
+0.104
+]
+]
+},
+"garrafa_bate": {
+"desc": "a glass bottle set down or knocked",
+"db": -8,
+"arqs": [
+[
+"garrafa_bate-1.ogg",
+0.02
+],
+[
+"garrafa_bate-2.ogg",
+0.018
+]
+]
+},
+"rolha": {
+"desc": "a cork popping out",
+"db": -5,
+"arqs": [
+[
+"rolha.ogg",
+0.054
+]
+]
+},
+"lata_cai": {
+"desc": "a can or bottle dropping into a tray",
+"db": -8,
+"arqs": [
+[
+"lata_cai-1.ogg",
+0.004
+],
+[
+"lata_cai-2.ogg",
+0.004
+]
+]
+},
+"papel": {
+"desc": "a card or a page flipped",
+"db": -6,
+"arqs": [
+[
+"papel.ogg",
+0.112
+]
+]
+},
+"tecido": {
+"desc": "fabric moving fast, a sleeve",
+"db": -12,
+"arqs": [
+[
+"tecido.ogg",
+0.29
+]
+]
+},
+"mao_agarra": {
+"desc": "a hand grabbing something",
+"db": -6,
+"arqs": [
+[
+"mao_agarra.ogg",
+0.148
+]
+]
+},
+"encaixe": {
+"desc": "a small latch or switch clicking",
+"db": -10,
+"arqs": [
+[
+"encaixe-1.ogg",
+0.005
+],
+[
+"encaixe-2.ogg",
+0.005
+],
+[
+"encaixe-3.ogg",
+0.005
+]
+]
+},
+"tique": {
+"desc": "a counter or a year changing, one tick",
+"db": -10,
+"arqs": [
+[
+"tique-1.ogg",
+0.047
+],
+[
+"tique-2.ogg",
+0.047
+],
+[
+"tique-3.ogg",
+0.047
+]
+]
+},
+"relogio": {
+"desc": "one tick of a clock",
+"db": -8,
+"arqs": [
+[
+"relogio-1.ogg",
+0.003
+],
+[
+"relogio-2.ogg",
+0.003
+],
+[
+"relogio-3.ogg",
+0.003
+]
+]
+},
+"elevador": {
+"desc": "an elevator ding; arrived",
+"db": -9,
+"arqs": [
+[
+"elevador.ogg",
+0.006
+]
+]
+},
+"bolha": {
+"desc": "a thought bubble or any small thing popping in",
+"db": -9,
+"arqs": [
+[
+"bolha-1.ogg",
+0.008
+],
+[
+"bolha-2.ogg",
+0.008
+],
+[
+"bolha-3.ogg",
+0.008
+]
+]
+},
+"engole": {
+"desc": "something swallowed, a deep plop",
+"db": -5,
+"arqs": [
+[
+"engole.ogg",
+0.008
+]
+]
+},
+"aparece": {
+"desc": "a word or a number appearing, soft thump",
+"db": -9,
+"arqs": [
+[
+"aparece-1.ogg",
+0.014
+],
+[
+"aparece-2.ogg",
+0.014
+],
+[
+"aparece-3.ogg",
+0.023
+]
+]
+},
+"brilho": {
+"desc": "one small glint",
+"db": -13,
+"arqs": [
+[
+"brilho.ogg",
+0.016
+]
+]
+},
+"sininho": {
+"desc": "a small bell, tender ending",
+"db": -15,
+"arqs": [
+[
+"sininho.ogg",
+0.003
+]
+]
+},
+"vira": {
+"desc": "a small thing flipping over",
+"db": -12,
+"arqs": [
+[
+"vira.ogg",
+0.111
+]
+]
+},
+"vento_curto": {
+"desc": "a soft short whoosh of a movement",
+"db": -12,
+"arqs": [
+[
+"vento_curto-1.ogg",
+0.241
+],
+[
+"vento_curto-2.ogg",
+0.264
+]
+]
+},
+"raspa": {
+"desc": "something scraping along the ground",
+"db": -12,
+"arqs": [
+[
+"raspa.ogg",
+0.1
+]
+]
+},
+"suspiro_susto": {
+"desc": "a short gasp of surprise",
+"db": -11,
+"arqs": [
+[
+"suspiro_susto-1.ogg",
+0.293
+],
+[
+"suspiro_susto-2.ogg",
+0.184
+]
+]
+},
+"arroto": {
+"desc": "a comic burp",
+"db": -9,
+"arqs": [
+[
+"arroto.ogg",
+0.09
+]
+]
+},
+"bocejo": {
+"desc": "a person breathing out asleep or yawning",
+"db": -14,
+"arqs": [
+[
+"bocejo.ogg",
+0.08
+]
+]
+},
+"rugido": {
+"desc": "a monster growl, half a second",
+"db": -12,
+"arqs": [
+[
+"rugido.ogg",
+0.263
+]
+]
+},
+"aplauso": {
+"desc": "a small crowd applauding",
+"db": -13,
+"arqs": [
+[
+"aplauso.ogg",
+0
+]
+]
+},
+"gota": {
+"desc": "one drop of water",
+"db": -8,
+"arqs": [
+[
+"gota-1.ogg",
+0.007
+],
+[
+"gota-2.ogg",
+0.008
+]
+]
+},
+"despeja": {
+"desc": "a drink being poured, 1 s",
+"db": -12,
+"arqs": [
+[
+"despeja.ogg",
+0.14
+]
+]
+},
+"torneira": {
+"desc": "a tap running, 1 s",
+"db": -14,
+"arqs": [
+[
+"torneira.ogg",
+0.045
+]
+]
+},
+"descarga": {
+"desc": "a toilet flushing",
+"db": -11,
+"arqs": [
+[
+"descarga.ogg",
+0.097
+]
+]
+},
+"chia": {
+"desc": "something sizzling or getting hot, 1 s",
+"db": -13,
+"arqs": [
+[
+"chia.ogg",
+0.032
+]
+]
+},
+"fogo_sobe": {
+"desc": "a burst of flame or heat rising",
+"db": -10,
+"arqs": [
+[
+"fogo_sobe.ogg",
+0.3
+]
+]
+},
+"maquina_liga": {
+"desc": "a machine humming for a second, turning or working",
+"db": -11,
+"arqs": [
+[
+"maquina_liga.ogg",
+0
+]
+]
+},
+"aspirador": {
+"desc": "a vacuum cleaner or strong motor, 1 s",
+"db": -14,
+"arqs": [
+[
+"aspirador.ogg",
+0.3
+]
+]
+},
+"serra": {
+"desc": "sawing wood",
+"db": -10,
+"arqs": [
+[
+"serra.ogg",
+0.016
+]
+]
+},
+"ziper": {
+"desc": "a zipper",
+"db": -9,
+"arqs": [
+[
+"ziper.ogg",
+0.018
+]
+]
+},
+"corvo": {
+"desc": "a crow cawing",
+"db": -9,
+"arqs": [
+[
+"corvo-1.ogg",
+0.3
+],
+[
+"corvo-2.ogg",
+0.191
+]
+]
+},
+"cachorro": {
+"desc": "a dog barking once",
+"db": -9,
+"arqs": [
+[
+"cachorro.ogg",
+0.141
+]
+]
+},
+"mosca": {
+"desc": "a bee or a fly close by, 1 s",
+"db": -14,
+"arqs": [
+[
+"mosca.ogg",
+0.064
+]
+]
+},
+"foto": {
+"desc": "a camera shutter",
+"db": -8,
+"arqs": [
+[
+"foto.ogg",
+0.103
+]
+]
+},
+"coracao": {
+"desc": "two heartbeats",
+"db": -8,
+"arqs": [
+[
+"coracao.ogg",
+0.022
+]
+]
+},
+"telefone": {
+"desc": "a phone ringing, 1 s",
+"db": -13,
+"arqs": [
+[
+"telefone.ogg",
+0.044
+]
+]
+},
+"batem_porta": {
+"desc": "knuckles knocking on a door",
+"db": -7,
+"arqs": [
+[
+"batem_porta.ogg",
+0.026
+]
+]
+},
+"vidro_quebra": {
+"desc": "glass breaking",
+"db": -8,
+"arqs": [
+[
+"vidro_quebra.ogg",
+0.067
+]
+]
+},
+"trovao": {
+"desc": "thunder",
+"db": -9,
+"arqs": [
+[
+"trovao.ogg",
+0.3
+]
+]
+},
+"risada": {
+"desc": "a small group laughing",
+"db": -14,
+"arqs": [
+[
+"risada.ogg",
+0.006
+]
+]
+},
+"campainha_erro": {
+"desc": "a machine refusing",
+"db": -14,
+"arqs": [
+[
+"campainha_erro.ogg",
+0.06
+]
+]
+},
+"amb_vento": {
+"desc": "cold wind, outdoors",
+"db": -21,
+"arqs": [
+[
+"amb_vento.ogg",
+0.0
+]
+],
+"leito": true
+},
+"amb_floresta": {
+"desc": "forest with birds, daytime",
+"db": -20,
+"arqs": [
+[
+"amb_floresta.ogg",
+0.0
+]
+],
+"leito": true
+},
+"amb_rua": {
+"desc": "a city street",
+"db": -23,
+"arqs": [
+[
+"amb_rua.ogg",
+0.0
+]
+],
+"leito": true
+},
+"amb_cidade_longe": {
+"desc": "the city from far or high",
+"db": -21,
+"arqs": [
+[
+"amb_cidade_longe.ogg",
+0.0
+]
+],
+"leito": true
+},
+"amb_chuva": {
+"desc": "rain on a window, heard indoors",
+"db": -17,
+"arqs": [
+[
+"amb_chuva.ogg",
+0.0
+]
+],
+"leito": true
+},
+"amb_noite": {
+"desc": "crickets at night",
+"db": -25,
+"arqs": [
+[
+"amb_noite.ogg",
+0.0
+]
+],
+"leito": true
+},
+"amb_geladeira": {
+"desc": "the hum of a fridge or a machine, indoors",
+"db": -25,
+"arqs": [
+[
+"amb_geladeira.ogg",
+0.0
+]
+],
+"leito": true
+},
+"amb_chapa": {
+"desc": "a grill sizzling, a diner",
+"db": -23,
+"arqs": [
+[
+"amb_chapa.ogg",
+0.0
+]
+],
+"leito": true
+},
+"amb_cerca": {
+"desc": "an electric fence humming",
+"db": -17,
+"arqs": [
+[
+"amb_cerca.ogg",
+0.0
+]
+],
+"leito": true
+},
+"amb_relogio": {
+"desc": "a clock ticking, waiting",
+"db": -18,
+"arqs": [
+[
+"amb_relogio.ogg",
+0.0
+]
+],
+"leito": true
+}
+}

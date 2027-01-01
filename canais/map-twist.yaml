@@ -36,6 +36,7 @@ mascote: false
 paleta: {fundo1: "#06302e", fundo2: "#0f5c57", acento: "#ff6b35", acento2: "#f7e9c4", texto: "#ffffff"}
 rodape: "Synthetic voice. Animation made in code."
 musica: {arquivo: "estilo:aventura", volume: 0.2}  # trilha própria, feita em código (sem licença de terceiros)
+som: novo                # 01/01/2027, dono: "muito melhor. pode usar" (fabrica/efeitos.py); apague a linha para voltar ao som antigo
 estilo: >
   Geography surprises: weird borders, map distortions, enclaves, countries that are bigger or smaller
   than they look, places with odd rules of nature. Friendly, curious British narrator. Use flag emoji
