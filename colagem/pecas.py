@@ -55,6 +55,8 @@ def cartao(arg):
     if o.get('crop'): im=im.crop([int(v*k) for v,k in zip(o['crop'],im.size*2)])
     k=o.get('larg',1100)/im.width; im=im.resize((int(im.width*k),int(im.height*k)),Image.LANCZOS); rgb=foto_tom(im,contraste=o.get('c',1.0),cor=PAL[o.get('cor','tinta')])
     h,w,_=rgb.shape; return assa('f_'+nome,rgb,np.ones((h,w)),borda=20,des=9)
+def pronta(nome):   # objeto em meio-tom já pronto (prontas/p_*.webp): só ganha a borda rasgada e a sombra
+    im=np.asarray(Image.open(f'prontas/{nome}.webp').convert('RGBA'),float); return assa(nome,im[...,:3].astype(np.uint8),im[...,3]/255,borda=3 if nome=='p_jornal' else 5,des=3)
 if __name__=='__main__':
     L=json.load(open(sys.argv[1])); tam=json.load(open('public/bk/tam.json')) if os.path.exists('public/bk/tam.json') else {}
     if L.get('icones'):
@@ -62,6 +64,7 @@ if __name__=='__main__':
     with Pool(4) as p:
         for f,xs in ((icone,[(n,f'tmpi/{n}.png') for n in L.get('icones',{})]),(recorte,[(n,f'fotos/{o.get("de",n)}.png',o) for n,o in L.get('recortes',{}).items()]),(cartao,[(n,f'fotos/{o.get("de",n)}.png',o) for n,o in L.get('cartoes',{}).items()])):
             for n,t in p.imap_unordered(f,xs): tam[n]=t
+        for n,t in p.imap_unordered(pronta,L.get('prontas',[])): tam[n]=t
     if L.get('mao'):
         im=Image.open('public/mao_r.png').convert('RGBA'); im=im.crop(im.getbbox()); im.thumbnail((900,900)); x=np.asarray(im); tam['k_mao']=assa('k_mao',x[...,:3],x[...,3]/255.)[1]
     json.dump(tam,open('public/bk/tam.json','w')); print(len(tam))
