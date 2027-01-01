@@ -1,0 +1,20 @@
+{
+ "canal": "price-time-machine",
+ "dia": "2027-01-04",
+ "quando": "2027-01-04T15:30:00Z",
+ "sha256": "0e61140d111d5828a1c1d11e89fe8425a51c26c538ea1cd9a425b3de32edb91f",
+ "duracao": 29.167,
+ "titulo": "Every penny this machine makes loses you money",
+ "descricao": "In fiscal year 2024 the U.S. Mint spent 3.69 cents to make each penny and 13.8 cents to make each nickel. Ten years earlier the penny cost 1.42 cents. In 2024 it made over 3 billion pennies and lost $85.3 million on them. On November 12, 2025, after 232 years, it struck the last penny for circulation. Your old pennies are still legal tender.\nThe machine, the lever and the plug are a cartoon. The numbers aren't.\n\nSources: United States Mint; Federal Reserve Bank of St. Louis.\nSynthetic voice. Animation made in code.\n\n#penny #moneyfacts #inflation",
+ "tags": [
+  "penny",
+  "US Mint",
+  "why the penny ended",
+  "money facts",
+  "nickel"
+ ],
+ "pauta": "Every penny this machine makes loses you money",
+ "palavra_chave": "penny",
+ "visual": "maquete",
+ "nota_regua": 8.3
+}

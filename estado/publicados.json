@@ -4608,6 +4608,34 @@
         "url": "https://youtube.com/shorts/0Rx0bgVMXy4"
       }
     },
+    "2027-01-11": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-11T19:40:00Z",
+        "quando": "2027-01-01T14:43:42+00:00",
+        "titulo": "Customs could take the feathers off your hat"
+      },
+      "duracao": 30.48,
+      "palavra_chave": "migratory bird treaty act",
+      "pauta": "piloto: Customs could take the feathers off your hat",
+      "status": "pronto",
+      "titulo": "Customs could take the feathers off your hat",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-11T19:40:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "DXzXOh9J7ds",
+        "ok": true,
+        "url": "https://youtube.com/shorts/DXzXOh9J7ds"
+      }
+    },
     "2027-01-13": {
       "formato": "longo",
       "nota_juiz": 8.1,
