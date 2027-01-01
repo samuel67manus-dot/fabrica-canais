@@ -2990,6 +2990,34 @@
       "status": "abaixo_da_nota",
       "titulo": "The $1.55 Movie Ticket Cost More Than Today's",
       "voltas": 6
+    },
+    "2027-01-02": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-02T15:30:00Z",
+        "quando": "2027-01-01T04:35:32+00:00",
+        "titulo": "Grocery money in a safe still loses half"
+      },
+      "duracao": 35.409,
+      "nota_regua": 8.5,
+      "palavra_chave": "grocery money",
+      "pauta": "Rule of 72: $100 in a safe loses half its groceries in 24 years at 3% inflation",
+      "status": "pronto",
+      "titulo": "Grocery money in a safe still loses half",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-02T15:30:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "klrHqaffjB4",
+        "ok": true,
+        "url": "https://youtube.com/shorts/klrHqaffjB4"
+      }
     }
   },
   "scale-shock": {
