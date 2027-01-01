@@ -61,15 +61,15 @@ def checar_video(video: Path, duracao_esperada: float, alvo: list[int], minimo: 
     return erros
 
 
-def nota_retencao(roteiro: dict, cenas: list[dict], duracao: float, alvo=None) -> tuple[float, list[str]]:
+def nota_retencao(roteiro: dict, cenas: list[dict], duracao: float, alvo=None, gancho_max: float = 3.2) -> tuple[float, list[str]]:
     """Nota 0-10 com motivos. Regras tiradas do que segura Shorts: gancho rápido, cortes frequentes,
     duração curta, final que volta ao começo. Abaixo de 6 a fábrica reescreve o roteiro uma vez."""
     pontos, motivos = 0.0, []
     g = cenas[0] if cenas else None
-    if g and g["duracao"] <= 3.2:
+    if g and g["duracao"] <= gancho_max:
         pontos += 2
     else:
-        motivos.append("gancho passa de 3 s")
+        motivos.append(f"gancho passa de {gancho_max:.0f} s")
     if g and GATILHOS.search(g.get("fala", "") + " " + g.get("texto", "")):
         pontos += 1.5
     else:
