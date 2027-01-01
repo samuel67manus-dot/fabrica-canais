@@ -11,7 +11,7 @@ for m in sorted(Path("tudo").rglob("meta.json"), reverse=True):
     if slug not in str(m) or not v.exists(): continue
     n = d["episodio"]
     if n != 12: continue
-     ep = json.loads((serie.PASTA / slug / f"ep{n:02d}.json").read_text(encoding="utf-8")); t = Path(f"/tmp/ep{n}"); t.mkdir(exist_ok=True)
+    ep = json.loads((serie.PASTA / slug / f"ep{n:02d}.json").read_text(encoding="utf-8")); t = Path(f"/tmp/ep{n}"); t.mkdir(exist_ok=True)
     pr = serie.montar(ep, elenco, c, t / "narracao.wav")
     cenas = [{"tipo": f"{p.get('fundo')}/{p.get('quadro')}", "inicio": round(q["t"], 2), "duracao": round(q["d"], 2), "texto": p.get("piada", ""), "fala": p.get("tr", "")} for p, q in zip(ep["planos"], pr["planos"])]
     imgs = juiz.quadros(v, t / "q", d["duracao"]); pedido = juiz.montar_pedido(c, d, cenas, [p.name for p in imgs], d["duracao"])
