@@ -43,14 +43,19 @@ jobs:
             if git fetch -q --depth 1 origin avulso-video 2>/dev/null && [ "$(git show FETCH_HEAD:rodada.txt)" = "${{ github.run_id }}" ]; then break; fi
             [ "$i" = 60 ] && { echo "o vídeo não chegou"; exit 1; }; sleep 10
           done
-          git show FETCH_HEAD:senha.bin > "$K/senha.bin"; git show FETCH_HEAD:video.bin > "$K/video.bin"
+          git show FETCH_HEAD:senha.bin > "$K/senha.bin"
+          # 01/01/2027: vídeo longo passa dos 100 MB que o GitHub aceita por arquivo, então chega em partes (video.bin.00, .01...)
+          for p in $(git ls-tree --name-only FETCH_HEAD | grep -E '^video\.bin(\.[0-9]+)?$' | sort); do git show "FETCH_HEAD:$p"; done > "$K/video.bin"
           openssl pkeyutl -decrypt -inkey "$K/priv.pem" -pkeyopt rsa_padding_mode:oaep -in "$K/senha.bin" -out "$K/senha.txt"
           openssl enc -d -aes-256-cbc -pbkdf2 -in "$K/video.bin" -out "$RUNNER_TEMP/video.mp4" -pass "file:$K/senha.txt"
+          if git cat-file -e FETCH_HEAD:capa.bin 2>/dev/null; then   # miniatura do vídeo longo, opcional
+            git show FETCH_HEAD:capa.bin | openssl enc -d -aes-256-cbc -pbkdf2 -out "$RUNNER_TEMP/capa.jpg" -pass "file:$K/senha.txt"; fi
           git push -q origin --delete avulso-video avulso-chave || true
       - name: Agendar
         env: { PEDIDO: "${{ github.event.inputs.pedido }}", ENSAIO: "${{ github.event.inputs.ensaio }}" }
         run: |
           A=(); [ "$ENSAIO" = "nao" ] || A=(--ensaio)
+          if [ -f "$RUNNER_TEMP/capa.jpg" ]; then A+=("--capa=$RUNNER_TEMP/capa.jpg"); fi
           set -o pipefail; python ferramentas/agendar_avulso.py "avulsos/$PEDIDO" "$RUNNER_TEMP/video.mp4" "${A[@]}" 2>&1 | tail -20 | tee "$RUNNER_TEMP/saida.txt"
       - name: Gravar estado
         if: always()

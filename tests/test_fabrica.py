@@ -415,12 +415,12 @@ def test_canais_curtos_e_com_identidade_propria():
     for s in cfg.canais_cadastrados():
         c = cfg.carregar_canal(s)
         assert c["duracao_alvo"][1] <= 55
-        if c.get("metodo") in ("orbita-2d", "serie"):  # Lenda Viva / Living Legend Tales: visual e roteiro próprios (fabrica/lenda.py)
+        if c.get("metodo") in ("orbita-2d", "serie", "colagem"):  # Lenda Viva / Living Legend Tales: visual e roteiro próprios (fabrica/lenda.py)
             continue
         assert len(c.get("estruturas", [])) >= 3
         assert c["tiktok"]["modo"] == "inbox"
         fundos.add(c["visual"]["fundo"])
-    assert len(fundos) == len([s for s in cfg.canais_cadastrados() if cfg.carregar_canal(s).get("metodo") not in ("orbita-2d", "serie")])
+    assert len(fundos) == len([s for s in cfg.canais_cadastrados() if cfg.carregar_canal(s).get("metodo") not in ("orbita-2d", "serie", "colagem")])
 
 
 def test_estrutura_gira_por_dia(canal):

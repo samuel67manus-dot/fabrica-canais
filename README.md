@@ -197,6 +197,20 @@ começou. As duas são idempotentes: canal que já tem vídeo pronto ou enviado 
 - **Máquina:** `python -m fabrica.motores` diz o que a rodada usa; a rodada dos canais no 2.5D não baixa nem compila motor 3D.
 - **Regras do dono:** os textos de `config.regra()` ficam em `regras_privadas/`, fora deste repositório. Sem eles, valem as regras de sempre.
 
+## Canais de colagem (01/01/2027)
+
+Quem Mandou Proibir (Brasil) e Uncle Sam Said No (EUA): por semana, 1 vídeo longo de 6,5 a 9 min e 3 Shorts do mesmo tema. Workflow
+`colagem.yml`, código em `fabrica/colagem.py`, motor Remotion em `colagem/`. Ficam fora da rodada diária (`grupo: semanal`).
+
+- Brasil é produzido na segunda (repete na quarta se faltou algo) e o longo sai no domingo; EUA na sexta (repete no domingo), longo na quarta.
+- Ordem: roteiro com fontes, revisão de fatos, fotos livres do Commons, prancheta em JSON conferida em código, narração, um quadro por cena,
+  revisor de imagem, juiz e só então o render. Abaixo de 8,5 não vai ao ar. A nota sai antes do render, que é a parte cara.
+- Cada etapa fica no artefato da semana (14 dias); a rodada seguinte continua dali. Parou no limite do Claude: a próxima continua.
+- Aprende sozinho: os defeitos que o juiz apontou ficam em `estado/colagem_licoes.json` e entram no pedido seguinte, junto com os dados do canal.
+- `colagem/exemplos.bin`: pranchetas aprovadas, cifradas porque os pilotos ainda não estrearam. Trocar: rodar o workflow com `exemplos: sim`.
+- Temas: `pautas/colagem-<canal>.txt`, um por linha, na ordem. Com 3 ou menos sobrando a fábrica avisa por issue.
+- Testar sem publicar: workflow `colagem`, `publicar: nao`; `ate: roteiro` para só ver o texto.
+
 ## Encomenda de objetos (motor maquete, 30/12/2026)
 
 Objeto do assunto que não está no catálogo 3D: a prancheta declara em `encomendas` (nome, descrição, tamanho em cm, o que mexe) e

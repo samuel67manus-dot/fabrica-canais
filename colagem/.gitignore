@@ -1,0 +1,10 @@
+node_modules
+tmpi/
+out/
+obra/*
+!obra/LEIA.md
+fotos/
+modelos/
+public/bk/
+public/*.wav
+exemplos.json

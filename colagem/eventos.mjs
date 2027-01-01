@@ -1,0 +1,3 @@
+import {build} from 'esbuild'; import fs from 'fs'; import path from 'path';
+await build({stdin:{contents:'export {TUDO} from "./src/tudo"; export {linha,sons} from "./src/linha";',resolveDir:process.cwd()},bundle:true,format:'esm',platform:'node',outfile:'tmpi/ev.mjs',logLevel:'error'}); const {TUDO,linha,sons}=await import(path.resolve('tmpi/ev.mjs'));
+for(const id of process.argv.slice(2)){ const h=TUDO[id]; const c=linha(h.planos,h.voz); fs.writeFileSync(`tmpi/${id}.ev.json`,JSON.stringify({dur:c[c.length-1].b/30,cap:c.filter(x=>x.tr).map(x=>x.a/30),ev:sons(c),cenas:c.map(x=>({n:x.n,k:x.k,a:x.a,b:x.b}))})); console.log(id,c.length,'cenas',(c[c.length-1].b/30).toFixed(1),'s; maior cena',Math.max(...c.map(x=>(x.b-x.a)/30)).toFixed(1)); }

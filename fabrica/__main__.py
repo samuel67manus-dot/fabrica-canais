@@ -888,7 +888,19 @@ def main(argv=None) -> int:
     lg.add_argument("--real", action="store_true")
     lg.add_argument("--conferir", action="store_true")
     lg.add_argument("--so-data", action="store_true")  # só mostra o dia da publicação (o workflow usa no nome do artefato)
+    cg = sub.add_parser("colagem")               # canais de colagem: 1 longo e 3 Shorts por semana (fabrica/colagem.py)
+    cg.add_argument("--canal", required=True)
+    cg.add_argument("--data", default="")        # dia do vídeo longo; vazio = o próximo
+    cg.add_argument("--tema", default="")
+    cg.add_argument("--real", action="store_true")
+    cg.add_argument("--ate", default="", choices=["", "roteiro", "fotos", "prancheta", "narração", "juiz"])
+    cg.add_argument("--so-data", action="store_true")
+    cg.add_argument("--sem-espera", action="store_true")  # começa mesmo com a janela do Claude apertada (teste à mão)
     args = ap.parse_args(argv)
+    if args.cmd == "colagem":
+        from . import colagem
+
+        return colagem.cmd(args)
     if args.cmd == "julgar-video":
         try:
             return 0 if julgar_video(args.canal, Path(args.video), Path(args.roteiro), args.motor)["aprovado"] else 1

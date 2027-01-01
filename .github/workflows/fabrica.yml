@@ -253,7 +253,7 @@ jobs:
           if [ "$VARIAS" = "true" ]; then INICIO=/tmp/estado-inicio; rm -rf $INICIO; mkdir -p $INICIO; git archive HEAD estado pautas series | tar -x -C $INICIO; fi
           for i in 1 2 3; do
             rm -rf /tmp/estado-rodada /tmp/previas && mkdir -p /tmp/estado-rodada && cp -r estado pautas series /tmp/estado-rodada/
-            rm -f /tmp/estado-rodada/estado/longos.json   # é do longo.yml: a cópia desta rodada pode estar velha e voltaria o status
+            rm -f /tmp/estado-rodada/estado/{longos,colagem_licoes}.json   # são do longo.yml e do colagem.yml: a cópia desta rodada pode estar velha e voltaria o status
             if [ -d pilotos/previas ]; then cp -r pilotos/previas /tmp/previas; fi   # prévias dos pilotos (jpg + json)
             git fetch -q origin main && git reset -q --hard origin/main
             python -m fabrica.mesclar /tmp/estado-rodada $INICIO
@@ -307,7 +307,7 @@ jobs:
           git config user.email "fabrica-bot@users.noreply.github.com"
           for i in 1 2 3; do
             rm -rf /tmp/estado-rodada && mkdir -p /tmp/estado-rodada && cp -r estado /tmp/estado-rodada/
-            rm -f /tmp/estado-rodada/estado/longos.json   # é do longo.yml: a cópia desta rodada pode estar velha e voltaria o status
+            rm -f /tmp/estado-rodada/estado/{longos,colagem_licoes}.json   # são do longo.yml e do colagem.yml: a cópia desta rodada pode estar velha e voltaria o status
             git fetch -q origin main && git reset -q --hard origin/main
             python -m fabrica.mesclar /tmp/estado-rodada
             git add estado
