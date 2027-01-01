@@ -195,5 +195,27 @@
     "ler_em": "2027-01-10",
     "desfazer": "apagar a linha formato_teste em canais/lenda-viva.yaml",
     "de_onde_veio": "@terroras3h: 12 de 12 Shorts entre 51 mil e 648 mil depois da mudança, contra 2,4 a 12 mil antes (117 mil e 28 mil no Natal); @AultimaLua (972 inscritos, 2D simples) 169 mil; @historietasdocentro (496 inscritos, 2D) 158 mil. Página pública dos canais, 01/01/2027."
+  },
+  "formato_premissa": {
+    "nome": "sem-manual-premissa",
+    "inicio": "2027-01-05",
+    "episodios": [
+      15,
+      20
+    ],
+    "canais": [
+      "os-sem-manual"
+    ],
+    "variavel": "a história se entende sozinha: 1ª fala e título são 'Você pode X, mas Y'. Mesmo elenco, visual, voz e duração.",
+    "base": {
+      "views_40h_mediana": 1090,
+      "maior": 2145,
+      "de": "episódios 1 a 9; o 2.145 é o ep. 1, único com premissa aberta"
+    },
+    "metrica": "views na coleta mais perto de 40 h; guarda: % que ficou",
+    "regra": "Fica se 2 de 6 passarem de 5.000 ou se a mediana for >= 1,5x a base. Sai se nenhum passar de 2.000. No meio: mais 6. Regra fixada em 01/01/2027, antes do 1º post.",
+    "ler_em": "2027-01-13",
+    "desfazer": "apagar a linha formato_teste em canais/os-sem-manual.yaml",
+    "de_onde_veio": "@ItsYouUnlocked (57 inscritos, 9 vídeos): 'You can take someone's pain away but…' 25 mil, outros 20 e 17 mil"
   }
 }
