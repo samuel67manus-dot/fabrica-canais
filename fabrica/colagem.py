@@ -37,7 +37,7 @@ MOTOR = RAIZ / "colagem"
 CURTOS = ("s1", "s2", "s3")
 PALAVRAS_LONGO, PALAVRAS_CURTO = (930, 1330), (68, 118)   # pilotos: 1.115 palavras = 7min30; 83 a 118 = 29 a 43 s
 DURACAO_LONGO, DURACAO_CURTO = (380, 570), (22, 50)
-VOLTAS = int(os.environ.get("COLAGEM_VOLTAS", "3"))
+VOLTAS = int(os.environ.get("COLAGEM_VOLTAS", "4"))
 FUNDOS = {"papel", "creme", "tinta", "tomate", "verde", "ceu", "rosa", "azul", "cinza", "mostarda"}
 PECAS = {"etiq", "escada", "eua", "lente", "brasil", "mundo", "lei", "mural", "litro", "folhinha", "jornal", "balao", "turba", "corrida",
          "placa", "furos", "linha", "porta", "painel"}
@@ -190,13 +190,20 @@ LONGO ({pmin} a {pmax} palavras no total; 95 a 125 frases; 6 a 8 capítulos):
 3) Um capítulo por suspeito ou pista. Cada um: o que dizem, a prova contra ou a favor (número, data, documento), e um veredito curto.
    No fim de cada capítulo, uma frase que puxa o próximo.
 4) A resposta principal aparece entre 55% e 75% do vídeo; depois vem a consequência de hoje e uma virada que o público não espera.
+   Não entregue o culpado antes: nenhum placar, imagem ou frase que já conte a resposta. O 1º suspeito entra até 45 s. Nenhum trecho de mais de 20 s
+   sem o objeto do vídeo ou as pessoas da história (histórico de agência e lista de datas: uma frase, ou corte).
+   Varie o tamanho das frases e reaja ao absurdo nas viradas.
 5) Última frase: volta ao objeto da primeira e faz uma pergunta para os comentários. Sem "obrigado por assistir".
 6) Nomes próprios, datas e valores de verdade. Dado velho vai com o ano ("em 2019"). Se duas fontes discordam, diga as duas.
 
-SHORTS (3; cada um com {cmin} a {cmax} palavras, 9 a 13 frases):
+SHORTS (3; cada um com {cmin} a {cmax} palavras, 10 a 16 frases de 2 a 11 palavras):
 - Cada um conta UMA história completa do tema, com ângulo diferente, e faz sentido sozinho.
-- A 1ª frase é a surpresa inteira, sem contexto antes. A resposta do gancho vem antes de 70%.
-- A última frase é incompleta ou emenda na primeira (o vídeo repete). Sem "veja o vídeo completo".
+- A 1ª frase é a surpresa inteira (quem, o quê, o castigo), em até 11 palavras, sem contexto antes.
+- Cada frase traz uma informação NOVA. Duas frases que dizem a mesma coisa com outras palavras: corte uma. Lista e detalhamento de número já
+  dito não contam como novidade.
+- QUEM mandou ou QUEM ganhou com a regra é DITO na narração, e a virada chega até 65% das palavras. O que só aparece na tela não conta.
+- Uma reação curta e específica do absurdo ("embalsamar o quê, se é só a caixa?"). Nada de "Hmm", "Yikes", "Sério" soltos.
+- A última frase é incompleta e emenda na primeira: leia as duas coladas em voz alta; tem que dar uma frase correta. Sem "veja o vídeo completo".
 - `titulo` até 45 letras. `descricao`: 1 ou 2 frases.
 
 FATOS: pesquise antes de escrever. Cada lei, data, valor, nome e número precisa de página que você abriu; lei e decisão na fonte oficial.
@@ -244,6 +251,32 @@ def validar_roteiro(r: Roteiro) -> list[str]:
     return erros
 
 
+NOTA_ROTEIRO = 8.0   # dono, 28/12/2026: roteiro com 8,0 ou mais; o vídeo pronto segue com 8,5
+JUIZ_TEXTO = """Você julga só o ROTEIRO de vídeos de explicação: 1 longo de 7 a 9 min e 3 Shorts de 25 a 45 s. O desenho vem depois; não cobre imagem.
+Dê nota de 0 a 10, com uma casa, para cada um, e liste os problemas com a frase citada e a correção. Seja duro: 8 é roteiro que prende do começo
+ao fim; 7 é mediano. Tetos: gancho sem surpresa na 1ª frase (6); informação repetida com outras palavras (7); virada do Short depois de 70% (7);
+quem mandou ou quem ganhou com a regra não é dito na narração (7); última frase do Short que não emenda na primeira (7.5); no longo, resposta
+entregue antes da hora ou trecho de mais de 20 s sem tensão (7); frase confusa ou que não dá para desenhar (7.5)."""
+
+
+class NotaTexto(BaseModel):
+    video: str = Field(description="longo, s1, s2 ou s3")
+    nota: float
+    problemas: list[str]
+
+
+class NotasTexto(BaseModel):
+    notas: list[NotaTexto]
+
+
+def julgar_texto(canal: dict, rot: Roteiro) -> dict[str, NotaTexto]:
+    pac = skills.carregar(canal, "julgamento")
+    textos = {"longo": {"titulo": rot.titulo, "capitulos": [c.model_dump() for c in rot.capitulos]}, **{s: {"titulo": c.titulo, "frases": c.frases} for s, c in zip(CURTOS, rot.curtos)}}
+    r = claude(f"Canal: {canal['nome']} ({canal['idioma']}).\n{json.dumps(textos, ensure_ascii=False)}\nDevolva as 4 notas.", NotasTexto,
+               JUIZ_TEXTO + ("\n\n" + pac.texto if pac.texto else ""), "juiz do roteiro")
+    return {n.video: n for n in r.notas if n.video in ("longo", *CURTOS)}
+
+
 def escrever(canal: dict, tema: str) -> Roteiro:
     sistema = SISTEMA_ROTEIRO.format(idioma=IDIOMA[canal["idioma"]], pmin=PALAVRAS_LONGO[0] + 70, pmax=PALAVRAS_LONGO[1] - 100,
                                      cmin=PALAVRAS_CURTO[0] + 7, cmax=PALAVRAS_CURTO[1] - 8) + "\n" + canal["estilo"]
@@ -253,22 +286,27 @@ def escrever(canal: dict, tema: str) -> Roteiro:
 
     if dados := analise.brief(canal["slug"]):
         sistema += "\n\n# Dados reais do canal: repita o que segurou o público, mude o que não segurou\n" + dados
-    rot, volta_atras = None, ""
-    for volta in range(1, 5):
+    rot, volta_atras, textos = None, "", 0
+    for volta in range(1, 8):
         pedido = f"Tema da semana: {tema}\n"
         if rot:
-            pedido += f"A versão anterior foi reprovada. Corrija só isto: {volta_atras}\nVersão anterior:\n{rot.model_dump_json()}\n"
+            pedido += f"A versão anterior foi reprovada. Corrija o que está aqui e mantenha o que não foi citado: {volta_atras}\nVersão anterior:\n{rot.model_dump_json()}\n"
         rot = claude(pedido + "Pesquise, confirme cada fato, conte as palavras e devolva no esquema.", Roteiro, sistema, "roteiro", web=True, turnos=60, prazo_min=45)
         erros = validar_roteiro(rot)
+        if not erros and textos < 3:   # primeiro a história, depois a conferência dos fatos (que é a parte cara)
+            textos += 1
+            notas = julgar_texto(canal, rot)
+            print("[colagem] roteiro: " + ", ".join(f"{v} {n.nota:.1f}" for v, n in notas.items()), flush=True)
+            erros = [f"{v} (nota {n.nota:.1f}): " + " | ".join(n.problemas[:6]) for v, n in notas.items() if n.nota < NOTA_ROTEIRO]
         if not erros:
             erros = claude("Confira este roteiro. Abra as fontes e pesquise cada data, valor, nome, lei e número citado. Em `erros`, só afirmação "
                            "concreta que é falsa ou que nenhuma fonte confiável confirma, com a correção e o link. Opinião, humor e estilo não são erro.\n\n"
                            + rot.model_dump_json(), Revisao, "Você é checador de fatos. Seja exato e curto.", "revisão de fatos", web=True, turnos=50, prazo_min=35).erros
-        if not erros:
-            return rot
-        volta_atras = "; ".join(erros)[:4000]
+            if not erros:
+                return rot
+        volta_atras = "; ".join(erros)[:7000]
         print(f"[colagem] roteiro, volta {volta}: {volta_atras[:500]}", flush=True)
-    raise ErroFabrica(f"o roteiro não passou em 4 voltas: {volta_atras[:300]}")
+    raise ErroFabrica(f"o roteiro não passou em 7 voltas: {volta_atras[:300]}")
 
 
 # ---------- fotos do Wikimedia Commons ----------
@@ -359,6 +397,103 @@ def buscar_fotos(r: Roteiro, pasta: Path) -> dict:
     shutil.copytree(destino, pasta / "fotos", dirs_exist_ok=True)   # a rodada seguinte não baixa nem escolhe de novo
     shutil.rmtree(folhas)
     return creditos
+
+
+# ---------- desenhos só deste vídeo ----------
+class Desenho(BaseModel):
+    id: str = Field(description="d_ + letras minúsculas, números e _ (ex.: 'd_monge').")
+    mostra: str = Field(description="O que é, em poucas palavras, e quando usar.")
+    svg: str = Field(description="Só o miolo do SVG, para viewBox 0 0 400 400.")
+
+
+class Desenhos(BaseModel):
+    desenhos: list[Desenho]
+
+
+SISTEMA_DESENHO = """Você desenha as peças de um vídeo de colagem de papel, em SVG. Faça de 6 a 10 peças que os ícones comuns não têm e que se repetem na
+história: cada personagem importante (reconhecível em 1 segundo, mudo: o monge tem hábito e capuz, o juiz tem toga), o objeto do vídeo em 2 ou 3
+ângulos ou estados (fechado, aberto, empilhado), e o lugar. Personagens diferentes têm silhueta e cor diferentes.
+Regras: viewBox 0 0 400 400, figura ocupando quase tudo, formas grandes e chapadas, no máximo 40 formas por peça. Só estas tags: g, path, circle, ellipse,
+rect, polygon, polyline, line. Só estas cores: #EFE5CF #FBF5E6 #1E1B22 #E5432D #17605A #A9CFD0 #F0B7A4 #26406B #B9B1A0 #C98F68 #8A5A3C #D9973A. Traço com
+no mínimo 8 de largura. Sem texto, sem fundo, sem sombra, sem degradê. Corpo inteiro ou da cintura para cima, com a cabeça encaixada no corpo.
+Rosto: dois olhos e boca simples. Não desenhe marca, logotipo nem personagem conhecido, e não faça retrato de pessoa viva."""
+_TAGS = {"g", "path", "circle", "ellipse", "rect", "polygon", "polyline", "line"}
+
+
+def erros_desenho(d: Desenho) -> list[str]:
+    import xml.etree.ElementTree as ET
+
+    if not re.fullmatch(r"d_[a-z0-9_]{2,30}", d.id):
+        return [f"id '{d.id}' inválido"]
+    if len(d.svg) > 14000:
+        return [f"{d.id}: SVG grande demais"]
+    try:
+        nos = list(ET.fromstring(f"<g>{d.svg}</g>").iter())
+    except ET.ParseError as e:
+        return [f"{d.id}: SVG quebrado ({e})"]
+    er = [f"{d.id}: tag '{n.tag}' não pode" for n in nos if n.tag not in _TAGS]
+    er += [f"{d.id}: atributo '{k}' não pode" for n in nos for k, v in n.attrib.items() if k.lower().startswith("on") or "href" in k.lower() or k == "style" or "url(" in v]
+    return er + ([f"{d.id}: vazio"] if len(nos) < 4 else [])
+
+
+def pecas_proprias(rot: Roteiro, pasta: Path) -> dict:
+    """Desenhos do vídeo, conferidos em código e depois olhados por quem desenhou. Devolve {id: {mostra, desenho}}; falha aqui não para o vídeo."""
+    from PIL import Image, ImageDraw
+
+    arq = pasta / "desenhos.json"
+    historia = "\n".join(f for c in rot.capitulos for f in c.frases) + "\n\nShorts:\n" + "\n".join(f for c in rot.curtos for f in c.frases)
+    feitos = {d["id"]: d for d in (_ler(arq) or [])}
+    (MOTOR / "obra").mkdir(exist_ok=True)
+
+    def grava() -> None:
+        _gravar(arq, list(feitos.values()))
+        (MOTOR / "obra/desenhos.json").write_text(json.dumps({i: "<!--0 0 400 400-->" + d["svg"] for i, d in feitos.items()}, ensure_ascii=False), encoding="utf-8")
+
+    def aceita(lote: list[Desenho]) -> list[str]:
+        ruins = []
+        for d in lote[:12]:
+            er = erros_desenho(d)
+            ruins += er
+            if not er:
+                feitos[d.id] = d.model_dump()
+        return ruins
+
+    try:
+        if not feitos:
+            pedido = f"Título: {rot.titulo}\nHistória:\n{historia}"
+            ruins = aceita(claude(pedido, Desenhos, SISTEMA_DESENHO, "desenhos").desenhos)
+            if ruins:
+                print(f"[desenhos] recusados: {'; '.join(ruins)[:300]}", flush=True)
+            grava()
+            _gravar(MOTOR / "obra/tudo.json", {"videos": {"x": {"planos": [{"el": [{"y0": "ic", "id": i} for i in feitos]}], "voz": []}}, "capas": {}})
+            _node("assar.mjs")
+            olhar = pasta / "olhar"
+            olhar.mkdir(exist_ok=True)
+            folha = Image.new("RGB", (1320, 340 * -(-len(feitos) // 4)), "#A9CFD0")
+            for k, i in enumerate(feitos):
+                im = Image.open(MOTOR / f"public/bk/{i}-0.webp").convert("RGBA")
+                im.thumbnail((310, 310))
+                folha.paste(im, (k % 4 * 330 + 8, k // 4 * 340 + 24), im)
+                ImageDraw.Draw(folha).text((k % 4 * 330 + 8, k // 4 * 340 + 6), i, fill="black")
+            folha.save(olhar / "pecas.jpg", quality=88)
+            novos = claude("Abra pecas.jpg com Read. São as peças que você desenhou. Devolva refeitas (mesmo id) só as que não se reconhecem em 1 segundo, têm parte "
+                           f"solta do corpo ou ficaram feias; lista vazia se estão boas.\n{json.dumps(list(feitos.values()), ensure_ascii=False)}", Desenhos, SISTEMA_DESENHO,
+                           "revisão dos desenhos", pasta=olhar, turnos=8).desenhos
+            aceita([d for d in novos if d.id in feitos])
+            for d in novos:
+                for p in (MOTOR / "public/bk").glob(f"{d.id}-*.webp"):
+                    p.unlink()
+            tam = _ler(MOTOR / "public/bk/tam.json") or {}
+            _gravar(MOTOR / "public/bk/tam.json", {k: v for k, v in tam.items() if k not in {d.id for d in novos}})
+            shutil.rmtree(olhar)
+        grava()
+    except limite.LimiteClaude:
+        raise
+    except (ErroFabrica, OSError, ValueError) as e:
+        print(f"[desenhos] sigo sem desenhos próprios: {str(e)[:200]}", flush=True)
+        feitos.clear()
+        grava()
+    return {i: {"mostra": d["mostra"], "desenho": True} for i, d in feitos.items()}
 
 
 # ---------- o que o juiz já ensinou (a fábrica melhora sozinha) ----------
@@ -499,6 +634,13 @@ def validar_planos(planos: list[Plano], frases: list[str], fotos: set[str], curt
         p.f = f
         if p.tr and p.tr not in ("esq", "dir", "cima", "baixo"):
             er.append(f"plano {comeco + i}: tr '{p.tr}' não existe")
+        n, quer = _n([f]), 0
+        if curto and n > 8:   # a tela muda a cada 2 s: 6 palavras faladas levam perto de 2 s
+            quer = 2 if n <= 15 else 3
+        elif not curto and n > 18:
+            quer = 2
+        if quer and len(p.sub or [1]) < quer:
+            er.append(f"plano {comeco + i}: frase de {n} palavras pede {quer} cenas em `sub` (corte a cada 2 s), cada uma com outra composição")
         if p.sub is not None and len(p.sub) < 2:
             er.append(f"plano {comeco + i}: `sub` precisa de 2 cenas ou mais; com uma, use `el`")
         for k, c in enumerate(p.sub or [p]):
@@ -541,7 +683,7 @@ def _sistema_prancheta(curto: bool, canal: dict) -> str:
     return (MOTOR / "GUIA.md").read_text(encoding="utf-8") + licoes(canal["slug"]) + "\n\n# Exemplo aprovado (nota 8,5 ou mais)\n" + json.dumps(amostra, ensure_ascii=False)
 
 
-def desenhar(frases: list[str], inicios: set[int], canal: dict, creditos: dict, curto: bool, tema: str) -> list[Plano]:
+def desenhar(frases: list[str], inicios: set[int], canal: dict, creditos: dict, curto: bool, tema: str, cobranca: str = "") -> list[Plano]:
     """Prancheta em blocos de até 28 frases, cada um conferido em código até 4 vezes."""
     sistema, fotos, todos = _sistema_prancheta(curto, canal), set(creditos), []
     lista_fotos = json.dumps({k: v["mostra"] for k, v in creditos.items()}, ensure_ascii=False)
@@ -555,8 +697,9 @@ def desenhar(frases: list[str], inicios: set[int], canal: dict, creditos: dict, 
     for a, b in cortes:
         bloco, volta_atras, planos = frases[a:b], "", []
         for volta in range(1, 5):
-            pedido = (f"Vídeo {'Short 9:16' if curto else 'longo 16:9'} sobre: {tema}\nFotos disponíveis: {lista_fotos}\n"
+            pedido = (f"Vídeo {'Short 9:16' if curto else 'longo 16:9'} sobre: {tema}\nFotos e desenhos deste vídeo (use os desenhos d_ para os personagens e o objeto): {lista_fotos}\n"
                       + (f"Últimos planos já feitos (não repita a composição): {json.dumps([p.model_dump(exclude_none=True) for p in todos[-4:]], ensure_ascii=False)}\n" if todos else "")
+                      + (f"O juiz reprovou a versão anterior deste vídeo. Não repita estes problemas:\n{cobranca}\n" if cobranca else "")
                       + f"Desenhe os planos {a} a {b - 1}, um por frase, na ordem" + (f"; `tr` nos planos {sorted(k for k in inicios if a <= k < b and k)}" if not curto else "") + ":\n"
                       + "\n".join(f"{a + k}. {f}" for k, f in enumerate(bloco)))
             if volta_atras:
@@ -709,7 +852,7 @@ def folhas(vid: str, ev: dict, curto: bool, destino: Path) -> list[dict]:
 REVISOR = """Você é o diretor de arte. Abra cada folha com Read: há um quadro por cena, com o número do plano. Compare com a frase e com a
 prancheta. Conserte (devolva o plano inteiro, no mesmo formato do guia) só quando: texto cobre rosto, objeto ou outro texto; objeto cortado,
 minúsculo ou que não mostra o que a frase diz; quadro vazio ou confuso; número ou nome falado que não aparece; foto errada ou recorte quebrado
-(troque por outro elemento); a mesma composição em planos seguidos. Não mexa no que está bom. Máximo de 14 consertos; os piores primeiro.
+(troque por outro elemento); a mesma composição em planos seguidos. Não mexa no que está bom. Máximo de 24 consertos; os piores primeiro.
 Não mude `f`.
 
 """
@@ -742,6 +885,26 @@ def revisar(vid: str, planos: list[Plano], fls: list[dict], pasta: Path, canal: 
         feitos += 1
     print(f"[colagem] {vid}: {feitos} plano(s) refeitos", flush=True)
     return feitos
+
+
+class Falas(BaseModel):
+    frases: list[str]
+
+
+def reescrever_curto(canal: dict, rot: Roteiro, v: str, problemas: list[str], correcoes: str) -> list[str]:
+    """O Short que o juiz reprovou pela história ganha outra narração, só com fatos que já foram conferidos."""
+    atual = rot.curtos[CURTOS.index(v)]
+    pedido = (f"Short \"{atual.titulo}\". O juiz reprovou:\n" + "\n".join(problemas) + f"\n{correcoes}\n\nNarração atual:\n" + "\n".join(atual.frases)
+              + "\n\nReescreva a narração resolvendo o que for de texto (o que for só de imagem, deixe). Use SÓ fatos deste material já conferido; não pesquise nem acrescente:\n"
+              + "\n".join(f for c in rot.capitulos for f in c.frases) + "\n" + "\n".join(f.prova for f in rot.fontes)
+              + f"\nDe {PALAVRAS_CURTO[0] + 7} a {PALAVRAS_CURTO[1] - 8} palavras, 10 a 16 frases de 2 a 11 palavras. Se a narração já está boa, devolva igual.")
+    sistema = SISTEMA_ROTEIRO.format(idioma=IDIOMA[canal["idioma"]], pmin=0, pmax=0, cmin=PALAVRAS_CURTO[0] + 7, cmax=PALAVRAS_CURTO[1] - 8)
+    for _ in range(3):
+        fs = claude(pedido, Falas, sistema, f"narração {v}").frases
+        if PALAVRAS_CURTO[0] <= _n(fs) <= PALAVRAS_CURTO[1]:
+            return fs
+        pedido += f"\nA resposta anterior tinha {_n(fs)} palavras."
+    return atual.frases
 
 
 def nota(vid: str, planos: list[Plano], tempos: list[dict], fls: list[dict], pasta: Path, canal: dict, titulo: str, fontes: list[dict], curto: bool) -> juiz.Veredito:
@@ -890,10 +1053,12 @@ def produzir(slug: str, dia: date, tema: str | None = None, ate: str = "") -> di
 
     creditos = _ler(pasta / "creditos.json")
     if creditos is None:
-        creditos = buscar_fotos(rot, pasta)
+        creditos = {**buscar_fotos(rot, pasta), **pecas_proprias(rot, pasta)}
         _gravar(pasta / "creditos.json", creditos)
     elif (pasta / "fotos").exists():
         shutil.copytree(pasta / "fotos", MOTOR / "fotos", dirs_exist_ok=True)
+    if any(c.get("desenho") for c in creditos.values()) and not (MOTOR / "obra/desenhos.json").exists():
+        pecas_proprias(rot, pasta)
     if etapa("fotos"):
         return {}
 
@@ -905,6 +1070,7 @@ def produzir(slug: str, dia: date, tema: str | None = None, ate: str = "") -> di
     for v, fs in frases.items():
         arq = pasta / f"prancheta-{v}.json"
         d = _ler(arq)
+        fs = [p["f"] for p in d] if d and v != "longo" else fs
         planos[v] = [Plano.model_validate(p) for p in d] if d else desenhar(fs, inicios if v == "longo" else set(), canal, creditos, v != "longo", tema)
         if v == "longo":
             for i, p in enumerate(planos[v]):   # troca de capítulo: transição e trilha nova só onde o capítulo começa
@@ -922,6 +1088,8 @@ def produzir(slug: str, dia: date, tema: str | None = None, ate: str = "") -> di
     titulos = {"longo": rot.titulo, **{s: c.titulo for s, c in zip(CURTOS, rot.curtos)}}
     notas = _ler(pasta / "notas.json") or {}
     fontes = [f.model_dump() for f in rot.fontes]
+
+    frases_de = lambda v: [p.f for p in planos[v]]
 
     def monta(quais: list[str]) -> dict:
         vids = {}
@@ -956,13 +1124,33 @@ def produzir(slug: str, dia: date, tema: str | None = None, ate: str = "") -> di
                 if ver.erro_de_fato:
                     alertar(f"{slug} {v} de {dia}: o juiz apontou erro de fato: {ver.erro_de_fato_qual[:200]}")
             elif volta < VOLTAS:
-                revisar(v, planos[v], fls, fdir, canal, creditos, curto, "; ".join(ver.problemas) + "\n" + ver.correcoes)
-                evs = monta([])
+                cobranca = "; ".join(ver.problemas) + "\n" + ver.correcoes
+                if curto:   # Short é pequeno: refaz inteiro, a partir da melhor versão, com narração nova se o problema é a história
+                    k = CURTOS.index(v)
+                    novas = reescrever_curto(canal, rot, v, ver.problemas, ver.correcoes)
+                    try:
+                        planos[v] = desenhar(novas, set(), canal, creditos, True, tema, cobranca)
+                        rot.curtos[k].frases = novas
+                        evs = monta([v])
+                    except limite.LimiteClaude:
+                        raise
+                    except ErroFabrica as e:
+                        print(f"[colagem] {v}: refeito não serviu ({str(e)[:160]}); só conserto", flush=True)
+                        revisar(v, planos[v], fls, fdir, canal, creditos, curto, cobranca)
+                        evs = monta([v])
+                else:
+                    revisar(v, planos[v], fls, fdir, canal, creditos, curto, cobranca)
+                    evs = monta([])
         if not abertos:
             break
     for v in planos:
+        if v != "longo" and frases_de(v) != [p.f for p in melhor[v][1]]:
+            (pasta / f"tempos-{v}.json").unlink(missing_ok=True)   # a melhor versão tem outra narração
         planos[v] = melhor[v][1]
+        if v != "longo":
+            rot.curtos[CURTOS.index(v)].frases = frases_de(v)
         _gravar(pasta / f"prancheta-{v}.json", [p.model_dump(exclude_none=True) for p in planos[v]])
+    _gravar(pasta / "roteiro.json", rot.model_dump())
     evs = monta([])
     aprender(slug, dia, notas)
     if etapa("juiz"):
@@ -979,7 +1167,7 @@ def produzir(slug: str, dia: date, tema: str | None = None, ate: str = "") -> di
         if not (arq.exists() and _ler(pasta / f"meta-{v}.json")):
             dur = finalizar(v, curto, arq)
             texto = json.dumps(para_motor(planos[v]), ensure_ascii=False)
-            usadas = [c for i, c in creditos.items() if f'"{i}"' in texto]
+            usadas = [c for i, c in creditos.items() if f'"{i}"' in texto and not c.get("desenho")]
             tempos = _ler(pasta / f"tempos-{v}.json")
             caps = [] if curto else [(0 if not i else int(tempos[i]["inicio"]), c.nome) for i, c in zip(sorted(inicios), rot.capitulos)]
             cur = rot.curtos[CURTOS.index(v)] if curto else None

@@ -21,6 +21,7 @@ on:
       exemplos: { description: "sim = só recebe os exemplos cifrados (colagem/exemplos.bin) e para", default: "nao" }
       chave: { description: "chave pública em base64: manda roteiro, notas e quadros cifrados para o ramo colagem-previa-<canal>", default: "" }
       arquivos: { description: "sim = a prévia leva também os vídeos prontos", default: "nao" }
+      do_zero: { description: "sim = ignora o que a semana já tem e começa do tema", default: "nao" }
       sem_espera: { description: "sim = começa mesmo com o limite do Claude apertado", default: "nao" }
 
 permissions:
@@ -108,7 +109,7 @@ jobs:
         if: steps.data.outputs.falta == 'sim' && env.CANAL == 'quem-mandou-proibir'
         run: if [ -f ferramentas/prepara_voz.sh ]; then bash ferramentas/prepara_voz.sh; else echo "a voz H ainda não está na fábrica"; fi
       - name: Semana já começada (artefato de rodada anterior)
-        if: steps.data.outputs.falta == 'sim'
+        if: steps.data.outputs.falta == 'sim' && github.event.inputs.do_zero != 'sim'
         env: { GH_TOKEN: "${{ github.token }}", NOME: "colagem-${{ env.CANAL }}-${{ steps.data.outputs.dia }}" }
         run: |
           ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$NOME&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id // empty' || true)
