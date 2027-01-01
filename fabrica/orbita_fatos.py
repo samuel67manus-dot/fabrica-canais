@@ -246,7 +246,7 @@ def cenarios(canal: dict) -> dict[str, str]:
 # pararam em 7,0 pulavam entre 4 cenários prontos que não tinham a ver com ela. O nome descreve o palco e o motor monta.
 CHAO = ("neve", "gelo", "grama", "areia", "asfalto", "terra", "madeira", "azul", "amarelo", "laranja", "verde", "roxo", "rosa", "branco")
 LINHA = ("sem", "vermelha", "branca", "amarela", "preta")
-HORIZONTE = ("montanhas", "ilhas", "cidade", "campo", "dunas", "mar", "floresta", "parede")
+HORIZONTE = ("montanhas", "ilhas", "cidade", "campo", "dunas", "mar", "floresta", "parede", "liso")
 _PALCO = re.compile(rf"palco_(?:{'|'.join(CHAO)})_(?:{'|'.join(CHAO)})_(?:{'|'.join(LINHA)})_(?:{'|'.join(HORIZONTE)})")
 NOTA_PALCO = (f"PALCO SOB MEDIDA (prefira): monte o lugar da história pelo nome 'palco_<chão da esquerda>_<chão da direita>_<linha>_<horizonte>'. Chão: {', '.join(CHAO)}. Linha que corre no meio, da câmera "
               f"ao horizonte: {', '.join(LINHA)}. Horizonte: {', '.join(HORIZONTE)} ('parede' = dentro de casa). Ex.: 'palco_neve_gelo_vermelha_ilhas', 'palco_madeira_madeira_sem_parede'. "

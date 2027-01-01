@@ -7,8 +7,8 @@ import estreito as ES
 CHAO = {"neve": ("#eaf2ff", .7, "neve"), "gelo": ("#6fbcf2", .35, "neve"), "grama": ("#8fd14f", .9, "grama"), "areia": ("#f4d08a", .9, "neve"), "asfalto": ("#6a7486", .9, "asfalto"), "terra": ("#c48a58", .9, "neve"),
         "madeira": ("#d39a5e", .7, "tabuas"), "azul": ("#4f9fe8", .6, "vinil"), "amarelo": ("#ffc94f", .6, "vinil"), "laranja": ("#ff8a4a", .6, "vinil"), "verde": ("#4fc48a", .6, "vinil"), "roxo": ("#8a6ae0", .6, "vinil"), "rosa": ("#ff8fb4", .6, "vinil"), "branco": ("#f4f6fb", .6, "vinil")}
 LINHA = {"sem": None, "vermelha": "#ff2740", "branca": "#ffffff", "amarela": "#ffd21f", "preta": "#1c2230"}
-FUNDO = ("montanhas", "ilhas", "cidade", "campo", "dunas", "mar", "floresta", "parede")
-CEU = {"dunas": "#ffd9a0"}
+FUNDO = ("montanhas", "ilhas", "cidade", "campo", "dunas", "mar", "floresta", "parede", "liso")
+CEU = {"dunas": "#ffd9a0", "liso": "#7fb6ea"}
 
 
 def partes(nome):
@@ -75,6 +75,6 @@ def palco(nome):
         for lado, n in ((-1, a), (1, b)): c, rug, tex = CHAO[n]; plano("chao_" + n, 120, 400, (lado * 60, 190, 0), mat(c, rug, tex=tex, verniz=.3 if n == "gelo" else 0), r)
         if LINHA[linha]:
             for k in range(-3, 44): caixa("linha", (.13, .50, .014), (0, -1.2 + k * .5, .010), mat(LINHA[linha], .45, emite=.3) if k % 2 else mat("#ffffff" if linha != "branca" else CHAO[a][0], .5), .004, r)
-        {"montanhas": _montanhas, "ilhas": _ilhas, "cidade": _cidade, "campo": _campo, "dunas": _dunas, "mar": _mar, "floresta": _floresta, "parede": _parede}[fundo](r, rd)
+        {"montanhas": _montanhas, "ilhas": _ilhas, "cidade": _cidade, "campo": _campo, "dunas": _dunas, "mar": _mar, "floresta": _floresta, "parede": _parede, "liso": lambda r, rd: None}[fundo](r, rd)
         return dict(ceu=CEU.get(fundo, "#8fd0f5"), fora=fundo != "parede", luzes=[])
     return monta

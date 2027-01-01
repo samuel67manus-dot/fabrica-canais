@@ -621,6 +621,7 @@ def ator(a, b, p, tl, d, wq, hq, ab, maos, t=0, objs=None):
 
 
 W2 = math.pi * 2
+MUNDOS = ("veados", "maquina_cola", "tunel")  # mundo inteiro num objeto só: o plano escolhe a cena pelo 'rotulo'
 ABRE = 1.72  # até onde ela vai, em radianos
 def porta_arco(c): return suaviza(c / .32) + .05 * S(max(0, c - .32) * 14) * math.exp(-6 * max(0, c - .32))  # uns 9 quadros de arco e um tremor no fim
 TRANCO = .36  # em que ponto do plano a porta do cofre cede ('tranco')
@@ -862,6 +863,10 @@ def coisa(o, objs, p, tl, d, wq, hq, zc, dist):
         if o["mov"] == "cruza_esq": P_ = O.ES.anima_bola(objs[0], tl, d, "vem", o.get("q", 0), o.get("ate", 1), s, (chao_x(540 + lx, .1, wq), .2, zc + .12 * hq), (perto[0], -dist * .55, perto[2]), .03 * hq)  # sai da pata do urso e passa rente à câmera
         if tl < o.get("q", 0) * d and o["mov"] != "cruza_dir": objs[0].scale = (0, 0, 0); return
         objs[0].location = tuple(P_); objs[0].rotation_euler = (0, 0, 0); objs[0].scale = (s, s, s); mancha(P_[0], P_[1], max(0, P_[2] - .2 * s), .5 * s); return
+    if o["obj"] in MUNDOS: objs[0].location = (0, 0, 0); objs[0].scale = (1, 1, 1); {"veados": O.VE, "maquina_cola": O.MC, "tunel": O.TU}[o["obj"]].anima(objs[0], tl, d); return
+    if o["obj"] == "neve_dobra":  # o monte cresce e o mundo encolhe; precisa de 'cam_livre' (o placar acompanha a câmera)
+        c_ = p.get("cam_livre") or [0, 0, 1, hq, 8, 0]; h_ = c_[3]; f_ = p.get("cam_fim") or c_; kc = max(0, min(1, tl / d)); hc, zc_, xc_ = (c_[i] + (f_[i] - c_[i]) * kc for i in (3, 2, 0)); az_, el_ = math.radians(c_[5]), math.radians(c_[4]); objs[0].location = (0, 0, 0); objs[0].scale = (1, 1, 1)
+        O.DB.anima(objs[0], tl, d, o.get("q", 0), o.get("ate", 1), o.get("tam", 1) * .225 * h_, zc_ + .315 * hc, az_, el_, 2 * (o.get("prof") or .31), hc / 3.9, bool((o.get("estrago") or 0) & 4), xc_); return
     if o["obj"] in ("maquina_moeda", "centavo", "tomada"):
         s = o.get("tam", 1) * hq / 3.1; pr_ = o.get("prof") or 0; x, y, z = chao_x(o["x"], pr_, wq), pr_ * FUNDO_Y, .3 * s; r = objs[0]; mov, q_, g_ = o.get("mov", "fica"), o.get("q", 0), 0
         if o["obj"] == "maquina_moeda": dx, g_ = O.MQ.anima_maquina(r, mov, tl, d, q_, o.get("ate", 1), o.get("estrago") or 0); x += dx * s
