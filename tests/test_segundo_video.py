@@ -79,3 +79,19 @@ def test_sem_o_arquivo_tudo_volta(monkeypatch, tmp_path):
             (tmp_path / "canais" / a.name).write_bytes(a.read_bytes())
     monkeypatch.setattr(config, "RAIZ", tmp_path)
     assert config.irmaos(DONO) == [DONO] and SEG not in config.todos_canais()
+
+
+def test_living_legend_conta_gigantes_so_no_periodo_e_o_segundo_usa_o_mesmo_roteiro(monkeypatch):
+    c = config.carregar_canal("living-legend-tales")
+    for dia in range(3, 10):
+        v = config.no_dia(c, date(2027, 1, dia))
+        dentro = 4 <= dia <= 8
+        assert (v["par"] is None) is dentro and (v["pautas"] == "living-legend-gigantes") is dentro
+        assert not dentro or lenda.formato_do_dia(v, date(2027, 1, dia)) == ("primeira", 0)
+    assert config.no_dia(config.carregar_canal(DONO), D5) == config.carregar_canal(DONO)
+    linhas = pauta._banco("living-legend-gigantes")
+    monkeypatch.setattr(estado, "ler", lambda: {"living-legend-tales": {"2027-01-04": {"pauta": linhas[0]}}})
+    assert pauta.proxima("living-legend-gigantes", "living-legend-tales") == linhas[1]
+    assert len(linhas) >= 5 and not [p for l in linhas for p in lenda.RELIGIAO_VIVA if f" {p} " in f" {lenda._sem_acento(l)} "]
+    ordem = config.todos_canais()
+    assert config.carregar_canal(SEG)["par"] == "living-legend-tales" and ordem.index("living-legend-tales") < ordem.index(SEG)

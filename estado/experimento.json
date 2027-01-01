@@ -194,7 +194,8 @@
     "regra": "Fica (formato: casa) se 2 de 6 passarem de 5.000 views em um dos canais, ou se a mediana for >= 1,5x a base. Sai se nenhum passar de 2.000. No meio: mais 6 vídeos com quadro 0 refeito. Regra fixada em 01/01/2027, antes do 1º post.",
     "ler_em": "2027-01-10",
     "desfazer": "apagar a linha formato_teste em canais/lenda-viva.yaml",
-    "de_onde_veio": "@terroras3h: 12 de 12 Shorts entre 51 mil e 648 mil depois da mudança, contra 2,4 a 12 mil antes (117 mil e 28 mil no Natal); @AultimaLua (972 inscritos, 2D simples) 169 mil; @historietasdocentro (496 inscritos, 2D) 158 mil. Página pública dos canais, 01/01/2027."
+    "de_onde_veio": "@terroras3h: 12 de 12 Shorts entre 51 mil e 648 mil depois da mudança, contra 2,4 a 12 mil antes (117 mil e 28 mil no Natal); @AultimaLua (972 inscritos, 2D simples) 169 mil; @historietasdocentro (496 inscritos, 2D) 158 mil. Página pública dos canais, 01/01/2027.",
+    "mudanca_01_01": "Living Legend só tem o vídeo de 03/01 neste teste; de 04 a 08/01 está no teste gigantes."
   },
   "formato_premissa": {
     "nome": "sem-manual-premissa",
@@ -244,7 +245,7 @@
     "nome": "segundo-video-lenda",
     "inicio": "2027-01-05",
     "fim": "2027-01-08",
-    "o_que": "Lenda Viva com 2 Shorts por dia: o das 19h segue no teste casa; o das 12h10 usa o formato antigo, com fila, estado e pautas próprios (segundo-lenda-viva). O Corte das Coisas não produz nesses 4 dias.",
+    "o_que": "Lenda Viva com 2 Shorts por dia: o das 19h segue no teste casa; o das 12h10 conta em português o gigante do dia da Living Legend (bloco gigantes), com fila, estado e horário próprios (segundo-lenda-viva). O Corte das Coisas não produz nesses 4 dias.",
     "por_que": "Cada vídeo da Lenda Viva para perto de 1.300 views, qualquer que seja o tema: se o segundo também chegar lá, a soma do canal dobra sem depender de vídeo que estoure. O Corte tem mediana de 30.",
     "base": {
       "views_40h_mediana": {
@@ -258,5 +259,34 @@
     "cuidado": "Os vídeos 'casa' de 05 a 08/01 saem em dias com 2 posts: na leitura de 10/01, comparar também com os de 03 e 04/01, que saíram sozinhos.",
     "depois": "Sem decisão, volta sozinho a um por dia e o Corte volta em 09/01, porque as datas estão nos yamls.",
     "desfazer": "apagar canais/segundo-lenda-viva.yaml e a linha sem_video_em em canais/corte-das-coisas.yaml"
+  },
+  "gigantes": {
+    "nome": "gigantes",
+    "inicio": "2027-01-04",
+    "fim": "2027-01-08",
+    "canais": [
+      "living-legend-tales",
+      "segundo-lenda-viva"
+    ],
+    "variavel": "quem conta: um gigante de lenda com um problema absurdo por causa do tamanho, em 1ª pessoa, no lugar do herói. Duração e visual iguais.",
+    "base": {
+      "views_40h_mediana": {
+        "living-legend-tales": 1145,
+        "lenda-viva": 1305
+      }
+    },
+    "metrica": "views na coleta mais perto de 40 h, por canal",
+    "regra": "Fica como série se 1 dos 9 vídeos passar de 5.000 ou se a mediana da Living Legend for >= 1,5x a base. Sai se nenhum passar de 2.000. No meio: mais 5. Regra fixada em 01/01/2027, antes do 1º post.",
+    "ler_em": "2027-01-11",
+    "efeito_no_casa": "A Living Legend sai do teste casa a partir de 04/01: a leitura de 10/01 fica com a Lenda Viva (6 vídeos) e com o de 03/01 da Living Legend.",
+    "de_onde_veio": "Radar de hype de 01/01/2027, páginas públicas: ChollShorts (22 Shorts, mediana 450 mil) e Born a Myth (563 inscritos, mediana 17,5 mil, máximo 159 mil). São 2 canais, sem prova de causa; quem copia fica em 1 a 4 mil.",
+    "desfazer": "apagar o bloco no_periodo de canais/living-legend-tales.yaml e a linha par de canais/segundo-lenda-viva.yaml"
+  },
+  "corte_preso_dentro": {
+    "dia": "2027-01-04",
+    "o_que": "Corte: o estômago contado como uma pessoa minúscula presa lá dentro, em perigo, no traço 2D do canal; sem figura realista e sem conselho médico.",
+    "de_onde_veio": "Radar de hype de 01/01/2027: Mundo em Traços (276 inscritos) nariz 341 mil, ouvido 66 mil, mas mediana de 2,2 mil.",
+    "regra": "Se passar de 3.000 views, vira série do Corte depois da leitura de 10/01.",
+    "desfazer": "voltar a linha do estômago em pautas/corte-das-coisas-corpo-humano.txt"
   }
 }

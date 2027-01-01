@@ -68,6 +68,12 @@ def canais_cadastrados() -> list[str]:
     return sorted(p.stem for p in (RAIZ / "canais").glob("*.yaml") if not re.search(r"^amostra:\s*true\b", p.read_text(encoding="utf-8"), re.M))
 
 
+def no_dia(canal: dict, dia: date) -> dict:
+    """O canal como ele vale neste dia: o bloco `no_periodo: {de, ate, troca}` do yaml muda campos só entre as duas datas."""
+    p = canal.get("no_periodo") or {}
+    return {**canal, **p["troca"]} if p and str(p["de"]) <= dia.isoformat() <= str(p["ate"]) else canal
+
+
 def canal_ativo(slug: str) -> bool:
     """ativo: false = canal planejado (22/12/2026): fica fora do ciclo diário, da conferência e da análise.
     Só roda quando é pedido pelo nome (piloto, lote ou --canal). Vira true depois que o dono cria o canal."""

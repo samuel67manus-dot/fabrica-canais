@@ -4,6 +4,7 @@
 slug: segundo-lenda-viva
 nome: Lenda Viva (2º do dia)
 segundo_de: lenda-viva
+par: living-legend-tales   # conta em português o gigante que a Living Legend escreveu no dia; sem ele, escreve com a pauta abaixo
 pautas: segundo-lenda-viva
 formato_teste: null        # aqui vale o formato antigo: o personagem conta a própria história
 so_nos_dias: ["2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08"]
