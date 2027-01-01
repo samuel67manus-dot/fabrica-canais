@@ -1,0 +1,20 @@
+{
+ "canal": "scale-shock",
+ "dia": "2027-01-05",
+ "quando": "2027-01-05T20:20:00Z",
+ "sha256": "a9ca867bb88f94d72061fb17beb3d34a57bb2a3ebb23ae5c70e27cd885fe96ed",
+ "duracao": 33.0,
+ "titulo": "One snowflake doubles every minute until Midtown is gone",
+ "descricao": "Start with one snowflake and double it every minute. After an hour there are 1,152,921,504,606,846,976 of them, and the pile is almost two miles high.\nThe math: one flake = 3 milligrams, loose snow = 100 kg per cubic meter, piled in a cone with a rounded top. Minute 10: as big as a ping-pong ball. Minute 20: 11 inches tall. Minute 30: 9 feet. Minute 40: 93 feet. Minute 52: 1,486 feet, above the 1,454 feet of the Empire State Building. Minute 60: 9,400 feet. Real snow would pack down under its own weight, so the real pile would be lower. Nobody has to shovel this one.\n\nSources: Empire State Building; National Weather Service.\nSynthetic voice. Animation made in code.\n\n#snow #sizecomparison #newyork",
+ "tags": [
+  "snowflake doubling",
+  "exponential growth",
+  "size comparison",
+  "new york snow",
+  "doubling every minute"
+ ],
+ "pauta": "One snowflake doubles every minute until Midtown is gone",
+ "palavra_chave": "snowflake",
+ "visual": "maquete",
+ "nota_regua": 8.3
+}
