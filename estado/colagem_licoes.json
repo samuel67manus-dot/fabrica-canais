@@ -1,138 +1,126 @@
 {
- "quem-mandou-proibir": [
-  {
-   "dia": "2027-01-01",
-   "nota": 8.0,
-   "problema": "Bloco jurídico de 36 s logo antes da melhor história: processo e projeto de lei cabem em 20 s, com uma virada só.",
-   "video": "longo"
-  },
-  {
-   "dia": "2027-01-01",
-   "nota": 8.0,
-   "problema": "A melhor história (a do tiro) só entra aos 210 s: a história mais forte vem na primeira metade.",
-   "video": "longo"
-  },
-  {
-   "dia": "2027-01-01",
-   "nota": 7.9,
-   "problema": "45 s de caso de tribunal depois da resposta esvaziam o final: depois da resposta, no máximo 20 s.",
-   "video": "longo"
-  },
-  {
-   "dia": "2027-01-01",
-   "nota": 7.9,
-   "problema": "O veredito precisa de prova nova na tela (documento citado), não só do carimbo.",
-   "video": "longo"
-  }
- ],
- "uncle-sam-said-no": [
-  {
-   "dia": "2027-01-01",
-   "nota": 7.9,
-   "problema": "A resposta só chega aos 80% do vídeo e a pergunta não é lembrada no meio: relembre a pergunta a cada terço.",
-   "video": "longo"
-  },
-  {
-   "dia": "2027-01-01",
-   "nota": 7.9,
-   "problema": "Sete datas de lei seguidas (235 a 320 s) cansam: no máximo 3 marcos entre duas histórias de gente.",
-   "video": "longo"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 8.1,
-   "problema": "7d 29 s (plano 8) e 218 s (planos 61-62): o gancho diz 'there's a name' e a tela mostra 'SIGNED BY: ???', mas o nome nunca aparece. A resposta é só 'FUNERAL HOME OWNER'. Quem ficou pelo nome se sente enganado.",
-   "video": "longo"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 8.1,
-   "problema": "404-411 s (planos 105-106): a metáfora final se contradiz. O suspeito 2 é o vendedor trambiqueiro, ou seja, o perigo alegado pelo Estado, e foi inocentado aos 162 s. No fim ele vira quem 'protege' o público ('who is he p",
-   "video": "longo"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 8.1,
-   "problema": "281,8 s (plano 76): a fala diz 'There's your winner: the funeral homes', mas o cartaz carimbado GUILTY diz 'THE BOARD'. O culpado muda entre a fala e a tela bem na revelação (9e).",
-   "video": "longo"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 8.1,
-   "problema": "235-251 s (planos 65-67): a investigação perde força antes da resposta. São três ressalvas seguidas (a ordem veio antes, a reportagem não dá o dono, não sei se é a mesma queixa), e isso esvazia a pista montada desde os 2",
-   "video": "longo"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 7.8,
-   "problema": "9,5 s (plano 3): o balão aparece cortado na borda esquerda ('ey sell caskets!') e cobre os olhos e a cartola do dono da funerária. É o defeito visual mais grave; no quadro parado não dá para saber se o balão ainda está e",
-   "video": "s1"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 7.8,
-   "problema": "1,6 s (plano 0): o cadeado cobre o fim da etiqueta 'LOUISIANA' (lê-se 'LOUISIAN'), dentro dos 3 s do gancho.",
-   "video": "s1"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 7.8,
-   "problema": "18-21 s (planos 6-7): 'Who got paid?' recebe só 'funeral homes', sem valor. A promessa central do canal fica paga pela metade, embora a pesquisa tenha o dado forte: taxa obrigatória de US$ 3.000 a 4.000, contra caixões d",
-   "video": "s1"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 7.8,
-   "problema": "9-17 s (planos 3-5): a escada 'Blow 1, 2, 3' tem contador, mas sobe pouco. Queixa, projeto morto e intimação são burocracia, e a cadeia do golpe 3 repete o gancho em vez de trazer um risco novo.",
-   "video": "s1"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 8.1,
-   "problema": "20,5 s (plano 8, segundo quadro): o carimbo OPTIONAL está sobre uma lápide, mas a fala é 'a casket for burial'. Sem som, parece que a lápide é opcional, não o caixão (9e). É o fato mais surpreendente do vídeo e perde for",
-   "video": "s2"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 8.1,
-   "problema": "5,5 s (plano 2): o monge sorri atrás das grades enquanto a fala ameaça 180 dias de prisão. A expressão contradiz o risco.",
-   "video": "s2"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 8.1,
-   "problema": "0 s (plano 0): o caixão é curto e as alças parecem dois rostos sorrindo, então lembra um baú. Só o texto SELLING CASKETS resolve. Aos 3,6 s aparece outro modelo de caixão (hexagonal), o que quebra a identidade do objeto.",
-   "video": "s2"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 8.1,
-   "problema": "2,3 s (plano 1): o monge e o caixão somem e entra só um mapa. O assunto troca de imagem dentro dos 6 s iniciais (7b), e 'Louisiana's fix?' é uma pergunta vaga, porque o problema a consertar ainda não foi dito.",
-   "video": "s2"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 7.7,
-   "problema": "9a 0 s (plano 0): o caixão aparece só de frente, atrás do casal e com a base coberta pela faixa 'FOR SELLING CASKETS'. Parece um balcão de madeira; quem vê mudo depende do texto para saber que é caixão. A tampa com a cru",
-   "video": "s3"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 7.7,
-   "problema": "0 s (plano 0): a feira, que é o absurdo do título e da fala, não está no desenho nem no texto do quadro 0. O casal também sorri enquanto a faixa diz 'FINED $4,000', o que enfraquece o conflito.",
-   "video": "s3"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 7.7,
-   "problema": "7c 0 s: o gancho fala de 'this couple' em terceira pessoa. O espectador só entra aos 17,6 s ('if you can't sell a box').",
-   "video": "s3"
-  },
-  {
-   "dia": "2027-01-13",
-   "nota": 7.7,
-   "problema": "9d: há imagens paradas por mais de 2 s: plano 0 (0 a 3,1 s), plano 2 no capelo (8,4 a 11,2 s), plano 5 (14,8 a 17,5 s, um quadro só) e plano 7 no mapa (20,6 a 23,2 s).",
-   "video": "s3"
-  }
- ]
+  "quem-mandou-proibir": [
+    {
+      "dia": "2027-01-01",
+      "nota": 8.0,
+      "problema": "Bloco jurídico de 36 s logo antes da melhor história: processo e projeto de lei cabem em 20 s, com uma virada só.",
+      "video": "longo"
+    },
+    {
+      "dia": "2027-01-01",
+      "nota": 8.0,
+      "problema": "A melhor história (a do tiro) só entra aos 210 s: a história mais forte vem na primeira metade.",
+      "video": "longo"
+    },
+    {
+      "dia": "2027-01-01",
+      "nota": 7.9,
+      "problema": "45 s de caso de tribunal depois da resposta esvaziam o final: depois da resposta, no máximo 20 s.",
+      "video": "longo"
+    },
+    {
+      "dia": "2027-01-01",
+      "nota": 7.9,
+      "problema": "O veredito precisa de prova nova na tela (documento citado), não só do carimbo.",
+      "video": "longo"
+    }
+  ],
+  "uncle-sam-said-no": [
+    {
+      "dia": "2027-01-13",
+      "nota": 8.1,
+      "problema": "7d 29 s (plano 8) e 218 s (planos 61-62): o gancho diz 'there's a name' e a tela mostra 'SIGNED BY: ???', mas o nome nunca aparece. A resposta é só 'FUNERAL HOME OWNER'. Quem ficou pelo nome se sente enganado.",
+      "video": "longo"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 8.1,
+      "problema": "404-411 s (planos 105-106): a metáfora final se contradiz. O suspeito 2 é o vendedor trambiqueiro, ou seja, o perigo alegado pelo Estado, e foi inocentado aos 162 s. No fim ele vira quem 'protege' o público ('who is he p",
+      "video": "longo"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 8.1,
+      "problema": "281,8 s (plano 76): a fala diz 'There's your winner: the funeral homes', mas o cartaz carimbado GUILTY diz 'THE BOARD'. O culpado muda entre a fala e a tela bem na revelação (9e).",
+      "video": "longo"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 8.1,
+      "problema": "235-251 s (planos 65-67): a investigação perde força antes da resposta. São três ressalvas seguidas (a ordem veio antes, a reportagem não dá o dono, não sei se é a mesma queixa), e isso esvazia a pista montada desde os 2",
+      "video": "longo"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 7.8,
+      "problema": "9,5 s (plano 3): o balão aparece cortado na borda esquerda ('ey sell caskets!') e cobre os olhos e a cartola do dono da funerária. É o defeito visual mais grave; no quadro parado não dá para saber se o balão ainda está e",
+      "video": "s1"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 7.8,
+      "problema": "1,6 s (plano 0): o cadeado cobre o fim da etiqueta 'LOUISIANA' (lê-se 'LOUISIAN'), dentro dos 3 s do gancho.",
+      "video": "s1"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 7.8,
+      "problema": "18-21 s (planos 6-7): 'Who got paid?' recebe só 'funeral homes', sem valor. A promessa central do canal fica paga pela metade, embora a pesquisa tenha o dado forte: taxa obrigatória de US$ 3.000 a 4.000, contra caixões d",
+      "video": "s1"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 7.8,
+      "problema": "9-17 s (planos 3-5): a escada 'Blow 1, 2, 3' tem contador, mas sobe pouco. Queixa, projeto morto e intimação são burocracia, e a cadeia do golpe 3 repete o gancho em vez de trazer um risco novo.",
+      "video": "s1"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 8.1,
+      "problema": "20,5 s (plano 8, segundo quadro): o carimbo OPTIONAL está sobre uma lápide, mas a fala é 'a casket for burial'. Sem som, parece que a lápide é opcional, não o caixão (9e). É o fato mais surpreendente do vídeo e perde for",
+      "video": "s2"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 8.1,
+      "problema": "5,5 s (plano 2): o monge sorri atrás das grades enquanto a fala ameaça 180 dias de prisão. A expressão contradiz o risco.",
+      "video": "s2"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 8.1,
+      "problema": "0 s (plano 0): o caixão é curto e as alças parecem dois rostos sorrindo, então lembra um baú. Só o texto SELLING CASKETS resolve. Aos 3,6 s aparece outro modelo de caixão (hexagonal), o que quebra a identidade do objeto.",
+      "video": "s2"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 8.1,
+      "problema": "2,3 s (plano 1): o monge e o caixão somem e entra só um mapa. O assunto troca de imagem dentro dos 6 s iniciais (7b), e 'Louisiana's fix?' é uma pergunta vaga, porque o problema a consertar ainda não foi dito.",
+      "video": "s2"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 7.7,
+      "problema": "9a 0 s (plano 0): o caixão aparece só de frente, atrás do casal e com a base coberta pela faixa 'FOR SELLING CASKETS'. Parece um balcão de madeira; quem vê mudo depende do texto para saber que é caixão. A tampa com a cru",
+      "video": "s3"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 7.7,
+      "problema": "0 s (plano 0): a feira, que é o absurdo do título e da fala, não está no desenho nem no texto do quadro 0. O casal também sorri enquanto a faixa diz 'FINED $4,000', o que enfraquece o conflito.",
+      "video": "s3"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 7.7,
+      "problema": "7c 0 s: o gancho fala de 'this couple' em terceira pessoa. O espectador só entra aos 17,6 s ('if you can't sell a box').",
+      "video": "s3"
+    },
+    {
+      "dia": "2027-01-13",
+      "nota": 7.7,
+      "problema": "9d: há imagens paradas por mais de 2 s: plano 0 (0 a 3,1 s), plano 2 no capelo (8,4 a 11,2 s), plano 5 (14,8 a 17,5 s, um quadro só) e plano 7 no mapa (20,6 a 23,2 s).",
+      "video": "s3"
+    }
+  ]
 }

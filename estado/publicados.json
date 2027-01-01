@@ -4524,6 +4524,34 @@
         "url": "https://youtube.com/shorts/wW_2Oj-llao"
       }
     },
+    "2027-01-07": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-07T19:40:00Z",
+        "quando": "2027-01-01T14:37:19+00:00",
+        "titulo": "This feather could cost you $15,000"
+      },
+      "duracao": 31.74,
+      "palavra_chave": "migratory bird treaty act",
+      "pauta": "piloto: This feather could cost you $15,000",
+      "status": "pronto",
+      "titulo": "This feather could cost you $15,000",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-07T19:40:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "B1p9LnFapR4",
+        "ok": true,
+        "url": "https://youtube.com/shorts/B1p9LnFapR4"
+      }
+    },
     "2027-01-13": {
       "formato": "longo",
       "nota_juiz": 8.1,
