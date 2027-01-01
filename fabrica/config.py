@@ -26,6 +26,16 @@ def regra(nome: str, reserva: str = "") -> str:
     return arq.read_text(encoding="utf-8") if arq.is_file() else reserva
 
 
+def escrita_nova(canal: dict) -> str:
+    """01/01/2027: jeito novo de escrever, ligado por canal (`escrita_nova: true` no yaml). Devolve o texto do dono (escrita.txt das
+    regras privadas, ou o arquivo em FABRICA_ESCRITA, aberto de escrita.bin na rodada) ou "". Sem a chave ou sem o texto vale,
+    inteira, a regra de antes: para voltar atrás basta tirar a linha do yaml."""
+    if not canal.get("escrita_nova"):
+        return ""
+    arq = Path(os.environ.get("FABRICA_ESCRITA") or "nada")
+    return (arq.read_text(encoding="utf-8") if arq.is_file() else regra("escrita")).strip()
+
+
 def exemplo(slug: str) -> dict:
     """01/01/2027: vídeo do canal que o juiz aprovou ({nota, canal, roteiro, prancheta}), vindo do pacote do dono; {} se não há."""
     pasta = os.environ.get("FABRICA_EXEMPLOS")

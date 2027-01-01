@@ -19,7 +19,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field, ValidationError
 
 from . import limite, skills
-from .config import ErroFabrica, regra
+from .config import ErroFabrica, escrita_nova, regra
 
 QUADROS = 12
 REGRAS = Path(__file__).with_name("juiz_regras.json")
@@ -144,6 +144,14 @@ def instrucoes(versao: str | None = None, dados: dict | None = None, motor: str 
             "skills, vale o que está aqui; os itens de fatos e de originalidade não mudam):\n" + linhas)
 
 
+# 01/01/2027: canais com `escrita_nova: true`. Vai no pedido, não na versão do juiz: a v1 e a candidata seguem como estão.
+ESCRITA_NO_JUIZ = (
+    "Regra de texto deste canal (vale acima dos itens 4, 9c e 9h e da skill de método): a 1ª frase pode durar até ~5 s se for inteira; "
+    "o fim não precisa emendar no começo; não desconte por falta de contador, de fala de reação ou de aviso de fato real. Continuam "
+    "sendo problema: frase que não se entende só de ouvido, frases soltas em telegrama, trecho que pode trocar de lugar sem quebrar "
+    "a história e fim que só resume ou fica cortado. Nota, imagem e fatos seguem a régua de sempre.\n")
+
+
 def montar_pedido(canal: dict, roteiro: dict, cenas: list[dict], imgs: list[str], duracao: float, brief_dados: str = "",
                   fontes: bool = False) -> str:
     resumo_cenas = [
@@ -162,7 +170,8 @@ def montar_pedido(canal: dict, roteiro: dict, cenas: list[dict], imgs: list[str]
         + (f"{brief_dados}\nUse esses dados: cobre do vídeo o que funcionou no canal e aponte se repete o que não funcionou.\n"
            if brief_dados else "")
         + f"Cenas com tempos (s):\n{json.dumps(resumo_cenas, ensure_ascii=False)}\n"
-        "Devolva o veredito no esquema pedido."
+        + (ESCRITA_NO_JUIZ if escrita_nova(canal) else "")
+        + "Devolva o veredito no esquema pedido."
     )
 
 

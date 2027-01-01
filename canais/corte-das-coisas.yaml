@@ -36,6 +36,7 @@ estilo: >
   Português do Brasil, segunda pessoa, frases curtas, um "uau" a cada poucos segundos.
   Nada de política, saúde ou conselhos perigosos.
 checar_fatos: true
+escrita_nova: true       # 01/01/2027: frases ligadas e 1ª frase até 5 s; para voltar ao jeito de antes, apague esta linha
 skills:                  # texto do SKILL.md entra no prompt da etapa; ver skills/LEIA.md
   roteiro: [cartoon-3d-short, humanizer, metodo-viral-animado]
   julgamento: [cartoon-3d-short, animation-principles, metodo-viral-animado]
