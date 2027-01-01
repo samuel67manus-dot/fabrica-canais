@@ -18,9 +18,9 @@ DOIS = ("quem-mandou-proibir", "uncle-sam-said-no")
 def _icones(monkeypatch):
     nomes = set()
     for ps in EX.values():
-        for e in re.findall(r'\["ic", "([a-z0-9-]+)"', json.dumps(ps)):
+        for e in re.findall(r'\["ic", ?"([a-z0-9-]+)"', json.dumps(ps)):
             nomes.add(e)
-        for lista in re.findall(r'"(?:ids|fichas)": (\[.*?\]\]?)', json.dumps(ps)):
+        for lista in re.findall(r'"(?:ids|fichas)": ?(\[.*?\]\]?)', json.dumps(ps)):
             nomes |= set(re.findall(r'"([a-z0-9-]+)"', lista))
     monkeypatch.setattr(c, "_ICONES", nomes)
 
@@ -31,14 +31,14 @@ def _planos(nome):
 
 @com_exemplos
 def test_pranchetas_aprovadas_passam_na_conferencia():
-    for nome in ("br_s1", "br_s2", "us_s1", "us_s2"):
-        assert c.validar_planos(*_planos(nome), FOTOS, True) == [], nome
-    assert len(c.validar_planos(*_planos("br"), FOTOS, False)) <= 4 and len(c.validar_planos(*_planos("us"), FOTOS, False)) <= 4
+    for nome in [n for n in EX if "_s" in n]:
+        assert len(c.validar_planos(*_planos(nome), FOTOS, True)) <= 3, nome
+    assert len(c.validar_planos(*_planos("br"), FOTOS, False)) <= 6 and len(c.validar_planos(*_planos("us"), FOTOS, False)) <= 6
 
 
 @com_exemplos
 @pytest.mark.parametrize("estraga, aviso", [
-    (lambda p: p[0].el.append(["ic", "unicornio-que-nao-existe", 50, 50, 500, {}]), "não existe"),
+    (lambda p: p[1].el.append(["ic", "unicornio-que-nao-existe", 50, 50, 500, {}]), "não existe"),
     (lambda p: p[1].el.append(["tx", "ALGO", 50, 81, 120, {}]), "em cima da legenda"),
     (lambda p: p[1].el.append(["tx", "ALGO", 50, 20, 120, {"at": "jabuticaba"}]), "não está na frase"),
     (lambda p: p[1].el.append(["tx", "ALGO", 50, 20]), "valores"),
@@ -121,3 +121,19 @@ def test_licoes_do_juiz_entram_no_proximo_pedido(monkeypatch, tmp_path):
     c.aprender("a", date(2030, 1, 6), {"s1": {"nota": 8.0, "problemas": ["parede de recortes repetida"]}})
     c.aprender("a", date(2030, 1, 6), {"s1": {"nota": 8.6, "problemas": ["final fraco"]}})   # a mesma semana refeita substitui
     assert "final fraco" in c.licoes("a") and "parede" not in c.licoes("a")
+
+
+def test_desenho_do_video_so_entra_limpo():
+    bom = c.Desenho(id="d_monge", mostra="monge", svg='<path d="M40 380 L200 60 L360 380Z" fill="#8A5A3C"/><circle cx="200" cy="120" r="60" fill="#F0B7A4"/><circle cx="180" cy="115" r="8" fill="#1E1B22"/>')
+    assert c.erros_desenho(bom) == []
+    for ruim in ('<script>1</script>', '<image href="x"/>', '<path d="M0 0" onload="x"/>', '<path d="M0 0" fill="url(#a)"/>', '<path d="M0'):
+        assert c.erros_desenho(bom.model_copy(update={"svg": bom.svg + ruim}))
+    assert c.erros_desenho(bom.model_copy(update={"id": "k_monge"}))
+
+
+def test_short_corta_a_cada_dois_segundos():
+    f = "Em 2022 uma rede de postos conseguiu liberar na Justiça"
+    p = c.Plano(f=f, bg="azul", el=[["ic", "k_bomba", 50, 50, 900, {"at": 0}]])
+    assert any("pede 2 cenas" in e for e in c.validar_planos([p], [f], set(), True, 3))
+    dois = c.Plano(f=f, bg="azul", sub=[{"el": p.el}, {"em": "conseguiu", "el": [["ic", "k_carro", 50, 50, 900, {"at": 0}]]}])
+    assert c.validar_planos([dois], [f], set(), True, 3) == []

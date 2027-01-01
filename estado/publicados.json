@@ -4380,5 +4380,31 @@
         "url": "https://youtube.com/shorts/dIJyVw4OtZM"
       }
     }
+  },
+  "uncle-sam-said-no": {
+    "2027-01-13": {
+      "formato": "longo",
+      "nota_juiz": 7.8,
+      "status": "abaixo_da_nota",
+      "titulo": "Why Were Monks Banned From Selling Caskets in Louisiana?"
+    },
+    "2027-01-14": {
+      "formato": "s1",
+      "nota_juiz": 7.4,
+      "status": "abaixo_da_nota",
+      "titulo": "Monks Faced Jail for Selling a Box"
+    },
+    "2027-01-16": {
+      "formato": "s2",
+      "nota_juiz": 7.2,
+      "status": "abaixo_da_nota",
+      "titulo": "No Casket Required, but Don't Sell One"
+    },
+    "2027-01-18": {
+      "formato": "s3",
+      "nota_juiz": 6.6,
+      "status": "abaixo_da_nota",
+      "titulo": "8 of 9 Casket Cops Were in the Business"
+    }
   }
 }
