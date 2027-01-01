@@ -202,9 +202,11 @@ def direcao(dia) -> dict:
             "cameras": roda(CAMERAS, 2), "poses": [RARAS[(n * 8 + k) % len(RARAS)] for k in range(8)]}
 
 
-def _texto_direcao(dr: dict) -> str:
+def _texto_direcao(dr: dict, formato: str = "") -> str:
+    abertura = ("- Abertura: a do formato 'casa' (a cena com o detalhe impossível), sem lua gigante. O último plano volta a ela.\n" if formato == "casa" else
+                f"- Abertura '{dr['abertura']}': {ABERTURAS[dr['abertura']]}. O último plano volta a esta mesma situação.\n")
     return (f"DIREÇÃO DE HOJE (obrigatória; é ela que faz este short não parecer com o de ontem):\n"
-            f"- Abertura '{dr['abertura']}': {ABERTURAS[dr['abertura']]}. O último plano volta a esta mesma situação.\n"
+            f"{abertura}"
             f"- Cor: {PALETAS[dr['paleta']]}.\n- Câmeras do dia, use cada uma 2 a 4 vezes: {', '.join(dr['cameras'])}.\n"
             f"- Poses do dia, use pelo menos 4 no herói: {', '.join(dr['poses'])}.\n")
 
@@ -303,6 +305,14 @@ def validar(pr: Prancheta, rot, dr: dict | None = None, planos: tuple[int, int] 
         erros.append(f"{len(P)} planos; o alvo é {lo} a {hi}")
     if getattr(rot, "formato", "") == "nasceu" and not any(a.fig == "heroi" and 380 <= a.x <= 700 for a in P[0].atores):
         erros.append("plano 1: o herói fica inteiro e no centro (x 380 a 700); é o quadro que o feed mostra")
+    if getattr(rot, "formato", "") == "casa":
+        a = P[0]
+        if len(a.atores) + len(a.coisas) < 2 or a.quadro == "close":
+            erros.append("plano 1: a criança e o detalhe impossível aparecem juntos no quadro 0, grandes, em quadro 'medio', 'corpo' ou 'geral'")
+        if next((f.porte for f in pr.elenco if f.id == "heroi"), "") != "crianca":
+            erros.append("no formato 'casa' o 'heroi' é a criança que pergunta (porte 'crianca')")
+        if any(c.q > 0 for c in a.coisas):
+            erros.append("plano 1: o detalhe impossível já está na tela em q=0")
     if palavras == PALAVRAS_PLANO and (fora := [a.mov for a in P[0].atores if a.fig == "heroi" and a.mov in CHEGA_DEPOIS]):  # capítulo do longo não passa no feed
         erros.append(f"plano 1: com mov '{fora[0]}' o herói ainda está fora da tela no quadro 0, e o feed mostra um cenário vazio; "
                      "comece com ele inteiro na tela (mov 'fica' ou 'flutua') e deixe a chegada para o plano 2")
@@ -371,8 +381,16 @@ def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None, dr: dict
                    "PLANO 1: só o herói, inteiro e no centro (x 380 a 700), já mostrando o fato estranho da batida 1 "
                    "(o objeto dele grande, na mão). Sem perseguição e sem segunda figura no plano 1. "
                    "Nunca 3 planos seguidos no mesmo fundo com o mesmo enquadramento; 5 cenários ou mais nos 12 primeiros planos.\n")
+    if getattr(rot, "formato", "") == "casa":
+        quem = ", ".join(f"{i}={b.quem}" for i, b in enumerate(rot.batidas, 1))
+        pedido += (f"\nFORMATO 'CASA' (leia a seção com este nome no guia). Quem fala em cada batida: {quem}. No elenco, 'heroi' é a CRIANÇA "
+                   "(porte crianca, pijama ou roupa de casa), 'adulto' é quem responde e 'criatura' é o personagem do roteiro (as cores dele são "
+                   f"as dela). Texto fixo do topo no plano 1, já escrito pelo código: \"{rot.gancho_pt}\" / \"{rot.gancho_en}\"; deixe o terço de "
+                   "cima do plano 1 livre de rosto. PLANO 1: a criança de um lado e o detalhe impossível do outro, grande (um terço da largura ou "
+                   "mais), os dois inteiros na tela desde o quadro 0; quem vê sem som entende o que está errado. Se o detalhe não existe na "
+                   "lista de objetos, desenhe em 'desenhos' com contorno forte e cor que se destaca do fundo.\n")
     if dr:
-        pedido += "\n" + _texto_direcao(dr)
+        pedido += "\n" + _texto_direcao(dr, getattr(rot, "formato", ""))
     if anterior:
         pedido += "\nPrancheta anterior (edite esta, mantenha o que está certo):\n" + anterior.model_dump_json(exclude_defaults=True) + "\n"
     if feedback:
