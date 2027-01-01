@@ -3286,6 +3286,34 @@
         "ok": true,
         "url": "https://youtube.com/shorts/Ow2yyW_kAcA"
       }
+    },
+    "2027-01-09": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-09T15:00:00Z",
+        "quando": "2027-01-01T14:39:59+00:00",
+        "titulo": "Quanto do litro vai para o frentista?"
+      },
+      "duracao": 35.52,
+      "palavra_chave": "autosserviço",
+      "pauta": "piloto: Quanto do litro vai para o frentista?",
+      "status": "pronto",
+      "titulo": "Quanto do litro vai para o frentista?",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-09T15:00:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "65e-9VlFuRw",
+        "ok": true,
+        "url": "https://youtube.com/shorts/65e-9VlFuRw"
+      }
     }
   },
   "scale-shock": {
