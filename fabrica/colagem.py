@@ -46,7 +46,9 @@ EXIGE = {"lente": ["id"], "lei": ["linhas"], "mural": ["fichas"], "folhinha": ["
          "placa": ["l1", "l2"], "escada": ["itens", "ate"], "painel": ["w"]}
 PROPRIOS = {"k_mao", "k_cartola", "k_proibe", "k_chapeu", "k_distintivo", "k_pombo", "k_estrela", "k_gaivota", "k_espingarda", "k_revolver",
             "k_lata", "k_calhambeque", "k_lupa", "k_real", "k_cent", "k_dolar", "k_bomba", "k_carro", "k_bico", "k_frentista0", "k_frentista1",
-            "k_frentista2"}
+            "k_frentista2",
+            "p_bomba", "p_cadeado", "p_porta", "p_carimbo", "p_martelo", "p_bico", "p_moeda", "p_cent", "p_dolar", "p_revolver", "p_balanca", "p_maleta",
+            "p_jornal"}   # p_ = objeto em meio-tom, cara de recorte de jornal (01/01/2027: 7,7 contra 7,1 dos desenhos chapados em 12 cenas)
 ISNET = ("https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx",
          "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a")
 
@@ -600,7 +602,7 @@ def erros_cena(c: Cena, fala: str, fotos: set[str], curto: bool, primeira: bool)
                     id_ok(i)
                 if corpo[1] == "lei" and any(len(str(l)) > 44 for l in o["linhas"]):
                     er.append("linha de lei com mais de 40 letras")
-            tem_objeto = tem_objeto or tipo in ("ic", "cp", "nu")
+            tem_objeto = tem_objeto or tipo in ("ic", "cp", "nu") and corpo[1] != "p_jornal"
             for k in ("at", "sai"):
                 if k in o and not _dentro(o[k], fala):
                     er.append(f"{k} '{o[k]}' não está na frase")

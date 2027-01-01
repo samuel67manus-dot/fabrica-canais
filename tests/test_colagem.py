@@ -153,3 +153,12 @@ def test_short_corta_a_cada_dois_segundos():
     assert any("pede 2 cenas" in e for e in c.validar_planos([p], [f], set(), True, 3))
     dois = c.Plano(f=f, bg="azul", sub=[{"el": p.el}, {"em": "conseguiu", "el": [["ic", "k_carro", 50, 50, 900, {"at": 0}]]}])
     assert c.validar_planos([dois], [f], set(), True, 3) == []
+
+
+def test_pecas_prontas():
+    """toda peça p_ do guia tem arquivo, e a faixa de jornal sozinha não conta como objeto da cena"""
+    prontas = {p.stem for p in (c.MOTOR / "prontas").glob("p_*.webp")}
+    assert prontas == {p for p in c.PROPRIOS if p.startswith("p_")}
+    faixa = ["ic", "p_jornal", 6, 48, 1200, {"at": 0, "mudo": 1}]
+    assert "cena só com texto: ponha um objeto" in c.erros_cena(c.Cena(el=[faixa, ["tx", "MULTA", 50, 40, 120, {"at": 0}]]), "a multa", set(), False, False)
+    assert c.erros_cena(c.Cena(el=[faixa, ["ic", "p_cadeado", 50, 46, 600, {"at": 0}]]), "fechou", set(), False, False) == []
