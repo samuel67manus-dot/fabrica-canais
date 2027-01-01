@@ -66,6 +66,7 @@ tiktok:
 motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orbita_fatos.py, receita Órbita)
   ligado: true
   motor: maquete          # 28/12: a prancheta é renderizada em 3D pelo fframes (fabrica/maquete.py)
+  encomendas: true        # 01/01/2027: objeto que o catálogo 3D não tem é modelado na hora (fabrica/oficina.py); sem ele o juiz parou as cenas em 5,0
   paleta: map
   numero: carimbo
   quem: "Pina, cartógrafa aventureira de chapéu de explorador e colete laranja: aponta, mede no mapa e pisa nas fronteiras."

@@ -485,7 +485,7 @@ def ator(a, b, p, tl, d, wq, hq, ab, maos, t=0, objs=None):
     ob_f = objs[int(a["toca"][0])][0] if pt and a["toca"].endswith("empurra") else None
     if ob_f is not None and ob_f.nome_obj == "cofre":  # empurra a porta e vai junto com ela
         q_ = V((.115, -.05, .06)); dv = ob_f.matrix_basis @ (ob_f.folha.matrix_basis @ q_) - ob_f.matrix_basis @ (V(ob_f.folha.location) + q_); x += dv.x; y += dv.y * .55; n["inc"] += 9; n["torce"] = 34
-    vara = next((o for o in maos if o and o.nome_obj == "vara_pesca"), None) if NOVO(p["fundo"]) else None
+    vara = next((o for o in maos if o and o.nome_obj == "vara_pesca"), None) if NOVO(p["fundo"]) and any(o["obj"] == "compras" for o in p["coisas"]) else None
     if vara:  # de lado para a linha, vara cruzada na barriga nas duas mãos, corpo para trás a cada puxada
         T_ = ponta_vara(p, wq, hq, tl); px_ = .5 + .5 * S(tl * 7.5 + 2.6); yv = math.degrees(math.atan2(T_.x - x, y - T_.y)) + 50; n["torce"] = 0; n["v"] = 0; n["inc"] = 16 + 16 * px_; n["inc_frente"] = -3; n["ag"] += 30 * px_
         Rz_ = Euler((0, 0, math.radians(yv))).to_matrix(); l0_ = V((x, y, z + voo - n["y"] * K * e)); m1 = l0_ + Rz_ @ (V((.075 + .05 * px_, -.215, .575 - .02 * px_)) * e); dv = (T_ - m1).normalized(); m0 = m1 + dv * (.235 * e)
@@ -606,7 +606,7 @@ def ator(a, b, p, tl, d, wq, hq, ab, maos, t=0, objs=None):
             mo = b.mao[lant]; mo.rotation_quaternion = Euler((0, 0, az - math.radians(rumo))).to_quaternion(); c_ = m + Euler((0, 0, az)).to_matrix() @ (V((0, -.020, .040)) * e); o.rotation_mode = "QUATERNION"; o.location = c_; o.rotation_quaternion = fz.to_track_quat("Z", "Y"); o.scale = (.46 * e,) * 3; b.facho = (c_ + fz * (.18 * e), fz); continue
         if o and vara is o:
             m = hm[1]; v = vara_r[1] - m; o.rotation_mode = "QUATERNION"; o.location = m; o.rotation_quaternion = v.to_track_quat("Z", "Y"); k_ = 1.0 * e; o.scale = (k_, k_, v.length); o.mexe2[0].scale = (1, 1, k_ / v.length); o.mexe2[1].rotation_euler = (tl * 15, 0, 0); continue
-        if o and o.nome_obj == "vara_pesca": v = ponta_vara(p, wq, hq, tl) - m; o.rotation_mode = "QUATERNION"; o.location = m; o.rotation_quaternion = v.to_track_quat("Z", "Y"); o.scale = (1.15 * e, 1.15 * e, v.length); continue
+        if o and o.nome_obj == "vara_pesca" and any(c["obj"] == "compras" for c in p["coisas"]): v = ponta_vara(p, wq, hq, tl) - m; o.rotation_mode = "QUATERNION"; o.location = m; o.rotation_quaternion = v.to_track_quat("Z", "Y"); o.scale = (1.15 * e, 1.15 * e, v.length); continue
         if o and o.nome_obj == "bolso": v = V((x + (.17 if o is maos[1] else -.17) * e, y - .15 * e, m.z + .02 * e)) - m; o.rotation_mode = "QUATERNION"; o.location = m; o.rotation_quaternion = v.to_track_quat("Z", "Y"); o.scale = (.95 * e, .95 * e, max(.05, v.length / .37)); continue
         if o and o.nome_obj == "leque": o.location = m + V((0, -.05, .02 * e)); o.scale = (.50 * e,) * 3; o.rotation_euler = (.25 * S(tl * 22), -.55 + .42 * S(tl * 22), .3); continue
         if o and o.nome_obj == "vassoura": o.rotation_mode = "QUATERNION"; o.location = p0_ - vv * (.12 * e); o.rotation_quaternion = vv.to_track_quat("Z", "Y"); o.scale = (.86 * e,) * 3; continue
