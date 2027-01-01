@@ -38,21 +38,35 @@ def ligado(canal: dict) -> bool:
 
 
 # ---------- momentos: o que acontece na tela e quando, tirado da prancheta (o tempo nunca vem do modelo) ----------
+CHAO = {"cai": .26}            # motor 2D (render/src/orbita): segundos entre a coisa surgir e bater no chão; quem cruza a tela passa pelo meio na metade do trajeto
+CHAO_ATOR = {"cai": .17}
+
+
+def fala_do_plano(props: dict, p: dict) -> str:
+    """a prancheta 3D traz o trecho falado; na 2D ele sai das legendas que começam dentro do plano"""
+    return p.get("trecho") or " ".join(l[2] for l in props.get("legendas") or [] if p["t"] - .05 <= l[0] < p["t"] + p["d"] - .05)
+
+
 def momentos(props: dict) -> list[dict]:
-    fora = []
+    fora = []; em2d = not any(p.get("trecho") for p in props.get("planos", []))
     for i, p in enumerate(props.get("planos", [])):
         t, d = p["t"], p["d"]
         def poe(q, oque): fora.append({"t": round(t + max(0.0, min(.97, q)) * d, 3), "plano": i, "oque": oque})
         poe(0, "a cena começa")
         for c in p.get("coisas") or []:
-            nome = c["obj"] + (f" ({c['rotulo']})" if c.get("rotulo") else "")
-            if c.get("q", 0) > .03: poe(c["q"], f"{nome} aparece")
-            if c.get("mov") not in (None, "fica", "parado"): poe(c.get("q", 0) + .08, f"{nome}: {c['mov']}")
+            nome = c["obj"] + (f" ({c['rotulo']})" if c.get("rotulo") else ""); q, mov = c.get("q", 0), c.get("mov")
+            if q > .03 and not (em2d and mov in CHAO): poe(q, f"{nome} aparece")
+            if mov in (None, "fica", "parado"): continue
+            if not em2d: poe(q + .08, f"{nome}: {mov}")
+            elif mov in CHAO: poe(q + CHAO[mov] / d, f"{nome}: {mov} e chega ao lugar")
+            elif mov.startswith("cruza"): poe(q + .5 * max(0, c.get("ate", 1) - q), f"{nome}: {mov}, no meio da tela")
+            else: poe(q, f"{nome}: {mov}")
         for a in p.get("atores") or []:
             if a.get("acao") or a.get("pose"): poe(a.get("q", 0) + .08, f"{a.get('id') or a.get('quem', 'alguém')}: {a.get('acao') or a.get('pose')}")
+            elif em2d and a.get("mov") in CHAO_ATOR: poe(CHAO_ATOR[a["mov"]] / d, f"{a.get('fig', 'alguém')}: cai e chega ao lugar")
         for e in p.get("efeitos") or []: poe(e.get("q", 0), f"efeito visual {e.get('tipo')}")
         for s in p.get("sons") or []: poe(s.get("q", 0), f"som antigo: {s['nome']}")
-        if p.get("numero"): poe(p["numero"].get("q", .05) or .05, f"número {p['numero'].get('texto', '')} aparece")
+        if p.get("numero"): poe(.12 / d if em2d else p["numero"].get("q", .05) or .05, f"número {p['numero'].get('texto', '')} aparece")
     juntos = []
     for m in sorted(fora, key=lambda m: m["t"]):
         if juntos and m["t"] - juntos[-1]["t"] < .07 and m["plano"] == juntos[-1]["plano"]: juntos[-1]["oque"] += "; " + m["oque"]
@@ -64,7 +78,7 @@ def pedido(props: dict) -> str:
     L = lista(); pontos = "\n".join(f"- {n}: {s['desc']}" for n, s in L.items() if not s.get("leito")); amb = "\n".join(f"- {n}: {s['desc']}" for n, s in L.items() if s.get("leito"))
     linhas = []
     for i, p in enumerate(props["planos"]):
-        linhas.append(f"PLANO {i} ({p['d']:.1f} s), lugar {p['fundo']}, {p.get('luz', 'dia')}. Fala: \"{p.get('trecho', '')}\"")
+        linhas.append(f"PLANO {i} ({p['d']:.1f} s), lugar {p['fundo']}, {p.get('luz', 'dia')}. Fala: \"{fala_do_plano(props, p)}\"")
         linhas += [f"  momento {m['n']}: {m['oque']}" for m in momentos(props) if m["plano"] == i]
     return ("Você põe os efeitos sonoros de um vídeo curto animado. Escolha sons só desta lista.\n\nSONS:\n" + pontos + "\n\nAMBIENTES (fundo contínuo, baixo):\n" + amb +
             "\n\nREGRAS\n- Cada som existe porque algo na tela o faz naquele momento: a coisa que bate, cai, anda, abre, aparece. Nada de som decorativo.\n"

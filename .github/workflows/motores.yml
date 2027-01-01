@@ -10,7 +10,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pyyaml requests pydantic numpy && npm install -g @anthropic-ai/claude-code
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm ci
+        working-directory: render
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji && pip install -q pyyaml requests pydantic numpy && npm install -g @anthropic-ai/claude-code
       - name: Receber o pacote cifrado
         run: |
           git config user.name "fabrica-bot"; git config user.email "fabrica-bot@users.noreply.github.com"
@@ -26,7 +30,7 @@ jobs:
           openssl pkeyutl -decrypt -inkey "$K/priv.pem" -pkeyopt rsa_padding_mode:oaep -in "$K/senha.bin" -out "$K/senha.txt"
           mkdir -p medir/corvo; openssl enc -d -aes-256-cbc -pbkdf2 -in "$K/video.bin" -pass "file:$K/senha.txt" | tar -x -C medir/corvo
       - run: |
-          R=$(find medir -type d -name regras | head -1); D=$(dirname "$R"); FABRICA_REGRAS="$PWD/$R" FABRICA_SKILLS="$PWD/$D/skills" python ensaio_diario.py /tmp/s $(cat medir/corvo/pares.txt) > /tmp/log.txt 2>&1 || true; cp /tmp/log.txt /tmp/s/
+          R=$(find medir -type d -name regras | head -1); D=$(dirname "$R"); FABRICA_REGRAS="$PWD/$R" FABRICA_SKILLS="$PWD/$D/skills" python ensaio_diario.py /tmp/s medir/corvo > /tmp/log.txt 2>&1 || true; cp /tmp/log.txt /tmp/s/
       - run: |
           mkdir /tmp/r; openssl rand -hex 32 > /tmp/senha; tar -cf /tmp/s.tar -C /tmp/s .; openssl enc -aes-256-cbc -pbkdf2 -in /tmp/s.tar -pass file:/tmp/senha | split -b 80m -a 2 - /tmp/r/volta.bin.
           openssl pkeyutl -encrypt -pubin -inkey volta.pem -pkeyopt rsa_padding_mode:oaep -in /tmp/senha -out /tmp/r/senha.bin; echo "${{ github.run_id }}" > /tmp/r/rodada.txt; cd /tmp/r; git init -q -b regua-resultado; git add -A; git -c user.name=f -c user.email=f@users.noreply.github.com commit -qm "${{ github.run_id }}"
