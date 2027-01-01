@@ -165,10 +165,10 @@ def test_janela_no_fim_guarda_o_uso_para_o_juiz(monkeypatch, tmp_path, rot):  # 
 
 
 def test_motivo_e_leitura_do_limite(monkeypatch):
-    u = {"5h": .48, "semana": .17, "semana_fim": 1000 + 6 * 86400}
+    u = {"5h": .48, "semana": .45, "semana_fim": 1000 + 6 * 86400}
     monkeypatch.setattr(limite, "usado", lambda agora=None: u)
-    assert limite.motivo(agora=1000) == "" and "17%" in limite.motivo(novos=True, agora=1000)     # 17% em 1/7 da semana: o canal novo espera
-    u["semana"] = .1
+    assert limite.motivo(agora=1000) == "" and "45%" in limite.motivo(novos=True, agora=1000)     # 45% em 1/7 da semana: o canal novo espera
+    u["semana"] = .2
     assert limite.motivo(novos=True, agora=1000) == ""
     u["5h"] = .6
     assert limite.motivo(agora=1000) == "" and "50%" in limite.motivo(novos=True, agora=1000)

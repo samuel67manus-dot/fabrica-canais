@@ -19,9 +19,10 @@ from .config import ErroFabrica
 # parte da janela em que a produção para; o que sobra é do juiz (uma nota gasta ~1/40 de um vídeo inteiro)
 TETO_5H = float(os.environ.get("FABRICA_TETO_5H", "0.85"))
 TETO_SEMANA = float(os.environ.get("FABRICA_TETO_SEMANA", "0.95"))
-# canais novos: só com folga na janela e com a semana no ritmo, para não tirar vídeo dos canais no ar
+# canais novos: só com folga na janela, e se ainda couber na semana o que os canais no ar e o dono gastam por dia até ela acabar
+RESERVA_DIA = float(os.environ.get("FABRICA_RESERVA_DIA", "0.09"))
 TETO_5H_NOVOS = float(os.environ.get("FABRICA_TETO_5H_NOVOS", "0.5"))
-SEMANA_S, VALE_S = 7 * 86400, 600
+VALE_S = 600
 
 _FRASE = re.compile(r"hit your .{0,40}limit|usage limit|limit reached|rate.?limit|out of .{0,20}usage|credit balance", re.I)
 _lido: tuple[float, dict | None] | None = None
@@ -93,7 +94,7 @@ def motivo(novos: bool = False, agora: float | None = None) -> str:
     if u["semana"] >= TETO_SEMANA:
         return f"{u['semana']:.0%} da semana já usada (a produção para em {TETO_SEMANA:.0%}; o resto é do juiz)"
     if novos and u["semana_fim"]:
-        passou = min(1.0, max(0.0, 1 - (u["semana_fim"] - agora) / SEMANA_S))
-        if u["semana"] > passou:
-            return f"canal novo espera: {u['semana']:.0%} da semana usada em {passou:.0%} do tempo dela"
+        dias = min(7.0, max(0.0, (u["semana_fim"] - agora) / 86400))
+        if u["semana"] + RESERVA_DIA * dias > TETO_SEMANA:
+            return f"canal novo espera: {u['semana']:.0%} da semana usada e faltam {dias:.1f} dias; o resto é dos canais no ar"
     return ""
