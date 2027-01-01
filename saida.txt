@@ -1,0 +1,2 @@
+[avulso] enviado: {'id': 'USNsbNDItA4', 'url': 'https://youtube.com/shorts/USNsbNDItA4', 'agendado_para': '2027-01-07T15:30:00Z', 'ficou_sem_agendamento': False}
+[avulso] conferido: tudo igual ao aprovado
