@@ -2012,6 +2012,34 @@
         "ok": true,
         "url": "https://youtube.com/shorts/Uu4YjmvLH4U"
       }
+    },
+    "2027-01-06": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-06T18:40:00Z",
+        "quando": "2027-01-01T21:20:01+00:00",
+        "titulo": "This Alaska town locks its only road every night"
+      },
+      "duracao": 31.401,
+      "nota_regua": 8.3,
+      "palavra_chave": "Alaska",
+      "pauta": "This Alaska town locks its only road every night",
+      "status": "pronto",
+      "titulo": "This Alaska town locks its only road every night",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-06T18:40:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "yBsxy2JYsrk",
+        "ok": true,
+        "url": "https://youtube.com/shorts/yBsxy2JYsrk"
+      }
     }
   },
   "mind-bugs": {
