@@ -228,5 +228,16 @@
     "recomendar_pausa": "mediana abaixo de 800 em 15 vídeos: recomendar ao dono; pausar canal é decisão dele",
     "por_que": "Nos 84 Shorts, 'continuou assistindo' foi de 48% a 76% e as views ficaram em 1.000 a 1.400 (correlação 0,23 em 32 vídeos). Em 54 canais pequenos, 12 tiveram vídeo de 10 mil ou mais e vários passaram de 40 vídeos sem nenhum. À taxa de 2,2% por vídeo, 30 vídeos sem acerto acontecem metade das vezes: antes disso é cedo para condenar.",
     "desfazer": "apagar este bloco; nada na fábrica o lê sozinho"
+  },
+  "escrita_nova": {
+    "inicio": "2027-01-01",
+    "canais": [
+      "tiny-big-facts",
+      "corte-das-coisas"
+    ],
+    "marca": "meta.json com escrita = nova",
+    "leitura": "Entra igual nos 2 braços do teste de gancho, que segue até 10/01 com a regra de sempre; ao ler o teste, separar antes e depois desta data.",
+    "metrica": "parte que fica e segundos vistos, com 10 vídeos novos ou mais por canal, contra os de 27/12 a 03/01; views não decidem.",
+    "voltar": "apagar escrita_nova do yaml do canal"
   }
 }
