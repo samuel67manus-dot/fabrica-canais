@@ -1,0 +1,1 @@
+[cofre] 4 arquivo(s) com trecho das regras, apagados: gancho-juiz-instrucoes.md, juiz-roteiro-instrucoes.md, juiz-prancheta-instrucoes.md, gancho-escritor-instrucoes.md
