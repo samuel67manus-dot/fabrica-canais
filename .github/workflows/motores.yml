@@ -10,23 +10,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pyyaml requests pydantic numpy && npm install -g @anthropic-ai/claude-code
-      - name: Receber o pacote cifrado
-        run: |
-          git config user.name "fabrica-bot"; git config user.email "fabrica-bot@users.noreply.github.com"
-          K="$RUNNER_TEMP/k"; mkdir -p "$K/pub"; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$K/priv.pem" 2>/dev/null
-          openssl pkey -in "$K/priv.pem" -pubout -out "$K/pub/chave.pem"; echo "${{ github.run_id }}" > "$K/pub/rodada.txt"
-          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          (cd "$K/pub" && git init -q -b regua-chave && git add -A && git -c user.name=f -c user.email=f@users.noreply.github.com commit -qm chave && git push -q -f "$U" regua-chave)
-          for i in $(seq 60); do
-            if git fetch -q --depth 1 origin regua-pacote 2>/dev/null && [ "$(git show FETCH_HEAD:rodada.txt)" = "${{ github.run_id }}" ]; then break; fi
-            [ "$i" = 60 ] && exit 1; sleep 8
-          done
-          git show FETCH_HEAD:senha.bin > "$K/senha.bin"; for f in $(git ls-tree --name-only FETCH_HEAD | grep "^video.bin"); do git show "FETCH_HEAD:$f"; done > "$K/video.bin"
-          openssl pkeyutl -decrypt -inkey "$K/priv.pem" -pkeyopt rsa_padding_mode:oaep -in "$K/senha.bin" -out "$K/senha.txt"
-          mkdir -p medir/corvo; openssl enc -d -aes-256-cbc -pbkdf2 -in "$K/video.bin" -pass "file:$K/senha.txt" | tar -x -C medir/corvo
-      - run: |
-          R=$(find medir -type d -name regras | head -1); D=$(dirname "$R"); FABRICA_REGRAS="$PWD/$R" FABRICA_SKILLS="$PWD/$D/skills" python etapas.py "$D" /tmp/regua.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -r requirements.txt && npm install -g @anthropic-ai/claude-code
+      - uses: actions/download-artifact@v4
+        with: { name: videos-2027-01-01, run-id: 53080400057, github-token: "${{ github.token }}", path: tudo/2027-01-02 }
+      - run: find tudo -maxdepth 5 -name "video.mp4" && python sem_manual.py /tmp/regua.txt
       - run: |
           mkdir /tmp/r; cp /tmp/regua.txt /tmp/r/regua.txt; cd /tmp/r; git init -q -b regua-resultado; git add -A; git -c user.name=f -c user.email=f@users.noreply.github.com commit -qm "${{ github.run_id }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" regua-resultado
