@@ -186,7 +186,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         meta = json.loads((pasta / "meta.json").read_text(encoding="utf-8"))
         if not pauta_forcada or meta.get("pauta") == pauta_forcada:
             abaixo = canal.get("so_com_nota") and not (isinstance(meta.get("nota_juiz"), (int, float))
-                                                       and meta["nota_juiz"] >= juiz.NOTA_APROVA)
+                                                       and meta["nota_juiz"] >= juiz.minimo_para_ir_ao_ar(canal))
             campos = dict(pauta=meta.get("pauta"), status="bloqueado_fato" if tem_erro_de_fato(meta)
                           else pendente.AGUARDA if meta.get("nota_juiz") is None and not completa
                           else "abaixo_da_nota" if abaixo else "pronto",
@@ -553,10 +553,11 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     sem_nota = not rascunho and nota_juiz is None and not completa
     if sem_nota:  # dono, 01/01: "concerte isso": vídeo sem nota não vai ao ar; a próxima rodada pede só a nota
         status = pendente.AGUARDA
-    if not rascunho and not aprovado_juiz and canal.get("so_com_nota") and status in ("pronto", "aguardando_aprovacao"):
+    minimo = juiz.minimo_para_ir_ao_ar(canal)
+    if not rascunho and not sem_nota and (nota_juiz or 0) < minimo and canal.get("so_com_nota") and status in ("pronto", "aguardando_aprovacao"):
         # 27/12 (canais novos, pedido de qualidade exemplar): abaixo da nota mínima não vai ao ar; o dia fica sem post
         status = "abaixo_da_nota"
-        alertar(f"{slug} {dia}: dia sem post, a melhor volta ficou com juiz {nota_juiz} (mínimo {juiz.NOTA_APROVA})")
+        alertar(f"{slug} {dia}: dia sem post, a melhor volta ficou com juiz {nota_juiz} (mínimo {minimo})")
     if not rascunho and tem_erro_de_fato(d):
         status = "bloqueado_fato"  # pedido dele (19/12): erro de fato não publica; o dia é pulado
         log(f"[bloqueado] {slug} {dia}: erro de fato em todas as voltas julgadas: {d['juiz'].get('erro_de_fato_qual', '')}")

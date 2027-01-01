@@ -26,6 +26,12 @@ REGRAS = Path(__file__).with_name("juiz_regras.json")
 NOTA_APROVA = float(os.environ.get("FABRICA_NOTA_JUIZ", "8.5"))
 
 
+def minimo_para_ir_ao_ar(canal: dict) -> float:
+    """Dono, 01/01/2027, sobre os 4 canais novos: "nota 8,5 mas pode ser postado ocm menos". A meta das voltas segue NOTA_APROVA;
+    `nota_publica` no yaml é a menor nota que vai ao ar quando a fábrica não chega à meta. Só vale com `so_com_nota`."""
+    return min(NOTA_APROVA, float(canal.get("nota_publica") or NOTA_APROVA))
+
+
 class Veredito(BaseModel):
     nota: float = Field(ge=0, le=10, description="0 a 10: chance de segurar o público do canal até o fim.")
     problemas: list[str] = Field(description="Cada problema visto, com o segundo e o quadro (ex.: '12 s: texto cobre o objeto').")

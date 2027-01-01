@@ -60,7 +60,7 @@ def julgar(slug: str, dia) -> dict:
     if ver.erro_de_fato and not serie:
         return _refazer(slug, dia, f"o juiz achou erro de fato ({ver.erro_de_fato_qual})")
     status = "aguardando_aprovacao" if canal.get("aprovacao_humana") else "pronto"
-    if not serie and canal.get("so_com_nota") and ver.nota < juiz.NOTA_APROVA:
+    if not serie and canal.get("so_com_nota") and ver.nota < juiz.minimo_para_ir_ao_ar(canal):
         status = "abaixo_da_nota"
     meta = json.loads(arq.read_text(encoding="utf-8"))
     meta |= {"nota_juiz": ver.nota, "juiz_versao": juiz.versao_ativa(), "juiz": ver.model_dump()}

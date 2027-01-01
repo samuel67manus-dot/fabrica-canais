@@ -122,6 +122,21 @@ def test_canal_que_so_publica_com_nota_continua_barrado(monkeypatch, tmp_path, r
     assert estado.registro("tiny-big-facts", "2030-01-05")["status"] == "abaixo_da_nota" and not w["enviados"]
 
 
+def test_nota_publica_vale_so_no_canal_que_tem(monkeypatch, tmp_path, rot):  # noqa: F811
+    assert juiz.minimo_para_ir_ao_ar({}) == juiz.NOTA_APROVA == 8.5 and juiz.minimo_para_ir_ao_ar({"nota_publica": 8.0}) == 8.0
+    assert juiz.minimo_para_ir_ao_ar({"nota_publica": 9.9}) == 8.5      # o yaml só pode baixar o piso de envio, nunca mudar a meta
+    w = _fabrica(monkeypatch, tmp_path, rot)
+    c = lambda s: config.carregar_canal(s) | {"motor_25d": None, "so_com_nota": True, "nota_publica": 8.0}
+    monkeypatch.setattr(m, "carregar_canal", c)
+    w |= {"cai": False, "nota": 8.0}
+    _rodada()
+    assert len(w["enviados"]) == 1 and len(w["escritas"]) == 3   # chegou a 8,0, tentou 8,5 até parar de subir, e publicou
+    for canal in config.canais_cadastrados():                       # só os 4 canais novos têm piso menor
+        y = config.carregar_canal(canal)
+        assert ("nota_publica" in y) == (canal in ("map-twist", "mind-bugs", "price-time-machine", "scale-shock")) and y.get("nota_publica", 8.0) == 8.0
+        assert "nota_publica" not in y or y["so_com_nota"]
+
+
 def test_limite_no_roteiro_nao_gasta_tentativa(monkeypatch, tmp_path, rot):  # noqa: F811
     w = _fabrica(monkeypatch, tmp_path, rot)
 
