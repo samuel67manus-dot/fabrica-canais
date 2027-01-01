@@ -77,7 +77,7 @@ jobs:
         id: data
         env: { ENTRADA_DATA: "${{ github.event.inputs.data || '' }}" }
         run: |
-          pip install -q pyyaml pydantic requests numpy
+          pip install -q pyyaml pydantic requests numpy soundfile
           [[ "$CANAL" =~ ^[a-z0-9-]{2,40}$ ]] || { echo "canal inválido"; exit 1; }
           [[ -z "$ENTRADA_DATA" || "$ENTRADA_DATA" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "data inválida"; exit 1; }
           D=$(python -m fabrica colagem --canal "$CANAL" --data "$ENTRADA_DATA" --so-data | tail -1)
