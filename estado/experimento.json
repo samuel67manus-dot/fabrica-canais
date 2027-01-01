@@ -217,5 +217,16 @@
     "ler_em": "2027-01-13",
     "desfazer": "apagar a linha formato_teste em canais/os-sem-manual.yaml",
     "de_onde_veio": "@ItsYouUnlocked (57 inscritos, 9 vídeos): 'You can take someone's pain away but…' 25 mil, outros 20 e 17 mil"
+  },
+  "regra_de_formato": {
+    "nome": "quando insistir e quando trocar",
+    "inicio": "2027-01-01",
+    "vale_para": "todo formato de Short da fábrica, depois que o teste dele terminar; não muda a regra dos testes em curso (gancho, casa, premissa)",
+    "conta": "vídeo com 72 h ou mais; fora os de 16 a 26/12 de Tiny, Corte e Clean (falha do YouTube)",
+    "insistir": "um vídeo com 3.000 views ou mais ganha 3 continuações em 7 dias; 2 assim em 30 vídeos, ou 1 com 10 mil, dobram o formato",
+    "trocar_premissa": "30 vídeos do formato sem nenhum com 3.000: muda a premissa, não o acabamento",
+    "recomendar_pausa": "mediana abaixo de 800 em 15 vídeos: recomendar ao dono; pausar canal é decisão dele",
+    "por_que": "Nos 84 Shorts, 'continuou assistindo' foi de 48% a 76% e as views ficaram em 1.000 a 1.400 (correlação 0,23 em 32 vídeos). Em 54 canais pequenos, 12 tiveram vídeo de 10 mil ou mais e vários passaram de 40 vídeos sem nenhum. À taxa de 2,2% por vídeo, 30 vídeos sem acerto acontecem metade das vezes: antes disso é cedo para condenar.",
+    "desfazer": "apagar este bloco; nada na fábrica o lê sozinho"
   }
 }
