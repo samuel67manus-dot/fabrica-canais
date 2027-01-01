@@ -3978,6 +3978,34 @@
         "ok": true,
         "url": "https://youtube.com/shorts/wQwS1lryhOw"
       }
+    },
+    "2027-01-05": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-05T20:20:00Z",
+        "quando": "2027-01-01T21:17:47+00:00",
+        "titulo": "One snowflake doubles every minute until Midtown is gone"
+      },
+      "duracao": 33.0,
+      "nota_regua": 8.3,
+      "palavra_chave": "snowflake",
+      "pauta": "One snowflake doubles every minute until Midtown is gone",
+      "status": "pronto",
+      "titulo": "One snowflake doubles every minute until Midtown is gone",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-05T20:20:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "BPxga2LueHc",
+        "ok": true,
+        "url": "https://youtube.com/shorts/BPxga2LueHc"
+      }
     }
   },
   "tiny-big-facts": {
