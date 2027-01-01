@@ -11,7 +11,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from fabrica import estado, publicar_youtube as py, youtube_estado as ye  # noqa: E402
+from fabrica import estado, juiz, publicar_youtube as py, youtube_estado as ye  # noqa: E402
 from fabrica.config import SP, ErroFabrica, carregar_canal, pode_publicar  # noqa: E402
 
 
@@ -52,6 +52,8 @@ def main(arq: str, video: str, ensaio: bool = False) -> int:
     quando = datetime.fromisoformat(ped["quando"].replace("Z", "+00:00"))
     if hashlib.sha256(video.read_bytes()).hexdigest() != ped["sha256"]: raise ErroFabrica("o vídeo não é o aprovado")
     if quando.astimezone(SP).date().isoformat() != dia or quando < datetime.now(timezone.utc) + timedelta(minutes=30): raise ErroFabrica("horário fora do dia pedido ou perto demais")
+    if ped.get("nota_regua") is not None and not (canal.get("so_com_nota") and ped["nota_regua"] >= juiz.minimo_para_ir_ao_ar(canal)):
+        raise ErroFabrica(f"nota {ped['nota_regua']}: o canal não publica com essa nota")  # 01/01/2027: canais novos, liberados pela nota
     dia_livre(slug, dia, ped["pauta"]); ok, motivo = pode_publicar(canal, True)
     if not ok: raise ErroFabrica(motivo)
     tok = ye._tok(slug); ja = no_youtube(tok, dia, ped["titulo"])
@@ -62,7 +64,7 @@ def main(arq: str, video: str, ensaio: bool = False) -> int:
     try: res = py.enviar(canal, video, {"titulo": ped["titulo"], "descricao": ped["descricao"], "tags": ped["tags"], "palavra_chave": ped["palavra_chave"]}, quando)
     finally: py.corpo = original
     base = dict(pauta=ped["pauta"], titulo=ped["titulo"], palavra_chave=ped["palavra_chave"], duracao=ped["duracao"], status="pronto", avulso=True, visual=ped.get("visual"),
-                aprovado_pelo_dono=True, braco="", youtube={"ok": True, **res})  # sem nota_juiz nem braço: não entra nos testes em andamento
+                **({"nota_regua": ped["nota_regua"]} if ped.get("nota_regua") is not None else {"aprovado_pelo_dono": True}), braco="", youtube={"ok": True, **res})  # sem nota_juiz nem braço: não entra nos testes em andamento
     estado.atualizar(slug, dia, **base); print("[avulso] enviado:", res, flush=True); v = {}
     for _ in range(12):  # lê de volta do YouTube
         v = next(iter(ye.ler(tok, [res["id"]])), {})

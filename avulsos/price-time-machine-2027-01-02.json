@@ -1,0 +1,20 @@
+{
+ "canal": "price-time-machine",
+ "dia": "2027-01-02",
+ "quando": "2027-01-02T15:30:00Z",
+ "sha256": "3fe41b3ced1e071a0bd15e323612674c46cab29e42b527edfe7dd34bde365daf",
+ "duracao": 35.409,
+ "titulo": "Grocery money in a safe still loses half",
+ "descricao": "Grocery money locked in a safe still loses half its food: the rule of 72 says when.\nAt 3% inflation, 72 / 3 = 24 years: a $100 cart then costs about $203 (100 x 1.03^24), so $100 buys about half. US prices really doubled from 1973 to 1981 (CPI 44.4 to 90.9). The safe is made up; the numbers are not.\n\nSources: BLS consumer price index (via Minneapolis Fed); Luca Pacioli, Summa de arithmetica (1494).\nSynthetic voice. Education only, not financial advice.\n\n#ruleof72 #inflation #groceryprices",
+ "tags": [
+  "grocery money",
+  "rule of 72",
+  "inflation explained",
+  "grocery prices",
+  "purchasing power"
+ ],
+ "pauta": "Rule of 72: $100 in a safe loses half its groceries in 24 years at 3% inflation",
+ "palavra_chave": "grocery money",
+ "visual": "maquete",
+ "nota_regua": 8.5
+}

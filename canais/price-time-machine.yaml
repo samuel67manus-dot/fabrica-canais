@@ -47,7 +47,7 @@ skills:
   roteiro: [cartoon-3d-short, humanizer, metodo-viral-animado]
   julgamento: [cartoon-3d-short, animation-principles, metodo-viral-animado]
 aprovacao_humana: false
-publicar: false
+publicar: true           # 01/01/2027: o dono pediu os canais novos no ar; só com nota 8,0 ou mais (nota_publica)
 so_com_nota: true        # 27/12: abaixo da nota mínima do juiz não vai ao ar (dia sem post); pedido de qualidade exemplar
 nota_publica: 8.0        # dono, 01/01/2027: "nota 8,5 mas pode ser postado ocm menos": a meta é 8,5; a partir de 8,0 vai ao ar
 etapas: true             # 28/12 (dono): roteiro e prancheta julgados antes de renderizar; nota baixa refaz só a etapa

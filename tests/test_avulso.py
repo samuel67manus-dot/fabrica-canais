@@ -27,6 +27,16 @@ def mundo(monkeypatch, tmp_path):
     return arq, v, envios
 
 
+def test_avulso_liberado_pela_nota_so_no_canal_novo_e_a_partir_de_8(mundo, monkeypatch):
+    arq, v, envios = mundo; ped = json.loads(arq.read_text(encoding="utf-8")); arq.write_text(json.dumps({**ped, "nota_regua": 9.0}), encoding="utf-8")
+    with pytest.raises(config.ErroFabrica, match="nota 9"): av.main(str(arq), str(v))             # canal no ar não entra por aqui
+    for nota, sai in ((7.9, False), (8.0, True)):
+        arq.write_text(json.dumps({**ped, "canal": "map-twist", "nota_regua": nota}), encoding="utf-8")
+        if sai: assert av.main(str(arq), str(v)) == 0 and len(envios) == 1 and estado.registro("map-twist", "2099-01-02")["nota_regua"] == 8.0
+        else:
+            with pytest.raises(config.ErroFabrica, match="nota 7.9"): av.main(str(arq), str(v))
+
+
 def test_agenda_com_o_texto_aprovado_e_ocupa_o_dia(mundo):
     from datetime import date
     arq, v, envios = mundo
