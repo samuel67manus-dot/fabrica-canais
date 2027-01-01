@@ -29,7 +29,7 @@ from .serie import SemEpisodio
 from .render import capa, lottie_do_emoji, montar_props, renderizar
 from .voz import narrar
 from . import limite, pendente, prazo
-from .plano import FINAIS, MAX_TENTATIVAS_CICLO, precisa_rodar
+from .plano import FINAIS, MAX_TENTATIVAS_CICLO, dia_do_canal, precisa_rodar
 
 NOTA_MINIMA = 6.0  # nota de retenção calculada em código (portão barato antes do render)
 INTERVALO_MIN_H = 4  # horas mínimas entre dois Shorts do mesmo canal
@@ -943,7 +943,7 @@ def main(argv=None) -> int:
                 fatia = prazo.abrir_canal(carregar_canal(slug).get("metodo"), depois)
                 log(f"[tempo] {slug}: até {fatia:.0f} min nesta rodada ({len(depois)} canal(is) depois)")
         if args.cmd == "ciclo" and not args.rascunho:
-            motivo = pular_ciclo(slug, dia)
+            motivo = pular_ciclo(slug, dia) or ("" if dia_do_canal(carregar_canal(slug), dia) or pendente.espera(estado.registro(slug, dia.isoformat())) else "não é dia de vídeo deste canal")
             if motivo:
                 log(f"[ciclo] {slug} {dia}: {motivo}")
                 continue

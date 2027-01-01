@@ -20,15 +20,24 @@ MAX_TENTATIVAS_CICLO = 3  # 29/12: com rodadas extras ao longo do dia, um canal 
 FINAIS = ("abaixo_da_nota", "bloqueado_fato")  # dia sem post por escolha (so_com_nota) ou erro de fato: não refaz
 
 
+def dia_do_canal(canal: dict, dia) -> bool:
+    """01/01/2027: `dias_semana` no yaml (1 = segunda … 7 = domingo) diz em que dias o canal tem vídeo. Sem o campo, todo dia."""
+    dias = canal.get("dias_semana")
+    return not dias or dia.isoweekday() in dias
+
+
 def precisa_rodar(slug: str, dia, cmd: str = "ciclo") -> bool:
     """O canal ainda precisa de trabalho neste dia? (fabrica/plano.py usa para a rodada terminar logo se não.)"""
-    if not carregar_canal(slug).get("youtube"):
+    canal = carregar_canal(slug)
+    if not canal.get("youtube"):
         return False
     reg = estado.registro(slug, dia.isoformat())
     if (reg.get("youtube") or {}).get("ok") or reg.get("status") in FINAIS:
         return False
     if reg.get("status") == "aguardando_juiz":  # 01/01: pronto, falta só a nota; não gasta tentativa
         return True
+    if not dia_do_canal(canal, dia):
+        return False
     if cmd == "conferir":
         return int((reg.get("conferencia") or {}).get("tentativas", 0)) < 3
     return int(reg.get("ciclo_tentativas", 0)) < MAX_TENTATIVAS_CICLO
