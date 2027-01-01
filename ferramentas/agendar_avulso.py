@@ -47,7 +47,7 @@ def conferir(ped: dict, v: dict) -> list[str]:
     return erros
 
 
-def main(arq: str, video: str, ensaio: bool = False) -> int:
+def main(arq: str, video: str, ensaio: bool = False, capa: str = "") -> int:
     ped, video = json.loads(Path(arq).read_text(encoding="utf-8")), Path(video); slug, dia = ped["canal"], ped["dia"]; canal = carregar_canal(slug)
     quando = datetime.fromisoformat(ped["quando"].replace("Z", "+00:00"))
     if hashlib.sha256(video.read_bytes()).hexdigest() != ped["sha256"]: raise ErroFabrica("o vídeo não é o aprovado")
@@ -74,8 +74,10 @@ def main(arq: str, video: str, ensaio: bool = False) -> int:
     estado.atualizar(slug, dia, conferido_no_youtube={"quando": datetime.now(timezone.utc).isoformat(timespec="seconds"), "erros": erros, "publishAt": (v.get("status") or {}).get("publishAt"),
                      "privacidade": (v.get("status") or {}).get("privacyStatus"), "envio": (v.get("status") or {}).get("uploadStatus"), "processamento": (v.get("processingDetails") or {}).get("processingStatus"),
                      "titulo": (v.get("snippet") or {}).get("title"), "descricao_igual": (v.get("snippet") or {}).get("description", "").strip() == ped["descricao"].strip()})
-    print("[avulso] conferido:", erros or "tudo igual ao aprovado", flush=True); return 1 if erros else 0
+    print("[avulso] conferido:", erros or "tudo igual ao aprovado", flush=True)
+    if capa and not py.enviar_capa(canal, res["id"], Path(capa)): print("[avulso] a miniatura não subiu; o vídeo está agendado", flush=True)
+    return 1 if erros else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1], sys.argv[2], "--ensaio" in sys.argv))
+    sys.exit(main(sys.argv[1], sys.argv[2], "--ensaio" in sys.argv, next((a[7:] for a in sys.argv if a.startswith("--capa=")), "")))

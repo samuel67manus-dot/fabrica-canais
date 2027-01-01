@@ -6,6 +6,7 @@ no ar não abrem: a régua e as regras deles não mudam.
 
   python -m fabrica.cofre abrir PASTA         abre e escreve FABRICA_REGRAS, FABRICA_SKILLS e FABRICA_EXEMPLOS no GITHUB_ENV
   python -m fabrica.cofre fechar PASTA SAIDA  cifra regras/, skills/ e exemplos/ da pasta (só na rodada regras.yml)
+  python -m fabrica.cofre fecha1 | abre1 ARQ SAIDA   o mesmo com um arquivo só
   python -m fabrica.cofre conferir PASTA...   apaga da saída qualquer arquivo de texto que tenha copiado um trecho das regras
 """
 from __future__ import annotations
@@ -83,6 +84,8 @@ if __name__ == "__main__":
             f.write(f"FABRICA_REGRAS={pasta / 'regras'}\nFABRICA_SKILLS={pasta / 'skills'}\nFABRICA_EXEMPLOS={pasta / 'exemplos'}\n")
     elif cmd == "fechar":
         fechar(pasta, Path(sys.argv[3])); print("[cofre] fechado:", Path(sys.argv[3]).stat().st_size, "bytes")
+    elif cmd in ("fecha1", "abre1"):   # um arquivo só (exemplos da colagem: vídeos que ainda não estrearam)
+        Path(sys.argv[3]).write_bytes(_openssl(pasta.read_bytes(), "-salt" if cmd == "fecha1" else "-d")); print("[cofre]", cmd, Path(sys.argv[3]).stat().st_size, "bytes")
     elif cmd == "conferir":
         f = conferir(pasta, [Path(a) for a in sys.argv[3:]])
         print("[cofre] nenhum trecho das regras na saída" if not f else f"[cofre] {len(f)} arquivo(s) com trecho das regras, apagados: " + ", ".join(p.name for p in f))

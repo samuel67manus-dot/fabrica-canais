@@ -1,0 +1,161 @@
+name: colagem
+
+# Canais de colagem (dono, 01/01/2027): Quem Mandou Proibir e Uncle Sam Said No. Por semana e por canal, 1 longo e 3 Shorts.
+# Horários em UTC, longe da rodada diária da madrugada (os dois dividem o limite do Claude):
+#   segunda 17:43 (14:43 SP) -> Brasil: o longo sai no domingo; quarta 17:43 repete se faltou algo
+#   sexta   17:43            -> EUA: o longo sai na quarta; domingo 17:43 repete se faltou algo
+# A rodada de repetição continua de onde a anterior parou (artefato) e termina em 1 minuto se a semana já está completa.
+on:
+  schedule:
+    - cron: "43 17 * * 1"
+    - cron: "43 17 * * 3"
+    - cron: "43 17 * * 5"
+    - cron: "43 17 * * 0"
+  workflow_dispatch:
+    inputs:
+      canal: { description: "quem-mandou-proibir ou uncle-sam-said-no", default: quem-mandou-proibir }
+      data: { description: "dia do vídeo longo AAAA-MM-DD (vazio = o próximo)", default: "" }
+      tema: { description: "tema forçado (vazio = o próximo de pautas/colagem-<canal>.txt)", default: "" }
+      publicar: { description: "sim = agenda no YouTube; nao = só produz", default: "nao" }
+      ate: { description: "parar depois de: roteiro, fotos, prancheta, narração, juiz (vazio = tudo)", default: "" }
+      exemplos: { description: "sim = só recebe os exemplos cifrados (colagem/exemplos.bin) e para", default: "nao" }
+      sem_espera: { description: "sim = começa mesmo com o limite do Claude apertado", default: "nao" }
+
+permissions:
+  contents: read
+
+jobs:
+  exemplos:
+    # pranchetas de vídeos que ainda não estrearam não ficam abertas neste repositório público (mesmo caminho do regras.yml)
+    if: github.event.inputs.exemplos == 'sim'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pyyaml
+      - env: { FABRICA_SEGREDO: "${{ secrets.FABRICA_SEGREDO }}", RAMO: "${{ github.ref_name }}" }
+        run: |
+          K="$RUNNER_TEMP/k"; mkdir -p "$K/pub"; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$K/priv.pem" 2>/dev/null
+          openssl pkey -in "$K/priv.pem" -pubout -out "$K/pub/chave.pem"; echo "${{ github.run_id }}" > "$K/pub/rodada.txt"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; C="-c user.name=fabrica-bot -c user.email=fabrica-bot@users.noreply.github.com"
+          (cd "$K/pub" && git init -q -b colagem-chave && git add -A && git $C commit -qm chave && git push -q -f "$U" colagem-chave)
+          for i in $(seq 60); do
+            if git fetch -q --depth 1 origin colagem-pacote 2>/dev/null && [ "$(git show FETCH_HEAD:rodada.txt)" = "${{ github.run_id }}" ]; then break; fi
+            [ "$i" = 60 ] && { echo "o pacote não chegou"; exit 1; }; sleep 5
+          done
+          git show FETCH_HEAD:senha.bin > "$K/senha.bin"; git show FETCH_HEAD:pacote.bin > "$K/pacote.bin"
+          openssl pkeyutl -decrypt -inkey "$K/priv.pem" -pkeyopt rsa_padding_mode:oaep -in "$K/senha.bin" -out "$K/senha.txt"
+          openssl enc -d -aes-256-cbc -pbkdf2 -in "$K/pacote.bin" -pass "file:$K/senha.txt" -out "$K/ex.json"
+          python -c "import json,sys; d=json.load(open(sys.argv[1])); assert len(d)==8" "$K/ex.json"
+          python -m fabrica.cofre fecha1 "$K/ex.json" colagem/exemplos.bin && python -m fabrica.cofre abre1 colagem/exemplos.bin "$K/volta.json" && cmp "$K/ex.json" "$K/volta.json"
+          git add colagem/exemplos.bin; git $C commit -qm "colagem: exemplos cifrados ${{ github.run_id }}"; git fetch -q origin "$RAMO"; git $C rebase -q FETCH_HEAD; git push -q origin "HEAD:$RAMO"
+
+  semana:
+    if: (github.event_name == 'workflow_dispatch' && github.event.inputs.exemplos != 'sim') || (github.event_name == 'schedule' && vars.FABRICA_LIGADA == 'sim')
+    runs-on: ubuntu-latest
+    permissions: { contents: write, actions: read, issues: write }
+    concurrency: { group: "colagem-${{ github.event.inputs.canal || ((github.event.schedule == '43 17 * * 1' || github.event.schedule == '43 17 * * 3') && 'quem-mandou-proibir' || 'uncle-sam-said-no') }}", cancel-in-progress: false }
+    timeout-minutes: 350
+    env:
+      TZ: America/Sao_Paulo
+      PUBLICAR: ${{ vars.PUBLICAR }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      FABRICA_SEGREDO: ${{ secrets.FABRICA_SEGREDO }}
+      FABRICA_SAIDA: saida
+      FABRICA_VOXCPM_LIMITE: "12600"   # um longo tem perto de 8 min de fala, a ~13 s de máquina por segundo
+      FABRICA_VOXCPM_TETO: "16200"
+      CANAL: ${{ github.event.inputs.canal || ((github.event.schedule == '43 17 * * 1' || github.event.schedule == '43 17 * * 3') && 'quem-mandou-proibir' || 'uncle-sam-said-no') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - name: Dia do vídeo longo
+        id: data
+        env: { ENTRADA_DATA: "${{ github.event.inputs.data || '' }}" }
+        run: |
+          pip install -q pyyaml pydantic requests numpy soundfile
+          [[ "$CANAL" =~ ^[a-z0-9-]{2,40}$ ]] || { echo "canal inválido"; exit 1; }
+          [[ -z "$ENTRADA_DATA" || "$ENTRADA_DATA" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "data inválida"; exit 1; }
+          D=$(python -m fabrica colagem --canal "$CANAL" --data "$ENTRADA_DATA" --so-data | tail -1)
+          [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "sem dia: $D"; exit 1; }
+          echo "dia=$D" >> "$GITHUB_OUTPUT"; rm -rf /tmp/estado-inicio && mkdir -p /tmp/estado-inicio && cp -r estado /tmp/estado-inicio/
+          python - "$CANAL" "$D" >> "$GITHUB_OUTPUT" <<'P'
+          import sys; from datetime import date; from fabrica import colagem
+          print("falta=" + ("nao" if colagem.completo(sys.argv[1], date.fromisoformat(sys.argv[2])) else "sim"))
+          P
+      - uses: actions/setup-node@v4
+        if: steps.data.outputs.falta == 'sim'
+        with: { node-version: "22", cache: npm, cache-dependency-path: colagem/package-lock.json }
+      - name: Programas
+        if: steps.data.outputs.falta == 'sim'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          pip install -q "torch==2.8.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements.txt scipy onnxruntime pytest
+          npm install -g @anthropic-ai/claude-code
+          python -m fabrica.cofre abre1 colagem/exemplos.bin colagem/exemplos.json
+          cd colagem && npm ci && npx remotion browser ensure
+      - name: Testes
+        if: steps.data.outputs.falta == 'sim'
+        run: python -m pytest -q tests/test_colagem.py
+      - name: Voz H
+        if: steps.data.outputs.falta == 'sim' && env.CANAL == 'quem-mandou-proibir'
+        run: if [ -f ferramentas/prepara_voz.sh ]; then bash ferramentas/prepara_voz.sh; else echo "a voz H ainda não está na fábrica"; fi
+      - name: Semana já começada (artefato de rodada anterior)
+        if: steps.data.outputs.falta == 'sim'
+        env: { GH_TOKEN: "${{ github.token }}", NOME: "colagem-${{ env.CANAL }}-${{ steps.data.outputs.dia }}" }
+        run: |
+          ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$NOME&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id // empty' || true)
+          if [ -n "$ID" ]; then gh run download "$ID" -n "$NOME" --dir saida || echo "não baixei o artefato"; else echo "sem artefato anterior"; fi
+          rm -f saida/alertas.txt
+      - name: Produzir a semana
+        if: steps.data.outputs.falta == 'sim'
+        env:
+          REAL: ${{ github.event_name == 'schedule' && 'sim' || github.event.inputs.publicar }}
+          TEMA: ${{ github.event.inputs.tema || '' }}
+          ATE: ${{ github.event.inputs.ate || '' }}
+          JA: ${{ github.event.inputs.sem_espera || 'nao' }}
+          DIA: ${{ steps.data.outputs.dia }}
+        run: |
+          ARGS=(--canal "$CANAL" --data "$DIA" --ate "$ATE")
+          if [ "$REAL" = "sim" ]; then ARGS+=(--real); fi
+          if [ "$JA" = "sim" ]; then ARGS+=(--sem-espera); fi
+          if [ -n "$TEMA" ]; then ARGS+=(--tema "$TEMA"); fi
+          python -m fabrica colagem "${ARGS[@]}"
+      - name: Guardar a semana (14 dias)
+        if: always() && steps.data.outputs.falta == 'sim'
+        uses: actions/upload-artifact@v4
+        with:
+          name: colagem-${{ env.CANAL }}-${{ steps.data.outputs.dia }}
+          path: |
+            saida/
+            !saida/tmp/
+          retention-days: 14
+          overwrite: true
+          if-no-files-found: ignore
+      - name: Gravar estado no repositório
+        if: always() && steps.data.outputs.falta == 'sim'
+        run: |
+          git config user.name "fabrica-bot"; git config user.email "fabrica-bot@users.noreply.github.com"
+          rm -rf /tmp/estado-rodada && mkdir -p /tmp/estado-rodada/estado
+          for a in publicados.json colagem_licoes.json; do [ -f "estado/$a" ] && cp "estado/$a" /tmp/estado-rodada/estado/; done
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python -m fabrica.mesclar /tmp/estado-rodada /tmp/estado-inicio   # só o que esta rodada mudou
+            git add estado; git diff --cached --quiet && exit 0
+            git commit -q -m "estado colagem: ${{ github.run_id }}" && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Avisar por issue (falha ou alerta)
+        if: failure() || hashFiles('saida/alertas.txt') != ''
+        env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}", LINK: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
+        run: |
+          { echo "Canais de colagem. Execução: $LINK"; if [ -s saida/alertas.txt ]; then echo; cat saida/alertas.txt; fi; } > /tmp/aviso.md
+          N=$(gh issue list -R "$REPO" --state open --limit 100 --json number,title --jq '[.[] | select(.title | startswith("Fábrica: atenção"))][0].number // empty')
+          if [ -n "$N" ]; then gh issue comment "$N" -R "$REPO" --body-file /tmp/aviso.md
+          else gh issue create -R "$REPO" --title "Fábrica: atenção em $(date +%F)" --body-file /tmp/aviso.md; fi

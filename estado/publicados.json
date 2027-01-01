@@ -814,6 +814,61 @@
         "ok": true,
         "url": "https://youtube.com/shorts/QMjEfX4cv1A"
       }
+    },
+    "2027-01-02": {
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "-",
+        "valor": 5.0,
+        "valores": {
+          "palavras_plano": 5.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "revelacao",
+        "lista",
+        "passos",
+        "numero",
+        "passos",
+        "lista",
+        "numero",
+        "final"
+      ],
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 37.07,
+      "estrutura": "Antes e depois: como era antes dessa invenção e o truque que mudou tudo",
+      "juiz_problemas": [
+        "9b 0 s (q00): a caneta está grande e o título é legível, mas o papel com OI, que é a prova do 'não apaga', está cortado na borda esquerda e de lado. Quem vê mudo vê só alguém dando de ombros ao lado de uma caneta. A palavra que cria a surpresa ('esconde') não está na tela.",
+        "9e 3,4 s (q01): a fala é 'Você esfrega', mas a caneta encosta no papel pela ponta de escrever, e a borracha não aparece. Parece que ela está escrevendo. A caneta na mão (listras e ponta amarela) também não parece a caneta azul de borracha rosa do quadro 0.",
+        "9e 6,7 s (q02): em 'O segredo' não há caneta, papel nem calor na tela, só a apresentadora numa fábrica. O objeto do assunto some logo depois do gancho."
+      ],
+      "juiz_versao": "v1",
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 7.0,
+      "palavra_chave": "caneta apagável",
+      "pauta": "Como a caneta apagável funciona (tinta que some com calor e volta no frio)",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Caneta apagável não apaga: ela esconde",
+      "voltas": 3,
+      "youtube": {
+        "agendado_para": "2027-01-02T21:33:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "DSMdWBkpmLY",
+        "ok": true,
+        "url": "https://youtube.com/shorts/DSMdWBkpmLY"
+      }
     }
   },
   "lenda-viva": {
@@ -1070,6 +1125,30 @@
         "ok": true,
         "url": "https://youtube.com/shorts/JqDdgIe-1fE"
       }
+    },
+    "2027-01-02": {
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 39.67454166666667,
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.9,
+      "pauta": "Baba Yaga: a bruxa que mora numa casa com pés de galinha",
+      "roteiro_por": "claude-code",
+      "status": "pronto",
+      "titulo": "Baba Yaga: a bruxa da casa com pés de galinha",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2027-01-02T21:53:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "5tzp5sqi4EU",
+        "ok": true,
+        "url": "https://youtube.com/shorts/5tzp5sqi4EU"
+      }
     }
   },
   "living-legend-tales": {
@@ -1321,6 +1400,30 @@
         "id": "TLcfzpIx9EM",
         "ok": true,
         "url": "https://youtube.com/shorts/TLcfzpIx9EM"
+      }
+    },
+    "2027-01-02": {
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 32.749208333333335,
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.3,
+      "pauta": "Baba Yaga: a bruxa que mora numa casa com pés de galinha",
+      "roteiro_por": "par",
+      "status": "pronto",
+      "titulo": "Baba Yaga: The Witch Whose House Has Chicken Feet",
+      "voltas": 1,
+      "youtube": {
+        "agendado_para": "2027-01-03T00:07:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "Ies78Cj-B6c",
+        "ok": true,
+        "url": "https://youtube.com/shorts/Ies78Cj-B6c"
       }
     }
   },
@@ -2564,6 +2667,29 @@
         "id": "6KQCyd8KXeo",
         "ok": true,
         "url": "https://youtube.com/shorts/6KQCyd8KXeo"
+      }
+    },
+    "2027-01-02": {
+      "conferencia": {
+        "motivo": "sem vídeo",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 42.277,
+      "episodio": 12,
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": null,
+      "pauta": "os-sem-manual episódio 12",
+      "roteiro_por": "serie",
+      "status": "pronto",
+      "titulo": "SEIS capas vazias querem VESTIR os heróis | Os Sem-Manual #12",
+      "youtube": {
+        "agendado_para": "2027-01-02T22:25:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "BrFEZzqYQN4",
+        "ok": true,
+        "url": "https://youtube.com/shorts/BrFEZzqYQN4"
       }
     }
   },

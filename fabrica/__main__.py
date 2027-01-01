@@ -279,6 +279,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     motor3d = orbita_fatos.motor_3d(canal) if em_maquete else maquete  # maquete ou massinha (30/12): a mesma prancheta e as mesmas portas
     nome3d = motor3d.__name__.rsplit(".", 1)[-1]
     prancheta, feedback_visual, dr25 = None, "", orbita_fatos.direcao(dia) if motor_25d else None
+    if dr25:
+        dr25["evita"] = pauta.cenarios_de_abertura(slug, dia.isoformat())
     if motor_25d:
         log(f"[2.5D] motor do canal ligado: cenários {', '.join(orbita_fatos.cenarios(canal))}")
 
@@ -493,7 +495,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                     elif problemas:
                         feedback = "vídeo reprovado na checagem: " + "; ".join(problemas)
                     elif rascunho:
-                        melhor = (None, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short"))
+                        melhor = (None, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short", abre=pr25.planos[0].fundo if pr25 else None))
                         break
                     else:
                         try:
@@ -504,13 +506,13 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                         except ErroFabrica as e:
                             log(f"[volta {volta}] juiz indisponível ({e}); o vídeo fica guardado até ele responder")
                             if melhor is None:  # sem juiz não dá para comparar: fica a melhor já julgada, se houver
-                                melhor = (-1.0, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short"))
+                                melhor = (-1.0, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short", abre=pr25.planos[0].fundo if pr25 else None))
                             historico.append({"volta": volta, "juiz": "indisponivel"})
                             break
                         log(f"[volta {volta}] juiz {ver.nota}/10" + (f" ({'; '.join(ver.problemas)})" if ver.problemas else ""))
                         historico.append({"volta": volta, "nota_juiz": ver.nota, "problemas": ver.problemas})
                         dados = dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=ver.model_dump(),
-                                     metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short")
+                                     metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short", abre=pr25.planos[0].fundo if pr25 else None)
                         if melhor_que(ver.nota, ver.erro_de_fato, melhor):
                             melhor, sem_subir = (ver.nota, dados), 0
                             shutil.copy(video, pasta / "melhor.mp4")
@@ -591,6 +593,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         campos["guardado"] = pendente.onde() if sem_nota else None
     if animacao:
         campos["animacao"] = animacao
+    if d.get("abre"):
+        campos["abre_em"] = d["abre"]  # cenário do quadro 0: os próximos 2 vídeos do canal abrem em outro
     if completa:
         return estado.atualizar(slug, dia.isoformat(), completa=campos)["completa"]
     return estado.atualizar(slug, dia.isoformat(), **campos)
@@ -903,7 +907,19 @@ def main(argv=None) -> int:
     lg.add_argument("--real", action="store_true")
     lg.add_argument("--conferir", action="store_true")
     lg.add_argument("--so-data", action="store_true")  # só mostra o dia da publicação (o workflow usa no nome do artefato)
+    cg = sub.add_parser("colagem")               # canais de colagem: 1 longo e 3 Shorts por semana (fabrica/colagem.py)
+    cg.add_argument("--canal", required=True)
+    cg.add_argument("--data", default="")        # dia do vídeo longo; vazio = o próximo
+    cg.add_argument("--tema", default="")
+    cg.add_argument("--real", action="store_true")
+    cg.add_argument("--ate", default="", choices=["", "roteiro", "fotos", "prancheta", "narração", "juiz"])
+    cg.add_argument("--so-data", action="store_true")
+    cg.add_argument("--sem-espera", action="store_true")  # começa mesmo com a janela do Claude apertada (teste à mão)
     args = ap.parse_args(argv)
+    if args.cmd == "colagem":
+        from . import colagem
+
+        return colagem.cmd(args)
     if args.cmd == "julgar-video":
         try:
             return 0 if julgar_video(args.canal, Path(args.video), Path(args.roteiro), args.motor)["aprovado"] else 1

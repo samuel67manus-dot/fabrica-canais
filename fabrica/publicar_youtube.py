@@ -49,7 +49,7 @@ def corpo(canal: dict, meta: dict, quando: datetime) -> dict:
     if tags_h:
         descricao += "\n\n" + tags_h
     if meta.get("fontes"):
-        descricao += "\n\nSources:\n" + "\n".join(meta["fontes"][:24 if meta.get("longo") else 5])  # o longo cita 2 por lenda
+        descricao += f"\n\n{'Fontes' if canal['idioma'].lower().startswith('pt') else 'Sources'}:\n" + "\n".join(meta["fontes"][:24 if meta.get("longo") else 5])  # o longo cita 2 por lenda
     from .render import CREDITO_LOTTIE
 
     lottie = CREDITO_LOTTIE if meta.get("emoji_animado") else None

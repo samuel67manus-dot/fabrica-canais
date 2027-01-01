@@ -242,16 +242,24 @@ def cenarios(canal: dict) -> dict[str, str]:
     return {n: CATALOGO[n] for n in perfil(canal)["cenarios"] if n in CATALOGO}
 
 
+# 01/01: de 27 a 31/12 o Corte abriu 5 vezes na oficina e o Tiny 4 vezes no quintal, sempre com o apresentador à esquerda e o
+# objeto à direita. No feed e na grade do canal pareciam o mesmo vídeo.
+LADOS = ("esquerda", "direita")
+
+
 def direcao(dia) -> dict:
     """Variedade do dia (câmeras, poses, passagem, estilo do número) com a roda das lendas; cor e cenário são do canal."""
     d = orbita.direcao(dia)
-    return {k: d[k] for k in ("transicao", "numero", "cameras", "poses")}
+    return {k: d[k] for k in ("transicao", "numero", "cameras", "poses")} | {"lado": LADOS[dia.toordinal() % 2]}
 
 
 def _texto_direcao(dr: dict) -> str:
     return (f"DIREÇÃO DE HOJE (obrigatória; é ela que faz este short não parecer com o de ontem):\n"
             f"- Câmeras do dia, use cada uma 2 a 4 vezes: {', '.join(dr['cameras'])}.\n"
-            f"- Poses do dia, use pelo menos 3 no apresentador: {', '.join(dr['poses'])}.\n")
+            f"- Poses do dia, use pelo menos 3 no apresentador: {', '.join(dr['poses'])}.\n"
+            + (f"- Quadro 0: o apresentador fica à {dr['lado']} e o objeto do outro lado.\n" if dr.get("lado") else "")
+            + (f"- Não abra em {' nem em '.join(dr['evita'])}: os últimos vídeos já abriram aí. Escolha outro cenário onde o objeto faça sentido.\n"
+               if dr.get("evita") else ""))
 
 
 # ---------- validação ----------
@@ -400,6 +408,12 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
     sem_host = [n for n, p in enumerate(P, 1) if not any(a.fig == "host" for a in p.atores)]
     if len(sem_host) > 0.45 * len(P):
         erros.append(f"o apresentador some em {len(sem_host)} de {len(P)} planos; ele é a cara do canal: no máximo 45% sem ele")
+    if dr and not no_3d:
+        if P[0].fundo in dr.get("evita", ()):
+            erros.append(f"plano 1: os últimos vídeos já abriram em '{P[0].fundo}'; abra (e feche) em outro cenário do canal")
+        h1 = next((a for a in P[0].atores if a.fig == "host"), None)
+        if h1 and dr.get("lado") and (h1.x < 540) != (dr["lado"] == "esquerda"):
+            erros.append(f"plano 1: hoje o apresentador fica à {dr['lado']} (x {'320' if dr['lado'] == 'esquerda' else '770'}) e o objeto do outro lado")
     if dr:
         poses = collections.Counter(k.corpo for p in P for a in p.atores if a.fig == "host" for k in {k.corpo: k for k in a.chaves}.values() if not (k.corpo == "parado" and (a.acoes or a.toca)))  # "parado" com ação por cima é só a base do rosto
         erros += [f"o apresentador usa a pose '{n}' em {q} planos; o máximo é {orbita.MAX_POSE}" for n, q in poses.items() if q > orbita.MAX_POSE]

@@ -172,11 +172,14 @@ MAX_POSE = 3
 ABERTURAS = {
     "lua": "o herói inteiro na frente da lua gigante, já fazendo a coisa estranha dele",
     "olho": "começa colado no rosto do herói (`close`, câmera `afasta`), encarando quem assiste; nada de lua",
-    "queda": "cenário vazio por um instante e o herói despenca do alto (`mov: cai`) no meio da tela, o chão treme; nada de lua",
-    "objeto": "a coisa mais estranha da lenda enorme na tela, sozinha, e o herói brota de trás dela (`mov: sobe`); nada de lua",
+    # 01/01: queda, objeto e invasao abriam com a tela vazia (herói fora do quadro 0); foi assim em 28, 29 e 30/12
+    "queda": "o herói já no ar no quadro 0, inteiro e grande (pose `salto` com mov `flutua`, rosto de susto), acima de um lugar; ele só "
+             "despenca no plano 2 (`mov: cai`) e o chão treme; nada de lua",
+    "objeto": "a coisa mais estranha da lenda enorme na tela com o herói já agarrado nela no quadro 0, rosto inteiro à vista; nada de lua",
     "perseguicao": "já no meio de uma correria: a vítima foge para a câmera seguir e o herói vem atrás (`corre_dir`, `segue_dir`); nada de lua",
     "multidao": "`geral`: duas ou três pessoas pequenas olham para cima, de queixo caído, e o herói enorme ocupa a tela; nada de lua",
-    "invasao": "alguém faz uma coisa comum do dia a dia (come, dorme, pesca) e o herói entra de lado e estraga (`entra_esq`); nada de lua",
+    "invasao": "alguém faz uma coisa comum do dia a dia (come, dorme, pesca) e o herói já está em cima da pessoa no quadro 0, no flagra; "
+               "ele estraga tudo no meio do plano (2ª pose); nada de lua",
 }
 PALETAS = {"roxa": "noite roxa", "azul": "noite azul fria", "brasa": "noite vermelha, de brasa", "esmeralda": "noite verde, de mata",
            "dourada": "história de dia e de fim de tarde: metade dos planos com `por_do_sol` ou `dia`"}
@@ -184,6 +187,8 @@ TRANSICOES = ("corte", "iris", "empurra", "cortina")
 NUMEROS = ("carimbo", "blocos", "placa", "contador")
 CAMERAS = (("orbita", "mergulho"), ("inclina", "chicote"), ("sobe", "mao"), ("orbita", "inclina"), ("mergulho", "desce"),
            ("chicote", "mao"), ("sobe", "inclina"), ("desce", "orbita"), ("mao", "mergulho"))
+# quem começa o plano fora da tela (ou só com o pé nela): no plano 1 o feed mostraria um cenário vazio
+CHEGA_DEPOIS = ("entra_dir", "entra_esq", "sobe", "cai")
 RARAS = ("mao_orelha", "aponta_voce", "chama", "pensa", "espreita", "bate_palma", "danca", "chuta", "equilibra", "esconde_rosto",
          "reverencia", "espreguica", "rema", "conta_segredo", "forca", "da_ombros", "golpeia", "voa", "empurra", "puxa", "sentado",
          "carrega", "oferece")
@@ -298,6 +303,9 @@ def validar(pr: Prancheta, rot, dr: dict | None = None, planos: tuple[int, int] 
         erros.append(f"{len(P)} planos; o alvo é {lo} a {hi}")
     if getattr(rot, "formato", "") == "nasceu" and not any(a.fig == "heroi" and 380 <= a.x <= 700 for a in P[0].atores):
         erros.append("plano 1: o herói fica inteiro e no centro (x 380 a 700); é o quadro que o feed mostra")
+    if palavras == PALAVRAS_PLANO and (fora := [a.mov for a in P[0].atores if a.fig == "heroi" and a.mov in CHEGA_DEPOIS]):  # capítulo do longo não passa no feed
+        erros.append(f"plano 1: com mov '{fora[0]}' o herói ainda está fora da tela no quadro 0, e o feed mostra um cenário vazio; "
+                     "comece com ele inteiro na tela (mov 'fica' ou 'flutua') e deixe a chegada para o plano 2")
     for n, p in enumerate(P, 1):
         vazios = [x for x in ("pt", "en") if not _nucleo(getattr(p, f"trecho_{x}"))]
         if vazios:

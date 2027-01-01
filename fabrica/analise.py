@@ -89,6 +89,13 @@ def _plataforma(p: dict, slug: str = "") -> dict:
         "retencao_fracos": _media(v.get("pct_assistido") for v in baixo),
         "assistido_s": _media(v.get("duracao_media_s") for v in vids),
     })
+    from .medir import passou
+
+    com = [(v, passou(v)) for v in vids if passou(v) is not None]
+    if len(com) >= 4:  # quem passou o vídeo no 1º instante: é o que decide se o YouTube mostra para mais gente
+        com.sort(key=lambda x: x[1], reverse=True)
+        out["passou"] = {"media": round(sum(x[1] for x in com) / len(com)), "melhor": (titulo_limpo(com[0][0].get("titulo")), com[0][1]),
+                         "pior": (titulo_limpo(com[-1][0].get("titulo")), com[-1][1])}
     eng = [((v.get("likes") or 0) + (v.get("comentarios") or 0) * 2 + (v.get("compartilhamentos") or 0) * 3) / v["views"]
            for v in vids if v["views"] >= 50]
     if eng:
@@ -165,6 +172,21 @@ def atualizar_tendencias(canal: dict, forcar: bool = False) -> dict:
     return novo
 
 
+def _trechos_fracos(canal: dict | None, slug: str, n: int = 2) -> list[str]:
+    """Com a curva de retenção por Short (central, 01/01), o segundo exato da maior queda nos `n` vídeos que mais perderam."""
+    from . import estado
+    from .medir import onde_perde
+
+    dur = {(r.get("youtube") or {}).get("id"): r.get("duracao") for r in estado.ler().get(slug, {}).values()}
+    achados = []
+    for p in (canal or {}).get("perfis", []):
+        for c in p.get("curvas") or []:
+            x = onde_perde(c, dur.get(c.get("id")) or 0)
+            if x and x[1] >= 8:
+                achados.append((x[1], f"\"{titulo_limpo(c.get('titulo'))}\" aos {x[0]:.0f} s ({x[1]} pontos em 2 s)"))
+    return [t for _, t in sorted(achados, reverse=True)[:n]]
+
+
 def analisar_canal(resumo: dict, slug: str) -> dict:
     canal = next((c for c in resumo.get("canais", []) if c.get("canal") == slug), None)
     plats = {p.get("plataforma"): _plataforma(p, slug) for p in (canal or {}).get("perfis", [])}
@@ -185,6 +207,14 @@ def analisar_canal(resumo: dict, slug: str) -> dict:
         elif _ok(p.get("retencao_media")):
             linhas.append(f"{nome}: retenção média {p['retencao_media']}%"
                           + (f", {p['assistido_s']} s assistidos em média." if _ok(p.get("assistido_s")) else "."))
+    for nome, p in com.items():
+        if p.get("passou"):
+            x = p["passou"]
+            linhas.append(f"{nome}: em média {x['media']}% ficam depois do 1º instante. Abertura que mais segurou: \"{x['melhor'][0]}\" "
+                          f"({x['melhor'][1]:.0f}%); a que menos segurou: \"{x['pior'][0]}\" ({x['pior'][1]:.0f}%). Abra como a primeira.")
+    sai = _trechos_fracos(canal, slug)
+    if sai:
+        linhas.append("onde mais gente saiu: " + "; ".join(sai) + ". Não repita esse tipo de trecho.")
     for nome, p in plats.items():
         if p.get("zerado"):
             qtd = "o único vídeo está" if p["n"] == 1 else f"os {p['n']} vídeos estão"

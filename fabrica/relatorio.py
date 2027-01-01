@@ -13,7 +13,7 @@ import json
 import sys
 from datetime import date, datetime, timedelta
 
-from . import corte, estado, pauta
+from . import corte, estado, molde, pauta
 from .config import ESTADO, RAIZ, SP, canais_ativos, canais_cadastrados, carregar_canal, todos_canais
 
 DIAS = 7
@@ -92,6 +92,8 @@ def montar(hoje: date, execucoes: list[dict] | None = None) -> str:
     linhas_melhoria = [f"- {r['data'][8:]}/{r['data'][5:7]}: {r.get('resultado')} ({r.get('motivo')})"
                        for r in rodadas if dias[0] <= r.get("data", "") <= dias[-1]]
 
+    linhas_molde = molde.sinais(diarios)
+
     br = lambda d: d.strftime("%d/%m")
     n_falhas = "?"
     linhas_falha = ["- Sem a lista de execuções (rode pelo workflow `relatorio`)."]
@@ -109,6 +111,7 @@ def montar(hoje: date, execucoes: list[dict] | None = None) -> str:
         "## Rodadas com falha", *linhas_falha,
         "## Canais em alerta", *(linhas_alerta or ["Nenhum."]),
         "## Filas que secam em 7 dias", *(linhas_fila or ["Nenhuma."]),
+        "## Repetições para variar", *(linhas_molde or ["Nenhuma."]),
         "## Rotina de melhoria", *(linhas_melhoria or ["Nenhuma rodada na semana."]),
         "",
         "Sem números de audiência aqui: o repositório é público. Views e retenção ficam no YouTube Studio e na central.",

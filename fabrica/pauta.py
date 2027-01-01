@@ -127,6 +127,14 @@ def sequencia_anterior(slug: str, antes_de: str | None = None) -> list[str]:
     return []
 
 
+def cenarios_de_abertura(slug: str, antes_de: str | None = None, n: int = 2) -> list[str]:
+    """Cenário do quadro 0 dos últimos `n` vídeos prontos do canal, do mais novo para o mais velho, sem repetir."""
+    regs = estado.ler().get(slug, {})
+    vistos = [r["abre_em"] for d, r in sorted(regs.items(), reverse=True)
+              if r.get("abre_em") and r.get("status") in FEITOS and (antes_de is None or d < antes_de)]
+    return list(dict.fromkeys(vistos[:n]))
+
+
 def _temas_dos_outros(slug: str) -> set[str]:
     """Raízes das palavras dos temas já usados nos OUTROS canais da mesma conta (o velcro saiu no Corte e no
     Tiny em 12 e 13/12; o mesmo assunto em dois canais da conta parece rede repetida). Só pautas e títulos

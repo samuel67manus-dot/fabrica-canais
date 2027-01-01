@@ -64,13 +64,13 @@
     }
   },
   "fabrica": {
-    "feitos": 15,
+    "feitos": 16,
     "problemas_recentes": [
-      "9f 32,5 a 37,6 s (q09, q10): o número do título (735 por segundo) só chega aos 32,5 s, 81% do vídeo. A resposta completa de 'why doesn't it cook itself?' (as pausas esfriam o besouro) só vem aos 35,7 s, 89%. Passa do limite de 70%.",
-      "9b/9c 0 a 2,5 s (q00): o texto diz 'BOMBARDIER BEETLE: 100°C', mas a fala diz só 'If you grab this beetle, ouch.' O resultado concreto (o traseiro dispara, 100 graus) fica para 2,5 a 6,4 s. 'Ouch' é vago, e o texto não diz que 100°C é um jato que sai do bicho. Quem vê mudo lê um nome e uma temperatura soltos.",
-      "7a 0 s (q00): o besouro está grande e reconhecível, mas parado e sem sinal de perigo. Bit sorri com a mão aberta no ar, acima do besouro, e parece apresentar o bicho, não prestes a agarrá-lo.",
       "9a/7a, 0 s (q00): as duas vacas e o coração esticado se leem bem, mas o copo de leite, que é metade do gancho, fica espremido entre o braço do Bit e a vaca malhada. Braço e corpo tapam parte dele, e no mudo não se percebe que o leite caiu. Só o texto conta isso.",
-      "9f, 30,7 a 33,5 s: a prova numérica da promessa (8 libras a menos de leite) só chega a cerca de 83% do vídeo. Aos 15,3 s a queda é dita só como 'Less milk', em 0,5 s e sem número. O gancho é pago fraco cedo e forte tarde demais."
+      "9f, 30,7 a 33,5 s: a prova numérica da promessa (8 libras a menos de leite) só chega a cerca de 83% do vídeo. Aos 15,3 s a queda é dita só como 'Less milk', em 0,5 s e sem número. O gancho é pago fraco cedo e forte tarde demais.",
+      "Estrutura, 28,4 a 33,5 s: o segundo estudo entra depois do clímax ('The old bond was gone', 23 s) e da piada da cadeira (26,8 s). Ele trata de vacas postas em um grupo novo, não de melhores amigas separadas. Parece um apêndice e esfria o vídeo no trecho final.",
+      "9b/9c 0 a 1,5 s (q00): o texto 'HORSE VOMITING: IMPOSSIBLE' é forte, mas a fala começa por 'If you're sick, you vomit', que todo mundo já sabe. A surpresa falada ('Horses can't') só começa em 1,5 s, e 'horse' não é dito no 1º segundo; só o texto cobre isso.",
+      "9e 22,9 s (q07): a fala diz 'can burst', o momento de maior risco do vídeo, mas o estômago aparece pequeno, menor que o Bit, no terço de baixo da tela. Mais da metade do quadro é parede e luminária vazias. A cena pedia um balão maior que o Bit; o perigo não é sentido."
     ]
   },
   "tendencias": [
@@ -87,7 +87,7 @@
     "youtube: o que menos funcionou: \"Why do golf balls have dimples?\" (5); \"Spiderweb glue grabs harder if you wash the spider's legs\" (0).",
     "youtube: os mais vistos seguram 55.0% do vídeo; os menos vistos, 46.7%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: 9f 32,5 a 37,6 s (q09, q10): o número do título (735 por segundo) só chega aos 32,5 s, 81% do vídeo. A resposta completa de 'why doesn't it cook itself?' (as pausas esfriam o besouro) só vem aos 35,7 s, 89%. Passa do limite de 70%.; 9b/9c 0 a 2,5 s (q00): o texto diz 'BOMBARDIER BEETLE: 100°C', mas a fala diz só 'If you grab this beetle, ouch.' O resultado concreto (o traseiro dispara, 100 graus) fica para 2,5 a 6,4 s. 'Ouch' é vago, e o texto não diz que 100°C é um jato que sai do bicho. Quem vê mudo lê um nome e uma temperatura soltos.; 7a 0 s (q00): o besouro está grande e reconhecível, mas parado e sem sinal de perigo. Bit sorri com a mão aberta no ar, acima do besouro, e parece apresentar o bicho, não prestes a agarrá-lo.",
+    "evite o que o juiz apontou nos últimos vídeos: 9a/7a, 0 s (q00): as duas vacas e o coração esticado se leem bem, mas o copo de leite, que é metade do gancho, fica espremido entre o braço do Bit e a vaca malhada. Braço e corpo tapam parte dele, e no mudo não se percebe que o leite caiu. Só o texto conta isso.; 9f, 30,7 a 33,5 s: a prova numérica da promessa (8 libras a menos de leite) só chega a cerca de 83% do vídeo. Aos 15,3 s a queda é dita só como 'Less milk', em 0,5 s e sem número. O gancho é pago fraco cedo e forte tarde demais.; Estrutura, 28,4 a 33,5 s: o segundo estudo entra depois do clímax ('The old bond was gone', 23 s) e da piada da cadeira (26,8 s). Ele trata de vacas postas em um grupo novo, não de melhores amigas separadas. Parece um apêndice e esfria o vídeo no trecho final.",
     "tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras",
     "tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) ",
     "tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c"
@@ -95,6 +95,6 @@
   "avisos": [
     "\"Bombardier beetle: up to 735 boiling blasts a second\" ganhou 944 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798762611,
-  "data": "2026-12-31"
+  "em": 1798773270,
+  "data": "2027-01-01"
 }
