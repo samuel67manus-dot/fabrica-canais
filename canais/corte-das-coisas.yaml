@@ -3,6 +3,7 @@ nome: Corte das Coisas
 idioma: pt-BR
 voz: pf_dora           # Kokoro, português (confira com a voz usada no PC)
 lang_code: p
+voz_nova: {motor: voxcpm, voz: H}   # 01/01: voz que ele escolheu; ponha um # na frente para voltar à de cima, que é a reserva
 velocidade: 1.05
 handle: "@cortedascoisas"
 cta: "Segue pra ver por dentro de mais coisas"

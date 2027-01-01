@@ -1,0 +1,38 @@
+name: voz
+
+# 01/01/2027: prova da voz H na máquina do GitHub. Não lê nem grava estado, não usa segredo, não publica nada.
+# O resultado (tempos e a narração em mp3) vai para o ramo prova-voz.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # grava só o ramo prova-voz
+
+concurrency: { group: voz, cancel-in-progress: true }
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { tipo: ["", "float32"] } }   # float32: como fica num processador sem bfloat16
+    env: { FABRICA_VOXCPM_TIPO: "${{ matrix.tipo }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pyyaml numpy soundfile
+      - name: Preparo da voz
+        run: |
+          mkdir -p "$RUNNER_TEMP/prova"; I=$(date +%s)
+          bash ferramentas/prepara_voz.sh
+          { echo "preparo: $(( $(date +%s) - I )) s"; lscpu | grep 'Model name'; free -g | sed -n 2p; df -h / | tail -1; } | tee "$RUNNER_TEMP/prova/relatorio.txt"
+      - name: Narração completa
+        run: |
+          set -o pipefail
+          /usr/bin/time -f "memória: %M KB" python ferramentas/prova_voz.py "$RUNNER_TEMP/prova" 2>&1 | tee -a "$RUNNER_TEMP/prova/relatorio.txt"
+      - name: Resultado no ramo prova-voz
+        if: matrix.tipo == ''
+        run: |
+          cd "$RUNNER_TEMP/prova"; rm -f *.wav; git init -q -b prova-voz; git add -A
+          git -c user.name=fabrica -c user.email=fabrica@users.noreply.github.com commit -qm "prova ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" prova-voz

@@ -294,11 +294,11 @@ def test_cara_muda_a_cena_e_a_letra_sai_inteira(tmp_path):
 def test_so_prepara_o_motor_3d_que_a_rodada_usa(monkeypatch):
     from fabrica import motores
     sem = "corte-das-coisas,lenda-viva,living-legend-tales,os-sem-manual"   # o Tiny pode estar na massinha (ferramentas/trocar_visual.py)
-    assert motores.usados(sem) == set() and motores.usados("todos") <= {"massinha"} and motores.usados("novos") == {"maquete"}
-    assert motores.usados(sem, "map-twist@2027-01-02=pauta") == {"maquete"} and motores.usados("nao-existe") == set()
+    assert motores.usados(sem) <= {"voxcpm"} and motores.usados("todos") <= {"massinha", "voxcpm"} and motores.usados("novos") == {"maquete"}
+    assert motores.usados(sem, "map-twist@2027-01-02=pauta") - {"voxcpm"} == {"maquete"} and motores.usados("nao-existe") == set()
     original = motores.carregar_canal
     monkeypatch.setattr(motores, "carregar_canal", lambda s: {**original(s), "motor_25d": {"motor": "massinha"}} if s == "tiny-big-facts" else original(s))
-    assert motores.usados("todos") == {"massinha"}
+    assert motores.usados("todos") - {"voxcpm"} == {"massinha"}   # voxcpm é a voz do Corte, não motor de imagem
 
 
 def test_tempo_exato_da_palavra_so_nos_canais_3d(monkeypatch, tmp_path):

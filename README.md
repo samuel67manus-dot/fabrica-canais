@@ -149,6 +149,10 @@ python -m pytest -q tests
 node central/teste/teste-fabrica.mjs
 ```
 
+**Voz H (Corte das Coisas, 01/01/2027):** `voz_nova: {motor: voxcpm, voz: H}` no yaml do canal (`fabrica/voz_voxcpm.py`). Preparo de ~75 s e
+9 a 13 min para narrar 35 s; as voltas seguintes só narram a fala que mudou. Falhou ou passou de 25 min: o vídeo sai na voz antiga e o log
+diz `[voz] VoxCPM2 indisponível`. Desligar: `#` na frente da linha. Prova sem publicar nada: workflow `voz`.
+
 Variáveis: `CLAUDE_CODE_OAUTH_TOKEN`, `FABRICA_SEGREDO`, `PUBLICAR`, `FABRICA_ROTEIRO` (padrão `central,claude-code`;
 `api` liga a API paga, desligada), `FABRICA_MODELO_CC` (padrão `opus`),
 `FABRICA_ITERACOES` (1 a 7, padrão 3), `FABRICA_NOTA_JUIZ` (padrão 8), `FABRICA_MODELO_JUIZ` (padrão o do Claude Code),
