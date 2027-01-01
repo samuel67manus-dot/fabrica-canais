@@ -10,8 +10,10 @@ enxerga as skills instaladas no PC.
 """
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from .config import RAIZ
 
@@ -37,6 +39,8 @@ def carregar(canal: dict, etapa: str) -> Pacote:
     if etapa not in ETAPAS:
         raise ValueError(f"etapa desconhecida: {etapa}")
     nomes = (canal.get("skills") or {}).get(etapa) or []
+    dono = os.environ.get("FABRICA_SKILLS")          # 01/01/2027: skill do dono que vem cifrada (fabrica/cofre.py), no lugar da aberta
+    nomes = [(canal.get("skills_do_dono") or {}).get(n, n) if dono else n for n in nomes]
     pac = Pacote(etapa)
     partes = []
     for nome in nomes:
@@ -44,6 +48,8 @@ def carregar(canal: dict, etapa: str) -> Pacote:
             pac.faltando.append(nome)
             continue
         arq = PASTA / nome / "SKILL.md"
+        if dono and not arq.exists():
+            arq = Path(dono) / nome / "SKILL.md"
         if not arq.exists():
             pac.faltando.append(nome)
             continue

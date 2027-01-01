@@ -47,6 +47,7 @@ checar_fatos: true
 skills:
   roteiro: [cartoon-3d-short, humanizer, metodo-viral-animado]
   julgamento: [cartoon-3d-short, animation-principles, metodo-viral-animado]
+skills_do_dono: {metodo-viral-animado: metodo-viral-maquete}   # versão do dono, cifrada (fabrica/cofre.py)
 aprovacao_humana: false
 publicar: false
 so_com_nota: true        # 27/12: abaixo da nota mínima do juiz não vai ao ar (dia sem post); pedido de qualidade exemplar

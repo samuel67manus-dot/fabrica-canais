@@ -184,6 +184,11 @@ jobs:
         run: bash massinha/prepara.sh
       - name: Testes antes de tudo
         run: python -m pytest -q tests
+      - name: Regras do dono, cifradas (só nos canais novos)
+        # 01/01: depois dos testes e só nesta máquina; se não abrir, o canal novo segue com as regras abertas
+        if: matrix.faixa.grupo == 'novos'
+        continue-on-error: true
+        run: if [ -f regras.bin ]; then python -m fabrica.cofre abrir "$RUNNER_TEMP/dono"; fi
       - name: Data alvo
         id: data
         env: { D: "${{ needs.plano.outputs.dia }}" }
@@ -219,6 +224,9 @@ jobs:
           # a faixa própria não repete a análise de todos os canais: a do canal dela sai dentro da produção
           if [ "$FAIXA_PROPRIA" != "true" ] && { [ "$CMD" = "ciclo" ] || [ "$CMD" = "conferir" ]; }; then python -m fabrica analisar || echo "análise falhou, sigo com a anterior"; fi
           python -m fabrica "$CMD" --canal "$CANAL" --data "$DIA" --plataforma "$PLATAFORMA" --real
+      - name: Nenhum trecho das regras do dono sai daqui
+        if: always() && matrix.faixa.grupo == 'novos'
+        run: if [ -n "$FABRICA_REGRAS" ]; then python -m fabrica.cofre conferir "$RUNNER_TEMP/dono" saida estado pautas series; fi
       - name: Guardar vídeos (3 dias)
         if: always()
         uses: actions/upload-artifact@v4

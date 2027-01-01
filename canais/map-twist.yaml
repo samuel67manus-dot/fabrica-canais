@@ -46,6 +46,7 @@ fontes_minimas: 2
 skills:
   roteiro: [cartoon-3d-short, humanizer, metodo-viral-animado]
   julgamento: [cartoon-3d-short, animation-principles, metodo-viral-animado]
+skills_do_dono: {metodo-viral-animado: metodo-viral-maquete}   # versão do dono, cifrada (fabrica/cofre.py)
 aprovacao_humana: false
 publicar: true           # 01/01/2027: o dono pediu os canais novos no ar; só com nota 8,0 ou mais (nota_publica)
 so_com_nota: true        # 27/12: abaixo da nota mínima do juiz não vai ao ar (dia sem post); pedido de qualidade exemplar
