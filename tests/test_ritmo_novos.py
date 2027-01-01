@@ -30,3 +30,14 @@ def test_ciclo_pula_o_dia_sem_video_do_canal(monkeypatch, tmp_path):
 
 def test_canal_no_ar_segue_todo_dia():
     for s in config.todos_canais(): assert not config.carregar_canal(s).get("dias_semana")
+
+
+def test_canal_novo_sem_motor_para_antes_de_gastar(monkeypatch, tmp_path):
+    import pytest
+    from fabrica import gancho, roteiro
+    monkeypatch.setattr(estado, "ARQ", tmp_path / "p.json"); monkeypatch.setattr(m, "pasta_video", lambda s, d: tmp_path)
+    monkeypatch.setattr(roteiro, "regras_novas", lambda c: True); gastos = []
+    monkeypatch.setattr(gancho, "escolher", lambda *a, **k: gastos.append(1))
+    monkeypatch.setattr(m.maquete, "_ffmaquete", lambda: (_ for _ in ()).throw(config.ErroFabrica("motor maquete: falta compilar")))
+    with pytest.raises(config.ErroFabrica, match="falta compilar"): m.produzir("map-twist", date(2099, 1, 5))
+    assert not gastos

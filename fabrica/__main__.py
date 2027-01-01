@@ -291,6 +291,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     avisos_leves = []
     # dono, 28/12: roteiro e prancheta são julgados antes de renderizar; nota baixa refaz só aquela etapa (canal com `etapas: true`)
     em_etapas = roteiro.regras_novas(canal) and em_maquete and not rascunho and not os.environ.get("FABRICA_SEM_ETAPAS")
+    if em_etapas and nome3d == "maquete":
+        maquete._ffmaquete()  # 01/01: sem o motor 3D na máquina, para aqui, antes de gastar uso do Claude (o canal novo não sai no visual antigo)
     regras_novas = roteiro.regras_novas(canal)  # os outros canais seguem o ciclo de sempre
     juiz_local = bool(os.environ.get("FABRICA_JUIZ_LOCAL"))
     guardado = None    # (rot, origem, cenas, palavras, duracao, nota, motivos) do roteiro já aprovado: a volta refaz só a prancheta
@@ -440,7 +442,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                                 log(f"[volta {volta}] etapa prancheta {tent}/{PRANCHETAS}: juiz {vp.nota}/10"
                                     + (f" ({'; '.join(vp.problemas)})" if vp.problemas else ""))
                                 notas_etapas.append({"volta": volta, "etapa": "prancheta", "nota": vp.nota, "problemas": vp.problemas})
-                                if vp.nota >= juiz.NOTA_APROVA:
+                                # 01/01: a meta é 8,5; na última tentativa basta a nota que já pode ir ao ar (nota_publica)
+                                if vp.nota >= (juiz.NOTA_APROVA if tent < PRANCHETAS else juiz.minimo_para_ir_ao_ar(canal)):
                                     break
                                 feedback_visual = (f"etapa prancheta: o juiz viu um quadro parado por plano e deu {vp.nota}/10 (mínimo "
                                                    f"{juiz.NOTA_APROVA}). Problemas: {'; '.join(vp.problemas)}. Corrija: {vp.correcoes}")
@@ -467,8 +470,13 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                             log(f"[volta {volta}] {e}; fico com a melhor volta")
                             break
                         except ErroFabrica as e:
-                            log(f"[2.5D] sem o motor nesta volta ({str(e)[:400]}); uso o visual antigo")
                             pr25 = None
+                            if em_etapas:  # 01/01: canal novo só vai ao ar no visual dele; motor que falhou refaz a prancheta na volta seguinte
+                                log(f"[volta {volta}] o motor 3D falhou ({str(e)[:400]}); nada de visual antigo")
+                                guardado = (rot, origem, cenas, palavras, duracao, nota, motivos)
+                                reprovou_prancheta = feedback_visual = f"o motor 3D recusou a prancheta: {str(e)[:400]}"
+                            else:
+                                log(f"[2.5D] sem o motor nesta volta ({str(e)[:400]}); uso o visual antigo")
                     if pr25 is None and not reprovou_prancheta:
                         props = montar_props(canal, cenas, palavras, "narracao.wav", duracao)
                         renderizar(props, pasta / "narracao.wav", video, rascunho=rascunho)
