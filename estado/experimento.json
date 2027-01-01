@@ -163,5 +163,37 @@
     "queda_max_pct": 5,
     "fonte_skill": "social-media-skills:experimentation-and-ab-testing (TEST: 1 variável, regra antes, >= 20% de efeito, guarda, repetir)",
     "foco_pauta": "29/12: Corte com tema corpo humano em 31/12, 01/01, 03/01 e 04/01 (2 dias no braço A e 2 no B); Tiny com hábitos de bichos comuns em todos os dias de 31/12 a 13/01 (os 2 braços igualmente). O estado marca esses dias com o campo 'foco', para separar tema de gancho na leitura."
+  },
+  "falha_do_youtube": {
+    "o_que": "O YouTube confirmou uma falha técnica que derrubou views e impressões de Shorts; marcou como corrigida em 21/12/2026.",
+    "fonte": "https://support.google.com/youtube/thread/482113939",
+    "nossos_sinais": "Tiny: 577/544/157 views (13 a 15/12), 3 e 5 (16 e 17/12), 13 a 211 (21 a 26/12) e 1.150 a 1.250 desde 27/12. Clean: 125/136/38 e depois 3 a 22. Corte: mediana 32 de 22 a 27/12. Lenda Viva e Os Sem-Manual, criados em 20 e 22/12, não caíram.",
+    "leitura": "Provável (coincidência de datas, não prova) que a queda de 16 a 26/12 em Tiny, Corte e Clean venha daí, e não do formato. Não usar esses dias para aprovar nem reprovar tema, gancho ou canal. O A/B do gancho segue até 10/01 com a regra de sempre, porque a falha pegou os 2 braços."
+  },
+  "formato_casa": {
+    "nome": "lenda-casa",
+    "inicio": "2027-01-03",
+    "videos": 6,
+    "canais": [
+      "lenda-viva",
+      "living-legend-tales"
+    ],
+    "variavel": "a história: pergunta de criança sobre um detalhe impossível em casa, em diálogo, com texto fixo no quadro 0. Duração igual à do formato antigo (30 a 42 s).",
+    "base": {
+      "views_40h_mediana": {
+        "lenda-viva": 1305,
+        "living-legend-tales": 1145
+      },
+      "maior": {
+        "lenda-viva": 1360,
+        "living-legend-tales": 1285
+      },
+      "de": "vídeos de 20 a 29/12, sem a Iara"
+    },
+    "metrica": "views na coleta mais perto de 40 h; guarda: % que ficou (estimado por minutos x 60 / duração média / views)",
+    "regra": "Fica (formato: casa) se 2 de 6 passarem de 5.000 views em um dos canais, ou se a mediana for >= 1,5x a base. Sai se nenhum passar de 2.000. No meio: mais 6 vídeos com quadro 0 refeito. Regra fixada em 01/01/2027, antes do 1º post.",
+    "ler_em": "2027-01-10",
+    "desfazer": "apagar a linha formato_teste em canais/lenda-viva.yaml",
+    "de_onde_veio": "@terroras3h: 12 de 12 Shorts entre 51 mil e 648 mil depois da mudança, contra 2,4 a 12 mil antes (117 mil e 28 mil no Natal); @AultimaLua (972 inscritos, 2D simples) 169 mil; @historietasdocentro (496 inscritos, 2D) 158 mil. Página pública dos canais, 01/01/2027."
   }
 }

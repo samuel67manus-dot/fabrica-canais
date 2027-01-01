@@ -96,6 +96,17 @@ def foco_do_dia(canal: dict, dia) -> tuple[str, str] | None:
     return None
 
 
+def proxima(banco: str, slug: str, de_hoje: str | None = None) -> str | None:
+    """1ª linha de pautas/<banco>.txt que o canal ainda não usou (banco de um formato em teste); None se acabou.
+    `de_hoje`: a pauta que o dia já tinha escolhido, se for deste banco, fica (a 2ª tentativa não gasta outra)."""
+    arq = RAIZ / "pautas" / f"{banco}.txt"
+    linhas = [l.strip() for l in arq.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")] if arq.exists() else []
+    if de_hoje and de_hoje in linhas:
+        return de_hoje
+    usadas = estado.pautas_usadas(slug)
+    return next((l for l in linhas if l.lower() not in usadas), None)
+
+
 FEITOS = ("pronto", "aprovado", "aguardando_aprovacao")
 
 
