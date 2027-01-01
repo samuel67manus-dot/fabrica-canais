@@ -65,6 +65,10 @@ motor_25d:               # 25/12: motor 2.5D com cenários próprios do canal
     (cdc_cozinha) e o banheiro (cdc_banheiro) mostram o uso em casa; a fábrica (cdc_fabrica) mostra como a coisa
     é feita; a rua (cdc_rua) mostra a coisa no bairro e de onde ela vem.
 
+# 01/01/2027: 4 dias sem produzir o Corte (mediana de 30 views); a vez dele vai para o segundo vídeo da Lenda Viva
+# (canais/segundo-lenda-viva.yaml). Nada do que já está agendado muda. Voltar antes: apague a linha.
+sem_video_em: ["2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08"]
+
 pauta_foco:              # 29/12: teste pequeno do tema corpo humano por dentro, 2 dias em cada braço do teste A/B do gancho
   nome: corpo-humano
   arquivo: corte-das-coisas-corpo-humano.txt
