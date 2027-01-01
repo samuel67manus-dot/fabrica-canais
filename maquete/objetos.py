@@ -645,6 +645,9 @@ def _bola_neve(r, c): ES.bola_neve(r, c)
 def _urso(r, c): ES.urso(r, c)
 
 
+def _batente(r, c): r_ = PT.vazio("bt", (0, 0, -.3), r); r_.scale = (.40,) * 3; PT.batente(r_, 0, 0)
+
+
 def _porteiro(r, c): PT.porteiro(r, c)
 
 

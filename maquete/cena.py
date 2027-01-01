@@ -871,14 +871,16 @@ def coisa(o, objs, p, tl, d, wq, hq, zc, dist):
             if mov == "surge": s *= back(c_) if c_ > 0 else 0
         else:  # o plugue sai da tomada na hora q, num tranco
             c_ = tl - q_ * d; k = 0 if mov == "fica" else 1 if mov == "aberta" else suaviza(c_ / .12); t_ = S(tl * 38) * .008 if mov != "fica" and k == 0 else 0; r.mexe2[0].location = (.0 + t_, -.10 - .24 * k, -.09 + .16 * k); r.mexe2[0].rotation_euler = (.5 * k, 0, .2 * k)
+            if mov == "solta": r.mexe2[0].location = (-.62, -.30, -.215); r.mexe2[0].rotation_euler = (1.2, .2, 1.1)  # largado no chão, longe da tomada
         r.location = (x, y, z); r.rotation_euler = (0, g_, math.radians(o.get("rumo") or 0)); r.scale = (s, s, s); mancha(x, y, 0, .62 * s); return
-    if o["obj"] in ("porteiro", "pensamento"):
+    if o["obj"] in ("porteiro", "pensamento", "batente"):
         s = o.get("tam", 1) * hq / 3.1; pr_ = o.get("prof") or 0; x, y, z = chao_x(o["x"], pr_, wq), pr_ * FUNDO_Y, .3 * s; r = objs[0]; mov, q_, g_ = o.get("mov", "fica"), o.get("q", 0), 0
-        if o["obj"] == "porteiro":
+        if o["obj"] == "batente": pass
+        elif o["obj"] == "porteiro":
             dz, g_ = O.PT.anima_porteiro(r, mov, tl, d, q_); z += dz * s
             if mov == "surge": z -= (1 - mola(max(0, tl - q_ * d))) * .7 * s
         else:  # flutua em cima da cabeça do 1º ator e anda com ele; 'bate' = na hora q bate na parede de cima, cai e quica
-            y -= .46 * (mov == "fica" and pr_ == 0); a_ = p["atores"][0] if p["atores"] and mov != "fica" else None; c_ = tl - q_ * d; t_ = min(tl, q_ * d) if mov == "bate" else tl; am = a_.get("mov", "fica") if a_ else "fica"
+            y -= .46 * (mov == "fica" and pr_ == 0); a_ = p["atores"][min(o.get("estrago") or 0, len(p["atores"]) - 1)] if p["atores"] and mov != "fica" else None; c_ = tl - q_ * d; t_ = min(tl, q_ * d) if mov == "bate" else tl; am = a_.get("mov", "fica") if a_ else "fica"
             if a_: ve = min(300, 640 / d) * (-1 if am.endswith("_esq") else 1) if am.startswith("anda") else 0; x, y = chao_x(a_.get("x", 540) + (t_ - d / 2) * ve, a_.get("prof") or 0, wq), (a_.get("prof") or 0) * FUNDO_Y
             z = (o.get("y", 0) if 0 < o.get("y", 0) < 400 else 134 + 31 * s) / 100; g_ = .05 * S(tl * 5); z += .03 * S(tl * 4.2); achata = 1
             if mov == "surge": s *= back(c_) if c_ > 0 else 0

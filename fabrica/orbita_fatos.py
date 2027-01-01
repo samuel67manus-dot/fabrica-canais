@@ -23,7 +23,7 @@ import numpy as np
 from pydantic import BaseModel, Field, ValidationError
 
 from . import limite, oficina, orbita, skills
-from .config import ErroFabrica, exemplo
+from .config import ErroFabrica, exemplo, regra
 from .orbita import Ator, Camera, Coisa, Desenho, Efeito, Figura, Som
 
 PLANOS = (14, 30)
@@ -46,7 +46,7 @@ CATALOGO = json.loads((Path(__file__).parent / "cenarios_25d.json").read_text(en
 class CoisaFato(Coisa):
     """objeto dos canais de fatos: no 3D ganha nome escrito e dois movimentos"""
     mov: Literal["fica", "surge", "cai", "voa_camera", "gira", "flutua", "cruza_dir", "cruza_esq", "sobe", "cresce",
-                 "treme", "balanca", "chove", "abre", "fresta", "pancada", "vem", "volta", "alarme", "ataca", "bufa", "aberta", "fecha", "enche", "encaixa", "arromba", "entra", "esvazia", "bate", "espreme", "tranca", "abre_junto", "corda", "escorrega", "dobra", "vira", "mira", "corre", "tranco", "boceja", "de_costas", "acende", "aponta", "grita", "acena", "cochicha", "espia", "pousa", "foge", "rasante", "mostra", "ergue", "grava", "xinga", "aula", "acusa", "decola"] = Field(
+                 "treme", "balanca", "chove", "abre", "fresta", "pancada", "vem", "volta", "alarme", "ataca", "bufa", "aberta", "fecha", "enche", "encaixa", "arromba", "entra", "esvazia", "bate", "espreme", "tranca", "abre_junto", "corda", "escorrega", "dobra", "vira", "mira", "corre", "tranco", "boceja", "de_costas", "acende", "aponta", "grita", "acena", "cochicha", "espia", "pousa", "foge", "rasante", "mostra", "ergue", "grava", "xinga", "aula", "acusa", "decola", "solta"] = Field(
         "fica", description="Só no 3D: na 'porta', 'abre' escancara, 'aberta' já começa aberta, 'fecha' bate sozinha em 0,4 s (abertura do vídeo), 'fresta' entreabre, 'tranca' (com estrago 6) já nasce trancada com o cadeado balançando, 'abre_junto' abre na mesma medida em que o ponteiro da 'volta' anda e 'pancada' leva batidas do outro lado; 'vem' traz do fundo até 'prof'; "
         "no 'relogio', 'volta' faz o ponteiro dar uma volta até o 12 'alarme' toca no 12 e 'corda' (com estrago 1) gira a chave de dar corda, com o ponteiro no 12; no 'mamute_velho', 'bufa' sacode a cabeça e 'ataca' corre do fundo até 'prof' e ergue a tromba; 'enche' faz os países entrarem no 'texas' (ou o Texas no 'alasca') de 'de' até 'andou'; 'encaixa' faz a 'belgica' tentar, bater e girar; no 'corvo' ('rotulo' é a cara: bravo, manso, desconfia, susto, triste, esnobe, dorme) e no 'bando' (rotulo fio, cerca, rede, fila ou longe): grita, aponta (a asa vai no 1º ator), acena, cochicha, espia, pousa, foge, rasante, 'enche' (filhote imita na hora q), 'acende' (de 'de' até 'andou' passam a gritar), 'vira' (viram a cabeça); no corvo com cartaz, 'mostra' estende o papel com a asa e 'ergue' levanta com as duas; 'grava' com estrago 8 é o olho de bem perto com o apresentador refletido; 'gaiola' cai (bate no chão na mão de quem segura) e abre (solta os sete).")
     y: int = Field(ge=-200, le=3200)
@@ -518,6 +518,9 @@ def _so_conselho(canal: dict, erro: str) -> bool:
     return bool(canal.get("etapas")) and em_3d(canal) and any(c in erro for c in CONSELHOS)
 
 
+IMAGEM = regra("imagem")  # 01/01/2027: o que o juiz cobrou nos vídeos feitos à mão; texto fora deste repositório
+
+
 def _modelo(canal: dict) -> str:
     ex = exemplo(canal["slug"]) if em_3d(canal) else {}
     if not ex:
@@ -533,7 +536,7 @@ def dirigir(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anter
     pac = skills.carregar({"skills": {"roteiro": ["fatos-25d"] + (["fotografia-e-atuacao"] if canal.get("etapas") and os.environ.get("FABRICA_SKILLS") else [])}}, "roteiro")
     if pac.faltando:
         raise ErroFabrica("falta skills/fatos-25d/SKILL.md")
-    pedido = _pedido(canal, rot, cenas, dr) + _modelo(canal)
+    pedido = _pedido(canal, rot, cenas, dr) + _modelo(canal) + (IMAGEM if tem_palco(canal) else "")
     if anterior:
         pedido += "\nPrancheta anterior (edite esta, mantenha o que está certo):\n" + anterior.model_dump_json(exclude_defaults=True) + "\n"
     if feedback:
@@ -627,7 +630,7 @@ def retocar(canal: dict, rot: dict, cenas: list[dict], pr: PranchetaFato, proble
     erros: list[str] = []
     for n in range(1, tentativas + 1):
         pedido = base + (f"\nA sua última versão foi recusada pela conferência: {'; '.join(erros[:10])}\n" if erros else "") + "\nDevolva só as trocas no esquema pedido."
-        r = (chama or juiz.chamar)(pedido, OLHAR + "\n\n" + pac.texto, Retoque, Path(pasta), o_que="retoque da prancheta", arquivo=Path(pasta).parent / "retoque-instrucoes.md")
+        r = (chama or juiz.chamar)(pedido, OLHAR + (IMAGEM if tem_palco(canal) else "") + "\n\n" + pac.texto, Retoque, Path(pasta), o_que="retoque da prancheta", arquivo=Path(pasta).parent / "retoque-instrucoes.md")
         novo = pr.model_copy(deep=True)
         erros = [f"não existe plano {t.n}" for t in r.trocas if t.n > len(novo.planos)]
         for t in r.trocas:

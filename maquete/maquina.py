@@ -66,7 +66,7 @@ def anima_maquina(r, mov, tl, d, q, ate, para=0):
         for x in (n0, n1, n2, *vs): x.scale = (0, 0, 0)
         b = suave(dt / .16) - suave((dt - .28) / .3) if mov == "volta" else 0; al.rotation_euler = (-1.25 * b, 0, 0)
         if mov == "volta":
-            k = suave((dt - .18) / .25); m.scale = (.56 * k,) * 3 if k > .01 else (0, 0, 0); m.location = (.095, -.15 - .10 * k, -.035 - .01 * k + .05 * S(math.pi * k)); m.rotation_euler = (0, 0, 0)
+            k = 1 if para & 2 else suave((dt - .18) / .25); m.scale = (.56 * k,) * 3 if k > .01 else (0, 0, 0); m.location = (.095, -.15 - .10 * k, -.035 - .01 * k + .05 * S(math.pi * k)); m.rotation_euler = (0, 0, 0)
             n0.scale = (1, 1, 1) if 0 < dt < .25 else (0, 0, 0); n0.location = (-.08, 0, .5 - .9 * max(0, dt)); gira = .05 * S(dt * 22) * math.exp(-6 * dt) if dt > 0 else 0
             c_ = suave((tl - ate * d) / .30); p.scale = (1, 1, max(.001, c_)) if c_ > .01 else (0, 0, 0)
         else: m.scale = (.46,) * 3 if para & 2 else (0, 0, 0); m.location = (.095, -.25, -.045); m.rotation_euler = (0, 0, 0); p.scale = (1, 1, 1) if para & 4 else (0, 0, 0)
