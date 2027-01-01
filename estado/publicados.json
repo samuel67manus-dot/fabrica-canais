@@ -3404,6 +3404,34 @@
         "ok": true,
         "url": "https://youtube.com/shorts/ku0VzpvXUQU"
       }
+    },
+    "2027-01-07": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-07T15:30:00Z",
+        "quando": "2027-01-01T21:24:03+00:00",
+        "titulo": "Coke once sold empty bottles on purpose, for a nickel"
+      },
+      "duracao": 31.367,
+      "nota_regua": 8.2,
+      "palavra_chave": "Coke",
+      "pauta": "Coke once sold empty bottles on purpose, for a nickel",
+      "status": "pronto",
+      "titulo": "Coke once sold empty bottles on purpose, for a nickel",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-07T15:30:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "USNsbNDItA4",
+        "ok": true,
+        "url": "https://youtube.com/shorts/USNsbNDItA4"
+      }
     }
   },
   "quem-mandou-proibir": {
