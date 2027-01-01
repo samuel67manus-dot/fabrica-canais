@@ -869,6 +869,52 @@
         "ok": true,
         "url": "https://youtube.com/shorts/DSMdWBkpmLY"
       }
+    },
+    "2027-01-03": {
+      "abre_em": "cdc_oficina",
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "+",
+        "valor": 7.0,
+        "valores": {
+          "palavras_plano": 7.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "passos",
+        "numero",
+        "passos",
+        "lista",
+        "comparacao",
+        "revelacao",
+        "passos",
+        "final"
+      ],
+      "duracao": 35.117,
+      "estrutura": "Erro comum: o jeito que quase todo mundo usa errado e por quê",
+      "foco": "corpo-humano",
+      "guardado": null,
+      "juiz_problemas": [
+        "0 s (q00): o objeto certo está aberto e o título se lê inteiro, mas Dona Lupa puxa o ar, com as mãos longe do dedo. Quem vê mudo não entende de imediato que o gesto é estalar o dedo. O dedo também ocupa só o canto inferior direito, e o buraco, que é a surpresa, fica pequeno.",
+        "3,7-6,6 s: 'Só que quem ouve o estalo jura que um osso bateu no outro' fala de uma terceira pessoa. O gancho abriu com 'você' e o erro comum deveria ser do espectador. É uma ligação morna no trecho em que o público do canal mais sai.",
+        "9e 15,3-16 s (q05): a fala diz que puxaram o dedo 'com um cabo', mas Dona Lupa está de braços cruzados no peito e a ponta do cabo fica solta ao lado dela. O puxão não se lê. O plano também repete a ação da cena anterior (13,3 s)."
+      ],
+      "juiz_versao": "v1",
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 8.1,
+      "palavra_chave": "estalar dedo",
+      "pauta": "Por dentro do dedo que estala: o barulho vem de um vazio que se abre na junta, não do osso",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Estalar dedo abre um buraco entre os ossos",
+      "voltas": 5
     }
   },
   "lenda-viva": {
@@ -4781,6 +4827,52 @@
         "ok": true,
         "url": "https://youtube.com/shorts/dIJyVw4OtZM"
       }
+    },
+    "2027-01-03": {
+      "abre_em": "tbf_quarto",
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "+",
+        "valor": 7.0,
+        "valores": {
+          "palavras_plano": 7.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "comparacao",
+        "passos",
+        "mascote",
+        "revelacao",
+        "lista",
+        "passos",
+        "passos",
+        "lista",
+        "final"
+      ],
+      "duracao": 38.895,
+      "estrutura": "POV: você é o objeto/animal e conta o que sente, na 2ª pessoa",
+      "foco": "bichos-comuns",
+      "guardado": null,
+      "juiz_problemas": [
+        "7b/9e, 2,0 a 4,1 s (q01, 3,5 s): o rato some justamente na segunda metade do gancho. A tela só tem o Bit e a cientista parados, de frente, com cara neutra. As ondas da risada aparecem cortadas atrás da cabeça da cientista e parecem uma alça ou um rabo. No mudo, 'humans can't hear it' não se entende.",
+        "7b, 6,4 a 11,1 s (q02 e q03): pela lista de cenas e pelos quadros, são três planos seguidos sem o rato (orelha, pulo no campo, microfone). Somado ao plano de 2,0 s, o protagonista fica fora da tela por cerca de 7 dos 11 primeiros segundos, o trecho em que o canal mais perde gente. Isso também enfraquece o POV 'você é o rato'.",
+        "9e, 14,1 s (q04): a fala é 'just a reflex?', mas o martelo aparece na frente do peito e do ombro do Bit, e as pernas estão dobradas e escondidas. Nesse quadro não se vê joelho nem perna subindo; parece uma martelada no peito. O teste do reflexo, que sustenta o argumento, não se lê."
+      ],
+      "juiz_versao": "v1",
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 8.5,
+      "nota_juiz": 8.1,
+      "palavra_chave": "rats laugh",
+      "pauta": "Rats laugh when you tickle them, too high for us to hear",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Rats laugh when tickled, but you can't hear it",
+      "voltas": 6
     }
   },
   "uncle-sam-said-no": {
