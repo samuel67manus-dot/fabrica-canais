@@ -1,0 +1,63 @@
+"""01/01/2027: as portas de roteiro e de quadros parados miram alto e, no fim, deixam passar o que os vídeos aprovados tiraram nelas.
+A nota que põe no ar continua sendo a do vídeo pronto."""
+import sys
+from datetime import date
+from pathlib import Path
+from types import SimpleNamespace as N
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from fabrica import __main__ as m, config, estado, gancho, juiz, orbita_fatos, roteiro  # noqa: E402
+from test_fabrica import _ciclo_falso, rot  # noqa: E402,F401
+
+DIA = date(2030, 1, 7)
+
+
+class _Pr:
+    planos = [N(trecho="a", fundo="mt_sala_mapas")]
+    model_dump_json = staticmethod(lambda **k: "{}")
+
+
+@pytest.fixture()
+def mundo(monkeypatch, tmp_path, rot):  # noqa: F811
+    w = {"textos": [], "quadros": [], "video": 8.1, "render": 0, "montadas": []}
+    _, w["feedbacks"] = _ciclo_falso(monkeypatch, tmp_path, rot, [])
+    n = [0]
+    monkeypatch.setattr(roteiro, "gerar_roteiro", lambda c, p, ctx, fb, pr: (w["feedbacks"].append(fb), rot.model_copy(update={"titulo": f"T{len(w['feedbacks'])}"}))[1:] + ("claude-code",))
+    monkeypatch.setattr(m, "narrar", lambda cenas, canal, dest: (n.__setitem__(0, n[0] + 1), Path(dest).write_text(f"voz{n[0]}"), ([{**x, "inicio": i * 5.0, "duracao": 5.0} for i, x in enumerate(cenas)], [], 36.0))[2])
+    monkeypatch.setattr(roteiro, "regras_novas", lambda c: True); monkeypatch.setattr(roteiro, "validar_roteiro", lambda *a, **k: [])
+    monkeypatch.setattr(roteiro, "consertar_gancho", lambda *a: False); monkeypatch.setattr(gancho, "escolher", lambda *a, **k: None)
+    monkeypatch.setattr(m.maquete, "_ffmaquete", lambda: "x"); monkeypatch.setattr(m.maquete, "parados", lambda p, pasta: [{"plano": 1}])
+    monkeypatch.setattr(orbita_fatos, "montar", lambda *a, **k: (w["montadas"].append(a[3]), _Pr())[1])
+    monkeypatch.setattr(orbita_fatos, "props", lambda *a, **k: {"planos": [], "wav": Path(a[6]).read_text()}); monkeypatch.setattr(orbita_fatos, "ritmo", lambda p: "")
+    monkeypatch.setattr(orbita_fatos, "cenas_juiz", lambda *a: [])
+    monkeypatch.setattr(m.maquete, "renderizar", lambda p, wav, v, rascunho=False: (w.update(render=w["render"] + 1, wav=p["wav"]), Path(v).write_bytes(b"v")))
+    et = lambda x: juiz.VereditoEtapa(nota=x[0] if isinstance(x, tuple) else x, problemas=["p"], correcoes="c", erro_de_fato=isinstance(x, tuple))
+    monkeypatch.setattr(juiz, "julgar_roteiro", lambda *a, **k: et(w["textos"].pop(0))); monkeypatch.setattr(juiz, "julgar_prancheta", lambda *a, **k: et(w["quadros"].pop(0)))
+    monkeypatch.setattr(juiz, "julgar", lambda *a, **k: (juiz.Veredito(nota=w["video"], problemas=["p"], correcoes="c", erro_de_fato=False), []))
+    monkeypatch.setattr(m, "ITERACOES", 2); monkeypatch.setattr(m, "alertar", lambda t: None); monkeypatch.setattr(m.limite, "motivo", lambda *a, **k: "")
+    return w
+
+
+def test_segue_com_o_melhor_roteiro_e_a_narracao_dele(mundo):
+    mundo |= {"textos": [7.9, 7.3], "quadros": [7.4, 7.1, 7.0]}
+    r = m.produzir("map-twist", DIA)
+    assert r["titulo"] == "T1" and mundo["wav"] == "voz1" and mundo["render"] == 1 and r["status"] == "pronto" and r["nota_juiz"] == 8.1
+
+
+def test_roteiro_fraco_ou_com_erro_de_fato_nao_passa(mundo):
+    mundo |= {"textos": [7.4, (7.9,)], "quadros": []}
+    with pytest.raises(config.ErroFabrica, match="etapa roteiro"): m.produzir("map-twist", DIA)
+    assert mundo["render"] == 0
+
+
+def test_quadros_abaixo_do_piso_nao_sao_renderizados(mundo):
+    mundo |= {"textos": [8.1], "quadros": [5.0, 7.2, 6.0] * 2}
+    with pytest.raises(config.ErroFabrica, match="etapa prancheta"): m.produzir("map-twist", DIA)
+    assert mundo["render"] == 0 and "7.2/10" in mundo["montadas"][2]
+
+
+def test_porta_aberta_nao_poe_no_ar_video_abaixo_de_8(mundo):
+    mundo |= {"textos": [8.1, 8.1], "quadros": [7.8] * 2, "video": 7.9}
+    assert m.produzir("map-twist", DIA)["status"] == "abaixo_da_nota"

@@ -121,6 +121,13 @@ def parar_cedo(sem_subir: int, melhor) -> bool:
 # Dono, 28/12: roteiro passa à prancheta com 8,0 (no texto, 4 dos 5 Shorts fortes de referência ficam abaixo de 8,5; o de
 # 10 M de views tira 8,0). Prancheta e vídeo pronto seguem em 8,5 (juiz.NOTA_APROVA). Uma etapa por vez.
 NOTA_ROTEIRO = float(os.environ.get("FABRICA_NOTA_ROTEIRO", "8.0"))
+# 01/01/2027: as portas foram medidas com os três vídeos que o juiz aprovou prontos (8,4, 8,1 e 8,5). O texto deles tira 8,2, 7,4 e 8,3, e
+# os quadros parados 7,5, 7,7 e 7,9: quadro parado perde movimento, som e ritmo. Com 8,5 nos quadros, nenhum dos três teria existido.
+# A porta mira o alto e, no fim das tentativas, deixa passar o que esses vídeos tiraram. Ir ao ar continua com a nota do vídeo pronto.
+PISO_ROTEIRO = float(os.environ.get("FABRICA_PISO_ROTEIRO", "7.5"))       # depois de VOLTAS_ROTEIRO, segue a melhor versão a partir daqui
+VOLTAS_ROTEIRO = 2
+NOTA_PRANCHETA = float(os.environ.get("FABRICA_NOTA_PRANCHETA", "7.8"))
+PISO_PRANCHETA = float(os.environ.get("FABRICA_PISO_PRANCHETA", "7.3"))   # na última tentativa da volta
 
 
 class _PranchetaReprovada(Exception):
@@ -299,6 +306,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
     juiz_local = bool(os.environ.get("FABRICA_JUIZ_LOCAL"))
     guardado = None    # (rot, origem, cenas, palavras, duracao, nota, motivos) do roteiro já aprovado: a volta refaz só a prancheta
     notas_etapas = []
+    melhor_escrito = None  # (nota do juiz, (rot, origem, cenas, palavras, duracao, nota, motivos)) da melhor versão sem erro de fato, com a narração guardada
     melhor_roteiro = None  # (nota, texto da versão, problemas, correções): a reescrita parte da melhor versão, não da última
     contexto_escritor, texto_ok = contexto, ""
     if em_etapas:
@@ -412,11 +420,19 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                             else:
                                 piorou = (f"A última reescrita caiu para {vr.nota} porque: {'; '.join(vr.problemas[:3])}. "
                                           "Não repita isso. Volte à melhor versão (abaixo) e mude só o que o juiz apontou nela.\n")
+                            if not vr.erro_de_fato and (melhor_escrito is None or vr.nota >= melhor_escrito[0]):
+                                shutil.copy(pasta / "narracao.wav", pasta / "narracao-melhor.wav")
+                                melhor_escrito = (vr.nota, (rot, origem, cenas, palavras, duracao, nota, motivos))
                             b = melhor_roteiro
                             feedback = (f"{fato}etapa roteiro: nota do juiz {b[0]}/10 (mínimo {NOTA_ROTEIRO} nesta porta; nada foi renderizado). {piorou}"
                                         f"Problemas: {'; '.join(b[2])}. Corrija: {b[3]}"
                                         "\nMelhor versão até agora (edite esta, mantenha o que o juiz não criticou e continue dentro do "
                                         "orçamento de palavras):\n" + b[1])
+                            if volta >= VOLTAS_ROTEIRO and melhor_escrito and melhor_escrito[0] >= PISO_ROTEIRO:
+                                shutil.copy(pasta / "narracao-melhor.wav", pasta / "narracao.wav")
+                                rot, origem, cenas, palavras, duracao, nota, motivos = melhor_escrito[1]
+                                segue, feedback = True, ""
+                                log(f"[volta {volta}] sigo com o melhor roteiro até aqui (juiz {melhor_escrito[0]}); quem decide se vai ao ar é a nota do vídeo")
                 if segue:
                     pr25, cenas_vis, reprovou_prancheta = None, cenas, ""
                     if motor_25d:  # motor 2.5D do canal (fabrica/orbita_fatos.py); se falhar, o visual antigo com o mesmo roteiro
@@ -445,16 +461,16 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                                 log(f"[volta {volta}] etapa prancheta {tent}/{PRANCHETAS}: juiz {vp.nota}/10"
                                     + (f" ({'; '.join(vp.problemas)})" if vp.problemas else ""))
                                 notas_etapas.append({"volta": volta, "etapa": "prancheta", "nota": vp.nota, "problemas": vp.problemas})
-                                if vp.nota >= juiz.NOTA_APROVA:
+                                if vp.nota >= NOTA_PRANCHETA:
                                     break
                                 if melhor_pr is None or vp.nota >= melhor_pr[0]:
                                     melhor_pr, caiu = (vp.nota, pr25, p25, vp.problemas, vp.correcoes), ""
                                 else:
                                     caiu = f" A última tentativa caiu para {vp.nota} porque: {'; '.join(vp.problemas[:3])}. Não repita isso: parta da prancheta abaixo."
                                 feedback_visual = (f"etapa prancheta: o juiz viu um quadro parado por plano e deu {melhor_pr[0]}/10 (mínimo "
-                                                   f"{juiz.NOTA_APROVA}). Problemas: {'; '.join(melhor_pr[3])}. Corrija: {melhor_pr[4]}{caiu}")
+                                                   f"{NOTA_PRANCHETA}). Problemas: {'; '.join(melhor_pr[3])}. Corrija: {melhor_pr[4]}{caiu}")
                                 if tent == PRANCHETAS:
-                                    if melhor_pr[0] >= juiz.minimo_para_ir_ao_ar(canal):  # a meta é 8,5; no fim basta a nota que já pode ir ao ar
+                                    if melhor_pr[0] >= PISO_PRANCHETA:
                                         pr25, p25 = melhor_pr[1:3]
                                         break
                                     raise _PranchetaReprovada(melhor_pr[1], feedback_visual)
