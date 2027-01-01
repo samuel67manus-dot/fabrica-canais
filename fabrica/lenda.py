@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import time
+from datetime import timedelta
 from pathlib import Path
 from typing import Literal
 
@@ -25,7 +26,7 @@ import soundfile as sf
 from pydantic import BaseModel, Field, ValidationError
 
 from . import estado, juiz, limite, orbita, pauta, pendente, prazo
-from .config import ErroFabrica, carregar_canal, pasta_video
+from .config import ErroFabrica, carregar_canal, pasta_video, no_dia
 from .qualidade import checar_video
 from .render import capa, renderizar
 
@@ -614,7 +615,7 @@ def _uma_volta(rot: RoteiroLenda, lang: str, canal: dict, pasta: Path, rascunho:
 
 
 def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None = None) -> dict:
-    canal = carregar_canal(slug)
+    canal = no_dia(carregar_canal(slug), dia)
     lang = "pt" if canal["idioma"].lower().startswith("pt") else "en"
     reg = estado.registro(slug, dia.isoformat())
     pasta = pasta_video(slug, dia)
@@ -642,6 +643,8 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         if fmt == "casa" and not (pauta_forcada or casa):
             print("[lenda] acabaram as pautas do formato 'casa'; sigo no formato antigo", flush=True)
             fmt, parte = "primeira", 0
+        if canal.get("pautas_em_ordem") and not casa:
+            casa = pauta.proxima(banco, slug, reg.get("pauta"))
         tema = pauta_forcada or casa or reg.get("pauta") or pauta.escolher({**canal, "slug": banco})
     print(f"[produzir] {slug} {dia}: pauta = {tema}", flush=True)
     if fmt == "nasceu":
@@ -652,7 +655,7 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
     try:
         from . import analise
 
-        contexto = analise.brief(slug)
+        contexto = analise.brief(canal.get("segundo_de") or slug)
     except Exception:
         pass
     # o juiz foi escrito para explainers de objeto; este formato é outro
@@ -676,7 +679,7 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         "sobre o fato mais estranho dele vale como o item 7c (mostra algo que o espectador sente: estranheza). ") + (
         "O 'objeto' do item 7a é o personagem na tela. É folclore/mito: 'dizem'/'contam' não é erro de fato.")
 
-    dr = orbita.direcao(dia)
+    dr = orbita.direcao(dia + timedelta(days=3) if canal.get("segundo_de") else dia)  # o 2º do dia não sai com a cara do 1º
     v6, pr, arq_pr, inicio = canal.get("visual") == "orbita-v6", None, pasta / "prancheta.json", time.time()
     if v6:
         contexto += (" Visual: um plano por pedaço de fala (1 a 2 s), pose que troca rápido e assenta, legenda de 1 ou 2 "

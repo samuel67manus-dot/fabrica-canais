@@ -62,7 +62,7 @@ export const pose = (fig: Fig, chaves: CP[], d: number, t: number, J: Jeito, ab:
     for (const c of [CICLOS[k.corpo], CICLOS[k.rosto]]) if (c) for (const [ch, v] of Object.entries(c(t - T))) n[ch] += (v as number) * peso; });
   const f = 2 * Math.PI * J.f * t, vive = 1 - Math.min(1, ar / 60);
   n.ey += Math.sin(f) * J.resp - 0.03 * batida(t) * (anda ? 0 : 1); n.ex -= Math.sin(f) * J.resp * 0.5; n.inc += J.inc * (n.v < 0 ? -1 : 1) * 0.6 + Math.sin(f * 0.5 + 1) * J.ginga * 0.4 * vive; n.ag += J.ag;
-  n.cab += Math.sin(f * 0.5) * 1.6 + (o.boca === "fala" ? ab * 4 - 1.5 : 0); n.ey1 += Math.sin(f - 0.7) * 7; n.ey2 += Math.sin(f - 1.1) * 7; n.y -= o.boca === "fala" ? ab * 5 : 0;
+  n.cab += Math.sin(f * 0.5) * 1.6 + (o.boca === "fala" || o.boca === "fala_tensa" ? ab * 4 - 1.5 : 0); n.ey1 += Math.sin(f - 0.7) * 7; n.ey2 += Math.sin(f - 1.1) * 7; n.y -= o.boca === "fala" || o.boca === "fala_tensa" ? ab * 5 : 0;
   // pisca quando vira o rosto; olho fechado por 3 quadros
   if (ks.some((k, i) => i && Math.abs(k.P.v - ks[i - 1].P.v) > 0.35 && t > k.T - 0.02 && t < k.T + 0.08)) { n.pal = Math.max(n.pal, 0.95); n.pal2 = Math.max(n.pal2, 0.95); }
   const lim = (c: string, a: number, b: number) => { n[c] = Math.max(a, Math.min(b, n[c])); };

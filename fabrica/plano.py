@@ -21,7 +21,11 @@ FINAIS = ("abaixo_da_nota", "bloqueado_fato")  # dia sem post por escolha (so_co
 
 
 def dia_do_canal(canal: dict, dia) -> bool:
-    """01/01/2027: `dias_semana` no yaml (1 = segunda … 7 = domingo) diz em que dias o canal tem vídeo. Sem o campo, todo dia."""
+    """01/01/2027: `dias_semana` no yaml (1 = segunda … 7 = domingo) diz em que dias o canal tem vídeo. Sem o campo, todo dia.
+    `so_nos_dias` e `sem_video_em` são listas de datas ("2027-01-05"): só nelas, ou em todas menos elas."""
+    d = dia.isoformat()
+    if d in map(str, canal.get("sem_video_em") or []) or (canal.get("so_nos_dias") and d not in map(str, canal["so_nos_dias"])):
+        return False
     dias = canal.get("dias_semana")
     return not dias or dia.isoweekday() in dias
 

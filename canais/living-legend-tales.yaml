@@ -27,6 +27,22 @@ estilo: >
   what is said, with humour. Write lines made of things that can be drawn (object, action, place), nothing abstract.
   Hook = the character's strangest fact in the first second; big number with a year/amount; twist;
   ending that loops into the start. Audience: folklore and mythology fans, 13-35.
+# 01/01/2027: de 04 a 08/01 o canal sai do teste 'casa' e escreve o próprio roteiro: gigante de lenda com problema absurdo, em 1ª pessoa.
+# Por quê, medida e prazo: estado/experimento.json, bloco gigantes. Depois volta sozinho ao par. Parar antes: apague este bloco.
+no_periodo:
+  de: "2027-01-04"
+  ate: "2027-01-08"
+  troca:
+    par: null
+    pautas: living-legend-gigantes
+    pautas_em_ordem: true
+    estilo: >
+      Hoje quem conta é um GIGANTE de lenda, em 1ª pessoa, e a história é um problema absurdo causado pelo tamanho dele. A batida 1 já diz e
+      mostra o problema, com uma coisa comum minúscula ao lado dele (casa, barco, cama, gente). Depois o problema piora em 3 passos, cada um
+      maior e mais ridículo; ele tenta resolver e a tentativa estraga outra coisa; o fato da lenda é a causa ou a saída; a última frase volta
+      ao problema do começo. Ele quer uma coisa simples (dormir, sentar, passar pela porta) e não é vilão. Humor seco, nada de lista de
+      fatos. `personagem` com corpo de gigante. Toda frase se desenha: objeto, ação, lugar. História, falas e título próprios, sem imitar
+      série de outro canal. Público: curiosos de mitologia, 13 a 35 anos; o inglês é o idioma principal deste roteiro.
 checar_fatos: true
 aprovacao_humana: false
 publicar: true             # dono, 20/12/2026: "retire o bloqueio de publicacao" (sem a porta dos 20 primeiros aprovados)

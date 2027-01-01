@@ -78,7 +78,7 @@ def enviar(canal: dict, video: Path, meta: dict, quando: datetime) -> dict:
     esperado = canal["youtube"].get("channel_id")
     if not esperado:
         raise ErroFabrica(f"{canal['slug']}: youtube.channel_id vazio no yaml")
-    tok = central.token("youtube", canal["slug"])["access_token"]
+    tok = central.token("youtube", canal.get("segundo_de") or canal["slug"])["access_token"]
     # trava de segurança: o token precisa ser do canal certo
     real = _canal_do_token(tok)
     if real != esperado:

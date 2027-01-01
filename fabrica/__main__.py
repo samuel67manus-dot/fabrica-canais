@@ -23,7 +23,7 @@ from pathlib import Path
 
 from . import analise, central, config, corte, efeitos, estado, gancho, juiz, maquete, medir, oficina, orbita_fatos, pauta, roteiro, skills
 from .alerta import alertar
-from .config import ErroFabrica, canais_ativos, canais_cadastrados, canal_completo, grupo_canal, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
+from .config import ErroFabrica, canais_ativos, canais_cadastrados, canal_completo, grupo_canal, irmaos, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
 from .serie import SemEpisodio
 from .render import capa, lottie_do_emoji, montar_props, renderizar
@@ -724,8 +724,9 @@ def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
         log(f"[publicar] {slug} {dia} {plataforma}: já enviado")
         return reg
     tema_dia = (reg.get("pauta") or "").strip().lower()
-    for outro_dia, r in estado.ler().get(slug, {}).items():
-        if outro_dia != dia.isoformat() and tema_dia and (r.get("pauta") or "").strip().lower() == tema_dia \
+    do_canal = [(s, d, r) for s in irmaos(slug) for d, r in estado.ler().get(s, {}).items() if (s, d) != (slug, dia.isoformat())]
+    for _, outro_dia, r in do_canal:   # com a fila do segundo vídeo do dia, se o canal tem uma
+        if tema_dia and (r.get("pauta") or "").strip().lower() == tema_dia \
                 and (r.get(plataforma) or {}).get("ok"):
             raise ErroFabrica(f"{slug} {dia}: pauta repetida (já enviada em {outro_dia}): não publico duas vezes")
     if reg.get("status") == "aguardando_aprovacao":
@@ -753,9 +754,9 @@ def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
 
         # 19/12: 8 Shorts do Corte saíram com ~2 min de intervalo e todos ficaram em 0. Nunca 2 no mesmo canal
         # com menos de INTERVALO_MIN_H horas.
-        for outro_dia, r in estado.ler().get(slug, {}).items():
+        for _, outro_dia, r in do_canal:
             ag = (r.get("youtube") or {}).get("agendado_para")
-            if outro_dia != dia.isoformat() and ag:
+            if ag:
                 from datetime import datetime as _dt
 
                 dif = abs((_dt.fromisoformat(ag.replace("Z", "+00:00")) - quando).total_seconds()) / 3600
@@ -896,6 +897,8 @@ def conferir(slug: str, dia, real: bool) -> str:
         return "ok"
     if not carregar_canal(slug).get("youtube"):
         return "sem youtube"
+    if not dia_do_canal(carregar_canal(slug), dia) and not pendente.espera(reg):
+        return "não é dia de vídeo deste canal"
     motivo = reg.get("status") or "sem vídeo"
     tentativas = int((reg.get("conferencia") or {}).get("tentativas", 0)) + 1
     if tentativas > 3:

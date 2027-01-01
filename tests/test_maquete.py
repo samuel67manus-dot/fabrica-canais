@@ -309,7 +309,7 @@ def test_tempo_exato_da_palavra_so_nos_canais_3d(monkeypatch, tmp_path):
         exato = False
         def __init__(self, *a): pass
         def falar(self, texto): vistos["exato"] = self.exato; return voz.np.zeros(voz.TAXA, dtype=voz.np.float32), None
-    monkeypatch.setattr(voz, "Voz", Falsa)
+    monkeypatch.setattr(voz, "Voz", Falsa); monkeypatch.setenv("FABRICA_VOZ", "teste")   # na rodada do Corte a voz H já está instalada e entrava aqui no lugar da falsa
     tiny = (config.carregar_canal("tiny-big-facts")["motor_25d"].get("motor") == "massinha")
     for slug, quer in (("corte-das-coisas", False), ("tiny-big-facts", tiny), ("map-twist", True)):
         voz.narrar([{"fala": "um dois"}], config.carregar_canal(slug), tmp_path / "v.wav"); assert vistos["exato"] is quer

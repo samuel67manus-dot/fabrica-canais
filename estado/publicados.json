@@ -2576,6 +2576,34 @@
         "ok": true,
         "url": "https://youtube.com/shorts/GOm3j3zN3Ww"
       }
+    },
+    "2027-01-06": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-07T01:10:00Z",
+        "quando": "2027-01-01T21:21:55+00:00",
+        "titulo": "These deer still won't cross a fence that isn't there"
+      },
+      "duracao": 27.777,
+      "nota_regua": 8.0,
+      "palavra_chave": "deer",
+      "pauta": "These deer still won't cross a fence that isn't there",
+      "status": "pronto",
+      "titulo": "These deer still won't cross a fence that isn't there",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-07T01:10:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "ozIjAHn8CQc",
+        "ok": true,
+        "url": "https://youtube.com/shorts/ozIjAHn8CQc"
+      }
     }
   },
   "os-sem-manual": {
@@ -3375,6 +3403,34 @@
         "id": "ku0VzpvXUQU",
         "ok": true,
         "url": "https://youtube.com/shorts/ku0VzpvXUQU"
+      }
+    },
+    "2027-01-07": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-07T15:30:00Z",
+        "quando": "2027-01-01T21:24:03+00:00",
+        "titulo": "Coke once sold empty bottles on purpose, for a nickel"
+      },
+      "duracao": 31.367,
+      "nota_regua": 8.2,
+      "palavra_chave": "Coke",
+      "pauta": "Coke once sold empty bottles on purpose, for a nickel",
+      "status": "pronto",
+      "titulo": "Coke once sold empty bottles on purpose, for a nickel",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-07T15:30:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "USNsbNDItA4",
+        "ok": true,
+        "url": "https://youtube.com/shorts/USNsbNDItA4"
       }
     }
   },
