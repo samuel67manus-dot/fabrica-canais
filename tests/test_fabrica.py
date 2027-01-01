@@ -291,10 +291,10 @@ def test_ciclo_no_maximo_3_e_guarda_a_melhor(monkeypatch, tmp_path, rot):
     assert (tmp_path / "tiny-big-facts" / "2026-12-25" / "video.mp4").read_bytes() == b"v2"  # vídeo da volta 2
 
 
-def test_sem_juiz_segue_o_melhor(monkeypatch, tmp_path, rot):
+def test_sem_juiz_o_video_espera_a_nota(monkeypatch, tmp_path, rot):
     m, fbs = _ciclo_falso(monkeypatch, tmp_path, rot, [None])
     res = m.produzir("tiny-big-facts", date(2026, 12, 25))
-    assert res["status"] == "pronto" and res["nota_juiz"] is None and len(fbs) == 1
+    assert res["status"] == "aguardando_juiz" and res["nota_juiz"] is None and len(fbs) == 1  # 01/01: sem nota não vai ao ar
 
 
 def test_caso_real_ainda_espera_ok(monkeypatch, tmp_path, rot):
@@ -482,7 +482,7 @@ def test_nao_agenda_em_rajada(monkeypatch, tmp_path):
     from fabrica import __main__ as m
     monkeypatch.setattr(m, "pasta_video", lambda s, d: tmp_path)
     (tmp_path / "video.mp4").write_bytes(b"v")
-    (tmp_path / "meta.json").write_text(json.dumps({"titulo": "t", "descricao": "d"}))
+    (tmp_path / "meta.json").write_text(json.dumps({"titulo": "t", "descricao": "d", "nota_juiz": 7.0}))
     regs = {"tiny-big-facts": {"2030-12-20": {"status": "pronto"},
                                "2030-12-21": {"youtube": {"ok": True, "agendado_para": "2030-12-20T23:30:00Z"}}}}
     monkeypatch.setattr(m.estado, "ler", lambda: regs)
@@ -595,7 +595,7 @@ def test_tiktok_publica_a_completa_e_youtube_a_curta(monkeypatch, tmp_path):
     (pasta / "completa").mkdir(parents=True)
     for p, t in ((pasta, "curta"), (pasta / "completa", "completa")):
         (p / "video.mp4").write_bytes(b"v")
-        (p / "meta.json").write_text(json.dumps({"titulo": t}))
+        (p / "meta.json").write_text(json.dumps({"titulo": t, "nota_juiz": 7.0}))
     monkeypatch.setattr(m, "pasta_video", lambda s, d: pasta)
     monkeypatch.setattr(estado, "registro", lambda s, d: {"status": "pronto", "completa": {"status": "pronto", "duracao": 70.0}})
     vistos = []
@@ -629,7 +629,7 @@ def test_video_de_rodada_anterior_recupera_estado_sem_refazer(monkeypatch, tmp_p
     pasta = tmp_path / "tiny-big-facts" / "2026-12-20"
     pasta.mkdir(parents=True)
     (pasta / "video.mp4").write_bytes(b"v")
-    (pasta / "meta.json").write_text(json.dumps({"pauta": "Archerfish", "titulo": "T", "duracao": 35.0, "cenas": [{"tipo": "gancho"}]}))
+    (pasta / "meta.json").write_text(json.dumps({"pauta": "Archerfish", "titulo": "T", "duracao": 35.0, "nota_juiz": 7.0, "cenas": [{"tipo": "gancho"}]}))
     res = m.produzir("tiny-big-facts", date(2026, 12, 20), pauta_forcada="Archerfish")
     assert res["status"] == "pronto" and res["recuperado_do_artefato"] and fbs == []
 
@@ -887,7 +887,7 @@ def test_horario_passado_vira_daqui_a_15_min(monkeypatch, tmp_path):
     from fabrica import __main__ as m
     monkeypatch.setattr(m, "pasta_video", lambda s, d: tmp_path)
     (tmp_path / "video.mp4").write_bytes(b"v")
-    (tmp_path / "meta.json").write_text(json.dumps({"titulo": "t", "descricao": "d"}))
+    (tmp_path / "meta.json").write_text(json.dumps({"titulo": "t", "descricao": "d", "nota_juiz": 7.0}))
     monkeypatch.setattr(m.estado, "ler", lambda: {})
     monkeypatch.setattr(m.estado, "registro", lambda s, d: {"status": "pronto"})
     monkeypatch.setattr(m, "pode_publicar", lambda c, r: (False, "ensaio"))

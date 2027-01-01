@@ -24,7 +24,7 @@ import numpy as np
 import soundfile as sf
 from pydantic import BaseModel, Field, ValidationError
 
-from . import estado, juiz, orbita, pauta, prazo
+from . import estado, juiz, limite, orbita, pauta, pendente, prazo
 from .config import ErroFabrica, carregar_canal, pasta_video
 from .qualidade import checar_video
 from .render import capa, renderizar
@@ -311,9 +311,9 @@ def gerar(canal: dict, tema: str, feedback: str = "", anterior: RoteiroLenda | N
     try:
         saida = json.loads(r.stdout)
     except json.JSONDecodeError:
-        raise ErroFabrica(f"Claude Code sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
+        raise limite.erro(f"Claude Code sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
     if saida.get("is_error") or saida.get("subtype") not in (None, "success"):
-        raise ErroFabrica(f"Claude Code falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
+        raise limite.erro(f"Claude Code falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
     try:
         return RoteiroLenda.model_validate(saida.get("structured_output")).model_copy(update={"formato": formato})
     except ValidationError as e:
@@ -520,7 +520,7 @@ def _uma_volta(rot: RoteiroLenda, lang: str, canal: dict, pasta: Path, rascunho:
             res["reprovacao"] = (f"ERRO DE FATO: {ver.erro_de_fato_qual}. " if ver.erro_de_fato else "") + \
                 f"nota do juiz {ver.nota}/10. Problemas: {'; '.join(ver.problemas)}. Corrija: {ver.correcoes}"
     except ErroFabrica as e:
-        print(f"[lenda] juiz indisponível ({e}); segue sem a nota", flush=True)
+        print(f"[lenda] juiz indisponível ({e}); o vídeo espera a nota", flush=True)
     return res
 
 
@@ -608,6 +608,11 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
                         pr = orbita.montar(rot, dr=dr)
                 else:
                     pr = orbita.montar(rot, feedback if pr else "", pr, dr=dr)
+            except limite.LimiteClaude as e:  # 01/01: sem uso do Claude não troca de visual; fica a volta julgada ou a próxima rodada
+                historico.append({"volta": volta, "sem_prancheta": str(e)[:200]})
+                if melhor:
+                    break
+                raise
             except (ErroFabrica, ValidationError) as e:
                 print(f"[lenda] sem prancheta ({str(e)[:200]}); uso o visual antigo nesta volta", flush=True)
                 pr = None
@@ -631,6 +636,9 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
             break
         if melhor and prazo.passou((time.time() - inicio) / volta):  # 29/12: fatia do canal na rodada
             print("[lenda] mais uma volta passaria do tempo deste canal na rodada; fico com a melhor volta", flush=True)
+            break
+        if melhor and (falta := limite.motivo()):
+            print(f"[lenda] {falta}; fico com a melhor volta", flush=True)
             break
     if melhor is None:
         raise ErroFabrica(f"nenhuma volta da lenda passou: {feedback}")
@@ -659,7 +667,10 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
     status = "aguardando_aprovacao" if canal.get("aprovacao_humana") else "pronto"
     if (res["juiz"] or {}).get("erro_de_fato"):
         status = "bloqueado_fato"
+    sem_nota = meta["nota_juiz"] is None
+    if sem_nota:
+        status = pendente.AGUARDA
     print(f"[produzir] {slug} {dia}: {status}, {res['duracao']:.1f} s, juiz {meta['nota_juiz']}, \"{pac.titulo}\"", flush=True)
     return estado.atualizar(slug, dia.isoformat(), pauta=tema, status=status, titulo=pac.titulo,
-                            nota_juiz=meta["nota_juiz"], juiz_versao=meta["juiz_versao"], duracao=res["duracao"], roteiro_por=meta["roteiro_por"],
+                            nota_juiz=meta["nota_juiz"], juiz_versao=meta["juiz_versao"], duracao=res["duracao"], roteiro_por=meta["roteiro_por"], guardado=pendente.onde() if sem_nota else None,
                             voltas=len(historico), metodo=res["visual"], motor_voz=res["motor_voz"], **(serie or ({"formato": None, "serie_parte": None} if estado.ler().get(slug, {}).get(dia.isoformat(), {}).get("formato") else {})))  # refeito fora da série perde a marca: o Leprechaun de 26/12 gastou a Parte 1 assim

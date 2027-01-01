@@ -1,8 +1,9 @@
 """Método "serie" (Os Sem-Manual): minissérie com história em ordem, elenco fixo e prancheta já dirigida.
 
 Cada episódio é um arquivo series/<slug>/epNN.json (falas, planos, título, descrição). Aqui a nuvem só narra, abre o
-tempo das cenas sem narração, renderiza, checa e devolve para a agenda. Não há escritor nem juiz: o roteiro é ficção
-fechada e foi julgado antes de entrar na fila. Fila vazia = dia sem vídeo, nunca erro."""
+tempo das cenas sem narração, renderiza, checa, pede a nota do juiz e devolve para a agenda. O roteiro é ficção fechada.
+01/01/2027: todo episódio tem nota, mas ela não barra nem troca a ordem; sem nota, o episódio espera. Fila vazia = dia sem
+vídeo, nunca erro."""
 from __future__ import annotations
 
 import json
@@ -12,9 +13,10 @@ from types import SimpleNamespace as N
 import numpy as np
 import soundfile as sf
 
-from . import estado, lenda, orbita
+from . import estado, juiz, lenda, orbita, pendente
 from .alerta import alertar
-from .config import RAIZ, ErroFabrica, carregar_canal, pasta_video
+from .config import RAIZ, ErroFabrica, carregar_canal, hoje_sp, pasta_video
+from .limite import EsperaNota
 from .qualidade import checar_video, minimo_do_canal
 from .render import capa, renderizar
 
@@ -44,6 +46,9 @@ def escolher(slug: str, dia: str) -> int:
                 if (r.get("youtube") or {}).get("ok") and d != dia}
     if any(d > dia for d in enviados.values()):
         raise SemEpisodio(f"{slug} {dia}: já há episódio agendado para depois; pulo o dia para não trocar a ordem")
+    antes = [d for d, r in estado.ler().get(slug, {}).items() if hoje_sp().isoformat() <= d < dia and r.get("status") == pendente.AGUARDA]
+    if antes:  # o de hoje ainda espera a nota: adiantar o de amanhã mandaria o mesmo episódio nos dois dias
+        raise EsperaNota(f"{slug} {dia}: o episódio de {antes[0]} ainda espera a nota do juiz; este vem depois dele")
     fila = [n for n in episodios(slug) if pauta_de(slug, n) not in enviados]
     try:
         escreve = bool(carregar_canal(slug).get("escrever_episodios"))
@@ -146,10 +151,19 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     meta = {k: ep.get(k) for k in ("titulo", "descricao", "tags", "hashtags", "palavra_chave")}
     meta |= {"pauta": pauta, "episodio": n, "roteiro_por": "serie", "metodo": "serie", "duracao": total,
              "motor_voz": motor, "nota_juiz": None, "falas": ep["falas"]}
+    cenas = [{"tipo": f"{p.get('fundo')}/{p.get('quadro')}", "inicio": round(q["t"], 2), "duracao": round(q["d"], 2),
+              "texto": p.get("piada") or "", "fala": p.get("tr") or ""} for p, q in zip(ep["planos"], props["planos"])]
+    try:
+        ver, _ = juiz.julgar(canal, meta, cenas, video, total)
+        meta |= {"nota_juiz": ver.nota, "juiz_versao": juiz.versao_ativa(), "juiz": ver.model_dump()}
+    except ErroFabrica as e:
+        print(f"[serie] juiz indisponível ({e}); o episódio fica guardado até ele responder", flush=True)
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    status = "aguardando_aprovacao" if canal.get("aprovacao_humana") else "pronto"
-    print(f"[produzir] {slug} {dia}: {status}, {total:.1f} s, \"{ep['titulo']}\"", flush=True)
-    return estado.atualizar(slug, chave, pauta=pauta, episodio=n, status=status, titulo=ep["titulo"], nota_juiz=None,
+    sem_nota = meta["nota_juiz"] is None
+    status = pendente.AGUARDA if sem_nota else "aguardando_aprovacao" if canal.get("aprovacao_humana") else "pronto"
+    print(f"[produzir] {slug} {dia}: {status}, {total:.1f} s, juiz {meta['nota_juiz']}, \"{ep['titulo']}\"", flush=True)
+    return estado.atualizar(slug, chave, pauta=pauta, episodio=n, status=status, titulo=ep["titulo"], nota_juiz=meta["nota_juiz"],
+                            juiz_versao=meta.get("juiz_versao"), guardado=pendente.onde() if sem_nota else None,
                             duracao=total, roteiro_por="serie", metodo="serie", motor_voz=motor)
 
 

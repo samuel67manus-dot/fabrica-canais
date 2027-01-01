@@ -17,7 +17,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError
 
-from . import skills
+from . import limite, skills
 from .config import RAIZ, ErroFabrica
 
 FUNDOS = json.loads((Path(__file__).parent / "orbita_fundos.json").read_text(encoding="utf-8"))
@@ -381,9 +381,9 @@ def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None, dr: dict
     try:
         saida = json.loads(r.stdout)
     except json.JSONDecodeError:
-        raise ErroFabrica(f"Claude Code sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
+        raise limite.erro(f"Claude Code sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
     if saida.get("is_error") or saida.get("subtype") not in (None, "success"):
-        raise ErroFabrica(f"Claude Code falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
+        raise limite.erro(f"Claude Code falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
     try:
         return esquema.model_validate(saida.get("structured_output"))
     except ValidationError as e:
@@ -395,6 +395,8 @@ def montar(rot, feedback: str = "", anterior: Prancheta | None = None, tentativa
     for n in range(1, tentativas + 1):
         try:
             pr = dirigir(rot, feedback, anterior, dr)
+        except limite.LimiteClaude:
+            raise
         except ErroFabrica as e:
             print(f"[prancheta {n}] {e}", flush=True)
             continue

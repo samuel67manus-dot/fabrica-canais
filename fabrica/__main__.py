@@ -23,12 +23,12 @@ from pathlib import Path
 
 from . import analise, central, corte, estado, gancho, juiz, maquete, medir, oficina, orbita_fatos, pauta, roteiro, skills
 from .alerta import alertar
-from .config import ErroFabrica, canais_ativos, canais_cadastrados, canal_completo, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
+from .config import ErroFabrica, canais_ativos, canais_cadastrados, canal_completo, grupo_canal, versao_tiktok, carregar_canal, data_alvo, horario_canal, pasta_video, pode_publicar, todos_canais
 from .qualidade import checar_video, minimo_do_canal, nota_retencao
 from .serie import SemEpisodio
 from .render import capa, lottie_do_emoji, montar_props, renderizar
 from .voz import narrar
-from . import prazo
+from . import limite, pendente, prazo
 from .plano import FINAIS, MAX_TENTATIVAS_CICLO, precisa_rodar
 
 NOTA_MINIMA = 6.0  # nota de retenção calculada em código (portão barato antes do render)
@@ -188,6 +188,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             abaixo = canal.get("so_com_nota") and not (isinstance(meta.get("nota_juiz"), (int, float))
                                                        and meta["nota_juiz"] >= juiz.NOTA_APROVA)
             campos = dict(pauta=meta.get("pauta"), status="bloqueado_fato" if tem_erro_de_fato(meta)
+                          else pendente.AGUARDA if meta.get("nota_juiz") is None and not completa
                           else "abaixo_da_nota" if abaixo else "pronto",
                           titulo=meta.get("titulo"),
                           nota=meta.get("nota_retencao"), nota_juiz=meta.get("nota_juiz"), juiz_versao=meta.get("juiz_versao"), duracao=meta.get("duracao"),
@@ -309,6 +310,9 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         if volta > 1 and melhor is not None and _passou_do_prazo(media_volta):
             log(f"[volta {volta}] mais uma volta passaria do tempo deste canal na rodada; fico com a melhor volta")
             break
+        if volta > 1 and melhor is not None and (falta := limite.motivo(grupo_canal(slug) == "novos")):
+            log(f"[volta {volta}] {falta}; fico com a melhor volta")
+            break
         if guardado is not None:
             rot, origem, cenas, palavras, duracao, nota, motivos = guardado
             erros, feedback = [], ""
@@ -322,7 +326,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                 historico.append({"volta": volta, "sem_roteiro": str(e)[:200]})
                 if melhor is not None:
                     break
-                if reserva is None:
+                if reserva is None or isinstance(e, limite.LimiteClaude):
                     raise
                 rot, origem = reserva
                 ultima = True
@@ -386,6 +390,10 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                 if em_etapas and guardado is None:
                     try:
                         vr = juiz.julgar_roteiro(canal, rot.model_dump(), cenas, duracao, pasta, contexto, local=juiz_local)
+                    except limite.LimiteClaude:
+                        if melhor is None:
+                            raise
+                        break
                     except ErroFabrica as e:
                         log(f"[volta {volta}] juiz do roteiro indisponível ({e}); sigo sem essa porta")
                     else:
@@ -424,6 +432,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                                 try:
                                     vp = juiz.julgar_prancheta(canal, rot.model_dump(), info, pasta / "juiz-prancheta", duracao,
                                                                contexto + "\n" + motor3d.CONTEXTO_JUIZ, local=juiz_local)
+                                except limite.LimiteClaude:
+                                    raise
                                 except ErroFabrica as e:
                                     log(f"[volta {volta}] juiz da prancheta indisponível ({e}); sigo sem essa porta")
                                     break
@@ -451,6 +461,11 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                             log(f"[volta {volta}] {e}")
                             guardado, pr25 = (rot, origem, cenas, palavras, duracao, nota, motivos), None
                             reprovou_prancheta = feedback_visual = str(e)
+                        except limite.LimiteClaude as e:  # 01/01: sem uso do Claude não troca de visual: fica a melhor volta ou a próxima rodada
+                            if melhor is None:
+                                raise
+                            log(f"[volta {volta}] {e}; fico com a melhor volta")
+                            break
                         except ErroFabrica as e:
                             log(f"[2.5D] sem o motor nesta volta ({str(e)[:400]}); uso o visual antigo")
                             pr25 = None
@@ -472,7 +487,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                                                  contexto + ("\n" + (motor3d.CONTEXTO_JUIZ if na_maquete else orbita_fatos.CONTEXTO_JUIZ) if pr25 else ""),
                                                  motor="maquete" if na_maquete else "short", local=bool(os.environ.get("FABRICA_JUIZ_LOCAL")))
                         except ErroFabrica as e:
-                            log(f"[volta {volta}] juiz indisponível ({e}); segue sem a nota dele")
+                            log(f"[volta {volta}] juiz indisponível ({e}); o vídeo fica guardado até ele responder")
                             if melhor is None:  # sem juiz não dá para comparar: fica a melhor já julgada, se houver
                                 melhor = (-1.0, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short"))
                             historico.append({"volta": volta, "juiz": "indisponivel"})
@@ -529,12 +544,15 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             **({"etapas": notas_etapas} if em_etapas else {}),
             "emoji_animado": any(lottie_do_emoji(c.icone) for c in rot.cenas), "metodo": d.get("metodo", "short")}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    # pedido dele (19/12): nota baixa, juiz fora do ar ou skill faltando não seguram o vídeo; segue o melhor
+    # pedido dele (19/12): nota baixa ou skill faltando não seguram o vídeo; segue o melhor. Juiz fora do ar segura (01/01)
     # e fica registrado no meta.json. Só o canal com aprovacao_humana (casos reais) espera o ok.
     if not aprovado_juiz:
-        log(f"[aviso] {slug} {dia}: nenhuma volta chegou à nota {juiz.NOTA_APROVA}; segue o melhor vídeo (juiz {nota_juiz})")
+        log(f"[aviso] {slug} {dia}: nenhuma volta chegou à nota {juiz.NOTA_APROVA}; fica o melhor vídeo (juiz {nota_juiz})")
     precisa_ok = bool(canal.get("aprovacao_humana"))
     status = "rascunho" if rascunho else ("aguardando_aprovacao" if precisa_ok else "pronto")
+    sem_nota = not rascunho and nota_juiz is None and not completa
+    if sem_nota:  # dono, 01/01: "concerte isso": vídeo sem nota não vai ao ar; a próxima rodada pede só a nota
+        status = pendente.AGUARDA
     if not rascunho and not aprovado_juiz and canal.get("so_com_nota") and status in ("pronto", "aguardando_aprovacao"):
         # 27/12 (canais novos, pedido de qualidade exemplar): abaixo da nota mínima não vai ao ar; o dia fica sem post
         status = "abaixo_da_nota"
@@ -553,6 +571,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                   duracao=duracao, roteiro_por=origem, skills_faltando=faltando,
                   estrutura=estrutura, cenas_tipos=[c.tipo for c in rot.cenas], braco=braco,
                   mecanismo_gancho=rot.mecanismo_gancho, palavra_chave=rot.palavra_chave)
+    if not completa:
+        campos["guardado"] = pendente.onde() if sem_nota else None
     if animacao:
         campos["animacao"] = animacao
     if completa:
@@ -561,7 +581,19 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
 
 
 def produzir_dia(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None = None) -> dict:
-    """A curta sempre; a completa do TikTok só quando a conta de lá tem 10 mil+ seguidores."""
+    """A curta sempre; a completa do TikTok só quando a conta de lá tem 10 mil+ seguidores. Vídeo que já está pronto e só
+    espera a nota não é refeito: pede a nota. Sem a nota, EsperaNota: o dia fica para a próxima rodada, sem contar falha."""
+    if not rascunho and pendente.espera(estado.registro(slug, dia.isoformat())):
+        reg = pendente.julgar(slug, dia)
+        if reg.get("status") != "refazer":
+            return reg
+    reg = _produzir_dia(slug, dia, rascunho, pauta_forcada)
+    if not rascunho and reg.get("status") == pendente.AGUARDA:
+        raise limite.EsperaNota(f"{slug} {dia}: vídeo pronto e guardado; falta só a nota do juiz")
+    return reg
+
+
+def _produzir_dia(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None = None) -> dict:
     if carregar_canal(slug).get("metodo") == "serie":  # Os Sem-Manual: fabrica/serie.py
         from . import serie
 
@@ -606,6 +638,8 @@ def publicar(slug: str, dia, plataforma: str, real: bool) -> dict:
     if reg.get("status") not in ("pronto", "aprovado") or not video.exists():
         raise ErroFabrica(f"{slug} {dia}: vídeo não está pronto")
     meta = json.loads(arq_meta.read_text(encoding="utf-8"))
+    if plataforma == "youtube" and not isinstance(meta.get("nota_juiz"), (int, float)):
+        raise limite.EsperaNota(f"{slug} {dia}: vídeo sem nota do juiz não é enviado")
     quando = horario_canal(canal, plataforma, dia)
     if plataforma == "youtube":
         from datetime import datetime as _agora_dt, timedelta as _td, timezone as _tz
@@ -782,6 +816,8 @@ def conferir(slug: str, dia, real: bool) -> str:
             return f"refeito ({motivo})"
         except SemEpisodio as e:
             return str(e)
+        except (limite.LimiteClaude, limite.EsperaNota):
+            raise  # não é falha do vídeo: não gasta uma das 3 conferências
         except ErroFabrica as e:
             if "pauta repetida" in str(e) and tentativa == 0:
                 # o tema já saiu em outro dia: guarda o antigo e faz outro vídeo com outra pauta
@@ -806,6 +842,15 @@ def pular_ciclo(slug: str, dia) -> str:
     if int(reg.get("ciclo_tentativas", 0)) >= MAX_TENTATIVAS_CICLO:
         return f"já falhou {MAX_TENTATIVAS_CICLO} vezes neste dia; fica para a conferência"
     return ""
+
+
+def _sem_folga(slug: str, dias: list) -> str:
+    """01/01: com a janela do Claude no fim, não começa vídeo que gastaria o que é do juiz. Vídeo já pronto segue para o envio,
+    e a minissérie também: ela só monta o episódio que já está escrito."""
+    regs = [estado.registro(slug, d.isoformat()) for d in dias]
+    if not dias or carregar_canal(slug).get("metodo") == "serie" or all(r.get("status") in ("pronto", "aprovado", pendente.AGUARDA) for r in regs):
+        return ""
+    return limite.motivo(grupo_canal(slug) == "novos")
 
 
 def _contar_tentativa(args, slug: str, dia) -> None:
@@ -872,12 +917,21 @@ def main(argv=None) -> int:
     if desconhecidos:
         log(f"[ERRO] canal desconhecido: {', '.join(desconhecidos)}")
         return 1
-    falhas = 0
+    falhas, esperam = 0, []
     dias_cmd = (dia, dia + timedelta(days=1)) if args.cmd == "conferir" else (dia,)
 
     def _pendente(s: str) -> bool:
         return any(precisa_rodar(s, d, args.cmd) for d in dias_cmd)
 
+    if args.cmd in ("ciclo", "conferir") and not args.rascunho:
+        # 01/01: a nota que faltou vem antes de qualquer vídeo novo, enquanto ainda há uso do Claude
+        for slug in canais:
+            for d in dias_cmd:
+                if pendente.espera(estado.registro(slug, d.isoformat())):
+                    try:
+                        pendente.julgar(slug, d)
+                    except ErroFabrica as e:
+                        log(f"[juiz] {e}")
     for i, slug in enumerate(canais):
         if args.cmd in ("ciclo", "conferir") and not args.rascunho:
             # 29/12: fatia de tempo por canal, guardando para os canais seguintes que ainda não têm o vídeo
@@ -892,6 +946,9 @@ def main(argv=None) -> int:
             if motivo:
                 log(f"[ciclo] {slug} {dia}: {motivo}")
                 continue
+        if args.cmd in ("ciclo", "conferir") and not args.rascunho and (falta := _sem_folga(slug, [d for d in dias_cmd if precisa_rodar(slug, d, args.cmd)])):
+            log(f"[limite] {slug}: {falta}; fica para a próxima rodada, sem gastar tentativa")
+            continue
         try:
             if args.cmd == "conferir":
                 try:  # na véspera e no dia do vídeo longo, avisa se ele não está agendado (só avisa)
@@ -924,6 +981,9 @@ def main(argv=None) -> int:
                 publicar(slug, dia, args.plataforma, args.real)
         except SemEpisodio as e:
             log(f"[aviso] {e}")  # minissérie sem episódio na fila: dia sem post, não é falha
+        except (limite.LimiteClaude, limite.EsperaNota) as e:
+            log(f"[espera] {slug} {dia}: {e}; a próxima rodada continua, sem gastar tentativa")
+            esperam.append(f"{slug}: {str(e)[:160]}")
         except ErroFabrica as e:
             if args.cmd == "publicar" and args.plataforma == "tiktok" and "não está pronto" in str(e):
                 log(f"[tiktok] {slug} {dia}: sem vídeo pronto do dia")  # dia sem Short não é falha do TikTok
@@ -941,6 +1001,8 @@ def main(argv=None) -> int:
             log(f"[ERRO] {slug} {dia}: inesperado")
             traceback.print_exc()
             _contar_tentativa(args, slug, dia)
+    if esperam:
+        alertar("esperando o Claude, nada foi enviado sem nota: " + " | ".join(esperam))
     return 1 if falhas else 0
 
 

@@ -22,7 +22,7 @@ from typing import Literal
 import numpy as np
 from pydantic import BaseModel, Field, ValidationError
 
-from . import oficina, orbita, skills
+from . import limite, oficina, orbita, skills
 from .config import ErroFabrica
 from .orbita import Ator, Camera, Coisa, Desenho, Efeito, Figura, Som
 
@@ -500,9 +500,9 @@ def dirigir(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anter
     try:
         saida = json.loads(r.stdout)
     except json.JSONDecodeError:
-        raise ErroFabrica(f"Claude Code sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
+        raise limite.erro(f"Claude Code sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
     if saida.get("is_error") or saida.get("subtype") not in (None, "success"):
-        raise ErroFabrica(f"Claude Code falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
+        raise limite.erro(f"Claude Code falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
     try:
         pr = esquema.model_validate(saida.get("structured_output"))
         return pr if isinstance(pr, PranchetaFato) else PranchetaFato.model_validate(pr.model_dump())
@@ -518,6 +518,8 @@ def montar(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anteri
     while (n := n + 1) <= tentativas:
         try:
             pr = dirigir(canal, rot, cenas, feedback, anterior, dr)
+        except limite.LimiteClaude:
+            raise
         except ErroFabrica as e:
             print(f"[prancheta 2.5D {n}] {e}", flush=True)
             continue

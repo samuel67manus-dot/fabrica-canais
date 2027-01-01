@@ -68,6 +68,10 @@ def todos_canais(grupo: str = "principal") -> list[str]:
     return [s for s in canais_ativos() if grupo_canal(s) == grupo]
 
 
+def hoje_sp() -> date:
+    return datetime.now(SP).date()
+
+
 def data_alvo(txt: str | None) -> date:
     hoje = datetime.now(SP).date()
     if not txt or txt == "hoje":

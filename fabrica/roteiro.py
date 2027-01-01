@@ -11,7 +11,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
-from . import skills
+from . import limite, skills
 from .config import RAIZ, ErroFabrica, regra
 
 MODELO = os.environ.get("FABRICA_MODELO", "claude-opus-5-5")
@@ -431,10 +431,10 @@ def _via_claude_code(canal: dict, pedido: str) -> Roteiro:
     try:
         saida = json.loads(r.stdout)
     except json.JSONDecodeError:
-        raise ErroFabrica(f"Claude Code sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
+        raise limite.erro(f"Claude Code sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
     if saida.get("is_error") or saida.get("subtype") not in (None, "success"):
         motivo = saida.get("result") or saida.get("subtype") or "erro"
-        raise ErroFabrica(f"Claude Code falhou: {str(motivo)[:300]}")
+        raise limite.erro(f"Claude Code falhou: {str(motivo)[:300]}")
     dados = saida.get("structured_output")
     if dados is None:
         texto = str(saida.get("result", "")).strip()
@@ -522,7 +522,7 @@ def gerar_roteiro(canal: dict, pauta: str, contexto_analise: str = "", feedback:
         if usar_cache:
             arq.write_text(rot.model_dump_json(indent=2), encoding="utf-8")
         return rot, fonte
-    raise ErroFabrica("nenhuma fonte de roteiro funcionou: " + (" | ".join(erros) or "nenhuma configurada"))
+    raise limite.erro("nenhuma fonte de roteiro funcionou: " + (" | ".join(erros) or "nenhuma configurada"))
 
 
 def _palavras(t: str) -> int:

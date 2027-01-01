@@ -18,7 +18,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field, ValidationError
 
-from . import skills
+from . import limite, skills
 from .config import ErroFabrica, regra
 
 QUADROS = 12
@@ -190,9 +190,10 @@ def chamar(pedido: str, sistema: str, esquema: type[BaseModel], pasta: Path, loc
     try:
         saida = json.loads(r.stdout)
     except json.JSONDecodeError:
-        raise ErroFabrica(f"{o_que} sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
+        raise limite.erro(f"{o_que} sem JSON (código {r.returncode}): {(r.stderr or r.stdout)[-300:]}")
     if saida.get("is_error") or saida.get("subtype") not in (None, "success"):
-        raise ErroFabrica(f"{o_que} falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
+        raise limite.erro(f"{o_que} falhou: {str(saida.get('result') or saida.get('subtype'))[:300]}")
+    limite.respondeu()
     try:
         return esquema.model_validate(saida.get("structured_output"))
     except ValidationError as e:
@@ -228,9 +229,32 @@ def julgar(canal: dict, roteiro: dict, cenas: list[dict], video: Path, duracao: 
         {"pedido": pedido, "skills": pac.usadas, "duracao": duracao, "versao": versao_ativa(), **({"motor": motor} if na_maquete else {})},
         ensure_ascii=False), encoding="utf-8")
     extra = {"local": True, "arquivo": video.parent / "juiz-instrucoes.md"} if local else {}
-    ver = chamar(pedido, instrucoes(motor=motor) + ("\n\n" + pac.texto if pac.texto else ""),
-                 VereditoMaquete if na_maquete else Veredito, pasta, **extra)
+    ver = _insiste(pedido, instrucoes(motor=motor) + ("\n\n" + pac.texto if pac.texto else ""),
+                   VereditoMaquete if na_maquete else Veredito, pasta, **extra)
     return ver.model_copy(update={"nota": aplicar_ajuste(ver.nota)}), pac.usadas
+
+
+def _insiste(*a, **k) -> Veredito:
+    """01/01: resposta torta ou demora ganha mais uma chance; limite de uso não, porque a 2ª chamada também voltaria vazia."""
+    try:
+        return chamar(*a, **k)
+    except limite.LimiteClaude:
+        raise
+    except ErroFabrica as e:
+        print(f"[juiz] sem resposta ({e}); pergunto mais uma vez", flush=True)
+        return chamar(*a, **k)
+
+
+def rejulgar(canal: dict, video: Path) -> Veredito:
+    """A nota que faltou (fabrica/pendente.py): o mesmo vídeo e o mesmo pedido guardado, sem montar nada de novo."""
+    d = json.loads((video.parent / "juiz-entradas" / f"{digital(video)}.json").read_text(encoding="utf-8"))
+    motor, pasta = d.get("motor", "short"), video.parent / "juiz"
+    quadros(video, pasta, d["duracao"])
+    pac, local = skills.carregar(canal, "julgamento"), bool(os.environ.get("FABRICA_JUIZ_LOCAL"))
+    extra = {"local": True, "arquivo": video.parent / "juiz-instrucoes.md"} if local else {}
+    ver = _insiste(d["pedido"], instrucoes(motor=motor) + ("\n\n" + pac.texto if pac.texto else ""),
+                   VereditoMaquete if motor == "maquete" else Veredito, pasta, **extra)
+    return ver.model_copy(update={"nota": aplicar_ajuste(ver.nota)})
 
 
 # ---- Julgamento por etapa (dono, 28/12): o roteiro e a prancheta são julgados antes de renderizar; nota baixa refaz

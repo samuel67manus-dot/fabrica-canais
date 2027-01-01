@@ -27,6 +27,8 @@ def precisa_rodar(slug: str, dia, cmd: str = "ciclo") -> bool:
     reg = estado.registro(slug, dia.isoformat())
     if (reg.get("youtube") or {}).get("ok") or reg.get("status") in FINAIS:
         return False
+    if reg.get("status") == "aguardando_juiz":  # 01/01: pronto, falta só a nota; não gasta tentativa
+        return True
     if cmd == "conferir":
         return int((reg.get("conferencia") or {}).get("tentativas", 0)) < 3
     return int(reg.get("ciclo_tentativas", 0)) < MAX_TENTATIVAS_CICLO

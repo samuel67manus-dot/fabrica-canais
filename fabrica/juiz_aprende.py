@@ -513,7 +513,7 @@ def revisar(hoje: date | None = None, com_tendencias: bool = True) -> dict:
 
     # acerto do juiz na nota que a fábrica deu, só entre vídeos da mesma versão
     antigas = [{**v, "nota": v["meta"]["nota_juiz"]} for v in videos
-               if isinstance(v["meta"].get("nota_juiz"), (int, float)) and (v["meta"].get("juiz_versao") or "v1") == rel["ativa_antes"]]
+               if v["meta"].get("metodo") != "serie" and isinstance(v["meta"].get("nota_juiz"), (int, float)) and (v["meta"].get("juiz_versao") or "v1") == rel["ativa_antes"]]
     ps = pares(antigas)
     rel["juiz_hoje"] = {"pares": len(ps), "retencao": round(acerto(ps, lambda v: v["nota"]), 2) if ps else None}
     problemas = validar_regras(regras)
@@ -534,7 +534,7 @@ def main(argv=None) -> int:
     elif a[:1] == ["revisar"]:
         print(json.dumps(revisar(com_tendencias="--sem-tendencias" not in a), ensure_ascii=False, indent=1))
     elif a[:1] == ["medir"]:   # medir v1 v2: relê as referências julgadas com cada versão, sem decidir nada
-        regras, refs = juiz.regras(), [r for r in referencias() if isinstance(r["meta"].get("nota_juiz"), (int, float))][-MAX_PROVA:]
+        regras, refs = juiz.regras(), [r for r in referencias() if r["meta"].get("metodo") != "serie" and isinstance(r["meta"].get("nota_juiz"), (int, float))][-MAX_PROVA:]
         erros = fichar(referencias(), regras) + [e for v in a[1:] for e in reler(refs, v, regras)]
         print(f"[juiz] {len(refs)} vídeos relidos por {', '.join(a[1:])}; {len(erros)} leitura(s) com erro {erros[:1]}")
     elif a[:1] == ["instrucoes"]:   # para leitores internos (sessões da nuvem): o texto da versão pedida ou da ativa

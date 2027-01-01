@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 from maquete import encomenda as caixa
 
 from .config import ESTADO, RAIZ, ErroFabrica
+from .limite import LimiteClaude
 
 ESTANTE = ESTADO / "objetos"
 TENTATIVAS, MAX_TRI, MIN_PECAS = 3, 45000, 4
@@ -254,6 +255,8 @@ def fazer(enc: Encomenda, chama=None, guardar: bool = True, motor: str = "maquet
     for n in range(1, TENTATIVAS + 1):
         try:
             codigo = re.sub(r"^```\w*\n|\n?```\s*$", "", (chama or porta)(pede(enc, erro, antes)).strip())
+        except LimiteClaude:
+            raise
         except ErroFabrica as e:  # a porta falhou (sem token, tempo): tentar de novo não gasta o motivo que já existe
             print(f"[oficina] {enc.nome} {n}/{TENTATIVAS}: {e}", flush=True); erro = erro or str(e); continue
         try:
@@ -276,6 +279,8 @@ def atender(encs: list[Encomenda], principais: set[str], refaz: bool = False, ch
         try:
             if falhou(e.nome, motor): raise ErroFabrica(_FALHOU[_chave(e.nome, motor)])
             fazer(e, chama, motor=motor)
+        except LimiteClaude:
+            raise
         except ErroFabrica as x:
             if tem: continue  # a de antes continua valendo
             _FALHOU[_chave(e.nome, motor)] = str(x)

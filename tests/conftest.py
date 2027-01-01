@@ -18,3 +18,11 @@ def _sem_claude_code_de_verdade(monkeypatch):
     # 24/12: no Actions o token existe. Um teste de pauta chamava o Claude Code a cada rodada e as sugestões iam
     # para o banco de pautas de verdade. O teste que precisa do token põe um falso.
     monkeypatch.delenv("CLAUDE_CODE_OAUTH_TOKEN", raising=False)
+
+
+@pytest.fixture(autouse=True)
+def _limite_zerado(monkeypatch):
+    # 01/01/2027: cada rodada é um processo; nos testes, o aviso de limite de um não pode valer para o outro
+    from fabrica import limite
+    monkeypatch.setattr(limite, "_acabou", False)
+    monkeypatch.setattr(limite, "_lido", None)
