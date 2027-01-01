@@ -17,7 +17,7 @@ import tempfile
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import estado, juiz
+from . import efeitos, estado, juiz
 from .config import ErroFabrica, carregar_canal, pasta_video
 from .limite import EsperaNota
 
@@ -62,12 +62,17 @@ def julgar(slug: str, dia) -> dict:
     status = "aguardando_aprovacao" if canal.get("aprovacao_humana") else "pronto"
     if not serie and canal.get("so_com_nota") and ver.nota < juiz.minimo_para_ir_ao_ar(canal):
         status = "abaixo_da_nota"
-    meta = json.loads(arq.read_text(encoding="utf-8"))
+    if (pasta / "props.json").exists() and (pasta / "narracao.wav").exists():  # o vídeo guardado saiu com o som antigo: o Claude estava fora
+        shutil.copy(pasta / "props.json", pasta / "melhor-props.json"); shutil.copy(pasta / "narracao.wav", pasta / "melhor-som.wav")
+        som = efeitos.aplicar(canal, pasta, video)
+    else:
+        som = None
+    meta = json.loads(arq.read_text(encoding="utf-8")) | ({"som": som} if som else {})
     meta |= {"nota_juiz": ver.nota, "juiz_versao": juiz.versao_ativa(), "juiz": ver.model_dump()}
     arq.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[juiz] {slug} {dia}: nota {ver.nota}/10 para o vídeo guardado, {status}", flush=True)
     return estado.atualizar(slug, dia.isoformat(), status=status, nota_juiz=ver.nota, juiz_versao=juiz.versao_ativa(),
-                            juiz_problemas=ver.problemas[:3], guardado=None, julgado_depois=True)
+                            juiz_problemas=ver.problemas[:3], guardado=None, julgado_depois=True, **({"som": "antigo (falhou)" if som.get("erro") else "novo"} if som else {}))
 
 
 def baixar(slugs: list, dias: list) -> int:

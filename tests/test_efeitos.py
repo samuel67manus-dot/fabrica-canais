@@ -6,7 +6,7 @@ import subprocess
 import numpy as np
 import pytest
 
-from fabrica import config, efeitos as e
+from fabrica import config, efeitos as e, juiz
 
 
 def _props(d=4.0):
@@ -75,6 +75,11 @@ def test_falha_mantem_o_som_antigo(pasta, monkeypatch, quebra):
     if quebra == "voz": (pasta / "melhor-som.wav").unlink()
     if quebra == "sem_planos": (pasta / "melhor-props.json").write_text('{"cenas": [], "duracao": 4}', encoding="utf-8")
     r = e.aplicar({"som": "novo"}, pasta, v, esc); assert "erro" in r and v.read_bytes() == antes and not (pasta / "som-novo.mp4").exists()
+
+
+def test_o_pedido_do_juiz_segue_o_video_com_som_novo(pasta):
+    v = pasta / "video.mp4"; g = pasta / "juiz-entradas"; g.mkdir(); (g / f"{juiz.digital(v)}.json").write_text("{}")
+    assert "erro" not in e.aplicar({"som": "novo"}, pasta, v, _escolha()) and (g / f"{juiz.digital(v)}.json").exists() and len(list(g.iterdir())) == 2
 
 
 def test_so_os_canais_certos_ligados():

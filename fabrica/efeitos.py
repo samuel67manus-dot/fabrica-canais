@@ -6,9 +6,11 @@ Liga por canal, em canais/<slug>.yaml: `som: novo`. Para voltar ao som antigo, a
 O passo troca só o áudio do vídeo já pronto (a imagem é copiada) e nunca derruba o dia: se algo falhar, fica o som antigo."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -235,6 +237,9 @@ def aplicar(canal: dict, pasta: Path, video: Path, escolha: dict | None = None) 
         if abs(r["volume"][0] - r["volume"][1]) > .7: raise ErroFabrica(f"volume saiu {r['volume'][1]} em vez de {r['volume'][0]}")
         if r["folga_p10"] < 3: raise ErroFabrica(f"a fala ficou só {r['folga_p10']} dB acima do resto")
         if _imagem(novo) != _imagem(Path(video)): raise ErroFabrica("a imagem mudou")
+        # o pedido que o juiz leu é achado pela digital do arquivo (fabrica/juiz.py): a imagem é a mesma, então vale para o vídeo com o som novo
+        digital = lambda a: hashlib.sha256(Path(a).read_bytes()).hexdigest()[:16]; guarda = Path(video).parent / "juiz-entradas"  # noqa: E731
+        if (guarda / f"{digital(video)}.json").exists(): shutil.copy(guarda / f"{digital(video)}.json", guarda / f"{digital(novo)}.json")
         os.replace(novo, video); r |= {"uso": e.get("uso"), "segundos": round(time.time() - t0, 1)}
         print("[som] efeitos novos:", json.dumps(r, ensure_ascii=False), flush=True); return r
     except Exception as x:  # noqa: BLE001  o som é extra: nunca custa o vídeo do dia
