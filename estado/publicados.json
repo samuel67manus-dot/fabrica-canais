@@ -4093,7 +4093,54 @@
       }
     },
     "2027-01-01": {
-      "foco": "bichos-comuns"
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "+",
+        "valor": 7.0,
+        "valores": {
+          "palavras_plano": 7.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "numero",
+        "passos",
+        "mascote",
+        "revelacao",
+        "passos",
+        "mascote",
+        "revelacao",
+        "final"
+      ],
+      "duracao": 36.065,
+      "estrutura": "E se...: imagina o mundo sem aquilo / com aquilo 1000x maior, depois explica o real",
+      "foco": "bichos-comuns",
+      "juiz_problemas": [
+        "9b/9c 0 a 1,5 s (q00): o texto 'HORSE VOMITING: IMPOSSIBLE' é forte, mas a fala começa por 'If you're sick, you vomit', que todo mundo já sabe. A surpresa falada ('Horses can't') só começa em 1,5 s, e 'horse' não é dito no 1º segundo; só o texto cobre isso.",
+        "9e 22,9 s (q07): a fala diz 'can burst', o momento de maior risco do vídeo, mas o estômago aparece pequeno, menor que o Bit, no terço de baixo da tela. Mais da metade do quadro é parede e luminária vazias. A cena pedia um balão maior que o Bit; o perigo não é sentido.",
+        "9e 25,7 a 26,2 s (q08): 'The nose!' mostra a cabeça inteira do cavalo, quase na mesma pose e no mesmo fundo do quadro 0. A narina continua um círculo pequeno e a resposta não salta aos olhos."
+      ],
+      "juiz_versao": "v1",
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 10.0,
+      "nota_juiz": 8.1,
+      "palavra_chave": "horse",
+      "pauta": "Horses can't throw up, even when they need to",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "status": "pronto",
+      "titulo": "Horses can't throw up: a full stomach locks tighter",
+      "voltas": 6,
+      "youtube": {
+        "agendado_para": "2027-01-01T23:01:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "9Oi30MYWy-I",
+        "ok": true,
+        "url": "https://youtube.com/shorts/9Oi30MYWy-I"
+      }
     },
     "2027-01-02": {
       "aprovado_pelo_dono": true,
