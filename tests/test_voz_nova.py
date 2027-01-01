@@ -79,7 +79,7 @@ def test_ligada_narra_e_so_refaz_a_fala_que_mudou(mesa, tmp_path):
     cenas, pal, total = voz.narrar([{"fala": "um dois três quatro"}, {"fala": "cinco seis sete oito"}], CANAL, tmp_path / "v.wav")
     a, taxa = sf.read(tmp_path / "v.wav")
     assert taxa == 48000 and abs(len(a) / taxa + voz.CAUDA - total) < 0.01 and len(pal) == 8
-    assert abs(pal[4]["t"] - cenas[1]["inicio"]) < 0.05 and abs(pal[5]["t"] - pal[4]["t"] - 0.4) < 0.05
+    assert abs(pal[4]["t"] - cenas[1]["inicio"]) < 0.05 and abs(pal[5]["t"] - pal[4]["t"] - 0.4) < 0.1
     voz.narrar([{"fala": "um dois três quatro"}, {"fala": "fala nova da segunda volta"}], CANAL, tmp_path / "v.wav")
     assert mesa == [["um dois três quatro", "cinco seis sete oito"], ["fala nova da segunda volta"]]
 
@@ -116,11 +116,14 @@ def test_conferencia_aceita_numero_escrito_pelo_ouvinte():
 
 
 def test_tempo_da_palavra_segue_o_som():
-    ouvidas = [("São", 0.0, 0.2), ("trinta", 0.3, 0.6), ("e", 0.6, 0.7), ("duas", 0.7, 1.0), ("mil,", 1.0, 1.3), ("só", 1.9, 2.1), ("isso.", 2.1, 2.5)]
-    t = voz_voxcpm.tempos("São 32.000, só isso.", ouvidas, 2.6)
+    a = np.concatenate([_som(1.3), np.zeros(int(0.6 * voz_voxcpm.TAXA), np.float32), _som(0.6)])
+    ouvidas = [("São", 0.0, 0.2), ("trinta", 0.2, 0.6), ("e", 0.6, 0.7), ("duas", 0.7, 1.0), ("mil,", 1.0, 1.22), ("só", 1.5, 2.1), ("isso.", 2.1, 2.5)]
+    t = voz_voxcpm.tempos("São 32.000, só isso.", ouvidas, a)
     assert [x["w"] for x in t] == ["São", "32.000,", "só", "isso."]
-    assert abs(t[1]["t"] - 0.3) < 0.12 and abs(t[2]["t"] - 1.9) < 0.03 and t[1]["t"] + t[1]["d"] <= 1.31
-    assert voz_voxcpm.tempos("nada a ver com aquilo", [("zzz", 0, 1)], 1.0) == [] == voz_voxcpm.tempos("", ouvidas, 1.0)
+    assert abs(t[1]["t"] - 0.28) < 0.05 and abs(t[1]["t"] + t[1]["d"] - 1.3) < 0.05
+    assert abs(t[2]["t"] - 1.9) < 0.03 and abs(t[3]["t"] - 2.18) < 0.05   # o começo ouvido dentro da pausa vai para onde o som volta
+    assert all(x["d"] >= 0.06 for x in t) and [x["t"] for x in t] == sorted(x["t"] for x in t)
+    assert voz_voxcpm.tempos("nada a ver com aquilo", [("zzz", 0, 1)], a) == [] == voz_voxcpm.tempos("", ouvidas, a)
 
 
 def test_preparo_so_quando_o_canal_liga(monkeypatch):

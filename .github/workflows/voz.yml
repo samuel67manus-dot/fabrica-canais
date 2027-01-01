@@ -17,6 +17,8 @@ jobs:
   prova:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { tipo: ["", "float32"] } }   # float32: como fica num processador sem bfloat16
+    env: { FABRICA_VOXCPM_TIPO: "${{ matrix.tipo }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,9 +31,10 @@ jobs:
           { echo "preparo: $(( $(date +%s) - I )) s"; lscpu | grep 'Model name'; free -g | sed -n 2p; df -h / | tail -1; } | tee "$RUNNER_TEMP/prova/relatorio.txt"
       - name: Narração completa
         run: |
+          set -o pipefail
           /usr/bin/time -f "memória: %M KB" python ferramentas/prova_voz.py "$RUNNER_TEMP/prova" 2>&1 | tee -a "$RUNNER_TEMP/prova/relatorio.txt"
       - name: Resultado no ramo prova-voz
-        if: always()
+        if: matrix.tipo == ''
         run: |
           cd "$RUNNER_TEMP/prova"; rm -f *.wav; git init -q -b prova-voz; git add -A
           git -c user.name=fabrica -c user.email=fabrica@users.noreply.github.com commit -qm "prova ${{ github.run_id }}"

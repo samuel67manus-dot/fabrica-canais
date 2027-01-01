@@ -24,6 +24,10 @@ def precisao() -> str:
 def main(modelo: str, whisper: str, voz: str, pedido: str) -> None:
     warnings.filterwarnings("ignore")
     os.environ["HF_HUB_OFFLINE"] = "1"   # daqui em diante nada é baixado
+    try:   # se a memória da máquina acabar, quem cai é a voz (e a fábrica usa a de sempre), não a rodada
+        Path("/proc/self/oom_score_adj").write_text("1000")
+    except OSError:
+        pass
     import librosa
     import numpy as np
     import soundfile as sf
@@ -36,7 +40,7 @@ def main(modelo: str, whisper: str, voz: str, pedido: str) -> None:
     from voxcpm import VoxCPM
 
     t0 = time.time()
-    tipo = precisao()
+    tipo = os.environ.get("FABRICA_VOXCPM_TIPO") or precisao()
     v2.pick_runtime_dtype = lambda *_: tipo
     torch.set_num_threads(os.cpu_count() or 4)
     m = VoxCPM(modelo, enable_denoiser=False, optimize=False, device="cpu").tts_model
@@ -53,9 +57,9 @@ def main(modelo: str, whisper: str, voz: str, pedido: str) -> None:
             a = a.squeeze(0).float().numpy()
             pico = float(np.abs(a).max()) if len(a) else 0.0
             a16 = librosa.resample(a, orig_sr=TAXA, target_sr=16000)
-            ouvidas = [(w.word.strip(), float(w.start), float(w.end)) for s in ouvinte.transcribe(
+            ouvidas = [(w.word, float(w.start), float(w.end)) for s in ouvinte.transcribe(
                 a16, language="pt", beam_size=5, word_timestamps=True, condition_on_previous_text=False)[0] for w in s.words or []]
-            nota = ouvido_bate(p["texto"], " ".join(w for w, _, _ in ouvidas)) if pico > 0.02 and np.isfinite(a).all() else 0.0
+            nota = ouvido_bate(p["texto"], "".join(w for w, _, _ in ouvidas)) if pico > 0.02 and np.isfinite(a).all() else 0.0
             if melhor is None or nota > melhor[0]:
                 melhor = (nota, a, ouvidas, n + 1)
             if aprovada(nota) or time.time() > p["prazo"]:

@@ -22,10 +22,9 @@ if __name__ == "__main__":
     canal = {**carregar_canal("corte-das-coisas"), "voz_nova": {"motor": "voxcpm", "voz": "H"}}
     for volta in ("1ª narração", "2ª volta, nada mudou"):
         t = time.time()
+        voz.Voz = None   # aqui não há voz de reserva: se a H falhar, a prova falha
         cenas, palavras, total = voz.narrar([{"fala": f} for f in falas], canal, pasta / "narracao.wav")
         print(f"{volta}: {time.time() - t:.0f} s para {total:.1f} s de vídeo", flush=True)
-        if voz_voxcpm._fora:
-            sys.exit(f"caiu na voz de sempre: {voz_voxcpm._fora}")
     (pasta / "tempos.json").write_text(json.dumps({"cenas": cenas, "palavras": palavras}, ensure_ascii=False, indent=1), encoding="utf-8")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(pasta / "narracao.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
                     "-b:a", "192k", str(pasta / "narracao.mp3")], check=True)

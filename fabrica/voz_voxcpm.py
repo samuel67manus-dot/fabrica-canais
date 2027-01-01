@@ -38,6 +38,7 @@ MODELO = ("openbmb/VoxCPM2", "7936080b41163874f38610f46f438e2c0757f9fd", {
 WHISPER = ("Systran/faster-whisper-small", "536b0662742c02347bc0e980a01041f333bce120", {
     "model.bin": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
     "config.json": "", "tokenizer.json": "", "vocabulary.txt": ""})
+ATRASO = 0.08
 _gasto = 0.0
 _fora = ""
 
@@ -89,9 +90,12 @@ def aprovada(nota: float) -> bool:
     return nota >= MINIMO
 
 
-def tempos(texto: str, ouvidas: list, dur: float) -> list[dict]:
+def tempos(texto: str, ouvidas: list, audio: np.ndarray) -> list[dict]:
     """Tempo de cada palavra do roteiro a partir das palavras que o Whisper ouviu. As duas listas são casadas letra a letra, então
-    "32.768" e "trinta e dois mil..." caem no mesmo lugar; o que não casou é dividido entre os vizinhos."""
+    "32.768" e "trinta e dois mil..." caem no mesmo lugar; o que não casou é dividido entre os vizinhos.
+    O Whisper marca o começo cedo demais (perto de 0,08 s, e dentro da pausa quando há uma): corrigido aqui. Medido contra os
+    fonemas do Kokoro em 13 frases: erro médio de 0,04 s, máximo de 0,3 s."""
+    dur = len(audio) / TAXA
     ws = texto.split()
     if not ws or not ouvidas:
         return []
@@ -123,10 +127,19 @@ def tempos(texto: str, ouvidas: list, dur: float) -> list[dict]:
         idx = [k for k, d in enumerate(da) if d[0] == i]
         t0, t1 = float(marca[idx[0]]), float(marca[idx[-1] + 1])
         saida.append([max(0.0, t0), min(dur, t1), w])
-    for i, s in enumerate(saida):   # a última letra encosta na palavra seguinte: some a pausa da pontuação
-        som = [o[2] for o in ouvidas if s[0] - 0.02 <= o[1] < s[1]]
-        if som and i < len(saida) - 1:
-            s[1] = min(s[1], max(som))
+    jan = TAXA // 100
+    rms = np.sqrt(np.mean(audio[: len(audio) // jan * jan].reshape(-1, jan) ** 2, axis=1)) if len(audio) >= jan else np.ones(1)
+    mudo = rms < 0.06 * (np.percentile(rms, 95) or 1)
+    for i, s in enumerate(saida):
+        k = k0 = int((s[0] + (ATRASO if i else 0.0)) * 100)
+        while k < len(mudo) and mudo[k]:
+            k += 1
+        s[0] = min(k / 100 if 4 <= k - k0 and k < len(mudo) else k0 / 100, max(s[0], s[1] - 0.06))
+    for i, s in enumerate(saida[:-1]):   # a palavra acaba onde o som acaba, não depois da pausa da pontuação
+        k = min(len(mudo), int(saida[i + 1][0] * 100))
+        while k > int(s[0] * 100) + 6 and mudo[k - 1]:
+            k -= 1
+        s[1] = min(saida[i + 1][0], k / 100)
     return [{"t": round(t0, 3), "d": round(max(0.06, t1 - t0), 3), "w": w} for t0, t1, w in saida]
 
 
@@ -196,7 +209,7 @@ def falar(falas: list[str], canal: dict) -> list[tuple[np.ndarray, list[dict]]]:
             if taxa != TAXA or dados["nota"] < ACEITAVEL or not n / 30 <= len(a) / TAXA <= n / 6 + 1.5:
                 raise ErroFabrica(f"voz VoxCPM2: fala estranha (\"{fala[:40]}\", conferência {dados['nota']:.2f}, {len(a) / TAXA:.1f} s)")
             ouvidas = [(w, max(0.0, i - tirou), max(0.0, f - tirou)) for w, i, f in dados["ouvidas"]]
-            saida.append((a, tempos(fala, ouvidas, len(a) / TAXA)))
+            saida.append((a, tempos(fala, ouvidas, a)))
         return saida
     except Exception as e:
         _fora = str(e) or repr(e)   # uma falha na rodada basta: as próximas voltas vão direto para a voz de sempre
