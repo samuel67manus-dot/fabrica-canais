@@ -1,0 +1,10 @@
+# Segundo vídeo do dia da Lenda Viva (teste de 05 a 08/01/2027). Não é um canal: é outra fila do mesmo canal do YouTube, com estado,
+# horário e pautas próprios, para o teste 'casa' do vídeo das 19h ser lido sozinho. O que não está aqui vem de canais/lenda-viva.yaml.
+# Por quê, medida e regra de parar: estado/experimento.json, bloco segundo_video. Desligar: apague este arquivo.
+slug: segundo-lenda-viva
+nome: Lenda Viva (2º do dia)
+segundo_de: lenda-viva
+pautas: segundo-lenda-viva
+formato_teste: null        # aqui vale o formato antigo: o personagem conta a própria história
+so_nos_dias: ["2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08"]
+youtube: {horario: "12:10"}

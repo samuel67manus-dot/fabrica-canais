@@ -239,5 +239,24 @@
     "leitura": "Entra igual nos 2 braços do teste de gancho, que segue até 10/01 com a regra de sempre; ao ler o teste, separar antes e depois desta data.",
     "metrica": "parte que fica e segundos vistos, com 10 vídeos novos ou mais por canal, contra os de 27/12 a 03/01; views não decidem.",
     "voltar": "apagar escrita_nova do yaml do canal"
+  },
+  "segundo_video": {
+    "nome": "segundo-video-lenda",
+    "inicio": "2027-01-05",
+    "fim": "2027-01-08",
+    "o_que": "Lenda Viva com 2 Shorts por dia: o das 19h segue no teste casa; o das 12h10 usa o formato antigo, com fila, estado e pautas próprios (segundo-lenda-viva). O Corte das Coisas não produz nesses 4 dias.",
+    "por_que": "Cada vídeo da Lenda Viva para perto de 1.300 views, qualquer que seja o tema: se o segundo também chegar lá, a soma do canal dobra sem depender de vídeo que estoure. O Corte tem mediana de 30.",
+    "base": {
+      "views_40h_mediana": {
+        "lenda-viva": 1305,
+        "corte-das-coisas": 30
+      }
+    },
+    "metrica": "views na coleta mais perto de 40 h, separadas por fila: 4 vídeos do meio-dia e os das 19h de 05 a 08/01",
+    "regra": "Mantém se a mediana dos 4 do meio-dia for >= 1.000 e a dos das 19h não cair abaixo de 1.045 (80% da base). Volta a um por dia se a das 19h cair abaixo disso ou se a do meio-dia ficar abaixo de 800. Entre 800 e 1.000: mais 4 vídeos. Regra fixada em 01/01/2027, antes do 1º post.",
+    "ler_em": "2027-01-11",
+    "cuidado": "Os vídeos 'casa' de 05 a 08/01 saem em dias com 2 posts: na leitura de 10/01, comparar também com os de 03 e 04/01, que saíram sozinhos.",
+    "depois": "Sem decisão, volta sozinho a um por dia e o Corte volta em 09/01, porque as datas estão nos yamls.",
+    "desfazer": "apagar canais/segundo-lenda-viva.yaml e a linha sem_video_em em canais/corte-das-coisas.yaml"
   }
 }

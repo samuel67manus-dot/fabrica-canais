@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import time
+from datetime import timedelta
 from pathlib import Path
 from typing import Literal
 
@@ -652,7 +653,7 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
     try:
         from . import analise
 
-        contexto = analise.brief(slug)
+        contexto = analise.brief(canal.get("segundo_de") or slug)
     except Exception:
         pass
     # o juiz foi escrito para explainers de objeto; este formato é outro
@@ -676,7 +677,7 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         "sobre o fato mais estranho dele vale como o item 7c (mostra algo que o espectador sente: estranheza). ") + (
         "O 'objeto' do item 7a é o personagem na tela. É folclore/mito: 'dizem'/'contam' não é erro de fato.")
 
-    dr = orbita.direcao(dia)
+    dr = orbita.direcao(dia + timedelta(days=3) if canal.get("segundo_de") else dia)  # o 2º do dia não sai com a cara do 1º
     v6, pr, arq_pr, inicio = canal.get("visual") == "orbita-v6", None, pasta / "prancheta.json", time.time()
     if v6:
         contexto += (" Visual: um plano por pedaço de fala (1 a 2 s), pose que troca rápido e assenta, legenda de 1 ou 2 "

@@ -12,7 +12,7 @@ from datetime import date, timedelta
 import requests
 
 from . import central, estado
-from .config import canais_ativos, carregar_canal
+from .config import canais_ativos, canal_dono, carregar_canal, irmaos
 
 API = "https://www.googleapis.com/youtube/v3"
 
@@ -50,8 +50,8 @@ def main(canal: str, dia: str, extra: str = "") -> int:
         yt = carregar_canal(slug).get("youtube") or {}
         if not yt:
             continue
-        tok = _tok(slug)
-        ids = [(r.get("youtube") or {}).get("id") for k, r in (reg.get(slug) or {}).items() if k in dias]
+        tok = _tok(canal_dono(slug))
+        ids = [(r.get("youtube") or {}).get("id") for s in irmaos(slug) for k, r in (reg.get(s) or {}).items() if k in dias]
         ids = [i for i in ids if i] + sorted(alvo)
         for v in ler(tok, list(dict.fromkeys(ids))):
             if v["snippet"].get("channelId") != yt.get("channel_id"):

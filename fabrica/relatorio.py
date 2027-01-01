@@ -15,6 +15,7 @@ from datetime import date, datetime, timedelta
 
 from . import corte, estado, molde, pauta
 from .config import ESTADO, RAIZ, SP, canais_ativos, canais_cadastrados, carregar_canal, todos_canais
+from .plano import dia_do_canal
 
 DIAS = 7
 FILA_CURTA = 7   # menos que isso = seca em até 7 dias no ritmo de 1 vídeo por dia
@@ -28,7 +29,8 @@ def publicados(slug: str, dias: list[str]) -> tuple[list[str], list[str]]:
     """Dias da janela com vídeo enviado ao YouTube e dias pulados (só a partir do 1º registro do canal)."""
     regs = estado.ler().get(slug, {})
     feitos = [d for d in dias if _ok(regs.get(d, {}))]
-    pulados = [d for d in dias if regs and d >= min(regs) and d not in feitos]
+    canal = carregar_canal(slug)
+    pulados = [d for d in dias if regs and d >= min(regs) and d not in feitos and dia_do_canal(canal, date.fromisoformat(d))]
     return feitos, pulados
 
 

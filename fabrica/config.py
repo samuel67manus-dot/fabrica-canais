@@ -53,6 +53,9 @@ def carregar_canal(slug: str) -> dict:
     if not caminho.exists():
         raise ErroFabrica(f"canal desconhecido: {slug}")
     c = yaml.safe_load(caminho.read_text(encoding="utf-8"))
+    if c.get("segundo_de"):  # 01/01/2027: segundo vídeo do dia do mesmo canal: herda tudo e troca só o que o yaml dele diz
+        dono = carregar_canal(c["segundo_de"])
+        c = {**dono, **c, "youtube": {**dono["youtube"], **(c.get("youtube") or {})}}
     for campo in ("slug", "nome", "idioma", "voz", "lang_code", "paleta", "youtube", "tiktok", "duracao_alvo"):
         if campo not in c:
             raise ErroFabrica(f"{slug}.yaml sem o campo '{campo}'")
@@ -79,14 +82,27 @@ def grupo_canal(slug: str) -> str:
     return str(c.get("grupo") or "principal")
 
 
+def canal_dono(slug: str) -> str:
+    """O canal do YouTube por trás do slug: o próprio, ou o de `segundo_de` na fila do segundo vídeo do dia."""
+    arq = RAIZ / "canais" / f"{slug}.yaml"
+    m = re.search(r"^segundo_de:\s*([a-z0-9-]+)", arq.read_text(encoding="utf-8"), re.M) if arq.exists() else None
+    return m.group(1) if m else slug
+
+
+def irmaos(slug: str) -> list[str]:
+    """As filas do mesmo canal do YouTube (a principal e a do segundo vídeo do dia, se houver)."""
+    dono = canal_dono(slug)
+    return [dono] + [s for s in canais_cadastrados() if s != dono and canal_dono(s) == dono]
+
+
 def canais_ativos() -> list[str]:
     """Todos os canais que existem no YouTube, de qualquer grupo (análise e temas repetidos entre canais)."""
-    return [s for s in canais_cadastrados() if canal_ativo(s)]
+    return [s for s in canais_cadastrados() if canal_ativo(s) and canal_dono(s) == s]
 
 
 def todos_canais(grupo: str = "principal") -> list[str]:
     """Canais que rodam sozinhos todo dia ("todos" = grupo principal; "novos" = grupo novos)."""
-    return [s for s in canais_ativos() if grupo_canal(s) == grupo]
+    return [s for s in canais_cadastrados() if canal_ativo(s) and grupo_canal(s) == grupo]
 
 
 def hoje_sp() -> date:

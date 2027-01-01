@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .config import ESTADO
+from .config import ESTADO, irmaos
 
 ARQ = ESTADO / "publicados.json"
 
@@ -35,7 +35,8 @@ def atualizar(slug: str, dia: str, **campos) -> dict:
 
 
 def pautas_usadas(slug: str) -> set[str]:
-    return {r.get("pauta", "").strip().lower() for r in ler().get(slug, {}).values() if r.get("pauta")}
+    dados = ler()   # a fila do segundo vídeo do dia conta junto: é o mesmo canal
+    return {r.get("pauta", "").strip().lower() for s in {slug, *irmaos(slug)} for r in dados.get(s, {}).values() if r.get("pauta")}
 
 
 def ritmo_voz(slug: str) -> float | None:
