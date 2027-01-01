@@ -36,7 +36,7 @@ export const Pc = ({ d, cor, w = 100, rim = 11, k = 8, semSombra = false }: { d:
 const Traco = ({ d, w = 6, cor = K, op = 1 }: { d: string; w?: number; cor?: string; op?: number }) => React.useContext(AmbCtx).sil ? null : <path d={d} stroke={cor} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={op} />;
 
 export type Mao = "aberta" | "punho" | "aponta";
-export type BocaT = "fala" | "riso" | "maroto" | "seria" | "grito" | "tremida" | "bico" | "triste";
+export type BocaT = "fala" | "fala_tensa" | "reta" | "riso" | "maroto" | "seria" | "grito" | "tremida" | "bico" | "triste";
 export type PoseB = {
   x: number; y: number; rot: number; ex: number; ey: number; // corpo inteiro: posição, giro, esticar
   v: number; inc: number; cab: number; ag: number;           // giro do rosto (-1..1), tronco, cabeça, agachar (px)
@@ -76,7 +76,7 @@ export const ESCRITOR: Fig = { ...VIAJANTE, tipo: "escritor", pele: "#DDAA80", c
 
 export type CabeloL = "curto" | "longo" | "coque" | "careca" | "fogo" | "coroa" | "capacete" | "chifres" | "gorro" | "chapeu" | "turbante" | "palha" | "lenco" | "cartola" | "prato";
 export type RoupaL = "colete" | "tunica" | "quimono" | "manto" | "vestido" | "armadura" | "folhas" | "cauda" | "pelo";
-export type Livre = { cabelo: CabeloL; roupa: RoupaL; barba: "nenhuma" | "bigode" | "cheia" | "longa"; cor2: string; capa?: string | null; ciclope?: boolean; orelhas?: boolean; umaPerna?: boolean; garras?: boolean; bocaBarriga?: boolean; traje?: Traje; mascara?: string; luva?: string };
+export type Livre = { cabelo: CabeloL; roupa: RoupaL; barba: "nenhuma" | "bigode" | "cheia" | "longa"; cor2: string; capa?: string | null; ciclope?: boolean; orelhas?: boolean; umaPerna?: boolean; garras?: boolean; bocaBarriga?: boolean; pesTras?: boolean; traje?: Traje; mascara?: string; luva?: string };
 
 const curva = (a: P, m: P, b: P): P[] => { const c: P = [2 * m[0] - (a[0] + b[0]) / 2, 2 * m[1] - (a[1] + b[1]) / 2];
   return [...Array(7)].map((_, i) => { const u = i / 6, v = 1 - u; return [v * v * a[0] + 2 * u * v * c[0] + u * u * b[0], v * v * a[1] + 2 * u * v * c[1] + u * u * b[1]] as P; }); };
@@ -119,6 +119,9 @@ const BocaF = ({ b, ab, x }: { b: BocaT; ab: number; x: number }) => {
     switch (b) {
       case "riso": return aberta("M-58 48 Q0 62 58 44 Q54 108 4 112 Q-50 108 -58 48 Z");
       case "fala": return ab < 0.12 ? <Traco d="M-34 64 Q4 78 42 58" w={8} /> : aberta(`M-38 58 Q2 ${56 - 6 * ab} 42 54 Q40 ${66 + 44 * ab} 4 ${70 + 44 * ab} Q-32 ${66 + 44 * ab} -38 58 Z`, ab > 0.4, 80 + 38 * ab);
+      // 01/01/2027: a boca de "fala" fechada é um sorriso; esta fecha virada para baixo e abre redonda
+      case "fala_tensa": return ab < 0.12 ? <Traco d="M-30 76 Q4 60 38 74" w={8} /> : aberta(`M-26 62 Q4 ${52 - 6 * ab} 34 60 Q${40 + 4 * ab} ${74 + 30 * ab} 4 ${80 + 40 * ab} Q${-32 - 4 * ab} ${74 + 30 * ab} -26 62 Z`, false, 92 + 34 * ab);
+      case "reta": return <Traco d="M-30 72 Q4 67 36 72" w={8} />;
       case "maroto": return (<g><path d="M-46 58 Q4 78 56 40 Q50 88 6 92 Q-34 90 -46 58 Z" fill="#fff" stroke={K} strokeWidth={7} strokeLinejoin="round" /><Traco d="M-38 74 Q8 88 52 62 M-14 70 v18 M12 71 v20 M34 62 v20" w={4} /><Traco d="M48 32 q12 4 14 18" w={7} /></g>);
       case "grito": return aberta("M-34 52 Q2 40 38 52 Q48 118 2 122 Q-44 118 -34 52 Z", true, 116);
       case "tremida": return <Traco d="M-44 72 q11 -14 22 0 t22 0 t22 0 t22 0" w={8} />;
@@ -192,7 +195,11 @@ export const Boneco = ({ fig, p, ab = 0, dt = 9, sw: sw0, costas = false, semCha
   const hy = -fig.perna + p.ag, sw = sw0 ?? 46 * Math.exp(-6 * dt) * Math.cos(dt * 24); // ponta do gorro segue depois
   const perna = (hx: number, px: number, py: number, w: number, cor: string): string => { const dobra = p.ag * 0.55 + Math.max(0, -py) * 0.5;
     return tubo([[hx, hy], [(hx + px) / 2 + (px >= 0 ? 1 : -1) * dobra, (hy + py) / 2], [px, py - 24]], [w * 1.12, w, w * 0.86]); };
-  const sapato = (px: number, py: number) => <Pc d={suave([[px - 66 + p.v * 26, py - 8], [px - 52 + p.v * 26, py - 50], [px + 6 + p.v * 20, py - 60], [px + 62 + p.v * 34, py - 42], [px + 76 + p.v * 34, py - 6], [px + p.v * 26, py + 8]])} cor={fig.pe} w={110} />;
+  // pé virado para trás (Curupira): o calcanhar fica do lado para onde o rosto olha e os dedos saem para o outro
+  const avesso = (px: number, py: number) => { const l = p.v < 0 ? 1 : -1, x = (u: number) => px + l * u;
+    return (<g><Pc d={suave([[x(-44), py - 10], [x(-46), py - 52], [x(-6), py - 66], [x(70), py - 46], [x(118), py - 26], [x(116), py + 6], [x(30), py + 10]])} cor={fig.pele} w={120} />
+      {[0, 1, 2].map((k) => <Pc key={k} d={elipse([x(124 - k * 4), py - 34 + k * 19], 19 - k * 2, 14 - k)} cor={fig.pele} w={34} rim={3} k={6} />)}</g>); };
+  const sapato = (px: number, py: number) => L?.pesTras ? avesso(px, py) : <Pc d={suave([[px - 66 + p.v * 26, py - 8], [px - 52 + p.v * 26, py - 50], [px + 6 + p.v * 20, py - 60], [px + 62 + p.v * 34, py - 42], [px + 76 + p.v * 34, py - 6], [px + p.v * 26, py + 8]])} cor={fig.pe} w={110} />;
   const braco = (lado: 1 | -1) => {
     const o: P = [lado * (lt - bw * 0.32), -tr + bw * 0.62], m: P = lado < 0 ? [o[0] + p.ex1, o[1] + p.ey1] : [o[0] + p.ex2, o[1] + p.ey2], b = lado < 0 ? p.b1 : p.b2;
     const l = Math.hypot(m[0] - o[0], m[1] - o[1]) || 1, meio: P = [(o[0] + m[0]) / 2 - ((m[1] - o[1]) / l) * b * 1.7, (o[1] + m[1]) / 2 + ((m[0] - o[0]) / l) * b * 1.7];

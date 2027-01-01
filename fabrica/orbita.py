@@ -36,7 +36,7 @@ Corpo = Literal["parado", "cintura", "vitoria", "aponta_dir", "aponta_esq", "apo
                 "curva", "sentado", "dorme_em_pe", "carrega", "mao_orelha", "aponta_voce", "chama", "pensa", "espreita",
                 "bate_palma", "danca", "chuta", "equilibra", "esconde_rosto", "reverencia", "espreguica", "rema", "conta_segredo"]
 Jeito = Literal["malandro", "pesado", "nervoso", "sereno", "fantasma", "bicho"]
-Rosto = Literal["fala", "fala_malandro", "fala_bravo", "riso", "gargalha", "maroto", "piscada", "serio", "bravo", "grito",
+Rosto = Literal["fala", "fala_malandro", "fala_bravo", "fala_serio", "fala_medo", "firme", "riso", "gargalha", "maroto", "piscada", "serio", "bravo", "grito",
                 "susto", "medo", "triste", "dorme", "desconfia", "admirado", "esforco"]
 OBJETOS = ("redemoinho", "peneira", "carta", "galinha", "gorro", "chapeu", "estrela", "tonto", "fogueira", "chama", "tocha",
            "espada", "lanca", "escudo", "martelo", "machado", "bastao", "arco", "flecha", "coroa", "bau", "pote_ouro",
@@ -66,6 +66,7 @@ class Figura(BaseModel):
     uma_perna: bool = False
     garras: bool = False
     boca_na_barriga: bool = False
+    pes_virados: bool = Field(False, description="Pés virados para trás, descalços (Curupira).")
 
 
 class Peca(BaseModel):
@@ -236,6 +237,46 @@ def profundidade(P: list[Plano]) -> list[str]:
     return erros
 
 
+LEGENDA_TOPO = 1480  # a legenda fica em y 1540 (render/src/LendaV6.tsx)
+
+
+def _detalhe_grande(c: Coisa, p: Plano, desenhos: list[Desenho]) -> bool:
+    """A coisa se lê no celular: 340 px de largura, inteira na tela e com 200 px ou mais acima da legenda. Mesma conta do motor (Orbita.tsx)."""
+    pts = [float(n) for d in desenhos if d.id == c.obj for pc in d.pecas for n in re.findall(r"-?\d+(?:\.\d+)?", pc.d)] or [-170, -170, 170, 170]
+    xs, ys = pts[::2], pts[1::2]
+    tam, x, y = c.tam, c.x, c.y
+    if c.prof is not None:
+        perto, chao = 1 - 0.86 * c.prof, 1820 if p.quadro == "geral" else 1670
+        tam, x = tam * perto, 540 + (x - 540) * (1 - 0.35 * c.prof)
+        y = 900 + (chao - 900) * perto - 185 * tam
+    esq, dir_, topo, base = x + min(xs) * tam, x + max(xs) * tam, y + min(ys) * tam, y + max(ys) * tam
+    return dir_ - esq >= 340 and esq >= 0 and dir_ <= 1080 and min(base, LEGENDA_TOPO) - max(topo, 0) >= 200
+
+
+SEM_RISO = {"fala": "fala_serio", "fala_malandro": "fala_serio", "serio": "firme", "maroto": "firme", "piscada": "firme", "riso": "firme",
+            "gargalha": "susto", "admirado": "susto"}
+
+
+def _rostos_casa(planos: list[dict]) -> None:
+    """01/01/2027: no 1º vídeo 'casa' a criança e a avó sorriam até na hora do susto, porque o rosto `fala` fechado é um sorriso.
+    Gente da casa não sorri; no 1º e no último plano a criança está assustada e olha para o detalhe. A criatura fica como veio."""
+    for n, p in enumerate(planos):
+        ponta = n in (0, len(planos) - 1)
+        for a in p["atores"]:
+            if a["fig"] == "criatura":
+                continue
+            for k in a["chaves"]:
+                r = k["rosto"]
+                if ponta and a["fig"] == "heroi":
+                    k["rosto"] = "fala_medo" if r.startswith("fala") else r if r in ("medo", "susto", "grito") else "susto"
+                else:
+                    k["rosto"] = SEM_RISO.get(r, r)
+            if n == 0 and a["fig"] == "heroi" and p["coisas"]:
+                lado = 1 if p["coisas"][0]["x"] >= a["x"] else -1
+                for k in a["chaves"]:
+                    k |= {"vira": 0.55 * lado, "olha_x": 0.85 * lado, "olha_y": 0.6}
+
+
 def _apoiado(a: Ator, p: Plano) -> bool:
     if a.dy >= -(1 - a.tam) * 900:  # menor e mais alto na tela = mais longe, com o pé no chão
         return True
@@ -313,6 +354,10 @@ def validar(pr: Prancheta, rot, dr: dict | None = None, planos: tuple[int, int] 
             erros.append("no formato 'casa' o 'heroi' é a criança que pergunta (porte 'crianca')")
         if any(c.q > 0 for c in a.coisas):
             erros.append("plano 1: o detalhe impossível já está na tela em q=0")
+        if a.coisas and not any(_detalhe_grande(c, a, pr.desenhos) for c in a.coisas):
+            erros.append("plano 1: o detalhe impossível está pequeno, cortado ou embaixo da legenda. Ele ocupa pelo menos 340 px de largura, inteiro na "
+                         "tela e acima de y 1480: aumente `tam`, afaste da borda e use prof de 0.2 a 0.4 se ele fica no chão. Se são várias peças "
+                         "(pegadas, por exemplo), junte todas num desenho só")
     if palavras == PALAVRAS_PLANO and (fora := [a.mov for a in P[0].atores if a.fig == "heroi" and a.mov in CHEGA_DEPOIS]):  # capítulo do longo não passa no feed
         erros.append(f"plano 1: com mov '{fora[0]}' o herói ainda está fora da tela no quadro 0, e o feed mostra um cenário vazio; "
                      "comece com ele inteiro na tela (mov 'fica' ou 'flutua') e deixe a chegada para o plano 2")
@@ -388,7 +433,11 @@ def dirigir(rot, feedback: str = "", anterior: Prancheta | None = None, dr: dict
                    f"as dela). Texto fixo do topo no plano 1, já escrito pelo código: \"{rot.gancho_pt}\" / \"{rot.gancho_en}\"; deixe o terço de "
                    "cima do plano 1 livre de rosto. PLANO 1: a criança de um lado e o detalhe impossível do outro, grande (um terço da largura ou "
                    "mais), os dois inteiros na tela desde o quadro 0; quem vê sem som entende o que está errado. Se o detalhe não existe na "
-                   "lista de objetos, desenhe em 'desenhos' com contorno forte e cor que se destaca do fundo.\n")
+                   "lista de objetos, desenhe em 'desenhos' com contorno forte e cor que se destaca do fundo. A criança aponta e olha para o detalhe, com "
+                   "medo ou susto, nunca para outro lado.\nEM TODO PLANO: a coisa que a fala cita aparece inteira e maior que o resto, na frente de quem "
+                   "fala e fora da legenda (y 1480 para baixo). Gente da casa não sorri; use `fala_serio`, `fala_medo`, `medo`, `susto`, `desconfia`, `firme`. "
+                   "Quem foge, persegue ou vai embora está em movimento (`corre_*`, `vai`), não parado de frente. Nos 6 primeiros segundos o detalhe do "
+                   "quadro 0 continua à vista. Se alguém sai ou entra com a porta trancada, um plano mostra por onde.\n")
     if dr:
         pedido += "\n" + _texto_direcao(dr, getattr(rot, "formato", ""))
     if anterior:
@@ -457,7 +506,14 @@ def props(pr: Prancheta, rot, lang: str, palavras: list, total: float, dr: dict 
         x = p.model_dump(exclude={"batida", "trecho_pt", "trecho_en", "piada", "numero"})
         x |= {"t": t, "d": d, "numero": {"texto": p.numero.texto, "rotulo": getattr(p.numero, f"rotulo_{lang}")} if p.numero else None}
         planos.append(x)
-    return {"elenco": [f.model_dump() for f in pr.elenco], "desenhos": [d.model_dump() for d in pr.desenhos],
+    if getattr(rot, "formato", "") == "casa":
+        _rostos_casa(planos)
+    elenco = [f.model_dump() for f in pr.elenco]
+    if "curupira" in rot.lenda.lower():  # a regra da lenda não depende de a prancheta lembrar
+        dono = "criatura" if any(f["id"] == "criatura" for f in elenco) else "heroi"
+        for f in elenco:
+            f["pes_virados"] = f["pes_virados"] or f["id"] == dono
+    return {"elenco": elenco, "desenhos": [d.model_dump() for d in pr.desenhos],
             "direcao": {k: dr[k] for k in ("paleta", "transicao", "numero")} if dr else None,
             "ambiente": None if pr.ambiente == "nenhum" else pr.ambiente, "planos": planos}
 

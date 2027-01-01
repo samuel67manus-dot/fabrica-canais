@@ -86,7 +86,37 @@ def test_casa_prancheta_pede_crianca_e_detalhe_no_quadro_0():
     assert "detalhe impossível aparecem juntos" in erros and "porte 'crianca'" in erros
     next(f for f in d["elenco"] if f["id"] == "heroi")["porte"] = "crianca"
     d["planos"][0]["quadro"] = "corpo"
-    d["planos"][0]["coisas"] = [dict(obj="osso", x=820, y=1500, tam=2, prof=0.1)]
+    d["planos"][0]["coisas"] = [dict(obj="osso", x=720, y=1500, tam=2, prof=0.2)]
     erros = " | ".join(orbita.validar(orbita.Prancheta.model_validate(d), rot))
     assert "detalhe impossível" not in erros and "porte 'crianca'" not in erros
     assert "Abertura: a do formato 'casa'" in orbita._texto_direcao(orbita.direcao(date(2027, 1, 3)), "casa")
+
+
+def test_casa_ninguem_sorri_no_susto_e_o_curupira_tem_pe_virado():
+    _, rot, d = _prancheta_ok()
+    rot = rot.model_copy(update={"formato": "casa", "lenda": "Curupira"})
+    d["elenco"] += [dict(d["elenco"][0], id="adulto", porte="adulto"), dict(d["elenco"][0], id="criatura", porte="adulto")]
+    d["planos"][0] |= dict(atores=[dict(fig="heroi", x=800, chaves=[dict(q=0, corpo="aponta_esq", rosto="fala_malandro"), dict(q=0.5, corpo="cintura", rosto="riso")])],
+                           coisas=[dict(obj="osso", x=250, y=900, tam=2)])
+    d["planos"][1]["atores"] = [dict(fig=f, x=400, chaves=[dict(q=0, corpo="cintura", rosto="maroto")]) for f in ("adulto", "criatura")]
+    pr = orbita.Prancheta.model_validate(d)
+    pal = [(k * 0.4, 0.3, w) for k, w in enumerate(" ".join(b.fala_pt for b in rot.batidas).split())]
+    p = orbita.props(pr, rot, "pt", pal, len(pal) * 0.4)
+    k0 = p["planos"][0]["atores"][0]["chaves"]
+    assert [k["rosto"] for k in k0] == ["fala_medo", "susto"] and k0[0]["olha_x"] < 0 and k0[0]["vira"] < 0
+    assert [a["chaves"][0]["rosto"] for a in p["planos"][1]["atores"]] == ["firme", "maroto"]
+    assert {f["id"]: f["pes_virados"] for f in p["elenco"]} == {"heroi": False, "adulto": False, "criatura": True}
+    outro = orbita.props(pr, rot.model_copy(update={"formato": "primeira", "lenda": "Saci"}), "pt", pal, len(pal) * 0.4)
+    assert outro["planos"][0]["atores"][0]["chaves"][0]["rosto"] == "fala_malandro" and not any(f["pes_virados"] for f in outro["elenco"])
+
+
+def test_casa_detalhe_do_quadro_0_grande_inteiro_e_fora_da_legenda():
+    _, rot, d = _prancheta_ok()
+    rot = rot.model_copy(update={"formato": "casa"})
+    d["desenhos"] = [dict(id="pegada", pecas=[dict(d="M-60 60 L60 60 L60 -90 L-60 -90 Z", cor="#7BE08A")])]
+    d["planos"][0]["quadro"] = "corpo"
+    for coisa, passa in ((dict(x=800, y=900, tam=3), True), (dict(x=800, y=900, tam=1.5), False), (dict(x=1000, y=900, tam=3), False),
+                         (dict(x=780, y=0, tam=4, prof=0.2), True), (dict(x=800, y=1640, tam=3), False)):
+        d["planos"][0]["coisas"] = [dict(obj="pegada", **coisa)]
+        erros = " | ".join(orbita.validar(orbita.Prancheta.model_validate(d), rot))
+        assert ("está pequeno, cortado ou embaixo da legenda" not in erros) is passa, coisa

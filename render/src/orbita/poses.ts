@@ -65,6 +65,9 @@ export const CORPOS: Record<string, Pz> = {
 export const ROSTOS: Record<string, Pz> = {
   fala: { boca: "fala", pal: 0.18, pal2: 0.18 },
   fala_malandro: { boca: "fala", pal: 0.4, pal2: 0.4, cab: 4 },
+  fala_serio: { boca: "fala_tensa", pal: 0.14, pal2: 0.14 },
+  firme: { boca: "reta", pal: 0.12, pal2: 0.12 },
+  fala_medo: { boca: "fala_tensa", pal: 0, pal2: 0, sob: 26 },
   fala_bravo: { boca: "fala", raiva: 1, pal: 0.2, pal2: 0.2 },
   riso: { boca: "riso", pal: 0.12, pal2: 0.12, sob: 8 },
   gargalha: { boca: "riso", pal: 1, pal2: 1, sob: 14, cab: -12 },
