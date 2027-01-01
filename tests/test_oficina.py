@@ -129,7 +129,7 @@ def test_erro_volta_para_a_ia_e_a_terceira_vale():
 
 
 def _canal(liga=True):
-    c = config.carregar_canal("scale-shock"); c["motor_25d"] = {**c["motor_25d"], **({"encomendas": True} if liga else {})}; return c
+    c = config.carregar_canal("scale-shock"); c["motor_25d"] = {**c["motor_25d"], "encomendas": liga}; return c
 
 
 def test_sem_a_chave_nada_muda():
