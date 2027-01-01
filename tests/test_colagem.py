@@ -67,7 +67,7 @@ def test_roteiro_fora_da_medida_e_recusado():
 def test_semana_dos_dois_canais():
     for slug in DOIS:
         canal = config.carregar_canal(slug)
-        assert canal["publicar"] is False and canal["so_com_nota"] and slug not in config.todos_canais() + config.todos_canais("novos")   # fora da rodada diária
+        assert canal["publicar"] is True and canal["so_com_nota"] and slug not in config.todos_canais() + config.todos_canais("novos")   # fora da rodada diária
         assert len(c.banco(slug)) >= 8
         q = c.agenda(canal, c.proxima_data(canal, date(2027, 1, 4)))
         dias = [x.astimezone(config.SP).date() for x in q.values()]
@@ -153,3 +153,12 @@ def test_short_corta_a_cada_dois_segundos():
     assert any("pede 2 cenas" in e for e in c.validar_planos([p], [f], set(), True, 3))
     dois = c.Plano(f=f, bg="azul", sub=[{"el": p.el}, {"em": "conseguiu", "el": [["ic", "k_carro", 50, 50, 900, {"at": 0}]]}])
     assert c.validar_planos([dois], [f], set(), True, 3) == []
+
+
+def test_pecas_prontas():
+    """toda peça p_ do guia tem arquivo, e a faixa de jornal sozinha não conta como objeto da cena"""
+    prontas = {p.stem for p in (c.MOTOR / "prontas").glob("p_*.webp")}
+    assert prontas == {p for p in c.PROPRIOS if p.startswith("p_")}
+    faixa = ["ic", "p_jornal", 6, 48, 1200, {"at": 0, "mudo": 1}]
+    assert "cena só com texto: ponha um objeto" in c.erros_cena(c.Cena(el=[faixa, ["tx", "MULTA", 50, 40, 120, {"at": 0}]]), "a multa", set(), False, False)
+    assert c.erros_cena(c.Cena(el=[faixa, ["ic", "p_cadeado", 50, 46, 600, {"at": 0}]]), "fechou", set(), False, False) == []

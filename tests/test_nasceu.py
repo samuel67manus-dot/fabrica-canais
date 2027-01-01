@@ -59,7 +59,7 @@ def test_nasceu_vale_6_videos_enviados_e_volta_sozinho(monkeypatch):
         assert lenda.formato_do_dia(dono, dia) == ("nasceu", 7)
         assert lenda.formato_do_dia({"slug": "sem-chave"}, dia) == ("primeira", 0)
     for slug in ("lenda-viva", "living-legend-tales"):              # os yamls de verdade carregam e respondem
-        assert lenda.formato_do_dia(config.carregar_canal(slug), date(2020, 1, 1))[0] in ("nasceu", "primeira")
+        assert lenda.formato_do_dia(config.carregar_canal(slug), date(2020, 1, 1))[0] in ("nasceu", "casa", "primeira")
 
 
 def test_nasceu_produz_60_a_75_s_com_titulo_da_serie_e_marca_o_estado(monkeypatch, tmp_path):

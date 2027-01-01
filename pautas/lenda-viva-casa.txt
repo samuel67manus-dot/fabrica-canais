@@ -1,0 +1,13 @@
+# Pautas do formato 'casa' (teste de 01/01/2027, fabrica/lenda.py): criatura: o detalhe impossível que a criança vê em casa.
+# Em ordem. O detalhe nasce da característica própria da criatura; cenas próprias, nunca as de outro canal.
+# Brasil e mundo alternados: o Living Legend Tales (inglês) usa o mesmo roteiro.
+Curupira: as pegadas na varanda só saem da casa, nenhuma entra, e a porta está trancada por dentro (os pés dele são virados para trás: quem "saiu" na verdade entrou)
+Zashiki-warashi, o espírito-criança das casas antigas do Japão: a família tem 5 crianças, alguém conta e dá 6, e ninguém é estranho (traz sorte à casa; quando vai embora, a sorte vai junto)
+Corpo-seco: a árvore do quintal tem unhas e cresceu perto da janela (a terra não o aceitou e ele se agarra nos troncos)
+Domovoi, o velhinho que mora atrás do fogão nas casas russas: toda noite some o leite do pires e a louça aparece lavada, mas a família não tem gato (se a casa o ofende, ele bagunça tudo)
+Mapinguari: o visitante parado no escuro do quintal tem a boca na barriga e sorri para a janela da casa (o cheiro chega antes dele)
+Nisse, o guardião do celeiro na Noruega: o mingau foi comido, a colher está no teto e a vaca está de trança (ele se vinga quando esquecem a manteiga)
+Matinta Pereira: a mesa tem uma xícara de café a mais, ainda quente, e alguém assobia em cima do telhado (quem promete café à noite recebe a visita de manhã)
+Boitatá: todos da casa estão de olhos fechados na varanda e o pasto está claro como dia (é a cobra de fogo; quem abre o olho chama ela)
+Pisadeira: a marca de dois pés aparece no teto do quarto, bem em cima da cama do irmão que jantou demais (ela espera no telhado)
+Saci-Pererê: de manhã a crina do cavalo está toda trançada e só tem um rastro de um pé no curral

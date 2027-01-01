@@ -41,6 +41,17 @@ PALAVRAS = {"pt": (68, 95), "en": (68, 98)}  # ep01: 87 palavras PT = 40 s no ed
 # Palavras medidas em 23/12: PT 2,85 por segundo de fala, EN 3,5 (3,2 com a taxa de -12% do yaml), mais 0,28 s por batida.
 NASCEU = {"duracao": [60, 75], "minimo": 51, "palavras": {"pt": (160, 184), "en": (168, 194)}, "batidas": (16, 26), "numeros": 3}
 CLASSICO = {"palavras": PALAVRAS, "batidas": (8, 14), "numeros": 2}
+# Teste de formato (01/01/2027): "casa". Uma criança percebe uma coisa errada dentro de casa e pergunta; a lenda é a resposta.
+# Mesma duração do formato antigo, para o teste medir só a história. De onde veio: um canal pequeno de folclore fazia 2 a 12 mil
+# views com terror genérico e passou a 51 a 648 mil em 12 de 12 Shorts quando juntou pergunta de criança, detalhe impossível no
+# quadro 0 e criatura conhecida. É a mecânica que se usa, nunca as cenas dele: as pautas são próprias (pautas/lenda-viva-casa.txt).
+CASA = {"palavras": PALAVRAS, "batidas": (8, 14), "numeros": 1}
+REGRAS = {"primeira": CLASSICO, "nasceu": NASCEU, "casa": CASA}
+# vozes do formato "casa" (edge): (voz, tom). Sem entrada = a voz do canal.
+VOZES_CASA = {"pt": {"crianca": ("pt-BR-ThalitaMultilingualNeural", "+28Hz"), "adulto": ("pt-BR-FranciscaNeural", "-4Hz"),
+                     "criatura": ("pt-BR-AntonioNeural", "-32Hz")},
+              "en": {"crianca": ("en-US-AnaNeural", "+0Hz"), "adulto": ("en-US-AvaMultilingualNeural", "-4Hz"),
+                     "criatura": ("en-US-AndrewMultilingualNeural", "-32Hz")}}
 
 Gesto = Literal["parado", "olhaPe", "riso", "orgulho", "conta", "abre", "assobia", "tcharam", "aponta", "tras",
                 "bravo", "susto", "anda", "some", "aparece"]
@@ -74,6 +85,8 @@ class Batida(BaseModel):
     efeito: Efeito = "nenhum"
     objeto: Objeto = Field("nenhum", description="Objeto citado na fala que aparece na cena nesta batida ('nenhum' se nada).")
     numero: Numero | None = None
+    quem: Literal["narrador", "crianca", "adulto", "criatura"] = Field("narrador", description="Quem fala esta frase. Só o formato "
+                                                                       "'casa' usa; nos outros é sempre 'narrador'.")
 
 
 class Personagem(BaseModel):
@@ -106,7 +119,10 @@ class RoteiroLenda(BaseModel):
     personagem: Personagem
     outro: Literal["cacador", "pescador", "viajante", "guerreiro", "nenhum"]
     batidas: list[Batida] = Field(min_length=8, max_length=26)
-    formato: Literal["primeira", "nasceu"] = "primeira"
+    formato: Literal["primeira", "nasceu", "casa"] = "primeira"
+    gancho_pt: str = Field("", max_length=30, description="Só no formato 'casa': texto grande do quadro 0, 3 a 6 palavras, a regra "
+                           "normal da casa que a imagem desmente (ex.: 'O quarto tá vazio').")
+    gancho_en: str = Field("", max_length=30, description="O mesmo em inglês, natural.")
     nasceu_pt: str = Field("", max_length=40, description="Só no formato 'nasceu': o que completa 'Você nasceu como ...', "
                            "com artigo (ex.: 'o Curupira', 'um Kraken', 'Medusa').")
     nasceu_en: str = Field("", max_length=40, description="Só no formato 'nasceu': o que completa 'You Were Born as ...', "
@@ -199,6 +215,35 @@ Público: curiosos de folclore e mitologia, 13 a 35 anos.
 """
 
 
+SISTEMA_CASA = """Você escreve Shorts de 30 a 42 s, animados em 2D por código, em que uma CRIANÇA percebe uma coisa errada dentro
+de casa e pergunta a um adulto. A resposta é uma criatura do folclore. É suspense leve de família, com humor seco, para público de
+13 a 35 anos: dá arrepio, não dá trauma.
+Regras:
+1) Batida 1 = a pergunta da criança (`quem` = crianca), dita em até 2 s e com no máximo 9 palavras. A pergunta aponta para um
+   detalhe IMPOSSÍVEL que se vê na hora, sem som: a conta que não fecha (5 pratos para 4 pessoas), o rastro no sentido
+   errado, a coisa que mudou de lugar, a parte do corpo que não devia estar ali. Nada de "era uma vez", nada de apresentar.
+2) `gancho_pt` / `gancho_en`: 3 a 6 palavras, até 26 letras. É a verdade normal da casa que a imagem desmente. Não repete a pergunta.
+3) Diálogo de verdade: criança, adulto e, no máximo em 2 batidas, a criatura (`criatura`). O `narrador` entra em até 3 batidas,
+   só para ligar cenas. Frases de gente, 3 a 12 palavras, uma por batida, fáceis de falar. Total PT entre {pmin} e {pmax}
+   palavras; EN natural, não traduzido ao pé da letra, parecido.
+4) Ordem: (a) a pergunta; (b) o adulto percebe, e a reação dele diz que é sério; (c) a regra da criatura, a que o folclore
+   conta mesmo (o que ela quer, o que nunca fazer, como se engana); (d) a regra é quebrada ou quase, a tensão sobe em 2 ou 3 passos
+   que se veem; (e) eles usam a regra e a criatura desiste, aceita a troca ou vai embora; (f) última batida: uma frase curta
+   que muda o que se viu na primeira e faz querer rever o quadro 0. Sem moral, sem despedida, sem "siga".
+5) O folclore é o verdadeiro: nome, sinal e regra da criatura como a cultura de origem conta, com pelo menos 2 fontes reais e
+   diferentes em `fontes`. Uma batida traz o fato menos conhecido. No máximo 1 número, com algarismos.
+6) Ninguém morre, ninguém sangra, ninguém se machuca; a criança nunca fica em perigo de verdade por mais de uma batida e termina
+   bem. Sem arma. NÃO PODE: religião viva (orixás, santos, Jesus, anjos, demônios, deuses hindus, Buda, Inari), reza, igreja,
+   crime real, violência em família, sequestro, conteúdo sexual ou de namoro, doença.
+7) ORIGINAL: a cena, o detalhe impossível e a virada são seus. Não copie vídeo que exista, inclusive os canais de terror
+   de folclore. O detalhe tem que nascer da característica própria desta criatura, não servir para qualquer monstro.
+8) `personagem` descreve a CRIATURA (cores, cabelo, roupa, porte). `outro` é sempre 'viajante' (o adulto da casa). Planos da batida
+   são só um rascunho: nunca o mesmo em duas seguidas. Na batida 1 use 'dois'. `objeto`: 'nenhum', salvo se estiver na lista.
+9) Título (`titulo`): só a pergunta da criança, até 60 letras, com ponto de interrogação e sem aspas; o código põe as aspas e a
+   hashtag da criatura. A 1ª hashtag é o nome da criatura, numa palavra só. `descricao`: 2 a 3 frases sobre a lenda e a origem dela.
+"""
+
+
 def _sem_acento(t: str) -> str:
     import unicodedata
 
@@ -209,21 +254,23 @@ def _n(t: str) -> int:
     return len(re.findall(r"\w+", t))
 
 
-def _enviados(slug: str, dia) -> int:
-    """Vídeos do formato 'nasceu' de dias anteriores, na fila ou já enviados. Refeito, piloto e bloqueado não gastam número."""
+def _enviados(slug: str, dia, nome: str = "nasceu") -> int:
+    """Vídeos do formato em teste ('nasceu' ou 'casa') de dias anteriores, na fila ou já enviados. Refeito, piloto e bloqueado não gastam número."""
     return sum(1 for d, r in estado.ler().get(slug, {}).items()
-               if d < dia.isoformat() and r.get("formato") == "nasceu"
+               if d < dia.isoformat() and r.get("formato") == nome
                and (r.get("status") in ("pronto", "aprovado", "aguardando_aprovacao") or (r.get("youtube") or {}).get("ok")))
 
 
 def formato_do_dia(canal: dict, dia) -> tuple[str, int]:
-    """('nasceu', parte da série) ou ('primeira', 0). Quem decide é o yaml do canal que escreve o roteiro (o par segue):
-    `formato: nasceu` fica de vez; `formato_teste: {nome: nasceu, videos: 6}` vale até esse canal ter 6 feitos e volta sozinho."""
+    """(nome do formato, parte da série) ou ('primeira', 0). Quem decide é o yaml do canal que escreve o roteiro (o par segue):
+    `formato: nasceu` (ou `casa`) fica de vez; `formato_teste: {nome: casa, videos: 6}` vale até esse canal ter 6 feitos e volta sozinho."""
     dono = carregar_canal(canal["par"]) if canal.get("par") else canal
-    teste = dono.get("formato_teste") or {}
-    novo = dono.get("formato") == "nasceu" or (
-        teste.get("nome") == "nasceu" and _enviados(dono["slug"], dia) < int(teste.get("videos", 6)))
-    return ("nasceu", _enviados(canal["slug"], dia) + 1) if novo else ("primeira", 0)
+    teste, nome = dono.get("formato_teste") or {}, dono.get("formato")
+    if nome not in ("nasceu", "casa"):
+        nome = teste.get("nome")
+        if nome not in ("nasceu", "casa") or _enviados(dono["slug"], dia, nome) >= int(teste.get("videos", 6)):
+            return "primeira", 0
+    return nome, _enviados(canal["slug"], dia, nome) + 1
 
 
 def titulo_serie(rot: RoteiroLenda, lang: str, parte: int) -> str:
@@ -232,9 +279,36 @@ def titulo_serie(rot: RoteiroLenda, lang: str, parte: int) -> str:
             else f"You Were Born as {rot.nasceu_en.strip()} | Part {parte}")
 
 
+def titulo_casa(pac: Pacote) -> str:
+    """A pergunta da criança entre aspas e a hashtag da criatura: '"Pai, se as pegadas saem, quem entrou?" #curupira'."""
+    q = pac.titulo.split("#")[0].strip().strip('"“”').strip()
+    tag = re.sub(r"[^0-9A-Za-zÀ-ÿ]", "", (pac.hashtags or [""])[0]).lower()
+    return f'"{q}"' + (f" #{tag}" if tag else "")
+
+
+def validar_casa(rot: RoteiroLenda) -> list[str]:
+    erros, b1 = [], rot.batidas[0]
+    if b1.quem != "crianca" or not b1.fala_pt.strip().endswith("?") or not b1.fala_en.strip().endswith("?"):
+        erros.append("a batida 1 é a pergunta da criança (`quem` = crianca), terminando em '?' em PT e EN")
+    if max(_n(b1.fala_pt), _n(b1.fala_en)) > 10:
+        erros.append("a pergunta da batida 1 passa de 9 palavras")
+    for lang in ("pt", "en"):
+        g, t = getattr(rot, f"gancho_{lang}").strip(), getattr(rot, lang).titulo.split("#")[0].strip().strip('"“”')
+        if not 2 <= _n(g) <= 7:
+            erros.append(f"`gancho_{lang}` precisa de 3 a 6 palavras (a verdade normal que a imagem desmente)")
+        if not t.endswith("?") or len(t) > 64:
+            erros.append(f"o título {lang.upper()} é só a pergunta da criança, até 60 letras, com '?'")
+    vozes = [b.quem for b in rot.batidas]
+    if vozes.count("narrador") > 3 or vozes.count("criatura") > 2 or vozes.count("adulto") < 2:
+        erros.append("diálogo: narrador em até 3 batidas, criatura em até 2 e o adulto em pelo menos 2")
+    return erros
+
+
 def validar(rot: RoteiroLenda, fontes_minimas: int = 2) -> list[str]:
     erros = []
-    regras = NASCEU if rot.formato == "nasceu" else CLASSICO
+    regras = REGRAS[rot.formato]
+    if rot.formato == "casa":
+        erros += validar_casa(rot)
     if rot.formato == "nasceu":
         if not rot.nasceu_pt.strip() or not rot.nasceu_en.strip():
             erros.append("faltou `nasceu_pt`/`nasceu_en` (o X do título, com artigo)")
@@ -248,7 +322,7 @@ def validar(rot: RoteiroLenda, fontes_minimas: int = 2) -> list[str]:
         erros.append(f"{len(rot.batidas)} batidas; este formato pede de {lo} a {hi}")
     if len({f.strip() for f in rot.fontes if f.strip()}) < fontes_minimas:
         erros.append(f"só {len(rot.fontes)} fonte(s): a lenda pede {fontes_minimas} fontes diferentes (origem da cultura)")
-    texto = " ".join([b.fala_pt + " " + b.fala_en for b in rot.batidas] + [rot.pt.titulo, rot.en.titulo, rot.lenda])
+    texto = " ".join([b.fala_pt + " " + b.fala_en for b in rot.batidas] + [rot.pt.titulo, rot.en.titulo, rot.lenda, rot.gancho_pt, rot.gancho_en])
     limpo = " " + re.sub(r"[^a-z0-9 ]", " ", _sem_acento(texto)) + " "
     proibidas = [p for p in RELIGIAO_VIVA if f" {p} " in limpo]
     if proibidas:
@@ -261,7 +335,7 @@ def validar(rot: RoteiroLenda, fontes_minimas: int = 2) -> list[str]:
     longas = [i + 1 for i, b in enumerate(rot.batidas) if _n(b.fala_pt) > 16 or _n(b.fala_en) > 16]
     if longas:
         erros.append(f"batidas {longas} passam de 16 palavras: divida em duas")
-    if rot.batidas[0].plano != "close":
+    if rot.formato != "casa" and rot.batidas[0].plano != "close":
         erros.append("a batida 1 tem que ser plano 'close'")
     seguidos = [i + 1 for i in range(1, len(rot.batidas)) if rot.batidas[i].plano == rot.batidas[i - 1].plano]
     if seguidos:
@@ -290,6 +364,10 @@ def gerar(canal: dict, tema: str, feedback: str = "", anterior: RoteiroLenda | N
         (pmin, pmax), (emin, emax), (bmin, bmax) = NASCEU["palavras"]["pt"], NASCEU["palavras"]["en"], NASCEU["batidas"]
         sistema = SISTEMA_NASCEU.format(pmin=pmin, pmax=pmax, emin=emin, emax=emax, bmin=bmin, bmax=bmax)
         pedido += "Formato: série 'Você nasceu como X', 2ª pessoa, 60 a 75 s. Preencha `formato` com 'nasceu'.\n"
+    elif formato == "casa":
+        sistema = SISTEMA_CASA.format(pmin=pmin, pmax=pmax)
+        pedido = f"Ideia de hoje (criatura: cena de partida; melhore se achar cena mais forte com a mesma criatura): {tema}\n"
+        pedido += "Formato: 'casa'. Preencha `formato` com 'casa', `gancho_pt`, `gancho_en` e `quem` em toda batida.\n"
     if feedback:
         pedido += f"A versão anterior foi reprovada. Corrija: {feedback}\n"
     if anterior:
@@ -327,10 +405,10 @@ def _decodificar(mp3: bytes) -> np.ndarray:
     return np.frombuffer(r.stdout, dtype=np.float32)
 
 
-async def _edge_uma(texto: str, voz: str, taxa: str) -> tuple[bytes, list[tuple[float, float, str]]]:
+async def _edge_uma(texto: str, voz: str, taxa: str, tom: str = "+0Hz") -> tuple[bytes, list[tuple[float, float, str]]]:
     import edge_tts
 
-    com = edge_tts.Communicate(texto, voz, rate=taxa, boundary="WordBoundary")
+    com = edge_tts.Communicate(texto, voz, rate=taxa, pitch=tom, boundary="WordBoundary")
     audio, palavras = bytearray(), []
     async for ch in com.stream():
         if ch["type"] == "audio":
@@ -342,16 +420,22 @@ async def _edge_uma(texto: str, voz: str, taxa: str) -> tuple[bytes, list[tuple[
     return bytes(audio), palavras
 
 
-def _edge(falas: list[str], voz: str, taxa: str) -> list[tuple[np.ndarray, list]]:
+def _edge(falas: list[str], voz: str, taxa: str, vozes: list[tuple[str, str] | None] | None = None) -> list[tuple[np.ndarray, list]]:
+    """`vozes` (formato 'casa'): (voz, tom) de cada fala; None = a voz do canal. Cada clipe sai no mesmo volume."""
     import time
 
     saida = []
-    for f in falas:
+    for f, propria in zip(falas, vozes or [None] * len(falas)):
+        v, tom = propria or (voz, "+0Hz")
         for espera in (0, 10, 20, 40):
             time.sleep(espera)
             try:
-                mp3, pal = asyncio.run(_edge_uma(f, voz, taxa))
-                saida.append((_decodificar(mp3), pal))
+                mp3, pal = asyncio.run(_edge_uma(f, v, taxa, tom))
+                audio = _decodificar(mp3)
+                if vozes:  # vozes diferentes saem do serviço em alturas diferentes
+                    fortes = np.abs(audio)[np.abs(audio) > 0.02]
+                    audio = audio * min(3.0, 0.11 / max(1e-4, float(np.sqrt(np.mean(fortes ** 2))))) if len(fortes) else audio
+                saida.append((audio, pal))
                 break
             except Exception as e:  # rede/limite do serviço (1006): tenta de novo
                 erro = e
@@ -389,11 +473,11 @@ def alinhar(fala: str, pal: list) -> list[tuple[float, float, str]]:
     return [(t, d, w) for (t, d), w in zip(tempos, toks)]
 
 
-def narrar(falas: list[str], canal: dict, destino: Path) -> tuple[list[dict], list[tuple[float, float, str]], float, str]:
+def narrar(falas: list[str], canal: dict, destino: Path, vozes: list[tuple[str, str] | None] | None = None) -> tuple[list[dict], list[tuple[float, float, str]], float, str]:
     """Uma frase por vez (o tempo de cada batida sai exato). Edge com espera; se cair, Kokoro em tudo (voz única)."""
     motor = "edge"
     try:
-        clipes = _edge(falas, canal["voz_edge"], canal.get("taxa_edge", "-4%"))
+        clipes = _edge(falas, canal["voz_edge"], canal.get("taxa_edge", "-4%"), vozes)
     except Exception as e:
         print(f"[voz] edge indisponível ({e}); uso Kokoro", flush=True)
         clipes, motor = _kokoro(falas, canal), "kokoro"
@@ -476,7 +560,8 @@ def _uma_volta(rot: RoteiroLenda, lang: str, canal: dict, pasta: Path, rascunho:
     """Narra, renderiza, checa e julga. Devolve o resultado da volta (reprovacao = motivo, ou None)."""
     falas = [getattr(b, f"fala_{lang}") for b in rot.batidas]
     wav = pasta / "narracao.wav"
-    batidas, palavras, total, motor = narrar(falas, canal, wav)
+    vozes = [VOZES_CASA[lang].get(b.quem) for b in rot.batidas] if rot.formato == "casa" else None
+    batidas, palavras, total, motor = narrar(falas, canal, wav, vozes) if vozes else narrar(falas, canal, wav)
     lo, hi = canal["duracao_alvo"]
     res = {"duracao": total, "motor_voz": motor, "juiz": None, "reprovacao": None}
     print(f"[lenda] {canal['slug']}: voz {motor}, {total:.1f} s, {sum(_n(f) for f in falas)} palavras", flush=True)
@@ -488,11 +573,15 @@ def _uma_volta(rot: RoteiroLenda, lang: str, canal: dict, pasta: Path, rascunho:
     props = montar_props(rot, lang, canal, batidas, palavras, wav, total)
     if pr:
         novos = orbita.props(pr, rot, lang, palavras, total, dr)
+        if rot.formato == "casa":
+            novos["gancho"] = getattr(rot, f"gancho_{lang}").strip()
         base = {k: props[k] for k in ("lang", "duracao", "audio", "musica", "legendas", "boca")}
         print(f"[lenda] prancheta: {orbita.ritmo(novos['planos'])}", flush=True)
         try:
             renderizar(base | novos, wav, video, rascunho=rascunho, composicao="Orbita")
         except ErroFabrica as e:
+            if rot.formato == "casa":  # o visual antigo só tem o personagem em 1ª pessoa: não conta esta história
+                raise
             print(f"[lenda] prancheta não renderizou ({e}); uso o visual antigo", flush=True)
             pr = None
     res["visual"] = "orbita-v6" if pr else "orbita-2d"
@@ -542,12 +631,19 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
             fixo = RoteiroLenda.model_validate_json(arq_par.read_text(encoding="utf-8"))
             tema = estado.registro(par, dia.isoformat()).get("pauta") or fixo.lenda
             print(f"[produzir] {slug} {dia}: uso o roteiro de {par} ({fixo.lenda})", flush=True)
-    if fixo is None:
-        tema = pauta_forcada or reg.get("pauta") or pauta.escolher({**canal, "slug": canal.get("pautas", slug)})
-    print(f"[produzir] {slug} {dia}: pauta = {tema}", flush=True)
     fmt, parte = formato_do_dia(canal, dia)
+    if fmt == "casa" and int(reg.get("ciclo_tentativas") or 0) >= 3:  # última tentativa do dia: volta ao formato seguro
+        fmt, parte = "primeira", 0
     if fixo is not None:  # o roteiro do par já vem num formato; o número da série é o deste canal
-        fmt, parte = fixo.formato, (_enviados(slug, dia) + 1 if fixo.formato == "nasceu" else 0)
+        fmt, parte = fixo.formato, (_enviados(slug, dia, fixo.formato) + 1 if fixo.formato != "primeira" else 0)
+    if fixo is None:
+        banco = canal.get("pautas", slug)
+        casa = pauta.proxima(f"{banco}-casa", slug, reg.get("pauta")) if fmt == "casa" else None
+        if fmt == "casa" and not (pauta_forcada or casa):
+            print("[lenda] acabaram as pautas do formato 'casa'; sigo no formato antigo", flush=True)
+            fmt, parte = "primeira", 0
+        tema = pauta_forcada or casa or reg.get("pauta") or pauta.escolher({**canal, "slug": banco})
+    print(f"[produzir] {slug} {dia}: pauta = {tema}", flush=True)
     if fmt == "nasceu":
         canal = {**canal, "duracao_alvo": NASCEU["duracao"], "duracao_minima": NASCEU["minimo"],
                  "taxa_edge": canal.get("taxa_edge_nasceu", canal.get("taxa_edge", "-4%"))}
@@ -569,6 +665,13 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         "A fórmula de abertura é fixa e leva cerca de 1,7 s: cobre o fato estranho fechado até 4 s, não 2,5 s. A legenda "
         "entra palavra por palavra, então o nome da criatura aparece quando é dito (perto de 1 s), não no quadro 0. "
         if fmt == "nasceu" else
+        "Formato deste vídeo (teste de 01/01/2027), 'casa': uma criança percebe um detalhe impossível dentro de casa e pergunta a um "
+        "adulto; a resposta é uma criatura do folclore. Suspense leve, em diálogo. Cobre: o detalhe impossível da pergunta é visto no "
+        "quadro 0 sem som, grande, e o texto fixo do topo (a verdade normal da casa) é desmentido pela imagem; a tensão sobe em passos "
+        "que se veem; a regra da criatura é a do folclore; a última frase muda o que o quadro 0 queria dizer. O texto do topo só fica "
+        "no plano 1, é do formato. O título é a pergunta da criança: não peça para mudar. Dê no máximo 7 se o detalhe do quadro 0 não "
+        "se entende sem som. Não peça mais susto, sangue nem perigo para a criança. "
+        if fmt == "casa" else
         "Formato deste canal: o personagem da lenda conta a própria história em 1ª pessoa. O gancho em 1ª pessoa "
         "sobre o fato mais estranho dele vale como o item 7c (mostra algo que o espectador sente: estranheza). ") + (
         "O 'objeto' do item 7a é o personagem na tela. É folclore/mito: 'dizem'/'contam' não é erro de fato.")
@@ -578,7 +681,8 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
     if v6:
         contexto += (" Visual: um plano por pedaço de fala (1 a 2 s), pose que troca rápido e assenta, legenda de 1 ou 2 "
                      "palavras no centro. Isso é o estilo aprovado, não defeito: cobre se cada plano MOSTRA o que a fala diz. "
-                     "Não peça texto fixo de gancho, emoji nem cartela: a legenda e o número são o único texto deste estilo.")
+                     + ("Fora o texto do topo no plano 1, não peça texto fixo, emoji nem cartela." if fmt == "casa" else
+                        "Não peça texto fixo de gancho, emoji nem cartela: a legenda e o número são o único texto deste estilo."))
     melhor, historico, feedback, rot = None, [], "", None
     for volta in range(1, (1 if fixo else ITERACOES) + 1):
         if fixo:
@@ -599,6 +703,8 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
                 continue
         if fmt == "nasceu":
             getattr(rot, lang).titulo = titulo_serie(rot, lang, parte)
+        elif fmt == "casa":
+            getattr(rot, lang).titulo = titulo_casa(getattr(rot, lang))
         if v6:
             try:
                 par_pr = pasta_video(par, dia) / "prancheta.json" if fixo else None
@@ -614,6 +720,10 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
                     break
                 raise
             except (ErroFabrica, ValidationError) as e:
+                if fmt == "casa":  # sem a prancheta não há cena: tenta outra volta
+                    historico.append({"volta": volta, "sem_prancheta": str(e)[:200]})
+                    feedback, pr = "", None
+                    continue
                 print(f"[lenda] sem prancheta ({str(e)[:200]}); uso o visual antigo nesta volta", flush=True)
                 pr = None
         res = _uma_volta(rot, lang, canal, pasta, rascunho, contexto, pr, dr)
@@ -652,8 +762,8 @@ def produzir(slug: str, dia, rascunho: bool = False, pauta_forcada: str | None =
         arq_pr.unlink(missing_ok=True)
     capa(video, min(1.2, res["duracao"] / 2), pasta / "capa.jpg")
     pac = getattr(rot, lang)
-    serie = {"formato": fmt, "serie_parte": parte} if fmt == "nasceu" else {}
-    if serie:  # série que pede o próximo: a descrição diz que há outro vídeo depois deste
+    serie = {"formato": fmt, "serie_parte": parte} if fmt != "primeira" else {}
+    if fmt == "nasceu":  # série que pede o próximo: a descrição diz que há outro vídeo depois deste
         pac.descricao += ("\n\nSérie \"Você nasceu como...\": uma criatura nova a cada vídeo." if lang == "pt"
                           else "\n\nSeries \"You Were Born as...\": a new creature in every video.")
     meta = {**serie, "titulo": pac.titulo, "descricao": pac.descricao + "\n\n" + getattr(rot, f"origem_{lang}"), "tags": pac.tags,

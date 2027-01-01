@@ -7,6 +7,7 @@ vídeo, nunca erro."""
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace as N
 
@@ -217,7 +218,42 @@ def vocabulario(slug: str) -> dict[str, set[str]]:
     }
 
 
-def validar_episodio(ep: dict, slug: str) -> list[str]:
+# 01/01/2027: o melhor episódio (2.145 views) foi o único que abria com uma premissa que se entende sozinha. Em canal
+# pequeno parecido, "você pode X, mas Y" chegou a 17 a 25 mil. Teste por faixa de episódios; regra em estado/experimento.json.
+PREMISSA = """FORMATO DESTE EPISÓDIO (teste "premissa"), vale acima dos exemplos quando discordar:
+- Quem nunca viu a série entende tudo: nada de "de novo", "a capa", "o dedo" ou outro fato de episódio passado sem explicar na hora.
+- A 1ª fala é a premissa em 2ª pessoa, com poder e preço: "Você pode X, mas Y". Poder que qualquer um quer ter, preço
+  concreto, estranho e que dá para desenhar. Ninguém usou essa premissa nos episódios até aqui.
+- No plano 1 o poder E o preço já aparecem juntos na imagem, acontecendo com um herói do elenco.
+- Depois, o herói usa o poder em 2 ou 3 situações do dia a dia (escola, casa, rua), cada uma pior que a anterior por causa
+  do preço, e vence usando o preço a favor dele. A última fala é uma consequência que dá vontade de rever o começo.
+- O título é a premissa, até 60 letras, e termina com "| Os Sem-Manual", sem número."""
+
+
+def em_teste(slug: str, n: int) -> bool:
+    try:
+        t = carregar_canal(slug).get("formato_teste") or {}
+    except ErroFabrica:
+        return False
+    ini, fim = t.get("episodios") or (0, -1)
+    return t.get("nome") == "premissa" and ini <= n <= fim
+
+
+def _erros_premissa(ep: dict) -> list[str]:
+    erros, t = [], ep["titulo"]
+    nome = t.split("|")[0].strip()
+    if not re.match(r"(?i)você\b", nome) or not re.search(r"(?i)\bmas\b", nome) or len(nome) > 60:
+        erros.append("o título é a premissa 'Você pode X, mas Y', até 60 letras")
+    if not t.rstrip().endswith("| Os Sem-Manual"):
+        erros.append("o título termina com '| Os Sem-Manual', sem número")
+    if not re.match(r"(?i)você\b", ep["falas"][0].strip()) or not re.search(r"(?i)\bmas\b", ep["falas"][0]):
+        erros.append("a 1ª fala é a premissa 'Você pode X, mas Y'")
+    if not (ep["planos"][0].get("atores") if ep["planos"] else None):
+        erros.append("o plano 1 precisa de um herói vivendo o poder e o preço")
+    return erros
+
+
+def validar_episodio(ep: dict, slug: str, numero: int = 0) -> list[str]:
     erros, voc = [], vocabulario(slug)
     for k in ("titulo", "descricao", "falas", "planos"):
         if not ep.get(k):
@@ -278,7 +314,9 @@ def validar_episodio(ep: dict, slug: str) -> list[str]:
         erros.append(f"falas {faltam} sem plano")
     if planos and planos[0].get("b") != 1:
         erros.append("o 1º plano tem que ser da fala 1")
-    if "Os Sem-Manual #" not in ep.get("titulo", ""):
+    if em_teste(slug, numero):
+        erros += _erros_premissa(ep)
+    elif "Os Sem-Manual #" not in ep.get("titulo", ""):
         erros.append("o título termina com '| Os Sem-Manual #N'")
     return erros
 
@@ -301,6 +339,8 @@ def _pedido(slug: str, n: int, feedback: str) -> str:
            "'b' (número da fala, a partir de 1) e 'tr' (o trecho exato da fala que ele cobre, em ordem) acompanha a voz; "
            "plano com 'seg' (0,4 a 2 s) é cena muda de luta. Troque de plano a cada ~2 s; 12 a 30 planos; 45 a 95 palavras.\n"
            "Dois episódios de exemplo:\n" + "\n".join(json.dumps(e, ensure_ascii=False) for e in ultimos))
+    if em_teste(slug, n):
+        txt += "\n" + PREMISSA
     if feedback:
         txt += f"\nA versão anterior foi reprovada no código. Corrija: {feedback}"
     return txt + "\nDevolva só o JSON do episódio."
@@ -330,7 +370,7 @@ def escrever(slug: str, n: int, tentativas: int = 3) -> Path:
         except json.JSONDecodeError:
             feedback = "a resposta não era um JSON válido"
             continue
-        erros = validar_episodio(ep, slug)
+        erros = validar_episodio(ep, slug, n)
         print(f"[serie] {slug} ep. {n} volta {volta}: " + ("ok" if not erros else "; ".join(erros[:8])), flush=True)
         if not erros:
             arq = PASTA / slug / f"ep{n:02d}.json"

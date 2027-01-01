@@ -1,4 +1,30 @@
 {
+  "quem-mandou-proibir": [
+    {
+      "dia": "2027-01-01",
+      "nota": 8.0,
+      "problema": "Bloco jurídico de 36 s logo antes da melhor história: processo e projeto de lei cabem em 20 s, com uma virada só.",
+      "video": "longo"
+    },
+    {
+      "dia": "2027-01-01",
+      "nota": 8.0,
+      "problema": "A melhor história (a do tiro) só entra aos 210 s: a história mais forte vem na primeira metade.",
+      "video": "longo"
+    },
+    {
+      "dia": "2027-01-01",
+      "nota": 7.9,
+      "problema": "45 s de caso de tribunal depois da resposta esvaziam o final: depois da resposta, no máximo 20 s.",
+      "video": "longo"
+    },
+    {
+      "dia": "2027-01-01",
+      "nota": 7.9,
+      "problema": "O veredito precisa de prova nova na tela (documento citado), não só do carimbo.",
+      "video": "longo"
+    }
+  ],
   "uncle-sam-said-no": [
     {
       "dia": "2027-01-13",

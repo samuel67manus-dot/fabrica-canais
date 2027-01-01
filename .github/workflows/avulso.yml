@@ -1,4 +1,5 @@
 name: avulso
+run-name: "avulso ${{ inputs.pedido }} ensaio=${{ inputs.ensaio }}"   # 01/01/2027: duas sessões agendando ao mesmo tempo confundiam a rodada uma da outra
 
 # 30/12/2026: agenda no YouTube um vídeo feito fora da rodada e aprovado pelo dono (avulsos/*.json). Só à mão.
 # O vídeo chega cifrado: esta rodada cria um par de chaves, põe a pública no ramo avulso-chave e espera o arquivo cifrado

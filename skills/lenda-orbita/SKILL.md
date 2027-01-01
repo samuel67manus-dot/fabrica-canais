@@ -63,6 +63,22 @@ Só vale quando o pedido traz a linha FORMATO 'VOCÊ NASCEU COMO X'. O resto des
 - **Gag de série:** a gag própria da lenda aparece 4 ou 5 vezes, cada vez maior. O teto por pose do herói sobe para 1 a cada 9 planos (4 a 6).
 - Piadas que a fala não conta: pelo menos 5. Planos claros (`dia`, `por_do_sol`): 5 a 9.
 
+## Formato "casa" (teste de 01/01/2027, 30 a 42 s, diálogo)
+
+Só vale quando o pedido traz a linha FORMATO 'CASA'. O resto deste guia continua valendo, com estas trocas:
+
+- **Quem fala é quem está na tela.** Só quem tem a batida usa rosto `fala*`; os outros reagem (`medo`, `susto`, `desconfia`, `serio`).
+  Narrador: ninguém mexe a boca.
+- **O quadro 0 é uma pegadinha visual:** uma cena de casa comum com UMA coisa impossível, grande e iluminada, que o texto do topo
+  desmente. Nada mais compete com ela. Se a pegadinha não se entende sem som, o plano 1 está errado.
+- **A criatura aparece aos poucos:** primeiro o sinal (a pegada, a sombra, a mão, a unha), depois uma parte do corpo no fundo
+  (`prof` 0.5 ou mais, `atras`), e inteira só depois da metade. Inteira, ela é maior e mais estranha que tudo.
+- **Medo em rosto de gente, não em sangue:** adulto que congela, criança que puxa a manga, silêncio antes da resposta.
+- **Casa de verdade:** `quarto`, `varanda`, `cerca`, `terreiro`, `galinheiro`, `vila`, `redacao` (sala com mesa e lampião), `rio` e `mata` só se a
+  história sai de casa. Lenda de fora usa os cenários do lugar dela. Móvel e louça que faltam: `desenhos`.
+- **Piadas que a fala não conta:** 2 bastam, e secas. O susto vem antes da piada.
+- **O último plano é o quadro 0 com o sentido trocado:** mesmo cenário, mesma criança, e o detalhe agora explicado (ou pior).
+
 ## Direção de hoje: por que este short não pode parecer com o de ontem
 
 O pedido traz uma **direção do dia** (abertura, cor, câmeras e poses). Ela manda sobre qualquer costume deste guia e o código

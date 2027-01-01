@@ -3202,6 +3202,120 @@
       }
     }
   },
+  "quem-mandou-proibir": {
+    "2027-01-03": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-03T14:00:00Z",
+        "quando": "2027-01-01T14:30:00+00:00",
+        "titulo": "Por que você não pode abastecer o próprio carro no Brasil"
+      },
+      "duracao": 371.97,
+      "palavra_chave": "autosserviço",
+      "pauta": "piloto: Por que você não pode abastecer o próprio carro no Brasil",
+      "status": "pronto",
+      "titulo": "Por que você não pode abastecer o próprio carro no Brasil",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-03T14:00:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "rBMzmpraXD4",
+        "ok": true,
+        "url": "https://youtube.com/shorts/rBMzmpraXD4"
+      }
+    },
+    "2027-01-05": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-05T15:00:00Z",
+        "quando": "2027-01-01T14:27:05+00:00",
+        "titulo": "Encha o tanque e a multa é do posto"
+      },
+      "duracao": 32.94,
+      "palavra_chave": "autosserviço",
+      "pauta": "piloto: Encha o tanque e a multa é do posto",
+      "status": "pronto",
+      "titulo": "Encha o tanque e a multa é do posto",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-05T15:00:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "9zjbpH2ymFI",
+        "ok": true,
+        "url": "https://youtube.com/shorts/9zjbpH2ymFI"
+      }
+    },
+    "2027-01-07": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-07T15:00:00Z",
+        "quando": "2027-01-01T14:35:06+00:00",
+        "titulo": "Atiraram num posto por causa do autosserviço"
+      },
+      "duracao": 39.94,
+      "palavra_chave": "autosserviço",
+      "pauta": "piloto: Atiraram num posto por causa do autosserviço",
+      "status": "pronto",
+      "titulo": "Atiraram num posto por causa do autosserviço",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-07T15:00:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "Ow2yyW_kAcA",
+        "ok": true,
+        "url": "https://youtube.com/shorts/Ow2yyW_kAcA"
+      }
+    },
+    "2027-01-09": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-09T15:00:00Z",
+        "quando": "2027-01-01T14:39:59+00:00",
+        "titulo": "Quanto do litro vai para o frentista?"
+      },
+      "duracao": 35.52,
+      "palavra_chave": "autosserviço",
+      "pauta": "piloto: Quanto do litro vai para o frentista?",
+      "status": "pronto",
+      "titulo": "Quanto do litro vai para o frentista?",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-09T15:00:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "65e-9VlFuRw",
+        "ok": true,
+        "url": "https://youtube.com/shorts/65e-9VlFuRw"
+      }
+    }
+  },
   "scale-shock": {
     "2026-12-01": {
       "animacao": {
@@ -3688,6 +3802,34 @@
       "status": "abaixo_da_nota",
       "titulo": "The Sun Holds 1.3 Million Earths Only If You Blend Them",
       "voltas": 6
+    },
+    "2027-01-03": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-03T20:20:00Z",
+        "quando": "2027-01-01T11:19:45+00:00",
+        "titulo": "Canada vs the Moon: 35 miles and one lost moose"
+      },
+      "duracao": 30.843,
+      "nota_regua": 8.3,
+      "palavra_chave": "Moon",
+      "pauta": "Canada vs the Moon: which country is long enough to cross it",
+      "status": "pronto",
+      "titulo": "Canada vs the Moon: 35 miles and one lost moose",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-03T20:20:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "wQwS1lryhOw",
+        "ok": true,
+        "url": "https://youtube.com/shorts/wQwS1lryhOw"
+      }
     }
   },
   "tiny-big-facts": {
@@ -4382,6 +4524,90 @@
     }
   },
   "uncle-sam-said-no": {
+    "2027-01-06": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-06T19:40:00Z",
+        "quando": "2027-01-01T14:32:56+00:00",
+        "titulo": "Why keeping a feather is a federal crime"
+      },
+      "duracao": 407.44,
+      "palavra_chave": "migratory bird treaty act",
+      "pauta": "piloto: Why keeping a feather is a federal crime",
+      "status": "pronto",
+      "titulo": "Why keeping a feather is a federal crime",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-06T19:40:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "wW_2Oj-llao",
+        "ok": true,
+        "url": "https://youtube.com/shorts/wW_2Oj-llao"
+      }
+    },
+    "2027-01-07": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-07T19:40:00Z",
+        "quando": "2027-01-01T14:37:19+00:00",
+        "titulo": "This feather could cost you $15,000"
+      },
+      "duracao": 31.74,
+      "palavra_chave": "migratory bird treaty act",
+      "pauta": "piloto: This feather could cost you $15,000",
+      "status": "pronto",
+      "titulo": "This feather could cost you $15,000",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-07T19:40:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "B1p9LnFapR4",
+        "ok": true,
+        "url": "https://youtube.com/shorts/B1p9LnFapR4"
+      }
+    },
+    "2027-01-09": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-09T19:40:00Z",
+        "quando": "2027-01-01T14:41:52+00:00",
+        "titulo": "He was shot dead over hat feathers"
+      },
+      "duracao": 39.98,
+      "palavra_chave": "migratory bird treaty act",
+      "pauta": "piloto: He was shot dead over hat feathers",
+      "status": "pronto",
+      "titulo": "He was shot dead over hat feathers",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-09T19:40:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "0Rx0bgVMXy4",
+        "ok": true,
+        "url": "https://youtube.com/shorts/0Rx0bgVMXy4"
+      }
+    },
     "2027-01-13": {
       "formato": "longo",
       "nota_juiz": 8.1,

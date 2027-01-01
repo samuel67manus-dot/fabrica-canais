@@ -35,6 +35,8 @@ Opções de qualquer um: `at` = quando entra: palavra da frase (`"at":"multa"`) 
 ## Desenhos próprios
 k_mao (mão em foto, entra por cima), k_lupa, k_real, k_dolar, k_cent, k_bomba, k_carro, k_bico, k_frentista0/1/2, k_lata, k_calhambeque, k_gaivota, k_pombo, k_chapeu, k_distintivo, k_estrela, k_cartola, k_proibe.
 
+Objetos em foto de meio-tom (cara de recorte de jornal; o juiz prefere a estes que ao desenho chapado): p_cadeado, p_porta (porta de aço fechada), p_carimbo, p_martelo (martelo de juiz), p_balanca, p_maleta (emprego), p_moeda (R$), p_dolar ($), p_cent (¢), p_revolver, p_bomba, p_bico. s de 430 a 900. `p_jornal` é uma faixa alta de página de jornal para ficar atrás: `["ic","p_jornal",6 ou 94,48,1200,{"at":0,"mudo":1}]`, a primeira da lista `el`.
+
 ## Regras (cada uma veio de um vídeo reprovado)
 1. Quadro 0 já tem objeto grande + texto que diz a surpresa. Na 1ª frase os textos levam `"a":"nada","at":0`.
 2. Nenhuma cena começa vazia: pelo menos um elemento com `"at":0`.
@@ -43,10 +45,16 @@ k_mao (mão em foto, entra por cima), k_lupa, k_real, k_dolar, k_cent, k_bomba, 
 5. A legenda fica embaixo: no longo nada abaixo de y 84; no Short nada de texto entre y 76 e 84 nem abaixo de 90. No Short use y de 8 a 72.
 6. Não ponha tira em cima de tira nem em cima do rosto. Texto em cima (y 8 a 20) ou embaixo do objeto; no longo, também ao lado.
 7. Não repita a mesma composição em planos seguidos: alterne objeto só, pessoa + objeto, mapa, documento, número, multidão.
-8. Metáfora visual só se for óbvia em 1 segundo. Nada de ícone genérico (lâmpada, engrenagem) no lugar do assunto.
+8. Metáfora visual só se for óbvia em 1 segundo. Nada de ícone genérico (lâmpada, engrenagem) no lugar do assunto. Nem parecido: gaze não é papel higiênico, chapéu com pássaro não é pássaro. Sem o recorte exato, use o desenho próprio, a embalagem ou a peça com o nome escrito.
 9. Objetos grandes: recorte principal com s de 600 a 1000 no longo e 650 a 1100 no Short.
 10. Último plano do Short termina no mesmo assunto do 1º (emenda).
 11. Cada cena tem outra composição: outro objeto, outro ângulo ou outro tamanho. Mesma peça no mesmo ângulo em 3 cenas do vídeo já é repetição; use os desenhos `d_` e as fotos.
 12. Cada personagem tem sempre o mesmo desenho, e dois personagens nunca dividem o mesmo recorte (juiz, monge e vendedor com o mesmo rosto confundem).
 13. O texto da tela e a fala dizem a mesma coisa. Informação forte que só aparece na tela é erro.
 14. Documento (`lei`) com no máximo 3 linhas no Short e por até 2 s.
+15. Peça p_: uma por cena, e sempre o objeto da frase. Não ponha ao lado de desenho chapado do mesmo tamanho. Várias peças iguais em fila pedem o desenho colorido (k_), porque o cinza some no fundo escuro.
+16. `p_jornal` só no canal em português (o texto dela é em português), na lateral, em fundo liso, no máximo 1 cena em cada 6. Nunca em fundo com raios nem atrás da legenda.
+17. `nu` chega ao número final antes de a fala dizer o número: número errado na tela durante a fala conta como erro.
+18. Carimbo de ficha no `mural` não pode inocentar quem será o culpado. Enquanto há dúvida, use "SEGUE NA MESA" / "STILL IN".
+19. A cena da resposta mostra a prova junto: documento citado ou foto, mais o carimbo com o nome do culpado que a fala acabou de dizer.
+20. Momento tenso (ameaça, tiro, morte) pede foto, objeto p_ ou sombra, nunca boneco sorrindo.
