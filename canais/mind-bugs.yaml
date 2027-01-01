@@ -79,7 +79,7 @@ motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orb
     acabamento: {verniz: 0.8, aspereza: 0.9}
     luz: {chave: 0.72, contra: 1.7, rosto: 0.85, ambiente: 0.7, cor_chave: "#D8C4FF", cor_contra: "#FF3FA8", tinge: 0.55, halo: 2.2}
     cor: {contraste: 1.14, saturacao: 1.08, sombras: [0.03, -0.05, 0.09], vinheta: "PI/5.4"}
-  cenarios: [mb_quarto, mb_auditorio, mb_corredor, mb_porta, mb_palco, mb_cerebro, mb_rua]
+  cenarios: [mb_quarto, mb_auditorio, mb_corredor, mb_palco, mb_cerebro, mb_rua]
   direcao: >
     A mente vira lugar: o erro acontece primeiro na vida (rua, quarto, palco) e a explicação dentro do cérebro
     ('mb_cerebro', com 'cerebro' e 'lampada_ideia'). O Nox sente na pele (esconde_rosto, encolhe, mao_testa) e no fim
