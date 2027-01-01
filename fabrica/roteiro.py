@@ -12,7 +12,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from . import limite, skills
-from .config import RAIZ, ErroFabrica, exemplo, regra
+from .config import RAIZ, ErroFabrica, escrita_nova, exemplo, regra
 
 MODELO = os.environ.get("FABRICA_MODELO", "claude-opus-5-5")
 CACHE = RAIZ / ".cache" / "roteiros"
@@ -351,11 +351,11 @@ def orcamento(canal: dict) -> dict:
     n_med = (n_min + n_max) // 2
     pausas = 0.18 * (n_med - 1) + 0.35
     return {"min": int((lo - pausas) * pps) + 1, "max": int((hi - pausas - 1.5) * pps),  # 25/12: 1,5 s de folga; 3 vídeos passaram do alvo por 1,3 a 1,5 s e o juiz travou em 7
-            "gancho": int((4.5 if regras_novas(canal) else 2.6) * pps), "cena": int(7 * pps), "pps": pps}  # 28/12: 4,5 s nos canais com etapas; nos virais medidos a 1ª frase fecha em 2,8 a 5,1 s
+            "gancho": int((5.2 if escrita_nova(canal) else 4.5 if regras_novas(canal) else 2.6) * pps), "cena": int(7 * pps), "pps": pps}  # 28/12: 4,5 s nos canais com etapas; nos virais medidos a 1ª frase fecha em 2,8 a 5,1 s
 
 
 def _chave_cache(canal: dict, pauta: str, feedback: str, contexto: str = "") -> str:
-    base = json.dumps([MODELO, canal["slug"], pauta, feedback, contexto, canal.get("duracao_alvo"), INSTRUCOES,
+    base = json.dumps([MODELO, canal["slug"], pauta, feedback, contexto, canal.get("duracao_alvo"), INSTRUCOES, *([escrita_nova(canal)] if escrita_nova(canal) else []),
                        skills.carregar(canal, "roteiro").texto],
                       ensure_ascii=False)
     return hashlib.sha256(base.encode()).hexdigest()[:16]
@@ -371,7 +371,7 @@ def _pedido(canal: dict, pauta: str, contexto_analise: str, feedback: str) -> st
         f"entre {orcamento(canal)['min']} e {orcamento(canal)['max']} palavras. Gancho: até "
         f"{orcamento(canal)['gancho']} palavras de fala"
         + (", em frase inteira e natural, com artigo e verbo ('A trillion seconds ago, mammoths ruled.'), nunca telegrama "
-           "('Trillion seconds ago, mammoths'), e sem palavra inventada" if regras_novas(canal) else "")
+           "('Trillion seconds ago, mammoths'), e sem palavra inventada" if regras_novas(canal) or escrita_nova(canal) else "")
         + f". Cada cena: até {orcamento(canal)['cena']} palavras. "
         f"Roteiro acima disso é reprovado sem leitura.\n"
         + (PADRAO_85 + _modelo(canal) + (PALCO and "\n" + PALCO + "\n") if regras_novas(canal) else "") +
@@ -401,6 +401,17 @@ def _modelo(canal: dict) -> str:
             f"Título: {r['titulo']}\n" + "\n".join(f"{i}. [{c['tipo']}] {c['fala']}   | tela: {c.get('texto', '')}" for i, c in enumerate(r["cenas"], 1)) + "\n\n")
 
 
+# trechos das instruções que o jeito novo de escrever troca (só nos canais com `escrita_nova: true`)
+_TROCAS_ESCRITA = (
+    ("1 frase de até 2 s que prende", "1 frase inteira de até 5 s que prende"),
+    ("""3) LOOP: a última frase do final termina de um jeito que emenda na primeira frase do gancho, como se o
+   vídeo recomeçasse no meio da conversa (ex.: final "...e é exatamente por isso que" → gancho "o velcro gruda
+   sem cola"). Repita no final pelo menos uma palavra-chave do gancho. Sem fim morto ("e é isso",
+   "agora você sabe") e sem chamada para seguir.""",
+     """3) FIM: a última frase é inteira e fecha o assunto. Não precisa emendar no gancho. Sem fim morto ("e é isso",
+   "agora você sabe") e sem chamada para seguir."""),
+    ("4) final irônico que volta ao gancho.", "4) final que fecha a história."),
+)
 FINAL_LOOP = "- final: fecha o assunto e emenda de volta no gancho, para o vídeo rodar em loop."
 FINAL_SOCO = "- final: fecha o assunto com um soco (virada seca, piada ou ameaça) numa frase inteira, com o objeto do gancho de volta."
 
@@ -409,7 +420,12 @@ def _sistema(canal: dict) -> str:
     """Instruções fixas + o texto das skills de roteiro do canal (carregadas de fato, não só citadas)."""
     pac = skills.carregar(canal, "roteiro")
     base = INSTRUCOES.replace(FINAL_LOOP, FINAL_SOCO) if regras_novas(canal) else INSTRUCOES
-    return base + ("\n\n" + pac.texto if pac.texto else "")
+    texto = base + ("\n\n" + pac.texto if pac.texto else "")
+    if not escrita_nova(canal):
+        return texto
+    for antes, depois in ((FINAL_LOOP, "- final: fecha o assunto numa frase inteira."), *_TROCAS_ESCRITA):
+        texto = texto.replace(antes, depois)
+    return texto + "\n\n" + escrita_nova(canal)
 
 
 def _via_claude_code(canal: dict, pedido: str) -> Roteiro:
@@ -572,7 +588,8 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
         else:
             dica = f"escreva mais {max(1, orc['min'] - soma)} palavras (mínimo {orc['min']})"
         erros.append(f"fala estimada em {total:.0f} s (alvo {lo} a {hi} s): a fala tem {soma} palavras; {dica}")
-    novas = regras_novas(canal)
+    solta = bool(escrita_nova(canal))  # jeito novo de escrever: 1ª frase mais longa, fim sem emenda, frases ligadas
+    novas = regras_novas(canal) or solta
     if n and (_palavras(rot.cenas[0].fala) > max(4, orc["gancho"]) if novas else _palavras(rot.cenas[0].fala) / pps > 3.0):
         erros.append(f"gancho longo demais: {_palavras(rot.cenas[0].fala)} palavras de fala; use até {orc['gancho']}")
     if n:
@@ -589,7 +606,7 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
     if n and rot.cenas[0].fala.strip() and rot.cenas[0].fala.strip()[-1] not in ".!?…\"'”":
         # 22/12: o juiz pegou "Se você riscar fósforo na parede," sem o resultado; gancho é frase inteira
         erros.append("gancho com frase cortada: a fala do gancho termina com o resultado e ponto (. ! ?), sem vírgula no fim")
-    if n >= 2 and not (_raizes(rot.cenas[-1].fala) & _raizes(rot.cenas[0].fala + " " + rot.cenas[0].texto)):
+    if n >= 2 and not solta and not (_raizes(rot.cenas[-1].fala) & _raizes(rot.cenas[0].fala + " " + rot.cenas[0].texto)):
         erros.append("final não volta ao gancho: traga de volta no final o objeto ou a palavra-chave do gancho" if novas else
                      "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop")
     if novas and n >= 2 and rot.cenas[-1].fala.strip()[-1:] not in tuple(".!?\"'”"):
@@ -660,7 +677,9 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
             erros.append(f"'icone' precisa ser só 1 emoji (veio {c.icone[:12]!r})")
             break
     erros += validar_redes(rot, braco)
-    if novas:
+    if solta:
+        erros += validar_ligacao(rot)
+    elif novas:
         erros += validar_viral(rot)
     urls = {f.strip() for f in rot.fontes if f.strip().startswith("http")}
     if canal.get("checar_fatos") and not urls:
@@ -668,6 +687,19 @@ def validar_roteiro(rot: Roteiro, canal: dict, recentes: list[str] | tuple = (),
     elif len(urls) < int(canal.get("fontes_minimas", 1)):
         erros.append(f"só {len(urls)} fonte(s); este canal pede {canal['fontes_minimas']} URLs diferentes")
     return erros
+
+
+def validar_ligacao(rot: Roteiro) -> list[str]:
+    """Jeito novo de escrever: barra só o que dá para medir, o telegrama. Conta palavras por frase na fala inteira."""
+    frases = [f for c in rot.cenas for f in re.split(r"(?<=[.!?…])\s+", c.fala.strip()) if f]
+    media = sum(_palavras(f) for f in frases) / max(1, len(frases))
+    seguidas = next((i for i in range(len(frases) - 2) if all(_palavras(f) <= 5 for f in frases[i:i + 3])), None)
+    if media < 9:
+        return [f"fala picada: {media:.1f} palavras por frase em média; junte as frases que dependem uma da outra (mas, então, porque) "
+                "e, se faltar espaço, corte um fato inteiro"]
+    if seguidas is not None:
+        return [f"fala picada: três frases curtas seguidas ('{frases[seguidas]}'); ligue uma na outra"]
+    return []
 
 
 def validar_viral(rot: Roteiro) -> list[str]:
@@ -751,7 +783,7 @@ def hashtags_txt(meta: dict, n: int = 4) -> str:
 
 # Regras de forma/SEO: melhoram o vídeo, mas não valem um dia sem post. Só seguram enquanto ainda há volta
 # para reescrever; na última volta (ou com o escritor fora do ar) o vídeo sai e o aviso fica no log/meta.
-_LEVES = ("final não volta ao gancho", "gancho com frase cortada", "final com chamada", "mesma sequência de tipos", "título começa com",
+_LEVES = ("fala picada", "final não volta ao gancho", "gancho com frase cortada", "final com chamada", "mesma sequência de tipos", "título começa com",
           "gancho em 3ª pessoa", "gancho sem 'icone'", "só ", "'icone' precisa", "palavra_chave", "título sem a palavra_chave",
           "gancho não diz nem mostra", "1ª linha da descrição", "a 1ª tag", "escreva pelo menos 4 ganchos",
           "mecanismo_gancho", "2ª cena troca", "use 2 a 4 hashtags", "hashtag", "legenda_tiktok", "título com mais de 1 hashtag")

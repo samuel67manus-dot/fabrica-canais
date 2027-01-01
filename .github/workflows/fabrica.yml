@@ -197,6 +197,14 @@ jobs:
         if: matrix.faixa.grupo == 'novos'
         continue-on-error: true
         run: if [ -f regras.bin ]; then python -m fabrica.cofre abrir "$RUNNER_TEMP/dono"; fi
+      - name: Jeito novo de escrever, cifrado (canais com escrita_nova no yaml)
+        # 01/01/2027: se não abrir, os canais escrevem como antes
+        continue-on-error: true
+        run: |
+          if [ -f escrita.bin ]; then
+            mkdir -p "$RUNNER_TEMP/escrita" && python -m fabrica.cofre abre1 escrita.bin "$RUNNER_TEMP/escrita/escrita.txt"
+            echo "FABRICA_ESCRITA=$RUNNER_TEMP/escrita/escrita.txt" >> "$GITHUB_ENV"
+          fi
       - name: Data alvo
         id: data
         env: { D: "${{ needs.plano.outputs.dia }}" }
@@ -235,6 +243,9 @@ jobs:
       - name: Nenhum trecho das regras do dono sai daqui
         if: always() && matrix.faixa.grupo == 'novos'
         run: if [ -n "$FABRICA_REGRAS" ]; then python -m fabrica.cofre conferir "$RUNNER_TEMP/dono" saida estado pautas series; fi
+      - name: Nenhum trecho do jeito de escrever sai daqui
+        if: always()
+        run: if [ -n "$FABRICA_ESCRITA" ]; then python -m fabrica.cofre conferir "$RUNNER_TEMP/escrita" saida estado pautas series; fi
       - name: Guardar vídeos (3 dias)
         if: always()
         uses: actions/upload-artifact@v4
