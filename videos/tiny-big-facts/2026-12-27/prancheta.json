@@ -1,0 +1,1726 @@
+{
+ "desenhos": [
+  {
+   "id": "cao_bebe",
+   "pecas": [
+    {
+     "d": "M-150 -60 C-155 -85 -130 -100 -90 -100 C-60 -105 -50 -130 -20 -155 C20 -190 100 -185 135 -130 C165 -80 160 20 175 195 L20 195 C25 120 20 60 -10 25 C-50 25 -110 20 -135 0 C-150 -15 -152 -40 -150 -60 Z",
+     "cor": "#D9964F"
+    },
+    {
+     "d": "M22 90 C70 110 120 105 168 85 L172 122 C120 142 70 142 23 127 Z",
+     "cor": "#3A86FF"
+    },
+    {
+     "d": "M60 -150 C110 -160 150 -110 145 -30 C140 20 100 30 85 -10 C75 -50 50 -90 60 -150 Z",
+     "cor": "#7A4A2A"
+    },
+    {
+     "d": "M-160 -85 C-160 -108 -120 -112 -110 -95 C-108 -75 -130 -62 -145 -65 C-155 -68 -160 -75 -160 -85 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-35 -100 C-35 -127 5 -127 5 -100 C5 -73 -35 -73 -35 -100 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-32 -94 C-32 -108 -8 -108 -8 -94 C-8 -80 -32 -80 -32 -94 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-135 -20 C-90 -5 -50 -10 -5 -20 C-10 15 -40 25 -80 25 C-110 22 -130 5 -135 -20 Z",
+     "cor": "#4A1525"
+    },
+    {
+     "d": "M-183 108 C-183 78 33 78 33 108 C33 138 -183 138 -183 108 Z",
+     "cor": "#B3202F"
+    },
+    {
+     "d": "M-170 109 C-170 86 20 86 20 109 C20 132 -170 132 -170 109 Z",
+     "cor": "#4FC3F7"
+    },
+    {
+     "d": "M-120 0 C-140 35 -140 75 -118 98 C-90 126 -15 126 0 82 C8 50 -20 34 -42 46 C-56 54 -50 78 -62 78 C-76 74 -72 40 -52 0 Z",
+     "cor": "#FF6F91"
+    },
+    {
+     "d": "M-104 10 C-118 45 -114 78 -92 98 C-100 70 -98 40 -88 10 Z",
+     "cor": "#FFB0C2"
+    },
+    {
+     "d": "M-183 108 C-183 138 33 138 33 108 L48 192 C0 200 -150 200 -198 192 Z",
+     "cor": "#E63946"
+    },
+    {
+     "d": "M-125 152 L-25 152 L-22 172 L-128 172 Z",
+     "cor": "#FFF4DC"
+    },
+    {
+     "d": "M-165 32 C-150 54 -152 72 -165 74 C-180 72 -180 54 -165 32 Z M20 40 C32 58 30 72 20 74 C8 72 8 58 20 40 Z",
+     "cor": "#4FC3F7"
+    }
+   ]
+  },
+  {
+   "id": "cao_puxa",
+   "pecas": [
+    {
+     "d": "M-150 -60 C-155 -85 -130 -100 -90 -100 C-60 -105 -50 -130 -20 -155 C20 -190 100 -185 135 -130 C165 -80 160 20 175 195 L20 195 C25 120 20 60 -10 25 C-50 25 -110 20 -135 0 C-150 -15 -152 -40 -150 -60 Z",
+     "cor": "#D9964F"
+    },
+    {
+     "d": "M22 90 C70 110 120 105 168 85 L172 122 C120 142 70 142 23 127 Z",
+     "cor": "#3A86FF"
+    },
+    {
+     "d": "M60 -150 C110 -160 150 -110 145 -30 C140 20 100 30 85 -10 C75 -50 50 -90 60 -150 Z",
+     "cor": "#7A4A2A"
+    },
+    {
+     "d": "M-160 -85 C-160 -108 -120 -112 -110 -95 C-108 -75 -130 -62 -145 -65 C-155 -68 -160 -75 -160 -85 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-38 -102 C-38 -132 8 -132 8 -102 C8 -72 -38 -72 -38 -102 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-34 -92 C-34 -106 -10 -106 -10 -92 C-10 -78 -34 -78 -34 -92 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-138 -30 C-90 -14 -50 -18 -5 -30 C-8 12 -40 25 -80 25 C-110 22 -132 5 -138 -30 Z",
+     "cor": "#4A1525"
+    },
+    {
+     "d": "M-183 130 C-183 104 33 104 33 130 C33 156 -183 156 -183 130 Z",
+     "cor": "#B3202F"
+    },
+    {
+     "d": "M-170 131 C-170 111 20 111 20 131 C20 151 -170 151 -170 131 Z",
+     "cor": "#4FC3F7"
+    },
+    {
+     "d": "M-104 48 C-96 82 -104 112 -140 134 L-10 134 C-46 112 -54 82 -46 48 Z M-150 56 C-138 74 -140 88 -150 90 C-162 88 -162 74 -150 56 Z M4 60 C16 78 14 92 4 94 C-8 92 -8 78 4 60 Z",
+     "cor": "#4FC3F7"
+    },
+    {
+     "d": "M-90 64 C-84 90 -92 112 -112 130 L-90 130 C-76 112 -72 90 -76 64 Z",
+     "cor": "#C8EFFF"
+    },
+    {
+     "d": "M-112 -8 C-127 22 -124 55 -102 64 C-80 74 -44 72 -34 48 C-28 28 -46 18 -57 27 C-65 34 -60 43 -68 43 C-77 40 -74 18 -60 -8 Z",
+     "cor": "#FF6F91"
+    },
+    {
+     "d": "M-183 130 C-183 156 33 156 33 130 L46 194 C0 200 -150 200 -196 194 Z",
+     "cor": "#E63946"
+    },
+    {
+     "d": "M-101 0 C-111 24 -109 46 -95 54 C-99 38 -95 20 -88 0 Z",
+     "cor": "#FFB0C2"
+    }
+   ]
+  },
+  {
+   "id": "cao_morde",
+   "pecas": [
+    {
+     "d": "M-150 -60 C-155 -85 -130 -100 -90 -100 C-60 -105 -50 -130 -20 -155 C20 -190 100 -185 135 -130 C165 -80 160 20 175 195 L20 195 C25 120 20 60 -10 25 C-50 25 -110 20 -135 0 C-150 -15 -152 -40 -150 -60 Z",
+     "cor": "#D9964F"
+    },
+    {
+     "d": "M22 90 C70 110 120 105 168 85 L172 122 C120 142 70 142 23 127 Z",
+     "cor": "#3A86FF"
+    },
+    {
+     "d": "M60 -150 C110 -160 150 -110 145 -30 C140 20 100 30 85 -10 C75 -50 50 -90 60 -150 Z",
+     "cor": "#7A4A2A"
+    },
+    {
+     "d": "M-160 -85 C-160 -108 -120 -112 -110 -95 C-108 -75 -130 -62 -145 -65 C-155 -68 -160 -75 -160 -85 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-38 -95 C-25 -125 0 -122 8 -95 C-5 -108 -22 -108 -38 -95 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-140 -25 C-90 -10 -50 -12 -5 -25 C-10 15 -40 25 -80 25 C-110 22 -132 5 -140 -25 Z",
+     "cor": "#4A1525"
+    },
+    {
+     "d": "M-183 130 C-183 104 33 104 33 130 C33 156 -183 156 -183 130 Z",
+     "cor": "#B3202F"
+    },
+    {
+     "d": "M-170 131 C-170 111 20 111 20 131 C20 151 -170 151 -170 131 Z",
+     "cor": "#4FC3F7"
+    },
+    {
+     "d": "M-128 0 C-120 45 -124 95 -150 134 L0 134 C-26 95 -32 45 -22 0 Z",
+     "cor": "#4FC3F7"
+    },
+    {
+     "d": "M-104 20 C-96 60 -100 98 -118 130 L-94 130 C-80 98 -78 60 -84 20 Z",
+     "cor": "#C8EFFF"
+    },
+    {
+     "d": "M-134 -16 L-119 20 L-104 -10 L-90 20 L-76 -10 L-62 20 L-48 -10 L-33 16 L-16 -16 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-183 130 C-183 156 33 156 33 130 L46 194 C0 200 -150 200 -196 194 Z",
+     "cor": "#E63946"
+    },
+    {
+     "d": "M-125 166 L-25 166 L-22 182 L-128 182 Z",
+     "cor": "#FFF4DC"
+    },
+    {
+     "d": "M-150 50 C-136 72 -138 88 -150 90 C-164 88 -164 72 -150 50 Z M4 54 C18 76 16 92 4 94 C-10 92 -10 76 4 54 Z",
+     "cor": "#4FC3F7"
+    }
+   ]
+  },
+  {
+   "id": "cao_colher",
+   "pecas": [
+    {
+     "d": "M-150 -60 C-155 -85 -130 -100 -90 -100 C-60 -105 -50 -130 -20 -155 C20 -190 100 -185 135 -130 C165 -80 160 20 175 195 L20 195 C25 120 20 60 -10 25 C-50 25 -110 20 -135 0 C-150 -15 -152 -40 -150 -60 Z",
+     "cor": "#D9964F"
+    },
+    {
+     "d": "M22 90 C70 110 120 105 168 85 L172 122 C120 142 70 142 23 127 Z",
+     "cor": "#3A86FF"
+    },
+    {
+     "d": "M60 -150 C110 -160 150 -110 145 -30 C140 20 100 30 85 -10 C75 -50 50 -90 60 -150 Z",
+     "cor": "#7A4A2A"
+    },
+    {
+     "d": "M-160 -85 C-160 -108 -120 -112 -110 -95 C-108 -75 -130 -62 -145 -65 C-155 -68 -160 -75 -160 -85 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-40 -100 C-40 -132 10 -132 10 -100 C10 -68 -40 -68 -40 -100 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-34 -90 C-34 -104 -10 -104 -10 -90 C-10 -76 -34 -76 -34 -90 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-135 -20 C-90 -5 -50 -10 -5 -20 C-10 15 -40 25 -80 25 C-110 22 -130 5 -135 -20 Z",
+     "cor": "#4A1525"
+    },
+    {
+     "d": "M-183 118 C-183 92 33 92 33 118 C33 144 -183 144 -183 118 Z",
+     "cor": "#7D1420"
+    },
+    {
+     "d": "M-84 -5 L-58 -5 L-74 34 C-48 48 -48 92 -95 98 C-145 102 -172 70 -150 46 C-136 32 -114 32 -100 34 Z",
+     "cor": "#C9D3E2"
+    },
+    {
+     "d": "M-144 64 C-144 40 -70 40 -68 66 C-68 92 -142 92 -144 64 Z",
+     "cor": "#7788A2"
+    },
+    {
+     "d": "M-138 68 C-120 60 -95 72 -74 66 C-76 88 -134 88 -138 68 Z",
+     "cor": "#4FC3F7"
+    },
+    {
+     "d": "M-183 118 C-183 144 33 144 33 118 L48 192 C0 200 -150 200 -198 192 Z",
+     "cor": "#E63946"
+    },
+    {
+     "d": "M-125 158 L-25 158 L-22 176 L-128 176 Z",
+     "cor": "#FFF4DC"
+    },
+    {
+     "d": "M-178 62 C-163 84 -165 102 -178 104 C-193 102 -193 84 -178 62 Z M-32 60 C-18 82 -20 98 -32 100 C-46 98 -46 82 -32 60 Z M-5 95 C7 113 5 127 -5 129 C-17 127 -17 113 -5 95 Z",
+     "cor": "#4FC3F7"
+    }
+   ]
+  },
+  {
+   "id": "cao_derrama",
+   "pecas": [
+    {
+     "d": "M-150 -60 C-155 -85 -130 -100 -90 -100 C-60 -105 -50 -130 -20 -155 C20 -190 100 -185 135 -130 C165 -80 160 20 175 195 L20 195 C25 120 20 60 -10 25 C-50 25 -110 20 -135 0 C-150 -15 -152 -40 -150 -60 Z",
+     "cor": "#D9964F"
+    },
+    {
+     "d": "M22 90 C70 110 120 105 168 85 L172 122 C120 142 70 142 23 127 Z",
+     "cor": "#3A86FF"
+    },
+    {
+     "d": "M60 -150 C110 -160 150 -110 145 -30 C140 20 100 30 85 -10 C75 -50 50 -90 60 -150 Z",
+     "cor": "#7A4A2A"
+    },
+    {
+     "d": "M-160 -85 C-160 -108 -120 -112 -110 -95 C-108 -75 -130 -62 -145 -65 C-155 -68 -160 -75 -160 -85 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-42 -102 C-42 -136 12 -136 12 -102 C12 -68 -42 -68 -42 -102 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-28 -90 C-28 -102 -8 -102 -8 -90 C-8 -78 -28 -78 -28 -90 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-138 -30 C-90 -14 -50 -18 -5 -30 C-8 12 -40 25 -80 25 C-110 22 -132 5 -138 -30 Z",
+     "cor": "#4A1525"
+    },
+    {
+     "d": "M-183 130 C-183 104 33 104 33 130 C33 156 -183 156 -183 130 Z",
+     "cor": "#B3202F"
+    },
+    {
+     "d": "M-172 134 C-170 118 -172 104 -164 92 C-156 104 -150 114 -140 118 C-134 106 -130 98 -122 88 C-114 98 -110 110 -102 116 C-92 112 -84 106 -76 98 C-68 106 -60 112 -50 116 C-42 110 -38 98 -30 88 C-22 98 -18 108 -10 118 C0 114 6 104 14 92 C22 104 20 118 22 134 C0 152 -150 152 -172 134 Z",
+     "cor": "#4FC3F7"
+    },
+    {
+     "d": "M-138 30 C-122 56 -125 76 -138 78 C-154 76 -154 56 -138 30 Z M-98 56 C-84 78 -86 94 -98 96 C-112 94 -112 78 -98 56 Z M-56 58 C-42 80 -44 94 -56 96 C-70 94 -70 80 -56 58 Z M-14 36 C0 60 -2 78 -14 80 C-29 78 -29 60 -14 36 Z M-176 48 C-166 64 -167 76 -176 78 C-187 76 -187 64 -176 48 Z",
+     "cor": "#4FC3F7"
+    },
+    {
+     "d": "M-112 -8 C-127 22 -124 55 -102 64 C-80 74 -44 72 -34 48 C-28 28 -46 18 -57 27 C-65 34 -60 43 -68 43 C-77 40 -74 18 -60 -8 Z",
+     "cor": "#FF6F91"
+    },
+    {
+     "d": "M-101 0 C-111 24 -109 46 -95 54 C-99 38 -95 20 -88 0 Z",
+     "cor": "#FFB0C2"
+    },
+    {
+     "d": "M-183 130 C-183 156 33 156 33 130 L46 194 C0 200 -150 200 -196 194 Z",
+     "cor": "#E63946"
+    },
+    {
+     "d": "M-125 166 L-25 166 L-22 182 L-128 182 Z",
+     "cor": "#FFF4DC"
+    }
+   ]
+  },
+  {
+   "id": "poca",
+   "pecas": [
+    {
+     "d": "M-198 55 C-195 20 -120 22 -70 14 C0 4 80 10 130 18 C185 24 200 45 196 62 C188 92 100 84 40 92 C-30 100 -100 90 -150 86 C-182 82 -199 72 -198 55 Z",
+     "cor": "#4FC3F7"
+    },
+    {
+     "d": "M-178 50 C-160 36 -130 34 -112 36 C-130 44 -155 50 -178 50 Z M110 66 C135 68 160 64 178 54 C170 76 135 78 110 66 Z",
+     "cor": "#C8EFFF"
+    },
+    {
+     "d": "M-108 -35 C-60 -20 60 -20 108 -35 C100 10 78 48 46 56 L-46 56 C-78 48 -100 10 -108 -35 Z",
+     "cor": "#E63946"
+    },
+    {
+     "d": "M-108 -35 C-60 -20 60 -20 108 -35 L105 -18 C60 -3 -60 -3 -105 -18 Z",
+     "cor": "#FFF4DC"
+    },
+    {
+     "d": "M-90 46 C-60 36 -40 52 -10 46 C20 38 45 54 90 44 C78 68 40 70 0 70 C-40 70 -78 68 -90 46 Z",
+     "cor": "#C8EFFF"
+    }
+   ]
+  },
+  {
+   "id": "montanha",
+   "pecas": [
+    {
+     "d": "M-198 150 C-120 160 -60 120 0 90 C70 55 130 30 198 20 L198 45 C130 55 75 80 10 112 C-55 145 -120 185 -198 175 Z",
+     "cor": "#FFF4DC"
+    },
+    {
+     "d": "M-130 170 L-112 166 L-112 198 L-130 198 Z M20 105 L38 96 L38 198 L20 198 Z M140 55 L158 50 L158 198 L140 198 Z",
+     "cor": "#C8D3E6"
+    },
+    {
+     "d": "M-62 108 C-62 86 -28 86 -28 108 C-28 130 -62 130 -62 108 Z M60 50 C60 28 94 28 94 50 C94 72 60 72 60 50 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-50 45 C-60 -20 -70 -90 -40 -130 C-10 -165 50 -160 70 -125 C85 -110 125 -108 130 -88 C132 -65 100 -55 65 -52 C50 -40 50 -20 55 0 Z",
+     "cor": "#D9964F"
+    },
+    {
+     "d": "M-20 -135 C-70 -175 -140 -170 -170 -135 C-140 -108 -80 -82 -30 -92 Z",
+     "cor": "#7A4A2A"
+    },
+    {
+     "d": "M112 -105 C118 -118 142 -114 142 -98 C140 -84 118 -84 112 -105 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M24 -115 C24 -142 66 -142 66 -115 C66 -88 24 -88 24 -115 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M42 -115 C42 -128 62 -128 62 -115 C62 -102 42 -102 42 -115 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M95 -64 C70 -42 20 -47 -20 -65 C-45 -78 -70 -60 -95 -72 C-80 -40 -40 -30 -10 -30 C40 -20 90 -25 110 -62 Z",
+     "cor": "#FF6F91"
+    },
+    {
+     "d": "M-95 50 L85 -35 L110 25 C60 45 -20 85 -60 108 C-85 100 -95 80 -95 50 Z",
+     "cor": "#E63946"
+    },
+    {
+     "d": "M-90 70 L96 -12 L103 6 L-84 88 Z",
+     "cor": "#FFD23F"
+    }
+   ]
+  },
+  {
+   "id": "matilha",
+   "pecas": [
+    {
+     "d": "M-182 -160 C-182 -185 -130 -185 -130 -160 L-136 -105 C-146 -92 -166 -92 -176 -105 Z M-104 -160 C-104 -185 -52 -185 -52 -160 L-58 -105 C-68 -92 -88 -92 -98 -105 Z M-26 -160 C-26 -185 26 -185 26 -160 L20 -105 C10 -92 -10 -92 -20 -105 Z M52 -160 C52 -185 104 -185 104 -160 L98 -105 C88 -92 68 -92 58 -105 Z M130 -160 C130 -185 182 -185 182 -160 L176 -105 C166 -92 146 -92 136 -105 Z",
+     "cor": "#D9964F"
+    },
+    {
+     "d": "M-182 -65 C-182 -90 -130 -90 -130 -65 L-136 -10 C-146 3 -166 3 -176 -10 Z M-104 -65 C-104 -90 -52 -90 -52 -65 L-58 -10 C-68 3 -88 3 -98 -10 Z M-26 -65 C-26 -90 26 -90 26 -65 L20 -10 C10 3 -10 3 -20 -10 Z M52 -65 C52 -90 104 -90 104 -65 L98 -10 C88 3 68 3 58 -10 Z M130 -65 C130 -90 182 -90 182 -65 L176 -10 C166 3 146 3 136 -10 Z",
+     "cor": "#FFF1D6"
+    },
+    {
+     "d": "M-182 30 C-182 5 -130 5 -130 30 L-136 85 C-146 98 -166 98 -176 85 Z M-104 30 C-104 5 -52 5 -52 30 L-58 85 C-68 98 -88 98 -98 85 Z M-26 30 C-26 5 26 5 26 30 L20 85 C10 98 -10 98 -20 85 Z M52 30 C52 5 104 5 104 30 L98 85 C88 98 68 98 58 85 Z M130 30 C130 5 182 5 182 30 L176 85 C166 98 146 98 136 85 Z",
+     "cor": "#B06A3B"
+    },
+    {
+     "d": "M-143 125 C-143 100 -91 100 -91 125 L-97 180 C-107 193 -127 193 -137 180 Z M-65 125 C-65 100 -13 100 -13 125 L-19 180 C-29 193 -49 193 -59 180 Z M13 125 C13 100 65 100 65 125 L59 180 C49 193 29 193 19 180 Z M91 125 C91 100 143 100 143 125 L137 180 C127 193 107 193 97 180 Z",
+     "cor": "#C9CCDA"
+    },
+    {
+     "d": "M-180 -172 C-198 -170 -196 -132 -184 -128 L-174 -160 Z M-132 -172 C-114 -170 -116 -132 -128 -128 L-138 -160 Z M-102 -172 C-120 -170 -118 -132 -106 -128 L-96 -160 Z M-54 -172 C-36 -170 -38 -132 -50 -128 L-60 -160 Z M-24 -172 C-42 -170 -40 -132 -28 -128 L-18 -160 Z M24 -172 C42 -170 40 -132 28 -128 L18 -160 Z M54 -172 C36 -170 38 -132 50 -128 L60 -160 Z M102 -172 C120 -170 118 -132 106 -128 L96 -160 Z M132 -172 C114 -170 116 -132 128 -128 L138 -160 Z M180 -172 C198 -170 196 -132 184 -128 L174 -160 Z",
+     "cor": "#7A4A2A"
+    },
+    {
+     "d": "M-180 -77 C-198 -75 -196 -37 -184 -33 L-174 -65 Z M-132 -77 C-114 -75 -116 -37 -128 -33 L-138 -65 Z M-102 -77 C-120 -75 -118 -37 -106 -33 L-96 -65 Z M-54 -77 C-36 -75 -38 -37 -50 -33 L-60 -65 Z M-24 -77 C-42 -75 -40 -37 -28 -33 L-18 -65 Z M24 -77 C42 -75 40 -37 28 -33 L18 -65 Z M54 -77 C36 -75 38 -37 50 -33 L60 -65 Z M102 -77 C120 -75 118 -37 106 -33 L96 -65 Z M132 -77 C114 -75 116 -37 128 -33 L138 -65 Z M180 -77 C198 -75 196 -37 184 -33 L174 -65 Z",
+     "cor": "#D08A45"
+    },
+    {
+     "d": "M-180 18 C-198 20 -196 58 -184 62 L-174 30 Z M-132 18 C-114 20 -116 58 -128 62 L-138 30 Z M-102 18 C-120 20 -118 58 -106 62 L-96 30 Z M-54 18 C-36 20 -38 58 -50 62 L-60 30 Z M-24 18 C-42 20 -40 58 -28 62 L-18 30 Z M24 18 C42 20 40 58 28 62 L18 30 Z M54 18 C36 20 38 58 50 62 L60 30 Z M102 18 C120 20 118 58 106 62 L96 30 Z M132 18 C114 20 116 58 128 62 L138 30 Z M180 18 C198 20 196 58 184 62 L174 30 Z",
+     "cor": "#4A2A1C"
+    },
+    {
+     "d": "M-141 113 C-159 115 -157 153 -145 157 L-135 125 Z M-93 113 C-75 115 -77 153 -89 157 L-99 125 Z M-63 113 C-81 115 -79 153 -67 157 L-57 125 Z M-15 113 C3 115 1 153 -11 157 L-21 125 Z M15 113 C-3 115 -1 153 11 157 L21 125 Z M63 113 C81 115 79 153 67 157 L57 125 Z M93 113 C75 115 77 153 89 157 L99 125 Z M141 113 C159 115 157 153 145 157 L135 125 Z",
+     "cor": "#5B5F78"
+    },
+    {
+     "d": "M-169 -150 L-162 -150 L-162 -141 L-169 -141 Z M-150 -150 L-143 -150 L-143 -141 L-150 -141 Z M-163 -126 L-149 -126 L-156 -116 Z M-91 -150 L-84 -150 L-84 -141 L-91 -141 Z M-72 -150 L-65 -150 L-65 -141 L-72 -141 Z M-85 -126 L-71 -126 L-78 -116 Z M-13 -150 L-6 -150 L-6 -141 L-13 -141 Z M6 -150 L13 -150 L13 -141 L6 -141 Z M-7 -126 L7 -126 L0 -116 Z M65 -150 L72 -150 L72 -141 L65 -141 Z M84 -150 L91 -150 L91 -141 L84 -141 Z M71 -126 L85 -126 L78 -116 Z M143 -150 L150 -150 L150 -141 L143 -141 Z M162 -150 L169 -150 L169 -141 L162 -141 Z M149 -126 L163 -126 L156 -116 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-169 -55 L-162 -55 L-162 -46 L-169 -46 Z M-150 -55 L-143 -55 L-143 -46 L-150 -46 Z M-163 -31 L-149 -31 L-156 -21 Z M-91 -55 L-84 -55 L-84 -46 L-91 -46 Z M-72 -55 L-65 -55 L-65 -46 L-72 -46 Z M-85 -31 L-71 -31 L-78 -21 Z M-13 -55 L-6 -55 L-6 -46 L-13 -46 Z M6 -55 L13 -55 L13 -46 L6 -46 Z M-7 -31 L7 -31 L0 -21 Z M65 -55 L72 -55 L72 -46 L65 -46 Z M84 -55 L91 -55 L91 -46 L84 -46 Z M71 -31 L85 -31 L78 -21 Z M143 -55 L150 -55 L150 -46 L143 -46 Z M162 -55 L169 -55 L169 -46 L162 -46 Z M149 -31 L163 -31 L156 -21 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-169 40 L-162 40 L-162 49 L-169 49 Z M-150 40 L-143 40 L-143 49 L-150 49 Z M-163 64 L-149 64 L-156 74 Z M-91 40 L-84 40 L-84 49 L-91 49 Z M-72 40 L-65 40 L-65 49 L-72 49 Z M-85 64 L-71 64 L-78 74 Z M-13 40 L-6 40 L-6 49 L-13 49 Z M6 40 L13 40 L13 49 L6 49 Z M-7 64 L7 64 L0 74 Z M65 40 L72 40 L72 49 L65 49 Z M84 40 L91 40 L91 49 L84 49 Z M71 64 L85 64 L78 74 Z M143 40 L150 40 L150 49 L143 49 Z M162 40 L169 40 L169 49 L162 49 Z M149 64 L163 64 L156 74 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-130 135 L-123 135 L-123 144 L-130 144 Z M-111 135 L-104 135 L-104 144 L-111 144 Z M-124 159 L-110 159 L-117 169 Z M-52 135 L-45 135 L-45 144 L-52 144 Z M-33 135 L-26 135 L-26 144 L-33 144 Z M-46 159 L-32 159 L-39 169 Z M26 135 L33 135 L33 144 L26 144 Z M45 135 L52 135 L52 144 L45 144 Z M32 159 L46 159 L39 169 Z M104 135 L111 135 L111 144 L104 144 Z M123 135 L130 135 L130 144 L123 144 Z M110 159 L124 159 L117 169 Z",
+     "cor": "#1E1622"
+    },
+    {
+     "d": "M-162 -110 L-150 -110 L-152 -93 L-160 -93 Z M-84 -110 L-72 -110 L-74 -93 L-82 -93 Z M-6 -110 L6 -110 L4 -93 L-4 -93 Z M72 -110 L84 -110 L82 -93 L74 -93 Z M150 -110 L162 -110 L160 -93 L152 -93 Z M-162 -15 L-150 -15 L-152 2 L-160 2 Z M-84 -15 L-72 -15 L-74 2 L-82 2 Z M-6 -15 L6 -15 L4 2 L-4 2 Z M72 -15 L84 -15 L82 2 L74 2 Z M150 -15 L162 -15 L160 2 L152 2 Z",
+     "cor": "#FF6F91"
+    },
+    {
+     "d": "M-162 80 L-150 80 L-152 97 L-160 97 Z M-84 80 L-72 80 L-74 97 L-82 97 Z M-6 80 L6 80 L4 97 L-4 97 Z M72 80 L84 80 L82 97 L74 97 Z M150 80 L162 80 L160 97 L152 97 Z M-123 175 L-111 175 L-113 192 L-121 192 Z M-45 175 L-33 175 L-35 192 L-43 192 Z M33 175 L45 175 L43 192 L35 192 Z M111 175 L123 175 L121 192 L113 192 Z",
+     "cor": "#FF6F91"
+    }
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "cena": 1,
+   "trecho": "Dogs drink backward,",
+   "piada": "cachorro enorme bebendo da tigela com a língua dobrada para trás tocando a água; Bit se equilibra num pé só de espanto",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 250,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "equilibra",
+       "rosto": "susto",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.3
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_dir",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_bebe",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.2,
+     "x": 590,
+     "y": 1590
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop"
+    }
+   ]
+  },
+  {
+   "cena": 1,
+   "trecho": "at roller coaster force.",
+   "piada": "a língua dobrada arranca uma coluna de água da tigela, tremendo de força, com uma montanha-russa passando ao longe; Bit leva o tranco",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 245,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.4,
+       "corpo": "assusta",
+       "rosto": "grito",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "montanha",
+     "x": 350,
+     "y": 1200,
+     "tam": 1.6,
+     "prof": 0.6,
+     "atras": true
+    },
+    {
+     "obj": "cao_puxa",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "velocidade",
+     "q": 0.3
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "What if that curled tongue",
+   "piada": "no quarto à noite, o cachorro bebe com a língua curvada em primeiro plano e Bit aponta direto para ela, com cara de quem teve uma ideia maluca",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 245,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": 0.3
+      },
+      {
+       "q": 0.4,
+       "corpo": "aponta_dir",
+       "rosto": "fala_malandro",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": 0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_bebe",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.4,
+     "x": 420,
+     "y": 480
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "were just a spoon?",
+   "piada": "puf: o cachorro aparece com uma colher de metal no lugar da língua, pingando tudo, e Bit cai na gargalhada",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 250,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_testa",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.35,
+       "corpo": "assusta",
+       "rosto": "gargalha",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_colher",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8,
+     "mov": "surge"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "Your dog would stay thirsty.",
+   "piada": "sob o sol forte a colher vaza tudo; Bit, com pena, oferece o próprio copo de água",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 255,
+     "mao_dir": "copo",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "triste",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "oferece",
+       "rosto": "fala",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "casa",
+     "x": 470,
+     "y": 1300,
+     "tam": 1.4,
+     "prof": 0.6,
+     "atras": true
+    },
+    {
+     "obj": "cao_colher",
+     "x": 735,
+     "y": 1410,
+     "tam": 1.7,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.4,
+     "x": 600,
+     "y": 1640
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "But scientists filmed",
+   "piada": "acabou a hipótese: agora é cachorro de verdade, com língua de verdade, e Bit vira cinegrafista com o celular",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 825,
+     "mao_esq": "celular",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "serio",
+       "vira": -0.5,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "segura_frente",
+       "rosto": "riso",
+       "vira": -0.5,
+       "olha_x": -0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_bebe",
+     "x": 345,
+     "y": 1410,
+     "tam": 1.7
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "nineteen real dogs.",
+   "piada": "o quintal lotado: dezenove cachorros contáveis em fileiras, de quatro cores, todos de língua de fora",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "matilha",
+     "x": 540,
+     "y": 1450,
+     "tam": 2.5
+    }
+   ],
+   "numero": {
+    "texto": "19",
+    "rotulo": "real dogs caught on film"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "Most of the scooped water",
+   "piada": "Bit investiga com a lupa a língua de verdade recolhendo água da tigela, esperançoso",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 245,
+     "mao_dir": "lupa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": 0.3
+      },
+      {
+       "q": 0.5,
+       "corpo": "coca_cabeca",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_bebe",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8,
+     "mov": "treme"
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "falls off.",
+   "piada": "a água escorre toda da língua de verdade e espirra; Bit esconde o rosto do respingo",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 245,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "esconde_rosto",
+       "rosto": "triste",
+       "vira": 0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_derrama",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.2,
+     "x": 590,
+     "y": 1620
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "Great. Wet floor.",
+   "piada": "a cozinha virou lago com um barquinho boiando na poça; Bit, na beirada e de corpo inteiro à vista, dá de ombros e rema o chão molhado com um bastão",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 250,
+     "mao_dir": "bastao",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "da_ombros",
+       "rosto": "fala",
+       "vira": 0.1,
+       "olha_x": 0.0
+      },
+      {
+       "q": 0.45,
+       "corpo": "rema",
+       "rosto": "maroto",
+       "vira": 0.4,
+       "olha_x": 0.6,
+       "olha_y": 0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "poca",
+     "x": 710,
+     "y": 1560,
+     "tam": 1.8,
+     "atras": true
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "So the real trick",
+   "piada": "Bit chama o espectador para perto e cochicha o truque como se fosse segredo de estado, sozinho no quarto escuro",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "medio",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "host",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chama",
+       "rosto": "maroto",
+       "vira": 0.2,
+       "olha_x": 0.1
+      },
+      {
+       "q": 0.45,
+       "corpo": "conta_segredo",
+       "rosto": "fala_malandro",
+       "vira": -0.2,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "takes three moves.",
+   "piada": "os três passos lado a lado na bancada, um estalo por vez: língua curvada, coluna de água puxada, mordida",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "cao_bebe",
+     "x": 215,
+     "y": 1480,
+     "tam": 0.8
+    },
+    {
+     "obj": "cao_puxa",
+     "x": 540,
+     "y": 1480,
+     "tam": 0.8,
+     "q": 0.2,
+     "mov": "surge"
+    },
+    {
+     "obj": "cao_morde",
+     "x": 865,
+     "y": 1480,
+     "tam": 0.8,
+     "q": 0.45,
+     "mov": "surge"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop"
+    },
+    {
+     "nome": "pop",
+     "q": 0.2
+    },
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "One: curl back",
+   "piada": "a língua se curva para trás e Bit se dobra para trás imitando",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 240,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "parado",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.4,
+       "corpo": "espreguica",
+       "rosto": "esforco",
+       "vira": 0.3,
+       "olha_x": 0.4,
+       "olha_y": -0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "geladeira",
+     "x": 430,
+     "y": 1300,
+     "tam": 1.6,
+     "prof": 0.6,
+     "atras": true
+    },
+    {
+     "obj": "cao_bebe",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8
+    }
+   ],
+   "sons": [
+    {
+     "nome": "numero"
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "and dip in.",
+   "piada": "bem de perto, o focinho enorme e a língua curvada mergulhando na água da tigela, com respingo",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "desce",
+   "coisas": [
+    {
+     "obj": "cao_bebe",
+     "x": 620,
+     "y": 1400,
+     "tam": 2.5
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.2,
+     "x": 430
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "Two: yank up",
+   "piada": "a língua puxa a água para cima, colada nela, e Bit faz força junto sem ajudar em nada",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 245,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.4,
+       "corpo": "forca",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "arvore",
+     "x": 440,
+     "y": 1250,
+     "tam": 1.6,
+     "prof": 0.65,
+     "atras": true
+    },
+    {
+     "obj": "cao_puxa",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "numero"
+    },
+    {
+     "nome": "assobio",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "a column of water.",
+   "piada": "o cachorro com a coluna de água vira um monumento no campo e Bit, pequenino, aponta para o alto",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "sobe",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 190,
+     "prof": 0.15,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_testa",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.7,
+       "olha_y": -0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_cima",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.6,
+       "olha_y": -1.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_puxa",
+     "x": 610,
+     "y": 1200,
+     "tam": 2.6,
+     "prof": 0.3,
+     "atras": true
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "Three: snap! Bite it.",
+   "piada": "o plano já abre com a boca aberta sobre a coluna de água; no 'snap' os dentes fecham nela e Bit, ao lado, pula e depois aplaude",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 245,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.35,
+       "corpo": "salto",
+       "rosto": "grito",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.7,
+       "corpo": "bate_palma",
+       "rosto": "riso",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_puxa",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8
+    },
+    {
+     "obj": "cao_morde",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8,
+     "q": 0.35,
+     "mov": "surge"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "impacto",
+     "q": 0.37,
+     "x": 590,
+     "y": 1400
+    }
+   ],
+   "sons": [
+    {
+     "nome": "numero"
+    },
+    {
+     "nome": "corte",
+     "q": 0.36
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Big dogs can hit",
+   "piada": "Bit exibe o muque ao lado do cachorro que puxa a água, e percebe que perde para uma língua",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 245,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "forca",
+       "rosto": "maroto",
+       "vira": 0.3
+      },
+      {
+       "q": 0.5,
+       "corpo": "coca_cabeca",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_puxa",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8,
+     "mov": "treme"
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "about four g's.",
+   "piada": "o número enorme em cima do cachorro cuja língua puxa a coluna de água, em fundo limpo",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "cao_puxa",
+     "x": 580,
+     "y": 1420,
+     "tam": 2.3
+    }
+   ],
+   "numero": {
+    "texto": "4 g",
+    "rotulo": "big dogs' tongues, up to about"
+   },
+   "sons": [
+    {
+     "nome": "numero"
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "That's roller coaster force",
+   "piada": "o cachorro sobe a montanha-russa com orelhas e língua ao vento e Bit pula querendo ir também",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "segue_dir",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 210,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "vitoria",
+       "rosto": "gargalha",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.3
+      },
+      {
+       "q": 0.45,
+       "corpo": "salto",
+       "rosto": "grito",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": -0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "casa",
+     "x": 330,
+     "y": 1200,
+     "tam": 1.2,
+     "prof": 0.65,
+     "atras": true
+    },
+    {
+     "obj": "montanha",
+     "x": 690,
+     "y": 1380,
+     "tam": 2.0,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "velocidade",
+     "q": 0.2
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "for a sip of water.",
+   "piada": "a montanha-russa ficou lá atrás e o cachorro, tranquilo, só dá um golinho na tigela; Bit fica de queixo caído",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 245,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "curva",
+       "rosto": "desconfia",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.4,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "montanha",
+     "x": 350,
+     "y": 1200,
+     "tam": 1.6,
+     "prof": 0.6,
+     "atras": true
+    },
+    {
+     "obj": "cao_bebe",
+     "x": 735,
+     "y": 1410,
+     "tam": 1.7
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.4,
+     "x": 605,
+     "y": 1590
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "Bite too late,",
+   "piada": "o cachorro fica de boca aberta sobre a coluna de água e Bit, relógio na mão, grita que o tempo acabou",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 245,
+     "mao_esq": "relogio",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "desconfia",
+       "vira": -0.1,
+       "olha_x": -0.3,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_dir",
+       "rosto": "grito",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_puxa",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "and it all falls back.",
+   "piada": "a coluna desaba em gotas para dentro da tigela, com respingo, e Bit tenta salvar a água com uma peneira",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 240,
+     "mao_dir": "peneira",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "esforco",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.3
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "triste",
+       "vira": 0.3,
+       "olha_x": 0.5,
+       "olha_y": 0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_derrama",
+     "x": 735,
+     "y": 1400,
+     "tam": 1.8,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.1,
+     "x": 600,
+     "y": 1620
+    },
+    {
+     "tipo": "respingo",
+     "q": 0.45,
+     "x": 600,
+     "y": 1620
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.15
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "So forgive the puddle.",
+   "piada": "o barquinho ficou estacionado na poça; Bit faz uma reverência solene para ela enquanto o culpado bebe lá atrás",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 235,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "fala_bravo",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": 0.6
+      },
+      {
+       "q": 0.4,
+       "corpo": "reverencia",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_bebe",
+     "x": 720,
+     "y": 1300,
+     "tam": 1.5,
+     "prof": 0.45,
+     "atras": true
+    },
+    {
+     "obj": "poca",
+     "x": 740,
+     "y": 1640,
+     "tam": 1.4
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "Your dog's back at the bowl,",
+   "piada": "no campo ao entardecer, Bit vem correndo do horizonte e encontra o cachorro já bebendo de novo",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 250,
+     "mov": "vem",
+     "prof": 0.6,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chama",
+       "rosto": "riso",
+       "vira": 0.3,
+       "olha_x": 0.5
+      },
+      {
+       "q": 0.65,
+       "corpo": "mao_peito",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_bebe",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "and that backward tongue",
+   "piada": "no quarto à noite, a língua dobrada para trás enorme na tela, como peça de museu",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "orbita",
+   "coisas": [
+    {
+     "obj": "cao_bebe",
+     "x": 620,
+     "y": 1400,
+     "tam": 2.5
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "goes again.",
+   "piada": "de volta ao quintal e à mesma tigela: a língua dobrada recomeça e Bit volta a se equilibrar, emendando no início",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 250,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "equilibra",
+       "rosto": "susto",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cao_bebe",
+     "x": 725,
+     "y": 1400,
+     "tam": 1.8
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.4,
+     "x": 590,
+     "y": 1590
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "formato": "nasceu",
+ "serie_parte": 4,
+ "titulo": "You Were Born as King Arthur | Part 4",
+ "descricao": "The sword in the stone first appears in Robert de Boron's Merlin, around 1200, and became famous through Thomas Malory's Le Morte d'Arthur, printed in 1485. In Malory's version, Arthur only wanted a sword for his foster brother Kay, and Excalibur is a different sword, given by the Lady of the Lake. The Round Table hanging in Winchester is a real object, but it dates from the 13th century, long after the king's legendary lifetime.\n\nSeries \"You Were Born as...\": a new creature in every video.\n\nBritain; Robert de Boron, c. 1200; Malory, 1485",
+ "tags": [
+  "king arthur",
+  "sword in the stone",
+  "excalibur",
+  "round table",
+  "merlin",
+  "arthurian legend",
+  "medieval legends",
+  "british folklore",
+  "winchester",
+  "you were born as"
+ ],
+ "hashtags": [
+  "KingArthur",
+  "Excalibur",
+  "ArthurianLegend",
+  "RoundTable",
+  "Folklore"
+ ],
+ "fontes": [
+  "https://standardebooks.org/ebooks/thomas-malory/le-morte-darthur/text/chapter-1-5 (Malory: Kay esquece a espada, Arthur tira a da pedra, inscrição)",
+  "https://standardebooks.org/ebooks/thomas-malory/le-morte-darthur/text/chapter-3-1 (Malory: Távola com 150 cavaleiros)",
+  "https://standardebooks.org/ebooks/thomas-malory/le-morte-darthur/text/chapter-4-14 (Morgana joga a bainha na água)",
+  "https://standardebooks.org/ebooks/thomas-malory/le-morte-darthur/text/chapter-21-5 (Excalibur devolvida ao lago)",
+  "https://d.lib.rochester.edu/camelot/theme/pellinore.html (a espada da pedra quebra na luta contra Pellinore)",
+  "https://en.wikipedia.org/wiki/Merlin_(Robert_de_Boron_poem) (Robert de Boron, c. 1200: 50 cavaleiros na mesa)",
+  "https://d.lib.rochester.edu/camelot/theme/round-table.html (mais de 1.600 lugares em Layamon)",
+  "https://en.wikipedia.org/wiki/Layamon (Layamon, padre inglês)",
+  "https://muse.jhu.edu/article/424744/summary (exame da mesa de Winchester em 1976; construção em 1289 segundo Biddle)",
+  "https://en.wikipedia.org/wiki/Round_Table (mesa de Winchester datada de 1250 a 1280 por dendrocronologia)"
+ ],
+ "legenda_tiktok": "You Were Born as King Arthur | Part 4",
+ "palavra_chave": "Rei Arthur",
+ "mecanismo_gancho": "Premissa em 2ª pessoa com a regra do jogo (só você tira a espada); a espada esquecida do irmão é plantada na batida 4 e volta na última como a causa irônica de tudo.",
+ "pauta": "Rei Arthur: a espada na pedra que só ele conseguiu tirar",
+ "roteiro_por": "par",
+ "metodo": "orbita-v6",
+ "duracao": 71.71783333333333,
+ "motor_voz": "edge",
+ "nota_juiz": 6.0,
+ "juiz": {
+  "nota": 6.0,
+  "problemas": [
+   "9a/7a 0 s (q00): o quadro 0 é uma mata escura quase vazia. O rei não está em cena, a espada é só uma ponta cortada na borda esquerda e a pedra está meio coberta pelo tronco preto da direita. A galinha prevista na cena não aparece. Quem vê mudo no feed não sabe que é o Rei Arthur. Problema mais grave do vídeo (teto 6).",
+   "9b 0 s (q00): a fala abre com 'You were born', mas a imagem não mostra rei, coroa nem espada inteira. O visual não reforça o gancho no 1º segundo.",
+   "0 s e 71 s (q00, q11): o tronco preto em primeiro plano cobre cerca de um quarto da tela e corta a pedra, que é o objeto central da lenda.",
+   "Gancho 2,2-4,4 s: 'one sword obeys only you' dá a regra, mas não o risco. Nada diz o que o espectador pode perder.",
+   "9e 58,5 s (q09): a fala é 'experts study the wood' e o quadro mostra só o rei com a mão na orelha diante de uma fogueira. A mesa não aparece, justo no trecho do fato real.",
+   "9e 65,2 s (q10): na fala 'send Excalibur back', rei e nobre estão parados lado a lado. Da espada só se vê uma ponta atrás do elmo, e a entrega não se lê.",
+   "9e 52,2 s (q08): na fala 'throws it in a lake', a bainha não está visível. As gotas aparecem sobre a terra da margem, não na água, e a piada do 'tchibum' se perde.",
+   "9e 39,1 s (q06): 'one English priest swears' mostra o rei com um pergaminho flutuando ao lado. Não há padre em cena, e um pedaço de objeto cortado aparece na borda direita.",
+   "Pose repetida: o rei inclinado com a mão na orelha e o mesmo meio sorriso aparece em 6,5 s, 39,1 s e 58,7 s (q01, q06, q09). Os planos parecem o mesmo.",
+   "Escada fraca fora da mesa: 50, 150 e 1.600 cadeiras sobem bem (33-43 s), mas o resto é uma sequência de episódios sem contador (espada quebra, lago, bainha, Winchester, morte).",
+   "52-63 s: o bloco de Winchester interrompe a história entre a perda da bainha e o ferimento. A consequência ('Wounded') chega 11 s depois da causa e perde força.",
+   "Só uma fala de reação no vídeo inteiro ('Oops.', 17,5 s). A segunda metade segue sem quebra do narrador.",
+   "Loop 71,2 s (q11) para 0 s (q00): a frase final paga bem a espada plantada aos 12 s, mas a imagem salta do rei no centro com a espada erguida para a mata vazia."
+  ],
+  "correcoes": "1) Cena 1 (0 s): o rei já começa DENTRO do quadro, grande e no centro, de coroa e com a espada inteira na mão ou puxando-a da pedra. Tire a entrada pela lateral. Troque o cenário 'mata' por 'bosque' (claro, sem tronco na frente) e deixe a pedra inteira visível.\n2) Última cena: use o mesmo cenário, enquadramento e pose da cena 1, para o último quadro emendar no quadro 0.\n3) Gancho: ponha o risco na regra até 4 s. Ex.: 'You were born as King Arthur: one sword makes you king, and losing its cover kills you.' Isso já planta a bainha.\n4) 'experts study the wood': plano com a mesa redonda ocupando metade da tela e o rei batendo nela. Tire a fogueira de trás e a pose de mão na orelha.\n5) 'send Excalibur back': plano de corpo com a espada inteira entre os dois, passando da mão do rei para a do nobre.\n6) 'throws it in a lake': mostre a bainha grande no ar ou afundando na água, no centro do quadro.\n7) 'And one English priest swears': ponha um padre com o pergaminho na mão. Se não houver esse personagem, encha a tela com o pergaminho em close.\n8) Mão na orelha só na cena de 5,8 s ('but nobody tells you'). Nas outras, use poses diferentes: apontar, bater na mesa, cair para trás.\n9) Ordem: leve o bloco de Winchester para logo depois de 'it seats 1,600' (a mesa puxa a mesa real). Assim a perda da bainha emenda direto em 'Wounded, you send Excalibur back'.\n10) Acrescente uma reação curta depois de 'throws it in a lake', ex.: 'Thanks, sis.', e corte 'Another book says 150' para 'Another says 150' para compensar o tempo.\nMantenha: a escada 50/150/1.600, o 'Oops.', a bainha como poder maior e a frase final sobre a espada esquecida do irmão.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 5.0,
+  "segurar": 7.0,
+  "angulo": 8.0,
+  "loop": 7.5
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "nota_juiz": 6.0,
+   "reprovado": "nota do juiz 6.0/10. Problemas: 9a/7a 0 s (q00): o quadro 0 é uma mata escura quase vazia. O rei não está em cena, a espada é só uma ponta cortada na borda esquerda e a pedra está meio coberta pelo tronco preto da direita. A galinha prevista na cena não aparece. Quem vê mudo no feed não sabe que é o"
+  }
+ ],
+ "lenda": "Rei Arthur: a espada na pedra",
+ "falas": [
+  "You were born as King Arthur: one sword obeys only you.",
+  "You're a king's son, but nobody tells you.",
+  "Merlin hides you as a baby with a knight.",
+  "One day, your foster brother forgets his sword at home.",
+  "You find another, stuck in a stone, and pull.",
+  "Oops.",
+  "The stone says whoever pulls out this sword is king.",
+  "Grown lords pull and sweat, and it doesn't even wobble.",
+  "They crown you, then the sword snaps in a fight.",
+  "The famous Excalibur is a different sword, from a lake.",
+  "Your knights sit at a round table with 50 chairs.",
+  "Another book says 150.",
+  "And one English priest swears it seats 1,600.",
+  "But your greatest power isn't the sword.",
+  "It's the scabbard: wear it, and you never lose blood.",
+  "So your own sister throws it in a lake.",
+  "One part is real: a Round Table hangs in Winchester.",
+  "In 1976, experts study the wood: about 700 years younger than you.",
+  "Wounded, you send Excalibur back to the lake.",
+  "A hand rises from the water and takes it.",
+  "All because your brother forgot his sword."
+ ],
+ "youtube_id": "Ieu3t_i14wA"
+}

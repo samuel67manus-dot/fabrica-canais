@@ -1,0 +1,123 @@
+{
+ "formato": "nasceu",
+ "serie_parte": 4,
+ "titulo": "Você nasceu como o Rei Arthur | Parte 4",
+ "descricao": "A espada na pedra aparece pela primeira vez no Merlin de Robert de Boron, por volta de 1200, e ficou famosa com Le Morte d'Arthur, de Thomas Malory, impresso em 1485. Na versão de Malory, Arthur só queria uma espada para o irmão de criação, Kay, e a Excalibur é outra espada, dada pela Dama do Lago. A Távola Redonda pendurada em Winchester existe, mas é do século 13, muito depois da época em que a lenda situa o rei.\n\nSérie \"Você nasceu como...\": uma criatura nova a cada vídeo.\n\nGrã-Bretanha; Robert de Boron, c. 1200; Malory, 1485",
+ "tags": [
+  "rei arthur",
+  "espada na pedra",
+  "excalibur",
+  "távola redonda",
+  "merlin",
+  "lendas medievais",
+  "mitologia",
+  "folclore britânico",
+  "winchester",
+  "você nasceu como"
+ ],
+ "hashtags": [
+  "ReiArthur",
+  "Excalibur",
+  "TavolaRedonda",
+  "LendasMedievais",
+  "Mitologia"
+ ],
+ "fontes": [
+  "https://standardebooks.org/ebooks/thomas-malory/le-morte-darthur/text/chapter-1-5 (Malory: Kay esquece a espada, Arthur tira a da pedra, inscrição)",
+  "https://standardebooks.org/ebooks/thomas-malory/le-morte-darthur/text/chapter-3-1 (Malory: Távola com 150 cavaleiros)",
+  "https://standardebooks.org/ebooks/thomas-malory/le-morte-darthur/text/chapter-4-14 (Morgana joga a bainha na água)",
+  "https://standardebooks.org/ebooks/thomas-malory/le-morte-darthur/text/chapter-21-5 (Excalibur devolvida ao lago)",
+  "https://d.lib.rochester.edu/camelot/theme/pellinore.html (a espada da pedra quebra na luta contra Pellinore)",
+  "https://en.wikipedia.org/wiki/Merlin_(Robert_de_Boron_poem) (Robert de Boron, c. 1200: 50 cavaleiros na mesa)",
+  "https://d.lib.rochester.edu/camelot/theme/round-table.html (mais de 1.600 lugares em Layamon)",
+  "https://en.wikipedia.org/wiki/Layamon (Layamon, padre inglês)",
+  "https://muse.jhu.edu/article/424744/summary (exame da mesa de Winchester em 1976; construção em 1289 segundo Biddle)",
+  "https://en.wikipedia.org/wiki/Round_Table (mesa de Winchester datada de 1250 a 1280 por dendrocronologia)"
+ ],
+ "legenda_tiktok": "Você nasceu como o Rei Arthur | Parte 4",
+ "palavra_chave": "Rei Arthur",
+ "mecanismo_gancho": "Premissa em 2ª pessoa com a regra do jogo (só você tira a espada); a espada esquecida do irmão é plantada na batida 4 e volta na última como a causa irônica de tudo.",
+ "pauta": "Rei Arthur: a espada na pedra que só ele conseguiu tirar",
+ "roteiro_por": "claude-code",
+ "metodo": "orbita-v6",
+ "duracao": 67.2035,
+ "motor_voz": "edge",
+ "nota_juiz": 6.0,
+ "juiz": {
+  "nota": 6.0,
+  "problemas": [
+   "9a / 7a 0 s (q00): o quadro 0 é uma mata escura quase vazia. O rei ainda não entrou, só aparece a ponta da espada cortada na borda esquerda, e a pedra está meio escondida atrás do tronco, sem espada fincada. Quem vê mudo não sabe que é o Rei Arthur. É o problema mais grave.",
+   "0 s (q00): a galinha prometida na cena não aparece no quadro; a piada do sossego interrompido não se lê.",
+   "9b 0 s: a fala promete Rei Arthur e espada, mas a imagem não mostra nenhum dos dois inteiros; visual e fala não dizem a mesma coisa.",
+   "Método 1, 0-3,7 s: a primeira frase traz a regra ('só você tira a espada'), mas nenhum risco. Não se sabe o que você pode perder.",
+   "9e 18,3 s (q03): a fala diz 'Na pedra está escrito', mas a pedra aparece lisa, sem nenhuma inscrição, e ele está com a mão no queixo, sem se inclinar para ler.",
+   "12,2 s (q02): no 'esquece a espada', o quadro mostra o irmão desfocado, com a mão na cintura e cara neutra. Nesse instante não se vê mão vazia nem tapa na testa, e esta é a batida plantada para o final.",
+   "42,8 s (q07): a bainha, que é a virada do vídeo, aparece pequena no alto de uma forja vazia, sem personagem e sem espada ao lado para explicar o que é.",
+   "55,0 s (q09): no '700 anos', a transição em diagonal mostra duas mesas cortadas, o bebê minúsculo e uma mão solta. A comparação de idade não se entende nesse instante.",
+   "61,1 s (q10): a espada passa na frente do rosto do nobre e há uma cúpula cinza flutuando sobre a margem, sem sentido na cena. O arremesso ao lago fica confuso.",
+   "9h 66,7 s (q11): a frase final é boa, mas a imagem mostra o rei festejando com uma espada na mão, e a espada esquecida do irmão está quase toda escondida atrás do tronco. O último quadro (rei grande no centro) também não casa com o quadro 0 vazio.",
+   "39,9-43 s: 'Mas seu maior poder / não é a espada. / É a bainha' chega a 63% do vídeo e gasta 2,4 s em preparação abstrata, sem objeto novo na fala."
+  ],
+  "correcoes": "1) Cena 1 (0 s): comece com o rei já dentro do quadro, em plano médio, de coroa e com as mãos no cabo da espada fincada na pedra. Nada de entrar pela lateral. Ponha a pedra no centro, longe do tronco, e a galinha visível ao lado. Se a mata continuar escura, troque pelo bosque claro.\n2) Cena 2: ponha um risco na regra, ainda antes de 4 s. Ex.: 'Você nasceu como o Rei Arthur: só você tira a espada, e um dia ela quebra.' Mostre a espada saindo da pedra.\n3) Cena 'esquece a espada' (12,2 s): use plano médio com o irmão já de mão vazia estendida e a bainha vazia na cintura, sem depender de um gesto que chega tarde.\n4) Cena 'Na pedra está escrito' (18 s): mostre a pedra em close com riscos ou letras gravadas e o rei inclinado sobre ela. Se não der para gravar nada na pedra, troque a fala por 'Um velho lê a pedra:' com Merlin apontando.\n5) Virada da bainha (40-43 s): encurte para 'Mas o mais poderoso é a capa da espada: a bainha.' Mostre o rei segurando a bainha grande, com a espada entrando nela.\n6) Cena '700 anos mais nova' (54,9 s): use uma só mesa, com o rei ao lado dela, e deixe o cesto do bebê grande ou tire-o. Evite trocar de cena bem na hora do número.\n7) Cena 'Excalibur ao lago' (60 s): tire a pedra/cúpula da margem e mostre a espada já no ar sobre a água, longe do rosto do nobre.\n8) Última cena: no 'esqueceu a dele em casa', deixe a espada do irmão inteira e em primeiro plano. Feche com o rei na mesma pose e no mesmo enquadramento da nova cena 1, com as mãos no cabo da espada na pedra, para o loop emendar.\nMantenha: a escada 50 / 150 / 1.600, o 'Opa.', o fato de Winchester em 1976 e a frase final com o irmão.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 5.0,
+  "segurar": 7.0,
+  "angulo": 8.5,
+  "loop": 7.0
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "reprovado": "fala PT com 186 palavras; o alvo é 160 a 184; fala EN com 201 palavras; o alvo é 168 a 194"
+  },
+  {
+   "volta": 2,
+   "nota_juiz": 6.0,
+   "reprovado": "nota do juiz 6.0/10. Problemas: 9a / 7a 0 s (q00): o quadro 0 é uma mata escura quase vazia. O rei ainda não entrou, só aparece a ponta da espada cortada na borda esquerda, e a pedra está meio escondida atrás do tronco, sem espada fincada. Quem vê mudo não sabe que é o Rei Arthur. É o problema mais "
+  },
+  {
+   "volta": 3,
+   "reprovado": "fala EN com 196 palavras; o alvo é 168 a 194"
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 6.0,
+   "reprovado": "nota do juiz 6.0/10. Problemas: 1/7a/9a 0 s (q00): o quadro 0 é uma mata escura e vazia. O rei não está na tela, só a ponta da espada aparece cortada no canto esquerdo. A pedra está meio coberta pelo tronco escuro da direita e a galinha prevista na cena não se vê. Quem vê mudo no feed não sabe que é"
+  },
+  {
+   "volta": 5,
+   "reprovado": "fala EN com 195 palavras; o alvo é 168 a 194; a batida 1 tem que ser plano 'close'"
+  },
+  {
+   "volta": 6,
+   "nota_juiz": 5.6,
+   "reprovado": "nota do juiz 5.6/10. Problemas: 9a / 1 / 7a, 0 s (q00): grave. O quadro 0 é uma mata escura e vazia com uma pedra lisa cortada na borda direita. Não há rei nem espada reconhecível (só uma pontinha na borda esquerda), e a galinha prevista na cena também não aparece. Quem vê mudo não sabe que é o Rei "
+  }
+ ],
+ "lenda": "Rei Arthur: a espada na pedra",
+ "falas": [
+  "Você nasceu como o Rei Arthur: só você tira a espada.",
+  "Você é filho de rei, mas ninguém te conta.",
+  "Merlin te esconde, ainda bebê, com um cavaleiro.",
+  "Um dia, seu irmão de criação esquece a espada em casa.",
+  "Você acha outra, presa numa pedra, e puxa.",
+  "Opa.",
+  "Na pedra está escrito: quem tirar é rei.",
+  "Os nobres puxam, suam, e ela nem treme.",
+  "Você vira rei, e numa luta a espada quebra.",
+  "A famosa Excalibur é outra: vem de um lago.",
+  "Seus cavaleiros sentam numa mesa redonda de 50 lugares.",
+  "Outro livro já conta 150.",
+  "E um padre inglês jura que cabem 1.600.",
+  "Mas seu maior poder não é a espada.",
+  "É a bainha: com ela, você nunca perde sangue.",
+  "Sua irmã joga a bainha num lago.",
+  "Uma parte é real: a mesa pendurada em Winchester.",
+  "Em 1976, examinam a madeira: uns 700 anos mais nova que você.",
+  "Já você, ferido, manda devolver Excalibur ao lago.",
+  "Uma mão sai da água e leva a espada.",
+  "Tudo porque seu irmão esqueceu a dele em casa."
+ ],
+ "youtube_id": "Dped7Gvu_JI"
+}

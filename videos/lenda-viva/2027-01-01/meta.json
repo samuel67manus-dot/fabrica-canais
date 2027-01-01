@@ -1,0 +1,106 @@
+{
+ "titulo": "Simbá, o Marujo: a ilha onde ele desembarcou abriu o olho",
+ "descricao": "Na primeira das 7 viagens, Simbá desembarca numa ilha que, na verdade, é um peixe gigante parado no mar, hoje muito contado como baleia (o olho que se abre é um toque nosso). Ele escapa montado numa tina de madeira, remando com os pés. Antoine Galland traduziu o conto árabe para o francês em 1701, e a história depois entrou na edição dele das Mil e Uma Noites; a origem exata ainda é incerta.\n\nConto árabe de Bagdá; tradução de Galland, 1701",
+ "tags": [
+  "Simbá",
+  "Simbá o Marujo",
+  "Mil e Uma Noites",
+  "ilha baleia",
+  "peixe gigante",
+  "conto árabe",
+  "Bagdá",
+  "lendas do mar",
+  "folclore árabe",
+  "mitologia"
+ ],
+ "hashtags": [
+  "Simba",
+  "MilEUmaNoites",
+  "LendasDoMar",
+  "ContosArabes"
+ ],
+ "fontes": [
+  "https://www.gutenberg.org/cache/epub/3440/pg3440-images.html (Burton, tradução do texto árabe, vol. 6: primeira viagem, peixe gigante, fogo, aviso do capitão, tina, remar com os pés, navio que parte)",
+  "https://archive.aramcoworld.com/issue/200801/the.hakawati.of.paris.htm (AramcoWorld: Galland traduziu os sete contos de Simbá em 1701)",
+  "https://en.wikipedia.org/wiki/Antoine_Galland (manuscrito de Simbá e tradução francesa de 1701)",
+  "https://en.wikipedia.org/wiki/Sinbad_the_Sailor (versão da baleia com árvores, 7 viagens, origem incerta)"
+ ],
+ "legenda_tiktok": "Simbá, o Marujo: a ilha onde ele desembarcou abriu o olho",
+ "palavra_chave": "Simbá",
+ "mecanismo_gancho": "Fato impossível já na primeira frase, com \"Simbá\" como primeira palavra: a ilha abriu o olho. No quadro 0, close do rosto de Simbá com o olho enorme da ilha. Abre a pergunta \"que ilha tem olho?\". A revelação paga a promessa: cabeça inteira do peixe no quadro, com o MESMO olho de pálpebra azul aberto, a palmeira nas costas e Simbá pequeno no canto oposto; em seguida vem a causa (cozinharam nas costas dele). Em \"a areia balançou\", a ilha aparece inclinada no mar e a panela escorrega. Em 1701, o francês já entra gargalhando com o livro aberto e Simbá com a mão no rosto. Nas viagens, os barcos surgem um a um, de 1 a 7. O aviso final, \"procura o olho\", repete o enquadramento exato do quadro 0, com a mão abaixo do olho da ilha, sem cobri-lo, e emenda no começo.",
+ "pauta": "Simbá, o marujo: a ilha onde ele desembarcou era uma baleia",
+ "roteiro_por": "claude-code",
+ "metodo": "orbita-v6",
+ "duracao": 35.133291666666665,
+ "motor_voz": "edge",
+ "nota_juiz": 7.9,
+ "juiz_versao": "v1",
+ "juiz": {
+  "nota": 7.9,
+  "problemas": [
+   "9e 6,4 s (q02): a fala é 'Tinha praia e até árvore', mas o fundo é um deserto de dunas, com só uma faixa de água embaixo. Não se lê como praia nem como ilha. O capitão, que devia cochilar, aparece de olhos arregalados e braços abertos.",
+   "Continuidade, 3,2 a 16 s (q01, q02, q03, q05): a mesma ilha passa de praia à noite para deserto em pleno sol, depois mar roxo e de novo praia à noite. Parecem lugares e horas diferentes, e isso enfraquece a ideia de que tudo acontece em cima do mesmo bicho.",
+   "9e 16,0 s (q05): em 'A gente cozinhou', Simbá e o marujo sorriem numa praia comum, sem o peixe no quadro, logo depois da revelação. A emoção pedida era susto e culpa. A panela, que tinha escorregado aos 10,9 s, reaparece no braço dele.",
+   "9e 19,2 s (q06): em 'o navio partiu', o quadro mostra só dois rostos parados e entediados no convés. Não se vê o navio andando nem alguém percebendo que falta o Simbá.",
+   "9e 25,6 s (q08): o 'francês' tem cabelo comprido ou véu cinza e túnica vinho, e não se lê como francês de 1701. O livro aberto é um pergaminho meio escondido atrás dos braços.",
+   "28,7 s (q09): há uma forma branca oval sobre o barquinho que parece um ovo, não uma vela. O objeto que conta a viagem 1 fica confuso no celular.",
+   "Escada, 27,2 a 31,4 s: a contagem de viagens só aparece no fim e salta de 1 para 'mais 6 vezes'. O meio não tem contador e, depois da tina (23,4 s), o trecho 1701 + viagem 1 + voltei pro mar perde tensão.",
+   "31,9 s (q10): o bastão cruza o rosto e a mão, e não toca a areia. A ação de cutucar o chão não se lê nesse quadro.",
+   "0 s e 34,6 s (q00, q11): o dedo aponta para baixo, não para quem assiste. O gesto de aviso perde força."
+  ],
+  "correcoes": "1) Cena 4 ('Tinha praia e até árvore.'): troque deserto_sol por praia ou mar/geral, com a ilha cercada de água e a palmeira em cima. Se o capitão não puder aparecer de olhos fechados, tire-o da cena.\n2) Mantenha o mesmo cenário e a mesma hora nas cenas em cima da ilha (3 a 8). Prefira praia em todas e varie só o enquadramento.\n3) Cena 11 ('A gente cozinhou'): use olhos arregalados e boca de susto, com mão na testa e sem sorriso. Ponha o peixe ou a ilha de olho aberto atrás e tire a panela da mão dele, porque ela já tinha escorregado.\n4) Cena 14 ('e o navio partiu'): troque navio/medio por mar/geral, com o navio inteiro se afastando e o Simbá pequeno na água em primeiro plano. Na cena 15 ('sem mim.'), feche em close no rosto dele para não repetir o plano.\n5) Cena 19 (francês): use peruca de cachos, casaca e livro aberto virado para a câmera, à frente dos braços, sem túnica nem véu.\n6) Cena 20 ('Foi a viagem 1.'): deixe só um barquinho com vela triangular na mão e remova a forma branca oval.\n7) Aperte o trecho de 23,4 a 31,4 s: junte 'Foi a viagem 1.' e 'Voltei pro mar mais 6 vezes.' em 'E era só a viagem 1 de 7!', com os barcos surgindo um a um. Economiza cerca de 2 s e deixa a escada clara.\n8) Cena 23: bastão com a ponta tocando a areia, longe do rosto e do olho fechado da ilha.\n9) Cenas 1 e 24: vire o dedo para a câmera ou para o olho da ilha, sem cobri-lo. Mantenha o resto do quadro 0, o olho gigante e o final igual ao começo, que funcionam.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 8.8,
+  "segurar": 7.7,
+  "angulo": 8.0,
+  "loop": 9.0
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "nota_juiz": 7.0,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9b 0 s (q00): o quadro 0 mostra só o Simbá assustado, com a legenda 'Eu desembarquei'. Nada estranho aparece: o olho da ilha só entra na cena de 2,5 s. No mudo, o feed vê um homem de turbante no deserto.; 7a 0 s (q00, q01): a 'ilha' é um deserto de dunas até o horizon"
+  },
+  {
+   "volta": 2,
+   "nota_juiz": 7.4,
+   "reprovado": "nota do juiz 7.4/10. Problemas: 9e 21,8 s (q07): a fala e a legenda dizem 'Numa tina', mas o desenho é um barquinho de madeira com proa. O detalhe mais curioso da lenda (fugir numa tina e remar com os pés) se perde.; 9e 22,0 s (só no roteiro, sem quadro): a fala é 'remei com os pés', mas a cena desc"
+  },
+  {
+   "volta": 3,
+   "nota_juiz": 7.7,
+   "reprovado": "nota do juiz 7.7/10. Problemas: 9b 0 s (q00): o desenho é forte (rosto colado e olho gigante na ilha), mas a legenda do quadro 0 é só 'Simbá aqui:', uma apresentação. As palavras que surpreendem ('ilha', 'olho') só chegam depois; 'olho' aparece perto dos 3 s.; 9e 15,9 s (q05): na revelação 'é um pei"
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 7.9,
+   "reprovado": "nota do juiz 7.9/10. Problemas: 9e 6,4 s (q02): a fala é 'Tinha praia e até árvore', mas o fundo é um deserto de dunas, com só uma faixa de água embaixo. Não se lê como praia nem como ilha. O capitão, que devia cochilar, aparece de olhos arregalados e braços abertos.; Continuidade, 3,2 a 16 s (q01, "
+  },
+  {
+   "volta": 5,
+   "nota_juiz": 7.4,
+   "reprovado": "nota do juiz 7.4/10. Problemas: 9e 21,2 s (q07, 'Montei numa tina'): defeito mais grave. Simbá aparece dobrado, com o rosto escondido atrás das pernas; só se vê o topo do turbante e duas coxas brancas arqueadas sobre a tina. No celular parece um traseiro ou um boneco quebrado. O quadro não mostra o "
+  },
+  {
+   "volta": 6,
+   "nota_juiz": 7.6,
+   "reprovado": "nota do juiz 7.6/10. Problemas: 9b 0 s (q00): a legenda do quadro 0 para em 'Simbá pisou na'. Nem 'ilha' nem 'olho' estão escritos no quadro que o feed mostra. O olho enorme no desenho compensa em parte.; 0 s (q00): a ponta do indicador está cortada na borda direita, embora a cena peça o dedo inteir"
+  }
+ ],
+ "lenda": "Simbá, o Marujo",
+ "falas": [
+  "Simbá pisou numa ilha, e ela abriu o olho.",
+  "Sou eu! Tinha praia e até árvore.",
+  "Acendemos uma fogueira e botamos a panela.",
+  "A areia balançou, e a panela escorregou!",
+  "O capitão gritou: é um peixe gigante!",
+  "A gente cozinhou nas costas dele!",
+  "Ele mergulhou, e o navio partiu sem mim.",
+  "Montei numa tina e remei com os pés!",
+  "Em 1701, um francês traduziu meu mico.",
+  "Foi a viagem 1. Voltei pro mar mais 6 vezes.",
+  "Então, se pisar numa ilha, procura o olho..."
+ ],
+ "youtube_id": "JqDdgIe-1fE"
+}

@@ -1,0 +1,342 @@
+{
+ "titulo": "Dogs drink water backward, at roller coaster force",
+ "descricao": "How dogs drink water: the tongue curls backward and yanks up a column at up to about 4 g.\nResearchers filmed 19 dogs and found that most of the scooped water falls off the tongue. The drink comes from a column of water, bitten just before it drops back into the bowl.",
+ "tags": [
+  "dogs drink water",
+  "how dogs drink",
+  "dog tongue",
+  "dog facts",
+  "animal science",
+  "slow motion dog drinking"
+ ],
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "fala": "Dogs drink backward, at roller coaster force.",
+   "texto": "Dogs drink water backward",
+   "destaque": "backward",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐶",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "What if that curled tongue were just a spoon? Your dog would stay thirsty.",
+   "texto": "What if it's a spoon?",
+   "destaque": "spoon",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Dog's tongue curls back",
+    "Tongue becomes a spoon",
+    "Dog stays thirsty"
+   ],
+   "icone": "🐶",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "But scientists filmed nineteen real dogs. Most of the scooped water falls off.",
+   "texto": "Real dogs, real tongues",
+   "destaque": "Real",
+   "numero": {
+    "valor": 19.0,
+    "unidade": "dogs",
+    "prefixo": "",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐕",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "mascote",
+   "fala": "Great. Wet floor.",
+   "texto": "Hello, kitchen puddle",
+   "destaque": "puddle",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "💦",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "So the real trick takes three moves.",
+   "texto": "It lifts a water column",
+   "destaque": "column",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐶",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "One: curl back and dip in. Two: yank up a column of water. Three: snap! Bite it.",
+   "texto": "One sip, slowed down",
+   "destaque": "sip",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Tongue curls back, dips",
+    "Tongue yanks water up",
+    "Dog bites the column"
+   ],
+   "icone": "🐶",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "Big dogs can hit about four g's. That's roller coaster force for a sip of water.",
+   "texto": "Dog tongue, coaster force",
+   "destaque": "coaster",
+   "numero": {
+    "valor": 4.0,
+    "unidade": "g",
+    "prefixo": "",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐕",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "Bite too late, and it all falls back.",
+   "texto": "Timing is everything",
+   "destaque": "Timing",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Dog's jaws close late",
+    "Column drops into bowl"
+   ],
+   "icone": "🐶",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "final",
+   "fala": "So forgive the puddle. Your dog's back at the bowl, and that backward tongue goes again.",
+   "texto": "Backward tongue, next sip",
+   "destaque": "Backward",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐶",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  }
+ ],
+ "fontes": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4703018",
+  "https://news.vt.edu/articles/2015/12/121515-engineering-dogresearch.html",
+  "https://www.sciencedaily.com/releases/2015/12/151214165730.htm",
+  "https://thrillzing.com/science/roller-coaster-g-forces-explained/"
+ ],
+ "palavra_chave": "dogs drink water",
+ "mecanismo_gancho": "contradicao",
+ "ganchos_alternativos": [
+  "Four g's, just to drink some water.",
+  "Your dog's tongue is a terrible spoon.",
+  "Why does your dog soak the floor?",
+  "Nineteen dogs drank water for science."
+ ],
+ "hashtags": [
+  "#dogfacts",
+  "#howdogsdrink",
+  "#animalscience"
+ ],
+ "legenda_tiktok": "Dogs drink water with a backward tongue: how a 4 g yank and one fast bite turn into a sip",
+ "pauta": "How dogs drink water (backward-curled tongue and water column)",
+ "roteiro_por": "claude-code",
+ "nota_retencao": 6.5,
+ "motivos": [
+  "gancho passa de 3 s",
+  "gancho sem número, pergunta ou contradição"
+ ],
+ "duracao": 37.54,
+ "nota_juiz": 7.6,
+ "juiz": {
+  "nota": 7.6,
+  "problemas": [
+   "Método 5, vídeo inteiro (q00, q01, q04, q06, q07, q09, q10, q11): 8 dos 12 quadros têm a mesma composição, com Bit à esquerda e o mesmo cachorro de perfil com a tigela vermelha à direita. Muda o fundo e a pose, mas não o enquadramento. No mudo parece o mesmo plano repetido.",
+   "3,8 a 8,2 s (q02): a hipótese da colher é fraca e confusa. Uma colher de metal segura água, então 'your dog would stay thirsty' não convence, e a fala não diz por quê. O 'E se' da estrutura de hoje dura só 4,5 s e não tem consequência absurda.",
+   "11 a 13,7 s (q04): 'most of the scooped water falls off' quase não se vê. A tigela mostra uma onda em zigue-zague e gotas soltas, sem água escorrendo da língua. O quadro se confunde com o do colapso da coluna aos 30 s (q09).",
+   "9e 17,1 s (q05): a fala diz 'takes three moves' e a legenda já está em 'moves.', mas só dois cachorros aparecem. Eles são pequenos, ficam no canto inferior esquerdo, e mais da metade da tela é parede e luminária vazias.",
+   "10,2 s (q03): as 19 cabeças têm olhos quadrados vazados e lembram máscaras ou caveiras, num traço diferente do cachorro principal. A última fileira sai cortada embaixo, e a legenda 'dogs.' cobre uma das cabeças.",
+   "3,4 s (q01): a montanha-russa, que é a metade forte do gancho, fica pequena e escondida entre o braço de Bit e o focinho do cachorro. No mudo não se entende a comparação de força.",
+   "24,1 a 29,5 s (q08): 'roller coaster force' repete a frase do gancho quase igual. O número novo (4 g) chega sem dizer o que é: falta explicar que é a aceleração da língua ao puxar a água.",
+   "24,1 s: segundo a lista de cenas, a fala diz 'Big dogs' e o plano traz o mesmo cachorro de sempre, sem comparação de tamanho.",
+   "29,5 a 33,6 s: depois do auge (4 g), a tensão cai. 'Bite too late, and it all falls back' volta a um passo já explicado, e a poça já tinha sido piada aos 13,7 s."
+  ],
+  "correcoes": "1) Manter o quadro 0, o título e o fim no quintal: gancho e loop funcionam. No 2º plano (1,6 s), pôr a montanha-russa grande e livre atrás do cachorro, sem Bit nem focinho na frente. 2) Trocar a hipótese da colher por um 'E se' com consequência clara e visual, por exemplo 'What if you drank like that? Your face would be soaked.', com Bit de cara na tigela tentando dobrar a língua para trás. Se a colher ficar, dizer o motivo da falha: 'It would spill before the mouth.' 3) Em 'Most of the scooped water falls off', mostrar a língua em close extremo, sem Bit, com a água escorrendo dela. 4) Em 'takes three moves', os três passos já devem estar na tela quando a palavra 'three' é dita, grandes e ocupando a largura toda. 5) Variar o enquadramento em pelo menos 4 planos: língua vista de dentro da tigela, cachorro de frente, close só da boca mordendo a coluna, vista de cima da poça. Evitar dois planos seguidos com Bit à esquerda e o cachorro de perfil à direita. 6) Em '19 real dogs', usar cachorros com o mesmo traço do principal e olhos com pupila, as quatro fileiras inteiras no quadro e nenhuma cabeça sob a legenda. 7) Explicar o número: 'Big dogs' tongues pull at about four g's.', com um cachorro grande ao lado de um pequeno. Não repetir 'roller coaster force'; usar algo como 'You'd scream. Your dog just sips.' 8) Passar 'Bite too late, and it all falls back' para logo antes do 'Three: snap!', como risco que cria tensão, e ir dos 4 g direto para a poça e o loop. Isso também encurta o vídeo em 1 a 2 s.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 8.2,
+  "segurar": 7.2,
+  "angulo": 8.0,
+  "loop": 8.3
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "nota_juiz": 7.2,
+   "problemas": [
+    "9b 0 s (q00): cachorro e língua dobrada estão grandes e o título se lê, mas não há água nem tigela. A fala diz 'drink' e a tela mostra só um cachorro de língua de fora. Quem vê mudo não entende que o assunto é beber.",
+    "7b 2,7 s (q01): o assunto some da tela antes dos 6 s. É um close do Bit em fundo roxo, sem cachorro, língua ou água, bem no trecho em que mais gente sai.",
+    "9e 17,7 s (q06): a fala diz 'dips in' e o quadro mostra só o Bit agachado ao lado da tigela parada. A língua não aparece no passo central da explicação.",
+    "9e 20,7 s (q07): a fala é 'Water follows it' e o quadro não mostra água. O Bit está cortado pela borda direita, a língua fica meio fora do quadro e mais da metade da tela é campo vazio. A gota que o perseguiria não aparece.",
+    "9e 26,6 s (q09): a fala é sobre a poça no chão da cozinha e não há poça legível. Há um barco flutuando acima do piso seco e um punhado de bolhas azuis soltas. A piada se perde.",
+    "8,9 s (q03): o número na tela é 19 e aparecem só 5 cachorros idênticos. O roteiro prometia o quintal cheio até a cerca.",
+    "23,6 s (q08): o '2' cai em cima da haste da luminária, fora do centro, e a legenda 'cat tongue, roughly' está quase invisível nesse instante. Sem o 4 do cachorro ao lado, a comparação não se lê.",
+    "21 a 25 s: 'four g's' é jargão sem tradução para o dia a dia. O espectador não sabe se 4 g é muito, e o trecho vira ficha técnica no meio do vídeo.",
+    "24,9 s: 'That explains the puddle' vem logo depois de 'A cat's, about two'. A ligação lógica quebra, porque a poça vem da água que cai da língua do cachorro, não da comparação com o gato.",
+    "Método viral 2 e 3: não há escada nem contador. A resposta sai aos 14 s e depois vêm fatos soltos (g do cachorro, g do gato, poça). A mordida, que é o fecho do mecanismo, só chega aos 28 s, separada da coluna de água por 11 s.",
+    "Estrutura do dia não seguida: o pedido era 'E se...' (imaginar o mundo sem aquilo ou exagerado) e depois o real. O roteiro é mito e correção, sem nenhum 'what if'.",
+    "Método viral 6: a narração é quase toda explicativa. Falta uma reação humana curta na virada, no ponto em que a colher falha (11 a 13 s)."
+   ]
+  },
+  {
+   "volta": 1,
+   "reprovado": "nota do juiz 7.2/10. Problemas: 9b 0 s (q00): cachorro e língua dobrada estão grandes e o título se lê, mas não há água nem tigela. A fala diz 'drink' e a tela mostra só um cachorro de língua de fora. Quem vê mudo não entende que o assunto é beber.; 7b 2,7 s (q01): o assunto some da tela antes dos 6"
+  },
+  {
+   "volta": 2,
+   "nota_juiz": 7.3,
+   "problemas": [
+    "9e, 20,6 s (q06): a fala começa o terceiro passo ('Three:') e o quadro mostra só o Bit nervoso numa cozinha vazia, sem cachorro, língua, tigela ou coluna de água. É o clímax da explicação e o objeto some da tela, pelo menos no início do plano.",
+    "9e/7b, 3,4 s (q01): 'What if that tongue' mostra só o rosto do Bit num quarto roxo. A língua some dentro dos 6 s iniciais, na hora em que a fala aponta para ela. A mão ainda cobre a boca e a legenda fica por cima da mão.",
+    "Lógica, 7,5 a 12,4 s (q03): a fala volta ao estudo real ('Scientists filmed nineteen dogs', 'The scooped water just spilled'), mas a tela segue com o cachorro de colher do 'E se'. Quem assiste não sabe se a água derramada é da hipótese ou dos cães reais.",
+    "9b, 0 s (q00): o texto traz só metade da promessa do título ('Dogs drink water backward'). A força de montanha-russa não é dita nem escrita no começo e só aparece aos 23 a 25 s, então falta motivo para esperar.",
+    "24,0 s (q07): no início do plano do número só se lê a legenda pequena 'about four', com muito céu vazio. O '4 g' grande não está visível nesse quadro. A coluna de água também sai larga dos dentes, sem língua puxando, e a fala é 'yank'.",
+    "27,4 s (q08): a fala é 'for a sip of water' e a tela mostra o Bit parado com um copo quase do tamanho do tronco, sem cachorro. O contraste entre força enorme e gole minúsculo se perde.",
+    "30,9 s (q09): 'back into the bowl' mostra uma gota gigante parada atrás da tigela e uma poça no chão. A água não aparece voltando para dentro da tigela.",
+    "13,7 s (q04): barquinho, vela solta, remo, poça e tigela gigante se amontoam na parte de baixo. A poça quase sai do quadro e a piada do chão molhado demora a ser lida.",
+    "Ritmo, 28,8 a 33,8 s: depois do pico da montanha-russa vêm cerca de 5 s de consequência ('Bite too late...', 'So forgive the puddle') sem surpresa nova. É a parte mais fraca do vídeo."
+   ]
+  },
+  {
+   "volta": 2,
+   "reprovado": "nota do juiz 7.3/10. Problemas: 9e, 20,6 s (q06): a fala começa o terceiro passo ('Three:') e o quadro mostra só o Bit nervoso numa cozinha vazia, sem cachorro, língua, tigela ou coluna de água. É o clímax da explicação e o objeto some da tela, pelo menos no início do plano.; 9e/7b, 3,4 s (q01): 'Wh"
+  },
+  {
+   "volta": 3,
+   "nota_juiz": 7.6,
+   "problemas": [
+    "Método 5, vídeo inteiro (q00, q01, q04, q06, q07, q09, q10, q11): 8 dos 12 quadros têm a mesma composição, com Bit à esquerda e o mesmo cachorro de perfil com a tigela vermelha à direita. Muda o fundo e a pose, mas não o enquadramento. No mudo parece o mesmo plano repetido.",
+    "3,8 a 8,2 s (q02): a hipótese da colher é fraca e confusa. Uma colher de metal segura água, então 'your dog would stay thirsty' não convence, e a fala não diz por quê. O 'E se' da estrutura de hoje dura só 4,5 s e não tem consequência absurda.",
+    "11 a 13,7 s (q04): 'most of the scooped water falls off' quase não se vê. A tigela mostra uma onda em zigue-zague e gotas soltas, sem água escorrendo da língua. O quadro se confunde com o do colapso da coluna aos 30 s (q09).",
+    "9e 17,1 s (q05): a fala diz 'takes three moves' e a legenda já está em 'moves.', mas só dois cachorros aparecem. Eles são pequenos, ficam no canto inferior esquerdo, e mais da metade da tela é parede e luminária vazias.",
+    "10,2 s (q03): as 19 cabeças têm olhos quadrados vazados e lembram máscaras ou caveiras, num traço diferente do cachorro principal. A última fileira sai cortada embaixo, e a legenda 'dogs.' cobre uma das cabeças.",
+    "3,4 s (q01): a montanha-russa, que é a metade forte do gancho, fica pequena e escondida entre o braço de Bit e o focinho do cachorro. No mudo não se entende a comparação de força.",
+    "24,1 a 29,5 s (q08): 'roller coaster force' repete a frase do gancho quase igual. O número novo (4 g) chega sem dizer o que é: falta explicar que é a aceleração da língua ao puxar a água.",
+    "24,1 s: segundo a lista de cenas, a fala diz 'Big dogs' e o plano traz o mesmo cachorro de sempre, sem comparação de tamanho.",
+    "29,5 a 33,6 s: depois do auge (4 g), a tensão cai. 'Bite too late, and it all falls back' volta a um passo já explicado, e a poça já tinha sido piada aos 13,7 s."
+   ]
+  },
+  {
+   "volta": 3,
+   "reprovado": "nota do juiz 7.6/10. Problemas: Método 5, vídeo inteiro (q00, q01, q04, q06, q07, q09, q10, q11): 8 dos 12 quadros têm a mesma composição, com Bit à esquerda e o mesmo cachorro de perfil com a tigela vermelha à direita. Muda o fundo e a pose, mas não o enquadramento. No mudo parece o mesmo plano rep"
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 7.0,
+   "problemas": [
+    "9f, 30,2 s (74% do vídeo): o gancho promete 'roller coaster force', mas o número que paga isso ('four g's') só chega depois do limite de 70%. A mordida na água chega a 26,5 s (65%), dentro do prazo, mas responde a outra coisa. Teto 7.",
+    "9e, 14,8 s (q04): a fala diz 'no full cheeks' e o quadro mostra Bit sorrindo de boca aberta e apontando. Não há bochecha cheia nem comparação com a boca do cachorro, então a causa de o cachorro não sugar não fica visível.",
+    "9e, 11,1 s (q03): a piada do restaurante não se lê. Os clientes estão quase todos escondidos atrás da mesa e das tigelas (só uma cartola e um olho aparecem), as tigelas parecem copos e Bit está de pé ao lado, sem beber. O fundo é a mesma cozinha, não um restaurante.",
+    "Ritmo, 3,8 a 12 s: são cerca de 8 s de 'e se' com quatro piadas seguidas (língua, copo, rosto molhado, restaurante) antes do primeiro fato novo, a 12 s. É um trecho sem informação logo onde o público do canal costuma sair.",
+    "Método viral 2, 12 a 19,5 s: 'can't suck', 'no full cheeks', 'filmed nineteen' e 'falls off' entram como fatos soltos. A escada com contador ('Three moves') só começa a 19,5 s, quase na metade.",
+    "15,1 s: 'Scientists filmed nineteen.' fica solta entre as bochechas e a água que cai. Não diz o que eles descobriram e interrompe a explicação.",
+    "25,9 s (q07): no 'collapses', duas gotas gigantes e muitas bolhas cobrem o focinho e a tigela. Lê-se como respingo, não como coluna que desabou. A peneira e a ampulheta disputam a atenção.",
+    "7,4 s (q02) e 14,8 s (q04): os três cachorros do fundo flutuam acima da própria sombra e são pequenos demais para o celular. Parecem adesivos colados.",
+    "22,2 s (q06) e 29,6 s (q08): mesmo quarto, mesmo cachorro, mesma coluna de água e enquadramento quase igual. O plano que prepara o número de força parece repetido.",
+    "3,7 s (q01): a legenda 'coaster force.' encosta no olho do cachorro e, em amarelo sobre o pelo caramelo e o céu laranja, perde contraste."
+   ]
+  },
+  {
+   "volta": 4,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9f, 30,2 s (74% do vídeo): o gancho promete 'roller coaster force', mas o número que paga isso ('four g's') só chega depois do limite de 70%. A mordida na água chega a 26,5 s (65%), dentro do prazo, mas responde a outra coisa. Teto 7.; 9e, 14,8 s (q04): a fala diz 'no"
+  },
+  {
+   "volta": 5,
+   "juiz": "indisponivel"
+  }
+ ],
+ "brief_dados": "Dados do canal (2026-12-26):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 6 Shorts novos, mediana 105 views em ~40 h (26.2x a fase da queda, 0.21x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.\n- youtube: mediana 173 views. O que mais funcionou: \"Why does Velcro stick without glue?\" (577 views, 50% assistido); \"How does a cat's tongue clean its fur?\" (542 views, 44% assistido); \"A fish that spits bugs off leaves from 3 meters away\" (446 views, 41% assistido).\n- youtube: o que menos funcionou: \"Why do golf balls have dimples?\" (5); \"Why can a gecko walk up glass?\" (3).\n- youtube: os mais vistos seguram 45.8% do vídeo; os menos vistos, 38.8%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto é uma asa branca solta, que lembra asa de anjo ou de pomba, e não um beija-flor. Só a palavra escrita diz do que é o vídeo. Teto 6.; 7a, vídeo inteiro (q00 a q11): em nenhum quadro visto aparece um pássaro. O POV é 'você é um beija-flor', mas a tela mostra asa, símbolo ∞, helicóptero, espiral, olho humano e flor.; 9b 0 s (q00): as três camadas não dizem a mesma coisa. O texto dá '80 flaps/second' e a fala diz 'hovering means sprinting'. A surpresa (bater 80 vezes para ficar parado) não está escrita no quadro 0, e o número só é falado depois dos 3 s.\n- tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras\n- tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) \n- tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c\nEstrutura de hoje (siga): E se...: imagina o mundo sem aquilo / com aquilo 1000x maior, depois explica o real\nTeste A/B do gancho, braço A: abra com contradição ou número (não comece com 'Se você'/'Quando você'/'If you'/'When you').\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): A kangaroo tail pushes as hard as all four legs | How a cat purrs both ways | Hummingbird hover: 80 flaps a second to stay still | Flamingos are born gray, then they put on makeup | Chameleons fake their green with crystals\nSequência de cenas do último vídeo (não repita): gancho > lista > passos > numero > revelacao > comparacao > numero > mascote > final",
+ "estrutura": "E se...: imagina o mundo sem aquilo / com aquilo 1000x maior, depois explica o real",
+ "braco": "A",
+ "skills_roteiro": [
+  "cartoon-3d-short",
+  "humanizer",
+  "metodo-viral-animado"
+ ],
+ "skills_julgamento": [
+  "cartoon-3d-short",
+  "animation-principles",
+  "metodo-viral-animado"
+ ],
+ "skills_faltando": [],
+ "avisos_leves": [],
+ "emoji_animado": true,
+ "metodo": "orbita-25d",
+ "youtube_id": "3m5lo4J1Soc"
+}

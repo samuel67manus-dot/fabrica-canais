@@ -1,0 +1,121 @@
+{
+ "formato": "nasceu",
+ "serie_parte": 2,
+ "titulo": "Você nasceu como Thor | Parte 2",
+ "descricao": "No poema nórdico Þrymskviða, Thor se disfarça da deusa Freyja para recuperar o martelo Mjölnir, roubado pelo gigante Thrym. O texto sobrevive no Codex Regius, manuscrito islandês de cerca de 1270. O pingente de Købelev, do século 10, foi noticiado em 2014 como o único martelo de Thor conhecido com inscrição em runas.\n\nSérie \"Você nasceu como...\": uma criatura nova a cada vídeo.\n\nNórdicos; poema Þrymskviða, Codex Regius, Islândia, c. 1270",
+ "tags": [
+  "Thor",
+  "Thor vestido de noiva",
+  "mitologia nórdica",
+  "Mjölnir",
+  "Loki",
+  "Freyja",
+  "Thrym",
+  "Þrymskviða",
+  "Edda Poética",
+  "vikings",
+  "lendas"
+ ],
+ "hashtags": [
+  "Thor",
+  "mitologianordica",
+  "mjolnir",
+  "eddapoetica",
+  "vikings"
+ ],
+ "fontes": [
+  "https://mythopedia.com/library/poetic-edda-bellows-1936/thrymskvitha/ (Þrymskviða, tradução de Bellows: colar que arrebenta, gigantes em Asgard, véu, 1 boi, 8 salmões, 3 tonéis, 8 noites em jejum, salto do comprimento do salão, olhos em fogo, martelo no colo. Adaptações do roteiro: no poema Thrym manda trazer o martelo, aqui ele mesmo desenterra; no poema Thor mata os gigantes, aqui só os derruba; a neve é cenário nosso)",
+  "https://en.wikipedia.org/wiki/%C3%9Erymskvi%C3%B0a (8 léguas debaixo da terra, 3 tonéis de hidromel, Codex Regius; a data de composição do poema é discutida)",
+  "https://www.archaeology.wiki/blog/2014/06/30/thors-hammer-found-on-lolland/ (pingente de Købelev, século 10, runas 'Hmar x is', único com inscrição entre mais de 1.000)",
+  "https://lex.dk/thorshammer (enciclopédia dinamarquesa: inscrição 'hmar is'; consultada só pelo resultado de busca)",
+  "https://franks-casket.de/english/appendix11.html (grafia da inscrição: falta o primeiro 'a' de 'hamar' e a runa S está invertida; consultada só pelo resultado de busca)"
+ ],
+ "legenda_tiktok": "Você nasceu como Thor | Parte 2",
+ "palavra_chave": "Thor vestido de noiva",
+ "mecanismo_gancho": "Contradição visual com risco: o deus mais bruto dos nórdicos aparece como a noiva e, sem o martelo, perde a casa para os gigantes. O colar plantado na batida 2 volta no fim, quando o próprio martelo virou colar. Notas de cena: b1 e b2 véu branco translúcido, flores na cabeça, buquê, pétalas caindo desde o quadro 0, colar fechado e de frente, sem mão na frente, barba de fora; b4 buraco fundo com só a ponta do cabo para fora, terra voando, gigante inteiro no quadro; b9 boi maior que a noiva no alto da tela, sem osso; b13 oito luas no céu, sem tonel; b14 Thrym cai fora da porta, na neve; b15 close com chamas saindo dos olhos; b16 no buraco do cânion, fora do salão; b20 e b21 dois golpes, o segundo já na neve; b23 pingente na largura da tela com as runas 'hmar x is' copiadas de foto do achado; b24 o martelo pendurado no lugar do colar, na mesma lua da b1.",
+ "pauta": "Thor vestido de noiva: o disfarce para recuperar o martelo roubado",
+ "roteiro_por": "claude-code",
+ "metodo": "orbita-v6",
+ "duracao": 71.55783333333333,
+ "motor_voz": "edge",
+ "nota_juiz": 7.2,
+ "juiz": {
+  "nota": 7.2,
+  "problemas": [
+   "9e 45,5 s (q07): a fala diz 'Seus olhos queimam como fogo', mas as duas chamas estão na testa, acima das sobrancelhas. Os olhos aparecem normais. É a virada de tensão do vídeo e o desenho não mostra a fala.",
+   "9e 39 s (q06): as 'sete luas' são moedas douradas girando, algumas de perfil. No celular lê-se 'dinheiro', não '8 noites'. O peixe ainda tapa o rosto da noiva, e parece que ela come em vez de recusar, o contrário de 'em jejum'.",
+   "9e 58,5 s (q09): na emenda com 'pela neve', Thrym está de pé, de olhos arregalados, e não caído com a cara na neve. O martelo flutua entre os dois, há um monte de objetos cortados atrás e a neve quase não se reconhece. É o quadro mais confuso, bem no clímax.",
+   "9e 19,5 s (q03): a legenda diz 'colar dela' e não há colar nem pedras no quadro. O colar é o objeto plantado para o final e some na hora em que é citado (só este instante foi visto; a cena segue até 20,9 s).",
+   "Continuidade 19,5 s (q03): Thor já está com o vestido branco de cinto rosa antes de 'os deuses vestem você de noiva' (21,9 s). Isso estraga a piada e a lógica da história.",
+   "9a 0 s (q00): o véu parece um capacete ou touca cinza com pontos rosa, e as 'pétalas' são ramos de folhas verdes. A noiva se entende pelo buquê e pela coroa de flores, mas demora mais do que deveria.",
+   "0 s (q00): o colar está na mão erguida, pequeno e com a mão na frente. O objeto que volta no fim quase não se nota no primeiro quadro.",
+   "9f 52,7 s: Thor só recupera o martelo aos 73% do vídeo e o golpe vem aos 76%, depois do limite de 70%.",
+   "46,5 a 52 s: 'Thrym desenterra o martelo', 'para abençoar a noiva' e 'E põe no seu colo' gastam 5,5 s em três passos da mesma entrega, logo antes do clímax. O plano de 2,6 s é o mais longo do vídeo.",
+   "26 a 58 s: pela lista de cenas, o banquete começa no cânion, passa ao salão, volta ao cânion nos golpes e termina na neve. O espectador perde onde a festa acontece, e o golpe não cai no lugar onde a noiva agarrou o martelo.",
+   "52 s (q08): 'Opa.' mostra só o rosto olhando para baixo, com as mãos vazias. O martelo no colo, que é a graça da reação, não aparece.",
+   "26 s (q04): a noiva está cortada na borda direita, com meio rosto fora do quadro e sem o buquê descrito.",
+   "71,1 s (q11): a mão tapa o meio do pingente e as runas do martelo que fecha a história. O loop com o quadro 0 funciona na pose e na lua, mas a troca do colar pelo martelo fica pequena."
+  ],
+  "correcoes": "1) Olhos em fogo (45 s): pedir as chamas em cima das pupilas, saindo dos olhos. Se a posição for fixa, trocar por um plano em que a noiva encara Thrym e o fogo da lareira sobe atrás dela.\n2) '8 noites em jejum' (38 s): trocar as moedas por luas 🌕 de frente, sem girar. Tirar o peixe da frente do rosto: a noiva vira a cara e o peixe fica no chão ou na mão estendida, longe da boca.\n3) 'pela neve' (58,5 s): deixar só Thrym caído na neve e um tonel ao lado, com Thor de pé e o martelo na mão. Tirar os outros objetos e abrir a cena já com o gigante no chão.\n4) 'e o colar dela arrebenta' (19 s): começar com o colar grande no pescoço de Freyja, em close, e as pedras voando desde o primeiro instante. Thor aparece com a roupa normal, sem vestido, até a cena de 21,9 s.\n5) Quadro 0: trocar os ramos verdes por pétalas rosa 🌸, usar véu caindo pelos ombros em vez de touca e pôr o colar no pescoço, grande e de frente, sem mão por cima. No último quadro, o pingente ocupa o mesmo lugar, no pescoço, com as runas à mostra.\n6) Adiantar o clímax: juntar 46,5 a 52 s em duas falas, por exemplo 'Thrym desenterra o martelo' e 'e põe no colo da noiva.'. Cortar 'para abençoar a noiva' ou passar a ideia para a imagem. O martelo volta à mão antes de 50 s.\n7) Usar o tempo ganho no trecho do pingente (61 a 67 s), que é o detalhe novo do vídeo.\n8) Lugar único: banquete, comida e o primeiro golpe no salão nórdico; só o segundo golpe joga todos na neve. Deixar o cânion só para enterrar e desenterrar o martelo.\n9) 'Opa.' (52 s): mostrar o martelo no colo dentro do quadro, com a noiva olhando para ele.\n10) 'Loki vai de criada' (24,7 s): centralizar os dois, com a noiva inteira e o buquê na mão.\nManter: a abertura, a escada 1 boi, 8 salmões, 3 tonéis, o 'Opa.', o fato de 2014 e a frase final.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 7.5,
+  "segurar": 7.2,
+  "angulo": 8.5,
+  "loop": 8.5
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "nota_juiz": 6.8,
+   "reprovado": "nota do juiz 6.8/10. Problemas: 9a/9b 0 s (q00): a noiva não se lê no mudo. O véu é cinza, rígido e com rebites dourados, parece capacete de cavaleiro, e o vestido parece túnica. Faltam flores, buquê ou véu translúcido. A contradição 'Thor noiva' depende só da fala.; 7a 0 s (q00): o colar erguido ap"
+  },
+  {
+   "volta": 2,
+   "nota_juiz": 7.2,
+   "reprovado": "nota do juiz 7.2/10. Problemas: 9e 45,5 s (q07): a fala diz 'Seus olhos queimam como fogo', mas as duas chamas estão na testa, acima das sobrancelhas. Os olhos aparecem normais. É a virada de tensão do vídeo e o desenho não mostra a fala.; 9e 39 s (q06): as 'sete luas' são moedas douradas girando, a"
+  },
+  {
+   "volta": 3,
+   "reprovado": "fala EN com 202 palavras; o alvo é 168 a 200"
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 7.2,
+   "reprovado": "nota do juiz 7.2/10. Problemas: 9a 0 s (q00): o véu lê como capacete cinza com bolinhas rosa, e a peça florida atrás parece um encosto de cadeira. Quem vê mudo entende 'barbudo de camisola' antes de entender 'noiva'.; 0 s (q00): em vez de pétalas caem ramos verdes, justamente o que as notas de cena "
+  },
+  {
+   "volta": 5,
+   "nota_juiz": 6.2,
+   "reprovado": "nota do juiz 6.2/10. Problemas: 9a/9b 0 s (q00): o colar está em cima do rosto, não no pescoço. O aro cobre a testa e as bochechas, e a pedra vermelha tapa a boca e a barba. Parece capacete ou máscara, e a piada 'noiva barbuda' não se lê sem som.; 0 s (q00): o véu sobe em cone cinza opaco bem acima "
+  }
+ ],
+ "lenda": "Thor vestido de noiva (Þrymskviða)",
+ "falas": [
+  "Você nasceu como Thor, e hoje você é a noiva.",
+  "A barba escapa do véu, e no pescoço, um colar.",
+  "Sem o seu martelo, os gigantes tomam a sua casa.",
+  "O gigante Thrym enterrou o martelo a 8 léguas.",
+  "Ele só devolve se casar com a deusa Freyja.",
+  "Freyja bufa de raiva, e o colar dela arrebenta.",
+  "Então os deuses vestem você de noiva, com o colar dela.",
+  "Loki vai de criada.",
+  "No banquete, você come 1 boi inteiro.",
+  "Você engole 8 salmões.",
+  "E bebe 3 tonéis de hidromel.",
+  "Thrym estranha: que noiva come assim?",
+  "Loki explica: 8 noites em jejum, de paixão.",
+  "Thrym levanta o véu e pula até a porta.",
+  "Seus olhos queimam como fogo.",
+  "Thrym desenterra o martelo para abençoar a noiva.",
+  "E põe no seu colo.",
+  "Opa.",
+  "Você agarra o cabo e arranca o véu.",
+  "Um golpe derruba o noivo.",
+  "O segundo espalha a festa inteira pela neve.",
+  "E essa parte é real: em 2014, acham um pingente viking na Dinamarca.",
+  "As runas dizem: \"isto é um martelo\".",
+  "Você foi noiva de colar, e hoje o colar é o martelo."
+ ],
+ "youtube_id": "WOx-oAdMNXE"
+}

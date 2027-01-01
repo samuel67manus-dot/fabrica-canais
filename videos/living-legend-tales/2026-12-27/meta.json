@@ -1,0 +1,99 @@
+{
+ "formato": "nasceu",
+ "serie_parte": 2,
+ "titulo": "You Were Born as Thor | Part 2",
+ "descricao": "In the Norse poem Þrymskviða, Thor disguises himself as the goddess Freyja to win back his hammer Mjölnir, stolen by the giant Thrym. The text survives in the Codex Regius, an Icelandic manuscript from around 1270. The 10th-century Købelev pendant was reported in 2014 as the only known Thor's hammer amulet with a runic inscription.\n\nSeries \"You Were Born as...\": a new creature in every video.\n\nNorse; the poem Þrymskviða, Codex Regius, Iceland, c. 1270",
+ "tags": [
+  "Thor",
+  "Thor dressed as a bride",
+  "Norse mythology",
+  "Mjolnir",
+  "Loki",
+  "Freyja",
+  "Thrym",
+  "Thrymskvitha",
+  "Poetic Edda",
+  "Vikings",
+  "folklore"
+ ],
+ "hashtags": [
+  "Thor",
+  "norsemythology",
+  "mjolnir",
+  "poeticedda",
+  "vikings"
+ ],
+ "fontes": [
+  "https://mythopedia.com/library/poetic-edda-bellows-1936/thrymskvitha/ (Þrymskviða, tradução de Bellows: colar que arrebenta, gigantes em Asgard, véu, 1 boi, 8 salmões, 3 tonéis, 8 noites em jejum, salto do comprimento do salão, olhos em fogo, martelo no colo. Adaptações do roteiro: no poema Thrym manda trazer o martelo, aqui ele mesmo desenterra; no poema Thor mata os gigantes, aqui só os derruba; a neve é cenário nosso)",
+  "https://en.wikipedia.org/wiki/%C3%9Erymskvi%C3%B0a (8 léguas debaixo da terra, 3 tonéis de hidromel, Codex Regius; a data de composição do poema é discutida)",
+  "https://www.archaeology.wiki/blog/2014/06/30/thors-hammer-found-on-lolland/ (pingente de Købelev, século 10, runas 'Hmar x is', único com inscrição entre mais de 1.000)",
+  "https://lex.dk/thorshammer (enciclopédia dinamarquesa: inscrição 'hmar is'; consultada só pelo resultado de busca)",
+  "https://franks-casket.de/english/appendix11.html (grafia da inscrição: falta o primeiro 'a' de 'hamar' e a runa S está invertida; consultada só pelo resultado de busca)"
+ ],
+ "legenda_tiktok": "You Were Born as Thor | Part 2",
+ "palavra_chave": "Thor vestido de noiva",
+ "mecanismo_gancho": "Contradição visual com risco: o deus mais bruto dos nórdicos aparece como a noiva e, sem o martelo, perde a casa para os gigantes. O colar plantado na batida 2 volta no fim, quando o próprio martelo virou colar. Notas de cena: b1 e b2 véu branco translúcido, flores na cabeça, buquê, pétalas caindo desde o quadro 0, colar fechado e de frente, sem mão na frente, barba de fora; b4 buraco fundo com só a ponta do cabo para fora, terra voando, gigante inteiro no quadro; b9 boi maior que a noiva no alto da tela, sem osso; b13 oito luas no céu, sem tonel; b14 Thrym cai fora da porta, na neve; b15 close com chamas saindo dos olhos; b16 no buraco do cânion, fora do salão; b20 e b21 dois golpes, o segundo já na neve; b23 pingente na largura da tela com as runas 'hmar x is' copiadas de foto do achado; b24 o martelo pendurado no lugar do colar, na mesma lua da b1.",
+ "pauta": "Thor vestido de noiva: o disfarce para recuperar o martelo roubado",
+ "roteiro_por": "par",
+ "metodo": "orbita-v6",
+ "duracao": 75.78304166666666,
+ "motor_voz": "edge",
+ "nota_juiz": 7.0,
+ "juiz": {
+  "nota": 7.0,
+  "problemas": [
+   "9g: o vídeo tem 75,8 s e o alvo é 60 a 75 s. Passa por menos de 1 s, mas a regra trava a nota em 7.",
+   "Método 1, 3,6-11 s: o risco chega tarde. O fato estranho fecha em 3,6 s ('today you are the bride'), mas a ameaça (sem o martelo, os gigantes tomam a casa) só começa aos 8 s e fecha aos 11 s. Entre 3,6 e 8 s há só descrição de barba e colar.",
+   "0 s (q00): o véu lê como capacete cinza com bolinhas rosa, e atrás da cabeça há um segundo volume branco com flores, confuso. O roteiro pede pétalas, mas caem ramos de folhas verdes. Buquê, colar e barba ajudam; mesmo assim a ideia de 'noiva' demora a ler para quem vê mudo.",
+   "9e, 20,7 s (q03): a fala diz 'necklace bursts' e o quadro não mostra colar nenhum, só uma pedra vermelha tapando o olho de Freyja.",
+   "19,9 s e 24,2 s: furo de lógica. O colar explode aos 20 s e reaparece inteiro em 'necklace and all', sem ninguém consertar. Como ele é o objeto plantado que volta no fim, o furo pesa.",
+   "27,6 s (q04): no banquete, a fogueira cobre quase toda a noiva; só aparece o topo do véu. O protagonista some no plano que abre a escada de comida.",
+   "9e, 48,2 s (q07): a fala diz 'Thrym digs', mas o gigante está de braços abertos ao lado do cabo, sem tocar nele. O buraco parece um cesto ou bacia sobre o chão.",
+   "9e, 55,1 s (q08): em 'and rip', a noiva já está sem véu e nenhum véu aparece no quadro; o gesto de arrancar não se vê nesse instante.",
+   "62,0 s (q09): em 'This part is real', a mesa cobre metade da tela e o corpo dele, e o livro quase não aparece. É o plano mais fraco, logo depois do clímax.",
+   "73-75,8 s (q11): a frase final 'and now the necklace is your hammer' é abstrata. Quem não ligou o pingente ao colar da abertura não entende, e no quadro a mão cobre parte das runas."
+  ],
+  "correcoes": "1) Cortar de 2 a 4 s para ficar abaixo de 75 s: tirar 'in Denmark.' como plano próprio (juntar em 'in 2014, Denmark digs up a Viking pendant') e fundir 'You grab the handle' com 'and rip off the veil'.\n2) Trazer o risco para logo depois do gancho: 'You were born as Thor, and today you are the bride. Without your hammer, the giants will take your home.' Só então a barba e o colar, numa frase só: 'So your beard sticks out of a veil, above a shining necklace.'\n3) Na cena 1, baixar os braços: buquê no peito e colar no pescoço, de frente, com o véu translúcido caindo nos ombros e uma única coroa de flores. Tirar o volume branco de trás da cabeça e trocar os ramos verdes por pétalas rosa.\n4) Em 'her necklace bursts apart', começar com o colar inteiro no pescoço de Freyja e soltar as pedras na palavra 'bursts', sem nenhuma pedra parada sobre o rosto.\n5) Fechar o furo do colar: trocar 'necklace and all' por 'with her necklace, fixed', mostrando Loki amarrando as pedras de volta.\n6) No plano 'At the feast', pôr a noiva na frente ou ao lado da fogueira, nunca atrás dela.\n7) Em 'Thrym digs up the hammer', pôr as duas mãos do gigante no cabo, com o martelo saindo e terra voando; buraco raso no chão, sem borda alta.\n8) Em 'and rip off the veil', começar o plano ainda com o véu na cabeça e a mão puxando; o véu voa na palavra 'veil'.\n9) Em 'This part is real:', trocar a biblioteca com mesa por algo já no campo: Thor de noiva apontando para o chão, com a pá na mão.\n10) Fechar com uma frase mais concreta, por exemplo: 'You wore a necklace to get your hammer back. Now people wear your hammer as a necklace.' No último plano, mostrar o pingente no pescoço, na pose da cena 1, sem a mão sobre as runas.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 7.5,
+  "segurar": 7.5,
+  "angulo": 8.5,
+  "loop": 8.0
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "nota_juiz": 7.0,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9g: o vídeo tem 75,8 s e o alvo é 60 a 75 s. Passa por menos de 1 s, mas a regra trava a nota em 7.; Método 1, 3,6-11 s: o risco chega tarde. O fato estranho fecha em 3,6 s ('today you are the bride'), mas a ameaça (sem o martelo, os gigantes tomam a casa) só começa a"
+  }
+ ],
+ "lenda": "Thor vestido de noiva (Þrymskviða)",
+ "falas": [
+  "You were born as Thor, and today you are the bride.",
+  "Your beard sticks out of the veil, above a shining necklace.",
+  "Without your hammer, the giants will take your home.",
+  "The giant Thrym has buried it 8 leagues underground.",
+  "He will only trade it for the goddess Freyja.",
+  "Freyja snorts with rage, and her necklace bursts apart.",
+  "So the gods dress you as the bride, necklace and all.",
+  "Loki comes along as your maid.",
+  "At the feast, you eat 1 whole ox.",
+  "You swallow 8 salmon.",
+  "Then you drink 3 barrels of mead.",
+  "Thrym wonders: what bride eats like that?",
+  "Loki explains: 8 nights without food, for love.",
+  "Thrym lifts the veil and leaps back to the door.",
+  "Your eyes burn like fire.",
+  "Thrym digs up the hammer to bless the bride.",
+  "And lays it in your lap.",
+  "Oops.",
+  "You grab the handle and rip off the veil.",
+  "One swing knocks down the groom.",
+  "The next blasts the whole party into the snow.",
+  "This part is real: in 2014, a Viking pendant turns up in Denmark.",
+  "Its runes say, \"This is a hammer.\"",
+  "You wore a bride's necklace, and now the necklace is your hammer."
+ ],
+ "youtube_id": "P6x2SoaFQb8"
+}

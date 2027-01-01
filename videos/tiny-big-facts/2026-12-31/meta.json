@@ -1,0 +1,341 @@
+{
+ "titulo": "Split up cow best friends and their milk drops",
+ "descricao": "Cow best friends are real: split them up for two weeks and their milk drops.\nIn one study, 41% of cows had a preferred partner, and their hearts beat slower beside her than beside a random cow. After two weeks apart, the old bond was gone.",
+ "tags": [
+  "cow best friends",
+  "cows",
+  "do cows have best friends",
+  "cow facts",
+  "animal friendship",
+  "dairy cows",
+  "animal behavior"
+ ],
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "fala": "Split cow best friends, milk drops.",
+   "texto": "COW LOSES BFF, MILK DROPS",
+   "destaque": "MILK",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐄",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "mascote",
+   "fala": "You might think any cow will do.",
+   "texto": "Myth: any cow will do",
+   "destaque": "Myth",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐄",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "Nope. In one study, 41 percent of cows had a favorite.",
+   "texto": "Had a favorite cow",
+   "destaque": "favorite",
+   "numero": {
+    "valor": 41.0,
+    "unidade": "%",
+    "prefixo": "",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐄",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "Thirty minutes beside a best friend? Calmer heart. Beside a random cow? Faster.",
+   "texto": "Who's standing next to her?",
+   "destaque": "next",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Best friend: slower heartbeat",
+    "Random cow: faster heartbeat"
+   ],
+   "icone": "💓",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Less milk during two weeks apart, and the cows even acted differently.",
+   "texto": "Two weeks without her",
+   "destaque": "without",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Milk goes down",
+    "Behavior changes"
+   ],
+   "icone": "🥛",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "So reunite them. Fixed, right? Ouch. The old bond was gone.",
+   "texto": "Not best friends anymore",
+   "destaque": "Not",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "💔",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "mascote",
+   "fala": "Like you're back from vacation and your lunch seat is taken.",
+   "texto": "Somebody took your seat",
+   "destaque": "seat",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🧳",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "comparacao",
+   "fala": "In another study, cows joining a new group made eight pounds less milk that day.",
+   "texto": "New group, less milk",
+   "destaque": "less",
+   "numero": null,
+   "a": {
+    "rotulo": "Before the move (lb)",
+    "valor": 96.0
+   },
+   "b": {
+    "rotulo": "First day after (lb)",
+    "valor": 88.0
+   },
+   "itens": [],
+   "icone": "🥛",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "final",
+   "fala": "So if you love milk, never split cow best friends.",
+   "texto": "Keep cow best friends together",
+   "destaque": "together",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐄",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  }
+ ],
+ "fontes": [
+  "https://nectar.northampton.ac.uk/id/eprint/6466/",
+  "https://core.ac.uk/download/19509063.pdf",
+  "https://interestingengineering.com/culture/cows-need-a-best-friend-too",
+  "https://www.sciencedirect.com/science/article/abs/pii/S0168159122000478",
+  "https://dairycentre.landfood.ubc.ca/?p=1964",
+  "https://dairymgt.cals.wisc.edu/publications/Presentation15ADSA.pdf"
+ ],
+ "palavra_chave": "cow best friends",
+ "mecanismo_gancho": "consequencia",
+ "ganchos_alternativos": [
+  "41 percent of cows have favorites.",
+  "Your milk depends on cow friendships.",
+  "Why did this cow's milk drop?",
+  "Any cow will do? Cows disagree."
+ ],
+ "hashtags": [
+  "#cowfacts",
+  "#cows",
+  "#animalbehavior"
+ ],
+ "legenda_tiktok": "Cow best friends: what happens to their milk, their hearts and their bond when you split them up",
+ "pauta": "Cows have best friends, and they get stressed when they are apart",
+ "roteiro_por": "claude-code",
+ "nota_retencao": 8.5,
+ "motivos": [
+  "gancho sem número, pergunta ou contradição"
+ ],
+ "duracao": 36.865,
+ "nota_juiz": 7.3,
+ "juiz_versao": "v1",
+ "juiz": {
+  "nota": 7.3,
+  "problemas": [
+   "9a/7a, 0 s (q00): as duas vacas e o coração esticado se leem bem, mas o copo de leite, que é metade do gancho, fica espremido entre o braço do Bit e a vaca malhada. Braço e corpo tapam parte dele, e no mudo não se percebe que o leite caiu. Só o texto conta isso.",
+   "9f, 30,7 a 33,5 s: a prova numérica da promessa (8 libras a menos de leite) só chega a cerca de 83% do vídeo. Aos 15,3 s a queda é dita só como 'Less milk', em 0,5 s e sem número. O gancho é pago fraco cedo e forte tarde demais.",
+   "Estrutura, 28,4 a 33,5 s: o segundo estudo entra depois do clímax ('The old bond was gone', 23 s) e da piada da cadeira (26,8 s). Ele trata de vacas postas em um grupo novo, não de melhores amigas separadas. Parece um apêndice e esfria o vídeo no trecho final.",
+   "Ritmo, 6 a 20 s: sequência de dados de estudo (41%, 30 minutos, coração calmo, coração rápido, menos leite, 2 semanas, comportamento) sem escada nem contador que mostre o risco subindo. 'And the cows even acted differently' (17,2 a 20 s) é vago e gasta 2,8 s sem dizer o que mudou.",
+   "9e, 20,1 s (q06): a fala é 'So reunite them' e Bit comemora, mas as duas vacas estão com a mesma boca triste do quadro 0. A alegria do reencontro não aparece, e a quebra seguinte perde contraste.",
+   "9e, 23,5 s (q07): a fumaça rosa no lugar do coração parece chiclete ou cérebro, não um laço que sumiu. A vaca marrom também não está no quadro, então 'a amizade acabou' não se lê sem som.",
+   "10,1 s (q03): a legenda 'Thirty minutes' cobre a vaca e metade do mostrador do relógio. Os dois terços de cima do quadro estão vazios e o número grande previsto na cena não aparece nesse instante.",
+   "3,4 s (q01): no plano de 'You might think' Bit está sozinho no quarto roxo, sem vaca nem leite. O assunto some da tela dentro dos 6 s iniciais (7b)."
+  ],
+  "correcoes": "1) Quadro 0: ponha o copo quase vazio na frente de tudo, grande e sem braço por cima, com a marca de onde o leite estava. Mantenha as duas vacas, o coração esticado e o texto 'COW LOSES BFF, MILK DROPS'.\n2) Suba o número do leite para antes da virada. Depois de 'Faster.', use: 'Move cows into a new group? Eight pounds less milk that day.' Mostre o copo cheio ao lado do copo quase vazio. Deixe claro que esse dado é de grupo novo, não de melhores amigas.\n3) Siga com 'Split best friends for two weeks? Less milk too.' e vá direto para 'So reunite them. Fixed, right?'. O laço perdido vira o clímax, seguido da piada da cadeira e do final. Apague o bloco 'In another study' de 28,4 s.\n4) Corte 'and the cows even acted differently' ou troque por um comportamento concreto que o estudo confirme e que dê para mostrar.\n5) No plano de 'You might think', ponha a vaca malhada ao lado do Bit para o assunto não sair da tela.\n6) Em 'So reunite them', mostre as duas vacas felizes e encostadas. Em 'was gone', mostre as duas no mesmo quadro, de costas uma para a outra, com o coração partido no chão em vez da fumaça rosa.\n7) Em 'Thirty minutes', ponha '30 MIN' grande no alto desde o primeiro quadro e suba a vaca e o relógio para a legenda não cobrir os dois.\n8) Mantenha a última frase e o empurrão final com o copo cheio: o loop funciona.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 7.5,
+  "segurar": 7.0,
+  "angulo": 8.0,
+  "loop": 8.5
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop; gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Split up cow best "
+  },
+  {
+   "volta": 2,
+   "nota_juiz": 7.0,
+   "problemas": [
+    "9b, 0 s (q00): o título 'COW LOSES BFF, MILK DROPS' se lê bem e as vacas com o coração estão no quadro, mas não há leite nenhum na imagem. Quem vê mudo só entende a queda do leite pelo texto. O copo aparece aos 1,6 s, em outro cenário.",
+    "0 s e 34 s (q00, q11): a mão do Bit cobre o focinho e parte da cara da vaca malhada. O gesto parece 'tapar a cara da vaca', e não 'separar as duas'.",
+    "9c/7b, 0 a 3,2 s: 'Separate cow best friends, milk drops.' só fecha aos 3,2 s, acima dos 2,5 s. O cenário troca do quintal para a cozinha no meio da frase, e as vacas somem justamente na hora do resultado.",
+    "9e, 21,9 s (q07): a legenda diz 'Milk dropped.' e não há copo nem leite no quadro. O Bit está agachado com a régua ao lado de um chão vazio. É a prova principal do vídeo, e o copo chega depois da fala.",
+    "9f, 25,7 a 27,1 s: a queda do leite é paga aos 21,6 s (63%), dentro do teto. Mas ela só repete o gancho, sem tamanho nem detalhe novo. A surpresa de verdade ('the old bond was gone') só se completa por volta de 26 a 27 s (75 a 79%).",
+    "12,5 s (q04): a ampulheta aparece de perfil no giro e vira uma vareta fina, irreconhecível. O plano fica sem vaca e sem Bit, só com número e cenário.",
+    "10,7 a 15,2 s: 'Cows left the herd for thirty minutes while scientists tracked their hearts' é explicação de método em 4,5 s, sem surpresa. É o trecho mais morno e não diz com quem a vaca ficou.",
+    "4,7 a 6,3 s: 'They all moo.' gasta 1,5 s sem trazer informação e atrasa a derrubada do mito.",
+    "28,2 s (q09): a fala é 'back from vacation' e o Bit carrega um baú de tesouro aberto com moedas de ouro. Parece pirata ou prêmio, não volta de férias.",
+    "31,3 s (q10): o copo de leite flutua acima da própria sombra e fica solto ao lado do Bit. O plano pedia um copo mais alto que ele, e o copo não chega ao ombro.",
+    "25,1 s (q08): em 'But the old bond' o coração está inteiro e o Bit sorri de lado, com ar satisfeito. A imagem não antecipa a perda e enfraquece a virada."
+   ]
+  },
+  {
+   "volta": 2,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9b, 0 s (q00): o título 'COW LOSES BFF, MILK DROPS' se lê bem e as vacas com o coração estão no quadro, mas não há leite nenhum na imagem. Quem vê mudo só entende a queda do leite pelo texto. O copo aparece aos 1,6 s, em outro cenário.; 0 s e 34 s (q00, q11): a mão do"
+  },
+  {
+   "volta": 3,
+   "nota_juiz": 7.3,
+   "problemas": [
+    "9a/7a, 0 s (q00): as duas vacas e o coração esticado se leem bem, mas o copo de leite, que é metade do gancho, fica espremido entre o braço do Bit e a vaca malhada. Braço e corpo tapam parte dele, e no mudo não se percebe que o leite caiu. Só o texto conta isso.",
+    "9f, 30,7 a 33,5 s: a prova numérica da promessa (8 libras a menos de leite) só chega a cerca de 83% do vídeo. Aos 15,3 s a queda é dita só como 'Less milk', em 0,5 s e sem número. O gancho é pago fraco cedo e forte tarde demais.",
+    "Estrutura, 28,4 a 33,5 s: o segundo estudo entra depois do clímax ('The old bond was gone', 23 s) e da piada da cadeira (26,8 s). Ele trata de vacas postas em um grupo novo, não de melhores amigas separadas. Parece um apêndice e esfria o vídeo no trecho final.",
+    "Ritmo, 6 a 20 s: sequência de dados de estudo (41%, 30 minutos, coração calmo, coração rápido, menos leite, 2 semanas, comportamento) sem escada nem contador que mostre o risco subindo. 'And the cows even acted differently' (17,2 a 20 s) é vago e gasta 2,8 s sem dizer o que mudou.",
+    "9e, 20,1 s (q06): a fala é 'So reunite them' e Bit comemora, mas as duas vacas estão com a mesma boca triste do quadro 0. A alegria do reencontro não aparece, e a quebra seguinte perde contraste.",
+    "9e, 23,5 s (q07): a fumaça rosa no lugar do coração parece chiclete ou cérebro, não um laço que sumiu. A vaca marrom também não está no quadro, então 'a amizade acabou' não se lê sem som.",
+    "10,1 s (q03): a legenda 'Thirty minutes' cobre a vaca e metade do mostrador do relógio. Os dois terços de cima do quadro estão vazios e o número grande previsto na cena não aparece nesse instante.",
+    "3,4 s (q01): no plano de 'You might think' Bit está sozinho no quarto roxo, sem vaca nem leite. O assunto some da tela dentro dos 6 s iniciais (7b)."
+   ]
+  },
+  {
+   "volta": 3,
+   "reprovado": "nota do juiz 7.3/10. Problemas: 9a/7a, 0 s (q00): as duas vacas e o coração esticado se leem bem, mas o copo de leite, que é metade do gancho, fica espremido entre o braço do Bit e a vaca malhada. Braço e corpo tapam parte dele, e no mudo não se percebe que o leite caiu. Só o texto conta isso.; 9f, "
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 7.0,
+   "problemas": [
+    "9a/9b, 0 s (q00): as vacas e o coração esticado estão claros, mas o copo, que é a prova de 'MILK DROPS', fica espremido entre o título, o gorro e as mãos do Bit. O título encosta na borda do copo e a seta para baixo fica quase toda escondida. Quem vê mudo entende 'vacas tristes', não 'menos leite'.",
+    "9c, 0 a 3,1 s: a fala 'Split cow best friends, milk drops.' é telegráfica e só entrega o resultado depois de 1,5 s, terminando aos 3,1 s, acima dos 2,5 s. No som, 'milk drops' também pode soar como 'gotas de leite'.",
+    "9f, 25,4 a 28 s: a virada mais forte (reunir as vacas não trouxe o laço de volta) se completa aos 28 s de 35 s, cerca de 79% do vídeo. A queda de leite prometida no gancho é paga aos 21-22,6 s (cerca de 60-64%), dentro do limite.",
+    "7d, 16,8 a 22,6 s: o número forte ('Eight pounds less') é de vacas postas em grupo novo, não de amigas separadas. Quando chega a promessa do gancho, a fala é só 'Less milk too.', sem número nem detalhe. A prova principal fica mais fraca que a secundária e o público pode juntar os dois dados.",
+    "9e, 12,8 s (q04): a fala é 'Beside a random cow?' e a vaca cinza está emburrada, mas o Bit aparece sorrindo com as mãos na cintura. A malhada fica pequena e meio escondida atrás do braço dele, então não se vê a vaca nervosa ao lado da estranha.",
+    "9e, 28,8 s (q09): a bagagem das férias é um baú de tesouro com moedas de ouro. Lê-se 'achou um tesouro', não 'voltou de viagem', e a cara é de esforço. A comparação só se entende pela fala.",
+    "22,4 s (q07): a régua e a mão cobrem quase todo o rosto do Bit e não medem o copo. A piada de medir o leite não se lê.",
+    "6,4 s (q02): o Bit olha pela lupa para a câmera, não para a vaca, e a cientista fica escondida atrás do gorro dele. 'In one study' não se lê como estudo.",
+    "34,7 s (q11): a emenda com o quadro 0 funciona, mas o copo cheio está cortado pela borda esquerda e o braço cruza o rosto do Bit. O contraste cheio/quase vazio, que é a graça do loop, se perde.",
+    "Método viral, regra 2, 6 a 22 s: são quatro resultados em sequência (41%, 30 minutos, 8 libras, duas semanas) sem contador nem degrau claro. O miolo parece lista de estudos, com quatro perguntas no mesmo molde ('Beside a best friend?', 'Beside a random cow?', 'Into a new group?', 'For two weeks?').",
+    "Fato a conferir na fonte, 6,9 s: não consegui confirmar de memória os '41 percent of cows had a favorite'. Os demais dados batem com o que conheço dos estudos de laços sociais e de reagrupamento de vacas leiteiras."
+   ]
+  },
+  {
+   "volta": 4,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9a/9b, 0 s (q00): as vacas e o coração esticado estão claros, mas o copo, que é a prova de 'MILK DROPS', fica espremido entre o título, o gorro e as mãos do Bit. O título encosta na borda do copo e a seta para baixo fica quase toda escondida. Quem vê mudo entende 'vac"
+  },
+  {
+   "volta": 5,
+   "nota_juiz": 7.3,
+   "problemas": [
+    "9a, 0 s (q00): as vacas e o texto 'NO BEST FRIEND, LESS MILK' estão lá e se leem, mas Bit é a maior figura do quadro. O corpo dele e o copo tapam boa parte da vaca malhada, inclusive um olho e o chifre. O assunto fica em segundo plano.",
+    "9b, 0 s (q00): o copo não se lê como copo de leite. Está inclinado, a mão cobre o nível e a seta, e parece um cartão ou termômetro. Para quem vê mudo, o 'less milk' depende só do texto.",
+    "9e, 3,6 s (q01, 'any cow would do'): a vaca cinza oferecida como substituta está pequena e meio escondida atrás do Bit, que está de mãos na cintura. A malhada, que deveria recusar, não aparece. A piada da amiga trocada não se vê.",
+    "9e, 14,5 s (q04, 'stays calmer'): a fala compara estar ao lado da melhor amiga, mas a vaca está sozinha e quem aparece ao lado é o Bit dormindo. A prova do coração calmo perde a causa.",
+    "9e, 18,2 s (q05, 'and her behavior'): a cabeça da vaca está cortada na borda direita e o Bit sorri com uma planta. A mudança de comportamento não se lê, e o sorriso contradiz a fala.",
+    "7,3 s e 36,3 s (q02 e q10): a legenda passa por cima da cara das vacas e repete o número que já está gigante no céu. Os dois planos de número têm quase a mesma composição: mesmo céu, mesmo sol e vacas embaixo.",
+    "25,4 s (q07): na virada, o Bit tapa parte da cabeça da vaca malhada. As duas vacas de costas, que são a imagem da virada, dividem espaço com ele e ficam espremidas à direita.",
+    "Ritmo, 27,5 a 32 s: a comparação das férias e do lugar no almoço gasta 4,5 s depois da virada, e em 28,4 s (q08) não há vaca no plano. O assunto some quando o vídeo já entregou a resposta.",
+    "Ritmo, 32 a 36,5 s: o fato dos 7 a 11 meses entra depois do clímax como apêndice. Não aumenta a aposta nem prepara o final, e é um ponto provável de saída.",
+    "Método viral 2: o meio é uma lista de achados (798 vacas, coração, duas semanas) sem contador nem escada. O copo de leite, que poderia marcar os degraus, só aparece em 10,4 s e 18,9 s.",
+    "Título e prova, 8,8 a 12 s: o gancho promete 'best friends', mas a prova do leite fala de 'familiar herd mates'. A ligação entre as duas coisas não é explicada, e a queda não tem tamanho: 'milk dropped' fica vago depois de um número tão grande."
+   ]
+  },
+  {
+   "volta": 5,
+   "reprovado": "nota do juiz 7.3/10. Problemas: 9a, 0 s (q00): as vacas e o texto 'NO BEST FRIEND, LESS MILK' estão lá e se leem, mas Bit é a maior figura do quadro. O corpo dele e o copo tapam boa parte da vaca malhada, inclusive um olho e o chifre. O assunto fica em segundo plano.; 9b, 0 s (q00): o copo não se lê"
+  }
+ ],
+ "brief_dados": "Dados do canal (2026-12-30):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 8 Shorts novos, mediana 124 views em ~40 h (31.0x a fase da queda, 0.25x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.\n- youtube: mediana 76 views. O que mais funcionou: \"Spiderweb glue grabs harder if you wash the spider's legs\" (1191 views); \"Dogs drink water backward, at roller coaster force\" (1150 views); \"How does a cat's tongue clean its fur?\" (544 views, 44% assistido).\n- youtube: o que menos funcionou: \"Why can a gecko walk up glass?\" (3); \"Spiderweb glue grabs harder if you wash the spider's legs\" (0).\n- youtube: os mais vistos seguram 43.2% do vídeo; os menos vistos, 40.7%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: 9a/7a, 0 s (q00): a teia está grande e reconhecível, mas a cola não toca a mão. O feixe azul termina numa bolinha solta perto do queixo do Bit e parece um estilingue ou uma ferramenta. Para quem vê mudo, 'mão grudada' não se lê.; 9b, 0 s (q00): o texto diz 'ONLY YOU STICK', mas a aranha, que é o outro lado do contraste, não está no quadro 0. Ela só aparece no plano seguinte (1,6 s). A surpresa do título (lavar as pernas faz grudar mais) também não está no gancho; só há uma pista aos 5,9 s ('Her secret washes off').; 9f, 25,9 a 28,8 s: a virada prometida no título ('the clean legs stuck harder') se completa aos 28,8 s de 36,6 s, cerca de 78% do vídeo. O teto é 70%.\n- tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras\n- tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) \n- tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c\nEstrutura de hoje (siga): Mito x verdade: abre com o que todo mundo acha, derruba com a prova\nTeste A/B do gancho, braço A: abra com contradição ou número (não comece com 'Se você'/'Quando você'/'If you'/'When you').\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): Bombardier beetle: up to 735 boiling blasts a second | Frogs push dinner down with their own eyeballs | Spiderweb glue grabs harder if you wash the spider's legs | Dogs drink water backward, at roller coaster force | A kangaroo tail pushes as hard as all four legs\nSequência de cenas do último vídeo (não repita): gancho > numero > passos > comparacao > numero > mascote > revelacao > passos > numero > final",
+ "estrutura": "Mito x verdade: abre com o que todo mundo acha, derruba com a prova",
+ "braco": "A",
+ "skills_roteiro": [
+  "cartoon-3d-short",
+  "humanizer",
+  "metodo-viral-animado"
+ ],
+ "skills_julgamento": [
+  "cartoon-3d-short",
+  "animation-principles",
+  "metodo-viral-animado"
+ ],
+ "skills_faltando": [],
+ "avisos_leves": [],
+ "emoji_animado": true,
+ "metodo": "orbita-25d",
+ "youtube_id": "sCGLFEMHO1c"
+}

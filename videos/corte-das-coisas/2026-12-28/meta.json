@@ -1,0 +1,341 @@
+{
+ "titulo": "O fone toca mais som para te dar silêncio",
+ "descricao": "O fone com cancelamento de ruído apaga o barulho tocando outro som, uma cópia invertida do ronco.\nAntes dele, no avião, restava tapar o ouvido ou aumentar o volume. A virada começou com um rascunho feito durante um voo, em 1978.",
+ "tags": [
+  "fone",
+  "fone com cancelamento de ruído",
+  "cancelamento de ruído",
+  "fone antirruído",
+  "como funciona",
+  "ondas sonoras",
+  "Amar Bose"
+ ],
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "fala": "Se você quer silêncio, o fone toca som.",
+   "texto": "Silêncio? O fone toca som",
+   "destaque": "som",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🎧",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Em 1978, Amar Bose testou um fone no avião, e o ronco engoliu a música.",
+   "texto": "1978: o ronco venceu",
+   "destaque": "ronco",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🎧",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "Antes, a saída era tapar o ouvido ou aumentar o volume.",
+   "texto": "Antes do truque",
+   "destaque": "Antes",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Tapar o ouvido",
+    "Aumentar o volume"
+   ],
+   "icone": "✈️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "Espuma segura bem o som agudo. O ronco grave atravessa.",
+   "texto": "A espuma tem um furo",
+   "destaque": "furo",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Agudo: fica fora",
+    "Grave: passa"
+   ],
+   "icone": "🧽",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Ali no voo, Bose rascunhou outra saída: usar som contra som.",
+   "texto": "Som contra som",
+   "destaque": "contra",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "📝",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Um microfone no fone escuta o ronco que chega.",
+   "texto": "Primeiro, ele espiona",
+   "destaque": "espiona",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Ronco chega",
+    "Microfone escuta"
+   ],
+   "icone": "🎤",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "O alto-falante toca uma cópia invertida: onde a onda sobe, a cópia desce.",
+   "texto": "Depois, toca o avesso",
+   "destaque": "avesso",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Onda sobe",
+    "Cópia desce",
+    "Quase zero"
+   ],
+   "icone": "🔊",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "É como jogar terra num buraco do mesmo tamanho. Opa, ficou plano.",
+   "texto": "Buraco + terra = plano",
+   "destaque": "plano",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🕳️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "Levou onze anos: o primeiro à venda, em 1989, foi para pilotos.",
+   "texto": "Do rascunho à loja",
+   "destaque": "loja",
+   "numero": {
+    "valor": 11.0,
+    "unidade": "anos",
+    "prefixo": "",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🧑‍✈️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "final",
+   "fala": "O motor continua roncando do mesmo jeito. O silêncio que você ouve é o fone tocando som.",
+   "texto": "Seu silêncio é som",
+   "destaque": "silêncio",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🎧",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  }
+ ],
+ "fontes": [
+  "https://boseaviation.com/about/history/",
+  "https://www.aopa.org/news-and-media/all-news/2014/may/13/bose-celebrates-25-years-in-aviation",
+  "https://www.ainonline.com/aviation-news/business-aviation/2007-05-09/science-sound-silence",
+  "https://www.sciencefocus.com/science/how-do-noise-cancelling-headphones-cancel-sounds/",
+  "https://cad3e.eecs.umich.edu/techbriefs/tb22.pdf"
+ ],
+ "palavra_chave": "fone",
+ "mecanismo_gancho": "cenario_voce",
+ "ganchos_alternativos": [
+  "O fone apaga barulho fazendo mais barulho.",
+  "Onze anos para um fone calar o avião.",
+  "Como um fone cala o motor do avião?",
+  "A espuma do fone não segura o ronco."
+ ],
+ "hashtags": [
+  "#cancelamentoderuido",
+  "#fonedeouvido",
+  "#comofunciona"
+ ],
+ "legenda_tiktok": "Fone com cancelamento de ruído: como ele apaga o ronco do avião tocando som contra som",
+ "pauta": "Como o fone com cancelamento de ruído funciona (som contra som)",
+ "roteiro_por": "claude-code",
+ "nota_retencao": 10.0,
+ "motivos": [],
+ "duracao": 43.12,
+ "nota_juiz": 7.0,
+ "juiz": {
+  "nota": 7.0,
+  "problemas": [
+   "9g: o vídeo tem 43,1 s e o alvo é 30 a 42 s. O trecho de 32 a 37 s (onze anos, 1989, pilotos) vem depois da resposta e alonga o fim.",
+   "9e 26,7-27,8 s (q07): a fala é 'a cópia desce', mas o quadro mostra uma única onda laranja com pico e vale, sobre uma nuvem lilás sem explicação. Não há a onda do ronco ao lado para comparar, e quem vê mudo não entende a inversão.",
+   "9e 18,5-20 s (q05): em 'som contra som', as duas ondas estão lado a lado, com o mesmo desenho e um vão entre elas. Parecem iguais, não opostas.",
+   "9f 24-32 s: a explicação chega a tempo (cerca de 57% do vídeo), mas nem as falas nem a lista de cenas mostram as duas ondas se somando e virando linha reta. O silêncio prometido no gancho só aparece pela metáfora do buraco.",
+   "9e 30,9-32 s (q08): em 'ficou plano', a régua está em pé na calçada e não há marca do buraco tapado. O quadro não mostra que algo ficou plano.",
+   "7b 2,9-6,2 s (q01): o assunto troca cedo. Aos 2,9 s o vídeo vai para a rua com o ano 1978, e aos 3,9 s o quadro só tem a apresentadora sentada num sofá azul, sem fone, avião ou Amar Bose.",
+   "9e 3,5-5,5 s (q01): a fala é 'Amar Bose testou um fone', mas quem aparece é a Dona Lupa num sofá de oficina. Não se lê poltrona de avião nem inventor.",
+   "9e 14,3-16 s (q04): a espuma parece uma caixa ou um cofre amarelo, e o Ronco está na frente dela, não atravessando.",
+   "9c 0-1,6 s: a primeira fala, 'Se você quer silêncio,', é meia frase morna, e a surpresa falada só fecha aos 2,9 s. O texto do quadro 0 compensa em parte.",
+   "0 s (q00): a legenda 'Se você quer' cobre a concha esquerda do fone e encosta na onda, que é a prova visual do gancho. A onda também é fina e escura.",
+   "Método viral, regra 2: o meio não tem escada nem contador. Vai de história a espuma, mecanismo, metáfora e datas sem o espectador saber em que degrau está.",
+   "37,3-39,9 s (q10): a panela de pressão entra em 'do mesmo jeito', quando a fala é sobre o motor do avião. O objeto confunde quem vê sem som."
+  ],
+  "correcoes": "1) Duração: corte para 36 a 39 s. Junte 'Levou onze anos: o primeiro à venda, em 1989, foi para pilotos.' em 'Só chegou à venda em 1989, para pilotos.' e tire 'Ali no voo,'.\n2) Gancho: mantenha o cenário em 2ª pessoa, mas ponha a surpresa numa frase só, até 2,5 s: 'Quando você liga o silêncio, o fone toca mais som.' No quadro 0, deixe o fone maior, com a onda grossa e clara, longe da legenda.\n3) Até os 6 s, mantenha o fone em todos os planos. Troque a rua com relógio e o sofá por Amar Bose de fone na poltrona, com a janela do avião ao lado e 1978 escrito no mesmo plano.\n4) Em 'som contra som', mostre as ondas uma em cima da outra e espelhadas, não lado a lado.\n5) Em 'onde a onda sobe, a cópia desce', use o mesmo plano nas duas falas: onda roxa do ronco em cima, onda laranja invertida embaixo, com o pico de uma alinhado ao vale da outra. Tire a nuvem lilás.\n6) Acrescente logo depois o plano que falta: as duas ondas se encostam e viram uma linha reta, com a fala 'Somou as duas: silêncio.' Esse é o 'uau' do vídeo e paga o gancho.\n7) Metáfora da terra: reduza a dois planos. Em 'ficou plano', mostre a régua deitada sobre o buraco já tapado, com a marca da terra visível.\n8) Espuma: mostre a almofada do fone cortada, com o passarinho parado de um lado e o Ronco saindo do outro lado, não um bloco amarelo.\n9) Crie uma escada falada das tentativas: 'Tentativa 1: tapar o ouvido. Tentativa 2: aumentar o volume. Tentativa 3: espuma.' A quarta é o som contra som.\n10) Em 'O motor continua roncando do mesmo jeito', mostre a turbina do avião e o Ronco berrando mudo do lado de fora do fone. Tire a panela de pressão.\n11) Mantenha o final 'O silêncio que você ouve é o fone tocando som.', que emenda bem no quadro 0.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 7.5,
+  "segurar": 6.8,
+  "angulo": 7.5,
+  "loop": 8.5
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "reprovado": "texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: O fone que faz som para dar silêncio\n1. [gancho] (7 palavras) fala: Se você quer silêncio, ele t"
+  },
+  {
+   "volta": 2,
+   "nota_juiz": 7.0,
+   "problemas": [
+    "9g: o vídeo tem 43,1 s e o alvo é 30 a 42 s. O trecho de 32 a 37 s (onze anos, 1989, pilotos) vem depois da resposta e alonga o fim.",
+    "9e 26,7-27,8 s (q07): a fala é 'a cópia desce', mas o quadro mostra uma única onda laranja com pico e vale, sobre uma nuvem lilás sem explicação. Não há a onda do ronco ao lado para comparar, e quem vê mudo não entende a inversão.",
+    "9e 18,5-20 s (q05): em 'som contra som', as duas ondas estão lado a lado, com o mesmo desenho e um vão entre elas. Parecem iguais, não opostas.",
+    "9f 24-32 s: a explicação chega a tempo (cerca de 57% do vídeo), mas nem as falas nem a lista de cenas mostram as duas ondas se somando e virando linha reta. O silêncio prometido no gancho só aparece pela metáfora do buraco.",
+    "9e 30,9-32 s (q08): em 'ficou plano', a régua está em pé na calçada e não há marca do buraco tapado. O quadro não mostra que algo ficou plano.",
+    "7b 2,9-6,2 s (q01): o assunto troca cedo. Aos 2,9 s o vídeo vai para a rua com o ano 1978, e aos 3,9 s o quadro só tem a apresentadora sentada num sofá azul, sem fone, avião ou Amar Bose.",
+    "9e 3,5-5,5 s (q01): a fala é 'Amar Bose testou um fone', mas quem aparece é a Dona Lupa num sofá de oficina. Não se lê poltrona de avião nem inventor.",
+    "9e 14,3-16 s (q04): a espuma parece uma caixa ou um cofre amarelo, e o Ronco está na frente dela, não atravessando.",
+    "9c 0-1,6 s: a primeira fala, 'Se você quer silêncio,', é meia frase morna, e a surpresa falada só fecha aos 2,9 s. O texto do quadro 0 compensa em parte.",
+    "0 s (q00): a legenda 'Se você quer' cobre a concha esquerda do fone e encosta na onda, que é a prova visual do gancho. A onda também é fina e escura.",
+    "Método viral, regra 2: o meio não tem escada nem contador. Vai de história a espuma, mecanismo, metáfora e datas sem o espectador saber em que degrau está.",
+    "37,3-39,9 s (q10): a panela de pressão entra em 'do mesmo jeito', quando a fala é sobre o motor do avião. O objeto confunde quem vê sem som."
+   ]
+  },
+  {
+   "volta": 2,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9g: o vídeo tem 43,1 s e o alvo é 30 a 42 s. O trecho de 32 a 37 s (onze anos, 1989, pilotos) vem depois da resposta e alonga o fim.; 9e 26,7-27,8 s (q07): a fala é 'a cópia desce', mas o quadro mostra uma única onda laranja com pico e vale, sobre uma nuvem lilás sem "
+  },
+  {
+   "volta": 3,
+   "nota_juiz": 7.0,
+   "problemas": [
+    "9e 25,9 s (q07): no plano mais importante, 'Somou as duas', as ondas aparecem coladas pico com pico e viram uma onda marrom só. Isso contradiz 'a cópia desce' (24,8 s) e, para quem vê mudo, parece que o som se soma em vez de se anular.",
+    "9e 22,2 s (q06): na fala 'O alto-falante toca', o fone cortado está parado no quadro, sem nenhuma onda saindo do cone. A metade de baixo da tela fica vazia, só com a legenda.",
+    "9b 1,8 s: a fala do gancho termina em 'o fone toca.', que é vaga: pode ser tocar música ou tocar como telefone. A palavra que cria a surpresa ('som') só está no texto do topo.",
+    "7b 2,8 s: o assunto sai do fone gigante para 1978 e o avião antes dos 6 s. Em q01 (3,7 s) o fone é um detalhe pequeno na mão, cortado na borda esquerda, e quem domina a tela é a janela com a turbina.",
+    "3,7 s, 7,4 s e 37,1 s (q01, q02, q10): a cena do avião acontece numa fábrica com engrenagens, esteira e caixas, com uma janela solta no chão. Sem som, não se entende que é um voo.",
+    "6,3 s (q02): 'no fone de Amar Bose' apresenta um nome que a maioria não conhece, sem dizer quem é. O espectador não sabe por que deveria se importar.",
+    "9e 11,1 s (q03): em 'aumentar o volume', o fone está pequeno no canto e ela sorri dançando. Neste quadro não se vê volume subindo nem o ronco vencendo, então não fica claro que a tentativa falhou.",
+    "8,2 a 12,2 s: as tentativas um e dois são só citadas, sem dizer por que falham. Só a espuma ganha um 'mas', e a escada perde força no trecho em que o público costuma sair.",
+    "14,8 s (q04): o microfone dentro do fone cortado parece uma casquinha de sorvete, e o passarinho está encostado nele, do lado oposto ao da espuma. A ideia 'a espuma segura o agudo' não se lê na imagem.",
+    "32,1 a 35,8 s (q09): 'Chegou à venda em 1989, para pilotos' vem depois da resposta e da analogia. São quase 4 s de ficha histórica que esfriam o vídeo antes do final."
+   ]
+  },
+  {
+   "volta": 3,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9e 25,9 s (q07): no plano mais importante, 'Somou as duas', as ondas aparecem coladas pico com pico e viram uma onda marrom só. Isso contradiz 'a cópia desce' (24,8 s) e, para quem vê mudo, parece que o som se soma em vez de se anular.; 9e 22,2 s (q06): na fala 'O alt"
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 6.4,
+   "problemas": [
+    "9e 3,6 s (q01): a fala diz 'o engenheiro' e não há engenheiro no quadro. Só aparecem a cabine, as poltronas vazias e o fone; há uma sombra no chão, sinal de que o personagem ficou escondido atrás da cabine. O herói da história não é visto.",
+    "9e 7,2 s (q02): a fala diz 'O ronco engoliu a música' e nem o Ronco nem Dona Lupa aparecem, só sombras no chão e uma onda laranja pequena cortada na borda esquerda. É a entrada do vilão, e sem ela o público não sabe quem é o monstro da cozinha aos 10,8 s.",
+    "9e 35,9 s (q10): a fala diz 'O motor continua roncando' e a cabine está vazia de novo, sem o Ronco berrando nem Dona Lupa sentada. A piada do contraste se perde.",
+    "5 (método viral) 2,8 a 8,9 s: quatro planos seguidos usam a mesma cabine com o mesmo fone. Nos dois quadros vistos (q01 e q02) o enquadramento é quase igual e sem personagem, então contam como um plano só, logo no trecho em que o público do canal sai.",
+    "3,6 s, 7,2 s e 35,9 s (q01, q02, q10): a cabine do avião está na calçada, com casa, árvores e poste atrás. Parece um ônibus ou um trailer na rua, não um voo.",
+    "9c 0 a 2,8 s: a frase do gancho só fecha aos 2,8 s, acima dos 2,5 s pedidos. A fala diz 'ele' sem dizer 'fone'; a palavra-chave está só no texto da tela.",
+    "9e 10,8 s (q03): a cena pede a mão no ouvido, mas a mão está sobre o olho e o rosto. 'Tapar o ouvido' não se lê sem som.",
+    "14,4 s (q04): na fala 'Cansa, e ele continua' ela sorri com estrelinhas em volta, e a mão cobre o rosto do Ronco. O quadro não passa cansaço.",
+    "9f 28,1 a 30,8 s: o mecanismo começa aos 20,8 s (53%), mas o silêncio prometido no gancho só chega aos 29,6 s (75%), depois de três tentativas que tomam 9,6 s.",
+    "0 s e 25,1 s (q00, q07): a onda do fone é azul entre as conchas e laranja quando sai do alto-falante. A cor deveria separar o som do fone do ronco, e a troca confunde o mecanismo.",
+    "28,7 s (q08): Dona Lupa está minúscula e escurecida no plano geral, e as ondas aparecem iguais às do plano de 21,5 s (q06). O clímax repete uma imagem já vista."
+   ]
+  },
+  {
+   "volta": 4,
+   "reprovado": "nota do juiz 6.4/10. Problemas: 9e 3,6 s (q01): a fala diz 'o engenheiro' e não há engenheiro no quadro. Só aparecem a cabine, as poltronas vazias e o fone; há uma sombra no chão, sinal de que o personagem ficou escondido atrás da cabine. O herói da história não é visto.; 9e 7,2 s (q02): a fala diz "
+  }
+ ],
+ "brief_dados": "Dados do canal (2026-12-27):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 7 Shorts novos, mediana 29 views em ~40 h (0.4x a fase da queda, 0.13x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.\n- youtube: mediana 40 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1080 views, 34% assistido); \"Por que a bolha de sabão é redonda?\" (956 views); \"Como o micro-ondas esquenta a comida?\" (465 views, 24% assistido).\n- youtube: o que menos funcionou: \"Como a geladeira gela?\" (16); \"O palito de fósforo não tem fósforo\" (6).\n- youtube: os mais vistos seguram 31.5% do vídeo; os menos vistos, 34.1%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: 9a / 7a 0 s (q00): o objeto é uma vareta de faísca de festa (🎇) pequena no topo, não um isqueiro. Sem ler o texto, parece vídeo de fogos ou Ano-Novo. Repete o erro de objeto já apontado no vídeo do zíper.; 9b 0 s (q00): texto e fala dizem a mesma coisa forte e 'METAL' está legível, mas a camada visual não mostra isqueiro nem metal queimando.; 9e o vídeo inteiro: nenhum dos 12 quadros mostra isqueiro, pedrinha, mola ou rodinha raspando. O mecanismo é contado só em cartões de texto, e a estrutura do dia pedia o objeto aberto no 1º segundo.\n- tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e\n- tendência (2026-12-26): Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois.\n- tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal.\nEstrutura de hoje (siga): Antes e depois: como era antes dessa invenção e o truque que mudou tudo\nTeste A/B do gancho, braço B: abra com um cenário na 2ª pessoa ('Se você...'/'Quando você...'/'If you...'/'When you...'), mecanismo_gancho 'cenario_voce'. O resto do vídeo segue as regras.\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): Vela reacende sem tocar no pavio: o fogo vem pela fumaça | A descarga do vaso suga, e um copo de água não | Seu isqueiro queima metal antes de acender o gás | Fita adesiva gruda sem secar: a cola é quase líquida | O zíper abria sozinho até perder os ganchos\nSequência de cenas do último vídeo (não repita): gancho > passos > lista > revelacao > revelacao > passos > lista > revelacao > passos > lista > final",
+ "estrutura": "Antes e depois: como era antes dessa invenção e o truque que mudou tudo",
+ "braco": "B",
+ "skills_roteiro": [
+  "cartoon-3d-short",
+  "humanizer",
+  "metodo-viral-animado"
+ ],
+ "skills_julgamento": [
+  "cartoon-3d-short",
+  "animation-principles",
+  "metodo-viral-animado"
+ ],
+ "skills_faltando": [],
+ "avisos_leves": [],
+ "emoji_animado": true,
+ "metodo": "orbita-25d",
+ "youtube_id": "MOPYXlt9Hus"
+}

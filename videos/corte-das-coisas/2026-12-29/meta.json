@@ -1,0 +1,347 @@
+{
+ "titulo": "Relógio de quartzo treme 32 mil vezes a cada tique",
+ "descricao": "Relógio de quartzo por dentro: um cristal vibra 32.768 vezes para o ponteiro andar um passo.\nO tique não conta o tempo. Quem conta é um cristal minúsculo, e um chip divide essa vibração até sobrar um pulso por segundo. O pulo de dois em dois segundos, em muitos modelos, avisa que a pilha está fraca.",
+ "tags": [
+  "relógio de quartzo",
+  "como funciona o relógio",
+  "cristal de quartzo",
+  "32768 Hz",
+  "ponteiro pulando de dois em dois",
+  "pilha de relógio fraca",
+  "como as coisas funcionam"
+ ],
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "fala": "Seu relógio quieto treme 32 mil vezes.",
+   "texto": "Quieto? Treme 32 mil vezes",
+   "destaque": "Treme",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "⌚",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "Por segundo! E você acha que o tique conta o tempo? Errado.",
+   "texto": "O tique não conta o tempo",
+   "destaque": "não",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Tique: o ponteiro andando",
+    "Quem conta fica lá dentro"
+   ],
+   "icone": "⌚",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Quem conta é um cristal de quartzo, cortado como um garfinho.",
+   "texto": "Um garfinho de cristal",
+   "destaque": "cristal",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "💎",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "Com a pilha, ele vibra 32.768 vezes por segundo.",
+   "texto": "A pilha faz o cristal vibrar",
+   "destaque": "vibrar",
+   "numero": {
+    "valor": 32768.0,
+    "unidade": "vezes por segundo",
+    "prefixo": "",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🔋",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "comparacao",
+   "fala": "O ponteiro não aguenta essa velocidade. Eita, calma!",
+   "texto": "Rápido demais pro ponteiro",
+   "destaque": "demais",
+   "numero": null,
+   "a": {
+    "rotulo": "Cristal, por segundo",
+    "valor": 32768.0
+   },
+   "b": {
+    "rotulo": "Ponteiro, por segundo",
+    "valor": 1.0
+   },
+   "itens": [],
+   "icone": "🌀",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Aí um chip corta o número pela metade, quinze vezes. Sobra um pulso por segundo.",
+   "texto": "Metade, metade... até sobrar 1",
+   "destaque": "1",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "32.768",
+    "16.384",
+    "8.192...",
+    "1 pulso"
+   ],
+   "icone": "📟",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Esse pulso empurra um motorzinho, e o ponteiro anda um passo.",
+   "texto": "Do pulso ao tique",
+   "destaque": "tique",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "1 pulso",
+    "Motorzinho gira",
+    "Ponteiro anda 1 passo"
+   ],
+   "icone": "⚙️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "E se pular de dois em dois segundos? Em muitos relógios, é o chip avisando: pilha fraca.",
+   "texto": "Pulo duplo = pilha fraca",
+   "destaque": "fraca",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🪫",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "final",
+   "fala": "Entre um pulo e outro, o relógio parece quieto. O cristal não para.",
+   "texto": "Quieto só por fora",
+   "destaque": "Quieto",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "⌚",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  }
+ ],
+ "fontes": [
+  "https://en.wikipedia.org/wiki/Quartz_clock",
+  "https://www.explainthatstuff.com/quartzclockwatch.html",
+  "https://seikowatches.com/au-en/customerservice/faq/solar2",
+  "https://support.casio.com/global/en/wat/manual/5453_en/YLGNSYpxjskhwq.html",
+  "https://help.watchfinder.com/hc/en-au/articles/16252242874269-Why-is-the-second-hand-on-my-watch-double-ticking"
+ ],
+ "palavra_chave": "relógio de quartzo",
+ "mecanismo_gancho": "contradicao",
+ "ganchos_alternativos": [
+  "O tique do relógio não conta nada.",
+  "Tem um garfinho de cristal no seu pulso.",
+  "Quem conta os segundos do seu relógio?",
+  "Seu ponteiro pula dois segundos? É aviso."
+ ],
+ "hashtags": [
+  "#relógiodequartzo",
+  "#relógio",
+  "#comofunciona"
+ ],
+ "legenda_tiktok": "Relógio de quartzo: como um cristal que vibra 32.768 vezes por segundo faz o ponteiro andar um passo só",
+ "pauta": "Como o relógio de quartzo conta os segundos (cristal que vibra 32.768 vezes)",
+ "roteiro_por": "claude-code",
+ "nota_retencao": 8.0,
+ "motivos": [
+  "gancho passa de 3 s"
+ ],
+ "duracao": 37.215,
+ "nota_juiz": 8.0,
+ "juiz": {
+  "nota": 8.0,
+  "problemas": [
+   "9c 0-3,3 s (q00, q01): a frase do gancho só termina em 3,3 s, e o 'Por segundo!', que dá o tamanho do absurdo, só entra depois. O texto do quadro 0 diz 'QUIETO? TREME 32 MIL VEZES', sem a unidade: 32 mil vezes em quanto tempo?",
+   "7a 0 s (q00): 'quartzo', a palavra-chave do título, não está dita nem escrita no 1º segundo. Só aparece na fala em 7,7 s. O objeto (relógio) está grande e claro.",
+   "7b 3,3-6,9 s (q01, q02): ainda no gancho, o cenário troca de oficina para rua, cozinha e oficina, e o relógio some no close de 'Errado.' em 6,8 s, que mostra só o rosto da apresentadora.",
+   "9e 16,9 s (q05): o ponteiro em alta velocidade virou fatias vermelhas e rosadas com linhas pretas. Parado, parece gráfico de pizza ou roda, não um ponteiro girando rápido.",
+   "9e 27,1 s (q08): em 'anda um passo.' a cena pede comemoração de gol, mas a apresentadora está de cara fechada e olhos semicerrados, e a mão dela cobre o rosto do vizinho. A emoção contradiz a fala no ponto em que o mecanismo se completa.",
+   "27,1 s, 30,4 s e 33,8 s (q08, q09, q10): os tracinhos dos segundos ficam amontoados ao lado do 12 e o ponteiro passa por cima deles. No celular vira um borrão, e é difícil contar se ele andou um ou dois tracinhos, que é a prova visual da dica da pilha.",
+   "30,4 s (q09): o martelo está meio escondido atrás do corpo e parece um bloco cinza. A piada de consertar na martelada não se lê, e a fala 'Em muitos relógios,' fica sem imagem própria.",
+   "19-24 s (q06, q07): o trecho do chip é o mais abstrato. 'Quinze vezes' passa em 0,77 s, tempo curto para entender que são quinze cortes pela metade até chegar a 1.",
+   "Estrutura do dia: o 'erro comum' é só uma crença ('o tique conta o tempo'), não um uso errado. O erro prático, achar que o relógio que pula de 2 em 2 s quebrou, só aparece aos 27,6 s e não é chamado de erro."
+  ],
+  "correcoes": "1) Gancho: ponha a unidade no texto do quadro 0 e a frase inteira em até 2,5 s. Texto: 'QUIETO? 32 MIL TREMIDAS POR SEGUNDO'. Fala: 'Seu relógio de quartzo treme 32 mil vezes por segundo.' Corte o 'Por segundo!' solto.\n2) De 0 a 7 s, mantenha o mesmo relógio visível em todos os planos. No 'Errado.', mostre a apresentadora ao lado do relógio, com o ponteiro dando o tique, em vez do rosto sozinho.\n3) 'O ponteiro não aguenta essa velocidade': mostre um ponteiro vermelho reconhecível com 2 ou 3 cópias transparentes atrás, sem fatias coloridas no mostrador.\n4) 'anda um passo.': apresentadora sorrindo de braços para cima, sem cobrir o vizinho, e o ponteiro saindo de um tracinho e parando no seguinte.\n5) Nas cenas do passo e do pulo duplo, use poucos tracinhos, grossos e bem separados, com o de partida e o de chegada em cor viva, para dar para contar um e dois.\n6) Chip: dê pelo menos 1,2 s a 'quinze vezes.' com a escada visível (32.768, 16.384, 8.192 ... 2, 1) e um contador de cortes até 15. Para compensar, encurte 'Eita, calma!'.\n7) Pilha fraca: assuma o erro comum na fala, por exemplo 'Pulou de dois em dois segundos? Não quebrou: em muitos relógios, é o chip avisando pilha fraca.' Mostre o martelo inteiro, erguido na frente do corpo, e ela o largando em 'não quebrou'.\n8) Mantenha o final 'o relógio parece quieto. O cristal não para.' com a pose igual à do quadro 0: o loop funciona.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 8.0,
+  "segurar": 7.8,
+  "angulo": 7.8,
+  "loop": 9.0
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "nota_juiz": 6.6,
+   "problemas": [
+    "9b 0 s (q00): o título 'RELÓGIO: 32 / MIL TREMIDAS' quebra o número em duas linhas (lê-se 'Relógio: 32') e não diz em quanto tempo. Sem 'por segundo' ou 'em um tique', a surpresa não se completa para quem vê mudo.",
+    "9b/9e 0 s (q00): o relógio é grande e reconhecível, mas parece parado: não há traço de vibração nem objeto sacudindo. A apresentadora tem cara de tédio, não o susto descrito na cena. A contradição 'quieto, mas treme' não aparece na imagem.",
+    "Estrutura do dia não cumprida: o pedido era 'erro comum: o jeito que quase todo mundo usa errado e por quê'. O roteiro só explica o mecanismo; nenhuma fala traz um erro ou uma crença errada do espectador.",
+    "Método viral 1 e 3, 0-35 s: não há risco nem virada. O número já está no título do quadro 0, volta aos 13,8 s e fecha aos 33,6 s; o fim repete o que o espectador já sabia.",
+    "9e 25,3 s (q08): a fala é 'Ele move um motorzinho' e não há motor no quadro, só a apresentadora agachada com metade do chão vazio. O motor só é visto em q09, já na fala das engrenagens.",
+    "9e 19 s (q06): 'sempre no mesmo ritmo' mostra a apresentadora entre duas galinhas na rua, sem relógio nem cristal. É o plano mais longo do vídeo (2,3 s) e o assunto some da tela.",
+    "6,3 s (q02): o relógio aberto já mostra o garfinho no centro antes de 'Quem treme é um cristal de quartzo', o que entrega a resposta antes da pergunta. As peças não têm destaque e a metade de baixo do quadro é chão vazio.",
+    "Trecho de 19,5 a 30,5 s: chip, divisão por dois, 15 vezes, pulso, motor, engrenagens e ponteiro em sequência. Vira lista de peças no tom de aula, sem reação além de 'Pronto.', no ponto em que o público costuma sair.",
+    "3,2 s e 31,6 s (q01, q10): o despertador flutua ao lado da cabeça, na frente do piso, sem parede nem apoio. Os dois planos têm quase a mesma pose e o mesmo enquadramento.",
+    "O relógio não tem ponteiro de segundos visível em nenhum quadro (q00, q01, q10, q11), mas a fala diz 'um tique' e 'o ponteiro anda um passo'. Falta mostrar no mostrador o passo que o vídeo explica.",
+    "7b 0-6 s: o relógio segue na tela, mas o cenário troca de oficina para cozinha, banheiro e oficina em 4 s, sem motivo na fala."
+   ]
+  },
+  {
+   "volta": 1,
+   "reprovado": "nota do juiz 6.6/10. Problemas: 9b 0 s (q00): o título 'RELÓGIO: 32 / MIL TREMIDAS' quebra o número em duas linhas (lê-se 'Relógio: 32') e não diz em quanto tempo. Sem 'por segundo' ou 'em um tique', a surpresa não se completa para quem vê mudo.; 9b/9e 0 s (q00): o relógio é grande e reconhecível, m"
+  },
+  {
+   "volta": 2,
+   "reprovado": "texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Relógio de quartzo treme 32 mil vezes a cada tique\n1. [gancho] (6 palavras) fala: Seu relógio qu"
+  },
+  {
+   "volta": 3,
+   "nota_juiz": 7.6,
+   "problemas": [
+    "9b 0-2,7 s (q00): a contradição 'Seu relógio quieto treme' está clara, mas o número do título (32 mil vezes) não aparece nem na tela nem na voz. Ele só chega aos 13,6 s. O gancho fica mais fraco que o título, e contradição com número é o que venceu no teste A/B do canal.",
+    "0 s (q00): a apresentadora leva a mão ao ouvido do lado oposto ao relógio e está de pé, longe dele. Para quem vê mudo, parece susto ou aceno, não alguém escutando um tremor. O relógio só tem dois pares de traços cinza finos, e o da direita encosta na borda do quadro.",
+    "9e 3,5 s (q01): o vizinho deveria escutar o relógio, mas o segura acima da cabeça, longe da orelha. Os braços cruzam na frente do rosto e a mão tapa o mostrador. O erro comum ('acha que o tique conta o tempo') não se entende na imagem.",
+    "2,7-7,5 s: o trecho 'Muita gente acha que o tique conta o tempo. Errado: ele só mostra o resultado.' é abstrato e gasta quase 5 s sem dizer o que treme. 'O resultado' de quê ainda não foi explicado, e é nessa faixa que o canal perde público.",
+    "9e 24,2 s (q07): a fala diz 'Sobra um pulso por segundo', mas o quadro mostra uma gota enorme no chão, outra gota ao lado e várias bolhas em volta. Parece muita água, o contrário de sobrar um só.",
+    "9e 20,7 s (q06): em 'corta o número pela metade' o quadro traz só o chip parado no centro, sem número e sem apresentadora. A conta ainda não está visível quando a fala começa, e a legenda cobre a parte de baixo do chip.",
+    "17,3 s (q05): na fala 'O ponteiro não aguenta' o ponteiro aparece nítido, só em outra posição, sem rastro de giro. No quadro parado parece um relógio normal marcando outra hora.",
+    "31,1 s (q09): os três relógios mostram o ponteiro na mesma posição, sem sinal do pulo duplo, e a apresentadora fica pequena e meio escondida atrás deles. A legenda cobre os mostradores.",
+    "27,8-33,6 s: a parte da bateria fraca é útil, mas abre um segundo assunto depois que a explicação já fechou no 'anda um passo'. Não há ligação com o cristal, e o trecho soa como apêndice."
+   ]
+  },
+  {
+   "volta": 3,
+   "reprovado": "nota do juiz 7.6/10. Problemas: 9b 0-2,7 s (q00): a contradição 'Seu relógio quieto treme' está clara, mas o número do título (32 mil vezes) não aparece nem na tela nem na voz. Ele só chega aos 13,6 s. O gancho fica mais fraco que o título, e contradição com número é o que venceu no teste A/B do can"
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 8.0,
+   "problemas": [
+    "9c 0-3,3 s (q00, q01): a frase do gancho só termina em 3,3 s, e o 'Por segundo!', que dá o tamanho do absurdo, só entra depois. O texto do quadro 0 diz 'QUIETO? TREME 32 MIL VEZES', sem a unidade: 32 mil vezes em quanto tempo?",
+    "7a 0 s (q00): 'quartzo', a palavra-chave do título, não está dita nem escrita no 1º segundo. Só aparece na fala em 7,7 s. O objeto (relógio) está grande e claro.",
+    "7b 3,3-6,9 s (q01, q02): ainda no gancho, o cenário troca de oficina para rua, cozinha e oficina, e o relógio some no close de 'Errado.' em 6,8 s, que mostra só o rosto da apresentadora.",
+    "9e 16,9 s (q05): o ponteiro em alta velocidade virou fatias vermelhas e rosadas com linhas pretas. Parado, parece gráfico de pizza ou roda, não um ponteiro girando rápido.",
+    "9e 27,1 s (q08): em 'anda um passo.' a cena pede comemoração de gol, mas a apresentadora está de cara fechada e olhos semicerrados, e a mão dela cobre o rosto do vizinho. A emoção contradiz a fala no ponto em que o mecanismo se completa.",
+    "27,1 s, 30,4 s e 33,8 s (q08, q09, q10): os tracinhos dos segundos ficam amontoados ao lado do 12 e o ponteiro passa por cima deles. No celular vira um borrão, e é difícil contar se ele andou um ou dois tracinhos, que é a prova visual da dica da pilha.",
+    "30,4 s (q09): o martelo está meio escondido atrás do corpo e parece um bloco cinza. A piada de consertar na martelada não se lê, e a fala 'Em muitos relógios,' fica sem imagem própria.",
+    "19-24 s (q06, q07): o trecho do chip é o mais abstrato. 'Quinze vezes' passa em 0,77 s, tempo curto para entender que são quinze cortes pela metade até chegar a 1.",
+    "Estrutura do dia: o 'erro comum' é só uma crença ('o tique conta o tempo'), não um uso errado. O erro prático, achar que o relógio que pula de 2 em 2 s quebrou, só aparece aos 27,6 s e não é chamado de erro."
+   ]
+  },
+  {
+   "volta": 4,
+   "reprovado": "nota do juiz 8.0/10. Problemas: 9c 0-3,3 s (q00, q01): a frase do gancho só termina em 3,3 s, e o 'Por segundo!', que dá o tamanho do absurdo, só entra depois. O texto do quadro 0 diz 'QUIETO? TREME 32 MIL VEZES', sem a unidade: 32 mil vezes em quanto tempo?; 7a 0 s (q00): 'quartzo', a palavra-chave"
+  },
+  {
+   "volta": 5,
+   "reprovado": "final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop; gancho não diz nem mostra 'relógio de quartzo': quem vê mudo não sabe do que é o vídeo\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Relógio de qu"
+  },
+  {
+   "volta": 6,
+   "nota_juiz": 7.0,
+   "problemas": [
+    "9b 0 s (q00): o texto do topo diz só 'RELÓGIO DE QUARTZO QUEBRADO?'. A surpresa, que é pular 2 segundos, não está escrita. Quem vê mudo recebe uma pergunta genérica, enquanto a voz afirma 'não quebrou'. Texto e fala não dizem a mesma coisa forte.",
+    "0 s (q00): a apresentadora está parada, com a mão no queixo e cara de tédio. O roteiro pede susto e relógio sacudindo. O rastro do ponteiro é cinza e parece um terceiro ponteiro, então o pulo duplo não se entende no quadro parado.",
+    "9f 27,6 a 33,3 s: a causa (pilha fraca) só aparece em 27,6 s, 71% do vídeo, e a explicação só fecha em 'É o relógio pedindo energia', perto de 33 s (85%). O gancho é pago tarde demais. O 'é um recado' de 6,6 s adia a resposta sem dar pista dela.",
+    "16,4 a 23,9 s (q05, q06): a sequência de cortes do chip gasta 7,5 s em matemática, com o mesmo chip e a mesma apresentadora só alternando oficina e fábrica. O relógio que pula some da tela de cerca de 8,9 s até 26,5 s, e o vídeo vira aula de quartzo em vez de resolver o mistério do pulo.",
+    "17,6 s (q05): a fala diz 'pela metade' e a tela mostra só o chip com o sinal de dividir. Nenhum número cortado aparece nesse quadro.",
+    "24,7 s (q07): em 'gira um motorzinho', ela está com cara de tédio e o motor não mostra giro. A legenda cobre a faísca, que é a causa do movimento.",
+    "3,5 s (q01): em 'O ponteiro anda', a mão cobre o olho dela e parece cansaço, não espreita. A legenda fica sobre a parte de baixo do mostrador.",
+    "O mostrador tem cerca de 24 marcas, não 60. O espectador não consegue conferir que o ponteiro pulou '2 segundos', e o pulo entre marcas verdes depende de um código de cor que ninguém explica.",
+    "O objeto é um relógio de mesa com pés, mas o aviso de pilha fraca com pulo de 2 segundos é típico de relógio de pulso. Quem tem relógio de mesa ou de parede pode não reconhecer a situação."
+   ]
+  },
+  {
+   "volta": 6,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9b 0 s (q00): o texto do topo diz só 'RELÓGIO DE QUARTZO QUEBRADO?'. A surpresa, que é pular 2 segundos, não está escrita. Quem vê mudo recebe uma pergunta genérica, enquanto a voz afirma 'não quebrou'. Texto e fala não dizem a mesma coisa forte.; 0 s (q00): a apresen"
+  }
+ ],
+ "brief_dados": "Dados do canal (2026-12-28):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 7 Shorts novos, mediana 29 views em ~40 h (0.4x a fase da queda, 0.13x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.\n- youtube: mediana 40 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1080 views, 34% assistido); \"Por que a bolha de sabão é redonda?\" (956 views); \"Como o micro-ondas esquenta a comida?\" (465 views, 24% assistido).\n- youtube: o que menos funcionou: \"Como a geladeira gela?\" (16); \"O palito de fósforo não tem fósforo\" (6).\n- youtube: os mais vistos seguram 31.5% do vídeo; os menos vistos, 34.1%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: 9b/9c 0-2,9 s (q00): a tela já diz 'Descarga suga, copo não', mas a primeira frase falada ('Quando você dá descarga, o vaso suga.') é só o óbvio. A surpresa do copo só se completa na voz em 5,3 s ('e nada').; 9e 6,8 s (q02): logo depois de 'e nada', na fala 'que empurrava?', o vaso aparece em redemoinho e sem o papel, como se a descarga tivesse funcionado. Isso contradiz o teste do copo que acabou de falhar.; 0 s e 3,4 s (q00, q01): o copo flutua. Em q00 a mão da apresentadora está apoiada no vaso e, em q01, o copo despeja sozinho, sem mão. O teste 'você despeja' perde força para quem vê mudo.\n- tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e\n- tendência (2026-12-26): Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois.\n- tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal.\nEstrutura de hoje (siga): Erro comum: o jeito que quase todo mundo usa errado e por quê\nTeste A/B do gancho, braço A: abra com contradição ou número (não comece com 'Se você'/'Quando você'/'If you'/'When you').\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): O fone toca mais som para te dar silêncio | Vela reacende sem tocar no pavio: o fogo vem pela fumaça | A descarga do vaso suga, e um copo de água não | Seu isqueiro queima metal antes de acender o gás | Fita adesiva gruda sem secar: a cola é quase líquida\nSequência de cenas do último vídeo (não repita): gancho > revelacao > lista > lista > revelacao > passos > passos > revelacao > numero > final",
+ "estrutura": "Erro comum: o jeito que quase todo mundo usa errado e por quê",
+ "braco": "A",
+ "skills_roteiro": [
+  "cartoon-3d-short",
+  "humanizer",
+  "metodo-viral-animado"
+ ],
+ "skills_julgamento": [
+  "cartoon-3d-short",
+  "animation-principles",
+  "metodo-viral-animado"
+ ],
+ "skills_faltando": [],
+ "avisos_leves": [],
+ "emoji_animado": true,
+ "metodo": "orbita-25d",
+ "youtube_id": "dgVj7J-3MWg"
+}

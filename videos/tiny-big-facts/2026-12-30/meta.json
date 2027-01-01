@@ -1,0 +1,338 @@
+{
+ "titulo": "Bombardier beetle: up to 735 boiling blasts a second",
+ "descricao": "The bombardier beetle fires boiling spray from its butt, and it can even escape from a toad's stomach.\nTwo chambers, one tiny valve and hundreds of blasts a second explain how it does this without cooking itself.",
+ "tags": [
+  "bombardier beetle",
+  "beetle facts",
+  "insect defense",
+  "boiling spray",
+  "toad vs beetle",
+  "animal chemistry",
+  "how bombardier beetles work"
+ ],
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "fala": "If you grab this beetle, ouch.",
+   "texto": "Bombardier beetle: 100°C",
+   "destaque": "100°C",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🪲",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "Its butt fires back at around 100 degrees Celsius.",
+   "texto": "Hot as boiling water",
+   "destaque": "boiling",
+   "numero": {
+    "valor": 100.0,
+    "unidade": "°C",
+    "prefixo": "~",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🪲",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Toads swallow it anyway. Then the belly goes bang.",
+   "texto": "Worst lunch ever",
+   "destaque": "Worst",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Toad swallows beetle",
+    "Beetle fires inside"
+   ],
+   "icone": "🐸",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "comparacao",
+   "fala": "In one study, 43 percent of toads threw it up.",
+   "texto": "Lunch came back",
+   "destaque": "back",
+   "numero": null,
+   "a": {
+    "rotulo": "Threw it up (%)",
+    "valor": 43.0
+   },
+   "b": {
+    "rotulo": "Kept it down (%)",
+    "valor": 57.0
+   },
+   "itens": [],
+   "icone": "🤮",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "One beetle came out alive after 107 minutes.",
+   "texto": "Back from the stomach",
+   "destaque": "Back",
+   "numero": {
+    "valor": 107.0,
+    "unidade": " min",
+    "prefixo": "",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🪲",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "mascote",
+   "fala": "Wait, why doesn't it cook itself?",
+   "texto": "Shouldn't it be toast?",
+   "destaque": "toast",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🍞",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Until it fires, it's just unmixed ingredients, like an uncracked glow stick.",
+   "texto": "It mixes the heat fresh",
+   "destaque": "fresh",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🧪",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Fuel waits in one chamber, enzymes in another. A valve opens, and boom.",
+   "texto": "Two chambers, one valve",
+   "destaque": "valve",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Fuel chamber",
+    "Valve opens",
+    "Enzymes hit fuel",
+    "Boom"
+   ],
+   "icone": "💥",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "Each blast shuts the valve, up to 735 times a second.",
+   "texto": "Tiny blasts, tiny pauses",
+   "destaque": "pauses",
+   "numero": {
+    "valor": 735.0,
+    "unidade": " /sec",
+    "prefixo": "",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "💨",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "final",
+   "fala": "Those pauses help cool the beetle. The hand that grabs it gets none.",
+   "texto": "Beetle cools. Fingers don't.",
+   "destaque": "Fingers",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🪲",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  }
+ ],
+ "fontes": [
+  "https://news.mit.edu/2015/how-bombardier-beetles-produce-defensive-spray-0430",
+  "https://www.nationalgeographic.com/science/article/how-this-beetle-creates-500-explosions-per-second-in-its-bum",
+  "https://core.ac.uk/download/78062114.pdf",
+  "https://www.smithsonianmag.com/smart-news/machine-gun-bug-180955150/",
+  "https://phys.org/news/2018-02-beetlejuiceit-real-beetles.html",
+  "https://www.sciencenews.org/article/bombardier-beetles-toads-chemical-defense",
+  "https://www.nationalgeographic.com/animals/article/beetle-survives-toad-vomit-animals"
+ ],
+ "palavra_chave": "bombardier beetle",
+ "mecanismo_gancho": "cenario_voce",
+ "ganchos_alternativos": [
+  "This beetle survives being eaten.",
+  "735 boiling blasts. Every single second.",
+  "Why doesn't this beetle cook itself?",
+  "A toad swallowed a live explosion."
+ ],
+ "hashtags": [
+  "#bombardierbeetle",
+  "#insectfacts",
+  "#animalchemistry"
+ ],
+ "legenda_tiktok": "Bombardier beetle: how it fires boiling spray without cooking itself, even from inside a toad",
+ "pauta": "How the bombardier beetle fires boiling spray (two-chamber chemical reaction)",
+ "roteiro_por": "claude-code",
+ "nota_retencao": 10.0,
+ "motivos": [],
+ "duracao": 39.845,
+ "nota_juiz": 7.0,
+ "juiz": {
+  "nota": 7.0,
+  "problemas": [
+   "9f 32,5 a 37,6 s (q09, q10): o número do título (735 por segundo) só chega aos 32,5 s, 81% do vídeo. A resposta completa de 'why doesn't it cook itself?' (as pausas esfriam o besouro) só vem aos 35,7 s, 89%. Passa do limite de 70%.",
+   "9b/9c 0 a 2,5 s (q00): o texto diz 'BOMBARDIER BEETLE: 100°C', mas a fala diz só 'If you grab this beetle, ouch.' O resultado concreto (o traseiro dispara, 100 graus) fica para 2,5 a 6,4 s. 'Ouch' é vago, e o texto não diz que 100°C é um jato que sai do bicho. Quem vê mudo lê um nome e uma temperatura soltos.",
+   "7a 0 s (q00): o besouro está grande e reconhecível, mas parado e sem sinal de perigo. Bit sorri com a mão aberta no ar, acima do besouro, e parece apresentar o bicho, não prestes a agarrá-lo.",
+   "17,7 a 28,3 s (q05, q06, q07): o ritmo cai no meio. São cerca de 7 s de preparação ('until it fires', 'unmixed ingredients', 'uncracked glow stick') antes de aparecer a primeira câmara. 'Unmixed ingredients' e 'fuel in one chamber, enzymes in another' dizem a mesma coisa duas vezes.",
+   "9e 21,7 s (q06): 'unmixed ingredients' aparece como dois copos de água azul iguais, com Bit pequeno no fundo e meio quadro de piso vazio. Os copos não parecem ingredientes diferentes, e o besouro não está no plano.",
+   "9e 32,6 s (q09): no clímax dos 735 disparos, o quadro mostra um único jato pequeno, meio coberto pela legenda 'up to' e batendo no tronco de uma árvore que parece um cogumelo. Não se lê uma rajada; o tiro dos 3,6 s (q01) é maior.",
+   "13,8 a 17,7 s (q04): 'One beetle came out alive after 107 minutes' pode soar como se só um besouro tivesse sobrevivido. No estudo, os besouros vomitados saíram vivos, e 107 minutos foi o tempo mais longo. A frase não é falsa, mas é ambígua.",
+   "Método 5 (q00, q03, q04, q07, q08, q10, q11): 7 dos 12 quadros repetem Bit à esquerda e o objeto embaixo à direita. O fundo muda, mas o enquadramento quase não. É a mesma queixa do último vídeo, um pouco menor porque aqui há sapo, câmaras e planos sem Bit.",
+   "Método 2: não há escada clara. O vídeo passa de susto a sapo, estatística, química e número sem o espectador sentir em que degrau está. São duas histórias coladas (o sapo e o mecanismo), e a pergunta central só aparece aos 17,7 s."
+  ],
+  "correcoes": "1) Gancho: troque 'If you grab this beetle, ouch.' + 'Its butt fires back at around 100 degrees Celsius.' por uma frase inteira de até 2,5 s: 'If you grab this beetle, its butt fires boiling spray.' Depois, curto: 'Around 100 degrees Celsius.' No título do topo, ponha a surpresa: 'THIS BEETLE FIRES 100°C' ou 'BOMBARDIER BEETLE: BOILING BUTT'.\n2) Quadro 0: Bit com os dedos quase tocando o besouro e um fio de vapor já saindo do traseiro, virado para a mão dele.\n3) Faça a pergunta cedo, logo após os 100 graus (cerca de 5 s): 'So why doesn't it cook itself?' Assim o sapo vira escalada e a resposta vira a virada.\n4) Encurte o sapo e tire a ambiguidade: 'Toads swallow it anyway. Bang. In one study, 43 percent threw it up, alive. One took 107 minutes.'\n5) Corte 'Until it fires, it's just unmixed ingredients,' e a cena dos dois copos. Vá direto: 'Inside, it's an uncracked glow stick: fuel in one chamber, enzymes in another.' Mostre as câmaras dentro do besouro, não soltas na bancada.\n6) Com esses cortes, traga 'A valve opens, and boom. Each blast shuts it, up to 735 times a second.' para antes dos 25 s, e 'Those pauses help cool the beetle.' logo em seguida. Mire 32 a 35 s no total.\n7) Plano dos 735: besouro grande, de lado, com uma fila de vários jatos separados cruzando a tela, sem árvore na frente e com a legenda fora do jato.\n8) Varie os enquadramentos: pelo menos 3 planos com o besouro ou o sapo à esquerda, ou só o objeto em close (olho do sapo, ponta do traseiro, válvula), sem Bit.\n9) Mantenha o fim e o retorno ao gesto do começo, que funcionam. Deixe a última fala mais clara: 'Your hand gets no pause.', emendando em 'If you grab this beetle...'.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 7.5,
+  "segurar": 6.8,
+  "angulo": 8.0,
+  "loop": 8.0
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "reprovado": "gancho longo demais: 8 palavras de fala; use até 6; gancho não diz nem mostra 'bombardier beetle': quem vê mudo não sabe do que é o vídeo\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Bombardier beetle fires boiling spray\n1. [gancho] (8 palavras) "
+  },
+  {
+   "volta": 2,
+   "reprovado": "texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Bombardier beetle: up to 735 boiling blasts a second\n1. [gancho] (6 palavras) fala: If you grab "
+  },
+  {
+   "volta": 3,
+   "reprovado": "gancho com frase cortada: a fala do gancho termina com o resultado e ponto (. ! ?), sem vírgula no fim\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Bombardier beetle: up to 735 boiling blasts a second\n1. [gancho] (6 palavras) fala: If you grab a "
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 7.0,
+   "problemas": [
+    "9f 32,5 a 37,6 s (q09, q10): o número do título (735 por segundo) só chega aos 32,5 s, 81% do vídeo. A resposta completa de 'why doesn't it cook itself?' (as pausas esfriam o besouro) só vem aos 35,7 s, 89%. Passa do limite de 70%.",
+    "9b/9c 0 a 2,5 s (q00): o texto diz 'BOMBARDIER BEETLE: 100°C', mas a fala diz só 'If you grab this beetle, ouch.' O resultado concreto (o traseiro dispara, 100 graus) fica para 2,5 a 6,4 s. 'Ouch' é vago, e o texto não diz que 100°C é um jato que sai do bicho. Quem vê mudo lê um nome e uma temperatura soltos.",
+    "7a 0 s (q00): o besouro está grande e reconhecível, mas parado e sem sinal de perigo. Bit sorri com a mão aberta no ar, acima do besouro, e parece apresentar o bicho, não prestes a agarrá-lo.",
+    "17,7 a 28,3 s (q05, q06, q07): o ritmo cai no meio. São cerca de 7 s de preparação ('until it fires', 'unmixed ingredients', 'uncracked glow stick') antes de aparecer a primeira câmara. 'Unmixed ingredients' e 'fuel in one chamber, enzymes in another' dizem a mesma coisa duas vezes.",
+    "9e 21,7 s (q06): 'unmixed ingredients' aparece como dois copos de água azul iguais, com Bit pequeno no fundo e meio quadro de piso vazio. Os copos não parecem ingredientes diferentes, e o besouro não está no plano.",
+    "9e 32,6 s (q09): no clímax dos 735 disparos, o quadro mostra um único jato pequeno, meio coberto pela legenda 'up to' e batendo no tronco de uma árvore que parece um cogumelo. Não se lê uma rajada; o tiro dos 3,6 s (q01) é maior.",
+    "13,8 a 17,7 s (q04): 'One beetle came out alive after 107 minutes' pode soar como se só um besouro tivesse sobrevivido. No estudo, os besouros vomitados saíram vivos, e 107 minutos foi o tempo mais longo. A frase não é falsa, mas é ambígua.",
+    "Método 5 (q00, q03, q04, q07, q08, q10, q11): 7 dos 12 quadros repetem Bit à esquerda e o objeto embaixo à direita. O fundo muda, mas o enquadramento quase não. É a mesma queixa do último vídeo, um pouco menor porque aqui há sapo, câmaras e planos sem Bit.",
+    "Método 2: não há escada clara. O vídeo passa de susto a sapo, estatística, química e número sem o espectador sentir em que degrau está. São duas histórias coladas (o sapo e o mecanismo), e a pergunta central só aparece aos 17,7 s."
+   ]
+  },
+  {
+   "volta": 4,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9f 32,5 a 37,6 s (q09, q10): o número do título (735 por segundo) só chega aos 32,5 s, 81% do vídeo. A resposta completa de 'why doesn't it cook itself?' (as pausas esfriam o besouro) só vem aos 35,7 s, 89%. Passa do limite de 70%.; 9b/9c 0 a 2,5 s (q00): o texto diz "
+  },
+  {
+   "volta": 5,
+   "reprovado": "gancho com frase cortada: a fala do gancho termina com o resultado e ponto (. ! ?), sem vírgula no fim\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Bombardier beetle: up to 735 boiling blasts a second\n1. [gancho] (5 palavras) fala: If you grab th"
+  },
+  {
+   "volta": 6,
+   "nota_juiz": 7.0,
+   "problemas": [
+    "9f, 7 a 38 s: a pergunta 'So why doesn't it cook itself?' só é paga em 35,3 a 38,3 s ('Those tiny pauses help cool the beetle'), a cerca de 86% do vídeo. O teto é 70% (uns 29 s). As câmaras separadas (22 a 27 s) explicam por que ele não explode antes da hora, não por que ele não se cozinha.",
+    "9,3 a 21,5 s (q03, q04, q05): o bloco do sapo dura 12 s, quase 30% do vídeo, e entra logo depois da pergunta sem ligação com ela. O fato é ótimo, mas parece outro vídeo no meio e a pergunta esfria.",
+    "0 s (q00): o jato no traseiro do besouro parece uma asa ou pétala laranja e amarela virada para cima, não um jato fervente. No mudo, o perigo depende do texto '100°C JET'. A mão de Bit fica escondida atrás dele, então não se vê que ela será atingida.",
+    "9b, 0 a 2,5 s: título e fala não dizem a mesma coisa. O texto promete '100°C JET' e a fala diz só 'If you grab this beetle, boom!'. O calor só é dito a partir de 2,5 s, e a consequência para os dedos só aparece no fim.",
+    "9e, 29,9 s (q08): a legenda diz 'slams it', mas a válvula ainda está levantada e o canal aberto. Neste quadro a imagem mostra o contrário da fala.",
+    "33,6 s (q09): o número 735 está forte, mas os jatos são quatro nuvenzinhas pequenas, com a última coberta pela legenda '735 times'. O jato grande para cima também continua na tela e confunde a ideia de rajada.",
+    "36,4 a 39,5 s (q10): 'help cool the beetle' e 'The beetle cools off' dizem a mesma coisa em seguida. O vídeo gasta tempo repetindo na reta final.",
+    "37,4 s (q10): Bit segura o copo de água longe do besouro. A piada do spa não mostra que são as pausas entre os tiros que esfriam.",
+    "Duração: 41 s está dentro do alvo de 30 a 42 s, mas no limite. Os Shorts do canal seguram cerca de 40%, e o trecho do sapo e a frase repetida são o que dá para cortar."
+   ]
+  },
+  {
+   "volta": 6,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9f, 7 a 38 s: a pergunta 'So why doesn't it cook itself?' só é paga em 35,3 a 38,3 s ('Those tiny pauses help cool the beetle'), a cerca de 86% do vídeo. O teto é 70% (uns 29 s). As câmaras separadas (22 a 27 s) explicam por que ele não explode antes da hora, não por "
+  }
+ ],
+ "brief_dados": "Dados do canal (2026-12-29):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 7 Shorts novos, mediana 75 views em ~40 h (18.8x a fase da queda, 0.15x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.\n- youtube: mediana 98 views. O que mais funcionou: \"Dogs drink water backward, at roller coaster force\" (918 views); \"How does a cat's tongue clean its fur?\" (543 views, 44% assistido); \"A fish that spits bugs off leaves from 3 meters away\" (446 views, 41% assistido).\n- youtube: o que menos funcionou: \"Why can a gecko walk up glass?\" (3); \"Spiderweb glue grabs harder if you wash the spider's legs\" (0).\n- youtube: os mais vistos seguram 43.2% do vídeo; os menos vistos, 37.9%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: Método 5, vídeo inteiro (q00, q01, q04, q06, q07, q09, q10, q11): 8 dos 12 quadros têm a mesma composição, com Bit à esquerda e o mesmo cachorro de perfil com a tigela vermelha à direita. Muda o fundo e a pose, mas não o enquadramento. No mudo parece o mesmo plano repetido.; 3,8 a 8,2 s (q02): a hipótese da colher é fraca e confusa. Uma colher de metal segura água, então 'your dog would stay thirsty' não convence, e a fala não diz por quê. O 'E se' da estrutura de hoje dura só 4,5 s e não tem consequência absurda.; 11 a 13,7 s (q04): 'most of the scooped water falls off' quase não se vê. A tigela mostra uma onda em zigue-zague e gotas soltas, sem água escorrendo da língua. O quadro se confunde com o do colapso da coluna aos 30 s (q09).\n- tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras\n- tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) \n- tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c\nEstrutura de hoje (siga): Pergunta absurda + escalada: cada cena deixa o fato mais estranho, a resposta só na virada\nTeste A/B do gancho, braço B: abra com um cenário na 2ª pessoa ('Se você...'/'Quando você...'/'If you...'/'When you...'), mecanismo_gancho 'cenario_voce'. O resto do vídeo segue as regras.\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): Frogs push dinner down with their own eyeballs | Spiderweb glue grabs harder if you wash the spider's legs | Dogs drink water backward, at roller coaster force | A kangaroo tail pushes as hard as all four legs | How a cat purrs both ways\nSequência de cenas do último vídeo (não repita): gancho > lista > passos > revelacao > mascote > lista > passos > comparacao > final",
+ "estrutura": "Pergunta absurda + escalada: cada cena deixa o fato mais estranho, a resposta só na virada",
+ "braco": "B",
+ "skills_roteiro": [
+  "cartoon-3d-short",
+  "humanizer",
+  "metodo-viral-animado"
+ ],
+ "skills_julgamento": [
+  "cartoon-3d-short",
+  "animation-principles",
+  "metodo-viral-animado"
+ ],
+ "skills_faltando": [],
+ "avisos_leves": [],
+ "emoji_animado": true,
+ "metodo": "orbita-25d",
+ "youtube_id": "zfF2hS4Gp1c"
+}

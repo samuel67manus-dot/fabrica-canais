@@ -1,0 +1,369 @@
+{
+ "titulo": "Vela reacende sem tocar no pavio: o fogo vem pela fumaça",
+ "descricao": "Como a vela queima: o fogo desce pela fumaça e reacende o pavio sem encostar nele.\nO fio que sobe da vela apagada é cera que virou gás e esfriou em gotinhas. Teste com fogo só com um adulto fazendo, longe de cortina e papel.",
+ "tags": [
+  "vela",
+  "como a vela queima",
+  "fumaça da vela",
+  "vapor de cera",
+  "pavio",
+  "experimento com vela",
+  "como funciona"
+ ],
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "fala": "Sua vela reacende pela fumaça, longe do pavio.",
+   "texto": "Vela acende longe do pavio",
+   "destaque": "longe",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🕯️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Sopra a vela: do pavio sobe um fio de fumaça.",
+   "texto": "Teste: apague e ache o fio",
+   "destaque": "fio",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Sopre a vela",
+    "Ache o fio de fumaça"
+   ],
+   "icone": "🕯️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "Um adulto encosta um fósforo aceso no alto do fio.",
+   "texto": "Fósforo só na fumaça",
+   "destaque": "fumaça",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Fósforo no alto do fio",
+    "Pavio lá embaixo, apagado"
+   ],
+   "icone": "🔥",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Opa! O fogo desce pelo fio e a vela volta.",
+   "texto": "A chama desce até o pavio",
+   "destaque": "desce",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🔥",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Esse fio é cera, o combustível da vela.",
+   "texto": "Fumaça da vela = cera",
+   "destaque": "cera",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🕯️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Como cera dura vira fumaça? Um: o calor derrete.",
+   "texto": "1: a cera derrete",
+   "destaque": "derrete",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Cera dura",
+    "Cera líquida"
+   ],
+   "icone": "🕯️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "Dois: o pavio puxa o líquido.",
+   "texto": "2: a cera sobe no pavio",
+   "destaque": "sobe",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Poça de cera líquida",
+    "Pavio encharcado"
+   ],
+   "icone": "🕯️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Três: lá em cima, ele vira gás. É o gás que pega fogo.",
+   "texto": "3: gás de cera vira chama",
+   "destaque": "gás",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🔥",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Apagou? O gás ainda sobe, esfria e vira gotinhas: a fumaça.",
+   "texto": "Fumaça = gotinhas de cera",
+   "destaque": "gotinhas",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Gás sai do pavio",
+    "Esfria no ar",
+    "Vira gotinhas"
+   ],
+   "icone": "🕯️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "Só dura alguns segundos. Passou um vento, o truque falha.",
+   "texto": "Vento quebra o caminho",
+   "destaque": "Vento",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Fio inteiro: reacende",
+    "Fio espalhado: falha"
+   ],
+   "icone": "💨",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "final",
+   "fala": "O fogo só precisa achar esse rastro de cera pra voltar até a sua vela.",
+   "texto": "Fogo desce pelo rastro de cera",
+   "destaque": "rastro",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🕯️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  }
+ ],
+ "fontes": [
+  "https://www.candles.org/candle-science",
+  "https://www.scientificamerican.com/article/make-a-candle-flame-jump/",
+  "https://home.howstuffworks.com/question267.htm",
+  "https://www.cbsnews.com/pittsburgh/news/jumping-candle-flames-hey-ray",
+  "https://stevespangler.com/experiments/magic-traveling-flame-2/",
+  "https://www.cmste.uregina.ca/Quickstarts/pdf/candlesreignite.pdf"
+ ],
+ "palavra_chave": "vela",
+ "mecanismo_gancho": "contradicao",
+ "ganchos_alternativos": [
+  "Três segundos de fumaça reacendem uma vela.",
+  "Por que a fumaça da vela pega fogo?",
+  "Você apaga a vela, mas o combustível continua subindo.",
+  "Todo mundo acende a vela pelo lugar errado."
+ ],
+ "hashtags": [
+  "#vela",
+  "#comofunciona",
+  "#cienciaemcasa"
+ ],
+ "legenda_tiktok": "Vela: como ela reacende pela fumaça sem encostar no pavio. Teste só com um adulto.",
+ "pauta": "Como a vela queima (vapor de cera, não o pavio)",
+ "roteiro_por": "claude-code",
+ "nota_retencao": 6.5,
+ "motivos": [
+  "gancho passa de 3 s",
+  "gancho sem número, pergunta ou contradição"
+ ],
+ "duracao": 36.5,
+ "nota_juiz": 7.6,
+ "juiz": {
+  "nota": 7.6,
+  "problemas": [
+   "9a 0 s (q00): a vela está no quadro e se reconhece, mas é pequena, no canto inferior direito. A apresentadora ocupa bem mais tela que o objeto do assunto.",
+   "9b 0 s (q00): a legenda 'Sua vela reacende' encosta na ponta da chama, que é justamente a surpresa. O fio de fumaça é um tubo cinza de contorno grosso e, no mudo, pode parecer um pavio comprido ou um arame. A palavra 'fumaça' não está escrita no quadro 0.",
+   "9b 0-2 s: o título diz 'Vela acende longe do pavio' e a fala diz 'reacende pela fumaça'. São ideias próximas, mas a palavra que explica a imagem (fumaça) só chega depois de 1,3 s.",
+   "6,2-9,7 s (q02): 'Um adulto encosta / um fósforo aceso / no alto do fio' gasta três planos e 3,5 s para uma ação só. Em q02 o fósforo aceso fica colado ao peito, pequeno e parcialmente coberto pela legenda.",
+   "9f 9,7-15,4 s: o truque é pago aos 10 s e a resposta ('esse fio é cera') sai aos 12,6 s. Depois disso, a única tensão é 'Como cera dura vira fumaça?', uma pergunta mais fraca que o gancho, e o trecho de 17 a 24 s vira aula de três passos.",
+   "9e 23,2 s (q07): a fala já está em 'é o gás que pega fogo' e a tela ainda mostra só uma nuvem bege, sem fogo. A nuvem parece um algodão ou uma árvore, não gás.",
+   "17-24 s (q06, q07): os números 1, 2 e 3 da escada aparecem apagados, cinza sobre verde escuro, e pouco legíveis no celular.",
+   "9e 29,9 s (q09): a fala é 'Passou um vento' e o quadro mostra o fio de fumaça intacto e a apresentadora parada com as mãos na cintura. Nesse instante não se vê vento nenhum.",
+   "28,2-31,8 s: a ida à rua com a vela no chão da calçada não tem motivo na história e esfria o vídeo antes do fim.",
+   "31,8-36 s (q10): o plano da chama no alto do fio repete quase igual o de 10 s (q03), mesmo fundo e mesmo enquadramento. O final reafirma o que já foi visto, sem informação nova.",
+   "Loop 36 s (q11 para q00): a frase 'até a sua vela' emenda bem em 'Sua vela reacende' e a pose é a mesma, mas a imagem salta de vela acesa no pavio para chama no alto do fio."
+  ],
+  "correcoes": "1) Quadro 0: vela bem maior e mais perto do centro, apresentadora menor ou parcialmente fora do quadro, chama no alto do fio longe da faixa da legenda. Mostrar um vão claro entre a chama e o pavio apagado.\n2) Título do gancho com a palavra da surpresa: 'O FOGO DESCE PELA FUMAÇA'. Fala na mesma linha, em até 2,5 s: 'Sua vela reacende pela fumaça, sem tocar no pavio.'\n3) Juntar o teste em dois planos: 'Um adulto encosta o fósforo / no alto da fumaça.' O fósforo deve aparecer erguido e longe do corpo desde o primeiro plano, já indo para a ponta do fio.\n4) Depois de 'e a vela volta', abrir uma pergunta mais forte antes da resposta: 'Mas fumaça pega fogo?' Só então 'Essa pega: é cera.' Isso substitui 'Como cera dura vira fumaça?'.\n5) Encurtar os três passos: 'Um: o calor derrete a cera. Dois: o pavio puxa. Três: ela vira gás.' No plano de 'É o gás que pega fogo', a nuvem já deve estar virando chama na primeira palavra.\n6) Tirar a rua. Fazer a falha na própria oficina, com a mesma vela: em 'Passou um vento', o fio já aparece quebrado e espalhado desde o início do plano, e o fogo fica sem caminho.\n7) Final: trocar o close repetido da chama no alto do fio por outra distância ou ângulo, por exemplo a chama já no último trecho, chegando ao pavio. Incluir um detalhe novo na fala, como 'Sem esse rastro de cera, o fogo não acha o caminho'. Manter o fim em '...até a sua vela'.\n8) Loop: no último instante, a apresentadora sopra e o fio sobe de novo, para o quadro final ficar igual ao quadro 0.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 7.5,
+  "segurar": 7.5,
+  "angulo": 8.0,
+  "loop": 8.0
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "reprovado": "teste A/B de hoje = braço A: gancho de contradição ou número, sem abrir com 'Se você'/'Quando você'/'If you'/'When you'\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: A vela acesa queima gás\n1. [gancho] (7 palavras) fala: Quando você acende a vela,"
+  },
+  {
+   "volta": 2,
+   "reprovado": "gancho em 3ª pessoa: fale com quem assiste ('you'/'você') no gancho ou na 2ª cena\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: A vela reacende pela fumaça, sem tocar no pavio\n1. [gancho] (8 palavras) fala: A vela reacende sem ninguém encostar no "
+  },
+  {
+   "volta": 3,
+   "nota_juiz": 7.2,
+   "problemas": [
+    "9b 0 s (q00): o texto diz 'VELA REACENDE SEM TOQUE', mas a palavra que cria a surpresa, 'fumaça', não está escrita nem dita. Ela só aparece na fala aos 5-7 s. A legenda 'Sua vela reacende' repete o título e não acrescenta nada.",
+    "9e 0 s (q00): a mão da Dona Lupa está logo acima da chama e quase encosta nela. Quem vê mudo pode achar que ela acende ou segura o fogo com a mão, o contrário de 'sem toque'.",
+    "0 s (q00): a chama no alto da fumaça é pequena e escura, e o fio de fumaça é curto. O espaço entre fogo e pavio, que é a prova visual do truque, quase não se percebe no celular.",
+    "7b 0-12 s: o cenário vai de oficina a cozinha, oficina, banheiro, oficina, banheiro e cozinha durante um único teste. A vela continua na tela, mas o teste parece acontecer em várias casas e perde continuidade no trecho em que o público mais sai.",
+    "7 s (q02): a legenda 'Um adulto' cobre parte do rosto da apresentadora. A carteirinha parece um cartão de banco, então a piada não se lê. O fósforo aparece apagado enquanto a fala caminha para 'fósforo aceso'.",
+    "9e 14,5 s (q04): na revelação 'Ela é cera' não há vela em quadro. A lente flutua sobre as engrenagens da fábrica, sem ligação com a fumaça de onde a imagem saiu, e o plano dura só 0,7 s.",
+    "16,6-31 s: depois da resposta aos 14-16 s vêm cerca de 14 s de aula (derrete, pavio puxa, papel-toalha, 1.400 graus, vira gás, pega fogo). Falta pergunta nova, contador ou virada, e este é o trecho com mais risco de saída.",
+    "25,4 s (q07): o plano do número mostra duas chamas iguais flutuando sobre o chão, sem vela e sem indicar a borda da chama. O '1.400 °C' fica solto.",
+    "9e 29,1 s (q08): a fala é 'É esse gás que pega fogo', mas o quadro mostra só uma chama solta no ar ao lado do Foguinho. Não há gás nem vela visíveis.",
+    "9e 32,7 s (q09): a fala é 'esfria e vira gotinhas', mas o quadro mostra a apresentadora pequena na calçada com um gelo. Vela, fumaça e gotinhas não estão na tela, e o plano fica quase vazio.",
+    "36,3 s (q10): 'O fogo só precisa' mostra o Foguinho e a Dona Lupa na rua, sem vela nem fumaça. É outro plano da parte final sem o objeto do assunto."
+   ]
+  },
+  {
+   "volta": 3,
+   "reprovado": "nota do juiz 7.2/10. Problemas: 9b 0 s (q00): o texto diz 'VELA REACENDE SEM TOQUE', mas a palavra que cria a surpresa, 'fumaça', não está escrita nem dita. Ela só aparece na fala aos 5-7 s. A legenda 'Sua vela reacende' repete o título e não acrescenta nada.; 9e 0 s (q00): a mão da Dona Lupa está l"
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 6.8,
+   "problemas": [
+    "9e 5,1-7,1 s (q02): a legenda diz 'fumaça branca' e a tela mostra uma faixa cinza-escura de contorno preto grosso, que parece fita ou cano. O mesmo ocorre aos 13,4 s (q04, 'fio branco') e aos 16,7 s (q05). Como a fumaça é o centro do vídeo, a contradição entre fala e imagem pesa.",
+    "9a/9b 0 s (q00): a vela está no quadro, mas é pequena, no canto inferior direito, e a apresentadora ocupa mais espaço. O fio entre a chama e o pavio é curto e escuro e parece um pavio torto. Quem vê mudo pode não entender que o fogo está longe do pavio.",
+    "0 s (q00): o título 'REACENDE PELA FUMAÇA' não traz a palavra 'vela' nem a contradição 'sem tocar no pavio'. A legenda 'Sua vela reacende' encosta na ponta da chama.",
+    "3,3 s (q01): a fala manda soprar, mas a apresentadora está de cara emburrada, sem gesto claro de sopro, e a vela ainda está acesa. O Foguinho aparece colado atrás dela, sem apresentação, e a legenda cobre a boca dele. O assunto se divide dentro dos 6 s iniciais.",
+    "10,0 s (q03): na palavra 'fumaça' a chama já está no alto do fio, sem fósforo nem mão no quadro. É quase a mesma imagem do q00, então o clímax do teste repete o gancho em vez de crescer.",
+    "18,1-25,8 s: a fala promete 'três degraus', mas só o primeiro é contado ('Primeiro, o calor derrete'). 'Segundo' e 'terceiro' nunca são ditos, e a escada se perde.",
+    "26,8 s (q08): na frase-chave 'é o gás que pega fogo', a tela vira silhueta preta com raios amarelos. Não se vê gás nem chama no momento em que a explicação se fecha.",
+    "9f 27,7-32,1 s: a explicação de por que ainda há combustível depois de apagar só chega entre 75% e 87% do vídeo. Antes há cerca de 11 s de aula sobre a vela acesa, com o desvio do papel-toalha (22,5-24,3 s, q07) que tira a vela da tela.",
+    "12,4 s e 33,3 s (q04 e q10): mesma pose de cochicho, mesmo enquadramento e mesmo fundo. A mão cobre a boca e a legenda cai sobre a mão. O segundo plano parece repetido.",
+    "27,7-32,1 s (q09): a ida ao banheiro não tem motivo na fala. A troca de cenário não acrescenta informação e quebra o fio do teste."
+   ]
+  },
+  {
+   "volta": 4,
+   "reprovado": "nota do juiz 6.8/10. Problemas: 9e 5,1-7,1 s (q02): a legenda diz 'fumaça branca' e a tela mostra uma faixa cinza-escura de contorno preto grosso, que parece fita ou cano. O mesmo ocorre aos 13,4 s (q04, 'fio branco') e aos 16,7 s (q05). Como a fumaça é o centro do vídeo, a contradição entre fala e "
+  },
+  {
+   "volta": 5,
+   "nota_juiz": 7.6,
+   "problemas": [
+    "9a 0 s (q00): a vela está no quadro e se reconhece, mas é pequena, no canto inferior direito. A apresentadora ocupa bem mais tela que o objeto do assunto.",
+    "9b 0 s (q00): a legenda 'Sua vela reacende' encosta na ponta da chama, que é justamente a surpresa. O fio de fumaça é um tubo cinza de contorno grosso e, no mudo, pode parecer um pavio comprido ou um arame. A palavra 'fumaça' não está escrita no quadro 0.",
+    "9b 0-2 s: o título diz 'Vela acende longe do pavio' e a fala diz 'reacende pela fumaça'. São ideias próximas, mas a palavra que explica a imagem (fumaça) só chega depois de 1,3 s.",
+    "6,2-9,7 s (q02): 'Um adulto encosta / um fósforo aceso / no alto do fio' gasta três planos e 3,5 s para uma ação só. Em q02 o fósforo aceso fica colado ao peito, pequeno e parcialmente coberto pela legenda.",
+    "9f 9,7-15,4 s: o truque é pago aos 10 s e a resposta ('esse fio é cera') sai aos 12,6 s. Depois disso, a única tensão é 'Como cera dura vira fumaça?', uma pergunta mais fraca que o gancho, e o trecho de 17 a 24 s vira aula de três passos.",
+    "9e 23,2 s (q07): a fala já está em 'é o gás que pega fogo' e a tela ainda mostra só uma nuvem bege, sem fogo. A nuvem parece um algodão ou uma árvore, não gás.",
+    "17-24 s (q06, q07): os números 1, 2 e 3 da escada aparecem apagados, cinza sobre verde escuro, e pouco legíveis no celular.",
+    "9e 29,9 s (q09): a fala é 'Passou um vento' e o quadro mostra o fio de fumaça intacto e a apresentadora parada com as mãos na cintura. Nesse instante não se vê vento nenhum.",
+    "28,2-31,8 s: a ida à rua com a vela no chão da calçada não tem motivo na história e esfria o vídeo antes do fim.",
+    "31,8-36 s (q10): o plano da chama no alto do fio repete quase igual o de 10 s (q03), mesmo fundo e mesmo enquadramento. O final reafirma o que já foi visto, sem informação nova.",
+    "Loop 36 s (q11 para q00): a frase 'até a sua vela' emenda bem em 'Sua vela reacende' e a pose é a mesma, mas a imagem salta de vela acesa no pavio para chama no alto do fio."
+   ]
+  },
+  {
+   "volta": 5,
+   "reprovado": "nota do juiz 7.6/10. Problemas: 9a 0 s (q00): a vela está no quadro e se reconhece, mas é pequena, no canto inferior direito. A apresentadora ocupa bem mais tela que o objeto do assunto.; 9b 0 s (q00): a legenda 'Sua vela reacende' encosta na ponta da chama, que é justamente a surpresa. O fio de fum"
+  },
+  {
+   "volta": 6,
+   "reprovado": "texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Vela reacende pela fumaça: o fogo desce até o pavio\n1. [gancho] (8 palavras) fala: Sua vela reac"
+  }
+ ],
+ "brief_dados": "Dados do canal (2026-12-26):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 6 Shorts novos, mediana 26 views em ~40 h (0.4x a fase da queda, 0.11x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.\n- youtube: mediana 72 views. O que mais funcionou: \"A água passa dos 100 °C na panela de pressão\" (1080 views, 34% assistido); \"Como uma bolinha faz a caneta escrever?\" (995 views, 23% assistido); \"Por que a bolha de sabão é redonda?\" (945 views).\n- youtube: o que menos funcionou: \"Como a geladeira gela?\" (16); \"O palito de fósforo não tem fósforo\" (6).\n- youtube: os mais vistos seguram 29.8% do vídeo; os menos vistos, 35.7%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: 9a 0 s (q00): o objeto do quadro 0 é uma caixa de papelão pequena no topo, não um rolo ou pedaço de fita. A fita é só uma tira bege na caixa. Quem vê mudo pensa em encomenda ou mudança.; 9b 0-2,6 s (q00): texto e fala dizem coisas diferentes. A tela diz 'Fita adesiva gruda sem secar' e a voz diz 'Se você só encosta, a fita solta'. A surpresa mais forte, 'quase líquida', não está no quadro 0 e só aparece escrita perto dos 6 s.; 9e 0-2,6 s: a fala diz que a fita solta, mas o quadro 0 mostra uma caixa bem fechada, com a fita grudada. Nada se solta.\n- tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e\n- tendência (2026-12-26): Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois.\n- tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal.\nEstrutura de hoje (siga): Teste em casa: 'faz isso agora' e o resultado estranho, depois a explicação\nTeste A/B do gancho, braço A: abra com contradição ou número (não comece com 'Se você'/'Quando você'/'If you'/'When you').\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): A descarga do vaso suga, e um copo de água não | Seu isqueiro queima metal antes de acender o gás | Fita adesiva gruda sem secar: a cola é quase líquida | O zíper abria sozinho até perder os ganchos | O palito de fósforo não tem fósforo\nSequência de cenas do último vídeo (não repita): gancho > revelacao > lista > comparacao > numero > revelacao > passos > final",
+ "estrutura": "Teste em casa: 'faz isso agora' e o resultado estranho, depois a explicação",
+ "braco": "A",
+ "skills_roteiro": [
+  "cartoon-3d-short",
+  "humanizer",
+  "metodo-viral-animado"
+ ],
+ "skills_julgamento": [
+  "cartoon-3d-short",
+  "animation-principles",
+  "metodo-viral-animado"
+ ],
+ "skills_faltando": [],
+ "avisos_leves": [],
+ "emoji_animado": true,
+ "metodo": "orbita-25d",
+ "youtube_id": "oJlvdemczsM"
+}

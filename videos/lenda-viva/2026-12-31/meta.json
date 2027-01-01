@@ -1,0 +1,123 @@
+{
+ "formato": "nasceu",
+ "serie_parte": 6,
+ "titulo": "Você nasceu como El Dorado | Parte 6",
+ "descricao": "Antes de virar cidade perdida, El Dorado era uma pessoa: o novo cacique muisca, coberto de ouro em pó na lagoa de Guatavita, na Colômbia. Juan Rodríguez Freyle descreveu a cerimônia em El Carnero, iniciado em 1636. A balsa muisca, achada numa caverna em Pasca em 1969 e tradicionalmente ligada a esse ritual, está no Museu do Ouro, em Bogotá.\n\nSérie \"Você nasceu como...\": uma criatura nova a cada vídeo.\n\nMuisca, Colômbia; El Carnero, de Rodríguez Freyle, 1636",
+ "tags": [
+  "El Dorado",
+  "lenda do El Dorado",
+  "Guatavita",
+  "muisca",
+  "balsa muisca",
+  "lendas da Colômbia",
+  "folclore latino-americano",
+  "mitologia",
+  "Você nasceu como"
+ ],
+ "hashtags": [
+  "ElDorado",
+  "Guatavita",
+  "Muisca",
+  "Lendas",
+  "Mitologia"
+ ],
+ "fontes": [
+  "Juan Rodríguez Freyle, El Carnero (1636-1638), Biblioteca Nacional de Colombia: http://catalogoenlinea.bibliotecanacional.gov.co/client/es_ES/search/asset/106984/1 (6 anos de jejum na caverna, sem sal, ají nem sol; trecho visto no resultado de busca)",
+  "https://pueblosoriginarios.com/sur/caribe/muisca/guatavita.html (terra pegajosa, ouro em pó, balsa de juncos, ouro e esmeraldas jogados na lagoa; 1580 e 20 metros)",
+  "https://es.wikipedia.org/wiki/Laguna_de_Guatavita (ouro e esmeraldas aos pés do cacique)",
+  "https://theculturetrip.com/south-america/colombia/articles/the-story-behind-the-legend-of-el-dorado/ (1545, corrente de baldes, 3 metros; visto só no resultado de busca)",
+  "https://historycollection.com/greed-failure-death-not-much-gold-legend-el-dorado/2/ (empresa de Londres, túnel, lagoa drenada em 1904, barro que endureceu rápido ao sol)",
+  "https://en.wikipedia.org/wiki/Muisca_raft (achada em 1969 por um camponês numa caverna em Pasca; liga de ouro, prata e cobre; Museo del Oro)"
+ ],
+ "legenda_tiktok": "Você nasceu como El Dorado | Parte 6",
+ "palavra_chave": "El Dorado",
+ "mecanismo_gancho": "Quebra de expectativa com risco cedo: El Dorado é uma pessoa com pele de ouro, não uma cidade, e na batida 3 meio mundo já quer arrancar esse ouro. O barro que gruda o ouro aparece na batida 2 e volta no fim como o barro do fundo da lagoa, que prende o resto do tesouro e não devolve. Escada: 3 metros, 20 metros, lagoa seca.",
+ "pauta": "El Dorado: o rei coberto de pó de ouro no lago Guatavita",
+ "roteiro_por": "claude-code",
+ "metodo": "orbita-v6",
+ "duracao": 72.16829166666666,
+ "motor_voz": "edge",
+ "nota_juiz": 8.3,
+ "juiz_versao": "v1",
+ "juiz": {
+  "nota": 8.3,
+  "problemas": [
+   "8,8-16,3 s: a ordem do tempo vai e volta ('Hoje você vira cacique' / 'Antes, foram 6 anos' / 'Agora uma balsa'). São três saltos em 8 s, logo depois do risco 'vai querer arrancar', e a ameaça só volta aos 25 s. É o trecho com mais chance de perda.",
+   "13,1 s (q02): na caverna, anos antes do banho de ouro, ele já aparece todo dourado. Isso contradiz a regra dos 3-6 s, de que o ouro é pó colado com barro.",
+   "9e 19,7 s (q03): a fala diz 'Aos seus pés', mas o close corta na cintura e não mostra pés, balsa nem ouro. O fundo é a margem com grama, embora ele devesse estar no meio da lagoa.",
+   "9e 26,2 s (q04): o cochicho lê mal. A mão do espanhol cobre a boca e parte do rosto do muisca, e os dois têm cara de tédio. O plano que liga a cerimônia à cobiça fica sem força.",
+   "9e 32,8 s (q05): em 'desmentir' ele aponta com cara animada, sem a mão na testa descrita na cena. O espanhol está parado, de costas e com o mapa acima da cabeça, e a frustração não aparece.",
+   "9e 39,4 s (q06): os espanhóis chegam à praia com os baldes já cheios de água, o que enfraquece a piada de virem esvaziar a lagoa. Os dois estão na mesma pose, sem cara de carga de guerra.",
+   "52,5 s (q08): a planta enrolada cobre metade do rosto do inglês, que está parado e de olhos semicerrados. Não parece confiante nem mostra obra, e 'Em 1904,' gasta 1,7 s sem ação.",
+   "36,4 s, 52,2 s e 60,9 s: três blocos abrem com 'Em [ano],' sozinho num plano de 1,7 a 2,1 s. O molde se repete e o ritmo cai justamente na escada.",
+   "59,3 s: 'E essa parte é real:' sugere que 1545, 1580 e 1904 eram invenção, quando também são fatos históricos. A frase tira força da escada."
+  ],
+  "correcoes": "1) 8,8-16,3 s: ponha em ordem direta e corte um salto. Ex.: 'Primeiro, 6 anos numa caverna, sem sal e sem sol. Hoje você vira cacique dos muiscas, na Colômbia.' e depois a balsa. Tire 'Antes' e 'Agora'.\n2) Cenas da caverna (12,2-16,3 s): descreva o personagem sem ouro, com pele comum e sem coroa. Se o código não permitir, mostre só a silhueta no escuro.\n3) 19 s, 'Aos seus pés,': troque o close por plano corpo, em cima da balsa, com as primeiras moedas caindo nos pés.\n4) 25,4 s, 'Um espanhol ouve,': ponha o espanhol escondido atrás de uma pedra ou tronco, de olho arregalado, com o muisca longe dele, sem mão cobrindo rosto.\n5) 32,5 s, 'desmentir.': deixe só o homem de ouro em close, mão na testa e boca caída. O espanhol já saiu do plano.\n6) 38,5 s: baldes vazios, um espanhol correndo na frente e outro tropeçando atrás, em poses diferentes.\n7) Junte o ano à ação na mesma frase para variar o molde. Ex.: 'Um inglês cava um túnel em 1904 e seca tudo.' Mostre-o já cavando, sem a cena da mesa com a planta. Mantenha 'Em 1545' como única abertura por data; em 1969 use 'Dois lavradores entram numa caverna em 1969'.\n8) 59,3 s: troque 'E essa parte é real:' por 'E a prova existe:', para não desmentir as datas anteriores.\nMantenha o gancho, o 'Três. Que pena.', o 'Bem feito.' e o final do barro, que funcionam.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 8.5,
+  "segurar": 8.0,
+  "angulo": 8.5,
+  "loop": 8.8
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "reprovado": "fala EN com 195 palavras; o alvo é 168 a 194"
+  },
+  {
+   "volta": 2,
+   "nota_juiz": 7.3,
+   "reprovado": "nota do juiz 7.3/10. Problemas: 9h 68,4 s (q11): o barro gigante cobre o rosto e o corpo do El Dorado; só sobram coroa, braços e pote. O quadro 0 é ele inteiro e grande, então a composição não emenda e a última imagem perde o personagem.; 9e 50,1 s (q08): a fala diz que a água desce 20 metros, mas a"
+  },
+  {
+   "volta": 3,
+   "nota_juiz": 7.8,
+   "reprovado": "nota do juiz 7.8/10. Problemas: 9a 0 s (q00): o personagem está grande, em pose forte e com o pote, mas a pele é mostarda apagada na luz noturna e a túnica branca cobre quase todo o corpo. No mudo parece um rei comum com um pote, não um homem de pele de ouro.; 0 s e 72,6 s (q00 e q11): a bolota marr"
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 8.3,
+   "reprovado": "nota do juiz 8.3/10. Problemas: 8,8-16,3 s: a ordem do tempo vai e volta ('Hoje você vira cacique' / 'Antes, foram 6 anos' / 'Agora uma balsa'). São três saltos em 8 s, logo depois do risco 'vai querer arrancar', e a ameaça só volta aos 25 s. É o trecho com mais chance de perda.; 13,1 s (q02): na ca"
+  },
+  {
+   "volta": 5,
+   "reprovado": "fala EN com 196 palavras; o alvo é 168 a 194"
+  },
+  {
+   "volta": 6,
+   "nota_juiz": 8.3,
+   "reprovado": "nota do juiz 8.3/10. Problemas: 9e 52 s (q08): a fala diz 'seca tudo em 1904', mas o chão está verde, com tufos de grama e céu roxo. Parece um campo à noite, não o fundo de uma lagoa seca. A balsa também flutua acima da própria sombra, em vez de estar encalhada. É o degrau mais forte da escada e a i"
+  }
+ ],
+ "lenda": "El Dorado",
+ "falas": [
+  "Você nasceu como El Dorado, e sua pele é ouro.",
+  "Passam barro grudento em você, depois ouro em pó.",
+  "E meio mundo vai querer arrancar.",
+  "Hoje você vira cacique dos muiscas, na Colômbia.",
+  "Antes, foram 6 anos numa caverna, sem sal e sem sol.",
+  "Agora uma balsa leva você pela lagoa.",
+  "Aos seus pés, um monte de ouro e esmeraldas.",
+  "E o que você faz?",
+  "Você joga tudo na água.",
+  "Um espanhol ouve, e arregala os olhos.",
+  "De boca em boca, você vira uma cidade de ouro.",
+  "E você não pode desmentir.",
+  "Ninguém acha, então atacam sua lagoa.",
+  "Em 1545, chegam espanhóis com baldes.",
+  "Você só assiste, e a água desce 3 metros.",
+  "Três. Que pena.",
+  "Eles voltam em 1580 e cortam sua montanha.",
+  "E você perde 20 metros de lagoa.",
+  "Em 1904, um túnel inglês seca tudo.",
+  "Mas o sol endurece o barro feito pedra.",
+  "Bem feito.",
+  "E essa parte é real:",
+  "Em 1969, acham uma miniatura de ouro da sua balsa.",
+  "E o resto do ouro?",
+  "Está no fundo, no mesmo barro que grudou em você.",
+  "E barro não devolve."
+ ],
+ "youtube_id": "uVS5c0ptc6o"
+}

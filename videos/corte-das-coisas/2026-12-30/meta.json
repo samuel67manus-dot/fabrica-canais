@@ -1,0 +1,344 @@
+{
+ "titulo": "Super cola fica líquida até encontrar água",
+ "descricao": "Super cola endurece quando encontra água, até a que está no ar e no seu dedo. Dentro do tubo, um ácido mantém o cianoacrilato líquido. Fora dele, um pouco de umidade basta para tudo virar plástico.",
+ "tags": [
+  "super cola",
+  "como funciona a super cola",
+  "cianoacrilato",
+  "super cola no dedo",
+  "química do dia a dia",
+  "por dentro das coisas"
+ ],
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "fala": "Se você molha super cola, ela endurece.",
+   "texto": "Molha super cola: endurece",
+   "destaque": "endurece",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🧴",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "No tubo cortado ao meio, ela é líquida: um ácido mantém as moléculas soltas.",
+   "texto": "Dentro do tubo cortado",
+   "destaque": "cortado",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Cola líquida",
+    "Moléculas soltas",
+    "Ácido segurando"
+   ],
+   "icone": "🧴",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Encosta uma gota d'água: o ácido perde a força, as moléculas se encaixam e viram plástico.",
+   "texto": "Uma gota e vira plástico",
+   "destaque": "plástico",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Água encosta",
+    "Ácido perde a força",
+    "Moléculas viram plástico"
+   ],
+   "icone": "💧",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Tinta de parede seca quando a água sai. Super cola, quando a água chega.",
+   "texto": "Tinta: água sai. Cola: água chega.",
+   "destaque": "chega",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🎨",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "Em 1942, queriam fazer miras de arma com ela. Desistiram: grudava em tudo.",
+   "texto": "Descartada por grudar demais",
+   "destaque": "grudar",
+   "numero": {
+    "valor": 1942.0,
+    "unidade": "",
+    "prefixo": "",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🎯",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "Três águas estão sempre esperando por ela. Primeira: a do ar.",
+   "texto": "Água 1 de 3: ar",
+   "destaque": "ar",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "1. Vapor do ar",
+    "2. ?",
+    "3. ?"
+   ],
+   "icone": "💨",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "Segunda: uma camada invisível em cima da mesa.",
+   "texto": "Água 2 de 3: mesa",
+   "destaque": "mesa",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "1. Vapor do ar",
+    "2. Camada na mesa",
+    "3. ?"
+   ],
+   "icone": "🪵",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Terceira: a do seu dedo. Opa, grudou.",
+   "texto": "Água 3 de 3: seu dedo",
+   "destaque": "dedo",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "👆",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "final",
+   "fala": "Ele parecia seco. Para a super cola, já estava molhado.",
+   "texto": "Dedo seco? Para ela, molhado",
+   "destaque": "molhado",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🧴",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  }
+ ],
+ "fontes": [
+  "https://www.sciencefocus.com/science/how-does-super-glue-work/",
+  "https://home.howstuffworks.com/why-is-super-glue-strong.htm",
+  "https://www.chm.bris.ac.uk/motm/superglue/superglueh.htm",
+  "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4182823",
+  "https://www.popsci.com/technology/super-glue-invention-mistake/",
+  "https://lemelson.mit.edu/resources/harry-coover",
+  "https://www.paint.org/wp-content/uploads/2021/09/jctMAY01-Laven.pdf"
+ ],
+ "palavra_chave": "super cola",
+ "mecanismo_gancho": "cenario_voce",
+ "ganchos_alternativos": [
+  "Super cola seca com água.",
+  "Três águas invisíveis endurecem a super cola.",
+  "Por que a super cola não seca no tubo?",
+  "Seu dedo seco está molhado para a super cola.",
+  "A super cola foi descartada por grudar demais."
+ ],
+ "hashtags": [
+  "#supercola",
+  "#comofunciona",
+  "#quimica"
+ ],
+ "legenda_tiktok": "super cola: como ela seca com água e por que gruda tão rápido no dedo",
+ "pauta": "Como a super cola seca com água (umidade ativa o cianoacrilato)",
+ "roteiro_por": "claude-code",
+ "nota_retencao": 10.0,
+ "motivos": [],
+ "duracao": 37.54,
+ "nota_juiz": 7.6,
+ "juiz": {
+  "nota": 7.6,
+  "problemas": [
+   "9b 0 s (q00): o quadro 0 mostra só o 'antes' (copo ao lado do tubo). A surpresa, a cola dura com o dedo preso, só aparece em 1,1 s. Quem vê mudo depende do texto para entender.",
+   "9a 0 s (q00): o rótulo diz só 'COLA' e o frasco largo parece cola comum. O objeto é grande e legível, mas 'super' só existe no título do topo.",
+   "9c 0-3,05 s: a frase do gancho é inteira, mas termina em cerca de 3 s, acima dos 2,5 s pedidos. Ela afirma o fato sem mostrar o que o espectador tem a perder: o dedo preso só está na imagem.",
+   "18-24 s (q06, q07): o trecho de 1942 dura 6 s e corta a linha da água. A explicação já fechou aos 18 s e a escada das três águas só começa aos 24 s. É o ponto mais provável de saída.",
+   "9e 23,9 s (q07): na fala 'grudava em tudo', só a mira aparece perto da mão do cientista. O tubo não aparece no quadro e a mão está aberta, então não se lê que algo grudou.",
+   "9e 30,7 s (q09): em 'em cima da mesa', a camada de água não está visível e o tubo parece só apoiado no tampo. Ela puxa o ar, sem encostar no tubo.",
+   "6,8 s (q02): uma das moléculas cobre a testa e encosta no olho do guardinha. Parece enfeite do capacete, e 'moléculas soltas' fica confuso. Nada na tela diz que ele é o ácido.",
+   "17,1 s (q05): as duas gotas estão paradas, com o mesmo tamanho e a mesma altura. Neste quadro, 'sai' e 'chega' parecem a mesma coisa, e a comparação depende da fala."
+  ],
+  "correcoes": "1) Gancho: diga o risco em até 2,5 s, por exemplo 'Se você molha super cola, ela vira pedra.' O quadro 0 deve ter a gota já tocando a cola e uma parte já dura, com o dedo preso. Mantenha a pose num pé só para o loop.\n2) Rótulo do tubo: 'SUPER COLA' em vez de 'COLA'.\n3) 1942: reduza de 6 s para cerca de 3 s, por exemplo 'Em 1942, tentaram fazer miras de arma com ela. Grudava em tudo.' Ligue à água na frase seguinte: 'Por quê? Três águas esperam por ela.'\n4) Em 'grudava em tudo', mostre a mira e o tubo colados nas duas mãos fechadas do cientista, os dois inteiros no quadro.\n5) Na segunda água, mostre a película azul sobre o tampo e o tubo preso nela. Dona Lupa deve segurar o tubo com as duas mãos enquanto puxa, e a mesa sobe junto.\n6) Em 'um ácido mantém as moléculas soltas', ponha a palavra 'ÁCIDO' no guardinha e as moléculas afastadas dos dois lados dele, nunca na frente do rosto.\n7) Na comparação com a tinta, a gota da esquerda deve estar longe e subindo, e a da direita descendo até tocar o bico.\n8) Mantenha as falas 'Opa, grudou.', 'Ele parecia seco.' e 'Para a super cola, já estava molhado.': a virada e o loop funcionam.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 7.5,
+  "segurar": 7.4,
+  "angulo": 8.0,
+  "loop": 8.7
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "nota_juiz": 6.4,
+   "problemas": [
+    "9e / leitura errada, 20,1 s (q06): o dedo gigante é um punho fechado com um único dedo no meio, com a unha à vista. Parece o gesto obsceno do dedo do meio, em tela grande. É o problema mais grave: vira piada ou denúncia e tira a atenção da umidade. O mesmo objeto volta pequeno no último plano (36,4 s, q11).",
+    "Estrutura de hoje, 0 a 3,1 s: o pedido é abrir o objeto no 1º segundo, mas o quadro 0 mostra o tubo fechado e o corte só aparece aos 3,1 s (q01).",
+    "Segurar, 23,2 a 33 s: a resposta termina por volta de 23 s ('por isso ele gruda tão rápido'). Depois vêm dois assuntos soltos, a dica de camada fina/grossa e a história de 1942. São uns 10 s de extensão pós-resposta, o mesmo defeito apontado no vídeo anterior.",
+    "Método viral 2 e 3: não há escada nem contador. O meio é uma lista de fatos (ácido, umidade, plástico, mito, dedo, camada, 1942). O mito aos 15,3 s é a única virada e é morna.",
+    "9e 6,7 s (q02): na fala 'Um ácido segura', o quadro mostra a apresentadora empurrando uma gota azul sobre uma nuvem lilás sem explicação. Não há ácido identificável nem cola no plano; quem vê mudo não entende quem segura o quê.",
+    "9e 3,4 s (q01): a cola cortada é um líquido azul da mesma cor da água, com bolas marrons sem explicação. Confunde cola com água, justamente os dois opostos do vídeo.",
+    "9e 13,4 s (q04): na fala 'as moléculas se ligam', a corrente já aparece pronta com 4 bolas, longe da apresentadora, sem gota nem tubo no quadro. Perde a relação com a água que disparou a reação.",
+    "23,5 s (q07): a mão e o tubo cobrem um olho e parte da boca da apresentadora, e o tubo fica meio escondido pelos dedos. 'Use pouco' não mostra pouca cola.",
+    "26,8 s (q08): o bloco da camada grossa, que é o assunto da fala, está cortado pela borda direita, e a legenda 'bem pior.' cai sobre o bloco da camada fina, o que está bom. A leitura fica trocada.",
+    "Método viral 6: a narração é telegráfica quase do começo ao fim ('Um ácido segura.', 'Mito: ela reage.', 'Grudava em tudo.'), sem nenhuma fala de reação."
+   ]
+  },
+  {
+   "volta": 1,
+   "reprovado": "nota do juiz 6.4/10. Problemas: 9e / leitura errada, 20,1 s (q06): o dedo gigante é um punho fechado com um único dedo no meio, com a unha à vista. Parece o gesto obsceno do dedo do meio, em tela grande. É o problema mais grave: vira piada ou denúncia e tira a atenção da umidade. O mesmo objeto volt"
+  },
+  {
+   "volta": 2,
+   "nota_juiz": 7.4,
+   "problemas": [
+    "Gancho, 0-3 s (q00): 'Se você molha super cola, ela endurece' é claro e está na 2ª pessoa, mas entrega a resposta inteira e não traz risco nem pergunta. O dedo do espectador, que é o melhor do título, só aparece aos 31,6 s (85% do vídeo).",
+    "9a 0 s (q00): o tubo cortado está grande, mas não tem rótulo nem gota de cola. Parece garrafa ou lanterna, e quem vê mudo depende do título para saber que é super cola. O tubo vermelho com a gota no rótulo (q06, 20 s) se reconhece melhor.",
+    "0 s (q00) e 36,5 s (q11): o copo d'água está cortado pela borda esquerda e só aparece uma lasca. A gota fica atrás da mão e do bico do tubo, então o gesto de molhar a cola não se lê bem.",
+    "13,5 s (q04): a molécula e a gota, que são a ação da fala 'uma gotinha encosta', estão espremidas no canto direito e cortadas pela borda. O guardinha ocupa a maior parte do quadro.",
+    "16,8 s (q05): a legenda 'se encaixam.' cobre as moléculas do meio, bem em cima dos encaixes que são o 'uau' da explicação.",
+    "18,1-23,6 s: o trecho de 1942 entra logo depois de 'Virou plástico' sem ligação com o que veio antes. São 5,5 s de história entre a reação e as três águas, e o assunto parece trocar.",
+    "26,9 s (q08): a 'película invisível' aparece como uma faixa azul grossa dentro do tampo e parece um aquário na mesa. A lupa está cortada na borda esquerda e longe da água.",
+    "9e 29,9-31,6 s (q09): 'Terceira, a mais traiçoeira:' tem 1,8 s só do rosto dela no banheiro, sem cola, água ou dedo. É um plano sem informação logo antes da melhor revelação.",
+    "9e 33,6 s (q10): em 'Cuidado:' ela deveria apontar para o espectador, mas a mão está no peito e a expressão é de tédio. Não passa alerta, e o fundo e o enquadramento repetem o plano dos 29,9 s.",
+    "10,1 s (q03): a lata de tinta é maior que o vizinho e flutua na frente das casas. Não há tinta secando, então a comparação com a cola não fica visível."
+   ]
+  },
+  {
+   "volta": 2,
+   "reprovado": "nota do juiz 7.4/10. Problemas: Gancho, 0-3 s (q00): 'Se você molha super cola, ela endurece' é claro e está na 2ª pessoa, mas entrega a resposta inteira e não traz risco nem pergunta. O dedo do espectador, que é o melhor do título, só aparece aos 31,6 s (85% do vídeo).; 9a 0 s (q00): o tubo cortado"
+  },
+  {
+   "volta": 3,
+   "reprovado": "cena 6: lista precisa de 2 a 5 itens\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Super cola fica líquida até achar a água do seu dedo\n1. [gancho] (7 palavras) fala: Se você toca super cola, ela endurece. | tela: Seu dedo endurece super cola\n2. ["
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 7.3,
+   "problemas": [
+    "9b 0 s (q00): o título 'SEU DEDO ENDURECE SUPER COLA' soa truncado, sem artigo, e na primeira leitura parece que é o dedo que endurece. A palavra que cria a surpresa, 'água', não está escrita no quadro 0.",
+    "0 s (q00): a gota azul está atrás da mão e do bico, cortada pelos dois. Parece um objeto que ela segura, não um dedo molhado. Quem vê mudo não entende que a água do dedo é o gatilho.",
+    "0-3 s: a fala 'Se você toca super cola, ela endurece' é completa, mas morna: quase todo mundo já sabe que super cola gruda no dedo. A contradição (a cola seca COM água) só é dita aos 16-19 s.",
+    "3,0-4,6 s (q01): a estrutura de hoje pede o objeto aberto no 1º segundo, e o tubo cortado só aparece aos 3 s. No quadro 0 o tubo está fechado.",
+    "9e 16,2-18,2 s (q05): na comparação central do vídeo, a gota da super cola está quase toda fora do quadro, no topo, longe do tubo. Neste quadro não se vê 'uma gota sai, a outra entra', e o contrário não se entende sem som.",
+    "9e 26,8-28 s (q08): a fala é 'a do ar', mas o quadro mostra uma nuvem cinza com quatro gotas enormes. Lê-se como chuva, não como umidade invisível do ar.",
+    "9e 29,9-31,2 s (q09): o plano deveria mostrar o tubo preso na mesa, mas o tubo não aparece neste quadro. Só se vê a lupa, e ela parece puxar a lupa.",
+    "20-23,4 s (q06): 'ela foi rejeitada numa pesquisa de miras' dura 3,4 s, o plano mais longo do vídeo. A mira flutua no ar sem ligação com o cientista, e 'pesquisa de miras' é vago para quem não conhece a história.",
+    "31-37,7 s: a virada 'a do seu dedo' chega aos 32 s (85% do vídeo) e repete o que o título e o quadro 0 já entregaram. A última frase resume em vez de mudar o sentido do começo.",
+    "24,9-31 s: a escada 'Primeira, Segunda, Terceira' começa sem aviso. O espectador não sabe que são três águas nem o que está em jogo, e o contador só surge depois dos 26 s."
+   ]
+  },
+  {
+   "volta": 4,
+   "reprovado": "nota do juiz 7.3/10. Problemas: 9b 0 s (q00): o título 'SEU DEDO ENDURECE SUPER COLA' soa truncado, sem artigo, e na primeira leitura parece que é o dedo que endurece. A palavra que cria a surpresa, 'água', não está escrita no quadro 0.; 0 s (q00): a gota azul está atrás da mão e do bico, cortada pe"
+  },
+  {
+   "volta": 5,
+   "reprovado": "texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Super cola fica líquida até encontrar água\n1. [gancho] (7 palavras) fala: Se você molha super co"
+  },
+  {
+   "volta": 6,
+   "nota_juiz": 7.6,
+   "problemas": [
+    "9b 0 s (q00): o quadro 0 mostra só o 'antes' (copo ao lado do tubo). A surpresa, a cola dura com o dedo preso, só aparece em 1,1 s. Quem vê mudo depende do texto para entender.",
+    "9a 0 s (q00): o rótulo diz só 'COLA' e o frasco largo parece cola comum. O objeto é grande e legível, mas 'super' só existe no título do topo.",
+    "9c 0-3,05 s: a frase do gancho é inteira, mas termina em cerca de 3 s, acima dos 2,5 s pedidos. Ela afirma o fato sem mostrar o que o espectador tem a perder: o dedo preso só está na imagem.",
+    "18-24 s (q06, q07): o trecho de 1942 dura 6 s e corta a linha da água. A explicação já fechou aos 18 s e a escada das três águas só começa aos 24 s. É o ponto mais provável de saída.",
+    "9e 23,9 s (q07): na fala 'grudava em tudo', só a mira aparece perto da mão do cientista. O tubo não aparece no quadro e a mão está aberta, então não se lê que algo grudou.",
+    "9e 30,7 s (q09): em 'em cima da mesa', a camada de água não está visível e o tubo parece só apoiado no tampo. Ela puxa o ar, sem encostar no tubo.",
+    "6,8 s (q02): uma das moléculas cobre a testa e encosta no olho do guardinha. Parece enfeite do capacete, e 'moléculas soltas' fica confuso. Nada na tela diz que ele é o ácido.",
+    "17,1 s (q05): as duas gotas estão paradas, com o mesmo tamanho e a mesma altura. Neste quadro, 'sai' e 'chega' parecem a mesma coisa, e a comparação depende da fala."
+   ]
+  },
+  {
+   "volta": 6,
+   "reprovado": "nota do juiz 7.6/10. Problemas: 9b 0 s (q00): o quadro 0 mostra só o 'antes' (copo ao lado do tubo). A surpresa, a cola dura com o dedo preso, só aparece em 1,1 s. Quem vê mudo depende do texto para entender.; 9a 0 s (q00): o rótulo diz só 'COLA' e o frasco largo parece cola comum. O objeto é grande"
+  }
+ ],
+ "brief_dados": "Dados do canal (2026-12-29):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 7 Shorts novos, mediana 82 views em ~40 h (1.3x a fase da queda, 0.36x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.\n- youtube: mediana 36 views. O que mais funcionou: \"Por que a bolha de sabão é redonda?\" (960 views, 37% assistido); \"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" (250 views); \"Seu isqueiro queima metal antes de acender o gás\" (166 views, 34% assistido).\n- youtube: o que menos funcionou: \"O palito de fósforo não tem fósforo\" (6); \"O fone toca mais som para te dar silêncio\" (0).\n- youtube: os mais vistos seguram 29.8% do vídeo; os menos vistos, 42.1%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: 9g: o vídeo tem 43,1 s e o alvo é 30 a 42 s. O trecho de 32 a 37 s (onze anos, 1989, pilotos) vem depois da resposta e alonga o fim.; 9e 26,7-27,8 s (q07): a fala é 'a cópia desce', mas o quadro mostra uma única onda laranja com pico e vale, sobre uma nuvem lilás sem explicação. Não há a onda do ronco ao lado para comparar, e quem vê mudo não entende a inversão.; 9e 18,5-20 s (q05): em 'som contra som', as duas ondas estão lado a lado, com o mesmo desenho e um vão entre elas. Parecem iguais, não opostas.\n- tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e\n- tendência (2026-12-26): Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois.\n- tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal.\nEstrutura de hoje (siga): Corte por dentro: abre o objeto no 1º segundo e mostra a peça que ninguém vê\nTeste A/B do gancho, braço B: abra com um cenário na 2ª pessoa ('Se você...'/'Quando você...'/'If you...'/'When you...'), mecanismo_gancho 'cenario_voce'. O resto do vídeo segue as regras.\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): Relógio de quartzo treme 32 mil vezes a cada tique | O fone toca mais som para te dar silêncio | Vela reacende sem tocar no pavio: o fogo vem pela fumaça | A descarga do vaso suga, e um copo de água não | Seu isqueiro queima metal antes de acender o gás\nSequência de cenas do último vídeo (não repita): gancho > lista > revelacao > numero > comparacao > passos > passos > revelacao > final",
+ "estrutura": "Corte por dentro: abre o objeto no 1º segundo e mostra a peça que ninguém vê",
+ "braco": "B",
+ "skills_roteiro": [
+  "cartoon-3d-short",
+  "humanizer",
+  "metodo-viral-animado"
+ ],
+ "skills_julgamento": [
+  "cartoon-3d-short",
+  "animation-principles",
+  "metodo-viral-animado"
+ ],
+ "skills_faltando": [],
+ "avisos_leves": [],
+ "emoji_animado": true,
+ "metodo": "orbita-25d",
+ "youtube_id": "lKJx6QeTOqk"
+}

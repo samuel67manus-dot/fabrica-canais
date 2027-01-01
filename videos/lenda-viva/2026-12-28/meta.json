@@ -1,0 +1,119 @@
+{
+ "formato": "nasceu",
+ "serie_parte": 3,
+ "titulo": "Você nasceu como Matinta Pereira | Parte 3",
+ "descricao": "Matinta Pereira é uma lenda da Amazônia, muito contada no Pará: uma velha que vira pássaro à noite e assobia no telhado até alguém prometer tabaco. De manhã, ela volta em forma de gente para cobrar. O nome já aparece em livro de Santa-Anna Nery, de 1889, e também é usado para um pássaro real, o saci (Tapera naevia).\n\nSérie \"Você nasceu como...\": uma criatura nova a cada vídeo.\n\nAmazônia (Pará); Santa-Anna Nery, 1889",
+ "tags": [
+  "matinta pereira",
+  "matinta perera",
+  "folclore brasileiro",
+  "lendas da amazônia",
+  "lendas do pará",
+  "tapera naevia",
+  "você nasceu como",
+  "mitologia brasileira"
+ ],
+ "hashtags": [
+  "MatintaPereira",
+  "FolcloreBrasileiro",
+  "LendasDaAmazonia",
+  "Para"
+ ],
+ "fontes": [
+  "https://pt.wikipedia.org/wiki/Matinta_Pereira (herança de mãe para filha, 'Quem quer?', transformação na mesma noite, tabaco ou café prometido, chave enterrada e tesoura; cita F. J. de Santa-Anna Nery, Folk-Lore Brésilien, 1889, para a grafia e a origem do nome)",
+  "https://portalamazonia.com/cultura/bruxa-da-amazonia-saiba-qual-lenda-remete-a-figura-mistica-celebrada-no-halloween/ (assobio, tabaco no dia seguinte, 'Quem quer?', chave e tesoura)",
+  "https://en.wikipedia.org/wiki/Striped_cuckoo (Tapera naevia: cerca de 27 cm, canto assobiado, nome popular matinta-pereira)",
+  "https://digital.bbm.usp.br/handle/bbm/8937 (registro do livro Folk-lore brésilien, Paris, 1889; o trecho sobre a Matinta não foi lido no original, só pela citação da Wikipédia)",
+  "https://www.todamateria.com.br/matinta-pereira/ (fonte da versão anterior, não reaberta nesta revisão)",
+  "Nota: a reação em 3 degraus (1, 2 e 3 assobios, com a casa tremendo), a avó na rede, a confusão com café e a fuga com o tabaco são dramatização do roteiro. As fontes falam em herança de mãe para filha, em quem aceita pensando numa herança, e em assobio até prometerem tabaco. As fontes também citam um rosário na armadilha, omitido aqui por ser objeto religioso."
+ ],
+ "legenda_tiktok": "Você nasceu como Matinta Pereira | Parte 3",
+ "palavra_chave": "Matinta Pereira",
+ "mecanismo_gancho": "Transformação toda noite na 1ª frase; a pergunta \"Quem quer?\" e o café são plantados no início e voltam no fim, quando a moça cai no mesmo engano e ganha asas, na mesma pose de asas abertas da abertura.",
+ "pauta": "Matinta Pereira: a velha que vira pássaro e assobia de madrugada",
+ "roteiro_por": "claude-code",
+ "metodo": "orbita-v6",
+ "duracao": 63.89491666666667,
+ "motor_voz": "kokoro",
+ "nota_juiz": 7.0,
+ "juiz": {
+  "nota": 7.0,
+  "problemas": [
+   "9a/7a 0 s (q00): a asa gigante cobre o rosto inteiro do personagem e parece uma concha ou um cogumelo. Quem vê mudo não reconhece nem asa nem criatura, e a metade de cima do quadro é céu vazio.",
+   "9e 0 s e 63,4 s (q00, q11): a asa é um objeto pequeno preso na mão, não o braço transformado. A fala final diz 'ela vira pássaro' e a tela mostra duas mulheres segurando asas; ninguém vira pássaro.",
+   "9e 5,8 s e 52,6 s (q01, q09): o protagonista já tem cabelo branco e cara de velha desde o início, quase da idade da avó. A virada 'Agora a velhinha da rede é você' perde força porque nada mudou no visual.",
+   "9e 34,9 s (q06): em 'Você bate na porta', o quadro mostra o personagem de lado, longe da porta, com a xícara erguida e a outra mão no peito. A batida não aparece neste quadro.",
+   "9e 40,7 s (q07): em 'chave enterrada', a chave aparece inteira por cima do chão, maior que a mulher, cortada pela borda e sem terra em volta. Não se entende que está escondida.",
+   "Continuidade 34,9 s para 40,7 s (q06, q07): a fala diz 'de manhã' e o terreiro está de dia, mas a armadilha da tesoura acontece em uma mata escura, com cara de noite.",
+   "Método 2, 31,5 a 45,5 s: a escada de 1, 2 e 3 assobios termina aos 28,5 s. Depois vêm tesoura, chave, grudar e fugir sem contador nem risco dito. A fala não explica por que a vila quer prender você nem o que acontece se ficar preso, e este é o trecho com mais chance de saída.",
+   "42,9 s: 'Quando te soltam, você foge' resolve a armadilha sem motivo e sem custo. A maior ameaça do vídeo acaba em 1 s.",
+   "46,5 s (q08): o pássaro real é um boneco laranja genérico, com o bico solto da cabeça. No momento do fato verdadeiro, ele não parece um bicho de verdade.",
+   "50 a 52,5 s (q09): o fundo do rio tem um casarão de colunas que não combina com vila ribeirinha da Amazônia. O plano dura 2,5 s, o mais longo do vídeo, logo no trecho mais explicativo.",
+   "58,1 s (q10): o vapor verde da xícara lembra mau cheiro, não café. Isso atrapalha a leitura do engano da moça."
+  ],
+  "correcoes": "1) Cena 1 (0 s): comece com o rosto do personagem visível e assustado e as duas asas abertas no lugar dos braços, ocupando a largura da tela. Tire a asa solta que tapa a cara. 2) Repita essa mesma pose na última cena, com a moça ao lado já de asas no lugar dos braços ou virando pássaro em pleno voo, para mostrar 'ela vira pássaro'. 3) Desenhe o protagonista jovem, de cabelo preto, do início até a cena do pássaro real, e só o mostre de cabelo branco em 'Agora a velhinha da rede é você'. Se o visual for fixo, mude a fala para algo que a tela mostre, como 'Agora quem balança na rede é você'. 4) Dê motivo e risco à armadilha: troque 'e a vila espera com uma tesoura' por algo como 'mas a vila quer descobrir quem assobia e abre uma tesoura'. Em 'e gruda no chão', acrescente o preço: 'e gruda no chão: agora todos sabem que é você'. 5) Troque 'Quando te soltam, você foge com o tabaco' por uma saída com causa, por exemplo 'Alguém tira a tesoura, e você foge com o tabaco'. 6) Ponha as cenas da tesoura e da chave no terreiro de dia, o mesmo lugar da porta, com a chave meio coberta de terra e menor que a tesoura. 7) Em 'Você bate na porta', coloque o personagem encostado na porta com o punho nela. 8) Divida 'e também se chama matinta-pereira' em dois planos: o pássaro sozinho em close e depois os dois se encarando. Use mata ou capim no lugar do rio com casarão. 9) Na xícara, peça vapor branco. Mantenha a escada dos assobios, os dois 'Opa.' e o eco 'Quem quer?' / 'Eu quero!', que são o melhor do roteiro.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 6.5,
+  "segurar": 7.5,
+  "angulo": 8.0,
+  "loop": 8.5
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "reprovado": "fala EN com 203 palavras; o alvo é 168 a 194"
+  },
+  {
+   "volta": 2,
+   "nota_juiz": 6.8,
+   "reprovado": "nota do juiz 6.8/10. Problemas: 9a/7a 0 s (q00): a asa gigante cobre o rosto inteiro da personagem. Solta e sem corpo de ave, parece concha ou cogumelo; quem vê mudo não entende que é uma mulher que vira pássaro. A metade de cima do quadro é só céu.; 9e 24,8 s (q04): a fala diz que os cachorros se e"
+  },
+  {
+   "volta": 3,
+   "reprovado": "fala EN com 200 palavras; o alvo é 168 a 194"
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 7.0,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9a/7a 0 s (q00): a asa gigante cobre o rosto inteiro do personagem e parece uma concha ou um cogumelo. Quem vê mudo não reconhece nem asa nem criatura, e a metade de cima do quadro é céu vazio.; 9e 0 s e 63,4 s (q00, q11): a asa é um objeto pequeno preso na mão, não o"
+  },
+  {
+   "volta": 5,
+   "reprovado": "fala PT com 185 palavras; o alvo é 160 a 184; fala EN com 203 palavras; o alvo é 168 a 194"
+  },
+  {
+   "volta": 6,
+   "nota_juiz": 6.8,
+   "reprovado": "nota do juiz 6.8/10. Problemas: 9a/7a 0 s (q00): a asa gigante tapa o rosto inteiro do personagem. Sozinha, com faixas marrons e gomos claros, parece cogumelo ou concha. Quem vê mudo não entende que é asa nem que alguém vira pássaro, e a metade de cima do quadro é só céu.; 9e 0 s, 26 s e 71 s (q00, "
+  }
+ ],
+ "lenda": "Matinta Pereira",
+ "falas": [
+  "Você nasceu como Matinta Pereira, e vira pássaro toda noite.",
+  "É herança, e começa na rede da avó.",
+  "Já velhinha, ela pergunta: \"Quem quer?\"",
+  "Você acha que é café e grita: \"Eu quero!\"",
+  "Opa.",
+  "Na mesma noite, seus braços viram asas.",
+  "Você pousa num telhado da Amazônia e quer tabaco.",
+  "Pássaro não fala, então você assobia.",
+  "Com 1 assobio, os cachorros somem atrás do pescador.",
+  "Com 2, a rua fecha as janelas.",
+  "Com 3, a casa do pescador treme.",
+  "Ele grita da janela: \"Amanhã te dou tabaco!\"",
+  "Negócio fechado, mas de manhã você vira gente.",
+  "Você bate na porta, e a vila espera com uma tesoura.",
+  "Eles fincam a tesoura sobre uma chave enterrada.",
+  "Você pisa ali e gruda no chão.",
+  "Quando te soltam, você foge com o tabaco.",
+  "Na mata, um pássaro assobia igual, e isso é real.",
+  "Ele tem 27 centímetros e também se chama matinta-pereira.",
+  "Agora a velhinha da rede é você.",
+  "Uma moça passa, e você pergunta: \"Quem quer?\"",
+  "Ela acha que é café e grita: \"Eu quero!\"",
+  "Opa.",
+  "Não era café: hoje à noite ela vira pássaro."
+ ],
+ "youtube_id": "XHhqO72Am1o"
+}

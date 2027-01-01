@@ -1,0 +1,104 @@
+{
+ "formato": "nasceu",
+ "serie_parte": 5,
+ "titulo": "Você nasceu como Mulan | Parte 5",
+ "descricao": "Mulan é a heroína de uma balada do norte da China que vai à guerra no lugar do pai e serve 12 anos sem que os companheiros percebam que é mulher. O poema costuma ser ligado à dinastia Wei do Norte (386-535), foi registrado no século 6 e sobreviveu na coletânea Yuefu Shiji, de Guo Maoqian. Não se sabe se Mulan existiu; o estudo de 2020 sobre esqueletos da Mongólia, ainda sem revisão por pares quando foi divulgado, sugere que mulheres da época cavalgavam e usavam arco.\n\nSérie \"Você nasceu como...\": uma criatura nova a cada vídeo.\n\nNorte da China; Balada de Mulan, registrada no século 6",
+ "tags": [
+  "Mulan",
+  "Hua Mulan",
+  "balada de Mulan",
+  "lenda chinesa",
+  "folclore chinês",
+  "mitologia",
+  "história da China",
+  "você nasceu como"
+ ],
+ "hashtags": [
+  "Mulan",
+  "LendaChinesa",
+  "FolcloreChines",
+  "BaladaDeMulan"
+ ],
+ "fontes": [
+  "https://zh.wikisource.org/wiki/木蘭詩",
+  "https://en.wikipedia.org/wiki/Hua_Mulan",
+  "https://www.smithsonianmag.com/smart-news/researchers-uncover-new-evidence-warrior-women-inspired-legend-mulan-180974774/"
+ ],
+ "legenda_tiktok": "Você nasceu como Mulan | Parte 5",
+ "palavra_chave": "Mulan",
+ "mecanismo_gancho": "Segredo com prazo: o número absurdo (12 anos enganando um exército) já é a regra e o risco; as duas lebres plantadas no início voltam no fim e explicam por que ninguém percebeu.",
+ "pauta": "Mulan: a lenda chinesa da moça que foi à guerra no lugar do pai",
+ "roteiro_por": "claude-code",
+ "metodo": "orbita-v6",
+ "duracao": 72.28954166666666,
+ "motor_voz": "edge",
+ "nota_juiz": 6.8,
+ "juiz": {
+  "nota": 6.8,
+  "problemas": [
+   "9a/7a 0 s (q00): Mulan entra caindo com a cabeça cortada pela borda de cima; o quadro que o feed mostra é um corpo sem rosto, com o elmo meio fora da tela e mais da metade do quadro só de montanha. No mudo não dá para saber que é a Mulan nem que há um disfarce.",
+   "9b 0 s (q00): o bigode postiço, que é o que conta o segredo, não se vê no quadro 0; a imagem não diz a mesma coisa que '12 anos enganando um exército'.",
+   "9f 55-57 s: a revelação aos companheiros, que paga o gancho, chega a cerca de 77% do vídeo, depois do limite de 70%, e passa em duas falas curtas ('levam um susto') sem reação falada nem número.",
+   "Escada curta, 22-35 s: são só três degraus (noite 1, ano 10, ano 12) e o vídeo pula da noite 1 para o ano 10. O quase-flagra aparece uma vez só (27-30 s) e o risco não sobe depois; 'ninguém desconfia' (33,7 s) e 'Ele não desconfia' (39,2 s) repetem a mesma informação.",
+   "42,5-48 s: trecho mais morno. 'Mas o cargo tem um preço: fingir para sempre' é abstrato e atrasa a recusa; são cerca de 5,5 s sem fato novo.",
+   "9e 26,3 s (q04): a fala diz 'rio Amarelo' e a tela mostra palmeiras e um casarão de colunas com janelas acesas; não parece China nem acampamento militar.",
+   "9e 46,0 s (q07): na fala 'Você recusa' ela está parada de mãos juntas e o imperador sorri; neste quadro a recusa não se lê.",
+   "9e 52,6 s (q08): na fala 'pelo vestido' a fumaça cobre o corpo inteiro e o vestido não aparece; o tear ao lado parece uma estante de livros.",
+   "71,8 s (q11): as duas lebres da frase final estão cortadas pelas bordas e atrás da Mulan, sem rosto visível; a comparação 'qual é a fêmea' não se vê.",
+   "68,5-72 s: 'Correndo juntas, ninguém sabe qual é a fêmea' está mal ligada (quem corre são as lebres, não 'ninguém') e não volta ao exército; quem não conhece a balada pode não entender que a lebre é ela."
+  ],
+  "correcoes": "1) Cena 1: comece com Mulan já de pé na plataforma, rosto inteiro no quadro e o bigode postiço no rosto ou na mão; troque a queda do céu por um gesto no lugar (ela cola o bigode e ele escorrega). Repita a mesma pose na última cena para manter o loop.\n2) Escada: ponha um degrau entre a noite 1 e o ano 10, com risco maior e desenhável. Ex.: 'No ano 5, o bigode cai na sopa.' / 'O soldado devolve: \"É seu, irmão?\"'.\n3) Corte a repetição: tire 'Ele não desconfia:' (39,2 s) e deixe 'Opa. Ele oferece um cargo na corte.'\n4) Encurte 42,5-48 s: troque 'Mas o cargo tem um preço: fingir para sempre. Você recusa e pede só uma coisa.' por 'Mais bigode? Você recusa e pede um camelo veloz.' Na recusa, mostre ela empurrando o baú com as duas mãos.\n5) Com esses cortes, traga a revelação para antes de 50 s (70%) e dê peso a ela: 'Você abre a porta de vestido. Seus companheiros gelam: \"Irmão?! Foram 12 anos!\"'. O 'irmão' retoma o 'Boa noite, irmão' da noite 1.\n6) Rio Amarelo: troque o cenário 'rio' por 'china_montanha' ou outro sem palmeiras e casarão, com fogueira e soldados.\n7) Troca de roupa: mostre o vestido já inteiro quando a fala diz 'vestido', com a fumaça só no começo do plano.\n8) Final: ligue as lebres ao exército e corrija a frase. Ex.: 'E as duas lebres? Quando correm juntas, ninguém sabe qual é a fêmea. Nem um exército.' Na última cena, deixe as duas lebres inteiras no quadro, uma de cada lado, com a Mulan menor no meio.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 6.0,
+  "segurar": 7.0,
+  "angulo": 8.0,
+  "loop": 7.5
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "nota_juiz": 6.8,
+   "reprovado": "nota do juiz 6.8/10. Problemas: 9a/7a 0 s (q00): Mulan entra caindo com a cabeça cortada pela borda de cima; o quadro que o feed mostra é um corpo sem rosto, com o elmo meio fora da tela e mais da metade do quadro só de montanha. No mudo não dá para saber que é a Mulan nem que há um disfarce.; 9b 0 "
+  },
+  {
+   "volta": 2,
+   "reprovado": "fala EN com 195 palavras; o alvo é 168 a 194"
+  },
+  {
+   "volta": 3,
+   "nota_juiz": 6.8,
+   "reprovado": "nota do juiz 6.8/10. Problemas: 9a/7a 0 s (q00): Mulan entra caindo com a cabeça cortada pela borda de cima; só se vê a boca para baixo do rosto. O quadro que o feed mostra é um corpo sem rosto e metade da tela é pedra vazia. O pedido prometia Mulan de pé, rosto inteiro, colando o bigode.; 9b 0 s (q"
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 5.8,
+   "reprovado": "nota do juiz 5.8/10. Problemas: 9a/7a 0 s (q00): o quadro 0 mostra Mulan cortada pela borda de cima, sem rosto e sem bigode; só se veem tronco, saia e pernas penduradas. No mudo ninguém sabe quem é nem que há um disfarce. É o quadro que o feed mostra.; Direção visual descumprida, 0 s: o pedido era '"
+  }
+ ],
+ "lenda": "Mulan",
+ "falas": [
+  "Você nasceu como Mulan: 12 anos enganando um exército.",
+  "Você cresce tecendo, até o exército convocar seu pai.",
+  "Ele está velho, e o nome dele está em 12 listas.",
+  "Você larga o tear e decide ir no lugar dele.",
+  "Na saída, duas lebres correm juntas, deixando pegadas iguais.",
+  "A regra é simples: ninguém pode descobrir que você é mulher.",
+  "Na noite 1, você acampa com soldados junto ao rio Amarelo.",
+  "Um deles para e encara você.",
+  "\"Boa noite, irmão.\"",
+  "No ano 10, a balada conta 100 batalhas, e ninguém desconfia.",
+  "No ano 12, o imperador chama você ao palácio.",
+  "Opa.",
+  "Ele não desconfia: oferece um cargo na corte.",
+  "Mas o cargo tem um preço: fingir para sempre.",
+  "Você recusa e pede só uma coisa.",
+  "Um camelo veloz para voltar.",
+  "Em casa, você troca a armadura pelo vestido antigo.",
+  "Você abre a porta, e seus companheiros levam um susto.",
+  "A balada talvez seja ficção, mas esta parte é real.",
+  "Em 2020, ossos da Mongólia revelam 2 mulheres que talvez fossem guerreiras.",
+  "E as duas lebres? Correndo juntas, ninguém sabe qual é a fêmea."
+ ],
+ "youtube_id": "_A8oiDBAGNM"
+}

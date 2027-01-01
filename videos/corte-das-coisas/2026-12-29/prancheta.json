@@ -1,0 +1,2036 @@
+{
+ "extras": [
+  {
+   "id": "vizinho",
+   "porte": "adulto",
+   "jeito": "nervoso",
+   "pele": "#F0BE94",
+   "cabelo": "careca",
+   "cor_cabelo": "#5A3A22",
+   "cor_cabeca": "#5A3A22",
+   "barba": "bigode",
+   "roupa": "colete",
+   "cor_roupa": "#3B5BA9",
+   "cor_detalhe": "#F4E3C1"
+  }
+ ],
+ "desenhos": [
+  {
+   "id": "relogio_treme",
+   "pecas": [
+    {
+     "d": "M 0 -150 C 83 -150 150 -83 150 0 C 150 47 129 86 96 115 L 124 168 L 84 168 L 62 137 C 43 146 22 150 0 150 C -22 150 -43 146 -62 137 L -84 168 L -124 168 L -96 115 C -129 86 -150 47 -150 0 C -150 -83 -83 -150 0 -150 Z",
+     "cor": "#5A2410"
+    },
+    {
+     "d": "M 0 -140 C 77 -140 140 -77 140 0 C 140 77 77 140 0 140 C -77 140 -140 77 -140 0 C -140 -77 -77 -140 0 -140 Z",
+     "cor": "#FF8C42"
+    },
+    {
+     "d": "M 0 -117 C 65 -117 117 -65 117 0 C 117 65 65 117 0 117 C -65 117 -117 65 -117 0 C -117 -65 -65 -117 0 -117 Z",
+     "cor": "#FFF6E3"
+    },
+    {
+     "d": "M -6 -112 L 6 -112 L 6 -90 L -6 -90 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M -6 90 L 6 90 L 6 112 L -6 112 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M 90 -6 L 112 -6 L 112 6 L 90 6 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M -112 -6 L -90 -6 L -90 6 L -112 6 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M -3 6 L 3 -6 L -47 -35 L -54 -23 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M -3 -4 L 3 4 L 77 -39 L 72 -47 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M 0 -106 L 6 -92 L 6 -12 L 14 0 L 6 12 L 6 36 L -6 36 L -6 12 L -14 0 L -6 -12 L -6 -92 Z",
+     "cor": "#E8443A"
+    },
+    {
+     "d": "M 144 -64 C 162 -23 162 23 144 64 L 155 69 C 175 25 175 -25 155 -69 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 151 -94 C 187 -36 187 36 151 94 L 161 101 C 199 40 199 -40 161 -101 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -144 -64 C -162 -23 -162 23 -144 64 L -155 69 C -175 25 -175 -25 -155 -69 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -151 -94 C -187 -36 -187 36 -151 94 L -161 101 C -199 40 -199 -40 -161 -101 Z",
+     "cor": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "relogio_base",
+   "pecas": [
+    {
+     "d": "M 0 -175 C 97 -175 175 -97 175 0 C 175 55 150 100 112 134 L 145 196 L 98 196 L 72 160 C 50 170 25 175 0 175 C -25 175 -50 170 -72 160 L -98 196 L -145 196 L -112 134 C -150 100 -175 55 -175 0 C -175 -97 -97 -175 0 -175 Z",
+     "cor": "#5A2410"
+    },
+    {
+     "d": "M 0 -163 C 90 -163 163 -90 163 0 C 163 90 90 163 0 163 C -90 163 -163 90 -163 0 C -163 -90 -90 -163 0 -163 Z",
+     "cor": "#FF8C42"
+    },
+    {
+     "d": "M 0 -136 C 75 -136 136 -75 136 0 C 136 75 75 136 0 136 C -75 136 -136 75 -136 0 C -136 -75 -75 -136 0 -136 Z",
+     "cor": "#FFF6E3"
+    },
+    {
+     "d": "M -7 -131 L 7 -131 L 7 -106 L -7 -106 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M -7 106 L 7 106 L 7 131 L -7 131 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M 106 -7 L 131 -7 L 131 7 L 106 7 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M -131 -7 L -106 -7 L -106 7 L -131 7 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M 9 -110 L 14 -109 L 16 -129 L 11 -130 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M 20 -108 L 25 -107 L 29 -127 L 25 -128 Z",
+     "cor": "#127A5A"
+    },
+    {
+     "d": "M 32 -105 L 36 -104 L 43 -123 L 38 -124 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M 42 -102 L 47 -99 L 55 -118 L 51 -120 Z",
+     "cor": "#127A5A"
+    },
+    {
+     "d": "M -4 7 L 4 -7 L -55 -41 L -63 -27 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M -3 -5 L 3 5 L 90 -45 L 84 -55 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M 0 -11 C 6 -11 11 -6 11 0 C 11 6 6 11 0 11 C -6 11 -11 6 -11 0 C -11 -6 -6 -11 0 -11 Z",
+     "cor": "#2A2320"
+    }
+   ]
+  },
+  {
+   "id": "ponteiro",
+   "pecas": [
+    {
+     "d": "M 0 -130 L 10 -110 L 10 -16 L 19 0 L 10 16 L 10 48 L -10 48 L -10 16 L -19 0 L -10 -16 L -10 -110 Z",
+     "cor": "#8E1F1A"
+    },
+    {
+     "d": "M 0 -120 L 7 -106 L 7 -13 L 14 0 L 7 13 L 7 44 L -7 44 L -7 13 L -14 0 L -7 -13 L -7 -106 Z",
+     "cor": "#E8443A"
+    },
+    {
+     "d": "M 0 -6 C 3 -6 6 -3 6 0 C 6 3 3 6 0 6 C -3 6 -6 3 -6 0 C -6 -3 -3 -6 0 -6 Z",
+     "cor": "#FFE9D6"
+    }
+   ]
+  },
+  {
+   "id": "borrao",
+   "pecas": [
+    {
+     "d": "M 0 -128 C 71 -128 128 -71 128 0 C 128 71 71 128 0 128 C -71 128 -128 71 -128 0 C -128 -71 -71 -128 0 -128 Z",
+     "cor": "#FBD3C6"
+    },
+    {
+     "d": "M 0 0 L 0 -128 C -71 -128 -128 -71 -128 0 C -128 71 -71 128 0 128 C 46 128 88 104 111 64 Z",
+     "cor": "#F7B5A5"
+    },
+    {
+     "d": "M 0 0 L 0 -128 C -71 -128 -128 -71 -128 0 C -128 46 -104 88 -64 111 Z",
+     "cor": "#F29383"
+    },
+    {
+     "d": "M 0 0 L 0 -128 C -62 -128 -115 -83 -126 -22 Z",
+     "cor": "#ED6E60"
+    },
+    {
+     "d": "M 0 0 L 0 -128 C -26 -128 -51 -120 -73 -105 Z",
+     "cor": "#E8443A"
+    },
+    {
+     "d": "M -100 0 C -100 36 -81 69 -50 87 L -54 93 C -87 74 -107 38 -107 0 Z",
+     "cor": "#FFF1EA"
+    },
+    {
+     "d": "M 0 66 C 24 66 45 53 57 33 L 62 36 C 49 59 26 72 0 72 Z",
+     "cor": "#FFF1EA"
+    },
+    {
+     "d": "M -4 0 L -5 -122 L 0 -130 L 6 -122 L 5 14 L -5 14 Z",
+     "cor": "#8E1F1A"
+    },
+    {
+     "d": "M 0 -13 C 7 -13 13 -7 13 0 C 13 7 7 13 0 13 C -7 13 -13 7 -13 0 C -13 -7 -7 -13 0 -13 Z",
+     "cor": "#2A2320"
+    }
+   ]
+  },
+  {
+   "id": "garfinho",
+   "pecas": [
+    {
+     "d": "M -98 -188 L -22 -188 L -22 18 C -22 36 22 36 22 18 L 22 -188 L 98 -188 L 98 52 C 98 100 68 118 38 123 L 38 188 L -38 188 L -38 123 C -68 118 -98 100 -98 52 Z",
+     "cor": "#22607F"
+    },
+    {
+     "d": "M -86 -176 L -34 -176 L -34 20 C -34 52 34 52 34 20 L 34 -176 L 86 -176 L 86 50 C 86 90 58 106 26 112 L 26 176 L -26 176 L -26 112 C -58 106 -86 90 -86 50 Z",
+     "cor": "#A9E8FA"
+    },
+    {
+     "d": "M -78 -168 L -62 -168 L -62 50 C -62 70 -50 82 -36 90 C -62 86 -78 72 -78 48 Z",
+     "cor": "#F2FDFF"
+    },
+    {
+     "d": "M 46 -168 L 58 -168 L 58 30 L 46 30 Z",
+     "cor": "#F2FDFF"
+    },
+    {
+     "d": "M -54 -130 L -40 -130 L -40 10 L -54 10 Z",
+     "cor": "#FFC94D"
+    },
+    {
+     "d": "M 66 -130 L 80 -130 L 80 10 L 66 10 Z",
+     "cor": "#FFC94D"
+    },
+    {
+     "d": "M -26 134 L 26 134 L 26 152 L -26 152 Z",
+     "cor": "#FFC94D"
+    }
+   ]
+  },
+  {
+   "id": "pilha",
+   "pecas": [
+    {
+     "d": "M -34 -190 L 34 -190 L 34 -160 L 78 -160 C 90 -160 96 -152 96 -142 L 96 170 C 96 182 88 190 76 190 L -76 190 C -88 190 -96 182 -96 170 L -96 -142 C -96 -152 -90 -160 -78 -160 L -34 -160 Z",
+     "cor": "#2A2320"
+    },
+    {
+     "d": "M -24 -180 L 24 -180 L 24 -150 L -24 -150 Z",
+     "cor": "#D9DEE3"
+    },
+    {
+     "d": "M -86 -148 L 86 -148 L 86 -50 L -86 -50 Z",
+     "cor": "#FF8C42"
+    },
+    {
+     "d": "M -86 -50 L 86 -50 L 86 178 L -86 178 Z",
+     "cor": "#3B3F4A"
+    },
+    {
+     "d": "M -12 -132 L 12 -132 L 12 -111 L 33 -111 L 33 -87 L 12 -87 L 12 -66 L -12 -66 L -12 -87 L -33 -87 L -33 -111 L -12 -111 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 18 -24 L -46 76 L -6 76 L -20 158 L 48 48 L 6 48 Z",
+     "cor": "#FFD166"
+    },
+    {
+     "d": "M -76 -140 L -60 -140 L -60 168 L -76 168 Z",
+     "cor": "#FFE3C7"
+    }
+   ]
+  },
+  {
+   "id": "chip",
+   "pecas": [
+    {
+     "d": "M -130 -130 L 130 -130 L 130 130 L -130 130 Z",
+     "cor": "#14181F"
+    },
+    {
+     "d": "M -185 -100 L 185 -100 L 185 -68 L -185 -68 Z",
+     "cor": "#D5DCE3"
+    },
+    {
+     "d": "M -185 -16 L 185 -16 L 185 16 L -185 16 Z",
+     "cor": "#D5DCE3"
+    },
+    {
+     "d": "M -185 68 L 185 68 L 185 100 L -185 100 Z",
+     "cor": "#D5DCE3"
+    },
+    {
+     "d": "M -100 -185 L -68 -185 L -68 185 L -100 185 Z",
+     "cor": "#D5DCE3"
+    },
+    {
+     "d": "M -16 -185 L 16 -185 L 16 185 L -16 185 Z",
+     "cor": "#D5DCE3"
+    },
+    {
+     "d": "M 68 -185 L 100 -185 L 100 185 L 68 185 Z",
+     "cor": "#D5DCE3"
+    },
+    {
+     "d": "M -135 -135 L 135 -135 L 135 135 L -135 135 Z",
+     "cor": "#14181F"
+    },
+    {
+     "d": "M -115 -115 L 115 -115 L 115 115 L -115 115 Z",
+     "cor": "#2F3A4A"
+    },
+    {
+     "d": "M -75 -13 L 75 -13 L 75 13 L -75 13 Z",
+     "cor": "#FFD166"
+    },
+    {
+     "d": "M 0 -75 C 11 -75 20 -66 20 -55 C 20 -44 11 -35 0 -35 C -11 -35 -20 -44 -20 -55 C -20 -66 -11 -75 0 -75 Z",
+     "cor": "#FFD166"
+    },
+    {
+     "d": "M 0 35 C 11 35 20 44 20 55 C 20 66 11 75 0 75 C -11 75 -20 66 -20 55 C -20 44 -11 35 0 35 Z",
+     "cor": "#FFD166"
+    }
+   ]
+  },
+  {
+   "id": "motorzinho",
+   "pecas": [
+    {
+     "d": "M -150 -100 L 90 -100 L 90 -24 L 190 -24 L 190 24 L 90 24 L 90 100 L 110 100 L 110 145 L -170 145 L -170 100 L -150 100 Z",
+     "cor": "#2A2F38"
+    },
+    {
+     "d": "M -138 -88 L 78 -88 L 78 88 L -138 88 Z",
+     "cor": "#AEB8C4"
+    },
+    {
+     "d": "M -110 -88 L -86 -88 L -86 88 L -110 88 Z",
+     "cor": "#D9772F"
+    },
+    {
+     "d": "M -76 -88 L -52 -88 L -52 88 L -76 88 Z",
+     "cor": "#D9772F"
+    },
+    {
+     "d": "M -42 -88 L -18 -88 L -18 88 L -42 88 Z",
+     "cor": "#D9772F"
+    },
+    {
+     "d": "M -8 -88 L 16 -88 L 16 88 L -8 88 Z",
+     "cor": "#D9772F"
+    },
+    {
+     "d": "M 26 -88 L 50 -88 L 50 88 L 26 88 Z",
+     "cor": "#D9772F"
+    },
+    {
+     "d": "M -138 -70 L 78 -70 L 78 -50 L -138 -50 Z",
+     "cor": "#FFE0B8"
+    },
+    {
+     "d": "M 90 -14 L 180 -14 L 180 14 L 90 14 Z",
+     "cor": "#E6EBF0"
+    },
+    {
+     "d": "M 130 -60 L 160 -60 L 160 60 L 130 60 Z",
+     "cor": "#FFD166"
+    },
+    {
+     "d": "M -158 110 L 98 110 L 98 134 L -158 134 Z",
+     "cor": "#127A5A"
+    }
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "cena": 1,
+   "trecho": "Seu relógio quieto",
+   "piada": "o relógio enorme sacode com traços grossos de vibração; Dona Lupa, colada nele com a mão na orelha do lado do relógio, leva um susto",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 790,
+     "tam": 0.9,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "susto",
+       "vira": 0.15,
+       "olha_x": -0.9,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.55,
+       "corpo": "assusta",
+       "rosto": "grito",
+       "vira": -0.4,
+       "olha_x": -0.9,
+       "olha_y": 0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio_treme",
+     "x": 375,
+     "y": 1380,
+     "tam": 1.65,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 1,
+   "trecho": "treme 32 mil vezes.",
+   "piada": "o número toma a tela, o relógio sacode a oficina inteira e a galinha foge lá atrás",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "relogio_treme",
+     "x": 540,
+     "y": 1400,
+     "tam": 1.6,
+     "mov": "treme"
+    },
+    {
+     "obj": "galinha",
+     "x": 540,
+     "y": 1400,
+     "tam": 1.2,
+     "mov": "cruza_esq",
+     "prof": 0.5,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.1
+    }
+   ],
+   "numero": {
+    "texto": "32 mil",
+    "rotulo": "tremidas por segundo"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "Por segundo! E você acha",
+   "piada": "o tremor contagia: ela dança sem querer na calçada, o vizinho dança junto do outro lado da rua, e ela para e aponta para você",
+   "fundo": "cdc_rua",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "danca",
+       "rosto": "grito",
+       "vira": 0.3,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_voce",
+       "rosto": "fala_malandro",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    },
+    {
+     "fig": "vizinho",
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "danca",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.3,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio_treme",
+     "x": 740,
+     "y": 1390,
+     "tam": 1.6,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "que o tique conta o tempo?",
+   "piada": "o vizinho cola a orelha no relógio e sorri a cada passo do ponteiro, certo de que ouviu o tempo",
+   "fundo": "cdc_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "vizinho",
+     "x": 790,
+     "tam": 0.9,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "serio",
+       "vira": 0.15,
+       "olha_x": -0.8,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_orelha",
+       "rosto": "riso",
+       "vira": 0.0,
+       "olha_x": -0.6,
+       "olha_y": -0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio_base",
+     "x": 375,
+     "y": 1370,
+     "tam": 1.6
+    },
+    {
+     "obj": "ponteiro",
+     "x": 375,
+     "y": 1370,
+     "tam": 1.6,
+     "ate": 0.33
+    },
+    {
+     "obj": "ponteiro",
+     "x": 375,
+     "y": 1370,
+     "tam": 1.6,
+     "gira": 6.0,
+     "q": 0.33,
+     "ate": 0.66
+    },
+    {
+     "obj": "ponteiro",
+     "x": 375,
+     "y": 1370,
+     "tam": 1.6,
+     "gira": 12.0,
+     "q": 0.66
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.33
+    },
+    {
+     "nome": "passo",
+     "q": 0.66
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "Errado.",
+   "piada": "cara fechada bem perto da câmera, e logo o sorriso de quem sabe o segredo",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "host",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "fala_bravo",
+       "vira": 0.0,
+       "olha_x": 0.0
+      },
+      {
+       "q": 0.6,
+       "corpo": "cochicha",
+       "rosto": "maroto",
+       "vira": 0.3,
+       "olha_x": 0.2
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte"
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "Quem conta é",
+   "piada": "no meio do relógio aparece o culpado: um garfinho de cristal que treme sem parar, e ela aponta para ele",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 280,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_dir",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio_base",
+     "x": 730,
+     "y": 1370,
+     "tam": 1.7
+    },
+    {
+     "obj": "garfinho",
+     "x": 730,
+     "y": 1370,
+     "tam": 1.05,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "um cristal de quartzo,",
+   "piada": "ela vem lá do fundo da fábrica e o cristal brota enorme ao lado dela",
+   "fundo": "cdc_fabrica",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "mov": "vem",
+     "prof": 0.6,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chama",
+       "rosto": "riso",
+       "vira": 0.2
+      },
+      {
+       "q": 0.6,
+       "corpo": "oferece",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "gema",
+     "x": 750,
+     "y": 1390,
+     "tam": 1.6,
+     "q": 0.1,
+     "mov": "surge",
+     "cor": "#A9E8FA"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "cortado como um garfinho.",
+   "piada": "num corte, o cristal vira um garfo do tamanho dela; ela se encolhe e depois aponta, e o vizinho pula de susto no fundo da fábrica",
+   "fundo": "cdc_fabrica",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_dir",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    },
+    {
+     "fig": "vizinho",
+     "x": 530,
+     "prof": 0.55,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "gema",
+     "x": 755,
+     "y": 1390,
+     "tam": 1.5,
+     "ate": 0.3,
+     "mov": "treme",
+     "cor": "#A9E8FA"
+    },
+    {
+     "obj": "garfinho",
+     "x": 755,
+     "y": 1390,
+     "tam": 1.55,
+     "q": 0.3,
+     "mov": "surge"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "Com a pilha,",
+   "piada": "ela empurra a pilha gigante, a faísca a faz pular para trás e a galinha dispara no fundo da cozinha",
+   "fundo": "cdc_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 310,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "empurra",
+       "rosto": "esforco",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "pilha",
+     "x": 755,
+     "y": 1390,
+     "tam": 1.55,
+     "mov": "treme"
+    },
+    {
+     "obj": "galinha",
+     "x": 540,
+     "y": 1400,
+     "tam": 1.1,
+     "mov": "cruza_dir",
+     "prof": 0.5,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "estrelas",
+     "q": 0.45,
+     "x": 750,
+     "y": 1140
+    }
+   ],
+   "sons": [
+    {
+     "nome": "fogo",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "ele vibra",
+   "piada": "o garfinho dispara a tremer, ela aplaude e a galinha treme junto no fundo",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "agacha",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "bate_palma",
+       "rosto": "riso",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "garfinho",
+     "x": 755,
+     "y": 1390,
+     "tam": 1.55,
+     "mov": "treme"
+    },
+    {
+     "obj": "galinha",
+     "x": 520,
+     "y": 1400,
+     "tam": 1.1,
+     "mov": "treme",
+     "prof": 0.5,
+     "atras": true
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "32.768 vezes por segundo.",
+   "piada": "o número exato toma a fábrica enquanto o garfinho treme no chão",
+   "fundo": "cdc_fabrica",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "garfinho",
+     "x": 540,
+     "y": 1420,
+     "tam": 1.4,
+     "mov": "treme"
+    }
+   ],
+   "numero": {
+    "texto": "32.768",
+    "rotulo": "vibrações exatas por segundo"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "O ponteiro não aguenta",
+   "piada": "o ponteiro virou um borrão vermelho com rastro no mostrador; ela se protege do vento e a galinha é varrida lá atrás",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "coca_cabeca",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.4,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio_base",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7
+    },
+    {
+     "obj": "borrao",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7,
+     "gira": 360.0,
+     "mov": "gira"
+    },
+    {
+     "obj": "galinha",
+     "x": 540,
+     "y": 1400,
+     "tam": 1.1,
+     "mov": "cruza_esq",
+     "prof": 0.5,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.3
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "essa velocidade.",
+   "piada": "o borrão escapa do relógio e roda pelo céu do bairro como hélice; ela corre e um carro também foge",
+   "fundo": "cdc_rua",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "segue_esq",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 480,
+     "mov": "corre_esq",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "parado",
+       "rosto": "grito",
+       "vira": -0.5,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "parado",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": -0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "borrao",
+     "x": 720,
+     "y": 620,
+     "tam": 1.7,
+     "gira": 360.0,
+     "mov": "gira",
+     "atras": true
+    },
+    {
+     "obj": "carro",
+     "x": 700,
+     "y": 1450,
+     "tam": 1.5,
+     "mov": "cruza_esq",
+     "prof": 0.5,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "velocidade",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "Eita, calma!",
+   "piada": "ela põe a mão na testa e depois manda o ponteiro parar",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "close",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "host",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_testa",
+       "rosto": "grito",
+       "vira": 0.4,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "empurra",
+       "rosto": "fala_bravo",
+       "vira": 0.3,
+       "olha_x": 0.6
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.1,
+     "x": 850,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto"
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "Aí um chip corta",
+   "piada": "o número inteiro paira sobre o chip, que treme de fome; ela chega de fininho e aponta",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "tam": 0.85,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "maroto",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_dir",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "chip",
+     "x": 740,
+     "y": 1410,
+     "tam": 1.3,
+     "mov": "treme"
+    }
+   ],
+   "numero": {
+    "texto": "32.768",
+    "rotulo": "vibrações entram no chip"
+   },
+   "sons": [
+    {
+     "nome": "numero"
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "o número pela metade,",
+   "piada": "ela chuta o chip e o número cai para a metade na hora",
+   "fundo": "cdc_fabrica",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "tam": 0.85,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chuta",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.55,
+       "corpo": "da_ombros",
+       "rosto": "riso",
+       "vira": 0.3,
+       "olha_x": 0.4,
+       "olha_y": -0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "chip",
+     "x": 740,
+     "y": 1410,
+     "tam": 1.3,
+     "mov": "treme"
+    }
+   ],
+   "numero": {
+    "texto": "16.384",
+    "rotulo": "32.768 cortado pela metade"
+   },
+   "sons": [
+    {
+     "nome": "corte"
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "quinze vezes.",
+   "piada": "a escada de números despenca até 1 e ela aplaude cada corte do chip",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "tam": 0.85,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "admirado",
+       "vira": 0.3,
+       "olha_x": 0.5,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "bate_palma",
+       "rosto": "gargalha",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "chip",
+     "x": 740,
+     "y": 1410,
+     "tam": 1.3,
+     "mov": "treme"
+    }
+   ],
+   "numero": {
+    "texto": "15 vezes",
+    "rotulo": "8.192 > 4.096 > 2.048 > ... > 1"
+   },
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.1
+    },
+    {
+     "nome": "corte",
+     "q": 0.4
+    },
+    {
+     "nome": "corte",
+     "q": 0.7
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "Sobra um pulso por segundo.",
+   "piada": "de toda a enxurrada, sai do chip uma faísca só, e ela a recebe como joia, com o número 1 gigante",
+   "fundo": "cdc_fabrica",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 840,
+     "tam": 0.85,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "curva",
+       "rosto": "serio",
+       "vira": -0.5,
+       "olha_x": -0.9,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.45,
+       "corpo": "oferece",
+       "rosto": "admirado",
+       "vira": -0.5,
+       "olha_x": -0.9,
+       "olha_y": 0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "chip",
+     "x": 310,
+     "y": 1420,
+     "tam": 1.2,
+     "mov": "treme"
+    },
+    {
+     "obj": "estrela",
+     "x": 610,
+     "y": 1400,
+     "tam": 0.7,
+     "q": 0.25,
+     "mov": "surge",
+     "cor": "#FFD166"
+    }
+   ],
+   "numero": {
+    "texto": "1",
+    "rotulo": "pulso por segundo"
+   },
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.25
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Esse pulso empurra um motorzinho,",
+   "piada": "a faísca encosta no motorzinho, ele sacode e ela, agachada, salta de alegria; a galinha foge",
+   "fundo": "cdc_fabrica",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "agacha",
+       "rosto": "desconfia",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.5,
+       "corpo": "salto",
+       "rosto": "gargalha",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "motorzinho",
+     "x": 745,
+     "y": 1430,
+     "tam": 1.6,
+     "mov": "treme"
+    },
+    {
+     "obj": "estrela",
+     "x": 470,
+     "y": 1430,
+     "tam": 0.55,
+     "ate": 0.45,
+     "mov": "surge",
+     "cor": "#FFD166"
+    },
+    {
+     "obj": "galinha",
+     "x": 540,
+     "y": 1400,
+     "tam": 1.1,
+     "mov": "cruza_dir",
+     "prof": 0.5,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.45,
+     "x": 740,
+     "y": 1660
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "e o ponteiro",
+   "piada": "ela ergue o ponteiro vermelho como se fosse uma espada",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "sobe",
+   "atores": [
+    {
+     "fig": "host",
+     "mao_dir": "ponteiro",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "serio",
+       "vira": 0.3,
+       "olha_x": 0.5
+      },
+      {
+       "q": 0.4,
+       "corpo": "segura_alto",
+       "rosto": "fala",
+       "vira": 0.3,
+       "olha_x": 0.4,
+       "olha_y": -0.7
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "anda um passo.",
+   "piada": "no mostrador, o ponteiro vermelho dá um passo só; ela comemora como gol e o vizinho vibra do outro lado da rua",
+   "fundo": "cdc_rua",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 280,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "equilibra",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "vitoria",
+       "rosto": "gargalha",
+       "vira": 0.3,
+       "olha_x": 0.6
+      }
+     ]
+    },
+    {
+     "fig": "vizinho",
+     "x": 520,
+     "prof": 0.55,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_testa",
+       "rosto": "medo",
+       "vira": 0.4,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "salto",
+       "rosto": "gargalha",
+       "vira": 0.3,
+       "olha_x": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio_base",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7
+    },
+    {
+     "obj": "ponteiro",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7,
+     "ate": 0.4
+    },
+    {
+     "obj": "ponteiro",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7,
+     "gira": 6.0,
+     "q": 0.4
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "E se pular",
+   "piada": "o ponteiro salta dois tracinhos de uma vez, ela coça a cabeça e o vizinho se assusta no fundo da cozinha",
+   "fundo": "cdc_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 280,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "coca_cabeca",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    },
+    {
+     "fig": "vizinho",
+     "x": 520,
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "serio",
+       "vira": 0.4,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio_base",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7
+    },
+    {
+     "obj": "ponteiro",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7,
+     "ate": 0.4
+    },
+    {
+     "obj": "ponteiro",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7,
+     "gira": 12.0,
+     "q": 0.4
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.45,
+     "x": 520,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "de dois em dois segundos?",
+   "piada": "o número fica em cima e, embaixo, um relógio só, grande, repete o pulo duplo de marca verde em marca verde",
+   "fundo": "cdc_cozinha",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "relogio_base",
+     "x": 540,
+     "y": 1420,
+     "tam": 1.7
+    },
+    {
+     "obj": "ponteiro",
+     "x": 540,
+     "y": 1420,
+     "tam": 1.7,
+     "ate": 0.35
+    },
+    {
+     "obj": "ponteiro",
+     "x": 540,
+     "y": 1420,
+     "tam": 1.7,
+     "gira": 12.0,
+     "q": 0.35,
+     "ate": 0.7
+    },
+    {
+     "obj": "ponteiro",
+     "x": 540,
+     "y": 1420,
+     "tam": 1.7,
+     "gira": 24.0,
+     "q": 0.7
+    }
+   ],
+   "numero": {
+    "texto": "2 em 2",
+    "rotulo": "segundos por pulo"
+   },
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.35
+    },
+    {
+     "nome": "pop",
+     "q": 0.7
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "Em muitos relógios,",
+   "piada": "ela já vem de martelo consertar o relógio que pula, a galinha foge no fundo, e ela desiste na hora",
+   "fundo": "cdc_banheiro",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 280,
+     "mao_dir": "martelo",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "maroto",
+       "vira": 0.1,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio_base",
+     "x": 735,
+     "y": 1390,
+     "tam": 1.65
+    },
+    {
+     "obj": "ponteiro",
+     "x": 735,
+     "y": 1390,
+     "tam": 1.65,
+     "gira": 12.0,
+     "ate": 0.4
+    },
+    {
+     "obj": "ponteiro",
+     "x": 735,
+     "y": 1390,
+     "tam": 1.65,
+     "gira": 24.0,
+     "q": 0.4
+    },
+    {
+     "obj": "galinha",
+     "x": 540,
+     "y": 1400,
+     "tam": 1.1,
+     "mov": "cruza_dir",
+     "prof": 0.45,
+     "atras": true
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "é o chip avisando:",
+   "piada": "o mesmo chip de antes treme pedindo socorro e ela cola a orelha para ouvir a fofoca",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 790,
+     "tam": 0.9,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "desconfia",
+       "vira": 0.15,
+       "olha_x": -0.9,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.55,
+       "corpo": "conta_segredo",
+       "rosto": "fala",
+       "vira": 0.1,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "chip",
+     "x": 350,
+     "y": 1390,
+     "tam": 1.4,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.2,
+     "x": 350,
+     "y": 1060
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "pilha fraca.",
+   "piada": "a pilha gigante cambaleia de sono, e ela aponta para você ir trocar a sua",
+   "fundo": "cdc_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "afasta",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "triste",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_voce",
+       "rosto": "fala",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "pilha",
+     "x": 740,
+     "y": 1390,
+     "tam": 1.5,
+     "gira": -12.0,
+     "mov": "balanca"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "zzz",
+     "q": 0.1,
+     "x": 800,
+     "y": 1130
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "Entre um pulo e outro,",
+   "piada": "o ponteiro dá um passo e ela congela na ponta do pé, esperando o próximo",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 280,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "salto",
+       "rosto": "riso",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "equilibra",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio_base",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7
+    },
+    {
+     "obj": "ponteiro",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7,
+     "ate": 0.35
+    },
+    {
+     "obj": "ponteiro",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7,
+     "gira": 6.0,
+     "q": 0.35
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "o relógio parece quieto.",
+   "piada": "de tão quieto, ela cochila em pé ao lado dele, e a galinha para no fundo",
+   "fundo": "cdc_banheiro",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 280,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.4,
+       "corpo": "dorme_em_pe",
+       "rosto": "dorme",
+       "vira": 0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "relogio_base",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7
+    },
+    {
+     "obj": "ponteiro",
+     "x": 730,
+     "y": 1390,
+     "tam": 1.7,
+     "gira": 6.0
+    },
+    {
+     "obj": "galinha",
+     "x": 510,
+     "y": 1400,
+     "tam": 1.1,
+     "prof": 0.5,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "zzz",
+     "q": 0.45,
+     "x": 480,
+     "y": 480
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "O cristal não para.",
+   "piada": "o garfinho treme sem cansar, o relógio toma o lugar dele tremendo e ela cola a orelha, igual ao começo",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 790,
+     "tam": 0.9,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "admirado",
+       "vira": -0.4,
+       "olha_x": -0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "mao_orelha",
+       "rosto": "susto",
+       "vira": 0.15,
+       "olha_x": -0.9,
+       "olha_y": 0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "garfinho",
+     "x": 375,
+     "y": 1380,
+     "tam": 1.5,
+     "ate": 0.45,
+     "mov": "treme"
+    },
+    {
+     "obj": "relogio_treme",
+     "x": 375,
+     "y": 1380,
+     "tam": 1.65,
+     "q": 0.45,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho"
+    },
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  }
+ ]
+}

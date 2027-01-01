@@ -1,0 +1,330 @@
+{
+ "titulo": "Spiderweb glue grabs harder if you wash the spider's legs",
+ "descricao": "Spiderweb glue traps bugs and grabs your fingers, but the spider walks free thanks to three tricks.\nResearchers studying tropical orb weavers found branched leg hairs, careful leg movements and a nonstick coating. When they washed that coating off, the legs stuck harder.",
+ "tags": [
+  "spiderweb",
+  "why spiders don't stick to their webs",
+  "spider legs",
+  "spider silk",
+  "orb weaver",
+  "animal facts",
+  "nonstick coating"
+ ],
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "fala": "If you touch spiderwebs, only you stick.",
+   "texto": "Spiderwebs: only you stick",
+   "destaque": "you",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🕷️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "A spider can push it a thousand times per web. Her secret washes off.",
+   "texto": "Glue pushes in one web",
+   "destaque": "Glue",
+   "numero": {
+    "valor": 1000.0,
+    "unidade": "pushes",
+    "prefixo": "",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🕷️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "Three tricks. The last is in your kitchen.",
+   "texto": "3 tricks to walk free",
+   "destaque": "3",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Hairy legs",
+    "Careful steps",
+    "Frying pan"
+   ],
+   "icone": "🍳",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "One: hairy legs. Glue slides along the hairs and off the tips.",
+   "texto": "Trick 1: hair beats glue",
+   "destaque": "hair",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Glue drop lands on leg hair",
+    "Drop slides along the hair",
+    "Drop leaves at the tip"
+   ],
+   "icone": "💧",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Two: careful steps. She eases each leg out, so glue pulls less.",
+   "texto": "Trick 2: gentle moves",
+   "destaque": "gentle",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Leg touches sticky thread",
+    "Leg eases out gently",
+    "Glue barely stretches"
+   ],
+   "icone": "🕷️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Three: your frying pan. Her legs have a nonstick coating too.",
+   "texto": "Trick 3: nonstick legs",
+   "destaque": "nonstick",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🍳",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "Scientists washed it off. Whoa: the clean legs stuck harder.",
+   "texto": "Coating gone, grip up",
+   "destaque": "gone",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Coated leg: slips off",
+    "Washed leg: sticks harder"
+   ],
+   "icone": "🧼",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "mascote",
+   "fala": "Note to self: never shampoo a spider!",
+   "texto": "No spider shampoo",
+   "destaque": "shampoo",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🧴",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "final",
+   "fala": "Her legs slip off spiderwebs. Your fingers have no coating, which is why...",
+   "texto": "Spiderwebs: she slips, you stick",
+   "destaque": "stick",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🕷️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  }
+ ],
+ "fontes": [
+  "https://www.eurekalert.org/news-releases/780915",
+  "https://ui.adsabs.harvard.edu/abs/2012NW.....99..337B",
+  "https://dashboard.si.edu/newsdesk/releases/why-spiders-do-not-stick-their-own-sticky-web-sites",
+  "https://phys.org/news/2012-03-spiders-sticky-web-sites.html"
+ ],
+ "palavra_chave": "spiderweb",
+ "mecanismo_gancho": "cenario_voce",
+ "ganchos_alternativos": [
+  "Spiderwebs trap everything except their builder.",
+  "A thousand glue pushes, one spiderweb, zero stuck.",
+  "Why don't spiderwebs catch their own spider?",
+  "Wash a spider's legs, and spiderwebs grab harder."
+ ],
+ "hashtags": [
+  "#spiderweb",
+  "#spiderfacts",
+  "#orbweaver"
+ ],
+ "legenda_tiktok": "Spiderweb glue sticks to you, so why don't spiders get stuck in their own web? Three tricks, and one of them washes off.",
+ "pauta": "Why spiders don't get stuck in their own web (hairs, careful steps, coating)",
+ "roteiro_por": "claude-code",
+ "nota_retencao": 8.5,
+ "motivos": [
+  "gancho sem número, pergunta ou contradição"
+ ],
+ "duracao": 36.615,
+ "nota_juiz": 7.0,
+ "juiz": {
+  "nota": 7.0,
+  "problemas": [
+   "9a/7a, 0 s (q00): a teia está grande e reconhecível, mas a cola não toca a mão. O feixe azul termina numa bolinha solta perto do queixo do Bit e parece um estilingue ou uma ferramenta. Para quem vê mudo, 'mão grudada' não se lê.",
+   "9b, 0 s (q00): o texto diz 'ONLY YOU STICK', mas a aranha, que é o outro lado do contraste, não está no quadro 0. Ela só aparece no plano seguinte (1,6 s). A surpresa do título (lavar as pernas faz grudar mais) também não está no gancho; só há uma pista aos 5,9 s ('Her secret washes off').",
+   "9f, 25,9 a 28,8 s: a virada prometida no título ('the clean legs stuck harder') se completa aos 28,8 s de 36,6 s, cerca de 78% do vídeo. O teto é 70%.",
+   "8,1 a 11,1 s (q03): 'Three tricks. The last is in your kitchen.' gasta 3 s anunciando a lista, sem fato novo, logo no trecho em que o público sai. No q03 a frigideira é pequena e fica meio escondida atrás da mão e do gorro.",
+   "9e, 26,6 s (q08): a perna 'limpa' é idêntica à perna suja dos q04, q06 e q07. Nada mostra que o revestimento saiu, então a virada depende só da fala.",
+   "9e, 13,3 s (q04) e 23,3 s (q07): a cola aparece como gota de água azul, enquanto no q00 e no q06 ela é um fio esticado. O espectador vê água escorrendo, não cola, e o truque antiaderente perde força.",
+   "3,3 a 5,9 s: 'A spider can push it a thousand times per web' usa um 'it' sem referente claro, porque a frase anterior fala de 'spiderwebs'. A palavra 'glue' só é dita aos 12,4 s, embora seja a palavra central do título.",
+   "18,2 a 20,2 s (q06): o fiapo de cola no pé da aranha é minúsculo e parece um tripé. 'Glue pulls less' não se lê no celular e falta a comparação com um puxão forte.",
+   "Método, regra 2: a escada tem contador (One, Two, Three), mas o degrau dois ('careful steps') é fraco e ocupa 4,7 s (15,5 a 20,2 s) logo antes da virada."
+  ],
+  "correcoes": "1) Quadro 0: desenhe os fios de cola saindo dos dedos do Bit até a teia, com a mão aberta colada nela e nenhuma ponta solta. Ponha a aranha já na teia, solta e tranquila, para o contraste 'ONLY YOU STICK' ser visto sem som.\n2) Gancho: mantenha 'If you touch spiderwebs, only you stick.' e troque a frase seguinte por 'A spider can push that glue a thousand times per web.', para dizer 'glue' cedo e tirar o 'it' vago.\n3) Aos 5,9 s, plante a promessa do título por inteiro: 'But wash her legs, and she sticks too.' no lugar de 'Her secret washes off.' Mostre o sabonete encostando na perna da aranha.\n4) Corte 'The last is in your kitchen.' e deixe só 'Three tricks.' (ou 'She has three tricks.'), indo direto para 'One: hairy legs.' Economiza cerca de 2 s.\n5) Encurte o truque dois para uma frase, por exemplo 'Two: she eases each leg out slowly.', e corte 'so glue pulls less'. Se mantiver a ideia, mostre lado a lado um puxão rápido com fio grosso e um puxão lento com fio fino, grandes na tela.\n6) Com os cortes 4 e 5, 'stuck harder' deve terminar antes de 70% da duração. Confira o tempo depois de gravar a voz.\n7) Virada: mostre a diferença entre as pernas. A perna normal tem brilho de revestimento e a cola escorrega; a lavada fica fosca e com espuma, presa por fios grossos. Ponha as duas lado a lado em 'the clean legs stuck harder'.\n8) Use a mesma cola no vídeo inteiro: gota viscosa com fio esticado, na cor do quadro 0, nunca gota de água azul.\n9) No truque três, ponha a frigideira grande em primeiro plano, com o ovo deslizando, ao lado da perna com a cola deslizando igual.\n10) Mantenha o final 'Your fingers have no coating, which is why...' com a mão colada na teia, na mesma pose do quadro 0: o loop funciona. Mantenha também 'never shampoo a spider!'.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 7.0,
+  "segurar": 7.0,
+  "angulo": 8.5,
+  "loop": 8.5
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "reprovado": "teste A/B de hoje = braço B: o gancho abre com um cenário na 2ª pessoa ('Se você...'/'Quando você...'/'If you...'/'When you...') e mecanismo_gancho 'cenario_voce'\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Spider web: how spiders walk on glue\n1"
+  },
+  {
+   "volta": 2,
+   "reprovado": "texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz; final não volta ao gancho: repita no final uma palavra-chave do gancho para o vídeo emendar em loop\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTít"
+  },
+  {
+   "volta": 3,
+   "nota_juiz": 6.8,
+   "problemas": [
+    "9a 0 s (q00): a teia é um octógono roxo-escuro, opaco e apoiado no chão; no mudo parece guarda-chuva ou escudo. A aranha não está no quadro, e é ela que dá sentido a 'ONLY YOU STICK'.",
+    "9b 0 s (q00): a mão do Bit só encosta na borda de cima da teia, sem fio esticado nem cola. O texto diz 'STICK', mas o quadro não mostra que ele está preso.",
+    "9b 0-3 s: o gancho diz só que você gruda e a aranha não, que é o fato mais conhecido do tema. A surpresa do título (lavar as pernas faz grudar mais) não é dita nem sugerida no começo.",
+    "9e 24,8 s (q07): a fala diz 'her legs' e o quadro mostra só a frigideira, pequena no canto, com um borrão laranja no centro. A perna de aranha não está visível no momento do pagamento, e a comparação frigideira x perna não se lê.",
+    "9e 14,2 s (q04): a 'perna peluda' parece espinha de peixe ou inseto de oito patas, com bolas nas pontas. Quem vê não reconhece uma perna de aranha com pelos, e a gota está cortada no topo, longe dela.",
+    "9f 27,1-31,4 s: a virada do título (perna lavada gruda mais) só fecha em 'stuck harder', aos 31 s, perto de 80% do vídeo. O truque 3 começa aos 23 s, mas o fato mais forte passa do limite de 70%.",
+    "9e 28,4 s (q08): os dois cientistas ocupam o quadro e os braços deles cobrem a perna e o sabonete. O banho, que é a ação da cena, fica escondido atrás.",
+    "9e 21,3 s (q06): a aranha ninja está quase toda escondida atrás do Bit, e a gota fica atrás do joelho dele e da legenda. A fala 'glue barely pulls' não tem imagem que a mostre.",
+    "17,7 s (q05): 'right to the tips' mostra o Bit segurando uma gota gigante cortada pela borda, não a ponta de um pelo. O mecanismo do truque 1 (a gota escorre até a ponta e solta) não fica claro.",
+    "9,8-12,5 s (q03): 'Three tricks, the last from your kitchen' gasta quase 3 s em anúncio. O Bit está pequeno ao lado de uma geladeira que não tem relação com a frigideira prometida.",
+    "3,5 s (q01): em 'Building one' a teia flutua no céu sem apoio, pequena, com uma casinha sem função no gramado. O assunto encolhe logo depois do gancho."
+   ]
+  },
+  {
+   "volta": 3,
+   "reprovado": "nota do juiz 6.8/10. Problemas: 9a 0 s (q00): a teia é um octógono roxo-escuro, opaco e apoiado no chão; no mudo parece guarda-chuva ou escudo. A aranha não está no quadro, e é ela que dá sentido a 'ONLY YOU STICK'.; 9b 0 s (q00): a mão do Bit só encosta na borda de cima da teia, sem fio esticado ne"
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 7.0,
+   "problemas": [
+    "9a/7a, 0 s (q00): a teia está grande e reconhecível, mas a cola não toca a mão. O feixe azul termina numa bolinha solta perto do queixo do Bit e parece um estilingue ou uma ferramenta. Para quem vê mudo, 'mão grudada' não se lê.",
+    "9b, 0 s (q00): o texto diz 'ONLY YOU STICK', mas a aranha, que é o outro lado do contraste, não está no quadro 0. Ela só aparece no plano seguinte (1,6 s). A surpresa do título (lavar as pernas faz grudar mais) também não está no gancho; só há uma pista aos 5,9 s ('Her secret washes off').",
+    "9f, 25,9 a 28,8 s: a virada prometida no título ('the clean legs stuck harder') se completa aos 28,8 s de 36,6 s, cerca de 78% do vídeo. O teto é 70%.",
+    "8,1 a 11,1 s (q03): 'Three tricks. The last is in your kitchen.' gasta 3 s anunciando a lista, sem fato novo, logo no trecho em que o público sai. No q03 a frigideira é pequena e fica meio escondida atrás da mão e do gorro.",
+    "9e, 26,6 s (q08): a perna 'limpa' é idêntica à perna suja dos q04, q06 e q07. Nada mostra que o revestimento saiu, então a virada depende só da fala.",
+    "9e, 13,3 s (q04) e 23,3 s (q07): a cola aparece como gota de água azul, enquanto no q00 e no q06 ela é um fio esticado. O espectador vê água escorrendo, não cola, e o truque antiaderente perde força.",
+    "3,3 a 5,9 s: 'A spider can push it a thousand times per web' usa um 'it' sem referente claro, porque a frase anterior fala de 'spiderwebs'. A palavra 'glue' só é dita aos 12,4 s, embora seja a palavra central do título.",
+    "18,2 a 20,2 s (q06): o fiapo de cola no pé da aranha é minúsculo e parece um tripé. 'Glue pulls less' não se lê no celular e falta a comparação com um puxão forte.",
+    "Método, regra 2: a escada tem contador (One, Two, Three), mas o degrau dois ('careful steps') é fraco e ocupa 4,7 s (15,5 a 20,2 s) logo antes da virada."
+   ]
+  },
+  {
+   "volta": 4,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9a/7a, 0 s (q00): a teia está grande e reconhecível, mas a cola não toca a mão. O feixe azul termina numa bolinha solta perto do queixo do Bit e parece um estilingue ou uma ferramenta. Para quem vê mudo, 'mão grudada' não se lê.; 9b, 0 s (q00): o texto diz 'ONLY YOU S"
+  },
+  {
+   "volta": 5,
+   "nota_juiz": 7.0,
+   "problemas": [
+    "9b, 0 s (q00): texto e fala combinam ('ONLY YOU STICK'), mas a surpresa do título (lavar as pernas faz a aranha grudar mais) não está no quadro 0 e só aparece aos 7 s. É a mesma falha apontada no vídeo do canguru.",
+    "0 s (q00): 'only you stick' só faz sentido em contraste com a aranha, e ela não está no quadro. Quem vê mudo vê só um menino com a mão na teia. A cola nos dedos parece lâminas ou garras azuis.",
+    "7,0-9,8 s contra 22,8-25,6 s: a virada é entregue inteira aos 8 s ('and she sticks more') e repetida aos 23 s ('the clean legs stuck harder') quase com as mesmas palavras. O terceiro degrau perde a surpresa e o 'Whoa' soa falso.",
+    "9e, 3,5 s (q01): a fala abre 'A spider can push that glue', mas o Bit está encostado de lado, com cara de tranquilo, e a aranha está parada. O pingo está atrás da perna dele e parece um vaso de vidro. O empurrão não se lê.",
+    "7,0 s (q02): os pingos de cola têm cauda aberta e parecem peixes caindo do céu. Um deles cobre a vírgula do 1,000, e a legenda 'web.' cobre a boca da aranha.",
+    "14,0 s (q04) e 20,9 s (q06): a perna solta e gigante parece um tronco com espinhos. Sem a aranha junto, quem vê mudo não entende que é uma perna. O pingo no chão parece um vaso.",
+    "17,5 s (q05): a nuvem lilás cobre a metade de baixo da frigideira e a legenda passa sobre a borda dela. O objeto da comparação fica tapado na hora em que é citado.",
+    "9e, 24,4 s (q07): é a hora do pagamento ('stuck harder') e o Bit está com meio sorriso, relaxado, sem parecer puxar. A cola virou um sino azul no pé da perna. O esforço e o 'mais forte' não aparecem, e a pose é quase a mesma de q01.",
+    "25,6-33,6 s: depois da virada vêm 8 s de explicação do solvente e piada (hexane, greasy stuff, plus water, note to self, shampoo). A tensão cai e nada novo aumenta a aposta.",
+    "31,4 s (q09): close do Bit com caderno fechado e lápis, sem aranha, teia ou cola. O plano só segura a piada.",
+    "10,5-17,0 s: os truques 1 e 2 são ditos em frases telegráficas ('One: hairy legs.' / 'Two: she eases each leg out gently.') e têm quase a mesma força. A contagem não sobe até a frigideira."
+   ]
+  },
+  {
+   "volta": 5,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9b, 0 s (q00): texto e fala combinam ('ONLY YOU STICK'), mas a surpresa do título (lavar as pernas faz a aranha grudar mais) não está no quadro 0 e só aparece aos 7 s. É a mesma falha apontada no vídeo do canguru.; 0 s (q00): 'only you stick' só faz sentido em contras"
+  },
+  {
+   "volta": 6,
+   "reprovado": "texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Spider web glue grabs harder on washed spider legs\n1. [gancho] (7 palavras) fala: If you wash sp"
+  }
+ ],
+ "brief_dados": "Dados do canal (2026-12-27):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 7 Shorts novos, mediana 37 views em ~40 h (9.2x a fase da queda, 0.07x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.\n- youtube: mediana 165 views. O que mais funcionou: \"Why does Velcro stick without glue?\" (577 views, 50% assistido); \"How does a cat's tongue clean its fur?\" (542 views, 44% assistido); \"A fish that spits bugs off leaves from 3 meters away\" (446 views, 41% assistido).\n- youtube: o que menos funcionou: \"Why do golf balls have dimples?\" (5); \"Why can a gecko walk up glass?\" (3).\n- youtube: os mais vistos seguram 44.4% do vídeo; os menos vistos, 36.9%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: 9b (leve), 0 s (q00): o texto diz 'KANGAROO TAIL = 5TH LEG' e a fala diz 'your tail walks'. As duas combinam, mas a surpresa maior, a do título (empurra tanto quanto as quatro patas), não aparece no gancho e só chega aos 25 s.; 0 s (q00): a cauda está curta, meio escondida atrás da coxa, e o tênis fica no chão ao lado do pé. Para quem vê mudo, pode parecer só mais uma perna. O apresentador ocupa mais tela que a cauda. A legenda 'If you're a' cobre a mão e o olho dele.; 9e, 26,0 s (q07): na hora do pagamento, a fala já diz 'the front' e a caixa da direita está vazia. Falta o canguru que faz a comparação, e os dois ponteiros são pequenos demais para ler o empate no celular.\n- tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras\n- tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) \n- tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c\nEstrutura de hoje (siga): Contagem: 3 coisas sobre o tema, da menos à mais chocante; a última é a virada\nTeste A/B do gancho, braço B: abra com um cenário na 2ª pessoa ('Se você...'/'Quando você...'/'If you...'/'When you...'), mecanismo_gancho 'cenario_voce'. O resto do vídeo segue as regras.\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): Dogs drink water backward, at roller coaster force | A kangaroo tail pushes as hard as all four legs | How a cat purrs both ways | Hummingbird hover: 80 flaps a second to stay still | Flamingos are born gray, then they put on makeup\nSequência de cenas do último vídeo (não repita): gancho > lista > numero > mascote > revelacao > passos > numero > lista > final",
+ "estrutura": "Contagem: 3 coisas sobre o tema, da menos à mais chocante; a última é a virada",
+ "braco": "B",
+ "skills_roteiro": [
+  "cartoon-3d-short",
+  "humanizer",
+  "metodo-viral-animado"
+ ],
+ "skills_julgamento": [
+  "cartoon-3d-short",
+  "animation-principles",
+  "metodo-viral-animado"
+ ],
+ "skills_faltando": [],
+ "avisos_leves": [],
+ "emoji_animado": true,
+ "metodo": "orbita-25d",
+ "youtube_id": "_hytzoSmq48"
+}

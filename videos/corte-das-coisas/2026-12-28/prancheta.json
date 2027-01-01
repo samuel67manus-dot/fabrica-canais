@@ -1,0 +1,1825 @@
+{
+ "extras": [
+  {
+   "id": "ronco",
+   "porte": "gigante",
+   "jeito": "pesado",
+   "pele": "#6B5B95",
+   "cabelo": "chifres",
+   "cor_cabelo": "#2E2547",
+   "cor_cabeca": "#D9D2E9",
+   "roupa": "pelo",
+   "cor_roupa": "#4A3D73",
+   "cor_detalhe": "#2E2547",
+   "boca_na_barriga": true
+  },
+  {
+   "id": "piloto",
+   "porte": "adulto",
+   "pele": "#E8B88A",
+   "cabelo": "chapeu",
+   "cor_cabelo": "#5A3A22",
+   "cor_cabeca": "#1F3A6E",
+   "barba": "bigode",
+   "roupa": "colete",
+   "cor_roupa": "#24478A",
+   "cor_detalhe": "#F2F2F2"
+  }
+ ],
+ "desenhos": [
+  {
+   "id": "fone",
+   "pecas": [
+    {
+     "d": "M -190 30 C -190 10 -172 2 -170 0 C -160 -240 160 -240 170 0 C 172 2 190 10 190 30 L 190 160 C 190 185 100 185 95 160 L 70 140 L 70 40 L 130 5 C 120 -175 -120 -175 -130 5 L -70 40 L -70 140 L -95 160 C -100 185 -190 185 -190 160 Z",
+     "cor": "#22304A"
+    },
+    {
+     "d": "M -100 -130 C -50 -182 50 -182 100 -130 L 88 -118 C 45 -160 -45 -160 -88 -118 Z",
+     "cor": "#5B7299"
+    },
+    {
+     "d": "M -182 35 C -180 15 -115 15 -112 35 L -112 155 C -115 175 -180 175 -182 155 Z",
+     "cor": "#FF6B35"
+    },
+    {
+     "d": "M 182 35 C 180 15 115 15 112 35 L 112 155 C 115 175 180 175 182 155 Z",
+     "cor": "#FF6B35"
+    },
+    {
+     "d": "M -104 38 L -78 48 C -72 70 -72 112 -78 134 L -104 152 Z",
+     "cor": "#F3D9B1"
+    },
+    {
+     "d": "M 104 38 L 78 48 C 72 70 72 112 78 134 L 104 152 Z",
+     "cor": "#F3D9B1"
+    },
+    {
+     "d": "M -170 45 C -168 32 -152 32 -150 45 L -150 110 C -152 120 -168 120 -170 110 Z",
+     "cor": "#FFA37A"
+    },
+    {
+     "d": "M 136 95 C 136 80 160 80 160 95 C 160 110 136 110 136 95 Z",
+     "cor": "#FFD166"
+    },
+    {
+     "d": "M -64 78 C -46 10 -20 10 0 78 C 20 146 46 146 64 78 L 64 102 C 46 170 20 170 0 102 C -20 34 -46 34 -64 102 Z",
+     "cor": "#FFD166"
+    }
+   ]
+  },
+  {
+   "id": "fone_aberto",
+   "pecas": [
+    {
+     "d": "M -60 -190 L 40 -190 C 150 -180 190 -90 190 0 C 190 90 150 180 40 190 L -60 190 C -150 185 -190 150 -190 100 L -190 -100 C -190 -150 -150 -185 -60 -190 Z",
+     "cor": "#22304A"
+    },
+    {
+     "d": "M -60 -165 L 35 -165 C 130 -155 165 -80 165 0 C 165 80 130 155 35 165 L -60 165 Z",
+     "cor": "#FF6B35"
+    },
+    {
+     "d": "M -60 -140 L 25 -140 C 110 -130 138 -70 138 0 C 138 70 110 130 25 140 L -60 140 Z",
+     "cor": "#FFF1D6"
+    },
+    {
+     "d": "M -170 -100 C -170 -135 -130 -155 -80 -160 L -80 160 C -130 155 -170 135 -170 100 Z",
+     "cor": "#F3D9B1"
+    },
+    {
+     "d": "M -60 -115 L 30 -45 L 30 45 L -60 115 Z",
+     "cor": "#5B7299"
+    },
+    {
+     "d": "M -60 -115 C -35 -60 -35 60 -60 115 Z",
+     "cor": "#A9BBD6"
+    },
+    {
+     "d": "M 30 -55 L 70 -55 L 70 55 L 30 55 Z",
+     "cor": "#3A3A44"
+    },
+    {
+     "d": "M 70 -30 L 88 -30 L 88 30 L 70 30 Z",
+     "cor": "#C9CED8"
+    },
+    {
+     "d": "M 60 -125 L 115 -90 L 100 -65 L 45 -100 Z",
+     "cor": "#1FA37A"
+    },
+    {
+     "d": "M 128 -70 C 128 -95 172 -95 172 -70 C 172 -45 128 -45 128 -70 Z",
+     "cor": "#FFD166"
+    },
+    {
+     "d": "M 140 -70 C 140 -80 160 -80 160 -70 C 160 -60 140 -60 140 -70 Z",
+     "cor": "#22304A"
+    }
+   ]
+  },
+  {
+   "id": "aviao",
+   "pecas": [
+    {
+     "d": "M -190 -110 L -145 -110 L -95 -35 L 110 -35 C 160 -32 190 -5 190 12 C 190 32 160 45 110 45 L 40 45 L -40 130 L -85 130 L -45 45 L -120 40 C -160 35 -170 10 -175 -20 Z",
+     "cor": "#F4F7FB"
+    },
+    {
+     "d": "M -190 -110 L -145 -110 L -95 -35 L -172 -20 Z",
+     "cor": "#FF6B35"
+    },
+    {
+     "d": "M -165 15 L 188 15 C 188 34 158 45 110 45 L -110 41 C -145 38 -158 28 -165 15 Z",
+     "cor": "#3F7CC4"
+    },
+    {
+     "d": "M 40 40 L -40 130 L -85 130 L -45 40 Z",
+     "cor": "#9FB2CC"
+    },
+    {
+     "d": "M -25 65 L 35 65 C 48 65 48 98 35 98 L -25 98 Z",
+     "cor": "#46536B"
+    },
+    {
+     "d": "M 125 -25 C 148 -22 162 -12 168 -3 L 125 -3 Z",
+     "cor": "#22304A"
+    },
+    {
+     "d": "M 70 -20 L 92 -20 L 92 2 L 70 2 Z",
+     "cor": "#22304A"
+    },
+    {
+     "d": "M 30 -20 L 52 -20 L 52 2 L 30 2 Z",
+     "cor": "#22304A"
+    },
+    {
+     "d": "M -10 -20 L 12 -20 L 12 2 L -10 2 Z",
+     "cor": "#22304A"
+    },
+    {
+     "d": "M -50 -20 L -28 -20 L -28 2 L -50 2 Z",
+     "cor": "#22304A"
+    }
+   ]
+  },
+  {
+   "id": "onda",
+   "pecas": [
+    {
+     "d": "M -190 -25 C -160 -155 -95 -155 -63 -25 C -35 85 35 85 63 -25 C 95 -155 160 -155 190 -25 L 190 25 C 160 -100 95 -100 63 25 C 35 135 -35 135 -63 25 C -95 -100 -160 -100 -190 25 Z",
+     "cor": "#5B3FA8"
+    },
+    {
+     "d": "M -182 -15 C -155 -135 -98 -135 -68 -15 C -38 100 38 100 68 -15 C 98 -135 155 -135 182 -15 L 182 0 C 155 -120 98 -120 68 0 C 38 115 -38 115 -68 0 C -98 -120 -155 -120 -182 0 Z",
+     "cor": "#A58BEA"
+    }
+   ]
+  },
+  {
+   "id": "onda_inv",
+   "pecas": [
+    {
+     "d": "M -190 25 C -160 155 -95 155 -63 25 C -35 -85 35 -85 63 25 C 95 155 160 155 190 25 L 190 -25 C 160 100 95 100 63 -25 C 35 -135 -35 -135 -63 -25 C -95 100 -160 100 -190 -25 Z",
+     "cor": "#E8541E"
+    },
+    {
+     "d": "M -182 15 C -155 135 -98 135 -68 15 C -38 -100 38 -100 68 15 C 98 135 155 135 182 15 L 182 0 C 155 120 98 120 68 0 C 38 -115 -38 -115 -68 0 C -98 120 -155 120 -182 0 Z",
+     "cor": "#FFD166"
+    }
+   ]
+  },
+  {
+   "id": "microfone",
+   "pecas": [
+    {
+     "d": "M -80 -110 C -80 -215 80 -215 80 -110 L 80 -10 C 80 50 45 75 20 80 L 20 145 L 90 160 L 90 190 L -90 190 L -90 160 L -20 145 L -20 80 C -45 75 -80 50 -80 -10 Z",
+     "cor": "#22304A"
+    },
+    {
+     "d": "M -65 -110 C -65 -195 65 -195 65 -110 L 65 -55 L -65 -55 Z",
+     "cor": "#C9CED8"
+    },
+    {
+     "d": "M -65 -38 L 65 -38 L 65 -10 C 65 45 30 65 0 65 C -30 65 -65 45 -65 -10 Z",
+     "cor": "#FF6B35"
+    },
+    {
+     "d": "M -58 -135 L 58 -135 L 60 -123 L -60 -123 Z",
+     "cor": "#7D879A"
+    },
+    {
+     "d": "M -64 -100 L 64 -100 L 64 -88 L -64 -88 Z",
+     "cor": "#7D879A"
+    },
+    {
+     "d": "M -6 -172 L 6 -172 L 6 -56 L -6 -56 Z",
+     "cor": "#7D879A"
+    },
+    {
+     "d": "M -16 5 C -16 -15 16 -15 16 5 C 16 25 -16 25 -16 5 Z",
+     "cor": "#FFD166"
+    }
+   ]
+  },
+  {
+   "id": "espuma",
+   "pecas": [
+    {
+     "d": "M -170 -110 C -170 -140 -150 -150 -120 -150 L 130 -150 C 160 -150 175 -135 175 -105 L 175 120 C 175 150 155 160 125 160 L -125 160 C -155 160 -170 145 -170 115 Z",
+     "cor": "#D99A1E"
+    },
+    {
+     "d": "M -155 -105 C -155 -128 -140 -136 -115 -136 L 110 -136 C 135 -136 145 -125 145 -100 L 145 105 C 145 128 130 136 105 136 L -115 136 C -142 136 -155 128 -155 105 Z",
+     "cor": "#FFD25A"
+    },
+    {
+     "d": "M -115 -75 C -115 -105 -65 -105 -65 -75 C -65 -45 -115 -45 -115 -75 Z",
+     "cor": "#C98412"
+    },
+    {
+     "d": "M 20 -85 C 20 -110 60 -110 60 -85 C 60 -60 20 -60 20 -85 Z",
+     "cor": "#C98412"
+    },
+    {
+     "d": "M -40 0 C -40 -35 25 -35 25 0 C 25 35 -40 35 -40 0 Z",
+     "cor": "#C98412"
+    },
+    {
+     "d": "M 75 20 C 75 -5 120 -5 120 20 C 120 45 75 45 75 20 Z",
+     "cor": "#C98412"
+    },
+    {
+     "d": "M -125 70 C -125 45 -80 45 -80 70 C -80 95 -125 95 -125 70 Z",
+     "cor": "#C98412"
+    },
+    {
+     "d": "M 10 95 C 10 75 45 75 45 95 C 45 115 10 115 10 95 Z",
+     "cor": "#C98412"
+    }
+   ]
+  },
+  {
+   "id": "buraco",
+   "pecas": [
+    {
+     "d": "M -195 -50 L -85 -50 C -80 85 80 85 85 -50 L 195 -50 L 195 150 L -195 150 Z",
+     "cor": "#7A4A26"
+    },
+    {
+     "d": "M -195 -50 L -85 -50 L -82 -22 L -195 -22 Z",
+     "cor": "#4FA64A"
+    },
+    {
+     "d": "M 195 -50 L 85 -50 L 82 -22 L 195 -22 Z",
+     "cor": "#4FA64A"
+    },
+    {
+     "d": "M -195 95 L 195 95 L 195 150 L -195 150 Z",
+     "cor": "#5A3419"
+    },
+    {
+     "d": "M -150 40 C -150 22 -115 22 -115 40 C -115 58 -150 58 -150 40 Z",
+     "cor": "#A8743F"
+    },
+    {
+     "d": "M 120 60 C 120 45 150 45 150 60 C 150 75 120 75 120 60 Z",
+     "cor": "#A8743F"
+    }
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "cena": 1,
+   "trecho": "Se você quer silêncio,",
+   "piada": "Dona Lupa pede segredo ao fone gigante, mas ele treme com uma onda de som acesa entre as conchas",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cochicha",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "fone",
+     "x": 750,
+     "y": 1380,
+     "tam": 1.7,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 1,
+   "trecho": "o fone toca som.",
+   "piada": "a onda sai do fone e passa por trás dela, que tenta entender a contradição",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 320,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "coca_cabeca",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_dir",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "onda",
+     "x": 540,
+     "y": 620,
+     "tam": 1.2,
+     "mov": "cruza_dir",
+     "atras": true
+    },
+    {
+     "obj": "fone",
+     "x": 750,
+     "y": 1350,
+     "tam": 1.4,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.1,
+     "x": 480,
+     "y": 480
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "Em 1978,",
+   "piada": "o relógio gira na rua e o ano aparece grande",
+   "fundo": "cdc_rua",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "relogio",
+     "x": 540,
+     "y": 1450,
+     "tam": 1.6,
+     "mov": "gira",
+     "prof": 0.4
+    }
+   ],
+   "numero": {
+    "texto": "1978",
+    "rotulo": "o ano do voo"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "Amar Bose testou um fone",
+   "piada": "Dona Lupa improvisa a poltrona do avião com o sofá da oficina, e o fone chega ao lado",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 320,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "sentado",
+       "rosto": "serio",
+       "vira": 0.1
+      },
+      {
+       "q": 0.45,
+       "corpo": "sentado",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sofa",
+     "x": 320,
+     "y": 1480,
+     "tam": 1.5,
+     "atras": true
+    },
+    {
+     "obj": "fone",
+     "x": 760,
+     "y": 1420,
+     "tam": 1.4,
+     "q": 0.3,
+     "mov": "surge"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "no avião,",
+   "piada": "o avião enorme cruza o céu da rua e ela, pequena na calçada, aponta",
+   "fundo": "cdc_rua",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "segue_dir",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 330,
+     "prof": 0.35,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "admirado",
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.4,
+       "corpo": "aponta_cima",
+       "rosto": "riso",
+       "olha_y": -1.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "aviao",
+     "x": 540,
+     "y": 620,
+     "tam": 2.2,
+     "mov": "cruza_dir"
+    },
+    {
+     "obj": "nuvem",
+     "x": 780,
+     "y": 420,
+     "mov": "flutua",
+     "atras": true
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "e o ronco engoliu a música.",
+   "piada": "o ronco é um monstrão roxo que berra e engole a onda dourada da música pela barriga, enquanto ela tenta puxar de volta",
+   "fundo": "cdc_fabrica",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "ronco",
+     "x": 780,
+     "tam": 0.85,
+     "prof": 0.3,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "grito",
+       "vira": -0.4,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.6,
+       "corpo": "mao_peito",
+       "rosto": "gargalha",
+       "vira": -0.3
+      }
+     ]
+    },
+    {
+     "fig": "host",
+     "x": 280,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.6,
+       "corpo": "encolhe",
+       "rosto": "triste",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "onda_inv",
+     "x": 540,
+     "y": 1320,
+     "tam": 0.8,
+     "q": 0.2,
+     "mov": "cruza_dir",
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "Antes, a saída era",
+   "piada": "nem no banheiro ela escapa: o Ronco espia lá do fundo e ela dá de ombros",
+   "fundo": "cdc_banheiro",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "ronco",
+     "x": 800,
+     "tam": 0.8,
+     "prof": 0.55,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "maroto",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "host",
+     "x": 330,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "serio",
+       "vira": 0.3
+      },
+      {
+       "q": 0.45,
+       "corpo": "da_ombros",
+       "rosto": "fala",
+       "vira": -0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "tapar o ouvido",
+   "piada": "ela tapa o ouvido por causa da panela de pressão que apita na cozinha",
+   "fundo": "cdc_cozinha",
+   "luz": "dia",
+   "quadro": "medio",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 320,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.35,
+       "corpo": "mao_orelha",
+       "rosto": "esforco",
+       "vira": -0.3,
+       "olha_x": -0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "panela_pressao",
+     "x": 750,
+     "y": 1350,
+     "tam": 1.6,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "ou aumentar o volume.",
+   "piada": "o fone incha com o volume, Dona Lupa leva um susto e até o carro lá atrás foge",
+   "fundo": "cdc_rua",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "danca",
+       "rosto": "riso",
+       "vira": 0.4
+      },
+      {
+       "q": 0.5,
+       "corpo": "assusta",
+       "rosto": "grito",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "carro",
+     "x": 540,
+     "y": 1300,
+     "tam": 1.6,
+     "q": 0.3,
+     "mov": "cruza_dir",
+     "prof": 0.5,
+     "atras": true
+    },
+    {
+     "obj": "fone",
+     "x": 750,
+     "y": 1380,
+     "tam": 1.6,
+     "mov": "cresce"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.5,
+     "x": 450,
+     "y": 480
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "Espuma segura bem o som agudo.",
+   "piada": "o passarinho, que canta fino, esbarra na espuma e fica parado em cima dela",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "empurra",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "cintura",
+       "rosto": "fala",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": -0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "espuma",
+     "x": 750,
+     "y": 1410,
+     "tam": 1.6
+    },
+    {
+     "obj": "passaro",
+     "x": 750,
+     "y": 1110,
+     "tam": 0.8,
+     "q": 0.35,
+     "mov": "cai"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "O ronco grave atravessa.",
+   "piada": "o Ronco atravessa a espuma como se ela não existisse e Dona Lupa se encolhe lá atrás",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 190,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "vitoria",
+       "rosto": "riso",
+       "vira": 0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    },
+    {
+     "fig": "ronco",
+     "x": 620,
+     "tam": 0.9,
+     "mov": "vem",
+     "prof": 0.6,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "empurra",
+       "rosto": "bravo",
+       "vira": 0.0
+      },
+      {
+       "q": 0.6,
+       "corpo": "vitoria",
+       "rosto": "gargalha",
+       "vira": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "espuma",
+     "x": 620,
+     "y": 1450,
+     "tam": 2.0,
+     "mov": "treme",
+     "prof": 0.35,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.6,
+     "x": 620,
+     "y": 1660
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "Ali no voo,",
+   "piada": "Dona Lupa voa ao lado do avião, no meio das nuvens",
+   "fundo": "cdc_rua",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "segue_dir",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "dy": -260,
+     "mov": "flutua",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "voa",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "voa",
+       "rosto": "riso",
+       "vira": 0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "nuvem",
+     "x": 500,
+     "y": 480,
+     "tam": 1.3,
+     "mov": "cruza_esq",
+     "atras": true
+    },
+    {
+     "obj": "aviao",
+     "x": 750,
+     "y": 700,
+     "tam": 1.4,
+     "mov": "flutua"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "velocidade",
+     "y": 900
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "Bose rascunhou outra saída:",
+   "piada": "de caneta na mão, ela vê a onda rabiscada ganhar vida e ondular no papel",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 310,
+     "mao_dir": "caneta",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.4
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_dir",
+       "rosto": "fala",
+       "vira": 0.4,
+       "olha_x": 0.9,
+       "olha_y": -0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "pergaminho",
+     "x": 750,
+     "y": 700,
+     "tam": 1.6,
+     "atras": true
+    },
+    {
+     "obj": "onda",
+     "x": 750,
+     "y": 700,
+     "tam": 0.6,
+     "q": 0.2,
+     "mov": "flutua"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "usar som contra som.",
+   "piada": "a onda roxa e a onda laranja correm uma contra a outra e ela, no fundo, tenta se equilibrar",
+   "fundo": "cdc_fabrica",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "host",
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "equilibra",
+       "rosto": "medo",
+       "vira": -0.4,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "salto",
+       "rosto": "admirado",
+       "vira": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "onda",
+     "x": 540,
+     "y": 720,
+     "tam": 1.4,
+     "mov": "cruza_dir"
+    },
+    {
+     "obj": "onda_inv",
+     "x": 540,
+     "y": 720,
+     "tam": 1.4,
+     "mov": "cruza_esq"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "impacto",
+     "q": 0.5,
+     "y": 720
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "Um microfone no fone",
+   "piada": "com o fone cortado ao meio ao lado, ela ergue o microfone que tirou lá de dentro, como um troféu",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 280,
+     "mao_dir": "microfone",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.3
+      },
+      {
+       "q": 0.4,
+       "corpo": "segura_alto",
+       "rosto": "fala",
+       "vira": 0.3,
+       "olha_x": 0.5,
+       "olha_y": -0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "fone_aberto",
+     "x": 750,
+     "y": 1390,
+     "tam": 1.6
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "escuta o ronco que chega.",
+   "piada": "microfone e Dona Lupa espionam juntos o Ronco berrando lá no fundo",
+   "fundo": "cdc_fabrica",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "ronco",
+     "x": 520,
+     "tam": 0.9,
+     "prof": 0.65,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "bravo",
+       "vira": 0.0
+      },
+      {
+       "q": 0.4,
+       "corpo": "assusta",
+       "rosto": "grito",
+       "vira": 0.2
+      }
+     ]
+    },
+    {
+     "fig": "host",
+     "x": 260,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "agacha",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "mao_orelha",
+       "rosto": "maroto",
+       "vira": 0.4,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "microfone",
+     "x": 755,
+     "y": 1370,
+     "tam": 1.6
+    },
+    {
+     "obj": "onda",
+     "x": 600,
+     "y": 720,
+     "tam": 0.9,
+     "q": 0.3,
+     "mov": "cruza_dir",
+     "atras": true
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "O alto-falante toca",
+   "piada": "o miolo do fone enche a tela e o cone treme tocando",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "coisas": [
+    {
+     "obj": "fone_aberto",
+     "x": 540,
+     "y": 690,
+     "tam": 2.2,
+     "mov": "treme"
+    },
+    {
+     "obj": "onda_inv",
+     "x": 540,
+     "y": 1380,
+     "tam": 1.4,
+     "q": 0.4,
+     "mov": "surge"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "uma cópia invertida:",
+   "piada": "no banheiro do espelho, a onda ganha um reflexo de cabeça para baixo",
+   "fundo": "cdc_banheiro",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.5
+      },
+      {
+       "q": 0.45,
+       "corpo": "oferece",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "onda",
+     "x": 750,
+     "y": 760,
+     "tam": 1.4,
+     "mov": "flutua"
+    },
+    {
+     "obj": "onda_inv",
+     "x": 750,
+     "y": 1320,
+     "tam": 1.4,
+     "q": 0.4,
+     "mov": "surge"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "onde a onda sobe,",
+   "piada": "a onda sobe enorme e ela, no meio da cozinha, pula junto",
+   "fundo": "cdc_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "sobe",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "prof": 0.3,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "serio",
+       "vira": 0.4,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.35,
+       "corpo": "salto",
+       "rosto": "riso",
+       "vira": 0.3,
+       "olha_y": -0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "onda",
+     "x": 750,
+     "y": 820,
+     "tam": 1.5,
+     "mov": "sobe"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "a cópia desce.",
+   "piada": "a onda laranja despenca, ela agacha no mesmo compasso e o Ronco se assusta lá no fundo",
+   "fundo": "cdc_fabrica",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "ronco",
+     "x": 520,
+     "tam": 0.75,
+     "prof": 0.65,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "maroto",
+       "vira": 0.2
+      },
+      {
+       "q": 0.45,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.4,
+       "olha_x": 0.7
+      }
+     ]
+    },
+    {
+     "fig": "host",
+     "x": 270,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "aponta_cima",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.4,
+       "corpo": "agacha",
+       "rosto": "fala",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "onda_inv",
+     "x": 755,
+     "y": 1400,
+     "tam": 1.5,
+     "q": 0.15,
+     "mov": "cai"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.5,
+     "x": 750,
+     "y": 1660
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "É como jogar terra",
+   "piada": "ela empurra um torrão de terra teimoso pela calçada até o buraco aberto mais à frente",
+   "fundo": "cdc_rua",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "segue_dir",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 220,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "curva",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.6
+      },
+      {
+       "q": 0.35,
+       "corpo": "empurra",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "buraco",
+     "x": 740,
+     "y": 1400,
+     "tam": 2.0,
+     "prof": 0.35,
+     "atras": true
+    },
+    {
+     "obj": "pedra",
+     "x": 520,
+     "y": 1600,
+     "tam": 1.1,
+     "mov": "treme",
+     "prof": 0.05,
+     "cor": "#7A4A26"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "num buraco do mesmo tamanho.",
+   "piada": "o torrão cai e encaixa certinho no buraco enquanto ela dá o golpe final no ar, lá do fundo",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "mergulho",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 200,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_alto",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "golpeia",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "buraco",
+     "x": 600,
+     "y": 1420,
+     "tam": 2.0
+    },
+    {
+     "obj": "pedra",
+     "x": 600,
+     "y": 1350,
+     "tam": 1.3,
+     "q": 0.3,
+     "mov": "cai",
+     "cor": "#7A4A26"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.6,
+     "x": 600,
+     "y": 1400
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.6
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "Opa, ficou plano.",
+   "piada": "buraco sumiu: ela confere a calçada lisa com a régua e comemora",
+   "fundo": "cdc_rua",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 400,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "curva",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.6,
+       "olha_y": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "vitoria",
+       "rosto": "riso",
+       "vira": 0.1
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "regua",
+     "x": 760,
+     "y": 1620,
+     "tam": 1.2,
+     "gira": 90.0,
+     "prof": 0.1
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "estrelas",
+     "q": 0.5,
+     "x": 400,
+     "y": 560
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "Levou onze anos:",
+   "piada": "a ampulheta gira sozinha na fábrica enquanto o número toma a tela",
+   "fundo": "cdc_fabrica",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "ampulheta",
+     "x": 540,
+     "y": 1480,
+     "tam": 1.6,
+     "mov": "gira",
+     "prof": 0.4
+    }
+   ],
+   "numero": {
+    "texto": "11 ANOS",
+    "rotulo": "do rascunho à loja"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "o primeiro à venda, em 1989,",
+   "piada": "o fone fica exposto na oficina como em vitrine, o ano aparece e as moedas já caem no chão",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "fone",
+     "x": 540,
+     "y": 1450,
+     "tam": 2.0,
+     "mov": "balanca",
+     "prof": 0.3
+    },
+    {
+     "obj": "moedas",
+     "x": 820,
+     "y": 1640,
+     "tam": 0.8,
+     "q": 0.5,
+     "mov": "cai",
+     "prof": 0.05
+    }
+   ],
+   "numero": {
+    "texto": "1989",
+    "rotulo": "o fone chega à venda"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "foi para pilotos.",
+   "piada": "o piloto de bigode vem do fundo da rua e festeja o fone, com o avião passando atrás",
+   "fundo": "cdc_rua",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "piloto",
+     "x": 290,
+     "mov": "vem",
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_testa",
+       "rosto": "serio",
+       "vira": 0.2
+      },
+      {
+       "q": 0.5,
+       "corpo": "vitoria",
+       "rosto": "gargalha",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "aviao",
+     "x": 540,
+     "y": 560,
+     "tam": 1.3,
+     "mov": "cruza_dir",
+     "atras": true
+    },
+    {
+     "obj": "fone",
+     "x": 750,
+     "y": 1380,
+     "tam": 1.6,
+     "mov": "balanca"
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "O motor continua roncando",
+   "piada": "o Ronco berra com tudo e Dona Lupa se espreguiça, sem se abalar",
+   "fundo": "cdc_fabrica",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "ronco",
+     "x": 780,
+     "tam": 0.85,
+     "prof": 0.3,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "bravo",
+       "vira": -0.4,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "assusta",
+       "rosto": "grito",
+       "vira": -0.4,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "host",
+     "x": 280,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "serio",
+       "vira": 0.4,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "espreguica",
+       "rosto": "maroto",
+       "vira": -0.2
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "do mesmo jeito.",
+   "piada": "a panela de pressão também continua tremendo e ela só dá de ombros",
+   "fundo": "cdc_cozinha",
+   "luz": "dia",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 320,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.4,
+       "corpo": "da_ombros",
+       "rosto": "fala",
+       "vira": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "panela_pressao",
+     "x": 750,
+     "y": 1350,
+     "tam": 1.6,
+     "mov": "treme"
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "O silêncio que você ouve",
+   "piada": "rosto em paz total, até ela abrir um olho e piscar para você",
+   "fundo": "cdc_banheiro",
+   "luz": "dia",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "host",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "dorme",
+       "vira": 0.0
+      },
+      {
+       "q": 0.55,
+       "corpo": "aponta_voce",
+       "rosto": "piscada",
+       "vira": 0.1,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cena": 10,
+   "trecho": "é o fone tocando som.",
+   "piada": "de volta à oficina: ela apresenta o fone que treme com a onda acesa e pede segredo, emendando no começo",
+   "fundo": "cdc_oficina",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "oferece",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.6,
+       "corpo": "cochicha",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "fone",
+     "x": 750,
+     "y": 1380,
+     "tam": 1.7,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.3
+    }
+   ]
+  }
+ ]
+}

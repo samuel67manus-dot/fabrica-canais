@@ -1,0 +1,407 @@
+{
+ "titulo": "Soluço: sua garganta tranca em 35 milésimos",
+ "descricao": "Soluço por dentro: o diafragma dá um tranco e a garganta fecha cerca de 35 milésimos de segundo depois.\nFaça um soluço falso em casa e veja de onde sai o \"hic\". A função dele ainda é um mistério, e uma das hipóteses passa pelo girino.",
+ "tags": [
+  "soluço",
+  "por que temos soluço",
+  "diafragma",
+  "glote",
+  "cordas vocais",
+  "girino",
+  "corpo humano",
+  "como funciona"
+ ],
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "fala": "Quando você soluça, sua garganta tranca.",
+   "texto": "SOLUÇO TRANCA: 35 MILÉSIMOS",
+   "destaque": "35",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🔒",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Testa agora: puxa o ar pela boca e tranca a garganta no meio.",
+   "texto": "Faça um soluço falso",
+   "destaque": "falso",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Puxe o ar",
+    "Tranque a garganta"
+   ],
+   "icone": "🔒",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Sentiu a batida? Opa, soluço falso! Ignora o girino ali.",
+   "texto": "HIC! A garganta bateu",
+   "destaque": "HIC!",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "😮",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "No de verdade, degrau um: o diafragma dá um tranco pra baixo. Dois: o ar entra correndo.",
+   "texto": "Degraus 1 e 2: no peito",
+   "destaque": "peito",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "1: diafragma desce",
+    "2: ar entra correndo"
+   ],
+   "icone": "🫁",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "Três: as cordas vocais fecham a porta. Em trinta e cinco milésimos.",
+   "texto": "Degrau 3: garganta fechada",
+   "destaque": "fechada",
+   "numero": {
+    "valor": 35.0,
+    "unidade": "milésimos de segundo",
+    "prefixo": "",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🚪",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "comparacao",
+   "fala": "Uma piscada leva pelo menos cem.",
+   "texto": "Mais rápido que piscar",
+   "destaque": "rápido",
+   "numero": null,
+   "a": {
+    "rotulo": "Garganta tranca (ms)",
+    "valor": 35.0
+   },
+   "b": {
+    "rotulo": "Piscada, no mínimo (ms)",
+    "valor": 100.0
+   },
+   "itens": [],
+   "icone": "👁️",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "O hic é essa batida.",
+   "texto": "HIC! = garganta batendo",
+   "destaque": "HIC!",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🔊",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Pra quê? Ninguém sabe ao certo. Uma hipótese aponta aquele girino.",
+   "texto": "Hipótese: herança do girino",
+   "destaque": "girino",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐸",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Ele fecha a garganta pra água não entrar no pulmão.",
+   "texto": "Garganta trancada, água barrada",
+   "destaque": "barrada",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Água entra na boca",
+    "Garganta fecha",
+    "Pulmão fica seco"
+   ],
+   "icone": "💧",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "E com nove semanas, o feto já pode soluçar.",
+   "texto": "Soluço antes de nascer",
+   "destaque": "antes",
+   "numero": {
+    "valor": 9.0,
+    "unidade": "semanas de gestação",
+    "prefixo": "",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "👶",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "final",
+   "fala": "Então talvez um comando de girino ainda mande na sua garganta.",
+   "texto": "Um girino no seu soluço?",
+   "destaque": "girino",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐸",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  }
+ ],
+ "fontes": [
+  "https://www.nature.com/articles/news990819-12",
+  "https://www.news-medical.net/health/What-Causes-Hiccups.aspx",
+  "https://www.scientificamerican.com/article/what-causes-hiccups/",
+  "https://bmjopengastro.bmj.com/content/9/1/e000918",
+  "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100706",
+  "https://sites.dartmouth.edu/dujs/?p=1372",
+  "https://dc2.philarchive.org/rec/STRAPH",
+  "https://www.news-medical.net/news/20191112/Hiccups-in-a-newborn-could-mean-their-brains-are-developing-say-researchers.aspx"
+ ],
+ "palavra_chave": "soluço",
+ "mecanismo_gancho": "cenario_voce",
+ "ganchos_alternativos": [
+  "Sua garganta tranca em 35 milésimos.",
+  "O hic é sua garganta batendo.",
+  "Por que o soluço tranca sua garganta?",
+  "O soluço nasce no peito e bate na garganta."
+ ],
+ "hashtags": [
+  "#soluço",
+  "#corpohumano",
+  "#comofunciona"
+ ],
+ "legenda_tiktok": "Soluço: por que a garganta tranca e faz \"hic\"? Teste um soluço falso e conheça a hipótese do girino",
+ "pauta": "Por dentro do soluço: o diafragma dá um tranco e a glote fecha de repente",
+ "roteiro_por": "claude-code",
+ "nota_retencao": 10.0,
+ "motivos": [],
+ "duracao": 39.325,
+ "nota_juiz": 8.1,
+ "juiz_versao": "v1",
+ "juiz": {
+  "nota": 8.1,
+  "problemas": [
+   "9b 0 s (q00): o texto 'SOLUÇO TRANCA: 35 MILÉSIMOS' não diz O QUE tranca. Falta 'garganta', a palavra da surpresa, e quem vê mudo lê uma frase truncada. A cabeça em corte com o cadeado ajuda, mas o texto e a fala não dizem a mesma coisa.",
+   "9c 0-2,8 s: a frase do gancho está inteira, mas só fecha em 2,83 s, um pouco acima dos 2,5 s. O resultado ('sua garganta tranca') só começa em 1,3 s.",
+   "0 s (q00): o título cobre a testa e o topo da cabeça em corte, que é o objeto do assunto.",
+   "10,7 s (q03): a legenda 'verdade,' cai sobre a base dos pulmões, colada no diafragma, que é o que o plano precisa mostrar.",
+   "14,3 s (q04): a legenda 'o ar' cobre a língua e a boca, bem no caminho do ar que a fala descreve.",
+   "32,2 s (q09): a legenda 'E com' cobre o rosto do feto, que é a revelação do plano. O '9' aparece sem unidade: nove o quê?",
+   "35,8 s (q10): a legenda 'Então talvez' cobre a boca e a entrada da garganta da cabeça de baixo, no plano que compara os dois cadeados.",
+   "9e 21,5 s (q06): a fala é sobre a piscada e a tela mostra uma ampulheta no banheiro, sem nenhum olho. A comparação 35 x 100 não aparece lado a lado.",
+   "10,4-18,2 s: o trecho dos três degraus fica didático. 'No de verdade, degrau um:' é frase travada, e o 35 do título só é dito em 18,2 s.",
+   "17,9 s, 25,0 s e 38,8 s (q05, q07, q11): a mesma cabeça com o cadeado fechado, na mesma oficina, volta muitas vezes. No meio do vídeo a imagem perde força.",
+   "26,4-28,6 s: 'Uma hipótese aponta aquele girino' soa acadêmico na hora da virada, que chega em 27,1 s (69% do vídeo), no limite dos 70%."
+  ],
+  "correcoes": "1) Texto do quadro 0: trocar por 'SUA GARGANTA TRANCA' na linha 1 e 'EM 35 MILÉSIMOS' na linha 2, sem cobrir a cabeça em corte. A palavra soluço já está na fala e na legenda.\n2) Encurtar o gancho para fechar em até 2,5 s: 'Você soluça e sua garganta tranca.' ou 'Quando você soluça, a garganta tranca.'\n3) Trocar 'No de verdade, degrau um: o diafragma dá um tranco pra baixo.' por 'No de verdade, um: o diafragma dá um tranco.' Isso adianta o 35 e a virada em cerca de 1 s.\n4) Na piscada, mostrar um olho gigante fechando no lugar da ampulheta, com '35 x 100' na tela: o cadeado já fechado enquanto a pálpebra ainda desce.\n5) Nos planos de 10,4 s, 14,0 s, 32,0 s e 35,2 s, pôr o objeto acima da faixa da legenda. Diafragma, boca e rosto do feto têm de ficar livres.\n6) No plano do 9, escrever 'semanas de gestação' embaixo do número desde o início.\n7) Virada mais direta: trocar 'Uma hipótese aponta aquele girino.' por 'Uma pista: aquele girino.' Manter 'talvez' no fim, para não vender a hipótese como certeza.\n8) Em 'Pra quê?' e 'Ninguém sabe ao certo', variar a imagem: em vez de repetir a cabeça com o cadeado fechado, mostrar a apresentadora com uma chave que não serve no cadeado, ou o girino já passando atrás dela.\nManter: o teste em casa, 'Ignora o girino ali' voltando como resposta, os três passos contados e o último quadro igual ao primeiro.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 8.0,
+  "segurar": 8.0,
+  "angulo": 9.0,
+  "loop": 8.5
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "nota_juiz": 6.8,
+   "problemas": [
+    "9f 29,9 s: a resposta (o girino) só é dita a 77% do vídeo, depois do limite de 70% (27,5 s). O título já promete o girino, e quem veio por ele espera 30 s.",
+    "9b 0 s (q00): o texto 'SOLUÇO TRANCA A GARGANTA' é legível e casa com a fala, mas a palavra que cria a surpresa, 'girino', não está escrita nem dita no gancho. Sem ela, é um fato morno.",
+    "9c 0-3,3 s: a frase do gancho só termina em 3,3 s, acima dos 2,5 s. O primeiro 1,3 s é só 'Quando você soluça,', sem o resultado. É o mesmo defeito apontado no último vídeo.",
+    "7b 3,3-7 s (q01, q02): o cenário vai de oficina para banheiro e cozinha dentro dos 6 s iniciais. Em 3,6 s a cabeça cortada e o cadeado somem e fica só o rosto da apresentadora.",
+    "9e 3,6 s (q01): na fala 'Testa agora:' ela está de mãos na cintura, sorrindo. Não aponta para quem assiste nem mostra garganta, boca ou ar.",
+    "9e 7,1 s (q02): na entrada de 'Opa, soluço falso!' os dois personagens estão parados, pequenos no terço de baixo, sem HIC! nem pulo visível. A recompensa do teste começa fraca.",
+    "9e 17,9 s (q05): a legenda diz 'vocais fecham' e as duas abas aparecem abertas, com a seta de ar passando livre. O fechamento, que é o ponto central, não está no desenho nesse instante.",
+    "28,6 s (q08): o bebê na barriga parece um filhote de bicho, com tufo que lembra orelha e cordão que lembra rabo. Lê-se mal no celular e quase metade da tela embaixo é piso vazio.",
+    "32,1 s (q09): a legenda cobre a boca do girino e o cadeado está no peito da apresentadora, meio tapado pela mão. Não dá para ver que é a garganta dele que fecha.",
+    "8,1-10,9 s (q03): 'Essa trava talvez tenha um dono antigo' é vaga e não informa nada. No quadro 10,7 s só se vê um pedaço da cauda do girino na borda, então a pista passa despercebida.",
+    "23,6-27,3 s (q07): 3,7 s seguidos de pergunta e 'Ninguém sabe ao certo.', com ela só coçando o queixo e depois dando de ombros, sem objeto do assunto. O ritmo cai antes da virada.",
+    "Método viral, regra 2: o meio não tem escada nem contador. Teste, diafragma, 35 milésimos, piscar e bebê vêm como fatos em fila, sem o espectador saber em que degrau está."
+   ]
+  },
+  {
+   "volta": 1,
+   "reprovado": "nota do juiz 6.8/10. Problemas: 9f 29,9 s: a resposta (o girino) só é dita a 77% do vídeo, depois do limite de 70% (27,5 s). O título já promete o girino, e quem veio por ele espera 30 s.; 9b 0 s (q00): o texto 'SOLUÇO TRANCA A GARGANTA' é legível e casa com a fala, mas a palavra que cria a surpresa"
+  },
+  {
+   "volta": 2,
+   "nota_juiz": 7.8,
+   "problemas": [
+    "9b/9c 0-2,9 s (q00): a fala 'Se você soluça, trava feito um girino' não diz O QUE trava. 'Garganta', que está no título e dá sentido ao cadeado, só é dita em cerca de 5-6 s. O texto 'SOLUÇO: TRAVA DE GIRINO' também fica enigmático para quem vê mudo. A frase fecha em 2,9 s, um pouco além dos 2,5 s.",
+    "9a 0 s (q00): a cabeça em corte com o cadeado está grande e clara, mas o girino, que é a surpresa, está pequeno no alto. A mão, a seta e o cadeado cobrem parte dele, e no celular ele parece um peixe.",
+    "9f 26,7-31,6 s (q08): o girino do gancho some da fala por quase 24 s. Só volta aos 26,7 s (68% do vídeo), e a explicação dele (fecha a garganta para a água não entrar no pulmão) cai entre 72% e 80%, no limite do aceitável.",
+    "3,6-7,8 s (q01, q02): o teste em casa tem resultado fraco. A fala manda trancar a garganta de propósito e conclui 'soluço falso!', sem dizer o que a pessoa deve sentir. O resultado estranho que a estrutura de hoje pede não aparece.",
+    "7b 6,6-10,1 s (q02): em 3,5 s o cenário vai de oficina para cozinha, rua e fábrica. Em q02 a garganta some e ficam só a apresentadora e o balão HIC!, logo depois do gancho.",
+    "9e 28,7 s (q08): a fala já diz 'ele fecha', mas o girino aparece inteiro e sorrindo, sem corte nem cadeado. A imagem da garganta trancada chega depois da palavra.",
+    "14,9-22,6 s (q05, q06): são dois números seguidos (35 e 100 milésimos) com relógio e ampulheta. A comparação é boa, mas a frase dos 35 milésimos se parte em três planos e o plano de 'depois,' (q05) não acrescenta informação.",
+    "34,7-36,4 s (q10): 'Se a hipótese estiver certa,' é uma ressalva de 1,7 s com só a apresentadora e a lupa na rua, sem girino nem garganta. A energia cai logo antes da frase final."
+   ]
+  },
+  {
+   "volta": 2,
+   "reprovado": "nota do juiz 7.8/10. Problemas: 9b/9c 0-2,9 s (q00): a fala 'Se você soluça, trava feito um girino' não diz O QUE trava. 'Garganta', que está no título e dá sentido ao cadeado, só é dita em cerca de 5-6 s. O texto 'SOLUÇO: TRAVA DE GIRINO' também fica enigmático para quem vê mudo. A frase fecha em 2"
+  },
+  {
+   "volta": 3,
+   "reprovado": "texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Soluço: sua garganta tranca igual à de um girino\n1. [gancho] (7 palavras) fala: Se você soluça, "
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 7.8,
+   "problemas": [
+    "9c 0-3,3 s (cenas 1 e 2): a frase do gancho está completa, mas só termina perto de 3,3 s, acima dos 2,5 s. 'Quando você soluça,' gasta 1,3 s antes da surpresa. O texto do quadro 0 (q00) já entrega 'SOLUÇO TRANCA SUA GARGANTA', o que atenua.",
+    "9b 0 s (q00): o número que dá força ao título (35 milésimos) não está na fala nem no texto do gancho. Ele só aparece em 16,7 s. 'Tranca sua garganta' é claro, mas sem o tamanho do absurdo.",
+    "0 s (q00): a legenda 'Quando você soluça,' passa por cima da boca e da língua da cabeça em corte, encostada no cadeado, que é o detalhe do gancho.",
+    "11 s (q03): a legenda 'três degraus.' cobre o diafragma, a peça que a fala seguinte vai apresentar. O texto também sai em dobro: '3 degraus até o hic' em cima e 'três degraus.' embaixo.",
+    "9,2-21,4 s: a escada é anunciada com '3', mas em q04 ('Segundo,') não há número de degrau na tela. Quem vê mudo não sabe em que passo está.",
+    "16,2-19,3 s (q05): 'Terceiro: trinta e cinco milésimos de segundo depois, as cordas vocais fecham a porta' separa o degrau da ação por 3,1 s de número. É o trecho mais lento, bem no clímax da explicação.",
+    "29,4 s (q08): na palavra 'girino' a apresentadora aponta para a parede, acima do bicho, e o girino aparece cortado na borda direita. A maior surpresa do vídeo não é o centro do plano.",
+    "27,6 s: o girino entra sem nada plantado antes. Ele sustenta a virada e a última frase, mas não há pista dele nos primeiros 15 s.",
+    "36,8 s (q10): a cauda do girino fica atrás do rosto da cabeça em corte e a metade de baixo do quadro é chão vazio. A comparação 'parentes' fica confusa. A garganta também aparece aberta, sem mostrar o fechamento que os dois têm em comum."
+   ]
+  },
+  {
+   "volta": 4,
+   "reprovado": "nota do juiz 7.8/10. Problemas: 9c 0-3,3 s (cenas 1 e 2): a frase do gancho está completa, mas só termina perto de 3,3 s, acima dos 2,5 s. 'Quando você soluça,' gasta 1,3 s antes da surpresa. O texto do quadro 0 (q00) já entrega 'SOLUÇO TRANCA SUA GARGANTA', o que atenua.; 9b 0 s (q00): o número que"
+  },
+  {
+   "volta": 5,
+   "nota_juiz": 8.1,
+   "problemas": [
+    "9b 0 s (q00): o texto 'SOLUÇO TRANCA: 35 MILÉSIMOS' não diz O QUE tranca. Falta 'garganta', a palavra da surpresa, e quem vê mudo lê uma frase truncada. A cabeça em corte com o cadeado ajuda, mas o texto e a fala não dizem a mesma coisa.",
+    "9c 0-2,8 s: a frase do gancho está inteira, mas só fecha em 2,83 s, um pouco acima dos 2,5 s. O resultado ('sua garganta tranca') só começa em 1,3 s.",
+    "0 s (q00): o título cobre a testa e o topo da cabeça em corte, que é o objeto do assunto.",
+    "10,7 s (q03): a legenda 'verdade,' cai sobre a base dos pulmões, colada no diafragma, que é o que o plano precisa mostrar.",
+    "14,3 s (q04): a legenda 'o ar' cobre a língua e a boca, bem no caminho do ar que a fala descreve.",
+    "32,2 s (q09): a legenda 'E com' cobre o rosto do feto, que é a revelação do plano. O '9' aparece sem unidade: nove o quê?",
+    "35,8 s (q10): a legenda 'Então talvez' cobre a boca e a entrada da garganta da cabeça de baixo, no plano que compara os dois cadeados.",
+    "9e 21,5 s (q06): a fala é sobre a piscada e a tela mostra uma ampulheta no banheiro, sem nenhum olho. A comparação 35 x 100 não aparece lado a lado.",
+    "10,4-18,2 s: o trecho dos três degraus fica didático. 'No de verdade, degrau um:' é frase travada, e o 35 do título só é dito em 18,2 s.",
+    "17,9 s, 25,0 s e 38,8 s (q05, q07, q11): a mesma cabeça com o cadeado fechado, na mesma oficina, volta muitas vezes. No meio do vídeo a imagem perde força.",
+    "26,4-28,6 s: 'Uma hipótese aponta aquele girino' soa acadêmico na hora da virada, que chega em 27,1 s (69% do vídeo), no limite dos 70%."
+   ]
+  },
+  {
+   "volta": 5,
+   "reprovado": "nota do juiz 8.1/10. Problemas: 9b 0 s (q00): o texto 'SOLUÇO TRANCA: 35 MILÉSIMOS' não diz O QUE tranca. Falta 'garganta', a palavra da surpresa, e quem vê mudo lê uma frase truncada. A cabeça em corte com o cadeado ajuda, mas o texto e a fala não dizem a mesma coisa.; 9c 0-2,8 s: a frase do gancho"
+  },
+  {
+   "volta": 6,
+   "nota_juiz": 7.8,
+   "problemas": [
+    "9b 0 s (q00): o texto 'SOLUÇO TRANCA SUA GARGANTA' é claro e combina com a fala, mas não traz os 35 milésimos do título. O número só aparece em 17,2 s, e o gancho fica sem a parte mais surpreendente.",
+    "9c 0-2,8 s: a frase do gancho só se completa em 2,8 s, um pouco além do limite de 2,5 s. O começo 'Quando você soluça,' ainda não diz nada de novo.",
+    "0 s (q00) e 37,8 s (q11): a legenda passa por cima da boca e do queixo da cabeça em corte, perto da garganta, que é o que o espectador precisa ver.",
+    "7b 2,8-3,5 s (q01): ainda no gancho, a cabeça com o cadeado some. Entram a apresentadora posando e um girino sem explicação, com a legenda em cima dele, e o cenário já troca para a cozinha.",
+    "9e 7,0 s (q02): em 'Sentiu a batida?' o plano mostra só o rosto e a mão na orelha. O gesto é de ouvir, não de sentir, e a garganta não aparece no momento em que o teste dá resultado.",
+    "17,4 s (q05): o '35' gigante aparece sem unidade neste quadro, e a legenda cobre a parte de baixo do relógio. Quem vê mudo não sabe se são segundos ou milésimos.",
+    "20,9 s (q06): '35x100' parece uma multiplicação. A explicação 'milésimos: garganta x piscada' é pequena para o celular, e a legenda encosta no olho.",
+    "9e 27,8 s (q08): a fala já diz 'Ele fecha', mas o girino aparece inteiro e sorrindo, sem corte e sem cadeado. O fechamento só entra depois da palavra.",
+    "31,3 s (q09): a legenda 'E com' cobre a testa do feto, que já é pequeno na tela. O texto repete a palavra: '9 semanas' e embaixo 'semanas de gestação'. O desenho do feto lembra um bichinho e se entende mal.",
+    "30,9-34,1 s: o feto entra logo depois da resposta do girino sem ligação dita. A fala não explica por que isso reforça a pista, e o trecho soa como um fato solto."
+   ]
+  },
+  {
+   "volta": 6,
+   "reprovado": "nota do juiz 7.8/10. Problemas: 9b 0 s (q00): o texto 'SOLUÇO TRANCA SUA GARGANTA' é claro e combina com a fala, mas não traz os 35 milésimos do título. O número só aparece em 17,2 s, e o gancho fica sem a parte mais surpreendente.; 9c 0-2,8 s: a frase do gancho só se completa em 2,8 s, um pouco alé"
+  }
+ ],
+ "brief_dados": "Dados do canal (2026-12-31):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 10 Shorts novos, mediana 82 views em ~40 h (1.3x a fase da queda, 0.36x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.\n- youtube: mediana 30 views. O que mais funcionou: \"Por que a bolha de sabão é redonda?\" (959 views, 38% assistido); \"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" (399 views, 53% assistido); \"Super cola não seca: ela endurece quando você molha\" (234 views).\n- youtube: o que menos funcionou: \"O fone toca mais som para te dar silêncio\" (0); \"O fone toca mais som para te dar silêncio\" (0).\n- youtube: os mais vistos seguram 37.9% do vídeo; os menos vistos, 38.8%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: 9c 0-3,3 s (q00, q01): a frase do gancho só termina em 3,3 s, e o 'Por segundo!', que dá o tamanho do absurdo, só entra depois. O texto do quadro 0 diz 'QUIETO? TREME 32 MIL VEZES', sem a unidade: 32 mil vezes em quanto tempo?; 7a 0 s (q00): 'quartzo', a palavra-chave do título, não está dita nem escrita no 1º segundo. Só aparece na fala em 7,7 s. O objeto (relógio) está grande e claro.; 7b 3,3-6,9 s (q01, q02): ainda no gancho, o cenário troca de oficina para rua, cozinha e oficina, e o relógio some no close de 'Errado.' em 6,8 s, que mostra só o rosto da apresentadora.\n- tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e\n- tendência (2026-12-26): Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois.\n- tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal.\nEstrutura de hoje (siga): Teste em casa: 'faz isso agora' e o resultado estranho, depois a explicação\nTeste A/B do gancho, braço B: abra com um cenário na 2ª pessoa ('Se você...'/'Quando você...'/'If you...'/'When you...'), mecanismo_gancho 'cenario_voce'. O resto do vídeo segue as regras.\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): Seu ouvido faz onda num líquido com um osso de 3 mm | Super cola fica líquida até encontrar água | Relógio de quartzo treme 32 mil vezes a cada tique | O fone toca mais som para te dar silêncio | Vela reacende sem tocar no pavio: o fogo vem pela fumaça\nSequência de cenas do último vídeo (não repita): gancho > passos > revelacao > numero > lista > numero > comparacao > revelacao > passos > final",
+ "estrutura": "Teste em casa: 'faz isso agora' e o resultado estranho, depois a explicação",
+ "braco": "B",
+ "skills_roteiro": [
+  "cartoon-3d-short",
+  "humanizer",
+  "metodo-viral-animado"
+ ],
+ "skills_julgamento": [
+  "cartoon-3d-short",
+  "animation-principles",
+  "metodo-viral-animado"
+ ],
+ "skills_faltando": [],
+ "avisos_leves": [],
+ "emoji_animado": true,
+ "metodo": "orbita-25d",
+ "youtube_id": "QMjEfX4cv1A"
+}

@@ -1,0 +1,3141 @@
+{
+ "elenco": [
+  {
+   "id": "heroi",
+   "porte": "adulto",
+   "pele": "#E8B98F",
+   "cabelo": "coroa",
+   "cor_cabelo": "#7A4A26",
+   "cor_cabeca": "#F2C230",
+   "roupa": "armadura",
+   "cor_roupa": "#2F5DA8",
+   "cor_detalhe": "#F2C230",
+   "capa": "#D8342B"
+  },
+  {
+   "id": "irmao",
+   "porte": "adulto",
+   "jeito": "nervoso",
+   "pele": "#F0C49C",
+   "cabelo": "curto",
+   "cor_cabelo": "#D9622B",
+   "cor_cabeca": "#D9622B",
+   "roupa": "tunica",
+   "cor_roupa": "#F28C28",
+   "cor_detalhe": "#6B3E1E"
+  },
+  {
+   "id": "merlin",
+   "porte": "adulto",
+   "jeito": "sereno",
+   "pele": "#E6BE9A",
+   "cabelo": "gorro",
+   "cor_cabelo": "#E8E8E8",
+   "cor_cabeca": "#1FA39A",
+   "barba": "longa",
+   "roupa": "manto",
+   "cor_roupa": "#1FA39A",
+   "cor_detalhe": "#F2E6C0"
+  },
+  {
+   "id": "nobre",
+   "porte": "adulto",
+   "jeito": "pesado",
+   "pele": "#D9A47A",
+   "cabelo": "capacete",
+   "cor_cabelo": "#5A3A22",
+   "cor_cabeca": "#B8C0C8",
+   "barba": "cheia",
+   "roupa": "armadura",
+   "cor_roupa": "#B23A2E",
+   "cor_detalhe": "#E8D9B0"
+  },
+  {
+   "id": "irma",
+   "porte": "adulto",
+   "jeito": "sereno",
+   "pele": "#E8BFA0",
+   "cabelo": "longo",
+   "cor_cabelo": "#1E1A1A",
+   "cor_cabeca": "#1E1A1A",
+   "roupa": "vestido",
+   "cor_roupa": "#F2EBDD",
+   "cor_detalhe": "#C22F4A"
+  }
+ ],
+ "desenhos": [
+  {
+   "id": "espada_pedra",
+   "pecas": [
+    {
+     "d": "M -175 180 C -185 90 -130 30 -60 20 L 50 12 C 130 22 180 90 175 180 Z",
+     "cor": "#8A949C"
+    },
+    {
+     "d": "M -175 180 C -180 130 -150 90 -110 80 C -60 110 -70 150 -60 180 Z",
+     "cor": "#6C767F"
+    },
+    {
+     "d": "M -34 48 C -20 32 20 32 34 48 C 20 62 -20 62 -34 48 Z",
+     "cor": "#3A4148"
+    },
+    {
+     "d": "M -17 48 L -17 -112 L 17 -112 L 17 48 Z",
+     "cor": "#E4EEF5"
+    },
+    {
+     "d": "M -4 44 L -4 -112 L 4 -112 L 4 44 Z",
+     "cor": "#A9BCCB"
+    },
+    {
+     "d": "M -14 -172 L 14 -172 L 14 -128 L -14 -128 Z",
+     "cor": "#7A3E22"
+    },
+    {
+     "d": "M -68 -132 L 68 -132 L 68 -106 L -68 -106 Z",
+     "cor": "#F2C230"
+    },
+    {
+     "d": "M 0 -200 C 12 -200 20 -192 20 -182 C 20 -172 12 -164 0 -164 C -12 -164 -20 -172 -20 -182 C -20 -192 -12 -200 0 -200 Z",
+     "cor": "#F2C230"
+    },
+    {
+     "d": "M 40 90 L 130 90 L 130 100 L 40 100 Z M 40 115 L 140 115 L 140 125 L 40 125 Z M 40 140 L 110 140 L 110 150 L 40 150 Z",
+     "cor": "#3A4148"
+    }
+   ]
+  },
+  {
+   "id": "bainha",
+   "pecas": [
+    {
+     "d": "M -44 -170 L 44 -170 L 34 120 C 28 160 12 185 0 194 C -12 185 -28 160 -34 120 Z",
+     "cor": "#C22F2F"
+    },
+    {
+     "d": "M -52 -180 L 52 -180 L 49 -130 L -49 -130 Z",
+     "cor": "#F2C230"
+    },
+    {
+     "d": "M -36 100 L 36 100 C 30 155 12 185 0 196 C -12 185 -30 155 -36 100 Z",
+     "cor": "#F2C230"
+    },
+    {
+     "d": "M -44 -40 L 44 -40 L 42 -14 L -42 -14 Z",
+     "cor": "#F2C230"
+    },
+    {
+     "d": "M 0 -112 L 20 -85 L 0 -58 L -20 -85 Z",
+     "cor": "#7FE3D0"
+    },
+    {
+     "d": "M 0 10 L 18 40 L 0 70 L -18 40 Z",
+     "cor": "#7FE3D0"
+    },
+    {
+     "d": "M 44 -120 C 120 -110 125 10 42 0 L 42 -20 C 90 -15 88 -90 44 -98 Z",
+     "cor": "#7A4A26"
+    }
+   ]
+  },
+  {
+   "id": "mesa",
+   "pecas": [
+    {
+     "d": "M -190 -30 C -190 -64 -105 -90 0 -90 C 105 -90 190 -64 190 -30 L 190 0 C 188 20 165 35 140 43 L 130 140 L 95 140 L 90 54 C 40 62 -40 62 -90 54 L -95 140 L -130 140 L -140 43 C -165 35 -188 20 -190 0 Z",
+     "cor": "#7A4A26"
+    },
+    {
+     "d": "M -180 -30 C -180 -60 -99 -84 0 -84 C 99 -84 180 -60 180 -30 C 180 0 99 24 0 24 C -99 24 -180 0 -180 -30 Z",
+     "cor": "#2E8B57"
+    },
+    {
+     "d": "M 0 -30 L 178 -24 L 150 0 Z M 0 -30 L 85 17 L 20 23 Z M 0 -30 L -60 20 L -120 9 Z M 0 -30 L -165 -8 L -178 -32 Z M 0 -30 L -145 -61 L -85 -76 Z M 0 -30 L -20 -83 L 45 -81 Z M 0 -30 L 100 -74 L 150 -59 Z",
+     "cor": "#F2E6C0"
+    },
+    {
+     "d": "M -42 -30 C -42 -38 -23 -44 0 -44 C 23 -44 42 -38 42 -30 C 42 -22 23 -16 0 -16 C -23 -16 -42 -22 -42 -30 Z",
+     "cor": "#C22F2F"
+    }
+   ]
+  },
+  {
+   "id": "tavola",
+   "pecas": [
+    {
+     "d": "M 0 -180 C 99 -180 180 -99 180 0 C 180 99 99 180 0 180 C -99 180 -180 99 -180 0 C -180 -99 -99 -180 0 -180 Z",
+     "cor": "#7A4A26"
+    },
+    {
+     "d": "M 0 -160 C 88 -160 160 -88 160 0 C 160 88 88 160 0 160 C -88 160 -160 88 -160 0 C -160 -88 -88 -160 0 -160 Z",
+     "cor": "#2E8B57"
+    },
+    {
+     "d": "M 0 0 L 155 0 L 143 59 Z M 0 0 L 110 110 L 59 143 Z M 0 0 L 0 155 L -59 143 Z M 0 0 L -110 110 L -143 59 Z M 0 0 L -155 0 L -143 -59 Z M 0 0 L -110 -110 L -59 -143 Z M 0 0 L 0 -155 L 59 -143 Z M 0 0 L 110 -110 L 143 -59 Z",
+     "cor": "#F2E6C0"
+    },
+    {
+     "d": "M 0 -46 C 25 -46 46 -25 46 0 C 46 25 25 46 0 46 C -25 46 -46 25 -46 0 C -46 -25 -25 -46 0 -46 Z",
+     "cor": "#C22F2F"
+    },
+    {
+     "d": "M 0 -20 C 11 -20 20 -11 20 0 C 20 11 11 20 0 20 C -11 20 -20 11 -20 0 C -20 -11 -11 -20 0 -20 Z",
+     "cor": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "bebe",
+   "pecas": [
+    {
+     "d": "M -170 20 C -150 -60 -110 -120 -40 -120 C 60 -120 140 -50 170 20 C 165 110 110 150 0 150 C -110 150 -165 110 -170 20 Z",
+     "cor": "#8A5A2E"
+    },
+    {
+     "d": "M -140 15 C -110 -60 -80 -90 -30 -90 C 50 -90 110 -40 140 15 Z",
+     "cor": "#F2EBDD"
+    },
+    {
+     "d": "M -30 -90 C 0 -90 25 -65 25 -35 C 25 -5 0 20 -30 20 C -60 20 -85 -5 -85 -35 C -85 -65 -60 -90 -30 -90 Z",
+     "cor": "#E8B98F"
+    },
+    {
+     "d": "M -65 -78 L -72 -132 L -46 -106 L -30 -142 L -14 -106 L 12 -132 L 5 -78 Z",
+     "cor": "#F2C230"
+    },
+    {
+     "d": "M -60 -40 C -54 -30 -46 -30 -40 -40 C -44 -24 -56 -24 -60 -40 Z M -20 -40 C -14 -30 -6 -30 0 -40 C -4 -24 -16 -24 -20 -40 Z",
+     "cor": "#3B2A1A"
+    },
+    {
+     "d": "M -145 20 C -60 -20 60 -20 145 20 C 120 75 -120 75 -145 20 Z",
+     "cor": "#2F5DA8"
+    },
+    {
+     "d": "M -170 20 C -80 65 80 65 170 20 C 165 110 110 150 0 150 C -110 150 -165 110 -170 20 Z",
+     "cor": "#B87B3E"
+    },
+    {
+     "d": "M -150 82 C -70 112 70 112 150 82 L 142 98 C 70 128 -70 128 -142 98 Z",
+     "cor": "#7A4A26"
+    }
+   ]
+  },
+  {
+   "id": "espada_partida",
+   "pecas": [
+    {
+     "d": "M -24 90 L -24 -30 L -8 -10 L 4 -46 L 14 -18 L 24 -40 L 24 90 Z",
+     "cor": "#DCE8F0"
+    },
+    {
+     "d": "M 26 -80 L 34 -160 L 64 -198 L 78 -150 L 72 -66 L 58 -88 L 48 -58 L 38 -92 Z",
+     "cor": "#DCE8F0"
+    },
+    {
+     "d": "M -78 84 L 78 84 L 78 112 L -78 112 Z",
+     "cor": "#F2C230"
+    },
+    {
+     "d": "M -16 112 L 16 112 L 16 170 L -16 170 Z",
+     "cor": "#7A3E22"
+    },
+    {
+     "d": "M 0 158 C 14 158 24 167 24 178 C 24 190 14 198 0 198 C -14 198 -24 190 -24 178 C -24 167 -14 158 0 158 Z",
+     "cor": "#F2C230"
+    }
+   ]
+  },
+  {
+   "id": "mao_lago",
+   "pecas": [
+    {
+     "d": "M -62 180 C -52 120 -40 70 -30 25 L 30 25 C 40 70 52 120 62 180 Z",
+     "cor": "#E9FBF7"
+    },
+    {
+     "d": "M -16 -48 L -16 -168 L 0 -198 L 16 -168 L 16 -48 Z",
+     "cor": "#D7F1FF"
+    },
+    {
+     "d": "M -13 -40 L 13 -40 L 13 45 L -13 45 Z",
+     "cor": "#7A3E22"
+    },
+    {
+     "d": "M -66 -58 L 66 -58 L 66 -32 L -66 -32 Z",
+     "cor": "#F2C230"
+    },
+    {
+     "d": "M -34 -22 C -20 -32 24 -32 36 -20 C 44 0 40 26 28 36 L -28 36 C -42 24 -44 -4 -34 -22 Z",
+     "cor": "#F0C8A8"
+    },
+    {
+     "d": "M -34 -8 L 20 -8 L 20 -3 L -34 -3 Z M -34 8 L 20 8 L 20 13 L -34 13 Z",
+     "cor": "#C99470"
+    },
+    {
+     "d": "M -130 172 C -80 148 80 148 130 172 C 80 198 -80 198 -130 172 Z",
+     "cor": "#5FC9C0"
+    }
+   ]
+  },
+  {
+   "id": "mao_vazia",
+   "pecas": [
+    {
+     "d": "M -62 180 C -52 110 -40 50 -30 0 L 30 0 C 40 50 52 110 62 180 Z",
+     "cor": "#E9FBF7"
+    },
+    {
+     "d": "M -34 10 C -44 -20 -50 -50 -84 -78 C -80 -100 -58 -96 -40 -66 L -46 -150 C -44 -170 -24 -170 -20 -150 L -14 -90 L -10 -174 C -6 -192 12 -192 14 -174 L 14 -90 L 26 -160 C 32 -176 48 -172 48 -154 L 40 -80 L 58 -126 C 66 -138 80 -132 76 -114 C 66 -60 52 -20 34 10 Z",
+     "cor": "#F0C8A8"
+    },
+    {
+     "d": "M -38 0 L 38 0 L 42 24 L -42 24 Z",
+     "cor": "#F2C230"
+    },
+    {
+     "d": "M -130 172 C -80 148 80 148 130 172 C 80 198 -80 198 -130 172 Z",
+     "cor": "#5FC9C0"
+    }
+   ]
+  }
+ ],
+ "ambiente": "amb_mata",
+ "planos": [
+  {
+   "batida": 1,
+   "trecho_pt": "Você nasceu como o Rei Arthur:",
+   "trecho_en": "You were born as King Arthur:",
+   "piada": "a galinha cochila ao lado da pedra; o rei invade pela lateral com a espada enorme e acaba com o sossego",
+   "fundo": "mata",
+   "luz": "noite",
+   "quadro": "corpo",
+   "moldura": true,
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 520,
+     "mov": "entra_esq",
+     "mao_dir": "espada",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_alto",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_x": 0.5,
+       "olha_y": -0.6
+      },
+      {
+       "q": 0.5,
+       "corpo": "vitoria",
+       "rosto": "maroto",
+       "vira": -0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "pedra",
+     "x": 850,
+     "y": 1550,
+     "tam": 1.5,
+     "prof": 0.15,
+     "atras": true
+    },
+    {
+     "obj": "galinha",
+     "x": 240,
+     "y": 1550,
+     "tam": 0.9,
+     "q": 0.4,
+     "mov": "treme",
+     "prof": 0.3,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.45
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    },
+    {
+     "nome": "brilho",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 1,
+   "trecho_pt": "só você tira a espada.",
+   "trecho_en": "one sword obeys only you.",
+   "piada": "ele gira a espada como brinquedo; atrás, o nobre fortão não acredita",
+   "fundo": "mata",
+   "luz": "noite",
+   "quadro": "medio",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "nobre",
+     "x": 800,
+     "prof": 0.35,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "desconfia",
+       "vira": -0.5,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 370,
+     "mao_dir": "espada",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "equilibra",
+       "rosto": "admirado",
+       "vira": 0.3
+      },
+      {
+       "q": 0.45,
+       "corpo": "segura_frente",
+       "rosto": "piscada",
+       "vira": 0.5,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.45,
+     "x": 930,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 2,
+   "trecho_pt": "Você é filho de rei,",
+   "trecho_en": "You're a king's son,",
+   "piada": "ele acha uma coroa e não sabe de quem é: tenta devolver; Merlin espia do fundo do pátio",
+   "fundo": "castelo",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "merlin",
+     "x": 850,
+     "prof": 0.45,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": -0.5,
+       "olha_x": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 470,
+     "mao_dir": "coroa",
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "oferece",
+       "rosto": "susto",
+       "vira": 0.1,
+       "olha_y": 0.4
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.1
+    },
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 2,
+   "trecho_pt": "mas ninguém te conta.",
+   "trecho_en": "but nobody tells you.",
+   "piada": "os dois cochicham lá atrás; ele estica a orelha e eles disfarçam",
+   "fundo": "castelo",
+   "luz": "noite",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "merlin",
+     "x": 650,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cochicha",
+       "rosto": "maroto",
+       "vira": 0.6,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.55,
+       "corpo": "bracos_cruzados",
+       "rosto": "serio",
+       "vira": 0.1,
+       "olha_y": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "nobre",
+     "x": 910,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "susto",
+       "vira": -0.6,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.55,
+       "corpo": "da_ombros",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 300,
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.6,
+       "corpo": "da_ombros",
+       "rosto": "triste",
+       "vira": -0.2
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.6,
+     "x": 330,
+     "y": 470
+    }
+   ]
+  },
+  {
+   "batida": 3,
+   "trecho_pt": "Merlin te esconde,",
+   "trecho_en": "Merlin hides you",
+   "piada": "o mago foge clareira adentro na ponta dos pés, carregando um cesto",
+   "fundo": "clareira",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "parada",
+   "moldura": true,
+   "atores": [
+    {
+     "fig": "merlin",
+     "x": 500,
+     "mov": "vai",
+     "prof": 0.55,
+     "mao_dir": "bebe",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "carrega",
+       "rosto": "desconfia",
+       "vira": -0.6,
+       "olha_x": -0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "carrega",
+       "rosto": "medo",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "arvore",
+     "x": 900,
+     "y": 1450,
+     "tam": 4.5,
+     "prof": 0.45
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.2
+    },
+    {
+     "nome": "passo",
+     "q": 0.6
+    }
+   ]
+  },
+  {
+   "batida": 3,
+   "trecho_pt": "ainda bebê,",
+   "trecho_en": "as a baby",
+   "piada": "o bebê dorme no cesto, mas já de coroa: péssimo disfarce",
+   "fundo": "clareira",
+   "luz": "noite",
+   "quadro": "close",
+   "coisas": [
+    {
+     "obj": "bebe",
+     "x": 540,
+     "y": 680,
+     "tam": 2.7,
+     "mov": "balanca"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "zzz",
+     "q": 0.2,
+     "x": 790,
+     "y": 380
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "batida": 3,
+   "trecho_pt": "com um cavaleiro.",
+   "trecho_en": "with a knight.",
+   "piada": "o brutamontes de armadura recebe o cesto e entra em pânico; no fundo, uma espada largada",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "nobre",
+     "mao_dir": "bebe",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "susto",
+       "vira": 0.2,
+       "olha_y": 0.6
+      },
+      {
+       "q": 0.5,
+       "corpo": "carrega",
+       "rosto": "medo",
+       "vira": -0.3,
+       "olha_y": 0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "espada",
+     "x": 880,
+     "y": 1450,
+     "tam": 0.9,
+     "prof": 0.4,
+     "atras": true,
+     "cor": "#E8A05A"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.4,
+     "x": 760,
+     "y": 520
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 4,
+   "trecho_pt": "Um dia, seu irmão de criação",
+   "trecho_en": "One day, your foster brother",
+   "piada": "o irmão chega todo pomposo ao torneio e saca... o nada",
+   "fundo": "aldeia_medieval",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "segue_dir",
+   "atores": [
+    {
+     "fig": "nobre",
+     "x": 860,
+     "prof": 0.5,
+     "mao_dir": "lanca",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "bravo",
+       "vira": -0.5,
+       "olha_x": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "irmao",
+     "x": 420,
+     "mov": "entra_esq",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "maroto",
+       "vira": 0.5
+      },
+      {
+       "q": 0.55,
+       "corpo": "golpeia",
+       "rosto": "grito",
+       "vira": 0.6
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.2
+    },
+    {
+     "nome": "assobio",
+     "q": 0.55
+    }
+   ]
+  },
+  {
+   "batida": 4,
+   "trecho_pt": "esquece a espada",
+   "trecho_en": "forgets his sword",
+   "piada": "ele olha a mão vazia e tapa a testa",
+   "fundo": "aldeia_medieval",
+   "luz": "dia",
+   "quadro": "close",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "irmao",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "oferece",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.4,
+       "corpo": "mao_testa",
+       "rosto": "susto",
+       "vira": -0.2
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.4,
+     "x": 850,
+     "y": 440
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 4,
+   "trecho_pt": "em casa.",
+   "trecho_en": "at home.",
+   "piada": "a espada ficou no chão da sala e a galinha virou dona dela",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "coisas": [
+    {
+     "obj": "espada",
+     "x": 400,
+     "y": 1500,
+     "tam": 2.4,
+     "prof": 0.1,
+     "cor": "#E8A05A"
+    },
+    {
+     "obj": "galinha",
+     "x": 720,
+     "y": 1550,
+     "tam": 1.6,
+     "mov": "balanca",
+     "prof": 0.05
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "zzz",
+     "q": 0.2,
+     "x": 830,
+     "y": 1180
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "batida": 5,
+   "trecho_pt": "Você acha outra,",
+   "trecho_en": "You find another,",
+   "piada": "ele espia por entre os carvalhos e dá com uma espada dando sopa lá no fundo",
+   "fundo": "bosque",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 300,
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": -0.4,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_dir",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "espada_pedra",
+     "x": 780,
+     "y": 1450,
+     "tam": 2.0,
+     "prof": 0.45,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "estrelas",
+     "q": 0.45,
+     "x": 780,
+     "y": 1130
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 5,
+   "trecho_pt": "presa numa pedra,",
+   "trecho_en": "stuck in a stone,",
+   "piada": "a pedra com a espada fincada até o meio cresce no gramado e toma a tela",
+   "fundo": "bosque",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "orbita",
+   "coisas": [
+    {
+     "obj": "espada_pedra",
+     "x": 540,
+     "y": 1550,
+     "tam": 3.8,
+     "mov": "cresce",
+     "prof": 0.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "batida": 5,
+   "trecho_pt": "e puxa.",
+   "trecho_en": "and pull.",
+   "piada": "prepara uma força enorme e a espada sai fácil como faca na manteiga",
+   "fundo": "bosque",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 480,
+     "mao_dir": "espada",
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": 0.4,
+       "olha_y": 0.6
+      },
+      {
+       "q": 0.4,
+       "corpo": "segura_alto",
+       "rosto": "susto",
+       "vira": 0.2,
+       "olha_y": -0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "pedra",
+     "x": 770,
+     "y": 1550,
+     "tam": 1.6,
+     "prof": 0.05
+    },
+    {
+     "obj": "arvore",
+     "x": 160,
+     "y": 1450,
+     "tam": 4.5,
+     "prof": 0.5,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "impacto",
+     "q": 0.4
+    },
+    {
+     "tipo": "poeira",
+     "q": 0.42,
+     "x": 770
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 6,
+   "trecho_pt": "Opa.",
+   "trecho_en": "Oops.",
+   "piada": "cara de quem quebrou o vaso da avó",
+   "fundo": "bosque",
+   "luz": "dia",
+   "quadro": "close",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": -0.4,
+       "olha_x": -0.8
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "batida": 7,
+   "trecho_pt": "Na pedra está escrito:",
+   "trecho_en": "The stone says",
+   "piada": "só agora ele se inclina para ler o aviso gravado na pedra, e leva a mão à testa",
+   "fundo": "bosque",
+   "luz": "dia",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 300,
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.6
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_testa",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "pedra",
+     "x": 790,
+     "y": 1420,
+     "tam": 2.6,
+     "prof": 0.05
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.5,
+     "x": 520,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 7,
+   "trecho_pt": "quem tirar é rei.",
+   "trecho_en": "whoever pulls out this sword is king.",
+   "piada": "o irmão e o nobre se curvam atrás; ele procura o rei em volta e é ele",
+   "fundo": "bosque",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "afasta",
+   "atores": [
+    {
+     "fig": "irmao",
+     "x": 210,
+     "prof": 0.35,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "reverencia",
+       "rosto": "admirado",
+       "vira": 0.5
+      }
+     ]
+    },
+    {
+     "fig": "nobre",
+     "x": 880,
+     "prof": 0.35,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": -0.5,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "reverencia",
+       "rosto": "serio",
+       "vira": -0.5
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "mao_dir": "espada",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "da_ombros",
+       "rosto": "desconfia",
+       "vira": -0.6,
+       "olha_x": -0.9
+      },
+      {
+       "q": 0.55,
+       "corpo": "mao_peito",
+       "rosto": "susto",
+       "vira": 0.2
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 8,
+   "trecho_pt": "Os nobres puxam,",
+   "trecho_en": "Grown lords pull",
+   "piada": "a espada voltou à pedra: um puxa a espada e o outro puxa quem puxa",
+   "fundo": "mata",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "irmao",
+     "x": 190,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": 0.5
+      }
+     ]
+    },
+    {
+     "fig": "nobre",
+     "x": 450,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": 0.5
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 920,
+     "prof": 0.45,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "maroto",
+       "vira": -0.5,
+       "olha_x": -0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "espada_pedra",
+     "x": 720,
+     "y": 1550,
+     "tam": 1.6,
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.4,
+     "x": 400
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 8,
+   "trecho_pt": "suam,",
+   "trecho_en": "and sweat,",
+   "piada": "o rosto do nobre espremido, pingando",
+   "fundo": "mata",
+   "luz": "noite",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "nobre",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "forca",
+       "rosto": "esforco",
+       "vira": 0.3
+      },
+      {
+       "q": 0.45,
+       "corpo": "mao_testa",
+       "rosto": "triste",
+       "vira": -0.3
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.1,
+     "x": 760,
+     "y": 520
+    },
+    {
+     "tipo": "treme"
+    }
+   ]
+  },
+  {
+   "batida": 8,
+   "trecho_pt": "e ela nem treme.",
+   "trecho_en": "and it doesn't even wobble.",
+   "piada": "o nobre desaba tonto, a espada segue firme e a galinha dorme encostada na pedra",
+   "fundo": "mata",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "nobre",
+     "x": 850,
+     "prof": 0.35,
+     "caido": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "esforco"
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "espada_pedra",
+     "x": 380,
+     "y": 1550,
+     "tam": 1.8,
+     "prof": 0.1
+    },
+    {
+     "obj": "galinha",
+     "x": 650,
+     "y": 1600,
+     "tam": 0.9,
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "tonto",
+     "x": 850,
+     "y": 1330
+    },
+    {
+     "tipo": "zzz",
+     "q": 0.3,
+     "x": 730,
+     "y": 1400
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo"
+    }
+   ]
+  },
+  {
+   "batida": 9,
+   "trecho_pt": "Você vira rei,",
+   "trecho_en": "They crown you,",
+   "piada": "coroado, ele dança; todos aplaudem e a galinha assiste da primeira fila",
+   "fundo": "castelo",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "afasta",
+   "atores": [
+    {
+     "fig": "merlin",
+     "x": 200,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bate_palma",
+       "rosto": "riso",
+       "vira": 0.5,
+       "olha_x": 0.7
+      }
+     ]
+    },
+    {
+     "fig": "irmao",
+     "x": 880,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bate_palma",
+       "rosto": "triste",
+       "vira": -0.5,
+       "olha_x": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "reverencia",
+       "rosto": "maroto",
+       "vira": 0.2
+      },
+      {
+       "q": 0.4,
+       "corpo": "danca",
+       "rosto": "riso",
+       "vira": -0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "galinha",
+     "x": 800,
+     "y": 1600,
+     "tam": 0.9,
+     "prof": 0.05
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "estrelas",
+     "q": 0.4,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 9,
+   "trecho_pt": "e numa luta",
+   "trecho_en": "then the sword",
+   "piada": "o adversário surge do fundo entre os pinheiros e ele arma o golpe",
+   "fundo": "pinheiros",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "nobre",
+     "x": 770,
+     "mov": "vem",
+     "prof": 0.6,
+     "mao_dir": "machado",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_alto",
+       "rosto": "grito",
+       "vira": -0.4,
+       "olha_x": -0.6
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 290,
+     "mao_dir": "espada",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "serio",
+       "vira": 0.6,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.6,
+       "corpo": "golpeia",
+       "rosto": "grito",
+       "vira": 0.6,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.6
+    }
+   ]
+  },
+  {
+   "batida": 9,
+   "trecho_pt": "a espada quebra.",
+   "trecho_en": "snaps in a fight.",
+   "piada": "sobra um toco de espada; o olhar dele diz tudo",
+   "fundo": "pinheiros",
+   "luz": "noite",
+   "quadro": "medio",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 330,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.35,
+       "corpo": "encolhe",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "espada_partida",
+     "x": 780,
+     "y": 650,
+     "tam": 2.1,
+     "q": 0.2,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "impacto",
+     "q": 0.3
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 10,
+   "trecho_pt": "A famosa Excalibur é outra:",
+   "trecho_en": "The famous Excalibur is a different sword,",
+   "piada": "ele chuta o toco velho para longe e fica de mão vazia, pensando",
+   "fundo": "clareira",
+   "luz": "noite",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "merlin",
+     "x": 860,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "serio",
+       "vira": -0.5,
+       "olha_x": -0.6
+      },
+      {
+       "q": 0.6,
+       "corpo": "chama",
+       "rosto": "maroto",
+       "vira": -0.5,
+       "olha_x": -0.6
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 400,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chuta",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.6,
+       "olha_y": 0.6
+      },
+      {
+       "q": 0.55,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "espada_partida",
+     "x": 650,
+     "y": 1560,
+     "tam": 0.9,
+     "q": 0.1,
+     "mov": "cruza_dir"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    },
+    {
+     "nome": "pop",
+     "q": 0.55
+    }
+   ]
+  },
+  {
+   "batida": 10,
+   "trecho_pt": "vem de um lago.",
+   "trecho_en": "from a lake.",
+   "piada": "um braço sai da água oferecendo a espada nova; ele quase cai para trás",
+   "fundo": "rio",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "sobe",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 270,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "agacha",
+       "rosto": "desconfia",
+       "vira": 0.6,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "assusta",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "mao_lago",
+     "x": 760,
+     "y": 1400,
+     "tam": 1.9,
+     "q": 0.25,
+     "mov": "sobe",
+     "prof": 0.35
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.3,
+     "x": 760,
+     "y": 1480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 11,
+   "trecho_pt": "Seus cavaleiros sentam",
+   "trecho_en": "Your knights sit",
+   "piada": "todos correm para pegar lugar; a galinha já guardou o dela",
+   "fundo": "castelo",
+   "luz": "noite",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "nobre",
+     "x": 780,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "empurra",
+       "rosto": "bravo",
+       "vira": -0.5,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "sentado",
+       "rosto": "maroto",
+       "vira": -0.3
+      }
+     ]
+    },
+    {
+     "fig": "irmao",
+     "x": 320,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "empurra",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "sentado",
+       "rosto": "riso",
+       "vira": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "galinha",
+     "x": 550,
+     "y": 1500,
+     "tam": 1.5
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 11,
+   "trecho_pt": "numa mesa redonda",
+   "trecho_en": "at a round table",
+   "piada": "a mesa desaba no pátio e o rei a apresenta como garçom",
+   "fundo": "castelo",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 270,
+     "prof": 0.3,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chama",
+       "rosto": "riso",
+       "vira": 0.5
+      },
+      {
+       "q": 0.5,
+       "corpo": "oferece",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.7,
+       "olha_y": 0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "mesa",
+     "x": 640,
+     "y": 1550,
+     "tam": 2.0,
+     "q": 0.2,
+     "mov": "cai",
+     "prof": 0.05
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.45,
+     "x": 640
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 11,
+   "trecho_pt": "de 50 lugares.",
+   "trecho_en": "with 50 chairs.",
+   "piada": "visto de longe, só três vieram: sobra mesa e falta amigo",
+   "fundo": "castelo",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "afasta",
+   "atores": [
+    {
+     "fig": "nobre",
+     "x": 250,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "conta_segredo",
+       "rosto": "desconfia",
+       "vira": 0.4
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "prof": 0.45,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": -0.5,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "coca_cabeca",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    },
+    {
+     "fig": "irmao",
+     "x": 830,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "da_ombros",
+       "rosto": "triste",
+       "vira": -0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "mesa",
+     "x": 540,
+     "y": 1550,
+     "tam": 3.0,
+     "mov": "cresce",
+     "prof": 0.15
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 12,
+   "trecho_pt": "Outro livro",
+   "trecho_en": "Another book",
+   "piada": "atrás da mesa da biblioteca, ele abre um livro e arregala os olhos",
+   "fundo": "biblioteca",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 400,
+     "prof": 0.2,
+     "mao_dir": "livro",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_y": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "livro",
+     "x": 780,
+     "y": 1330,
+     "tam": 1.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 12,
+   "trecho_pt": "já conta 150.",
+   "trecho_en": "says 150.",
+   "piada": "a mesma mesa incha e empurra o rei para o canto da clareira",
+   "fundo": "clareira",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "afasta",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 180,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "empurra",
+       "rosto": "esforco",
+       "vira": 0.6,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    },
+    {
+     "fig": "irmao",
+     "x": 860,
+     "prof": 0.55,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": -0.5,
+       "olha_x": -0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "mesa",
+     "x": 640,
+     "y": 1500,
+     "tam": 4.4,
+     "mov": "cresce",
+     "prof": 0.25
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.3
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 13,
+   "trecho_pt": "E um padre inglês jura",
+   "trecho_en": "And one English priest swears",
+   "piada": "o pergaminho dele não acaba mais; o rei escuta e não acredita",
+   "fundo": "redacao",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 330,
+     "prof": 0.2,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.55,
+       "corpo": "bracos_cruzados",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "pergaminho",
+     "x": 790,
+     "y": 650,
+     "tam": 2.2,
+     "mov": "cresce"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "batida": 13,
+   "trecho_pt": "que cabem 1.600.",
+   "trecho_en": "it seats 1,600.",
+   "piada": "a mesa agora cobre a colina inteira; as casas somem atrás dela",
+   "fundo": "colina_verde",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "mesa",
+     "x": 540,
+     "y": 1500,
+     "tam": 6.5,
+     "mov": "cresce",
+     "prof": 0.3
+    },
+    {
+     "obj": "casa",
+     "x": 880,
+     "y": 1300,
+     "tam": 2.5,
+     "prof": 0.7,
+     "atras": true
+    }
+   ],
+   "numero": {
+    "texto": "1600",
+    "rotulo_pt": "lugares na mesa, segundo Layamon",
+    "rotulo_en": "seats at the table, says Layamon"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 14,
+   "trecho_pt": "Mas seu maior poder",
+   "trecho_en": "But your greatest power",
+   "piada": "pose de herói na beira do penhasco, com a espada cercada de brilho",
+   "fundo": "penhasco",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "sobe",
+   "ceu": [
+    "raios"
+   ],
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 520,
+     "mao_dir": "espada",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "serio",
+       "vira": -0.3
+      },
+      {
+       "q": 0.4,
+       "corpo": "segura_alto",
+       "rosto": "grito",
+       "vira": 0.3,
+       "olha_y": -0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "pedra",
+     "x": 870,
+     "y": 1450,
+     "tam": 2.0,
+     "prof": 0.4,
+     "atras": true
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 14,
+   "trecho_pt": "não é a espada.",
+   "trecho_en": "isn't the sword.",
+   "piada": "ele larga a espada, que voa na cara do espectador, e dá de ombros",
+   "fundo": "penhasco",
+   "luz": "noite",
+   "quadro": "medio",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 420,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "empurra",
+       "rosto": "maroto",
+       "vira": 0.4,
+       "olha_x": 0.6
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "piscada",
+       "vira": 0.1
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "espada",
+     "x": 760,
+     "y": 700,
+     "tam": 1.4,
+     "gira": 180.0,
+     "q": 0.15,
+     "mov": "voa_camera"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.15
+    }
+   ]
+  },
+  {
+   "batida": 15,
+   "trecho_pt": "É a bainha:",
+   "trecho_en": "It's the scabbard:",
+   "piada": "a capa da espada cresce na tela com entrada de estrela de cinema",
+   "fundo": "forja",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "orbita",
+   "coisas": [
+    {
+     "obj": "bainha",
+     "x": 540,
+     "y": 640,
+     "tam": 2.6,
+     "mov": "cresce"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "estrelas",
+     "q": 0.3,
+     "y": 520
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "batida": 15,
+   "trecho_pt": "com ela,",
+   "trecho_en": "wear it,",
+   "piada": "ele abraça a bainha como ursinho de pelúcia",
+   "fundo": "forja",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "irmao",
+     "x": 860,
+     "prof": 0.4,
+     "mao_dir": "martelo",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "desconfia",
+       "vira": -0.5,
+       "olha_x": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 440,
+     "mao_dir": "bainha",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_x": 0.6
+      },
+      {
+       "q": 0.4,
+       "corpo": "mao_peito",
+       "rosto": "riso",
+       "vira": -0.2
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 15,
+   "trecho_pt": "você nunca perde sangue.",
+   "trecho_en": "and you never lose blood.",
+   "piada": "chovem flechas e ele dança no meio, intacto; o nobre atrás se esconde no escudo",
+   "fundo": "pinheiros",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "nobre",
+     "x": 850,
+     "prof": 0.45,
+     "mao_dir": "escudo",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": -0.4,
+       "olha_y": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 440,
+     "mao_esq": "bainha",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "danca",
+       "rosto": "maroto",
+       "vira": 0.4
+      },
+      {
+       "q": 0.5,
+       "corpo": "bate_palma",
+       "rosto": "gargalha",
+       "vira": -0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "flecha",
+     "x": 540,
+     "y": 500,
+     "tam": 0.7,
+     "mov": "chove",
+     "atras": true
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.1
+    },
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 16,
+   "trecho_pt": "Sua irmã",
+   "trecho_en": "So your own sister",
+   "piada": "ela sai de mansinho com a bainha enquanto ele dorme em pé atrás",
+   "fundo": "ponte",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "segue_dir",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 240,
+     "prof": 0.45,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "dorme_em_pe",
+       "rosto": "dorme",
+       "vira": 0.2
+      }
+     ]
+    },
+    {
+     "fig": "irma",
+     "x": 650,
+     "mov": "anda_dir",
+     "mao_dir": "bainha",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": -0.5,
+       "olha_x": -0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "segura_dir",
+       "rosto": "maroto",
+       "vira": 0.5
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "zzz",
+     "x": 320,
+     "y": 1000
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "batida": 16,
+   "trecho_pt": "joga a bainha",
+   "trecho_en": "throws it",
+   "piada": "ela arremessa a bainha direto na câmera",
+   "fundo": "ponte",
+   "luz": "noite",
+   "quadro": "medio",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "irma",
+     "x": 400,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "bravo",
+       "vira": 0.4,
+       "olha_x": 0.6
+      },
+      {
+       "q": 0.35,
+       "corpo": "golpeia",
+       "rosto": "grito",
+       "vira": 0.5,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "bainha",
+     "x": 740,
+     "y": 700,
+     "tam": 1.2,
+     "gira": 220.0,
+     "q": 0.35,
+     "mov": "voa_camera"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 16,
+   "trecho_pt": "num lago.",
+   "trecho_en": "in a lake.",
+   "piada": "tchibum: ele chega tarde, de mão estendida, e a bainha afunda",
+   "fundo": "rio",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 260,
+     "mov": "entra_esq",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "aponta_dir",
+       "rosto": "grito",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.6,
+       "corpo": "mao_testa",
+       "rosto": "triste",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "bainha",
+     "x": 760,
+     "y": 1400,
+     "tam": 1.2,
+     "ate": 0.55,
+     "mov": "cai",
+     "prof": 0.4
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.4,
+     "x": 760,
+     "y": 1450
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 17,
+   "trecho_pt": "Uma parte é real:",
+   "trecho_en": "One part is real:",
+   "piada": "ele encara o espectador e a sobrancelha sobe",
+   "fundo": "biblioteca",
+   "luz": "lampiao",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "heroi",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": -0.3,
+       "olha_x": -0.6
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_voce",
+       "rosto": "maroto",
+       "vira": 0.1,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 17,
+   "trecho_pt": "a mesa pendurada em Winchester.",
+   "trecho_en": "a Round Table hangs in Winchester.",
+   "piada": "a mesa virou quadro na parede e ele procura onde sentar",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 300,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "aponta_cima",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_x": 0.5,
+       "olha_y": -0.9
+      },
+      {
+       "q": 0.55,
+       "corpo": "coca_cabeca",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.5,
+       "olha_y": -0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "tavola",
+     "x": 620,
+     "y": 560,
+     "tam": 2.3,
+     "atras": true
+    },
+    {
+     "obj": "galinha",
+     "x": 820,
+     "y": 1450,
+     "tam": 1.1,
+     "prof": 0.35
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "batida": 18,
+   "trecho_pt": "Em 1976,",
+   "trecho_en": "In 1976,",
+   "piada": "a mesa desceu da parede para o exame e a galinha fiscaliza",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "tavola",
+     "x": 540,
+     "y": 1420,
+     "tam": 1.9,
+     "prof": 0.3
+    },
+    {
+     "obj": "galinha",
+     "x": 860,
+     "y": 1600,
+     "prof": 0.1
+    }
+   ],
+   "numero": {
+    "texto": "1976",
+    "rotulo_pt": "exame da mesa de Winchester",
+    "rotulo_en": "the Winchester table is examined"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "batida": 18,
+   "trecho_pt": "examinam a madeira:",
+   "trecho_en": "experts study the wood:",
+   "piada": "ele encosta o ouvido na mesa como médico e bate para ouvir",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "serio",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "empurra",
+       "rosto": "desconfia",
+       "vira": 0.6,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "tavola",
+     "x": 830,
+     "y": 660,
+     "tam": 2.0,
+     "q": 0.5,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 18,
+   "trecho_pt": "uns 700 anos mais nova",
+   "trecho_en": "about 700 years younger",
+   "piada": "ao lado do cesto de bebê, a mesa é a caçula da família",
+   "fundo": "redacao",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "inclina",
+   "coisas": [
+    {
+     "obj": "tavola",
+     "x": 360,
+     "y": 620,
+     "tam": 1.6,
+     "mov": "balanca"
+    },
+    {
+     "obj": "bebe",
+     "x": 760,
+     "y": 660,
+     "tam": 1.6,
+     "mov": "cresce"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 18,
+   "trecho_pt": "que você.",
+   "trecho_en": "than you.",
+   "piada": "chamado de velho, o rei se ofende",
+   "fundo": "redacao",
+   "luz": "lampiao",
+   "quadro": "close",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "susto",
+       "vira": 0.2
+      },
+      {
+       "q": 0.45,
+       "corpo": "bracos_cruzados",
+       "rosto": "bravo",
+       "vira": -0.4,
+       "olha_x": -0.6
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "batida": 19,
+   "trecho_pt": "Já você, ferido,",
+   "trecho_en": "Wounded, you",
+   "piada": "o rei sentado no chão vê estrelas; o nobre chega correndo do fundo",
+   "fundo": "pinheiros",
+   "luz": "noite",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "nobre",
+     "x": 820,
+     "mov": "vem",
+     "prof": 0.6,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "medo",
+       "vira": -0.5,
+       "olha_x": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 350,
+     "mao_dir": "espada",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "curva",
+       "rosto": "esforco",
+       "vira": 0.3
+      },
+      {
+       "q": 0.45,
+       "corpo": "sentado",
+       "rosto": "triste",
+       "vira": 0.4,
+       "olha_x": 0.6
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "tonto",
+     "q": 0.45,
+     "x": 350,
+     "y": 760
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 19,
+   "trecho_pt": "manda devolver",
+   "trecho_en": "send Excalibur back",
+   "piada": "ele entrega a espada e o nobre faz cara de quem queria ficar com ela",
+   "fundo": "pinheiros",
+   "luz": "noite",
+   "quadro": "medio",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 310,
+     "mao_dir": "espada",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "triste",
+       "vira": 0.5,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "oferece",
+       "rosto": "serio",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    },
+    {
+     "fig": "nobre",
+     "x": 800,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "susto",
+       "vira": -0.5,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "coca_cabeca",
+       "rosto": "desconfia",
+       "vira": -0.4,
+       "olha_x": -0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "batida": 19,
+   "trecho_pt": "Excalibur ao lago.",
+   "trecho_en": "to the lake.",
+   "piada": "o nobre faz careta de pena e arremessa a espada na água",
+   "fundo": "rio",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "segue_dir",
+   "atores": [
+    {
+     "fig": "nobre",
+     "x": 300,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "triste",
+       "vira": 0.5,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.35,
+       "corpo": "golpeia",
+       "rosto": "esforco",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "espada",
+     "x": 700,
+     "y": 780,
+     "tam": 1.2,
+     "gira": 300.0,
+     "q": 0.35,
+     "mov": "cruza_dir"
+    },
+    {
+     "obj": "pedra",
+     "x": 860,
+     "y": 1450,
+     "tam": 1.3,
+     "prof": 0.4
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 20,
+   "trecho_pt": "Uma mão sai da água",
+   "trecho_en": "A hand rises from the water",
+   "piada": "a mão surge aberta, como quem cobra o que emprestou",
+   "fundo": "rio",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "nobre",
+     "x": 220,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "mao_vazia",
+     "x": 690,
+     "y": 1400,
+     "tam": 2.6,
+     "q": 0.15,
+     "mov": "sobe",
+     "prof": 0.35
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.25,
+     "x": 690,
+     "y": 1450
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 20,
+   "trecho_pt": "e leva a espada.",
+   "trecho_en": "and takes it.",
+   "piada": "a mão agarra a espada e a exibe em triunfo no meio do lago",
+   "fundo": "rio",
+   "luz": "noite",
+   "quadro": "medio",
+   "coisas": [
+    {
+     "obj": "mao_lago",
+     "x": 540,
+     "y": 660,
+     "tam": 2.7,
+     "mov": "balanca"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.1,
+     "y": 920
+    },
+    {
+     "tipo": "estrelas",
+     "q": 0.4,
+     "y": 350
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "batida": 21,
+   "trecho_pt": "Tudo porque seu irmão",
+   "trecho_en": "All because your brother",
+   "piada": "em casa, o irmão finge que não é com ele, com a espada esquecida bem atrás",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "irmao",
+     "x": 420,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreguica",
+       "rosto": "dorme",
+       "vira": 0.2
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "medo",
+       "vira": -0.3,
+       "olha_x": -0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "espada",
+     "x": 800,
+     "y": 1450,
+     "tam": 1.7,
+     "prof": 0.3,
+     "atras": true,
+     "cor": "#E8A05A"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 21,
+   "trecho_pt": "esqueceu a dele em casa.",
+   "trecho_en": "forgot his sword.",
+   "piada": "de volta à mata: a galinha cochila junto da pedra, com a espada do irmão enorme ao lado, e o rei invade de novo",
+   "fundo": "mata",
+   "luz": "noite",
+   "quadro": "corpo",
+   "moldura": true,
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 520,
+     "mov": "entra_esq",
+     "mao_dir": "espada",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chama",
+       "rosto": "maroto",
+       "vira": 0.4,
+       "olha_x": 0.6
+      },
+      {
+       "q": 0.55,
+       "corpo": "segura_alto",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_x": 0.5,
+       "olha_y": -0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "pedra",
+     "x": 850,
+     "y": 1550,
+     "tam": 1.5,
+     "prof": 0.15,
+     "atras": true
+    },
+    {
+     "obj": "espada",
+     "x": 930,
+     "y": 1550,
+     "tam": 2.2,
+     "prof": 0.1,
+     "cor": "#E8A05A"
+    },
+    {
+     "obj": "galinha",
+     "x": 240,
+     "y": 1550,
+     "tam": 0.9,
+     "q": 0.5,
+     "mov": "treme",
+     "prof": 0.3,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.5
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    },
+    {
+     "nome": "brilho",
+     "q": 0.55
+    }
+   ]
+  }
+ ]
+}

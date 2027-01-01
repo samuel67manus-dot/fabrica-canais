@@ -1,0 +1,355 @@
+{
+ "titulo": "Frogs push dinner down with their own eyeballs",
+ "descricao": "Frogs swallow with help from their eyes: the eyeballs sink into the head and seem to push prey toward the throat.\nIn a 2004 study of northern leopard frogs, switching off the eye-retracting muscle raised the average from 2.3 swallows per cricket to 4. The tongue still does the main job, and the eyes lend a shove.",
+ "tags": [
+  "frogs",
+  "how frogs swallow",
+  "frog eyes",
+  "frog eating cricket",
+  "leopard frog",
+  "animal facts"
+ ],
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "fala": "Frogs swallow with their eyes.",
+   "texto": "Frogs gulp with their eyes",
+   "destaque": "eyes",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐸",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "You're the frog. A live cricket is kicking in your mouth. And you can't chew.",
+   "texto": "You're the frog",
+   "destaque": "frog",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "1 live cricket",
+    "0 chewing"
+   ],
+   "icone": "🐸",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Your tongue starts the job. Then you do a slow, dreamy blink.",
+   "texto": "Tongue first, then a blink",
+   "destaque": "blink",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Tongue pushes",
+    "Dreamy blink"
+   ],
+   "icone": "🐸",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Inside, your eyes sink, touch the cricket, and seem to shove it toward your throat.",
+   "texto": "Eyes shove the cricket back",
+   "destaque": "shove",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "👀",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "mascote",
+   "fala": "Wait, I'm poking my dinner with my eyeballs?",
+   "texto": "Poking a cricket with eyeballs?!",
+   "destaque": "eyeballs",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🦗",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "So what if your eyes quit? Scientists switched off that eye muscle.",
+   "texto": "What if your eyes quit?",
+   "destaque": "quit",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Tongue: still on",
+    "Eye muscle: off"
+   ],
+   "icone": "🔬",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Gulp one. Gulp two. Gulp three. Still there. Gulp four. Finally.",
+   "texto": "No eye help: count the gulps",
+   "destaque": "gulps",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Gulp 1",
+    "Gulp 2",
+    "Gulp 3",
+    "Gulp 4: down!"
+   ],
+   "icone": "🦗",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "comparacao",
+   "fala": "With your eyes, about 2.3 gulps per cricket. Without them? Four. Almost double.",
+   "texto": "Average gulps per cricket",
+   "destaque": "gulps",
+   "numero": null,
+   "a": {
+    "rotulo": "With eyes",
+    "valor": 2.3
+   },
+   "b": {
+    "rotulo": "Without eyes",
+    "valor": 4.0
+   },
+   "itens": [],
+   "icone": "🦗",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "final",
+   "fala": "So a frog blinks at you over dinner. That's not flirting. That's swallowing.",
+   "texto": "Not flirting. Swallowing.",
+   "destaque": "Swallowing",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐸",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  }
+ ],
+ "fontes": [
+  "https://sicb.org/?p=34751",
+  "https://zendy.io/pdf-viewer/10.1242/jeb.00885",
+  "https://www.discovermagazine.com/frogs-use-their-eyes-to-push-food-down-while-swallowing-1818",
+  "https://www.mentalfloss.com/animals/amphibians/frogs-eat-their-eyes-literally"
+ ],
+ "palavra_chave": "frogs",
+ "mecanismo_gancho": "contradicao",
+ "ganchos_alternativos": [
+  "A frog's eyeballs do two jobs.",
+  "Your eyeballs just touched your dinner.",
+  "2.3 gulps with eyes, four without.",
+  "Why do frogs blink at dinner?"
+ ],
+ "hashtags": [
+  "#frogs",
+  "#frogfacts",
+  "#animalfacts"
+ ],
+ "legenda_tiktok": "Frogs swallow with their eyes: how a frog's eyeballs help push a cricket down its throat",
+ "pauta": "Why frogs swallow with their eyes (eye retraction pushes prey)",
+ "roteiro_por": "claude-code",
+ "nota_retencao": 8.5,
+ "motivos": [
+  "gancho sem número, pergunta ou contradição"
+ ],
+ "duracao": 38.115,
+ "nota_juiz": 8.3,
+ "juiz": {
+  "nota": 8.3,
+  "problemas": [
+   "9e, 20,8 s (q06): na fala 'Scientists switched off', Bit e o interruptor aparecem só como silhuetas pretas sobre raios amarelos. O interruptor parece uma caixa preta, e meio segundo de um plano de 1 s passa sem mostrar o que foi desligado.",
+   "9e, 17,3 s (q05): na fala 'with my eyeballs?', a troca em diagonal mostra dois Bits cortados e nenhum olho empurrando grilo. A melhor piada do vídeo começa sem a imagem que a explica.",
+   "13,9 s (q04): a legenda 'and seem' cobre o grilo e a borda do olho, no momento em que o olho empurra a comida. O corte da boca é pequeno e Bit ocupa mais tela que ele.",
+   "27,7 s (q08): no início da fala 'With your eyes', o número 2.3 ainda não aparece, embora a cena o prometa desde a primeira palavra. A legenda encosta no grilo e o terço de cima da tela fica só com céu.",
+   "24,3 s (q07): no 'Gulp two', o grilo está quase no mesmo lugar de 3,5 s (q01). O avanço a cada gole é difícil de notar no celular, e só o contador mostra a escada.",
+   "3,5 s (q01) e 24,3 s (q07): os planos gerais da bancada têm o mesmo enquadramento, com sapo e Bit no terço de baixo e a luminária dominando o alto. A bancada volta em 6 planos quase seguidos entre 21,3 e 27,6 s.",
+   "34,7 s (q10): na fala 'at you over dinner', não há sapo nem jantar na tela, só Bit com a mão na frente do nariz. A piscada do sapo, que é a piada, fica fora do plano.",
+   "Roteiro, 27,6 a 35,4 s: o 'você' muda de papel. Até 'With your eyes' o espectador é o sapo; em 'a frog blinks at you' ele vira o humano no jantar, sem aviso.",
+   "Roteiro, 31,7 s: 'Almost double' repete o que '2.3 vs 4' acabou de mostrar e arredonda para cima (o aumento é de cerca de 74%). É o trecho mais frouxo antes do fim."
+  ],
+  "correcoes": "Mantenha o gancho ('Frogs swallow with their eyes.'), o quadro 0 e o final em loop: estão fortes. Mude só isto:\n1) 20,3 s: em 'Scientists switched off', mostre desde o primeiro quadro o interruptor iluminado e legível, ligado ao olho do sapo, sem abrir em silhueta. A cientista, e não o Bit, deve desligá-lo.\n2) 17,3 s: em 'with my eyeballs?', abra direto com o corte da boca grande e o olho encostado no grilo, com a reação do Bit ao lado. Use corte seco, sem a troca em diagonal.\n3) 13,5 s: em 'and seem to shove it', deixe o corte da boca maior que o Bit e acima da legenda, com o olho e o grilo livres de texto.\n4) 23 a 26 s: em cada gole, faça o grilo avançar um trecho bem visível (língua, meio, fundo, garganta). Aproxime a câmera da boca a cada número, para os quatro goles não terem o mesmo enquadramento.\n5) 27,6 s: o 2.3 já deve estar inteiro na tela no primeiro quadro de 'With your eyes'.\n6) 31,7 s: troque 'Almost double.' por uma reação curta em primeira pessoa, como 'My jaw is tired.', ou corte a fala para o vídeo ficar mais curto.\n7) 33,4 a 35,4 s: marque a troca de papel com uma fala como 'So if a frog blinks at you over dinner?'. Mostre o sapo piscando de boca cheia no mesmo plano do Bit sem graça.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 8.7,
+  "segurar": 8.1,
+  "angulo": 8.6,
+  "loop": 9.0
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "reprovado": "texto do gancho diz outra coisa que a fala: escreva no texto as palavras fortes que a fala do gancho diz\nVersão reprovada (edite esta: corte, troque ou junte cenas; mantenha o que já está certo):\nTítulo: Frog eyes help push dinner down\n1. [gancho] (5 palavras) fala: Frogs swallow with their eyes. | "
+  },
+  {
+   "volta": 2,
+   "nota_juiz": 7.8,
+   "problemas": [
+    "7b, 2,6 a 4,4 s (q01): logo depois do gancho o sapo some. O plano de 'You're the frog' mostra só o Bit em close no quarto, sem sapo, olho ou grilo. São quase 2 s sem o objeto do assunto, justo no trecho em que o público do canal mais sai.",
+    "9e, 12,1 s (q04): a fala e a legenda dizem 'they touch' e o olho está no ar, longe do grilo. Além disso, o grilo está solto no chão, fora da boca, e o mecanismo fica confuso.",
+    "9e, 15,2 s (q05): é o plano do pagamento, com o olho empurrando o grilo para a garganta. A legenda 'your throat.' cobre o grilo e a garganta. O corte da cabeça fica espremido no canto de baixo, com mais da metade da tela em parede e luminária.",
+    "9e, 27,3 s (q09): a fala diz 'Without the eye push' e o olho gigante aparece encostado em cima do grilo. Quem vê mudo entende o contrário: o olho empurrando.",
+    "24,3 s (q08): quando a legenda já diz 'about 2.3', o número grande ainda não está na tela. Só há um sapo pequeno embaixo e muito céu vazio. A comparação 2,3 contra 4 fica separada por um plano de cozinha e nunca aparece lado a lado nos quadros vistos.",
+    "9,1 s (q03): na fala 'your big eyes', o Bit está de olhos fechados e cara neutra, sem reagir. Os olhos gigantes soltos na grama, na frente de um sapo pequeno que já tem os dele, não parecem ser os olhos de quem assiste.",
+    "POV fraco: a estrutura pede 2ª pessoa com sensação. O 'you' some depois dos 18 s ('Scientists caught it', 'Normal frogs needed'), e antes disso quase só há descrição, sem o que se sente (grilo chutando, tudo escurecendo quando os olhos descem).",
+    "Método viral 2, 18,5 a 28,7 s: o trecho do estudo vira explicação de laboratório em 7 planos, sem pergunta que o puxe. O teste ('o que acontece sem os olhos?') não é anunciado como suspense."
+   ]
+  },
+  {
+   "volta": 2,
+   "reprovado": "nota do juiz 7.8/10. Problemas: 7b, 2,6 a 4,4 s (q01): logo depois do gancho o sapo some. O plano de 'You're the frog' mostra só o Bit em close no quarto, sem sapo, olho ou grilo. São quase 2 s sem o objeto do assunto, justo no trecho em que o público do canal mais sai.; 9e, 12,1 s (q04): a fala e a"
+  },
+  {
+   "volta": 3,
+   "nota_juiz": 7.6,
+   "problemas": [
+    "9e, 25,8 s (q09): a legenda já diz 'four.' e o número grande ainda está em '2.3 v s', com as letras soltas no ar. O 4, que é o pagamento da comparação, não está na tela quando é falado.",
+    "9e, 25,2-26,9 s (q09): à direita o grilo fica parado na língua, como se sem os olhos o sapo não engolisse. A fala diz outra coisa: ele engole, mas precisa de 4 tentativas. Quem vê mudo entende errado.",
+    "22,3-26,9 s (q08-q09): '2.3 swallows per cricket' e 'Without: four' são secos e abstratos. A fala não diz que é quase o dobro do trabalho, e nenhum plano mostra as engolidas sendo contadas.",
+    "14,3 s (q05): a legenda 'your throat.' cobre o grilo na garganta, justo o que o plano precisa mostrar. O corte ocupa só a parte de baixo e mais da metade da tela é parede vazia.",
+    "17,2 s (q06): os olhos de sapo nas mãos parecem pratos ou escudos dourados, e o da esquerda está cortado pela borda. O bolo não tem ligação com o grilo, então a piada não se entende sem som.",
+    "Método viral 4, 26,9-31,5 s (q10-q11): a última frase, 'That's a frog's eyes helping a cricket down', só resume o que já foi explicado aos 9-14 s. A imagem emenda bem no quadro 0, mas a frase não muda o sentido de nada.",
+    "Método viral 2, 5-15 s: a explicação é contínua, sem contador nem degraus. O único número do vídeo só chega aos 22 s.",
+    "Leve, 2,9 s (q01): a fala é 'You're the frog', mas o Bit aponta para o lado e para cima, não para quem assiste. O POV perde força na imagem.",
+    "Leve, 0 s (q00): os olhos do sapo ainda estão normais e abertos. A surpresa (olhos afundando) está no texto, mas só aparece na imagem depois de 1 s. 'WITH EYES' também soa truncado perto de 'with their eyes'."
+   ]
+  },
+  {
+   "volta": 3,
+   "reprovado": "nota do juiz 7.6/10. Problemas: 9e, 25,8 s (q09): a legenda já diz 'four.' e o número grande ainda está em '2.3 v s', com as letras soltas no ar. O 4, que é o pagamento da comparação, não está na tela quando é falado.; 9e, 25,2-26,9 s (q09): à direita o grilo fica parado na língua, como se sem os ol"
+  },
+  {
+   "volta": 4,
+   "nota_juiz": 8.3,
+   "problemas": [
+    "9e, 20,8 s (q06): na fala 'Scientists switched off', Bit e o interruptor aparecem só como silhuetas pretas sobre raios amarelos. O interruptor parece uma caixa preta, e meio segundo de um plano de 1 s passa sem mostrar o que foi desligado.",
+    "9e, 17,3 s (q05): na fala 'with my eyeballs?', a troca em diagonal mostra dois Bits cortados e nenhum olho empurrando grilo. A melhor piada do vídeo começa sem a imagem que a explica.",
+    "13,9 s (q04): a legenda 'and seem' cobre o grilo e a borda do olho, no momento em que o olho empurra a comida. O corte da boca é pequeno e Bit ocupa mais tela que ele.",
+    "27,7 s (q08): no início da fala 'With your eyes', o número 2.3 ainda não aparece, embora a cena o prometa desde a primeira palavra. A legenda encosta no grilo e o terço de cima da tela fica só com céu.",
+    "24,3 s (q07): no 'Gulp two', o grilo está quase no mesmo lugar de 3,5 s (q01). O avanço a cada gole é difícil de notar no celular, e só o contador mostra a escada.",
+    "3,5 s (q01) e 24,3 s (q07): os planos gerais da bancada têm o mesmo enquadramento, com sapo e Bit no terço de baixo e a luminária dominando o alto. A bancada volta em 6 planos quase seguidos entre 21,3 e 27,6 s.",
+    "34,7 s (q10): na fala 'at you over dinner', não há sapo nem jantar na tela, só Bit com a mão na frente do nariz. A piscada do sapo, que é a piada, fica fora do plano.",
+    "Roteiro, 27,6 a 35,4 s: o 'você' muda de papel. Até 'With your eyes' o espectador é o sapo; em 'a frog blinks at you' ele vira o humano no jantar, sem aviso.",
+    "Roteiro, 31,7 s: 'Almost double' repete o que '2.3 vs 4' acabou de mostrar e arredonda para cima (o aumento é de cerca de 74%). É o trecho mais frouxo antes do fim."
+   ]
+  },
+  {
+   "volta": 4,
+   "reprovado": "nota do juiz 8.3/10. Problemas: 9e, 20,8 s (q06): na fala 'Scientists switched off', Bit e o interruptor aparecem só como silhuetas pretas sobre raios amarelos. O interruptor parece uma caixa preta, e meio segundo de um plano de 1 s passa sem mostrar o que foi desligado.; 9e, 17,3 s (q05): na fala '"
+  },
+  {
+   "volta": 5,
+   "nota_juiz": 8.2,
+   "problemas": [
+    "9b (leve), 0 s (q00): o texto 'FROGS GULP WITH THEIR EYES' e a fala combinam, mas os olhos do sapo estão só semicerrados. Para quem vê mudo, parece um sapo com sono, não olhos afundando para empurrar comida. O sumiço dos olhos, que é a prova, só vem depois de 1 s.",
+    "0 s (q00): o apresentador ocupa mais tela que o sapo, e a mão cobre um olho dele. O objeto do assunto fica no canto inferior direito.",
+    "9e, 21,1 s (q06): o 'OFF' do interruptor está em contorno preto grosso sobre vermelho e quase não se lê no celular. A fumaça cobre o músculo quando a fala diz 'that eye muscle', então não se vê o que foi desligado.",
+    "24,6 s (q07): a legenda 'Gulp three.' cai em cima do grilo, que é o que mostra o avanço da contagem. O rótulo 'gulps, no eye help' aparece quase transparente nesse quadro.",
+    "28,1 s (q08): a placa 2.3 enche o céu sem unidade. No mudo, o número não diz nada até a fala chegar em 'gulps per cricket'.",
+    "9e, 31,7 s (q09): a fala diz 'Four' e o placar mostra 4, mas o grilo da direita ainda está no meio da boca. O quadro não mostra que ele desceu no quarto gole.",
+    "14,1 s (q04): a nuvem de poeira e a legenda 'to shove' cobrem o Bit e parte do sofá. A piada de empurrar o sofá mal se lê e disputa atenção com o corte da boca, que é a explicação.",
+    "26,2 a 33,8 s: a comparação 2,3 contra 4 só fecha aos 31 s (cerca de 80% do vídeo), depois de o espectador já ter visto os quatro goles. 'Finally.' (1,4 s) e 'My throat is tired.' (2 s) são duas reações de cansaço para a mesma ideia e afrouxam o ritmo antes do final.",
+    "16 a 19 s (q05): 'Wait, I'm poking my dinner with my eyeballs?' repete como descoberta o que o gancho já contou. É boa voz de gente, mas não traz informação nova na virada.",
+    "35,2 s (q10): o bolo na mão do Bit parece duas caixas empilhadas, e não há mesa nem prato. A ideia de jantar romântico depende só da fala."
+   ]
+  },
+  {
+   "volta": 5,
+   "reprovado": "nota do juiz 8.2/10. Problemas: 9b (leve), 0 s (q00): o texto 'FROGS GULP WITH THEIR EYES' e a fala combinam, mas os olhos do sapo estão só semicerrados. Para quem vê mudo, parece um sapo com sono, não olhos afundando para empurrar comida. O sumiço dos olhos, que é a prova, só vem depois de 1 s.; 0 "
+  },
+  {
+   "volta": 6,
+   "nota_juiz": 7.8,
+   "problemas": [
+    "9a, 0 s (q00): o sapo está grande e o título se lê, mas a boca aberta com dois olhos amarelos e o grilo laranja de frente logo abaixo forma um rosto de pássaro com bico. Quem vê mudo pode não entender que são os olhos do sapo dentro da boca, nem que aquilo é um grilo. As pálpebras vazias no alto não bastam para explicar.",
+    "0 s (q00): a legenda 'Frogs swallow with' cobre o rosto e a mão do Bit e as pernas do grilo, a parte que ajudaria a reconhecer o inseto.",
+    "9b (leve), 0 s: o texto diz 'GULP' e a fala diz 'swallow'. A ideia é a mesma, mas o verbo mais forte e visual, o do título ('push dinner down'), não está nem no texto nem na fala do gancho.",
+    "23,7 a 24,4 s (q07): no contador 2, as letras de 'GULPS' ainda estão voando soltas ('2 G' e um pedaço de letra cortado no topo) quando a fala já diz 'Gulp two.' O plano dura só 0,7 s, então a palavra mal chega a se formar. 'no eye help' ainda soma um terceiro texto na tela.",
+    "9e, 13,0 s (q04): a fala é 'touch the cricket' e o olho encosta mesmo no grilo, mas Bit está sorrindo e calmo, apontando para cima do corte. O arrepio previsto na cena não aparece, e o contato fica pequeno no canto, com a legenda logo abaixo.",
+    "9e, 26,4 s (q08): em 'Finally.' a boca vazia aparece, mas Bit está sorrindo, sem cara de cansaço, e a cientista que dorme fica escondida atrás do gorro dele. O alívio cômico se perde.",
+    "28,4 a 33,0 s: o resultado se repete. Os quatro goles já foram contados um a um de 23 a 26 s, e 'Without them, four.' diz de novo o que o público acabou de ver. A surpresa do número já foi gasta.",
+    "30,2 s (q09): 'per cricket.' ganha um plano só para o próximo grilo da fila, sem sapo nem olhos. É um respiro sem informação entre os dois lados da comparação e separa o 2,3 do 4.",
+    "2,5 s, 16,7 s e 33,0 s: o ponto de vista oscila. 'You're the frog', depois Bit diz 'My eyeballs' ao lado de outro sapo e, no fim, 'if a frog blinks at you' põe o espectador fora do sapo. O POV pedido para hoje enfraquece."
+   ]
+  },
+  {
+   "volta": 6,
+   "reprovado": "nota do juiz 7.8/10. Problemas: 9a, 0 s (q00): o sapo está grande e o título se lê, mas a boca aberta com dois olhos amarelos e o grilo laranja de frente logo abaixo forma um rosto de pássaro com bico. Quem vê mudo pode não entender que são os olhos do sapo dentro da boca, nem que aquilo é um grilo."
+  }
+ ],
+ "brief_dados": "Dados do canal (2026-12-28):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 7 Shorts novos, mediana 37 views em ~40 h (9.2x a fase da queda, 0.07x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.\n- youtube: mediana 165 views. O que mais funcionou: \"Why does Velcro stick without glue?\" (577 views, 50% assistido); \"How does a cat's tongue clean its fur?\" (542 views, 44% assistido); \"A fish that spits bugs off leaves from 3 meters away\" (446 views, 41% assistido).\n- youtube: o que menos funcionou: \"Why do golf balls have dimples?\" (5); \"Why can a gecko walk up glass?\" (3).\n- youtube: os mais vistos seguram 44.4% do vídeo; os menos vistos, 36.9%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: 9b (leve), 0 s (q00): o texto diz 'KANGAROO TAIL = 5TH LEG' e a fala diz 'your tail walks'. As duas combinam, mas a surpresa maior, a do título (empurra tanto quanto as quatro patas), não aparece no gancho e só chega aos 25 s.; 0 s (q00): a cauda está curta, meio escondida atrás da coxa, e o tênis fica no chão ao lado do pé. Para quem vê mudo, pode parecer só mais uma perna. O apresentador ocupa mais tela que a cauda. A legenda 'If you're a' cobre a mão e o olho dele.; 9e, 26,0 s (q07): na hora do pagamento, a fala já diz 'the front' e a caixa da direita está vazia. Falta o canguru que faz a comparação, e os dois ponteiros são pequenos demais para ler o empate no celular.\n- tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras\n- tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) \n- tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c\nEstrutura de hoje (siga): POV: você é o objeto/animal e conta o que sente, na 2ª pessoa\nTeste A/B do gancho, braço A: abra com contradição ou número (não comece com 'Se você'/'Quando você'/'If you'/'When you').\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): Spiderweb glue grabs harder if you wash the spider's legs | Dogs drink water backward, at roller coaster force | A kangaroo tail pushes as hard as all four legs | How a cat purrs both ways | Hummingbird hover: 80 flaps a second to stay still\nSequência de cenas do último vídeo (não repita): gancho > numero > lista > passos > passos > revelacao > lista > mascote > final",
+ "estrutura": "POV: você é o objeto/animal e conta o que sente, na 2ª pessoa",
+ "braco": "A",
+ "skills_roteiro": [
+  "cartoon-3d-short",
+  "humanizer",
+  "metodo-viral-animado"
+ ],
+ "skills_julgamento": [
+  "cartoon-3d-short",
+  "animation-principles",
+  "metodo-viral-animado"
+ ],
+ "skills_faltando": [],
+ "avisos_leves": [],
+ "emoji_animado": true,
+ "metodo": "orbita-25d",
+ "youtube_id": "wNRfi0oGLyQ"
+}

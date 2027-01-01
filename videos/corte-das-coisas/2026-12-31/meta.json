@@ -1,0 +1,345 @@
+{
+ "titulo": "Seu ouvido faz onda num líquido com um osso de 3 mm",
+ "descricao": "Por dentro do ouvido: como um osso de uns 3 mm transforma som em onda líquida. O tímpano só treme. Quem leva o som até o líquido da cóclea é o estribo, o menor osso do corpo humano.",
+ "tags": [
+  "ouvido",
+  "estribo",
+  "menor osso do corpo",
+  "cóclea",
+  "tímpano",
+  "como funciona o ouvido",
+  "corpo humano"
+ ],
+ "cenas": [
+  {
+   "tipo": "gancho",
+   "fala": "Seu ouvido transforma som em onda líquida.",
+   "texto": "Ouvido faz onda no líquido",
+   "destaque": "líquido",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "👂",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "Muita gente acha que o tímpano escuta. Ele só treme.",
+   "texto": "Mito: o tímpano escuta",
+   "destaque": "Mito",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Som bate no tímpano",
+    "Tímpano só treme"
+   ],
+   "icone": "👂",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Quem escuta é a cóclea, um caracol cheio de líquido.",
+   "texto": "Verdade: cóclea, o caracol",
+   "destaque": "cóclea",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🐌",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "Mas som do ar quica em líquido: mais de 99% volta.",
+   "texto": "da energia bate e volta",
+   "destaque": "volta",
+   "numero": {
+    "valor": 99.0,
+    "unidade": "%",
+    "prefixo": "+",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🔊",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "lista",
+   "fala": "No fundo da piscina, você mal ouve quem grita fora.",
+   "texto": "A água barra o grito",
+   "destaque": "barra",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Fora: grito alto",
+    "No fundo: quase nada"
+   ],
+   "icone": "🏊",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "numero",
+   "fala": "Opa, quem salva o som? O estribo, seu menor osso: uns 3 milímetros.",
+   "texto": "Estribo, o menor osso",
+   "destaque": "Estribo",
+   "numero": {
+    "valor": 3.0,
+    "unidade": "mm",
+    "prefixo": "~",
+    "casas": 0
+   },
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "🦴",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "comparacao",
+   "fala": "O tímpano tem vinte vezes a área da base dele. A força se concentra.",
+   "texto": "Área grande empurra área minúscula",
+   "destaque": "minúscula",
+   "numero": null,
+   "a": {
+    "rotulo": "Tímpano",
+    "valor": 20.0
+   },
+   "b": {
+    "rotulo": "Base do estribo",
+    "valor": 1.0
+   },
+   "itens": [],
+   "icone": "🦴",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "revelacao",
+   "fala": "Igual salto fino na grama: mesmo peso, pontinha menor, afunda.",
+   "texto": "O estribo é um salto fino",
+   "destaque": "salto",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "👠",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "passos",
+   "fala": "O estribo empurra, o líquido ondula, células avisam o cérebro.",
+   "texto": "Do osso ao cérebro",
+   "destaque": "cérebro",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [
+    "Estribo empurra",
+    "Líquido ondula",
+    "Células avisam o cérebro"
+   ],
+   "icone": "🧠",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  },
+  {
+   "tipo": "final",
+   "fala": "Sua música favorita? Um ossinho fazendo onda na piscina do seu ouvido.",
+   "texto": "Música vira onda no ouvido",
+   "destaque": "onda",
+   "numero": null,
+   "a": null,
+   "b": null,
+   "itens": [],
+   "icone": "👂",
+   "paises": [],
+   "pino": null,
+   "barras": [],
+   "serie": null,
+   "humor": "",
+   "plateia": 0
+  }
+ ],
+ "fontes": [
+  "https://en.wikipedia.org/wiki/Stapes",
+  "https://en.wikipedia.org/wiki/Middle_ear",
+  "https://www.cochlea.eu/en/ear/middle-ear/",
+  "https://en.wikibooks.org/wiki/Sensory_Neuroscience:_Hearing_and_speech/Outer_%26_middle_ear/middle_ear",
+  "https://pmc.ncbi.nlm.nih.gov/articles/5658794/"
+ ],
+ "palavra_chave": "ouvido",
+ "mecanismo_gancho": "contradicao",
+ "ganchos_alternativos": [
+  "Mais de 99% do som quicaria no ouvido.",
+  "Seu tímpano não escuta nada sozinho.",
+  "Quem escuta dentro do seu ouvido?",
+  "Sem este ossinho, o som bate e volta.",
+  "Tem uma piscina dentro do seu ouvido."
+ ],
+ "hashtags": [
+  "#ouvido",
+  "#corpohumano",
+  "#comofunciona"
+ ],
+ "legenda_tiktok": "Ouvido por dentro: como o estribo, o menor osso do corpo, transforma som em onda líquida",
+ "pauta": "Por dentro do ouvido: o estribo, o menor osso do corpo, tem uns 3 milímetros",
+ "roteiro_por": "claude-code",
+ "nota_retencao": 8.5,
+ "motivos": [
+  "gancho sem número, pergunta ou contradição"
+ ],
+ "duracao": 39.07,
+ "nota_juiz": 7.0,
+ "juiz_versao": "v1",
+ "juiz": {
+  "nota": 7.0,
+  "problemas": [
+   "9b 0 s (q00): o ouvido gigante e o texto estão legíveis, mas a surpresa do título (um osso de 3 mm) não está na fala, no texto nem na imagem. 'Ouvido faz onda no líquido' soa como descrição, não como contradição ou número, que é o que o braço A pede.",
+   "0-3 s: a primeira frase não traz risco nem conflito. O mito ('o tímpano escuta') só começa aos 3 s, com 'Muita gente acha', uma ligação morna no trecho em que o público do canal mais sai.",
+   "7b 3,1 s (q01): o ouvido some da tela. O plano mostra só os dois personagens conversando na rua, e quem vê mudo perde o assunto dentro dos 6 s iniciais.",
+   "9e 14,2 s (q04): a fala é 'No fundo da piscina', mas o quadro mostra um banheiro seco, com pia, vaso e piso xadrez, a personagem inclinada e um peixe cortado na borda. Não se vê água, então a comparação não funciona sem som.",
+   "9e 21,3 s (q06): a régua flutua acima do chão, longe do estribo, sem números nem marca de 3 mm. Não dá para ler o tamanho por ela, só pelo texto. A legenda 'milímetros.' ainda encosta na borda da régua.",
+   "9e 28,4 s (q08): a fala é sobre salto na grama, mas o salto está em pé na calçada, com três mudinhas soltas na frente. Não há gramado nem salto afundando, e o 'afunda' só vem depois, num bolo na cozinha. A analogia que explica tudo fica dividida entre dois lugares.",
+   "9e 32,0 s (q09): em 'o líquido ondula', a onda aparece solta no banheiro, sem a cóclea nem o estribo. A resposta do vídeo não mostra que a onda acontece dentro do ouvido.",
+   "24-26,4 s: 'da base dele. A força se concentra.' é o trecho mais abstrato. No q07 (24,9 s, em plena transição) o estribo está parado e nenhuma força aparece descendo por ele.",
+   "9f 30,5-34,5 s: o mecanismo completo (estribo empurra, líquido ondula) só fecha perto de 80% do vídeo. O herói é revelado aos 18,9 s, mas o pagamento da onda chega tarde.",
+   "Método viral, regra 2: não há escada nem contador. São fatos encadeados (99%, 3 mm, 20 vezes) sem o espectador saber em que etapa do caminho do som está.",
+   "34,5 s (q10): 'Sua música favorita?' não acrescenta informação e adia a frase final."
+  ],
+  "correcoes": "1) Gancho: ponha o número e a contradição na primeira frase, inteira em até 2,5 s. Ex.: 'Um osso de 3 milímetros faz onda dentro do seu ouvido.' Texto do topo: 'OSSO DE 3 MM FAZ ONDA NO OUVIDO'. No quadro 0, mantenha o ouvido gigante e ponha o estribo pequenino na mão da Dona Lupa, com a onda saindo dele.\n2) Mito: troque 'Muita gente acha que o tímpano escuta. Ele só treme.' por 'Seu tímpano não escuta nada: ele só treme.' Mantenha o ouvido ou o tímpano gigante em todos os planos até os 6 s e tire o plano dos dois conversando na rua.\n3) Piscina (14 s): mostre água de verdade cobrindo a personagem, com a linha da superfície no alto, bolhas e o vizinho gritando acima dela. Não use o banheiro seco.\n4) 3 mm: encoste a régua no estribo, no chão, com a marca '3 mm' alinhada às pontas dele.\n5) Salto: resolva a analogia num lugar só. Use um gramado cheio, com o salto fino afundando na terra e um sapato de sola larga ao lado sem afundar. Fala: 'Igual salto fino na grama: mesmo peso, pontinha menor, afunda.' Tire o bolo.\n6) Força: em 'A força se concentra', mostre setas largas saindo do tímpano e afunilando até a base do estribo.\n7) Resposta: em 'O estribo empurra, o líquido ondula', mantenha a cóclea cortada na tela nos dois planos, com o estribo batendo nela e a onda correndo por dentro do caracol. Não use onda solta no banheiro.\n8) Ritmo: corte 'Sua música favorita?' e encurte 'O tímpano tem vinte vezes a área da base dele', para o mecanismo fechar antes de 70% do vídeo.\n9) Escada: numere o caminho do som ('Parada 1: tímpano', 'Parada 2: estribo', 'Parada 3: cóclea') para o espectador saber quanto falta.\n10) Fim: mantenha 'Um ossinho fazendo onda na piscina do seu ouvido' e a volta à pose inicial, com o mesmo estribo na mão que aparecer no novo quadro 0.",
+  "erro_de_fato": false,
+  "erro_de_fato_qual": "",
+  "parar": 7.0,
+  "segurar": 7.0,
+  "angulo": 8.0,
+  "loop": 8.5
+ },
+ "voltas": [
+  {
+   "volta": 1,
+   "nota_juiz": 7.0,
+   "problemas": [
+    "9b 0 s (q00): o ouvido gigante e o texto estão legíveis, mas a surpresa do título (um osso de 3 mm) não está na fala, no texto nem na imagem. 'Ouvido faz onda no líquido' soa como descrição, não como contradição ou número, que é o que o braço A pede.",
+    "0-3 s: a primeira frase não traz risco nem conflito. O mito ('o tímpano escuta') só começa aos 3 s, com 'Muita gente acha', uma ligação morna no trecho em que o público do canal mais sai.",
+    "7b 3,1 s (q01): o ouvido some da tela. O plano mostra só os dois personagens conversando na rua, e quem vê mudo perde o assunto dentro dos 6 s iniciais.",
+    "9e 14,2 s (q04): a fala é 'No fundo da piscina', mas o quadro mostra um banheiro seco, com pia, vaso e piso xadrez, a personagem inclinada e um peixe cortado na borda. Não se vê água, então a comparação não funciona sem som.",
+    "9e 21,3 s (q06): a régua flutua acima do chão, longe do estribo, sem números nem marca de 3 mm. Não dá para ler o tamanho por ela, só pelo texto. A legenda 'milímetros.' ainda encosta na borda da régua.",
+    "9e 28,4 s (q08): a fala é sobre salto na grama, mas o salto está em pé na calçada, com três mudinhas soltas na frente. Não há gramado nem salto afundando, e o 'afunda' só vem depois, num bolo na cozinha. A analogia que explica tudo fica dividida entre dois lugares.",
+    "9e 32,0 s (q09): em 'o líquido ondula', a onda aparece solta no banheiro, sem a cóclea nem o estribo. A resposta do vídeo não mostra que a onda acontece dentro do ouvido.",
+    "24-26,4 s: 'da base dele. A força se concentra.' é o trecho mais abstrato. No q07 (24,9 s, em plena transição) o estribo está parado e nenhuma força aparece descendo por ele.",
+    "9f 30,5-34,5 s: o mecanismo completo (estribo empurra, líquido ondula) só fecha perto de 80% do vídeo. O herói é revelado aos 18,9 s, mas o pagamento da onda chega tarde.",
+    "Método viral, regra 2: não há escada nem contador. São fatos encadeados (99%, 3 mm, 20 vezes) sem o espectador saber em que etapa do caminho do som está.",
+    "34,5 s (q10): 'Sua música favorita?' não acrescenta informação e adia a frase final."
+   ]
+  },
+  {
+   "volta": 1,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9b 0 s (q00): o ouvido gigante e o texto estão legíveis, mas a surpresa do título (um osso de 3 mm) não está na fala, no texto nem na imagem. 'Ouvido faz onda no líquido' soa como descrição, não como contradição ou número, que é o que o braço A pede.; 0-3 s: a primeir"
+  },
+  {
+   "volta": 2,
+   "nota_juiz": 7.0,
+   "problemas": [
+    "9b 0 s (q00): o título diz só 'OSSO DE 3MM NO OUVIDO'. A palavra da surpresa (onda, líquido) não está escrita; a onda aparece só como um desenho pequeno dentro da orelha. O texto informa, mas não cria contradição.",
+    "9f 18 a 29 s: o estribo só é nomeado aos 18,3 s, e a explicação da força (vinte vezes menor) fecha aos 29,4 s, 79% do vídeo. A analogia do salto vai até 33,5 s (90%). A resposta completa passa do limite de 70%.",
+    "3,9 a 18,3 s: a contagem vai de 'parada um' para 'parada três' e só depois volta à 'parada dois'. Só com o áudio, a ordem confunde e a escada com contador perde força.",
+    "9e 6,8 s (q02): na fala 'Quem escuta', a tela mostra só a apresentadora puxando o vazio na oficina, sem tímpano nem cóclea. Quem vê mudo não sabe o que está sendo puxado.",
+    "9e 13,6 s (q04): em 'No fundo da piscina', os pés dela aparecem na calçada, abaixo da borda do tanque, e ela parece estar na frente da piscina, não dentro. A legenda ainda cobre parte do rosto e o braço.",
+    "16,95 s (q05): em 'Opa, quem salva o som?', o plano tem só ela com a lupa ao lado da cabeça. Não há som, nota nem cóclea na tela, e a pergunta central fica sem imagem.",
+    "9e 23,8 s (q07): em 'células avisam', aparecem um envelope, o vizinho e um cérebro pequeno. Nenhuma célula nem a cóclea está no quadro, então não se vê de onde sai o aviso.",
+    "27,2 s (q08): o funil do tímpano ao estribo é a imagem que explica tudo, mas ocupa só a parte de baixo do quadro, com mais da metade da tela em parede de ferramentas. A legenda cobre a ponta de baixo do funil.",
+    "20,4 s (q06): a legenda 'osso.' cai entre a apresentadora e o estribo, cobre a lupa e encosta no ossinho, que é o objeto do plano.",
+    "Estrutura mito x verdade: o mito ('todo mundo acha que o tímpano escuta') nunca é dito. A fala só nega ('não escuta, só treme'), e o contraste pedido para hoje fica fraco."
+   ]
+  },
+  {
+   "volta": 2,
+   "reprovado": "nota do juiz 7.0/10. Problemas: 9b 0 s (q00): o título diz só 'OSSO DE 3MM NO OUVIDO'. A palavra da surpresa (onda, líquido) não está escrita; a onda aparece só como um desenho pequeno dentro da orelha. O texto informa, mas não cria contradição.; 9f 18 a 29 s: o estribo só é nomeado aos 18,3 s, e a "
+  },
+  {
+   "volta": 3,
+   "nota_juiz": 6.9,
+   "problemas": [
+    "9f 29,5-32,3 s (q09): o gancho promete 'osso faz onda', mas o estribo só empurra e o líquido só ondula a 78-85% do vídeo. O limite é 70%. A resposta fica atrás de duas analogias (piscina e salto na grama).",
+    "9e 6,9 s (q02): a fala é 'ele só treme' e o tímpano não aparece no quadro. Só se veem a baqueta, que cruza o rosto da apresentadora, e o vizinho. Quem vê mudo não sabe o que treme.",
+    "9e 10,4 s (q03): a fala é 'cheio de líquido', sobre a cóclea, e o quadro mostra só a apresentadora com um copo d'água na cozinha. O caracol transbordando descrito na cena não aparece nesse instante, e a metade direita está vazia.",
+    "9b 0 s (q00): o texto do topo diz 'OSSO FAZ ONDA NO OUVIDO', sem o '3 mm', que é o número que cria a surpresa. Ele só está na régua, pequeno e em parte coberto pela mão. A fala começa em 'Um osso de' e o ouvido só é dito perto dos 3 s.",
+    "7b 3,9-6 s: logo após o gancho, o assunto passa do osso para o tímpano. O osso só volta aos 18,4 s, quase 13 s depois, e o espectador perde o fio da promessa.",
+    "20,7 s (q06): a legenda 'osso.' cai no vão do estribo, em cima do objeto que o plano quer mostrar, e disputa atenção com '3 mm' e 'o tamanho do estribo'.",
+    "24,2 s (q07): o '~20x' compara o tímpano com a base do estribo, mas o quadro mostra o estribo inteiro com a régua, sem destacar a base. O tímpano desenhado parece uma roda ou um relógio, e a legenda cobre a parte de baixo dele.",
+    "31,1 s (q09): em 'o líquido da cóclea ondula' aparecem bolhas azuis soltas por cima do caracol, e não uma onda correndo dentro dele. A régua de 3 mm continua grudada no estribo e atrapalha a leitura. É o plano que paga o gancho e é um dos menos claros.",
+    "18,4-24 s: 'A força do tímpano afunila na base dele, quase vinte vezes menor' é uma frase longa e abstrata, partida em três planos. Fica ambíguo se o que diminui é a força ou a área."
+   ]
+  },
+  {
+   "volta": 3,
+   "reprovado": "nota do juiz 6.9/10. Problemas: 9f 29,5-32,3 s (q09): o gancho promete 'osso faz onda', mas o estribo só empurra e o líquido só ondula a 78-85% do vídeo. O limite é 70%. A resposta fica atrás de duas analogias (piscina e salto na grama).; 9e 6,9 s (q02): a fala é 'ele só treme' e o tímpano não apare"
+  }
+ ],
+ "brief_dados": "Dados do canal (2026-12-30):\n- teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.\n- experimento (Shorts curtos com loop, desde 2026-12-20): 9 Shorts novos, mediana 82 views em ~40 h (1.3x a fase da queda, 0.36x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.\n- youtube: mediana 32 views. O que mais funcionou: \"Por que a bolha de sabão é redonda?\" (959 views, 38% assistido); \"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" (393 views, 49% assistido); \"Seu isqueiro queima metal antes de acender o gás\" (166 views, 33% assistido).\n- youtube: o que menos funcionou: \"O fone toca mais som para te dar silêncio\" (0); \"O fone toca mais som para te dar silêncio\" (0).\n- youtube: os mais vistos seguram 36.9% do vídeo; os menos vistos, 45.9%. Gancho e ritmo pesam mais que o tema.\n- tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.\n- evite o que o juiz apontou nos últimos vídeos: 9g: o vídeo tem 43,1 s e o alvo é 30 a 42 s. O trecho de 32 a 37 s (onze anos, 1989, pilotos) vem depois da resposta e alonga o fim.; 9e 26,7-27,8 s (q07): a fala é 'a cópia desce', mas o quadro mostra uma única onda laranja com pico e vale, sobre uma nuvem lilás sem explicação. Não há a onda do ronco ao lado para comparar, e quem vê mudo não entende a inversão.; 9e 18,5-20 s (q05): em 'som contra som', as duas ondas estão lado a lado, com o mesmo desenho e um vão entre elas. Parecem iguais, não opostas.\n- tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e\n- tendência (2026-12-26): Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois.\n- tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal.\nEstrutura de hoje (siga): Mito x verdade: o que todo mundo acha que acontece x o que acontece de verdade\nTeste A/B do gancho, braço A: abra com contradição ou número (não comece com 'Se você'/'Quando você'/'If you'/'When you').\nTítulos mais recentes do canal (não comece igual nem use o mesmo molde): Super cola fica líquida até encontrar água | Relógio de quartzo treme 32 mil vezes a cada tique | O fone toca mais som para te dar silêncio | Vela reacende sem tocar no pavio: o fogo vem pela fumaça | A descarga do vaso suga, e um copo de água não\nSequência de cenas do último vídeo (não repita): gancho > lista > passos > revelacao > numero > lista > lista > revelacao > final",
+ "estrutura": "Mito x verdade: o que todo mundo acha que acontece x o que acontece de verdade",
+ "braco": "A",
+ "skills_roteiro": [
+  "cartoon-3d-short",
+  "humanizer",
+  "metodo-viral-animado"
+ ],
+ "skills_julgamento": [
+  "cartoon-3d-short",
+  "animation-principles",
+  "metodo-viral-animado"
+ ],
+ "skills_faltando": [],
+ "avisos_leves": [],
+ "emoji_animado": true,
+ "metodo": "orbita-25d",
+ "youtube_id": "sZ5byCRCLds"
+}

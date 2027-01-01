@@ -1,0 +1,1564 @@
+{
+ "extras": [
+  {
+   "id": "cientista",
+   "porte": "adulto",
+   "jeito": "sereno",
+   "pele": "#F2C9A1",
+   "cabelo": "coque",
+   "cor_cabelo": "#C8452F",
+   "cor_cabeca": "#C8452F",
+   "roupa": "manto",
+   "cor_roupa": "#F4F7FB",
+   "cor_detalhe": "#3D7DD8"
+  },
+  {
+   "id": "cientista2",
+   "porte": "adulto",
+   "jeito": "pesado",
+   "pele": "#8A5638",
+   "cabelo": "careca",
+   "cor_cabelo": "#E6E6E6",
+   "cor_cabeca": "#E6E6E6",
+   "barba": "cheia",
+   "roupa": "tunica",
+   "cor_roupa": "#DCEBFA",
+   "cor_detalhe": "#E0563F"
+  }
+ ],
+ "desenhos": [
+  {
+   "id": "teia",
+   "pecas": [
+    {
+     "d": "M168 -198 L198 -198 L198 200 L148 200 C168 120 160 0 166 -148 C80 -170 -60 -176 -188 -162 L-190 -176 C-60 -198 80 -198 168 -198 Z",
+     "cor": "#7A4A2B"
+    },
+    {
+     "d": "M178 -190 L188 -190 L188 190 L174 190 C182 100 176 0 178 -190 Z",
+     "cor": "#A56A3E"
+    },
+    {
+     "d": "M-196 -170 C-186 -198 -152 -198 -140 -176 C-152 -154 -184 -152 -196 -170 Z M-80 -184 C-66 -200 -40 -200 -28 -186 C-40 -166 -68 -166 -80 -184 Z M70 -188 C84 -200 112 -200 124 -184 C110 -164 82 -166 70 -188 Z M140 -160 C150 -184 186 -180 194 -156 C182 -136 150 -138 140 -160 Z",
+     "cor": "#3FA34D"
+    },
+    {
+     "d": "M-192 112 L-170 86 L-148 112 L-148 200 L-192 200 Z",
+     "cor": "#C9A36B"
+    },
+    {
+     "d": "M150 0 Q108 45 106 106 Q45 108 0 150 Q-45 108 -106 106 Q-108 45 -150 0 Q-108 -45 -106 -106 Q-45 -108 0 -150 Q45 -108 106 -106 Q108 -45 150 0 Z M131 0 Q94 -39 92 -92 Q39 -94 0 -131 Q-39 -94 -92 -92 Q-94 -39 -131 0 Q-94 39 -92 92 Q-39 94 0 131 Q39 94 92 92 Q94 39 131 0 Z",
+     "cor": "#3A2F6B"
+    },
+    {
+     "d": "M105 0 Q76 32 74 74 Q32 76 0 105 Q-32 76 -74 74 Q-76 32 -105 0 Q-76 -32 -74 -74 Q-32 -76 0 -105 Q32 -76 74 -74 Q76 -32 105 0 Z M87 0 Q63 -26 61 -61 Q26 -63 0 -87 Q-26 -63 -61 -61 Q-63 -26 -87 0 Q-63 26 -61 61 Q-26 63 0 87 Q26 63 61 61 Q63 26 87 0 Z",
+     "cor": "#3A2F6B"
+    },
+    {
+     "d": "M61 0 Q44 18 43 43 Q18 44 0 61 Q-18 44 -43 43 Q-44 18 -61 0 Q-44 -18 -43 -43 Q-18 -44 0 -61 Q18 -44 43 -43 Q44 -18 61 0 Z M43 0 Q31 -13 30 -30 Q13 -31 0 -43 Q-13 -31 -30 -30 Q-31 -13 -43 0 Q-31 13 -30 30 Q-13 31 0 43 Q13 31 30 30 Q31 13 43 0 Z",
+     "cor": "#3A2F6B"
+    },
+    {
+     "d": "M-152 -8 L176 -8 L176 8 L-152 8 Z M-8 -178 L8 -178 L8 152 L-8 152 Z M-160 -148 L-148 -160 L160 148 L148 160 Z M148 -160 L160 -148 L-148 160 L-160 148 Z",
+     "cor": "#3A2F6B"
+    },
+    {
+     "d": "M145 0 Q105 44 102 102 Q44 105 0 145 Q-44 105 -102 102 Q-105 44 -145 0 Q-105 -44 -102 -102 Q-44 -105 0 -145 Q44 -105 102 -102 Q105 -44 145 0 Z M136 0 Q98 -41 96 -96 Q41 -98 0 -136 Q-41 -98 -96 -96 Q-98 -41 -136 0 Q-98 41 -96 96 Q-41 98 0 136 Q41 98 96 96 Q98 41 136 0 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M100 0 Q72 30 71 71 Q30 72 0 100 Q-30 72 -71 71 Q-72 30 -100 0 Q-72 -30 -71 -71 Q-30 -72 0 -100 Q30 -72 71 -71 Q72 -30 100 0 Z M92 0 Q66 -28 65 -65 Q28 -66 0 -92 Q-28 -66 -65 -65 Q-66 -28 -92 0 Q-66 28 -65 65 Q-28 66 0 92 Q28 66 65 65 Q66 28 92 0 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M56 0 Q40 17 39 39 Q17 40 0 56 Q-17 40 -39 39 Q-40 17 -56 0 Q-40 -17 -39 -39 Q-17 -40 0 -56 Q17 -40 39 -39 Q40 -17 56 0 Z M48 0 Q35 -14 34 -34 Q14 -35 0 -48 Q-14 -35 -34 -34 Q-35 -14 -48 0 Q-35 14 -34 34 Q-14 35 0 48 Q14 35 34 34 Q35 14 48 0 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-148 -4 L174 -4 L174 4 L-148 4 Z M-4 -176 L4 -176 L4 148 L-4 148 Z M-155 -149 L-149 -155 L155 149 L149 155 Z M149 -155 L155 -149 L-149 155 L-155 149 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M96 48 C96 34 118 34 118 48 C118 62 96 62 96 48 Z M-118 48 C-118 34 -96 34 -96 48 C-96 62 -118 62 -118 48 Z M36 108 C36 94 58 94 58 108 C58 122 36 122 36 108 Z M-58 108 C-58 94 -36 94 -36 108 C-36 122 -58 122 -58 108 Z M36 -106 C36 -120 58 -120 58 -106 C58 -92 36 -92 36 -106 Z M-58 -106 C-58 -120 -36 -120 -36 -106 C-36 -92 -58 -92 -58 -106 Z",
+     "cor": "#7FE3FF"
+    }
+   ]
+  },
+  {
+   "id": "fios",
+   "pecas": [
+    {
+     "d": "M-175 -26 C-60 -34 60 -84 156 -152 L168 -112 C70 -38 -50 8 -165 14 Z M-175 -20 C-60 -8 60 -8 160 -18 L160 18 C60 8 -60 8 -175 20 Z M-165 -14 C-50 -8 70 38 168 112 L156 152 C60 84 -60 34 -175 26 Z M-198 0 C-198 -44 -130 -44 -130 0 C-130 44 -198 44 -198 0 Z M156 -198 C142 -80 142 80 156 198 L184 198 C170 80 170 -80 184 -198 Z",
+     "cor": "#2C5FA8"
+    },
+    {
+     "d": "M163 -192 C150 -80 150 80 163 192 L176 192 C163 80 163 -80 176 -192 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-170 -18 C-60 -25 60 -74 158 -142 L165 -122 C70 -47 -50 0 -165 6 Z",
+     "cor": "#7FE3FF"
+    },
+    {
+     "d": "M-165 -6 C-50 0 70 47 165 122 L158 142 C60 74 -60 25 -170 18 Z",
+     "cor": "#7FE3FF"
+    },
+    {
+     "d": "M-170 -12 C-60 -4 60 -4 160 -10 L160 10 C60 4 -60 4 -170 12 Z",
+     "cor": "#A9EEFF"
+    },
+    {
+     "d": "M-190 0 C-190 -33 -138 -33 -138 0 C-138 33 -190 33 -190 0 Z",
+     "cor": "#7FE3FF"
+    },
+    {
+     "d": "M-182 -8 C-182 -20 -164 -20 -164 -8 C-164 2 -182 2 -182 -8 Z M10 -52 C10 -64 28 -64 28 -52 C28 -40 10 -40 10 -52 Z M10 52 C10 40 28 40 28 52 C28 64 10 64 10 52 Z M70 0 C70 -12 88 -12 88 0 C88 12 70 12 70 0 Z",
+     "cor": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "aranha",
+   "pecas": [
+    {
+     "d": "M40 -20 L110 -110 L170 -60 L160 -48 L112 -85 L52 2 Z M50 0 L135 -52 L190 20 L176 30 L130 -28 L55 22 Z M50 15 L142 18 L180 110 L165 116 L128 40 L50 36 Z M40 30 L112 68 L126 170 L109 172 L94 86 L30 52 Z M-40 -20 L-110 -110 L-170 -60 L-160 -48 L-112 -85 L-52 2 Z M-50 0 L-135 -52 L-190 20 L-176 30 L-130 -28 L-55 22 Z M-50 15 L-142 18 L-180 110 L-165 116 L-128 40 L-50 36 Z M-40 30 L-112 68 L-126 170 L-109 172 L-94 86 L-30 52 Z M-75 10 C-75 -90 75 -90 75 10 C75 110 -75 110 -75 10 Z",
+     "cor": "#C9472A"
+    },
+    {
+     "d": "M-66 6 C-66 -78 66 -78 66 6 C66 92 -66 92 -66 6 Z",
+     "cor": "#FF8A3D"
+    },
+    {
+     "d": "M-34 48 C-34 28 34 28 34 48 C34 74 -34 74 -34 48 Z",
+     "cor": "#FFD27A"
+    },
+    {
+     "d": "M-50 -12 C-50 -44 -6 -44 -6 -12 C-6 20 -50 20 -50 -12 Z M6 -12 C6 -44 50 -44 50 -12 C50 20 6 20 6 -12 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-34 -10 C-34 -26 -12 -26 -12 -10 C-12 6 -34 6 -34 -10 Z M12 -10 C12 -26 34 -26 34 -10 C34 6 12 6 12 -10 Z",
+     "cor": "#1E1433"
+    },
+    {
+     "d": "M-20 26 Q0 34 20 26 Q0 50 -20 26 Z",
+     "cor": "#7A2316"
+    }
+   ]
+  },
+  {
+   "id": "perna",
+   "pecas": [
+    {
+     "d": "M-195 40 L-60 -165 C-40 -195 10 -195 30 -165 L125 30 L165 190 L148 195 L88 50 L-8 -110 L-140 85 C-165 95 -195 70 -195 40 Z",
+     "cor": "#8E2C1A"
+    },
+    {
+     "d": "M-174 8 L-198 -28 L-164 -8 Z M-146 -34 L-178 -72 L-136 -50 Z M-116 -80 L-148 -118 L-106 -96 Z M-88 -122 L-116 -158 L-76 -138 Z M-40 -63 L-2 -44 L-30 -77 Z M-70 -19 L-32 2 L-60 -33 Z M-100 26 L-62 46 L-90 11 Z M-126 64 L-92 86 L-116 49 Z",
+     "cor": "#8E2C1A"
+    },
+    {
+     "d": "M46 -132 L100 -100 L54 -116 Z M68 -87 L122 -55 L76 -71 Z M91 -40 L146 -8 L99 -24 Z M112 2 L168 36 L119 18 Z M133 62 L180 88 L137 78 Z M143 105 L188 132 L148 121 Z M8 -84 L-26 -42 L16 -68 Z M32 -44 L-2 0 L40 -28 Z M56 -4 L22 40 L64 12 Z M78 32 L46 76 L86 48 Z M100 82 L66 116 L106 96 Z M116 122 L84 156 L122 136 Z",
+     "cor": "#8E2C1A"
+    },
+    {
+     "d": "M-180 42 L-50 -156 C-36 -178 4 -178 18 -158 L113 34 L150 170 L98 44 L-6 -130 L-146 70 C-160 76 -180 62 -180 42 Z",
+     "cor": "#FF8A3D"
+    },
+    {
+     "d": "M-166 36 L-48 -138 L-40 -132 L-156 42 Z M8 -146 L70 -20 L62 -18 L0 -138 Z",
+     "cor": "#FFD27A"
+    },
+    {
+     "d": "M-60 -160 L-10 -112 L-20 -97 L-72 -145 Z M74 -74 L82 -58 L45 -22 L36 -36 Z M86 40 L122 24 L128 40 L92 54 Z",
+     "cor": "#8E2C1A"
+    }
+   ]
+  },
+  {
+   "id": "perna_cola",
+   "pecas": [
+    {
+     "d": "M-176 -8 L-68 -172 C-52 -196 -12 -196 4 -172 L80 -16 L112 112 L98 116 L50 0 L-26 -128 L-132 28 C-152 36 -176 16 -176 -8 Z",
+     "cor": "#8E2C1A"
+    },
+    {
+     "d": "M17 -146 L60 -120 L23 -133 Z M34 -110 L78 -84 L41 -97 Z M53 -72 L97 -46 L59 -59 Z M-137 -67 L-162 -98 L-129 -80 Z M-113 -104 L-138 -134 L-105 -117 Z M-52 -90 L-22 -75 L-44 -102 Z M-76 -55 L-46 -38 L-68 -66 Z",
+     "cor": "#8E2C1A"
+    },
+    {
+     "d": "M-164 -6 L-60 -165 C-49 -182 -17 -182 -6 -166 L70 -13 L100 96 L58 -5 L-25 -144 L-137 16 C-148 21 -164 10 -164 -6 Z",
+     "cor": "#FF8A3D"
+    },
+    {
+     "d": "M-68 -168 L-28 -130 L-36 -118 L-78 -156 Z M49 -8 L78 -21 L82 -8 L54 3 Z",
+     "cor": "#8E2C1A"
+    },
+    {
+     "d": "M-198 132 C-80 144 60 146 198 134 L198 160 C60 174 -80 172 -198 158 Z",
+     "cor": "#2C5FA8"
+    },
+    {
+     "d": "M-198 139 C-80 151 60 153 198 141 L198 153 C60 167 -80 165 -198 151 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-40 150 C30 140 62 100 60 40 C62 0 134 4 138 46 C142 100 164 134 198 146 C176 198 20 200 -40 150 Z",
+     "cor": "#2C5FA8"
+    },
+    {
+     "d": "M-20 151 C40 142 72 106 70 46 C74 16 126 18 128 50 C132 104 154 138 188 148 C166 186 30 188 -20 151 Z",
+     "cor": "#7FE3FF"
+    },
+    {
+     "d": "M82 62 C82 46 98 46 98 62 C98 92 92 116 78 132 C70 138 66 128 72 118 C80 102 82 84 82 62 Z M126 140 C126 126 146 126 146 140 C146 154 126 154 126 140 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-120 -170 L-114 -152 L-96 -146 L-114 -140 L-120 -122 L-126 -140 L-144 -146 L-126 -152 Z M120 -150 L127 -129 L148 -122 L127 -115 L120 -94 L113 -115 L92 -122 L113 -129 Z",
+     "cor": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "frigideira",
+   "pecas": [
+    {
+     "d": "M-175 40 C-175 -113 55 -113 55 40 C55 193 -175 193 -175 40 Z M5 -50 L160 -185 L192 -150 L40 -10 Z",
+     "cor": "#2B2F3A"
+    },
+    {
+     "d": "M62 -78 L158 -164 L176 -146 L82 -60 Z",
+     "cor": "#E0563F"
+    },
+    {
+     "d": "M-155 40 C-155 -87 35 -87 35 40 C35 167 -155 167 -155 40 Z",
+     "cor": "#5A6275"
+    },
+    {
+     "d": "M-120 46 C-130 0 -80 -26 -52 -8 C-20 -30 20 10 4 44 C14 90 -40 108 -62 90 C-96 104 -126 80 -120 46 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-90 40 C-90 4 -34 4 -34 40 C-34 76 -90 76 -90 40 Z",
+     "cor": "#FFC42E"
+    },
+    {
+     "d": "M-78 30 C-78 18 -62 18 -62 30 C-62 40 -78 40 -78 30 Z",
+     "cor": "#FFF0B0"
+    },
+    {
+     "d": "M-142 14 C-134 -20 -110 -38 -84 -44 C-106 -28 -122 -10 -130 18 Z",
+     "cor": "#AEB8CC"
+    }
+   ]
+  },
+  {
+   "id": "sabonete",
+   "pecas": [
+    {
+     "d": "M-170 20 C-170 -50 -140 -60 -90 -60 L90 -60 C140 -60 170 -50 170 20 C170 100 140 110 90 110 L-90 110 C-140 110 -170 100 -170 20 Z",
+     "cor": "#E85C9A"
+    },
+    {
+     "d": "M-155 10 C-155 -42 -130 -48 -88 -48 L88 -48 C130 -48 155 -42 155 10 C155 66 130 74 88 74 L-88 74 C-130 74 -155 66 -155 10 Z",
+     "cor": "#FF8FC0"
+    },
+    {
+     "d": "M-100 12 C-100 -22 100 -22 100 12 C100 48 -100 48 -100 12 Z",
+     "cor": "#FFC1DC"
+    },
+    {
+     "d": "M-150 -70 C-150 -124 -70 -124 -70 -70 C-70 -16 -150 -16 -150 -70 Z M-80 -100 C-80 -167 20 -167 20 -100 C20 -33 -80 -33 -80 -100 Z M20 -70 C20 -117 90 -117 90 -70 C90 -23 20 -23 20 -70 Z M100 -120 C100 -153 150 -153 150 -120 C150 -87 100 -87 100 -120 Z",
+     "cor": "#DDF6FF"
+    },
+    {
+     "d": "M-134 -82 C-134 -98 -112 -98 -112 -82 C-112 -68 -134 -68 -134 -82 Z M-60 -116 C-60 -136 -32 -136 -32 -116 C-32 -98 -60 -98 -60 -116 Z M34 -80 C34 -94 54 -94 54 -80 C54 -68 34 -68 34 -80 Z",
+     "cor": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "shampoo",
+   "pecas": [
+    {
+     "d": "M-90 -60 C-90 -100 -50 -105 -30 -110 L-30 -145 L-80 -145 L-80 -175 L30 -175 L30 -110 C50 -105 90 -100 90 -60 L90 160 C90 185 75 190 60 190 L-60 190 C-75 190 -90 185 -90 160 Z",
+     "cor": "#6A35C9"
+    },
+    {
+     "d": "M-76 -56 C-76 -84 -40 -92 -20 -96 L20 -96 C40 -92 76 -84 76 -56 L76 156 C76 172 66 176 56 176 L-56 176 C-66 176 -76 172 -76 156 Z",
+     "cor": "#9B6BF2"
+    },
+    {
+     "d": "M-80 -175 L30 -175 L30 -112 L-30 -112 L-30 -145 L-80 -145 Z",
+     "cor": "#FFD23F"
+    },
+    {
+     "d": "M-64 -30 L64 -30 L64 120 L-64 120 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-26 45 C-26 10 26 10 26 45 C26 80 -26 80 -26 45 Z M18 30 L44 8 L58 28 L52 32 L43 18 L22 40 Z M20 50 L50 52 L56 82 L49 83 L44 60 L20 60 Z M-18 30 L-44 8 L-58 28 L-52 32 L-43 18 L-22 40 Z M-20 50 L-50 52 L-56 82 L-49 83 L-44 60 L-20 60 Z",
+     "cor": "#C9472A"
+    },
+    {
+     "d": "M-16 38 C-16 26 -2 26 -2 38 C-2 50 -16 50 -16 38 Z M2 38 C2 26 16 26 16 38 C16 50 2 50 2 38 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M-66 -50 C-60 -70 -44 -76 -30 -80 C-42 -66 -50 -58 -52 -42 L-66 -42 Z",
+     "cor": "#C7AEFF"
+    }
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "cena": 1,
+   "trecho": "If you touch spiderwebs,",
+   "piada": "a mão do Bit está colada na teia gigante, com fios de cola esticados entre os dedos e a teia",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 320,
+     "mao_dir": "fios",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "susto",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": -0.1
+      },
+      {
+       "q": 0.5,
+       "corpo": "segura_dir",
+       "rosto": "esforco",
+       "vira": 0.3,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "teia",
+     "x": 700,
+     "y": 1360,
+     "tam": 2.0,
+     "prof": 0.05
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 1,
+   "trecho": "only you stick.",
+   "piada": "Bit puxa e os fios de cola não largam; a aranha dança livre na mesma teia",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "medio",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "bravo",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.4,
+       "corpo": "puxa",
+       "rosto": "grito",
+       "vira": -0.3,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "teia",
+     "x": 740,
+     "y": 650,
+     "tam": 1.7,
+     "mov": "treme",
+     "atras": true
+    },
+    {
+     "obj": "aranha",
+     "x": 800,
+     "y": 600,
+     "tam": 0.8,
+     "mov": "balanca"
+    },
+    {
+     "obj": "fios",
+     "x": 610,
+     "y": 820,
+     "tam": 0.8,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.4,
+     "x": 470,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "A spider can push it",
+   "piada": "Bit e a aranha empurram a mesma gota de cola, um de cada lado; ele sua, ela nem liga",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 240,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "empurra",
+       "rosto": "esforco",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "aranha",
+     "x": 740,
+     "y": 1450,
+     "tam": 1.7,
+     "mov": "balanca",
+     "prof": 0.3
+    },
+    {
+     "obj": "gota",
+     "x": 510,
+     "y": 1600,
+     "tam": 0.8,
+     "mov": "treme",
+     "prof": 0.05
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "a thousand times per web.",
+   "piada": "o número toma o céu enquanto chovem gotas de cola e a aranha treme de tanto trabalhar",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "aranha",
+     "x": 540,
+     "y": 1450,
+     "tam": 1.7,
+     "mov": "treme",
+     "prof": 0.3
+    },
+    {
+     "obj": "gota",
+     "x": 300,
+     "y": 300,
+     "tam": 0.5,
+     "mov": "chove"
+    }
+   ],
+   "numero": {
+    "texto": "1,000",
+    "rotulo": "glue pushes in one web"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "Her secret washes off.",
+   "piada": "Bit cochicha o segredo e ergue um sabonete espumando; a aranha treme de pavor de banho",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "medio",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "mao_esq": "sabonete",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "conta_segredo",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "segura_alto",
+       "rosto": "fala_malandro",
+       "vira": 0.2,
+       "olha_x": 0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "aranha",
+     "x": 755,
+     "y": 690,
+     "tam": 1.5,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.45,
+     "x": 760,
+     "y": 440
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "Three tricks.",
+   "piada": "o 3 gigante aparece na cozinha e o Bit, lá no fundo, bate palma para a aranha",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 300,
+     "prof": 0.35,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bate_palma",
+       "rosto": "riso",
+       "vira": 0.4,
+       "olha_x": 0.6,
+       "olha_y": -0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "aranha",
+     "x": 760,
+     "y": 1400,
+     "tam": 1.3,
+     "mov": "balanca",
+     "prof": 0.35
+    }
+   ],
+   "numero": {
+    "texto": "3",
+    "rotulo": "tricks to walk free"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "The last is in your kitchen.",
+   "piada": "Bit vem do fundo da cozinha carregando a frigideira e a oferece como um garçom",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 470,
+     "mov": "vem",
+     "prof": 0.6,
+     "mao_dir": "frigideira",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "carrega",
+       "rosto": "maroto",
+       "vira": 0.2
+      },
+      {
+       "q": 0.55,
+       "corpo": "oferece",
+       "rosto": "fala_malandro",
+       "vira": 0.4,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "One: hairy legs.",
+   "piada": "a perna de aranha dobrada e peluda balança ao lado do Bit, que olha a dele, lisa, e dá de ombros",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 280,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": -0.2
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "fala_malandro",
+       "vira": 0.1,
+       "olha_x": 0.0,
+       "olha_y": 0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "perna",
+     "x": 750,
+     "y": 660,
+     "tam": 1.6,
+     "mov": "balanca"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "Glue slides along the hairs",
+   "piada": "gotas de cola penduradas nos pelos da perna gigante escorregam uma a uma",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "desce",
+   "coisas": [
+    {
+     "obj": "perna",
+     "x": 540,
+     "y": 610,
+     "tam": 2.3
+    },
+    {
+     "obj": "gota",
+     "x": 701,
+     "y": 470,
+     "tam": 0.35,
+     "mov": "treme"
+    },
+    {
+     "obj": "gota",
+     "x": 775,
+     "y": 618,
+     "tam": 0.35,
+     "q": 0.15,
+     "mov": "cai"
+    },
+    {
+     "obj": "gota",
+     "x": 843,
+     "y": 842,
+     "tam": 0.35,
+     "q": 0.4,
+     "mov": "cai"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.15
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "and off the tips.",
+   "piada": "a gota pinga da ponta da perna, à esquerda, e o Bit, mais ao fundo, estica um copo para aparar",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 770,
+     "prof": 0.35,
+     "mao_esq": "copo",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": -0.4,
+       "olha_x": -0.6,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "segura_alto",
+       "rosto": "riso",
+       "vira": -0.4,
+       "olha_x": -0.7,
+       "olha_y": -0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "perna",
+     "x": 310,
+     "y": 600,
+     "tam": 1.5,
+     "mov": "balanca"
+    },
+    {
+     "obj": "gota",
+     "x": 540,
+     "y": 900,
+     "tam": 0.45,
+     "q": 0.1,
+     "mov": "cai"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.6,
+     "y": 1450
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.6
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "Two: careful steps.",
+   "piada": "a aranha na frente anda com cuidado e o Bit, atrás, imita se equilibrando num pé só",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "prof": 0.3,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.3
+      },
+      {
+       "q": 0.45,
+       "corpo": "equilibra",
+       "rosto": "esforco",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": 0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "aranha",
+     "x": 735,
+     "y": 1450,
+     "tam": 1.7,
+     "mov": "balanca",
+     "prof": 0.05
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    },
+    {
+     "nome": "passo",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "She eases each leg out,",
+   "piada": "a perna gigante sai devagar do fio e a cola estica só um pouquinho; lá longe no campo o Bit prende a respiração",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "sobe",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 930,
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": -0.5,
+       "olha_x": -0.8,
+       "olha_y": -0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_peito",
+       "rosto": "admirado",
+       "vira": -0.5,
+       "olha_x": -0.8,
+       "olha_y": -0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "perna",
+     "x": 400,
+     "y": 540,
+     "tam": 1.9,
+     "mov": "sobe"
+    },
+    {
+     "obj": "fios",
+     "x": 609,
+     "y": 865,
+     "tam": 0.6,
+     "gira": 90.0,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "so glue pulls less.",
+   "piada": "Bit tenta medir com a régua o fiapo de cola que sobrou no pé da aranha e ri: é minúsculo",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "mao_esq": "regua",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": 0.3
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_dir",
+       "rosto": "riso",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "perna",
+     "x": 750,
+     "y": 600,
+     "tam": 1.6,
+     "mov": "treme"
+    },
+    {
+     "obj": "fios",
+     "x": 915,
+     "y": 860,
+     "tam": 0.35,
+     "gira": 90.0,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "Three: your frying pan.",
+   "piada": "a frigideira gigante com ovo despenca na cozinha; Bit pula e depois a apresenta com orgulho",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 280,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": -0.6
+      },
+      {
+       "q": 0.5,
+       "corpo": "oferece",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "frigideira",
+     "x": 740,
+     "y": 1450,
+     "tam": 1.7,
+     "mov": "cai",
+     "prof": 0.1
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.3,
+     "x": 740,
+     "y": 1660
+    }
+   ],
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "Her legs have",
+   "piada": "frigideira e perna de aranha em pé na bancada, lado a lado e do mesmo tamanho, como gêmeas",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "coisas": [
+    {
+     "obj": "frigideira",
+     "x": 312,
+     "y": 1450,
+     "tam": 1.5,
+     "prof": 0.1
+    },
+    {
+     "obj": "perna",
+     "x": 768,
+     "y": 1450,
+     "tam": 1.5,
+     "prof": 0.1
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "estrelas",
+     "q": 0.3,
+     "x": 768,
+     "y": 1200
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "a nonstick coating too.",
+   "piada": "a gota escorrega da perna sem grudar e o Bit, de frigideira na mão, patina no piso liso da cozinha",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "ceu": [
+    "brilho"
+   ],
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "prof": 0.35,
+     "mao_esq": "frigideira",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "voa",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.6,
+       "olha_y": -0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "equilibra",
+       "rosto": "riso",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": -0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "perna",
+     "x": 750,
+     "y": 620,
+     "tam": 1.6,
+     "mov": "balanca"
+    },
+    {
+     "obj": "gota",
+     "x": 960,
+     "y": 900,
+     "tam": 0.5,
+     "q": 0.15,
+     "mov": "cai"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.15
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Scientists washed it off.",
+   "piada": "a perna toma banho de sabonete no centro da bancada, com dois cientistas pequenos assistindo atrás",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "cientista",
+     "x": 150,
+     "prof": 0.45,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "serio",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_peito",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    },
+    {
+     "fig": "cientista2",
+     "x": 930,
+     "prof": 0.45,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "desconfia",
+       "vira": -0.6,
+       "olha_x": -0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_testa",
+       "rosto": "admirado",
+       "vira": -0.6,
+       "olha_x": -0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "gota",
+     "x": 540,
+     "y": 300,
+     "tam": 0.4,
+     "mov": "chove",
+     "atras": true
+    },
+    {
+     "obj": "perna",
+     "x": 540,
+     "y": 1420,
+     "tam": 1.8,
+     "mov": "treme",
+     "prof": 0.1
+    },
+    {
+     "obj": "sabonete",
+     "x": 490,
+     "y": 1510,
+     "tam": 0.85,
+     "mov": "balanca"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.35,
+     "y": 1500
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Whoa: the clean legs",
+   "piada": "a perna limpa treme de frio depois do banho; Bit, ainda com o sabonete, leva um susto",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 280,
+     "mao_esq": "sabonete",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.3,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": -0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "perna",
+     "x": 750,
+     "y": 660,
+     "tam": 1.6,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.3,
+     "x": 480,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "stuck harder.",
+   "piada": "a perna lavada está presa numa poça de cola esticada e nem o Bit puxando com toda a força solta",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "prof": 0.3,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.3,
+       "corpo": "puxa",
+       "rosto": "grito",
+       "vira": 0.4,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "perna_cola",
+     "x": 750,
+     "y": 1450,
+     "tam": 1.6,
+     "mov": "treme",
+     "prof": 0.1
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "impacto",
+     "q": 0.35,
+     "x": 830,
+     "y": 1560
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "Note to self:",
+   "piada": "Bit anota no caderno muito sério e ergue os olhos para o espectador",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "host",
+     "mao_esq": "livro",
+     "mao_dir": "caneta",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "serio",
+       "vira": 0.1,
+       "olha_x": 0.0,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "segura_frente",
+       "rosto": "fala_malandro",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "never shampoo a spider!",
+   "piada": "Bit é pego carregando o xampu de aranha e disfarça; a aranha, mais ao fundo, o encara tremendo",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 280,
+     "mao_esq": "shampoo",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "carrega",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "fala",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "aranha",
+     "x": 725,
+     "y": 1450,
+     "tam": 1.8,
+     "mov": "treme",
+     "prof": 0.3
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "Her legs slip off spiderwebs.",
+   "piada": "a aranha desliza pela teia gigante e sai do outro lado como num escorregador",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "segue_dir",
+   "coisas": [
+    {
+     "obj": "teia",
+     "x": 540,
+     "y": 1290,
+     "tam": 2.3,
+     "prof": 0.1
+    },
+    {
+     "obj": "aranha",
+     "x": 540,
+     "y": 1290,
+     "tam": 0.9,
+     "mov": "cruza_dir"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "Your fingers have no coating,",
+   "piada": "uma mão gigante e lisa surge ao lado do Bit, que olha as próprias mãos, decepcionado",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.4,
+       "corpo": "oferece",
+       "rosto": "triste",
+       "vira": 0.1,
+       "olha_x": 0.2,
+       "olha_y": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "mao_gigante",
+     "x": 760,
+     "y": 680,
+     "tam": 1.5,
+     "mov": "surge"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "which is why...",
+   "piada": "de volta ao quintal, Bit não resiste, encosta na mesma teia e gruda: emenda no começo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 320,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "maroto",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": -0.1
+      },
+      {
+       "q": 0.4,
+       "corpo": "segura_dir",
+       "rosto": "susto",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": -0.1
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "teia",
+     "x": 700,
+     "y": 1360,
+     "tam": 2.0,
+     "prof": 0.05
+    },
+    {
+     "obj": "fios",
+     "x": 650,
+     "y": 1260,
+     "tam": 0.8,
+     "q": 0.4,
+     "mov": "surge"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  }
+ ]
+}

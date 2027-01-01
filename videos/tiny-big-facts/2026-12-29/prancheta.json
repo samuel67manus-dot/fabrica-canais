@@ -1,0 +1,2100 @@
+{
+ "extras": [
+  {
+   "id": "cientista",
+   "porte": "adulto",
+   "jeito": "sereno",
+   "pele": "#F0C9A4",
+   "cabelo": "coque",
+   "cor_cabelo": "#B5482A",
+   "cor_cabeca": "#B5482A",
+   "roupa": "tunica",
+   "cor_roupa": "#F4F6FA",
+   "cor_detalhe": "#E4572E"
+  }
+ ],
+ "desenhos": [
+  {
+   "id": "sapo_meio",
+   "pecas": [
+    {
+     "d": "M -150 150 C -190 120 -180 50 -140 10 C -165 -30 -165 -55 -140 -70 C -135 -112 -60 -115 -48 -88 C -20 -94 20 -94 48 -88 C 60 -115 135 -112 140 -70 C 165 -55 165 -30 140 10 C 180 50 190 120 150 150 C 100 175 -100 175 -150 150 Z",
+     "cor": "#5DBB3F"
+    },
+    {
+     "d": "M -80 75 C -50 60 50 60 80 75 C 105 115 90 155 60 160 C 20 166 -20 166 -60 160 C -90 155 -105 115 -80 75 Z",
+     "cor": "#D9F2A0"
+    },
+    {
+     "d": "M -134 -72 L -56 -72 C -56 -46 -73 -33 -95 -33 C -117 -33 -134 -46 -134 -72 Z",
+     "cor": "#FFE066"
+    },
+    {
+     "d": "M 134 -72 L 56 -72 C 56 -46 73 -33 95 -33 C 117 -33 134 -46 134 -72 Z",
+     "cor": "#FFE066"
+    },
+    {
+     "d": "M -120 -72 L -70 -72 C -75 -48 -115 -48 -120 -72 Z",
+     "cor": "#1A1A2E"
+    },
+    {
+     "d": "M 120 -72 L 70 -72 C 75 -48 115 -48 120 -72 Z",
+     "cor": "#1A1A2E"
+    },
+    {
+     "d": "M -140 -76 C -115 -92 -75 -92 -50 -76 L -52 -66 L -138 -66 Z",
+     "cor": "#1F4A15"
+    },
+    {
+     "d": "M 140 -76 C 115 -92 75 -92 50 -76 L 52 -66 L 138 -66 Z",
+     "cor": "#1F4A15"
+    },
+    {
+     "d": "M -128 -22 C -70 -8 70 -8 128 -22 C 100 65 -100 65 -128 -22 Z",
+     "cor": "#7A1F3D"
+    },
+    {
+     "d": "M -30 10 L -72 58 L -92 48 L -88 40 L -74 46 L -38 2 L 38 2 L 74 46 L 88 40 L 92 48 L 72 58 L 30 10 Z",
+     "cor": "#6B3A14"
+    },
+    {
+     "d": "M -48 14 C -45 -16 45 -16 48 14 C 40 38 -40 38 -48 14 Z",
+     "cor": "#D08A3E"
+    },
+    {
+     "d": "M -28 8 C -28 -4 -10 -4 -10 8 C -10 20 -28 20 -28 8 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 28 8 C 28 -4 10 -4 10 8 C 10 20 28 20 28 8 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -175 172 C -165 140 -90 135 -70 172 C -50 160 50 160 70 172 C 90 135 165 140 175 172 C 120 185 -120 185 -175 172 Z",
+     "cor": "#3F8F2B"
+    }
+   ]
+  },
+  {
+   "id": "sapo_grilo",
+   "pecas": [
+    {
+     "d": "M -150 150 C -190 120 -180 50 -140 10 C -165 -30 -160 -60 -140 -80 C -150 -150 -50 -165 -45 -95 C -20 -102 20 -102 45 -95 C 50 -165 150 -150 140 -80 C 160 -60 165 -30 140 10 C 180 50 190 120 150 150 C 100 175 -100 175 -150 150 Z",
+     "cor": "#5DBB3F"
+    },
+    {
+     "d": "M -80 75 C -50 60 50 60 80 75 C 105 115 90 155 60 160 C 20 166 -20 166 -60 160 C -90 155 -105 115 -80 75 Z",
+     "cor": "#D9F2A0"
+    },
+    {
+     "d": "M -131 -95 C -131 -115 -115 -131 -95 -131 C -75 -131 -59 -115 -59 -95 C -59 -75 -75 -59 -95 -59 C -115 -59 -131 -75 -131 -95 Z",
+     "cor": "#FFE066"
+    },
+    {
+     "d": "M 131 -95 C 131 -115 115 -131 95 -131 C 75 -131 59 -115 59 -95 C 59 -75 75 -59 95 -59 C 115 -59 131 -75 131 -95 Z",
+     "cor": "#FFE066"
+    },
+    {
+     "d": "M -120 -95 C -114 -113 -76 -113 -70 -95 C -76 -77 -114 -77 -120 -95 Z",
+     "cor": "#1A1A2E"
+    },
+    {
+     "d": "M 120 -95 C 114 -113 76 -113 70 -95 C 76 -77 114 -77 120 -95 Z",
+     "cor": "#1A1A2E"
+    },
+    {
+     "d": "M -128 -22 C -70 -8 70 -8 128 -22 C 100 65 -100 65 -128 -22 Z",
+     "cor": "#7A1F3D"
+    },
+    {
+     "d": "M -70 30 C -40 12 40 12 70 30 C 40 48 -40 48 -70 30 Z",
+     "cor": "#F27A94"
+    },
+    {
+     "d": "M -30 10 L -72 58 L -92 48 L -88 40 L -74 46 L -38 2 L 38 2 L 74 46 L 88 40 L 92 48 L 72 58 L 30 10 Z",
+     "cor": "#6B3A14"
+    },
+    {
+     "d": "M -48 14 C -45 -16 45 -16 48 14 C 40 38 -40 38 -48 14 Z",
+     "cor": "#D08A3E"
+    },
+    {
+     "d": "M -28 8 C -28 -4 -10 -4 -10 8 C -10 20 -28 20 -28 8 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 28 8 C 28 -4 10 -4 10 8 C 10 20 28 20 28 8 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -175 172 C -165 140 -90 135 -70 172 C -50 160 50 160 70 172 C 90 135 165 140 175 172 C 120 185 -120 185 -175 172 Z",
+     "cor": "#3F8F2B"
+    }
+   ]
+  },
+  {
+   "id": "sapo_pisca",
+   "pecas": [
+    {
+     "d": "M -150 150 C -190 120 -180 50 -140 10 C -165 -30 -150 -68 -115 -80 C -60 -96 60 -96 115 -80 C 150 -68 165 -30 140 10 C 180 50 190 120 150 150 C 100 175 -100 175 -150 150 Z",
+     "cor": "#5DBB3F"
+    },
+    {
+     "d": "M -100 60 C -60 35 60 35 100 60 C 125 105 95 155 60 160 C 20 166 -20 166 -60 160 C -95 155 -125 105 -100 60 Z",
+     "cor": "#D9F2A0"
+    },
+    {
+     "d": "M -132 -58 C -115 -80 -70 -80 -55 -58 C -70 -36 -115 -36 -132 -58 Z",
+     "cor": "#4AA331"
+    },
+    {
+     "d": "M 132 -58 C 115 -80 70 -80 55 -58 C 70 -36 115 -36 132 -58 Z",
+     "cor": "#4AA331"
+    },
+    {
+     "d": "M -134 -60 C -112 -40 -75 -40 -53 -60 C -72 -26 -115 -26 -134 -60 Z",
+     "cor": "#1F4A15"
+    },
+    {
+     "d": "M 134 -60 C 112 -40 75 -40 53 -60 C 72 -26 115 -26 134 -60 Z",
+     "cor": "#1F4A15"
+    },
+    {
+     "d": "M -125 -8 C -60 28 60 28 125 -8 C 70 46 -70 46 -125 -8 Z",
+     "cor": "#1F4A15"
+    },
+    {
+     "d": "M 60 20 L 92 62 L 112 50 L 107 42 L 95 49 L 71 14 Z",
+     "cor": "#6B3A14"
+    },
+    {
+     "d": "M 32 26 L 46 70 L 66 68 L 65 59 L 53 60 L 43 24 Z",
+     "cor": "#6B3A14"
+    },
+    {
+     "d": "M -175 172 C -165 140 -90 135 -70 172 C -50 160 50 160 70 172 C 90 135 165 140 175 172 C 120 185 -120 185 -175 172 Z",
+     "cor": "#3F8F2B"
+    }
+   ]
+  },
+  {
+   "id": "corte_vazio",
+   "pecas": [
+    {
+     "d": "M -190 120 C -190 20 -150 -40 -90 -70 C -80 -150 30 -160 45 -75 C 110 -60 175 -20 190 20 C 195 50 170 80 130 95 C 60 125 -20 140 -60 170 C -110 185 -190 180 -190 120 Z",
+     "cor": "#5DBB3F"
+    },
+    {
+     "d": "M 168 25 C 100 -15 0 -30 -60 -15 C -110 5 -145 60 -155 140 C -135 158 -112 152 -100 135 C -90 95 -60 82 -20 80 C 50 82 135 68 168 25 Z",
+     "cor": "#7A1F3D"
+    },
+    {
+     "d": "M 155 36 C 90 46 20 48 -40 62 C -20 84 120 80 155 36 Z",
+     "cor": "#F27A94"
+    },
+    {
+     "d": "M -50 -62 C -75 -52 -92 -36 -98 -14 L -80 -8 C -74 -26 -60 -38 -36 -50 Z",
+     "cor": "#E4343F"
+    },
+    {
+     "d": "M -62 -85 C -62 -108 -43 -127 -20 -127 C 3 -127 22 -108 22 -85 C 22 -62 3 -43 -20 -43 C -43 -43 -62 -62 -62 -85 Z",
+     "cor": "#FFE066"
+    },
+    {
+     "d": "M -44 -85 C -38 -104 -2 -104 4 -85 C -2 -66 -38 -66 -44 -85 Z",
+     "cor": "#1A1A2E"
+    }
+   ]
+  },
+  {
+   "id": "corte_toca",
+   "pecas": [
+    {
+     "d": "M -190 120 C -190 20 -150 -40 -90 -66 C -50 -76 10 -80 45 -75 C 110 -60 175 -20 190 20 C 195 50 170 80 130 95 C 60 125 -20 140 -60 170 C -110 185 -190 180 -190 120 Z",
+     "cor": "#5DBB3F"
+    },
+    {
+     "d": "M 168 25 C 100 -15 0 -30 -60 -15 C -110 5 -145 60 -155 140 C -135 158 -112 152 -100 135 C -90 95 -60 82 -20 80 C 50 82 135 68 168 25 Z",
+     "cor": "#7A1F3D"
+    },
+    {
+     "d": "M 155 36 C 90 50 20 54 -40 66 C -20 84 120 80 155 36 Z",
+     "cor": "#F27A94"
+    },
+    {
+     "d": "M -30 44 C -20 12 75 4 112 28 C 104 62 10 70 -30 44 Z",
+     "cor": "#D08A3E"
+    },
+    {
+     "d": "M 58 44 L 48 -2 L 22 52 L 31 55 L 47 22 L 50 48 Z",
+     "cor": "#6B3A14"
+    },
+    {
+     "d": "M 84 28 C 84 18 102 18 102 28 C 102 38 84 38 84 28 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -47 -20 C -47 -43 -28 -62 -5 -62 C 18 -62 37 -43 37 -20 C 37 3 18 22 -5 22 C -28 22 -47 3 -47 -20 Z",
+     "cor": "#FFE066"
+    },
+    {
+     "d": "M -31 -16 C -25 -35 15 -35 21 -16 C 15 3 -25 3 -31 -16 Z",
+     "cor": "#1A1A2E"
+    },
+    {
+     "d": "M -65 -66 C -35 -52 20 -52 48 -68 C 25 -42 -38 -40 -65 -66 Z",
+     "cor": "#1F4A15"
+    }
+   ]
+  },
+  {
+   "id": "corte_desce",
+   "pecas": [
+    {
+     "d": "M -190 120 C -190 20 -150 -40 -90 -66 C -50 -76 10 -80 45 -75 C 110 -60 175 -20 190 20 C 195 50 170 80 130 95 C 60 125 -20 140 -60 170 C -110 185 -190 180 -190 120 Z",
+     "cor": "#5DBB3F"
+    },
+    {
+     "d": "M 168 25 C 100 -15 0 -30 -60 -15 C -110 5 -145 60 -155 140 C -135 158 -112 152 -100 135 C -90 95 -60 82 -20 80 C 50 82 135 68 168 25 Z",
+     "cor": "#7A1F3D"
+    },
+    {
+     "d": "M 155 36 C 90 50 20 58 -30 70 C -10 84 120 80 155 36 Z",
+     "cor": "#F27A94"
+    },
+    {
+     "d": "M -142 98 C -140 50 -90 8 -48 14 C -42 50 -95 108 -142 98 Z",
+     "cor": "#D08A3E"
+    },
+    {
+     "d": "M -90 70 L -118 22 L -146 70 L -137 74 L -117 42 L -100 76 Z",
+     "cor": "#6B3A14"
+    },
+    {
+     "d": "M -76 32 C -76 22 -60 22 -60 32 C -60 42 -76 42 -76 32 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -52 4 C -52 -19 -33 -38 -10 -38 C 13 -38 32 -19 32 4 C 32 27 13 46 -10 46 C -33 46 -52 27 -52 4 Z",
+     "cor": "#FFE066"
+    },
+    {
+     "d": "M -36 8 C -30 -11 6 -11 12 8 C 6 27 -30 27 -36 8 Z",
+     "cor": "#1A1A2E"
+    },
+    {
+     "d": "M -65 -62 C -35 -46 20 -46 48 -64 C 25 -34 -38 -32 -65 -62 Z",
+     "cor": "#1F4A15"
+    }
+   ]
+  },
+  {
+   "id": "grilo",
+   "pecas": [
+    {
+     "d": "M 15 34 C 22 8 85 2 112 24 C 105 48 40 54 15 34 Z",
+     "cor": "#D08A3E"
+    },
+    {
+     "d": "M 98 12 C 108 -6 122 -10 132 -6 L 131 -2 C 120 -5 110 0 103 14 Z",
+     "cor": "#6B3A14"
+    },
+    {
+     "d": "M 78 44 L 88 62 L 96 62 L 86 42 Z",
+     "cor": "#6B3A14"
+    },
+    {
+     "d": "M 62 46 L 66 64 L 74 64 L 70 45 Z",
+     "cor": "#6B3A14"
+    },
+    {
+     "d": "M 18 32 C 30 8 70 6 88 18 C 75 36 40 42 18 32 Z",
+     "cor": "#A8642A"
+    },
+    {
+     "d": "M 47 40 L 28 -8 L 3 60 L 13 63 L 29 16 L 37 44 Z",
+     "cor": "#6B3A14"
+    },
+    {
+     "d": "M 88 20 C 88 10 106 10 106 20 C 106 30 88 30 88 20 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 95 20 C 95 15 103 15 103 20 C 103 25 95 25 95 20 Z",
+     "cor": "#1A1A2E"
+    }
+   ]
+  },
+  {
+   "id": "interruptor",
+   "pecas": [
+    {
+     "d": "M -120 -190 L 120 -190 L 120 190 L -120 190 Z",
+     "cor": "#C9CFDC"
+    },
+    {
+     "d": "M -104 -174 L 104 -174 L 104 174 L -104 174 Z",
+     "cor": "#F7F8FC"
+    },
+    {
+     "d": "M -52 -110 L 52 -110 L 52 110 L -52 110 Z",
+     "cor": "#3A3F55"
+    },
+    {
+     "d": "M -40 0 L 40 0 L 40 98 L -40 98 Z",
+     "cor": "#E4343F"
+    },
+    {
+     "d": "M -40 72 L 40 72 L 40 98 L -40 98 Z",
+     "cor": "#9E1B25"
+    },
+    {
+     "d": "M -12 -142 C -12 -158 12 -158 12 -142 C 12 -126 -12 -126 -12 -142 Z",
+     "cor": "#8A93A8"
+    },
+    {
+     "d": "M -12 142 C -12 126 12 126 12 142 C 12 158 -12 158 -12 142 Z",
+     "cor": "#8A93A8"
+    }
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "cena": 1,
+   "trecho": "Frogs swallow",
+   "piada": "o sapo enorme já com os olhos meio afundados e um grilo inteiro na boca; Bit espia e leva um susto",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "susto",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.5,
+       "corpo": "assusta",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sapo_meio",
+     "x": 740,
+     "y": 1410,
+     "tam": 1.65
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 1,
+   "trecho": "with their eyes.",
+   "piada": "os olhos somem de vez na cabeça e só sobram as perninhas do grilo para fora da boca",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "desce",
+   "coisas": [
+    {
+     "obj": "sapo_pisca",
+     "x": 540,
+     "y": 1400,
+     "tam": 2.1,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "You're the frog.",
+   "piada": "Bit aponta direto para a câmera, ao lado do sapo de boca cheia: a vítima é você",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "aponta_voce",
+       "rosto": "fala_malandro",
+       "vira": 0.0,
+       "olha_x": 0.0
+      },
+      {
+       "q": 0.6,
+       "corpo": "aponta_voce",
+       "rosto": "maroto",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sapo_grilo",
+     "x": 740,
+     "y": 1410,
+     "tam": 1.65
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "A live cricket is kicking",
+   "piada": "a boca do sapo cortada ao meio, com o grilo se debatendo na língua; Bit escuta o cricrilar e pula",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "salto",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "corte_vazio",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6
+    },
+    {
+     "obj": "grilo",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.1
+    },
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "in your mouth.",
+   "piada": "Bit tapa a própria boca, sentindo o grilo chutar, enquanto o sapo treme de boca cheia",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "esconde_rosto",
+       "rosto": "medo",
+       "vira": 0.1
+      },
+      {
+       "q": 0.5,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sapo_grilo",
+     "x": 745,
+     "y": 1410,
+     "tam": 1.65,
+     "mov": "treme"
+    }
+   ]
+  },
+  {
+   "cena": 2,
+   "trecho": "And you can't chew.",
+   "piada": "Bit encara uma banana inteira com casca, sem poder mastigar, e desiste diante do sapo",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "mao_dir": "banana",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "esforco",
+       "vira": 0.3,
+       "olha_y": 0.3
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "triste",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sapo_grilo",
+     "x": 745,
+     "y": 1420,
+     "tam": 1.6,
+     "mov": "balanca"
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "Your tongue starts the job.",
+   "piada": "Bit aponta a língua rosa embaixo do grilo e a cientista confere lá do fundo",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.35,
+       "corpo": "aponta_dir",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    },
+    {
+     "fig": "cientista",
+     "x": 520,
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "serio",
+       "vira": 0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "corte_vazio",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6
+    },
+    {
+     "obj": "grilo",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6,
+     "ate": 0.5,
+     "mov": "treme"
+    },
+    {
+     "obj": "grilo",
+     "x": 715,
+     "y": 1402,
+     "tam": 1.6,
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "Then you do a slow,",
+   "piada": "as pálpebras do sapo pesam, Bit imita fechando os olhos junto e, no fundo, a cientista cochila em pé",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_peito",
+       "rosto": "dorme",
+       "vira": 0.3
+      }
+     ]
+    },
+    {
+     "fig": "cientista",
+     "x": 520,
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "parado",
+       "rosto": "serio",
+       "vira": 0.4,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "dorme_em_pe",
+       "rosto": "dorme",
+       "vira": 0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sapo_grilo",
+     "x": 745,
+     "y": 1410,
+     "tam": 1.65,
+     "ate": 0.45
+    },
+    {
+     "obj": "sapo_meio",
+     "x": 745,
+     "y": 1410,
+     "tam": 1.65,
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 3,
+   "trecho": "dreamy blink.",
+   "piada": "o sapo fecha os olhos ao luar e sobem corações, como se fosse romance; Bit dança a música lenta",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "danca",
+       "rosto": "dorme",
+       "vira": 0.3
+      },
+      {
+       "q": 0.6,
+       "corpo": "danca",
+       "rosto": "piscada",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sapo_pisca",
+     "x": 745,
+     "y": 1410,
+     "tam": 1.65
+    },
+    {
+     "obj": "coracao",
+     "x": 640,
+     "y": 860,
+     "tam": 0.7,
+     "mov": "sobe"
+    },
+    {
+     "obj": "coracao",
+     "x": 860,
+     "y": 780,
+     "tam": 0.9,
+     "q": 0.25,
+     "mov": "sobe"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "Inside, your eyes sink,",
+   "piada": "no corte, o olho está no alto e de repente desaba para dentro da boca; Bit abaixa junto",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_alto",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.4
+      },
+      {
+       "q": 0.5,
+       "corpo": "agacha",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "corte_vazio",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6,
+     "ate": 0.5
+    },
+    {
+     "obj": "grilo",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6,
+     "ate": 0.5
+    },
+    {
+     "obj": "corte_toca",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6,
+     "q": 0.5
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.5
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "touch the cricket,",
+   "piada": "o olho encosta nas costas do grilo; Bit se arrepia e aponta o contato",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_dir",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    },
+    {
+     "fig": "cientista",
+     "x": 520,
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "serio",
+       "vira": 0.4,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_testa",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "corte_toca",
+     "x": 745,
+     "y": 1390,
+     "tam": 1.65,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "and seem to shove it",
+   "piada": "Bit empurra a cabeça como se fosse um sofá, e lá dentro o olho empurra o grilo; outro sapo espera a vez no fundo",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "serio",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.3,
+       "corpo": "empurra",
+       "rosto": "esforco",
+       "vira": 0.7,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sapo_grilo",
+     "x": 480,
+     "y": 1300,
+     "tam": 1.2,
+     "prof": 0.6,
+     "atras": true
+    },
+    {
+     "obj": "corte_toca",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6,
+     "ate": 0.4
+    },
+    {
+     "obj": "corte_desce",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6,
+     "q": 0.4,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.35,
+     "x": 480,
+     "y": 1660
+    }
+   ]
+  },
+  {
+   "cena": 4,
+   "trecho": "toward your throat.",
+   "piada": "o corte gigante no alto da tela mostra o olho espremendo o grilo na garganta; Bit, pequeno embaixo, manobra a descida como um caminhão",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 230,
+     "tam": 0.75,
+     "prof": 0.15,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chama",
+       "rosto": "fala",
+       "vira": 0.4,
+       "olha_x": 0.6,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_cima",
+       "rosto": "riso",
+       "vira": 0.4,
+       "olha_x": 0.6,
+       "olha_y": -0.9
+      }
+     ]
+    },
+    {
+     "fig": "cientista",
+     "x": 800,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bate_palma",
+       "rosto": "riso",
+       "vira": -0.3,
+       "olha_y": -0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "corte_desce",
+     "x": 640,
+     "y": 640,
+     "tam": 2.1,
+     "mov": "treme"
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "Wait, I'm poking my dinner",
+   "piada": "a ficha cai: a cara do Bit vai da dúvida ao nojo",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "host",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_x": 0.4,
+       "olha_y": -0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "mao_testa",
+       "rosto": "fala",
+       "vira": -0.1,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.2,
+     "x": 830,
+     "y": 480
+    }
+   ]
+  },
+  {
+   "cena": 5,
+   "trecho": "with my eyeballs?",
+   "piada": "Bit testa a ideia: espreme os olhos e tenta empurrar de longe, só com a cara, um grilo do tamanho de um cachorro; a cientista assiste do fundo, sem acreditar",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 270,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "susto",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.3
+      },
+      {
+       "q": 0.35,
+       "corpo": "empurra",
+       "rosto": "esforco",
+       "vira": 0.7,
+       "olha_x": 0.9
+      }
+     ]
+    },
+    {
+     "fig": "cientista",
+     "prof": 0.55,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "desconfia",
+       "vira": -0.3,
+       "olha_x": -0.6
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_testa",
+       "rosto": "susto",
+       "vira": -0.3,
+       "olha_x": -0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "grilo",
+     "x": 750,
+     "y": 1540,
+     "tam": 1.6,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "So what if your eyes",
+   "piada": "Bit vem do fundo do quintal com uma dúvida, e o sapo de olhos arregalados espera a resposta",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "mov": "vem",
+     "prof": 0.6,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chama",
+       "rosto": "fala_malandro",
+       "vira": 0.2,
+       "olha_x": 0.2
+      },
+      {
+       "q": 0.6,
+       "corpo": "coca_cabeca",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sapo_grilo",
+     "x": 745,
+     "y": 1410,
+     "tam": 1.6
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "quit?",
+   "piada": "o olho fica parado lá em cima, longe do grilo abandonado na língua; Bit dá de ombros",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "da_ombros",
+       "rosto": "fala",
+       "vira": 0.3,
+       "olha_x": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "corte_vazio",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6
+    },
+    {
+     "obj": "grilo",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.1,
+     "x": 480,
+     "y": 480
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "Scientists switched off",
+   "piada": "Bit desliga o interruptor gigante com um chute, e a cientista no fundo leva a mão à testa",
+   "fundo": "tbf_quarto",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "maroto",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.4,
+       "corpo": "chuta",
+       "rosto": "esforco",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    },
+    {
+     "fig": "cientista",
+     "x": 530,
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "aponta_dir",
+       "rosto": "serio",
+       "vira": 0.4,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_testa",
+       "rosto": "susto",
+       "vira": 0.2,
+       "olha_x": 0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "interruptor",
+     "x": 750,
+     "y": 1390,
+     "tam": 1.6,
+     "mov": "treme"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "impacto",
+     "q": 0.45,
+     "x": 600,
+     "y": 1430
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "cena": 6,
+   "trecho": "that eye muscle.",
+   "piada": "o corte gigante treme e mostra a faixa vermelha do músculo atrás do olho; a cientista aponta para ela",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "cientista",
+     "prof": 0.35,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "serio",
+       "vira": 0.1,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.4,
+       "corpo": "aponta_cima",
+       "rosto": "admirado",
+       "vira": -0.1,
+       "olha_y": -0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "corte_vazio",
+     "x": 540,
+     "y": 650,
+     "tam": 2.25,
+     "mov": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Gulp one.",
+   "piada": "contador em 1: sem a ajuda do olho, o grilo só anda um pouquinho na língua",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "corte_vazio",
+     "x": 540,
+     "y": 1400,
+     "tam": 1.9
+    },
+    {
+     "obj": "grilo",
+     "x": 540,
+     "y": 1400,
+     "tam": 1.9,
+     "ate": 0.5,
+     "mov": "treme"
+    },
+    {
+     "obj": "grilo",
+     "x": 500,
+     "y": 1403,
+     "tam": 1.9,
+     "q": 0.5
+    }
+   ],
+   "numero": {
+    "texto": "1",
+    "rotulo": "gulp, no eye help"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Gulp two.",
+   "piada": "contador em 2: o grilo recua mais um passo, e Bit se inclina para torcer",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "serio",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "encolhe",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "corte_vazio",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6
+    },
+    {
+     "obj": "grilo",
+     "x": 712,
+     "y": 1403,
+     "tam": 1.6,
+     "ate": 0.5,
+     "mov": "treme"
+    },
+    {
+     "obj": "grilo",
+     "x": 675,
+     "y": 1409,
+     "tam": 1.6,
+     "q": 0.5
+    }
+   ],
+   "numero": {
+    "texto": "2",
+    "rotulo": "gulps, no eye help"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Gulp three.",
+   "piada": "contador em 3: o grilo chega ao meio da boca e o olho continua parado lá em cima",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "corte_vazio",
+     "x": 540,
+     "y": 1400,
+     "tam": 1.9
+    },
+    {
+     "obj": "grilo",
+     "x": 457,
+     "y": 1411,
+     "tam": 1.9,
+     "ate": 0.5,
+     "mov": "treme"
+    },
+    {
+     "obj": "grilo",
+     "x": 415,
+     "y": 1418,
+     "tam": 1.9,
+     "q": 0.5
+    }
+   ],
+   "numero": {
+    "texto": "3",
+    "rotulo": "gulps, no eye help"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Still there.",
+   "piada": "a paciência do Bit acaba: de braços cruzados, ele leva a mão à testa",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "host",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "mao_testa",
+       "rosto": "fala",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Gulp four.",
+   "piada": "contador em 4: Bit puxa no ar com toda a força e o grilo chega à entrada da garganta",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.55,
+       "corpo": "salto",
+       "rosto": "grito",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "corte_vazio",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6
+    },
+    {
+     "obj": "grilo",
+     "x": 638,
+     "y": 1414,
+     "tam": 1.6,
+     "ate": 0.45,
+     "mov": "treme"
+    },
+    {
+     "obj": "grilo",
+     "x": 585,
+     "y": 1432,
+     "tam": 1.6,
+     "q": 0.45,
+     "mov": "treme"
+    }
+   ],
+   "numero": {
+    "texto": "4",
+    "rotulo": "gulps, no eye help"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 7,
+   "trecho": "Finally.",
+   "piada": "boca vazia: o grilo desceu, Bit comemora como gol e a cientista aplaude no fundo",
+   "fundo": "tbf_bancada",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "vitoria",
+       "rosto": "gargalha",
+       "vira": 0.3,
+       "olha_x": 0.5
+      }
+     ]
+    },
+    {
+     "fig": "cientista",
+     "x": 520,
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bate_palma",
+       "rosto": "riso",
+       "vira": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "corte_vazio",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "With your eyes, about 2.3",
+   "piada": "o 2.3 enorme no céu desde a primeira palavra, sobre o olho empurrando o grilo para a garganta",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "corte_toca",
+     "x": 540,
+     "y": 1410,
+     "tam": 1.9,
+     "ate": 0.45
+    },
+    {
+     "obj": "corte_desce",
+     "x": 540,
+     "y": 1410,
+     "tam": 1.9,
+     "q": 0.45
+    }
+   ],
+   "numero": {
+    "texto": "2.3",
+    "rotulo": "gulps with your eyes"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "gulps per cricket.",
+   "piada": "o 2.3 continua na tela; o sapo engole de olhos afundados e Bit dança, com outro sapo na fila",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "danca",
+       "rosto": "riso",
+       "vira": 0.4,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sapo_grilo",
+     "x": 500,
+     "y": 1300,
+     "tam": 1.2,
+     "prof": 0.55,
+     "atras": true
+    },
+    {
+     "obj": "sapo_pisca",
+     "x": 745,
+     "y": 1420,
+     "tam": 1.6,
+     "mov": "treme"
+    }
+   ],
+   "numero": {
+    "texto": "2.3",
+    "rotulo": "gulps with your eyes"
+   }
+  },
+  {
+   "cena": 8,
+   "trecho": "Without them? Four.",
+   "piada": "lado a lado: à esquerda o olho já empurrou o grilo; à direita, sem o olho, o grilo desce aos poucos, tentativa por tentativa; 2.3 vs 4 completo desde o começo",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "corte_desce",
+     "x": 285,
+     "y": 1410,
+     "tam": 1.25
+    },
+    {
+     "obj": "corte_vazio",
+     "x": 795,
+     "y": 1410,
+     "tam": 1.25
+    },
+    {
+     "obj": "grilo",
+     "x": 795,
+     "y": 1410,
+     "tam": 1.25,
+     "ate": 0.25
+    },
+    {
+     "obj": "grilo",
+     "x": 760,
+     "y": 1413,
+     "tam": 1.25,
+     "q": 0.25,
+     "ate": 0.5
+    },
+    {
+     "obj": "grilo",
+     "x": 720,
+     "y": 1420,
+     "tam": 1.25,
+     "q": 0.5,
+     "ate": 0.75
+    },
+    {
+     "obj": "grilo",
+     "x": 675,
+     "y": 1434,
+     "tam": 1.25,
+     "q": 0.75
+    }
+   ],
+   "numero": {
+    "texto": "2.3 vs 4",
+    "rotulo": "gulps: eyes on vs eyes off"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "cena": 8,
+   "trecho": "Almost double.",
+   "piada": "Bit, exausto de tanto engolir junto, se dobra ao lado do sapo sem ajuda dos olhos; a cientista, longe no campo, conta nos dedos",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "curva",
+       "rosto": "esforco",
+       "vira": 0.4,
+       "olha_y": 0.5
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_testa",
+       "rosto": "fala",
+       "vira": 0.2
+      }
+     ]
+    },
+    {
+     "fig": "cientista",
+     "x": 520,
+     "prof": 0.55,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "serio",
+       "vira": 0.4,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "assusta",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "corte_vazio",
+     "x": 745,
+     "y": 1400,
+     "tam": 1.6
+    },
+    {
+     "obj": "grilo",
+     "x": 675,
+     "y": 1409,
+     "tam": 1.6,
+     "ate": 0.5,
+     "mov": "treme"
+    },
+    {
+     "obj": "grilo",
+     "x": 585,
+     "y": 1432,
+     "tam": 1.6,
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "So a frog blinks",
+   "piada": "jantar romântico: o sapo baixa as pálpebras, sobe um coração e Bit, derretido, oferece o dele",
+   "fundo": "tbf_cozinha",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "mao_dir": "coracao",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "oferece",
+       "rosto": "fala",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sapo_meio",
+     "x": 745,
+     "y": 1420,
+     "tam": 1.6
+    },
+    {
+     "obj": "coracao",
+     "x": 760,
+     "y": 830,
+     "tam": 0.9,
+     "q": 0.2,
+     "mov": "sobe"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.2
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "at you over dinner.",
+   "piada": "Bit fica sem graça, esconde o rosto e devolve a piscadinha",
+   "fundo": "tbf_ceu",
+   "luz": "por_do_sol",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "host",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "esconde_rosto",
+       "rosto": "riso",
+       "vira": 0.2,
+       "olha_x": 0.2
+      },
+      {
+       "q": 0.45,
+       "corpo": "cintura",
+       "rosto": "piscada",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "That's not flirting.",
+   "piada": "o coração despenca no gramado, o sapo segue de boca cheia, Bit cai na real e a cientista ri lá no fundo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "fala",
+       "vira": 0.1,
+       "olha_x": 0.1
+      }
+     ]
+    },
+    {
+     "fig": "cientista",
+     "x": 520,
+     "prof": 0.55,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "serio",
+       "vira": -0.2,
+       "olha_x": -0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "cintura",
+       "rosto": "gargalha",
+       "vira": -0.3,
+       "olha_x": -0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sapo_meio",
+     "x": 745,
+     "y": 1410,
+     "tam": 1.6
+    },
+    {
+     "obj": "coracao",
+     "x": 500,
+     "y": 1590,
+     "tam": 0.7,
+     "q": 0.1,
+     "mov": "cai"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.35,
+     "x": 500,
+     "y": 1660
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "cena": 9,
+   "trecho": "That's swallowing.",
+   "piada": "os olhos afundam, o grilo desce, e o sapo reabre meio olho com outro grilo na boca; Bit volta a espiar como no começo",
+   "fundo": "tbf_quintal",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "host",
+     "x": 290,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bate_palma",
+       "rosto": "riso",
+       "vira": 0.4,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.55,
+       "corpo": "espreita",
+       "rosto": "susto",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": 0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sapo_pisca",
+     "x": 740,
+     "y": 1410,
+     "tam": 1.65,
+     "ate": 0.55,
+     "mov": "treme"
+    },
+    {
+     "obj": "sapo_meio",
+     "x": 740,
+     "y": 1410,
+     "tam": 1.65,
+     "q": 0.55
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.55
+    }
+   ]
+  }
+ ]
+}

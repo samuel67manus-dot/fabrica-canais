@@ -1,0 +1,3756 @@
+{
+ "elenco": [
+  {
+   "id": "heroi",
+   "porte": "adulto",
+   "pele": "#F0C3A0",
+   "cabelo": "lenco",
+   "cor_cabelo": "#C8441B",
+   "cor_cabeca": "#FFFFFF",
+   "barba": "cheia",
+   "roupa": "vestido",
+   "cor_roupa": "#FFFFFF",
+   "cor_detalhe": "#FF8FB8",
+   "capa": "#FFEAF3"
+  },
+  {
+   "id": "thrym",
+   "porte": "gigante",
+   "jeito": "pesado",
+   "pele": "#9DB4B8",
+   "cabelo": "coroa",
+   "cor_cabelo": "#4A3A32",
+   "cor_cabeca": "#FFC93A",
+   "barba": "longa",
+   "roupa": "pelo",
+   "cor_roupa": "#7A5236",
+   "cor_detalhe": "#C9A27A"
+  },
+  {
+   "id": "loki",
+   "porte": "adulto",
+   "jeito": "nervoso",
+   "pele": "#EBC2A2",
+   "cabelo": "chifres",
+   "cor_cabelo": "#2B211E",
+   "cor_cabeca": "#E8B23A",
+   "roupa": "vestido",
+   "cor_roupa": "#2FA36B",
+   "cor_detalhe": "#FFFFFF"
+  },
+  {
+   "id": "freyja",
+   "porte": "adulto",
+   "jeito": "sereno",
+   "pele": "#F3CDB0",
+   "cabelo": "longo",
+   "cor_cabelo": "#F2C14E",
+   "cor_cabeca": "#F2C14E",
+   "roupa": "vestido",
+   "cor_roupa": "#D8433B",
+   "cor_detalhe": "#FFC93A"
+  },
+  {
+   "id": "gigante",
+   "porte": "gigante",
+   "jeito": "bicho",
+   "pele": "#A9B98C",
+   "cabelo": "capacete",
+   "cor_cabelo": "#8A4B2A",
+   "cor_cabeca": "#8C97A3",
+   "barba": "bigode",
+   "roupa": "armadura",
+   "cor_roupa": "#3F7C8C",
+   "cor_detalhe": "#C98A3A",
+   "garras": true
+  }
+ ],
+ "desenhos": [
+  {
+   "id": "colar",
+   "pecas": [
+    {
+     "d": "M 0 -55 C 95 -55 142 0 134 55 C 126 112 66 148 0 148 C -66 148 -126 112 -134 55 C -142 0 -95 -55 0 -55 L 0 -20 C -68 -20 -106 18 -100 54 C -94 92 -50 112 0 112 C 50 112 94 92 100 54 C 106 18 68 -20 0 -20 Z",
+     "cor": "#FFC93A"
+    },
+    {
+     "d": "M -20 -66 L 20 -66 L 20 -12 L -20 -12 Z",
+     "cor": "#E8A52A"
+    },
+    {
+     "d": "M 0 96 L 44 140 L 0 198 L -44 140 Z",
+     "cor": "#E23B3B"
+    },
+    {
+     "d": "M 0 110 L 16 134 L 0 142 L -16 134 Z",
+     "cor": "#FF9A8A"
+    },
+    {
+     "d": "M 84 88 L 110 116 L 84 146 L 58 116 Z",
+     "cor": "#FF7A1A"
+    },
+    {
+     "d": "M -84 88 L -58 116 L -84 146 L -110 116 Z",
+     "cor": "#FF7A1A"
+    },
+    {
+     "d": "M 122 24 L 144 52 L 122 80 L 98 52 Z",
+     "cor": "#6FB7FF"
+    },
+    {
+     "d": "M -122 24 L -98 52 L -122 80 L -144 52 Z",
+     "cor": "#6FB7FF"
+    }
+   ]
+  },
+  {
+   "id": "mjolnir",
+   "pecas": [
+    {
+     "d": "M -140 -160 L 140 -160 L 168 -120 L 168 -40 L 140 0 L 26 0 L 26 180 L -26 180 L -26 0 L -140 0 L -168 -40 L -168 -120 Z",
+     "cor": "#93A3B5"
+    },
+    {
+     "d": "M -24 0 L 24 0 L 24 160 L -24 160 Z",
+     "cor": "#7A4A26"
+    },
+    {
+     "d": "M -30 155 L 30 155 L 30 185 L -30 185 Z",
+     "cor": "#FFC93A"
+    },
+    {
+     "d": "M -112 -160 L -88 -160 L -88 0 L -112 0 Z",
+     "cor": "#FFC93A"
+    },
+    {
+     "d": "M 88 -160 L 112 -160 L 112 0 L 88 0 Z",
+     "cor": "#FFC93A"
+    },
+    {
+     "d": "M 0 -130 L 44 -80 L 0 -30 L -44 -80 Z",
+     "cor": "#6FB7FF"
+    },
+    {
+     "d": "M -24 50 L 24 30 L 24 48 L -24 68 Z",
+     "cor": "#4F2E17"
+    },
+    {
+     "d": "M -24 105 L 24 85 L 24 103 L -24 123 Z",
+     "cor": "#4F2E17"
+    }
+   ]
+  },
+  {
+   "id": "pingente",
+   "pecas": [
+    {
+     "d": "M -44 -150 C -44 -205 44 -205 44 -150 C 44 -125 34 -112 26 -106 L 32 14 L 170 14 L 190 78 L 170 142 L 36 148 L 0 178 L -36 148 L -170 142 L -190 78 L -170 14 L -32 14 L -26 -106 C -34 -112 -44 -125 -44 -150 Z",
+     "cor": "#C9D2DB"
+    },
+    {
+     "d": "M -20 -150 C -20 -176 20 -176 20 -150 C 20 -126 -20 -126 -20 -150 Z",
+     "cor": "#5A4636"
+    },
+    {
+     "d": "M -30 -100 L 30 -100 L 30 -76 L -30 -76 Z",
+     "cor": "#FFC93A"
+    },
+    {
+     "d": "M -145 40 L -135 40 L -135 70 L -118 56 L -113 64 L -129 80 L -113 96 L -118 104 L -135 90 L -135 120 L -145 120 L -145 90 L -162 104 L -167 96 L -151 80 L -167 64 L -162 56 L -145 70 Z",
+     "cor": "#2F3640"
+    },
+    {
+     "d": "M -89 120 L -89 84 L -108 66 L -108 40 L -98 40 L -98 60 L -89 70 L -89 40 L -79 40 L -79 70 L -70 60 L -70 40 L -60 40 L -60 66 L -79 84 L -79 120 Z",
+     "cor": "#2F3640"
+    },
+    {
+     "d": "M -39 40 L -29 40 L -29 72 L -12 84 L -17 93 L -29 85 L -29 120 L -39 120 L -39 78 L -56 66 L -51 57 L -39 65 Z",
+     "cor": "#2F3640"
+    },
+    {
+     "d": "M 4 40 L 38 56 L 38 66 L 20 80 L 44 120 L 33 120 L 14 88 L 14 120 L 4 120 Z",
+     "cor": "#2F3640"
+    },
+    {
+     "d": "M 14 55 L 27 61 L 14 72 Z",
+     "cor": "#C9D2DB"
+    },
+    {
+     "d": "M 60 66 L 68 74 L 76 66 L 82 72 L 74 80 L 82 88 L 76 94 L 68 86 L 60 94 L 54 88 L 62 80 L 54 72 Z",
+     "cor": "#2F3640"
+    },
+    {
+     "d": "M 95 40 L 105 40 L 105 120 L 95 120 Z",
+     "cor": "#2F3640"
+    },
+    {
+     "d": "M 122 40 L 132 40 L 132 70 L 158 78 L 158 120 L 148 120 L 148 88 L 122 80 Z",
+     "cor": "#2F3640"
+    }
+   ]
+  },
+  {
+   "id": "boi",
+   "pecas": [
+    {
+     "d": "M -120 -70 C -60 -100 60 -95 130 -75 C 165 -65 175 -20 170 40 L 165 140 L 125 140 L 118 50 C 70 70 0 70 -40 55 L -46 140 L -86 140 L -92 40 C -110 40 -120 30 -126 20 C -160 30 -190 10 -186 -20 C -182 -50 -165 -70 -150 -76 C -185 -90 -190 -125 -176 -145 C -165 -115 -145 -105 -120 -100 Z",
+     "cor": "#A8562A"
+    },
+    {
+     "d": "M -150 -76 C -185 -90 -190 -125 -176 -145 C -165 -115 -145 -105 -120 -100 L -118 -78 Z",
+     "cor": "#F4E6C8"
+    },
+    {
+     "d": "M -186 -20 C -184 0 -168 18 -140 18 C -138 -4 -160 -22 -186 -20 Z",
+     "cor": "#E8A98A"
+    },
+    {
+     "d": "M -20 -80 L 6 -82 L -8 50 L -32 48 Z",
+     "cor": "#7A3818"
+    },
+    {
+     "d": "M 42 -84 L 68 -82 L 58 52 L 34 54 Z",
+     "cor": "#7A3818"
+    },
+    {
+     "d": "M 104 -78 L 128 -74 L 124 36 L 100 44 Z",
+     "cor": "#7A3818"
+    },
+    {
+     "d": "M -150 -44 L -128 -44 L -128 -34 L -150 -34 Z",
+     "cor": "#2B1A12"
+    },
+    {
+     "d": "M 125 118 L 166 118 L 165 140 L 125 140 Z",
+     "cor": "#3A2218"
+    },
+    {
+     "d": "M -85 118 L -45 118 L -46 140 L -86 140 Z",
+     "cor": "#3A2218"
+    }
+   ]
+  },
+  {
+   "id": "tonel",
+   "pecas": [
+    {
+     "d": "M -95 -160 L 95 -160 C 145 -70 145 70 95 160 L -95 160 C -145 70 -145 -70 -95 -160 Z",
+     "cor": "#B06A34"
+    },
+    {
+     "d": "M -40 -160 L -28 -160 C -46 -60 -46 60 -28 160 L -40 160 C -60 60 -60 -60 -40 -160 Z",
+     "cor": "#7F4720"
+    },
+    {
+     "d": "M 40 -160 L 28 -160 C 46 -60 46 60 28 160 L 40 160 C 60 60 60 -60 40 -160 Z",
+     "cor": "#7F4720"
+    },
+    {
+     "d": "M -112 -120 L 112 -120 L 122 -86 L -122 -86 Z",
+     "cor": "#8C97A3"
+    },
+    {
+     "d": "M -122 86 L 122 86 L 112 120 L -112 120 Z",
+     "cor": "#8C97A3"
+    },
+    {
+     "d": "M -20 -10 C -20 -36 20 -36 20 -10 C 20 16 -20 16 -20 -10 Z",
+     "cor": "#4A2812"
+    },
+    {
+     "d": "M -10 0 L 10 0 C 14 40 16 60 0 72 C -16 60 -14 40 -10 0 Z",
+     "cor": "#FFC93A"
+    }
+   ]
+  },
+  {
+   "id": "veu",
+   "pecas": [
+    {
+     "d": "M 0 -160 C 90 -160 125 -90 130 0 C 135 70 160 110 180 150 C 130 170 110 135 70 155 C 40 170 25 140 0 155 C -25 140 -40 170 -70 155 C -110 135 -130 170 -180 150 C -160 110 -135 70 -130 0 C -125 -90 -90 -160 0 -160 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -60 -110 C -90 -40 -80 60 -110 135 L -94 137 C -64 60 -72 -40 -46 -114 Z",
+     "cor": "#F6DCE8"
+    },
+    {
+     "d": "M 60 -110 C 90 -40 80 60 110 135 L 94 137 C 64 60 72 -40 46 -114 Z",
+     "cor": "#F6DCE8"
+    },
+    {
+     "d": "M -130 -88 C -130 -126 -74 -126 -74 -88 C -74 -50 -130 -50 -130 -88 Z",
+     "cor": "#FF8FB8"
+    },
+    {
+     "d": "M 74 -88 C 74 -126 130 -126 130 -88 C 130 -50 74 -50 74 -88 Z",
+     "cor": "#FF8FB8"
+    },
+    {
+     "d": "M -82 -132 C -82 -172 -24 -172 -24 -132 C -24 -94 -82 -94 -82 -132 Z",
+     "cor": "#FFD35A"
+    },
+    {
+     "d": "M 24 -132 C 24 -172 82 -172 82 -132 C 82 -94 24 -94 24 -132 Z",
+     "cor": "#FFD35A"
+    },
+    {
+     "d": "M -32 -152 C -32 -198 32 -198 32 -152 C 32 -108 -32 -108 -32 -152 Z",
+     "cor": "#F0528A"
+    },
+    {
+     "d": "M -10 -152 C -10 -166 10 -166 10 -152 C 10 -138 -10 -138 -10 -152 Z",
+     "cor": "#FFE9A8"
+    }
+   ]
+  },
+  {
+   "id": "buque",
+   "pecas": [
+    {
+     "d": "M -120 -60 C -150 -140 -70 -190 0 -180 C 70 -190 150 -140 120 -60 C 100 0 50 10 30 30 L 50 150 L -50 150 L -30 30 C -50 10 -100 0 -120 -60 Z",
+     "cor": "#3F9B57"
+    },
+    {
+     "d": "M -38 30 L 38 30 L 42 66 L -42 66 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -114 -80 C -114 -138 -26 -138 -26 -80 C -26 -22 -114 -22 -114 -80 Z",
+     "cor": "#FF8FB8"
+    },
+    {
+     "d": "M -44 -130 C -44 -188 44 -188 44 -130 C 44 -72 -44 -72 -44 -130 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 26 -80 C 26 -138 114 -138 114 -80 C 114 -22 26 -22 26 -80 Z",
+     "cor": "#F0528A"
+    },
+    {
+     "d": "M -44 -44 C -44 -102 44 -102 44 -44 C 44 14 -44 14 -44 -44 Z",
+     "cor": "#FFC2D8"
+    },
+    {
+     "d": "M -84 -80 C -84 -98 -56 -98 -56 -80 C -56 -62 -84 -62 -84 -80 Z",
+     "cor": "#FFD35A"
+    },
+    {
+     "d": "M -14 -130 C -14 -148 14 -148 14 -130 C 14 -112 -14 -112 -14 -130 Z",
+     "cor": "#FFD35A"
+    },
+    {
+     "d": "M 56 -80 C 56 -98 84 -98 84 -80 C 84 -62 56 -62 56 -80 Z",
+     "cor": "#FFD35A"
+    },
+    {
+     "d": "M -14 -44 C -14 -62 14 -62 14 -44 C 14 -26 -14 -26 -14 -44 Z",
+     "cor": "#FFD35A"
+    }
+   ]
+  },
+  {
+   "id": "buraco",
+   "pecas": [
+    {
+     "d": "M -195 120 C -190 60 -140 30 -90 20 L 90 20 C 140 30 190 60 195 120 C 120 165 -120 165 -195 120 Z",
+     "cor": "#8A5430"
+    },
+    {
+     "d": "M -135 75 C -135 32 135 32 135 75 C 135 118 -135 118 -135 75 Z",
+     "cor": "#24130E"
+    },
+    {
+     "d": "M -22 -120 L 22 -120 L 22 95 L -22 95 Z",
+     "cor": "#B0703C"
+    },
+    {
+     "d": "M -30 -152 L 30 -152 L 30 -112 L -30 -112 Z",
+     "cor": "#FFC93A"
+    },
+    {
+     "d": "M -22 -70 L 22 -90 L 22 -70 L -22 -50 Z",
+     "cor": "#4F2E17"
+    },
+    {
+     "d": "M -22 -10 L 22 -30 L 22 -10 L -22 10 Z",
+     "cor": "#4F2E17"
+    },
+    {
+     "d": "M -140 82 C -80 124 80 124 140 82 L 195 120 C 120 165 -120 165 -195 120 Z",
+     "cor": "#A86A3C"
+    },
+    {
+     "d": "M -165 98 L -130 84 L -108 112 L -140 130 Z",
+     "cor": "#6B3E22"
+    },
+    {
+     "d": "M 112 112 L 140 88 L 168 106 L 146 132 Z",
+     "cor": "#6B3E22"
+    }
+   ]
+  }
+ ],
+ "ambiente": "nenhum",
+ "planos": [
+  {
+   "batida": 1,
+   "trecho_pt": "Você nasceu como Thor,",
+   "trecho_en": "You were born as Thor,",
+   "piada": "noiva barbuda de véu florido na frente da lua gigante, buquê numa mão e colar enorme na outra, sob pétalas; leva um susto ao ver o próprio vestido",
+   "fundo": "penhasco",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "ceu": [
+    "lua",
+    "estrelas"
+   ],
+   "atores": [
+    {
+     "fig": "heroi",
+     "mao_esq": "buque",
+     "mao_dir": "colar",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_alto",
+       "rosto": "admirado",
+       "vira": 0.3,
+       "olha_x": 0.6,
+       "olha_y": -0.6
+      },
+      {
+       "q": 0.55,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": -0.2,
+       "olha_x": 0.0,
+       "olha_y": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "veu",
+     "x": 540,
+     "y": 620,
+     "tam": 1.4,
+     "atras": true
+    },
+    {
+     "obj": "planta",
+     "x": 540,
+     "y": 300,
+     "tam": 0.35,
+     "mov": "chove",
+     "atras": true,
+     "cor": "#FF9EC4"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho"
+    },
+    {
+     "nome": "susto",
+     "q": 0.55
+    }
+   ]
+  },
+  {
+   "batida": 1,
+   "trecho_pt": "e hoje você é a noiva.",
+   "trecho_en": "and today you are the bride.",
+   "piada": "a reverência de noiva mais desajeitada do mundo, de buquê na mão; lá atrás Loki aplaude rindo sob chuva de pétalas",
+   "fundo": "bosque",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "loki",
+     "x": 850,
+     "prof": 0.45,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bate_palma",
+       "rosto": "gargalha",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 440,
+     "mao_dir": "buque",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "desconfia",
+       "vira": 0.4
+      },
+      {
+       "q": 0.4,
+       "corpo": "reverencia",
+       "rosto": "maroto",
+       "vira": -0.2,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "planta",
+     "x": 540,
+     "y": 300,
+     "tam": 0.35,
+     "mov": "chove",
+     "atras": true,
+     "cor": "#FF9EC4"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 2,
+   "trecho_pt": "A barba escapa do véu,",
+   "trecho_en": "Your beard sticks out of the veil,",
+   "piada": "a barba ruiva transborda do véu branco e um passarinho sai voando de dentro dela; ele pisca para disfarçar",
+   "fundo": "colina_verde",
+   "luz": "por_do_sol",
+   "quadro": "close",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "heroi",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "coca_cabeca",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_x": 0.2,
+       "olha_y": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "piscada",
+       "vira": -0.2,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "passaro",
+     "x": 760,
+     "y": 780,
+     "tam": 0.7,
+     "q": 0.45,
+     "mov": "cruza_dir"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 2,
+   "trecho_pt": "e no pescoço, um colar.",
+   "trecho_en": "above a shining necklace.",
+   "piada": "ele leva o colar ao peito e estufa, vaidoso, gostando mais do que devia",
+   "fundo": "nuvens",
+   "luz": "por_do_sol",
+   "quadro": "medio",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "heroi",
+     "mao_dir": "colar",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_y": 0.6
+      },
+      {
+       "q": 0.45,
+       "corpo": "mao_peito",
+       "rosto": "maroto",
+       "vira": -0.4,
+       "olha_x": -0.3
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 3,
+   "trecho_pt": "Sem o seu martelo,",
+   "trecho_en": "Without your hammer,",
+   "piada": "sem véu, ele acorda se espreguiçando e percebe que está empunhando uma galinha no lugar do martelo",
+   "fundo": "aldeia_medieval",
+   "luz": "dia",
+   "quadro": "medio",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 500,
+     "mao_dir": "galinha",
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreguica",
+       "rosto": "dorme",
+       "vira": -0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "segura_frente",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": 0.4
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.45,
+     "x": 250,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 3,
+   "trecho_pt": "os gigantes",
+   "trecho_en": "the giants",
+   "piada": "dois gigantes surgem do fundo da neve com tocha e machado e vêm na direção da câmera",
+   "fundo": "nevada",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "thrym",
+     "x": 330,
+     "mov": "vem",
+     "prof": 0.7,
+     "mao_dir": "tocha",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_alto",
+       "rosto": "bravo",
+       "vira": 0.1
+      },
+      {
+       "q": 0.6,
+       "corpo": "segura_alto",
+       "rosto": "grito",
+       "vira": 0.0
+      }
+     ]
+    },
+    {
+     "fig": "gigante",
+     "x": 780,
+     "mov": "vem",
+     "prof": 0.6,
+     "mao_dir": "machado",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "bravo",
+       "vira": -0.2
+      },
+      {
+       "q": 0.5,
+       "corpo": "segura_alto",
+       "rosto": "grito",
+       "vira": -0.1
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.5
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.2
+    },
+    {
+     "nome": "passo",
+     "q": 0.6
+    }
+   ]
+  },
+  {
+   "batida": 3,
+   "trecho_pt": "tomam a sua casa.",
+   "trecho_en": "will take your home.",
+   "piada": "literal: o gigante vai embora com a casa inteira na mão e Thor corre atrás",
+   "fundo": "nevada",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "segue_dir",
+   "atores": [
+    {
+     "fig": "gigante",
+     "x": 760,
+     "mov": "anda_dir",
+     "prof": 0.15,
+     "mao_dir": "casa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "carrega",
+       "rosto": "riso",
+       "vira": 0.5,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "carrega",
+       "rosto": "gargalha",
+       "vira": -0.3,
+       "olha_x": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 230,
+     "mov": "corre_dir",
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chama",
+       "rosto": "grito",
+       "vira": 0.6,
+       "olha_x": 0.8,
+       "olha_y": -0.4
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "velocidade"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio"
+    }
+   ]
+  },
+  {
+   "batida": 4,
+   "trecho_pt": "O gigante Thrym",
+   "trecho_en": "The giant Thrym",
+   "piada": "o gigante olha para os dois lados com o martelo roubado na mão e ri sozinho",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "thrym",
+     "mao_dir": "mjolnir",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": -0.6,
+       "olha_x": -0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "segura_dir",
+       "rosto": "gargalha",
+       "vira": 0.4,
+       "olha_x": 0.6
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "batida": 4,
+   "trecho_pt": "enterrou o martelo",
+   "trecho_en": "has buried it",
+   "piada": "só a ponta do cabo sai do buraco; o gigante cava com um tronco e a terra voa para todo lado",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "mergulho",
+   "atores": [
+    {
+     "fig": "thrym",
+     "x": 690,
+     "prof": 0.25,
+     "mao_dir": "bastao",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "rema",
+       "rosto": "esforco",
+       "vira": -0.4,
+       "olha_x": -0.5,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.55,
+       "corpo": "empurra",
+       "rosto": "riso",
+       "vira": -0.5,
+       "olha_x": -0.5,
+       "olha_y": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "buraco",
+     "x": 340,
+     "y": 1600,
+     "tam": 1.9,
+     "prof": 0.0
+    },
+    {
+     "obj": "pedra",
+     "x": 250,
+     "y": 1250,
+     "tam": 0.35,
+     "q": 0.15,
+     "mov": "voa_camera",
+     "cor": "#8A5430"
+    },
+    {
+     "obj": "pedra",
+     "x": 430,
+     "y": 1200,
+     "tam": 0.3,
+     "q": 0.35,
+     "mov": "voa_camera",
+     "cor": "#A86A3C"
+    },
+    {
+     "obj": "pedra",
+     "x": 330,
+     "y": 1220,
+     "tam": 0.35,
+     "q": 0.55,
+     "mov": "voa_camera",
+     "cor": "#6B3E22"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.15,
+     "x": 340,
+     "y": 1620
+    },
+    {
+     "tipo": "poeira",
+     "q": 0.55,
+     "x": 340,
+     "y": 1620
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.15
+    },
+    {
+     "nome": "passo",
+     "q": 0.55
+    }
+   ]
+  },
+  {
+   "batida": 4,
+   "trecho_pt": "a 8 léguas.",
+   "trecho_en": "8 leagues underground.",
+   "piada": "no fundo da terra o martelo despenca do teto e quase acerta uma cobra que morava sossegada ali",
+   "fundo": "caverna",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "desce",
+   "coisas": [
+    {
+     "obj": "mjolnir",
+     "x": 540,
+     "y": 1450,
+     "tam": 2.0,
+     "q": 0.05,
+     "mov": "cai",
+     "prof": 0.1
+    },
+    {
+     "obj": "cobra",
+     "x": 850,
+     "y": 1500,
+     "tam": 1.2,
+     "q": 0.35,
+     "mov": "treme",
+     "prof": 0.3
+    },
+    {
+     "obj": "pedra",
+     "x": 220,
+     "y": 1500,
+     "tam": 1.4,
+     "prof": 0.4
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.4,
+     "y": 1620
+    },
+    {
+     "tipo": "treme",
+     "q": 0.4
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio"
+    },
+    {
+     "nome": "passo",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 5,
+   "trecho_pt": "Ele só devolve",
+   "trecho_en": "He will only trade it",
+   "piada": "Thor puxa e pede; o gigante cruza os braços e nega, com o triplo do tamanho dele",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "sobe",
+   "atores": [
+    {
+     "fig": "thrym",
+     "x": 790,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "riso",
+       "vira": -0.5,
+       "olha_x": -0.7,
+       "olha_y": 0.6
+      },
+      {
+       "q": 0.45,
+       "corpo": "bracos_cruzados",
+       "rosto": "maroto",
+       "vira": -0.3,
+       "olha_x": -0.6,
+       "olha_y": 0.6
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 260,
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "oferece",
+       "rosto": "bravo",
+       "vira": 0.6,
+       "olha_x": 0.7,
+       "olha_y": -0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": 0.6,
+       "olha_x": 0.7,
+       "olha_y": -0.6
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 5,
+   "trecho_pt": "se casar com a deusa Freyja.",
+   "trecho_en": "for the goddess Freyja.",
+   "piada": "Freyja posa com o colar no pôr do sol; o gigante vem lá do fundo com um buquê",
+   "fundo": "colina_verde",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "thrym",
+     "x": 800,
+     "mov": "vem",
+     "prof": 0.65,
+     "mao_dir": "buque",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "admirado",
+       "vira": -0.4,
+       "olha_x": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "freyja",
+     "x": 330,
+     "mao_dir": "colar",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "serio",
+       "vira": -0.4,
+       "olha_x": -0.4
+      },
+      {
+       "q": 0.55,
+       "corpo": "assusta",
+       "rosto": "desconfia",
+       "vira": 0.6,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho"
+    }
+   ]
+  },
+  {
+   "batida": 6,
+   "trecho_pt": "Freyja bufa de raiva,",
+   "trecho_en": "Freyja snorts with rage,",
+   "piada": "a deusa incha de raiva e solta fumaça dos dois lados, feito chaleira",
+   "fundo": "aldeia_medieval",
+   "luz": "dia",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "freyja",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "bravo",
+       "vira": 0.2,
+       "olha_x": 0.2
+      },
+      {
+       "q": 0.45,
+       "corpo": "forca",
+       "rosto": "grito",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "fumaca",
+     "x": 170,
+     "y": 620,
+     "tam": 1.1,
+     "q": 0.4,
+     "mov": "surge",
+     "cor": "#FFF1E0"
+    },
+    {
+     "obj": "fumaca",
+     "x": 910,
+     "y": 620,
+     "tam": 1.1,
+     "q": 0.4,
+     "mov": "surge",
+     "cor": "#FFF1E0"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.4
+    }
+   ],
+   "sons": [
+    {
+     "nome": "fogo",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 6,
+   "trecho_pt": "e o colar dela arrebenta.",
+   "trecho_en": "and her necklace bursts apart.",
+   "piada": "as pedras do colar voam na câmera como tiros; Thor se encolhe lá atrás",
+   "fundo": "aldeia_medieval",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "afasta",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 860,
+     "prof": 0.45,
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": -0.5,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.4,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": -0.4
+      }
+     ]
+    },
+    {
+     "fig": "freyja",
+     "x": 420,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "bravo",
+       "vira": 0.2
+      },
+      {
+       "q": 0.3,
+       "corpo": "vitoria",
+       "rosto": "grito",
+       "vira": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "gema",
+     "x": 300,
+     "y": 780,
+     "tam": 0.7,
+     "q": 0.3,
+     "mov": "voa_camera",
+     "cor": "#E23B3B"
+    },
+    {
+     "obj": "gema",
+     "x": 560,
+     "y": 700,
+     "tam": 0.6,
+     "q": 0.4,
+     "mov": "voa_camera",
+     "cor": "#6FB7FF"
+    },
+    {
+     "obj": "gema",
+     "x": 700,
+     "y": 860,
+     "tam": 0.6,
+     "q": 0.5,
+     "mov": "voa_camera",
+     "cor": "#FFC93A"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.3
+    },
+    {
+     "nome": "brilho",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 7,
+   "trecho_pt": "Então os deuses",
+   "trecho_en": "So the gods",
+   "piada": "Freyja e Loki se olham, têm a mesma ideia péssima e encaram você com um véu florido na mão",
+   "fundo": "nuvens",
+   "luz": "por_do_sol",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "freyja",
+     "x": 310,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_voce",
+       "rosto": "maroto",
+       "vira": 0.1,
+       "olha_x": 0.0
+      }
+     ]
+    },
+    {
+     "fig": "loki",
+     "x": 780,
+     "mao_dir": "veu",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "coca_cabeca",
+       "rosto": "desconfia",
+       "vira": -0.5,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "oferece",
+       "rosto": "gargalha",
+       "vira": -0.1,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.5,
+     "y": 420
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 7,
+   "trecho_pt": "vestem você de noiva,",
+   "trecho_en": "dress you as the bride,",
+   "piada": "Loki aperta o vestido puxando a corda com toda a força enquanto o véu despenca na cabeça de Thor",
+   "fundo": "nuvens",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "freyja",
+     "x": 170,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bate_palma",
+       "rosto": "riso",
+       "vira": 0.5,
+       "olha_x": 0.7
+      }
+     ]
+    },
+    {
+     "fig": "loki",
+     "x": 850,
+     "mao_esq": "corda",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "maroto",
+       "vira": -0.6,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.35,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": -0.5,
+       "olha_x": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 480,
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "bravo",
+       "vira": 0.3
+      },
+      {
+       "q": 0.35,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": -0.2,
+       "olha_y": -0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "veu",
+     "x": 480,
+     "y": 560,
+     "tam": 1.2,
+     "q": 0.5,
+     "mov": "cai"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.7
+    }
+   ]
+  },
+  {
+   "batida": 7,
+   "trecho_pt": "com o colar dela.",
+   "trecho_en": "necklace and all.",
+   "piada": "já de véu, ele olha o colar com nojo, prova no peito e aprova",
+   "fundo": "nuvens",
+   "luz": "por_do_sol",
+   "quadro": "close",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "mao_dir": "colar",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "bravo",
+       "vira": 0.3,
+       "olha_x": 0.4,
+       "olha_y": 0.6
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_peito",
+       "rosto": "piscada",
+       "vira": -0.3,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 8,
+   "trecho_pt": "Loki vai de criada.",
+   "trecho_en": "Loki comes along as your maid.",
+   "piada": "a noiva desfila dançando na frente com o buquê; a criada de chifres sofre atrás carregando o baú",
+   "fundo": "bosque",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "segue_dir",
+   "atores": [
+    {
+     "fig": "loki",
+     "x": 260,
+     "mov": "anda_dir",
+     "prof": 0.1,
+     "mao_dir": "bau",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "carrega",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.6
+      },
+      {
+       "q": 0.55,
+       "corpo": "carrega",
+       "rosto": "triste",
+       "vira": 0.1,
+       "olha_x": 0.0
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 770,
+     "mov": "anda_dir",
+     "mao_dir": "buque",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "danca",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "arvore",
+     "x": 960,
+     "y": 1400,
+     "tam": 4.0,
+     "prof": 0.6,
+     "atras": true
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.2
+    },
+    {
+     "nome": "passo",
+     "q": 0.6
+    }
+   ]
+  },
+  {
+   "batida": 9,
+   "trecho_pt": "No banquete,",
+   "trecho_en": "At the feast,",
+   "piada": "gigantes em volta da fogueira no cânion e a noiva pequenininha no meio, já batendo palma de fome",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "thrym",
+     "x": 240,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "chama",
+       "rosto": "riso",
+       "vira": 0.4,
+       "olha_x": 0.6
+      }
+     ]
+    },
+    {
+     "fig": "gigante",
+     "x": 840,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "danca",
+       "rosto": "gargalha",
+       "vira": -0.4,
+       "olha_x": -0.6
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "prof": 0.35,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "sentado",
+       "rosto": "serio",
+       "vira": 0.2
+      },
+      {
+       "q": 0.5,
+       "corpo": "bate_palma",
+       "rosto": "admirado",
+       "vira": 0.2,
+       "olha_x": 0.2,
+       "olha_y": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "fogueira",
+     "x": 540,
+     "y": 1600,
+     "tam": 1.5,
+     "prof": 0.05
+    },
+    {
+     "obj": "tonel",
+     "x": 170,
+     "y": 1600,
+     "tam": 1.2,
+     "prof": 0.1
+    },
+    {
+     "obj": "tonel",
+     "x": 930,
+     "y": 1600,
+     "tam": 1.2,
+     "prof": 0.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "fogo"
+    }
+   ]
+  },
+  {
+   "batida": 9,
+   "trecho_pt": "você come 1 boi inteiro.",
+   "trecho_en": "you eat 1 whole ox.",
+   "piada": "primeiro degrau: a noiva ergue sobre a cabeça um boi que ocupa a tela de lado a lado e abre a boca; Loki, atrás, não acredita",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "sobe",
+   "atores": [
+    {
+     "fig": "loki",
+     "x": 890,
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": -0.5,
+       "olha_x": -0.7,
+       "olha_y": -0.5
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_testa",
+       "rosto": "susto",
+       "vira": -0.4,
+       "olha_x": -0.7,
+       "olha_y": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 500,
+     "tam": 0.85,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_alto",
+       "rosto": "esforco",
+       "vira": 0.2,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "segura_alto",
+       "rosto": "grito",
+       "vira": -0.2,
+       "olha_x": 0.0,
+       "olha_y": -1.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "boi",
+     "x": 520,
+     "y": 390,
+     "tam": 2.9,
+     "mov": "balanca",
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.45
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 10,
+   "trecho_pt": "Você engole",
+   "trecho_en": "You swallow",
+   "piada": "do boi só sobrou um osso, que ele usa de palito com delicadeza de noiva enquanto fareja o próximo prato",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "medio",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "mao_dir": "osso",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cochicha",
+       "rosto": "maroto",
+       "vira": 0.3,
+       "olha_x": 0.5
+      },
+      {
+       "q": 0.5,
+       "corpo": "segura_dir",
+       "rosto": "admirado",
+       "vira": -0.5,
+       "olha_x": -0.6,
+       "olha_y": -0.9
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 10,
+   "trecho_pt": "8 salmões.",
+   "trecho_en": "8 salmon.",
+   "piada": "segundo degrau: sete salmões despencam em volta e o oitavo já está na mão; um gigante se assusta lá atrás",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "gigante",
+     "x": 870,
+     "prof": 0.6,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": -0.4,
+       "olha_x": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "mao_dir": "peixe",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "maroto",
+       "vira": 0.2,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "oferece",
+       "rosto": "grito",
+       "vira": 0.0,
+       "olha_y": -1.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "peixe",
+     "x": 150,
+     "y": 1600,
+     "tam": 0.9,
+     "mov": "cai",
+     "prof": 0.0,
+     "cor": "#FF8A66"
+    },
+    {
+     "obj": "peixe",
+     "x": 920,
+     "y": 1600,
+     "tam": 0.9,
+     "q": 0.07,
+     "mov": "cai",
+     "prof": 0.0,
+     "cor": "#FF8A66"
+    },
+    {
+     "obj": "peixe",
+     "x": 260,
+     "y": 1550,
+     "tam": 0.9,
+     "q": 0.14,
+     "mov": "cai",
+     "prof": 0.15,
+     "cor": "#FF8A66"
+    },
+    {
+     "obj": "peixe",
+     "x": 810,
+     "y": 1550,
+     "tam": 0.9,
+     "q": 0.21,
+     "mov": "cai",
+     "prof": 0.15,
+     "cor": "#FF8A66"
+    },
+    {
+     "obj": "peixe",
+     "x": 130,
+     "y": 1500,
+     "tam": 0.9,
+     "q": 0.28,
+     "mov": "cai",
+     "prof": 0.3,
+     "cor": "#FF8A66"
+    },
+    {
+     "obj": "peixe",
+     "x": 690,
+     "y": 1500,
+     "tam": 0.9,
+     "q": 0.35,
+     "mov": "cai",
+     "prof": 0.3,
+     "cor": "#FF8A66"
+    },
+    {
+     "obj": "peixe",
+     "x": 380,
+     "y": 1500,
+     "tam": 0.9,
+     "q": 0.42,
+     "mov": "cai",
+     "prof": 0.3,
+     "cor": "#FF8A66"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.1
+    },
+    {
+     "nome": "pop",
+     "q": 0.3
+    },
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 11,
+   "trecho_pt": "E bebe",
+   "trecho_en": "Then you drink",
+   "piada": "terceiro degrau: ergue o tonel e vira inteiro na boca como se fosse um copinho",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "medio",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 520,
+     "mao_dir": "tonel",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "carrega",
+       "rosto": "maroto",
+       "vira": 0.4,
+       "olha_x": 0.6
+      },
+      {
+       "q": 0.35,
+       "corpo": "segura_alto",
+       "rosto": "grito",
+       "vira": 0.3,
+       "olha_x": 0.4,
+       "olha_y": -0.9
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.45,
+     "x": 640,
+     "y": 700
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 11,
+   "trecho_pt": "3 tonéis de hidromel.",
+   "trecho_en": "3 barrels of mead.",
+   "piada": "três tonéis vazios caem um a um no salão dos gigantes, cada um maior",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "tonel",
+     "x": 230,
+     "y": 1550,
+     "tam": 1.2,
+     "q": 0.05,
+     "mov": "cai",
+     "prof": 0.2
+    },
+    {
+     "obj": "tonel",
+     "x": 850,
+     "y": 1550,
+     "tam": 1.5,
+     "q": 0.25,
+     "mov": "cai",
+     "prof": 0.15
+    },
+    {
+     "obj": "tonel",
+     "x": 540,
+     "y": 1600,
+     "tam": 1.8,
+     "q": 0.45,
+     "mov": "cai",
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.65,
+     "y": 1660
+    }
+   ],
+   "numero": {
+    "texto": "3",
+    "rotulo_pt": "tonéis de hidromel, uma só noiva",
+    "rotulo_en": "barrels of mead, one bride"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.1
+    },
+    {
+     "nome": "passo",
+     "q": 0.65
+    }
+   ]
+  },
+  {
+   "batida": 12,
+   "trecho_pt": "Thrym estranha:",
+   "trecho_en": "Thrym wonders:",
+   "piada": "o noivo coça a coroa, faz a conta do prejuízo e arregala o olho",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "thrym",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "coca_cabeca",
+       "rosto": "desconfia",
+       "vira": -0.4,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "pensa",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0.4
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.4,
+     "x": 880,
+     "y": 420
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 12,
+   "trecho_pt": "que noiva come assim?",
+   "trecho_en": "what bride eats like that?",
+   "piada": "a noiva se equilibra em cima do tonel e resolve morder um escudo; o noivo leva a mão à testa",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "thrym",
+     "x": 810,
+     "prof": 0.15,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "desconfia",
+       "vira": -0.5,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "mao_testa",
+       "rosto": "susto",
+       "vira": -0.4,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 270,
+     "dy": -300,
+     "tam": 0.8,
+     "mao_dir": "escudo",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "equilibra",
+       "rosto": "esforco",
+       "vira": 0.2
+      },
+      {
+       "q": 0.5,
+       "corpo": "cochicha",
+       "rosto": "grito",
+       "vira": 0.4,
+       "olha_x": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "tonel",
+     "x": 270,
+     "y": 1550,
+     "tam": 1.1,
+     "prof": 0.0
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 13,
+   "trecho_pt": "Loki explica:",
+   "trecho_en": "Loki explains:",
+   "piada": "Loki sua, olha para os lados e inventa a mentira com uma piscada",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "loki",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "medo",
+       "vira": -0.5,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "cochicha",
+       "rosto": "piscada",
+       "vira": 0.4,
+       "olha_x": 0.4
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.4,
+     "x": 850,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 13,
+   "trecho_pt": "8 noites em jejum,",
+   "trecho_en": "8 nights without food,",
+   "piada": "a mentira imaginada: sete luas surgem uma a uma ao lado da lua do canto, oito noites no céu, e a noiva dramática recusa um peixe",
+   "fundo": "penhasco",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "parada",
+   "ceu": [
+    "lua_canto",
+    "estrelas"
+   ],
+   "atores": [
+    {
+     "fig": "heroi",
+     "mao_dir": "peixe",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_testa",
+       "rosto": "triste",
+       "vira": -0.4,
+       "olha_x": -0.3,
+       "olha_y": -0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "esconde_rosto",
+       "rosto": "triste",
+       "vira": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "moeda",
+     "x": 120,
+     "y": 800,
+     "tam": 0.55,
+     "mov": "surge",
+     "atras": true,
+     "cor": "#F6F1DC"
+    },
+    {
+     "obj": "moeda",
+     "x": 190,
+     "y": 600,
+     "tam": 0.55,
+     "q": 0.08,
+     "mov": "surge",
+     "atras": true,
+     "cor": "#F6F1DC"
+    },
+    {
+     "obj": "moeda",
+     "x": 300,
+     "y": 420,
+     "tam": 0.55,
+     "q": 0.16,
+     "mov": "surge",
+     "atras": true,
+     "cor": "#F6F1DC"
+    },
+    {
+     "obj": "moeda",
+     "x": 460,
+     "y": 300,
+     "tam": 0.55,
+     "q": 0.24,
+     "mov": "surge",
+     "atras": true,
+     "cor": "#F6F1DC"
+    },
+    {
+     "obj": "moeda",
+     "x": 640,
+     "y": 400,
+     "tam": 0.55,
+     "q": 0.32,
+     "mov": "surge",
+     "atras": true,
+     "cor": "#F6F1DC"
+    },
+    {
+     "obj": "moeda",
+     "x": 780,
+     "y": 600,
+     "tam": 0.55,
+     "q": 0.4,
+     "mov": "surge",
+     "atras": true,
+     "cor": "#F6F1DC"
+    },
+    {
+     "obj": "moeda",
+     "x": 900,
+     "y": 800,
+     "tam": 0.55,
+     "q": 0.48,
+     "mov": "surge",
+     "atras": true,
+     "cor": "#F6F1DC"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho"
+    },
+    {
+     "nome": "pop",
+     "q": 0.48
+    }
+   ]
+  },
+  {
+   "batida": 13,
+   "trecho_pt": "de paixão.",
+   "trecho_en": "for love.",
+   "piada": "suspira para o céu e, achando que ninguém vê, morde o peixe escondido",
+   "fundo": "penhasco",
+   "luz": "noite",
+   "quadro": "medio",
+   "camera": "desce",
+   "ceu": [
+    "lua_canto",
+    "estrelas"
+   ],
+   "atores": [
+    {
+     "fig": "heroi",
+     "mao_dir": "peixe",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "admirado",
+       "vira": -0.4,
+       "olha_x": -0.4,
+       "olha_y": -0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "conta_segredo",
+       "rosto": "maroto",
+       "vira": 0.4,
+       "olha_x": 0.6
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 14,
+   "trecho_pt": "Thrym levanta o véu",
+   "trecho_en": "Thrym lifts the veil",
+   "piada": "o noivo se curva todo romântico para o beijo, o véu florido sobe e a barba ruiva aparece inteira",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "thrym",
+     "x": 810,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "curva",
+       "rosto": "maroto",
+       "vira": -0.6,
+       "olha_x": -0.8,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_cima",
+       "rosto": "admirado",
+       "vira": -0.5,
+       "olha_x": -0.8,
+       "olha_y": 0.4
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 290,
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_x": 0.5
+      },
+      {
+       "q": 0.5,
+       "corpo": "bracos_cruzados",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "veu",
+     "x": 290,
+     "y": 600,
+     "tam": 1.2,
+     "q": 0.3,
+     "mov": "sobe"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 14,
+   "trecho_pt": "e pula até a porta.",
+   "trecho_en": "and leaps back to the door.",
+   "piada": "o pulo foi tão grande que o gigante passou da porta e caiu sentado na neve, do lado de fora",
+   "fundo": "nevada",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "thrym",
+     "x": 400,
+     "mov": "cai",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "grito",
+       "vira": 0.4,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "sentado",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "casa",
+     "x": 800,
+     "y": 1450,
+     "tam": 5.0,
+     "prof": 0.5,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.42,
+     "x": 400,
+     "y": 1660
+    },
+    {
+     "tipo": "treme",
+     "q": 0.42
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto"
+    },
+    {
+     "nome": "passo",
+     "q": 0.42
+    }
+   ]
+  },
+  {
+   "batida": 15,
+   "trecho_pt": "Seus olhos",
+   "trecho_en": "Your eyes",
+   "piada": "a noiva vira o rosto devagar e o sorriso some; Loki, ao lado, já se afasta",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "loki",
+     "x": 860,
+     "prof": 0.3,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": -0.5,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": -0.4,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 400,
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "maroto",
+       "vira": -0.6,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "cintura",
+       "rosto": "bravo",
+       "vira": 0.1,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 15,
+   "trecho_pt": "queimam como fogo.",
+   "trecho_en": "burn like fire.",
+   "piada": "close: duas labaredas saltam dos olhos da noiva furiosa",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "close",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "parado",
+       "rosto": "bravo",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "chama",
+     "x": 450,
+     "y": 530,
+     "tam": 0.75,
+     "q": 0.05,
+     "mov": "cresce"
+    },
+    {
+     "obj": "chama",
+     "x": 630,
+     "y": 530,
+     "tam": 0.75,
+     "q": 0.05,
+     "mov": "cresce"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.3
+    }
+   ],
+   "sons": [
+    {
+     "nome": "fogo",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "batida": 16,
+   "trecho_pt": "Thrym desenterra o martelo",
+   "trecho_en": "Thrym digs up the hammer",
+   "piada": "o gigante volta ao mesmo buraco e puxa o cabo com toda a força, terra voando; o comparsa vigia de longe",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "sobe",
+   "atores": [
+    {
+     "fig": "gigante",
+     "x": 190,
+     "prof": 0.65,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.7
+      }
+     ]
+    },
+    {
+     "fig": "thrym",
+     "x": 710,
+     "prof": 0.2,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "agacha",
+       "rosto": "esforco",
+       "vira": -0.5,
+       "olha_x": -0.6,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.4,
+       "corpo": "puxa",
+       "rosto": "grito",
+       "vira": -0.5,
+       "olha_x": -0.6,
+       "olha_y": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "buraco",
+     "x": 400,
+     "y": 1600,
+     "tam": 1.9,
+     "mov": "treme",
+     "prof": 0.05
+    },
+    {
+     "obj": "pedra",
+     "x": 330,
+     "y": 1250,
+     "tam": 0.35,
+     "q": 0.35,
+     "mov": "voa_camera",
+     "cor": "#8A5430"
+    },
+    {
+     "obj": "pedra",
+     "x": 480,
+     "y": 1230,
+     "tam": 0.3,
+     "q": 0.5,
+     "mov": "voa_camera",
+     "cor": "#A86A3C"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.4,
+     "x": 400,
+     "y": 1620
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    },
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 16,
+   "trecho_pt": "para abençoar a noiva.",
+   "trecho_en": "to bless the bride.",
+   "piada": "o noivo chega do fundo com o martelo; a noiva, véu de volta e buquê na mão, se curva como santinha e pisca para a câmera",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "thrym",
+     "x": 800,
+     "mov": "vem",
+     "prof": 0.6,
+     "mao_dir": "mjolnir",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "carrega",
+       "rosto": "riso",
+       "vira": -0.4,
+       "olha_x": -0.6
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 300,
+     "mao_dir": "buque",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "parado",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "reverencia",
+       "rosto": "piscada",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.2
+    },
+    {
+     "nome": "brilho",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 17,
+   "trecho_pt": "E põe no seu colo.",
+   "trecho_en": "And lays it in your lap.",
+   "piada": "o martelo cai pesado no colo da noiva sentada no baú e o chão treme; Loki espia do fundo",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "mergulho",
+   "atores": [
+    {
+     "fig": "loki",
+     "x": 880,
+     "prof": 0.45,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "maroto",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 500,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "sentado",
+       "rosto": "desconfia",
+       "vira": 0.1,
+       "olha_y": -0.6
+      },
+      {
+       "q": 0.45,
+       "corpo": "sentado",
+       "rosto": "susto",
+       "vira": 0.0,
+       "olha_y": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "bau",
+     "x": 500,
+     "y": 1600,
+     "tam": 1.3,
+     "prof": 0.05,
+     "atras": true
+    },
+    {
+     "obj": "mjolnir",
+     "x": 500,
+     "y": 1330,
+     "tam": 1.1,
+     "q": 0.2,
+     "mov": "cai"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.45
+    }
+   ],
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 18,
+   "trecho_pt": "Opa.",
+   "trecho_en": "Oops.",
+   "piada": "silêncio: os olhos descem até o martelo e o sorriso mais perigoso do salão aparece",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "heroi",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "parado",
+       "rosto": "susto",
+       "vira": 0.0,
+       "olha_x": 0.0,
+       "olha_y": 0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "da_ombros",
+       "rosto": "maroto",
+       "vira": 0.2,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 19,
+   "trecho_pt": "Você agarra o cabo",
+   "trecho_en": "You grab the handle",
+   "piada": "a noiva estufa os músculos com o martelo na mão; o noivo para de aplaudir lá atrás",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "thrym",
+     "x": 830,
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bate_palma",
+       "rosto": "riso",
+       "vira": -0.4,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "assusta",
+       "rosto": "medo",
+       "vira": -0.4,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 400,
+     "mao_dir": "mjolnir",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "agacha",
+       "rosto": "maroto",
+       "vira": 0.3
+      },
+      {
+       "q": 0.35,
+       "corpo": "forca",
+       "rosto": "grito",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 19,
+   "trecho_pt": "e arranca o véu.",
+   "trecho_en": "and rip off the veil.",
+   "piada": "o véu florido voa e tapa a câmera; por baixo, a cara de guerra do deus do trovão",
+   "fundo": "salao_nordico",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 500,
+     "mao_dir": "mjolnir",
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": -0.4
+      },
+      {
+       "q": 0.35,
+       "corpo": "vitoria",
+       "rosto": "grito",
+       "vira": 0.0,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "veu",
+     "x": 500,
+     "y": 540,
+     "tam": 1.2,
+     "q": 0.3,
+     "mov": "voa_camera"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 20,
+   "trecho_pt": "Um golpe",
+   "trecho_en": "One swing",
+   "piada": "a noiva gira o martelo do chão até o céu e o noivo só tem tempo de encolher",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "thrym",
+     "x": 820,
+     "prof": 0.1,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": -0.5,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.4,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 300,
+     "mao_dir": "mjolnir",
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.4,
+       "corpo": "golpeia",
+       "rosto": "grito",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "impacto",
+     "q": 0.5
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.2
+    },
+    {
+     "nome": "numero",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 20,
+   "trecho_pt": "derruba o noivo.",
+   "trecho_en": "knocks down the groom.",
+   "piada": "o noivo gigante estatelado, tonto, com o buquê caindo em cima; a noiva chuta um tonel para comemorar",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "geral",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "loki",
+     "x": 170,
+     "prof": 0.55,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bate_palma",
+       "rosto": "gargalha",
+       "vira": 0.5,
+       "olha_x": 0.7
+      }
+     ]
+    },
+    {
+     "fig": "thrym",
+     "x": 380,
+     "prof": 0.1,
+     "caido": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.2
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 720,
+     "mao_esq": "mjolnir",
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "agacha",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.4,
+       "corpo": "chuta",
+       "rosto": "gargalha",
+       "vira": 0.5,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "buque",
+     "x": 380,
+     "y": 1450,
+     "tam": 0.8,
+     "q": 0.3,
+     "mov": "cai"
+    },
+    {
+     "obj": "tonel",
+     "x": 900,
+     "y": 1500,
+     "tam": 0.9,
+     "q": 0.42,
+     "mov": "cruza_dir"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "tonto",
+     "x": 340,
+     "y": 1440
+    },
+    {
+     "tipo": "poeira",
+     "x": 380,
+     "y": 1660
+    },
+    {
+     "tipo": "treme"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo"
+    },
+    {
+     "nome": "pop",
+     "q": 0.42
+    }
+   ]
+  },
+  {
+   "batida": 21,
+   "trecho_pt": "O segundo espalha",
+   "trecho_en": "The next blasts",
+   "piada": "ele cospe na mão, ergue o martelo de novo e solta o golpe direto na câmera",
+   "fundo": "canion",
+   "luz": "por_do_sol",
+   "quadro": "medio",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 520,
+     "mao_dir": "mjolnir",
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "maroto",
+       "vira": -0.4,
+       "olha_x": 0.0
+      },
+      {
+       "q": 0.45,
+       "corpo": "golpeia",
+       "rosto": "grito",
+       "vira": 0.2,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "velocidade",
+     "q": 0.4
+    },
+    {
+     "tipo": "impacto",
+     "q": 0.6
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.3
+    },
+    {
+     "nome": "numero",
+     "q": 0.6
+    }
+   ]
+  },
+  {
+   "batida": 21,
+   "trecho_pt": "a festa inteira",
+   "trecho_en": "the whole party",
+   "piada": "o banquete atravessa o céu: boi, tonéis, peixe, coroa e uma galinha que não tinha nada com isso",
+   "fundo": "ceu",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "afasta",
+   "ceu": [
+    "estrelas"
+   ],
+   "coisas": [
+    {
+     "obj": "boi",
+     "x": 300,
+     "y": 560,
+     "tam": 1.8,
+     "gira": 60.0,
+     "mov": "cruza_dir"
+    },
+    {
+     "obj": "tonel",
+     "x": 520,
+     "y": 860,
+     "tam": 1.2,
+     "gira": 120.0,
+     "q": 0.05,
+     "mov": "cruza_dir"
+    },
+    {
+     "obj": "tonel",
+     "x": 180,
+     "y": 1250,
+     "tam": 1.4,
+     "gira": -90.0,
+     "q": 0.1,
+     "mov": "cruza_dir"
+    },
+    {
+     "obj": "peixe",
+     "x": 640,
+     "y": 330,
+     "gira": 90.0,
+     "q": 0.05,
+     "mov": "cruza_dir",
+     "cor": "#FF8A66"
+    },
+    {
+     "obj": "coroa",
+     "x": 420,
+     "y": 1480,
+     "gira": 45.0,
+     "q": 0.15,
+     "mov": "cruza_dir"
+    },
+    {
+     "obj": "galinha",
+     "x": 620,
+     "y": 1250,
+     "tam": 1.2,
+     "q": 0.2,
+     "mov": "voa_camera"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "velocidade"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio"
+    }
+   ]
+  },
+  {
+   "batida": 21,
+   "trecho_pt": "pela neve.",
+   "trecho_en": "into the snow.",
+   "piada": "o convidado gigante de cara na neve, tonel e osso caindo em volta, e a noiva se equilibrando numa perna, satisfeita",
+   "fundo": "nevada",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "thrym",
+     "x": 850,
+     "mov": "vai",
+     "prof": 0.75,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "medo",
+       "vira": 0.3
+      }
+     ]
+    },
+    {
+     "fig": "gigante",
+     "x": 620,
+     "prof": 0.15,
+     "caido": true,
+     "costas": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "medo"
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 230,
+     "mao_dir": "mjolnir",
+     "sem_cabeca": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "equilibra",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "cintura",
+       "rosto": "gargalha",
+       "vira": 0.4,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "tonel",
+     "x": 920,
+     "y": 1550,
+     "q": 0.15,
+     "mov": "cai",
+     "prof": 0.1
+    },
+    {
+     "obj": "osso",
+     "x": 440,
+     "y": 1600,
+     "tam": 0.8,
+     "q": 0.35,
+     "mov": "cai",
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "tonto",
+     "x": 780,
+     "y": 1470
+    },
+    {
+     "tipo": "poeira",
+     "x": 620,
+     "y": 1660
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo"
+    },
+    {
+     "nome": "passo",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 22,
+   "trecho_pt": "E essa parte é real:",
+   "trecho_en": "This part is real:",
+   "piada": "a noiva invade a biblioteca, lê a própria história no livro e fica boquiaberta",
+   "fundo": "biblioteca",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 480,
+     "prof": 0.2,
+     "mao_dir": "livro",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_x": 0.4,
+       "olha_y": 0.6
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_esq",
+       "rosto": "admirado",
+       "vira": -0.2,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.5,
+     "x": 820,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte"
+    }
+   ]
+  },
+  {
+   "batida": 22,
+   "trecho_pt": "em 2014,",
+   "trecho_en": "in 2014,",
+   "piada": "o número sobre o campo de dia, com uma galinha ciscando exatamente em cima do segredo",
+   "fundo": "bosque",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "galinha",
+     "x": 420,
+     "y": 1550,
+     "tam": 1.2,
+     "mov": "balanca",
+     "prof": 0.1
+    },
+    {
+     "obj": "pedra",
+     "x": 760,
+     "y": 1550,
+     "tam": 1.2,
+     "prof": 0.3
+    }
+   ],
+   "numero": {
+    "texto": "2014",
+    "rotulo_pt": "achado na ilha de Lolland",
+    "rotulo_en": "found on the island of Lolland"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "batida": 22,
+   "trecho_pt": "acham um pingente viking",
+   "trecho_en": "a Viking pendant turns up",
+   "piada": "Thor cava como quem rema e o pingente salta da terra; a galinha reclama o achado",
+   "fundo": "bosque",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 360,
+     "mao_dir": "bastao",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "rema",
+       "rosto": "esforco",
+       "vira": 0.4,
+       "olha_x": 0.6,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "assusta",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "pingente",
+     "x": 770,
+     "y": 1550,
+     "tam": 1.6,
+     "q": 0.4,
+     "mov": "surge",
+     "prof": 0.0
+    },
+    {
+     "obj": "galinha",
+     "x": 930,
+     "y": 1450,
+     "q": 0.4,
+     "mov": "treme",
+     "prof": 0.4
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.4,
+     "x": 770,
+     "y": 1660
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.15
+    },
+    {
+     "nome": "brilho",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 22,
+   "trecho_pt": "na Dinamarca.",
+   "trecho_en": "in Denmark.",
+   "piada": "ele dança pela aldeia exibindo o pingente e Freyja, ao longe, morre de inveja da joia",
+   "fundo": "aldeia_medieval",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "segue_esq",
+   "atores": [
+    {
+     "fig": "freyja",
+     "x": 200,
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "bracos_cruzados",
+       "rosto": "bravo",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 640,
+     "mao_dir": "pingente",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "danca",
+       "rosto": "riso",
+       "vira": -0.3,
+       "olha_x": -0.5
+      },
+      {
+       "q": 0.5,
+       "corpo": "oferece",
+       "rosto": "gargalha",
+       "vira": -0.4,
+       "olha_x": -0.7
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 23,
+   "trecho_pt": "As runas dizem:",
+   "trecho_en": "Its runes say,",
+   "piada": "o pingente balança como joia pendurada e ocupa a largura da tela, com as runas de Købelev (hmar x is) riscadas e legíveis",
+   "fundo": "bosque",
+   "luz": "dia",
+   "quadro": "close",
+   "coisas": [
+    {
+     "obj": "pingente",
+     "x": 540,
+     "y": 580,
+     "tam": 2.8,
+     "mov": "balanca"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "batida": 23,
+   "trecho_pt": "\"isto é um martelo\".",
+   "trecho_en": "\"This is a hammer.\"",
+   "piada": "ele compara o martelão com o martelinho e dá de ombros: não me diga",
+   "fundo": "biblioteca",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 520,
+     "prof": 0.2,
+     "mao_esq": "pingente",
+     "mao_dir": "mjolnir",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "oferece",
+       "rosto": "desconfia",
+       "vira": -0.4,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "gargalha",
+       "vira": 0.2,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 24,
+   "trecho_pt": "Você foi noiva de colar,",
+   "trecho_en": "You wore a bride's necklace,",
+   "piada": "última reverência com colar e buquê, agora de noiva profissional; Loki, atrás, enxuga uma lágrima",
+   "fundo": "nuvens",
+   "luz": "por_do_sol",
+   "quadro": "corpo",
+   "camera": "afasta",
+   "atores": [
+    {
+     "fig": "loki",
+     "x": 860,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "triste",
+       "vira": -0.5,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "esconde_rosto",
+       "rosto": "triste",
+       "vira": -0.4
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 430,
+     "mao_esq": "buque",
+     "mao_dir": "colar",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "maroto",
+       "vira": 0.3
+      },
+      {
+       "q": 0.45,
+       "corpo": "reverencia",
+       "rosto": "piscada",
+       "vira": -0.2,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 24,
+   "trecho_pt": "e hoje o colar",
+   "trecho_en": "and now the necklace",
+   "piada": "diante da lua, o colar na mão dele some numa nuvem de fumaça",
+   "fundo": "penhasco",
+   "luz": "noite",
+   "quadro": "medio",
+   "ceu": [
+    "lua",
+    "estrelas"
+   ],
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 500,
+     "mao_dir": "colar",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "maroto",
+       "vira": 0.4,
+       "olha_x": 0.6
+      },
+      {
+       "q": 0.5,
+       "corpo": "segura_dir",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "fumaca",
+     "x": 780,
+     "y": 820,
+     "tam": 1.6,
+     "q": 0.5,
+     "mov": "surge",
+     "cor": "#CFE6FF"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 24,
+   "trecho_pt": "é o martelo.",
+   "trecho_en": "is your hammer.",
+   "piada": "a mesma noiva de véu florido e buquê, na mesma lua e nas mesmas pétalas do começo, erguendo agora o pingente em forma de martelo",
+   "fundo": "penhasco",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "ceu": [
+    "lua",
+    "estrelas"
+   ],
+   "atores": [
+    {
+     "fig": "heroi",
+     "mao_esq": "buque",
+     "mao_dir": "pingente",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "forca",
+       "rosto": "maroto",
+       "vira": -0.2,
+       "olha_x": 0.0
+      },
+      {
+       "q": 0.4,
+       "corpo": "segura_alto",
+       "rosto": "admirado",
+       "vira": 0.3,
+       "olha_x": 0.6,
+       "olha_y": -0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "veu",
+     "x": 540,
+     "y": 620,
+     "tam": 1.4,
+     "atras": true
+    },
+    {
+     "obj": "planta",
+     "x": 540,
+     "y": 300,
+     "tam": 0.35,
+     "mov": "chove",
+     "atras": true,
+     "cor": "#FF9EC4"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3310 @@
+{
+ "elenco": [
+  {
+   "id": "heroi",
+   "porte": "adulto",
+   "pele": "#A9745A",
+   "cabelo": "longo",
+   "cor_cabelo": "#D9D6CF",
+   "cor_cabeca": "#D9D6CF",
+   "roupa": "manto",
+   "cor_roupa": "#E8503A",
+   "cor_detalhe": "#FFC94A"
+  },
+  {
+   "id": "avo",
+   "porte": "adulto",
+   "jeito": "sereno",
+   "pele": "#9A654B",
+   "cabelo": "coque",
+   "cor_cabelo": "#F4F1EA",
+   "cor_cabeca": "#F4F1EA",
+   "roupa": "vestido",
+   "cor_roupa": "#3FB8AF",
+   "cor_detalhe": "#F4EBDD"
+  },
+  {
+   "id": "pescador",
+   "porte": "adulto",
+   "jeito": "nervoso",
+   "pele": "#8A5A3C",
+   "cabelo": "chapeu",
+   "cor_cabelo": "#2A1C18",
+   "cor_cabeca": "#E9C46A",
+   "barba": "bigode",
+   "roupa": "colete",
+   "cor_roupa": "#F2EFE6",
+   "cor_detalhe": "#2F6DB5"
+  },
+  {
+   "id": "vizinha",
+   "porte": "adulto",
+   "jeito": "pesado",
+   "pele": "#B98262",
+   "cabelo": "lenco",
+   "cor_cabelo": "#2A1C18",
+   "cor_cabeca": "#F28CA8",
+   "roupa": "vestido",
+   "cor_roupa": "#7CC36A",
+   "cor_detalhe": "#FFFFFF"
+  },
+  {
+   "id": "moca",
+   "porte": "adulto",
+   "jeito": "sereno",
+   "pele": "#9C6446",
+   "cabelo": "longo",
+   "cor_cabelo": "#1F1718",
+   "cor_cabeca": "#1F1718",
+   "roupa": "vestido",
+   "cor_roupa": "#FFD23F",
+   "cor_detalhe": "#FFFFFF"
+  }
+ ],
+ "desenhos": [
+  {
+   "id": "asa",
+   "pecas": [
+    {
+     "d": "M -175 -50 C -140 -150 20 -175 190 -155 C 185 -110 160 -75 130 -60 C 135 -25 115 5 85 15 C 88 45 62 70 32 70 C 30 100 0 122 -32 112 C -65 140 -115 118 -135 70 C -170 40 -188 -5 -175 -50 Z",
+     "cor": "#F0DDB6"
+    },
+    {
+     "d": "M -175 -50 C -140 -150 20 -175 190 -155 C 120 -130 40 -110 -30 -80 C -80 -55 -110 -20 -135 70 C -170 40 -188 -5 -175 -50 Z",
+     "cor": "#B5673C"
+    },
+    {
+     "d": "M 20 -92 C 60 -88 100 -76 130 -60 C 90 -58 50 -68 10 -78 Z",
+     "cor": "#7A4A2E"
+    },
+    {
+     "d": "M -25 -62 C 15 -45 55 -15 85 15 C 45 2 5 -22 -35 -46 Z",
+     "cor": "#7A4A2E"
+    },
+    {
+     "d": "M -62 -38 C -30 -10 5 30 32 70 C -5 48 -40 12 -72 -22 Z",
+     "cor": "#7A4A2E"
+    },
+    {
+     "d": "M -88 -8 C -70 30 -50 70 -32 112 C -62 85 -84 48 -98 12 Z",
+     "cor": "#7A4A2E"
+    },
+    {
+     "d": "M -140 -60 C -120 -100 -60 -122 0 -130 C -50 -105 -95 -80 -125 -40 Z",
+     "cor": "#FFC94A"
+    }
+   ]
+  },
+  {
+   "id": "rede",
+   "pecas": [
+    {
+     "d": "M -196 -130 C -160 30 -95 110 0 115 C 95 110 160 30 196 -130 C 145 -30 85 10 0 12 C -85 10 -145 -30 -196 -130 Z",
+     "cor": "#F4EBDD"
+    },
+    {
+     "d": "M -176 -72 C -130 30 -75 62 0 64 C 75 62 130 30 176 -72 C 130 8 75 38 0 40 C -75 38 -130 8 -176 -72 Z",
+     "cor": "#E8503A"
+    },
+    {
+     "d": "M -135 22 C -90 72 -45 90 0 91 C 45 90 90 72 135 22 C 90 60 45 76 0 77 C -45 76 -90 60 -135 22 Z",
+     "cor": "#2F8FB5"
+    },
+    {
+     "d": "M -80 88 L -60 98 L -66 140 L -80 132 Z",
+     "cor": "#F4EBDD"
+    },
+    {
+     "d": "M -30 108 L -8 112 L -14 158 L -28 150 Z",
+     "cor": "#F4EBDD"
+    },
+    {
+     "d": "M 10 112 L 32 108 L 30 150 L 14 158 Z",
+     "cor": "#F4EBDD"
+    },
+    {
+     "d": "M 60 98 L 80 88 L 80 132 L 66 140 Z",
+     "cor": "#F4EBDD"
+    }
+   ]
+  },
+  {
+   "id": "xicara",
+   "pecas": [
+    {
+     "d": "M -120 -70 L 90 -70 L 90 -50 C 160 -65 185 -10 160 30 C 142 62 105 70 72 62 C 60 95 40 112 20 118 L -50 118 C -95 100 -120 30 -120 -70 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 90 -20 C 125 -35 142 -8 130 14 C 120 34 100 38 82 34 C 88 16 90 0 90 -20 Z",
+     "cor": "#24345C"
+    },
+    {
+     "d": "M -120 -70 C -110 -98 80 -98 90 -70 C 80 -42 -110 -42 -120 -70 Z",
+     "cor": "#E6EEF5"
+    },
+    {
+     "d": "M -100 -70 C -90 -88 60 -88 70 -70 C 60 -52 -90 -52 -100 -70 Z",
+     "cor": "#5A2E1A"
+    },
+    {
+     "d": "M -114 0 L 87 0 L 82 26 L -108 26 Z",
+     "cor": "#E8503A"
+    },
+    {
+     "d": "M -150 112 L 120 112 C 105 145 60 150 -15 150 C -90 150 -135 145 -150 112 Z",
+     "cor": "#BFD9E8"
+    }
+   ]
+  },
+  {
+   "id": "tabaco",
+   "pecas": [
+    {
+     "d": "M -150 0 C -150 -90 -85 -140 0 -140 C 85 -140 150 -90 150 0 C 150 40 140 65 122 86 L 185 112 L 170 150 L 80 125 C 55 137 30 140 0 140 C -85 140 -150 90 -150 0 Z",
+     "cor": "#7A4326"
+    },
+    {
+     "d": "M -105 0 C -105 -65 -60 -98 0 -98 C 60 -98 105 -65 105 0 C 105 65 60 98 0 98 C -60 98 -105 65 -105 0 Z",
+     "cor": "#A8653A"
+    },
+    {
+     "d": "M -65 0 C -65 -42 -38 -62 0 -62 C 38 -62 65 -42 65 0 C 65 42 38 62 0 62 C -38 62 -65 42 -65 0 Z",
+     "cor": "#6B381F"
+    },
+    {
+     "d": "M -28 0 C -28 -18 -16 -28 0 -28 C 16 -28 28 -18 28 0 C 28 18 16 28 0 28 C -16 28 -28 18 -28 0 Z",
+     "cor": "#C98A52"
+    },
+    {
+     "d": "M -24 -142 L 24 -142 L 18 -58 L -18 -58 Z",
+     "cor": "#FFC94A"
+    },
+    {
+     "d": "M 172 108 L 190 114 L 174 154 L 160 148 Z",
+     "cor": "#D9A066"
+    }
+   ]
+  },
+  {
+   "id": "chave",
+   "pecas": [
+    {
+     "d": "M -190 0 C -190 -50 -155 -80 -110 -80 C -70 -80 -42 -58 -33 -24 L 185 -24 L 185 82 L 145 82 L 145 45 L 118 45 L 118 70 L 80 70 L 80 24 L -33 24 C -42 58 -70 80 -110 80 C -155 80 -190 50 -190 0 Z",
+     "cor": "#FFC93A"
+    },
+    {
+     "d": "M -152 0 C -152 -26 -134 -42 -110 -42 C -86 -42 -68 -26 -68 0 C -68 26 -86 42 -110 42 C -134 42 -152 26 -152 0 Z",
+     "cor": "#1C2747"
+    },
+    {
+     "d": "M -28 -14 L 175 -14 L 175 -4 L -28 -4 Z",
+     "cor": "#FFF0A8"
+    },
+    {
+     "d": "M -20 -34 L 4 -34 L 4 34 L -20 34 Z",
+     "cor": "#D98E1F"
+    }
+   ]
+  },
+  {
+   "id": "tesoura",
+   "pecas": [
+    {
+     "d": "M -22 -20 L 28 -34 L 62 80 L 52 190 L 24 110 Z",
+     "cor": "#B9CBDA"
+    },
+    {
+     "d": "M 22 -20 L -28 -34 L -62 80 L -52 190 L -24 110 Z",
+     "cor": "#E8F1F7"
+    },
+    {
+     "d": "M 8 -10 L -30 -40 C -60 -30 -110 -50 -120 -100 C -128 -150 -95 -185 -58 -180 C -15 -174 0 -130 -8 -85 L 28 -30 Z",
+     "cor": "#E8503A"
+    },
+    {
+     "d": "M -8 -10 L 30 -40 C 60 -30 110 -50 120 -100 C 128 -150 95 -185 58 -180 C 15 -174 0 -130 8 -85 L -28 -30 Z",
+     "cor": "#E8503A"
+    },
+    {
+     "d": "M -92 -105 C -98 -135 -80 -155 -60 -152 C -36 -148 -30 -120 -38 -92 C -48 -68 -84 -72 -92 -105 Z",
+     "cor": "#1C2747"
+    },
+    {
+     "d": "M 92 -105 C 98 -135 80 -155 60 -152 C 36 -148 30 -120 38 -92 C 48 -68 84 -72 92 -105 Z",
+     "cor": "#1C2747"
+    },
+    {
+     "d": "M -14 -14 C -14 -24 -8 -30 0 -30 C 8 -30 14 -24 14 -14 C 14 -4 8 2 0 2 C -8 2 -14 -4 -14 -14 Z",
+     "cor": "#FFC93A"
+    }
+   ]
+  },
+  {
+   "id": "janela",
+   "pecas": [
+    {
+     "d": "M -160 -180 L 160 -180 L 160 150 L 180 150 L 180 185 L -180 185 L -180 150 L -160 150 Z",
+     "cor": "#F2E6CF"
+    },
+    {
+     "d": "M -135 -155 L -4 -155 L -4 145 L -135 145 Z",
+     "cor": "#2F8FB5"
+    },
+    {
+     "d": "M 4 -155 L 135 -155 L 135 145 L 4 145 Z",
+     "cor": "#2F8FB5"
+    },
+    {
+     "d": "M -115 -130 L -24 -130 L -24 -20 L -115 -20 Z",
+     "cor": "#1F6C8E"
+    },
+    {
+     "d": "M 24 -130 L 115 -130 L 115 -20 L 24 -20 Z",
+     "cor": "#1F6C8E"
+    },
+    {
+     "d": "M -115 10 L -24 10 L -24 120 L -115 120 Z",
+     "cor": "#1F6C8E"
+    },
+    {
+     "d": "M 24 10 L 115 10 L 115 120 L 24 120 Z",
+     "cor": "#1F6C8E"
+    },
+    {
+     "d": "M -50 -14 L 50 -14 L 50 6 L -50 6 Z",
+     "cor": "#FFC93A"
+    }
+   ]
+  },
+  {
+   "id": "cachorro",
+   "pecas": [
+    {
+     "d": "M -130 -20 C -165 -40 -190 -80 -180 -115 C -160 -90 -140 -65 -110 -52 L 40 -55 C 50 -90 62 -115 80 -125 L 88 -165 L 115 -130 C 140 -125 150 -110 155 -95 L 190 -80 C 195 -58 175 -48 145 -48 C 125 -40 112 -20 105 10 L 100 150 L 62 150 L 55 50 L -60 50 L -70 150 L -110 150 L -115 50 C -130 30 -138 5 -130 -20 Z",
+     "cor": "#D98A3D"
+    },
+    {
+     "d": "M 80 -125 L 88 -165 L 115 -130 C 105 -105 90 -95 78 -100 Z",
+     "cor": "#9A5525"
+    },
+    {
+     "d": "M 60 -30 C 80 -10 95 0 105 10 L 102 60 C 80 50 62 20 60 -30 Z",
+     "cor": "#F6DDB0"
+    },
+    {
+     "d": "M 176 -86 L 192 -80 C 194 -70 188 -64 178 -66 Z",
+     "cor": "#231A1C"
+    },
+    {
+     "d": "M 122 -106 C 122 -116 138 -116 138 -106 C 138 -94 122 -94 122 -106 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 128 -105 C 128 -111 137 -111 137 -105 C 137 -98 128 -98 128 -105 Z",
+     "cor": "#231A1C"
+    },
+    {
+     "d": "M 50 -56 L 108 -30 L 102 -12 L 44 -38 Z",
+     "cor": "#E8503A"
+    }
+   ]
+  }
+ ],
+ "ambiente": "amb_mata",
+ "planos": [
+  {
+   "batida": 1,
+   "trecho_pt": "Você nasceu como Matinta Pereira,",
+   "trecho_en": "You were born as Matinta Pereira,",
+   "piada": "uma asa gigante sozinha no morro; o herói brota de trás dela e descobre que a asa é o próprio braço",
+   "fundo": "morro",
+   "luz": "noite",
+   "quadro": "corpo",
+   "ceu": [
+    "estrelas"
+   ],
+   "atores": [
+    {
+     "fig": "heroi",
+     "mov": "sobe",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "oferece",
+       "rosto": "susto",
+       "vira": 0.2,
+       "olha_x": 0.6
+      },
+      {
+       "q": 0.5,
+       "corpo": "segura_alto",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": -0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "asa",
+     "x": 540,
+     "y": 1380,
+     "tam": 3.0,
+     "ate": 0.5
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho"
+    },
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 1,
+   "trecho_pt": "e vira pássaro",
+   "trecho_en": "and nightfall",
+   "piada": "a fumaça estoura e os dois braços já são asas; o herói se assusta consigo mesmo",
+   "fundo": "rio",
+   "luz": "noite",
+   "quadro": "medio",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "heroi",
+     "mao_esq": "asa",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": -0.3
+      },
+      {
+       "q": 0.4,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "fumaca",
+     "x": 540,
+     "y": 1400,
+     "tam": 2.4,
+     "ate": 0.5,
+     "mov": "surge",
+     "cor": "#8FB8E8"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 1,
+   "trecho_pt": "toda noite.",
+   "trecho_en": "gives you wings.",
+   "piada": "o herói voa todo torto e um pássaro de verdade o ultrapassa",
+   "fundo": "ceu",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "segue_dir",
+   "ceu": [
+    "estrelas"
+   ],
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 480,
+     "dy": -420,
+     "mov": "flutua",
+     "mao_esq": "asa",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "voa",
+       "rosto": "esforco",
+       "vira": 0.5
+      },
+      {
+       "q": 0.5,
+       "corpo": "voa",
+       "rosto": "riso",
+       "vira": -0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "passaro",
+     "x": 200,
+     "y": 620,
+     "tam": 0.8,
+     "mov": "cruza_dir"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "batida": 2,
+   "trecho_pt": "É herança,",
+   "trecho_en": "You inherit it",
+   "piada": "a avó estende uma asa como quem entrega um casaco velho; o herói puxa sem entender",
+   "fundo": "varanda",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "avo",
+     "x": 310,
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "oferece",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 780,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "coca_cabeca",
+       "rosto": "desconfia",
+       "vira": -0.5,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "batida": 2,
+   "trecho_pt": "e começa na rede da avó.",
+   "trecho_en": "in your grandmother's hammock.",
+   "piada": "a avó balança na rede enorme, o herói espia do fundo, e uma xicrinha de café espera no chão",
+   "fundo": "varanda",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 880,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "admirado",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "avo",
+     "x": 500,
+     "dy": -120,
+     "tam": 0.85,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "sentado",
+       "rosto": "dorme",
+       "vira": 0.1
+      },
+      {
+       "q": 0.55,
+       "corpo": "sentado",
+       "rosto": "piscada",
+       "vira": 0.5,
+       "olha_x": 0.7
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "rede",
+     "x": 500,
+     "y": 1480,
+     "tam": 2.6,
+     "mov": "balanca"
+    },
+    {
+     "obj": "xicara",
+     "x": 160,
+     "y": 1640,
+     "tam": 0.5,
+     "prof": 0.05
+    }
+   ]
+  },
+  {
+   "batida": 3,
+   "trecho_pt": "Já velhinha, ela pergunta:",
+   "trecho_en": "Very old now, she asks,",
+   "piada": "a avó dorme no meio da frase e acorda com um olho só",
+   "fundo": "varanda",
+   "luz": "lampiao",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "avo",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "dorme_em_pe",
+       "rosto": "dorme",
+       "vira": -0.2
+      },
+      {
+       "q": 0.45,
+       "corpo": "cochicha",
+       "rosto": "maroto",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "zzz",
+     "x": 800,
+     "y": 480
+    }
+   ]
+  },
+  {
+   "batida": 3,
+   "trecho_pt": "\"Quem quer?\"",
+   "trecho_en": "\"Who wants it?\"",
+   "piada": "ela oferece a asa no quintal e até a galinha foge correndo da herança",
+   "fundo": "cerca",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "avo",
+     "x": 340,
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "maroto",
+       "vira": 0.3
+      },
+      {
+       "q": 0.35,
+       "corpo": "segura_alto",
+       "rosto": "grito",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 820,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "admirado",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "galinha",
+     "x": 600,
+     "y": 1620,
+     "tam": 0.9,
+     "q": 0.35,
+     "mov": "cruza_dir"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.4,
+     "x": 640
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 4,
+   "trecho_pt": "Você acha que é café",
+   "trecho_en": "You think she means coffee",
+   "piada": "na cabeça do herói surge uma xícara maior que ele, e ele fareja feliz",
+   "fundo": "varanda",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 270,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_y": -0.5
+      },
+      {
+       "q": 0.45,
+       "corpo": "curva",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "xicara",
+     "x": 750,
+     "y": 1430,
+     "tam": 2.0,
+     "q": 0.3,
+     "mov": "surge"
+    },
+    {
+     "obj": "cheiro",
+     "x": 720,
+     "y": 880,
+     "q": 0.45
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 4,
+   "trecho_pt": "e grita:",
+   "trecho_en": "and shout,",
+   "piada": "o herói enche o peito e berra na cara da câmera",
+   "fundo": "cerca",
+   "luz": "noite",
+   "quadro": "close",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "heroi",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "esforco",
+       "vira": -0.2
+      },
+      {
+       "q": 0.4,
+       "corpo": "chama",
+       "rosto": "grito",
+       "vira": 0.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "batida": 4,
+   "trecho_pt": "\"Eu quero!\"",
+   "trecho_en": "\"I do!\"",
+   "piada": "ele pula e ergue a xícara vazia como um troféu; atrás, a avó já comemora dançando",
+   "fundo": "cerca",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "sobe",
+   "atores": [
+    {
+     "fig": "avo",
+     "x": 230,
+     "prof": 0.45,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "parado",
+       "rosto": "maroto",
+       "vira": 0.4
+      },
+      {
+       "q": 0.5,
+       "corpo": "danca",
+       "rosto": "gargalha",
+       "vira": 0.3
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 620,
+     "mao_dir": "xicara",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "agacha",
+       "rosto": "riso",
+       "vira": 0.2
+      },
+      {
+       "q": 0.3,
+       "corpo": "salto",
+       "rosto": "grito",
+       "vira": 0.3
+      },
+      {
+       "q": 0.75,
+       "corpo": "segura_alto",
+       "rosto": "riso",
+       "vira": -0.2
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.7,
+     "x": 620
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.3
+    },
+    {
+     "nome": "passo",
+     "q": 0.7
+    }
+   ]
+  },
+  {
+   "batida": 5,
+   "trecho_pt": "Opa.",
+   "trecho_en": "Oops.",
+   "piada": "numa mão a xícara vazia, na outra uma asa: o herói compara as duas e dá de ombros, assustado",
+   "fundo": "varanda",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "heroi",
+     "mao_esq": "xicara",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "parado",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "da_ombros",
+       "rosto": "susto",
+       "vira": 0.0
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.35,
+     "x": 800,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 6,
+   "trecho_pt": "Na mesma noite,",
+   "trecho_en": "That same night,",
+   "piada": "a asa puxa o herói morro acima, e ele tenta segurá-la como um cachorro na coleira",
+   "fundo": "morro",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "segue_dir",
+   "ceu": [
+    "estrelas",
+    "lua_canto"
+   ],
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 400,
+     "mov": "anda_dir",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.55,
+       "corpo": "equilibra",
+       "rosto": "medo",
+       "vira": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "casa",
+     "x": 860,
+     "y": 1400,
+     "tam": 4.0,
+     "prof": 0.65,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.3,
+     "x": 360
+    }
+   ]
+  },
+  {
+   "batida": 6,
+   "trecho_pt": "seus braços viram asas.",
+   "trecho_en": "your arms turn into wings.",
+   "piada": "ele olha um braço, depois o outro: asa e asa; no fim, gosta do que vê",
+   "fundo": "capim",
+   "luz": "noite",
+   "quadro": "medio",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "mao_esq": "asa",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "desconfia",
+       "vira": -0.6,
+       "olha_x": -0.9
+      },
+      {
+       "q": 0.35,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.7,
+       "corpo": "vitoria",
+       "rosto": "maroto",
+       "vira": 0.1
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "estrelas",
+     "q": 0.35,
+     "y": 600
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 7,
+   "trecho_pt": "Você pousa num telhado",
+   "trecho_en": "You land on a roof",
+   "piada": "pouso desastrado: ele bate as asas em cima da casa, encosta no telhado e a casa inteira treme",
+   "fundo": "vila",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "heroi",
+     "dy": -420,
+     "tam": 0.7,
+     "mov": "flutua",
+     "mao_esq": "asa",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "voa",
+       "rosto": "grito",
+       "vira": 0.3
+      },
+      {
+       "q": 0.45,
+       "corpo": "agacha",
+       "rosto": "esforco",
+       "vira": 0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "casa",
+     "x": 540,
+     "y": 1700,
+     "tam": 4.0,
+     "mov": "treme",
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.45,
+     "y": 1240
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 7,
+   "trecho_pt": "da Amazônia",
+   "trecho_en": "in the Amazon,",
+   "piada": "do telhado à beira do rio ele procura alguém ao longe; um peixe salta da água para espiar e ele cruza as asas, fingindo que pousou de propósito",
+   "fundo": "rio",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "dy": -420,
+     "tam": 0.7,
+     "mov": "flutua",
+     "mao_esq": "asa",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_testa",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "bracos_cruzados",
+       "rosto": "maroto",
+       "vira": -0.4,
+       "olha_x": -0.7,
+       "olha_y": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "casa",
+     "x": 540,
+     "y": 1700,
+     "tam": 4.0,
+     "atras": true
+    },
+    {
+     "obj": "barco",
+     "x": 920,
+     "y": 1400,
+     "tam": 3.5,
+     "prof": 0.65,
+     "atras": true
+    },
+    {
+     "obj": "peixe",
+     "x": 150,
+     "y": 1480,
+     "tam": 0.9,
+     "q": 0.3,
+     "mov": "sobe"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "respingo",
+     "q": 0.3,
+     "x": 150,
+     "y": 1620
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 7,
+   "trecho_pt": "e quer tabaco.",
+   "trecho_en": "craving tobacco.",
+   "piada": "um rolo de fumo gigante gira no sonho dele; ele estica as mãos e não alcança",
+   "fundo": "ceu",
+   "luz": "noite",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 310,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "triste",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": -0.5
+      },
+      {
+       "q": 0.4,
+       "corpo": "puxa",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9,
+       "olha_y": -0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "tabaco",
+     "x": 780,
+     "y": 600,
+     "tam": 1.7,
+     "mov": "gira"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "batida": 8,
+   "trecho_pt": "Pássaro não fala,",
+   "trecho_en": "Birds can't talk,",
+   "piada": "ele tenta pedir por gestos à galinha, que só encara; ele desiste",
+   "fundo": "cerca",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 380,
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "aponta_dir",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.7,
+       "olha_y": 0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "triste",
+       "vira": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "galinha",
+     "x": 830,
+     "y": 1640,
+     "tam": 1.2,
+     "prof": 0.0
+    },
+    {
+     "obj": "casa",
+     "x": 900,
+     "y": 1400,
+     "tam": 4.0,
+     "prof": 0.6,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.45,
+     "x": 830,
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "batida": 8,
+   "trecho_pt": "então você assobia.",
+   "trecho_en": "so you whistle.",
+   "piada": "o herói tem uma ideia, faz bico e o assobio sai em ondas",
+   "fundo": "vila",
+   "luz": "noite",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 440,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": -0.2
+      },
+      {
+       "q": 0.4,
+       "corpo": "chama",
+       "rosto": "admirado",
+       "vira": 0.7,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cheiro",
+     "x": 920,
+     "y": 680,
+     "tam": 0.9,
+     "gira": 90.0,
+     "q": 0.4,
+     "cor": "#BFE6FF"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 9,
+   "trecho_pt": "Com 1 assobio,",
+   "trecho_en": "At 1 whistle,",
+   "piada": "sentado no telhado, uma única onda pequena sai do bico do herói",
+   "fundo": "vila",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "dy": -420,
+     "tam": 0.7,
+     "mov": "flutua",
+     "mao_esq": "asa",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "sentado",
+       "rosto": "maroto",
+       "vira": 0.3
+      },
+      {
+       "q": 0.4,
+       "corpo": "sentado",
+       "rosto": "admirado",
+       "vira": 0.7,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "casa",
+     "x": 540,
+     "y": 1700,
+     "tam": 4.0,
+     "atras": true
+    },
+    {
+     "obj": "cheiro",
+     "x": 860,
+     "y": 760,
+     "tam": 0.6,
+     "gira": 90.0,
+     "q": 0.4,
+     "cor": "#BFE6FF"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 9,
+   "trecho_pt": "os cachorros somem",
+   "trecho_en": "the dogs vanish",
+   "piada": "dois cães valentes disparam pelo quintal e só a galinha fica, sem entender",
+   "fundo": "cerca",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "segue_esq",
+   "coisas": [
+    {
+     "obj": "cachorro",
+     "x": 820,
+     "y": 1600,
+     "tam": 1.4,
+     "mov": "cruza_esq"
+    },
+    {
+     "obj": "cachorro",
+     "x": 960,
+     "y": 1450,
+     "q": 0.15,
+     "mov": "cruza_esq",
+     "atras": true
+    },
+    {
+     "obj": "galinha",
+     "x": 760,
+     "y": 1500,
+     "prof": 0.3
+    },
+    {
+     "obj": "casa",
+     "x": 880,
+     "y": 1400,
+     "tam": 4.0,
+     "prof": 0.6,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.1,
+     "x": 780
+    },
+    {
+     "tipo": "velocidade"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    },
+    {
+     "nome": "passo",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 9,
+   "trecho_pt": "atrás do pescador.",
+   "trecho_en": "behind a fisherman.",
+   "piada": "os cães tremem escondidos atrás do pescador, que também procura onde se esconder",
+   "fundo": "cerca",
+   "luz": "noite",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "pescador",
+     "x": 480,
+     "mao_dir": "peixe",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "serio",
+       "vira": 0.4
+      },
+      {
+       "q": 0.4,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cachorro",
+     "x": 260,
+     "y": 1500,
+     "tam": 1.4,
+     "mov": "treme",
+     "prof": 0.2,
+     "atras": true
+    },
+    {
+     "obj": "cachorro",
+     "x": 760,
+     "y": 1500,
+     "tam": 1.4,
+     "mov": "treme",
+     "prof": 0.35,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.4,
+     "x": 740,
+     "y": 520
+    }
+   ]
+  },
+  {
+   "batida": 10,
+   "trecho_pt": "Com 2,",
+   "trecho_en": "At 2,",
+   "piada": "mesmo telhado, duas ondas maiores, e o herói se achando maestro",
+   "fundo": "vila",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 480,
+     "dy": -420,
+     "tam": 0.7,
+     "mov": "flutua",
+     "mao_esq": "asa",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "maroto",
+       "vira": 0.4
+      },
+      {
+       "q": 0.35,
+       "corpo": "chama",
+       "rosto": "admirado",
+       "vira": 0.7,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "casa",
+     "x": 540,
+     "y": 1700,
+     "tam": 4.0,
+     "mov": "treme",
+     "atras": true
+    },
+    {
+     "obj": "cheiro",
+     "x": 820,
+     "y": 740,
+     "tam": 0.8,
+     "gira": 90.0,
+     "q": 0.25,
+     "cor": "#BFE6FF"
+    },
+    {
+     "obj": "cheiro",
+     "x": 970,
+     "y": 600,
+     "gira": 90.0,
+     "q": 0.4,
+     "cor": "#7FC8FF"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.2
+    },
+    {
+     "nome": "assobio",
+     "q": 0.55
+    }
+   ]
+  },
+  {
+   "batida": 10,
+   "trecho_pt": "a rua fecha as janelas.",
+   "trecho_en": "the street slams its shutters.",
+   "piada": "a vizinha escuta curiosa, as casas tremem atrás dela e a janela bate na cara da câmera",
+   "fundo": "vila",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "vizinha",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_y": -0.6
+      },
+      {
+       "q": 0.25,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "casa",
+     "x": 130,
+     "y": 1400,
+     "tam": 4.0,
+     "mov": "treme",
+     "prof": 0.5,
+     "atras": true
+    },
+    {
+     "obj": "casa",
+     "x": 950,
+     "y": 1400,
+     "tam": 4.0,
+     "mov": "treme",
+     "prof": 0.55,
+     "atras": true
+    },
+    {
+     "obj": "janela",
+     "x": 540,
+     "y": 850,
+     "tam": 2.0,
+     "q": 0.45,
+     "mov": "voa_camera"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.45
+    }
+   ],
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.45
+    },
+    {
+     "nome": "passo",
+     "q": 0.6
+    }
+   ]
+  },
+  {
+   "batida": 11,
+   "trecho_pt": "Com 3,",
+   "trecho_en": "At 3,",
+   "piada": "três ondas, cada uma maior, avançam pela rua até a casa trancada do pescador",
+   "fundo": "vila",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "casa",
+     "x": 640,
+     "y": 1450,
+     "tam": 5.0,
+     "prof": 0.45,
+     "atras": true
+    },
+    {
+     "obj": "cheiro",
+     "x": 190,
+     "y": 1250,
+     "tam": 0.7,
+     "gira": 90.0,
+     "cor": "#BFE6FF"
+    },
+    {
+     "obj": "cheiro",
+     "x": 190,
+     "y": 1430,
+     "tam": 0.85,
+     "gira": 90.0,
+     "q": 0.2,
+     "cor": "#7FC8FF"
+    },
+    {
+     "obj": "cheiro",
+     "x": 190,
+     "y": 1630,
+     "gira": 90.0,
+     "q": 0.4,
+     "cor": "#4FB0FF"
+    }
+   ],
+   "numero": {
+    "texto": "3",
+    "rotulo_pt": "assobios",
+    "rotulo_en": "whistles"
+   },
+   "sons": [
+    {
+     "nome": "assobio"
+    },
+    {
+     "nome": "assobio",
+     "q": 0.3
+    },
+    {
+     "nome": "numero",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 11,
+   "trecho_pt": "a casa do pescador treme.",
+   "trecho_en": "the fisherman's house starts shaking.",
+   "piada": "a casa sacode inteira e o herói dança em cima do telhado, enquanto o cachorro treme na porta",
+   "fundo": "vila",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "inclina",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 560,
+     "dy": -420,
+     "tam": 0.7,
+     "mov": "flutua",
+     "mao_esq": "asa",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "equilibra",
+       "rosto": "susto",
+       "vira": -0.3,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.4,
+       "corpo": "danca",
+       "rosto": "gargalha",
+       "vira": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "casa",
+     "x": 540,
+     "y": 1700,
+     "tam": 4.4,
+     "mov": "treme",
+     "atras": true
+    },
+    {
+     "obj": "cachorro",
+     "x": 190,
+     "y": 1650,
+     "tam": 1.1,
+     "mov": "treme",
+     "prof": 0.0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.1
+    },
+    {
+     "tipo": "poeira",
+     "q": 0.3,
+     "x": 840
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    },
+    {
+     "nome": "passo",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 12,
+   "trecho_pt": "Ele grita da janela:",
+   "trecho_en": "He yells,",
+   "piada": "o pescador surge na frente da janela, tapa o rosto e então berra para o telhado",
+   "fundo": "vila",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "pescador",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "esconde_rosto",
+       "rosto": "medo",
+       "vira": 0.2
+      },
+      {
+       "q": 0.4,
+       "corpo": "empurra",
+       "rosto": "grito",
+       "vira": 0.3,
+       "olha_y": -0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "janela",
+     "x": 540,
+     "y": 800,
+     "tam": 2.9,
+     "mov": "treme",
+     "atras": true
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 12,
+   "trecho_pt": "\"Amanhã te dou tabaco!\"",
+   "trecho_en": "\"Tobacco tomorrow, I promise!\"",
+   "piada": "ele ergue o rolo de fumo como bandeira branca e, atrás, o herói já aplaude de olho comprido",
+   "fundo": "vila",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 800,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": -0.5,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.45,
+       "corpo": "bate_palma",
+       "rosto": "riso",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "pescador",
+     "x": 350,
+     "mao_dir": "tabaco",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.2
+      },
+      {
+       "q": 0.35,
+       "corpo": "segura_alto",
+       "rosto": "grito",
+       "vira": 0.4,
+       "olha_x": 0.6
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 13,
+   "trecho_pt": "Negócio fechado,",
+   "trecho_en": "Deal,",
+   "piada": "o herói faz dancinha da vitória com asas e tudo; a galinha assiste",
+   "fundo": "capim",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "ceu": [
+    "lua_canto"
+   ],
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 520,
+     "mao_esq": "asa",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "danca",
+       "rosto": "riso",
+       "vira": -0.4
+      },
+      {
+       "q": 0.5,
+       "corpo": "reverencia",
+       "rosto": "piscada",
+       "vira": 0.3
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "galinha",
+     "x": 860,
+     "y": 1500,
+     "tam": 1.1,
+     "mov": "balanca",
+     "prof": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 13,
+   "trecho_pt": "mas de manhã",
+   "trecho_en": "but by morning",
+   "piada": "o sol sobe e o herói, ainda no ar, percebe que perdeu as penas",
+   "fundo": "amazonia",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "desce",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 460,
+     "dy": -560,
+     "mov": "cai",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "voa",
+       "rosto": "riso",
+       "vira": 0.4
+      },
+      {
+       "q": 0.4,
+       "corpo": "assusta",
+       "rosto": "grito",
+       "vira": 0.0,
+       "olha_y": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "sol",
+     "x": 850,
+     "y": 420,
+     "tam": 1.4,
+     "mov": "sobe",
+     "atras": true
+    },
+    {
+     "obj": "asa",
+     "x": 240,
+     "y": 600,
+     "tam": 0.7,
+     "mov": "flutua"
+    },
+    {
+     "obj": "barco",
+     "x": 820,
+     "y": 1400,
+     "tam": 4.0,
+     "prof": 0.6,
+     "atras": true
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho"
+    }
+   ]
+  },
+  {
+   "batida": 13,
+   "trecho_pt": "você vira gente.",
+   "trecho_en": "you're human again.",
+   "piada": "sentado no chão, ele confere os braços de gente enquanto a última asa cai ao lado",
+   "fundo": "amazonia",
+   "luz": "dia",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 500,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "sentado",
+       "rosto": "susto",
+       "vira": -0.4,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "espreguica",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "asa",
+     "x": 860,
+     "y": 1600,
+     "tam": 0.8,
+     "q": 0.2,
+     "mov": "cai"
+    },
+    {
+     "obj": "passaro",
+     "x": 180,
+     "y": 1450,
+     "tam": 0.8,
+     "prof": 0.4
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "x": 500
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo"
+    }
+   ]
+  },
+  {
+   "batida": 14,
+   "trecho_pt": "Você bate na porta,",
+   "trecho_en": "You knock,",
+   "piada": "ele esmurra a porta com tanta vontade que a casa pula, com a xícara vazia na outra mão",
+   "fundo": "terreiro",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 330,
+     "prof": 0.15,
+     "mao_esq": "xicara",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "prepara",
+       "rosto": "maroto",
+       "vira": 0.6,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "golpeia",
+       "rosto": "esforco",
+       "vira": 0.6,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.7,
+       "corpo": "mao_orelha",
+       "rosto": "desconfia",
+       "vira": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "casa",
+     "x": 790,
+     "y": 1450,
+     "tam": 5.0,
+     "mov": "treme",
+     "prof": 0.4,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.4,
+     "x": 620,
+     "y": 1500
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.35
+    },
+    {
+     "nome": "passo",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 14,
+   "trecho_pt": "e a vila espera com uma tesoura.",
+   "trecho_en": "and the village is waiting with scissors.",
+   "piada": "a vizinha ergue uma tesoura enorme, o pescador aponta e o herói faz cara de inocente",
+   "fundo": "terreiro",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "afasta",
+   "atores": [
+    {
+     "fig": "vizinha",
+     "x": 210,
+     "prof": 0.3,
+     "mao_dir": "tesoura",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "segura_alto",
+       "rosto": "bravo",
+       "vira": 0.6,
+       "olha_x": 0.8
+      }
+     ]
+    },
+    {
+     "fig": "pescador",
+     "x": 880,
+     "prof": 0.35,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": -0.5
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_esq",
+       "rosto": "grito",
+       "vira": -0.6,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "oferece",
+       "rosto": "riso",
+       "vira": -0.4
+      },
+      {
+       "q": 0.5,
+       "corpo": "da_ombros",
+       "rosto": "medo",
+       "vira": -0.2,
+       "olha_x": -0.7
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.35,
+     "y": 520
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 15,
+   "trecho_pt": "Eles fincam a tesoura",
+   "trecho_en": "They plant them",
+   "piada": "a tesoura crava no chão com estrondo e o pescador sai na ponta dos pés",
+   "fundo": "amazonia",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "pescador",
+     "x": 800,
+     "mov": "anda_dir",
+     "prof": 0.35,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "empurra",
+       "rosto": "esforco",
+       "vira": -0.5,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.5,
+       "corpo": "espreita",
+       "rosto": "maroto",
+       "vira": 0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "tesoura",
+     "x": 400,
+     "y": 1470,
+     "tam": 1.9,
+     "q": 0.1,
+     "mov": "cai"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "impacto",
+     "q": 0.4,
+     "x": 400
+    },
+    {
+     "tipo": "poeira",
+     "q": 0.45,
+     "x": 400,
+     "y": 1700
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.1
+    },
+    {
+     "nome": "numero",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 15,
+   "trecho_pt": "sobre uma chave enterrada.",
+   "trecho_en": "above a buried key.",
+   "piada": "o cachorro cava e quase entrega o segredo: a chave dourada brilha bem embaixo da tesoura",
+   "fundo": "amazonia",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "mergulho",
+   "atores": [
+    {
+     "fig": "vizinha",
+     "x": 200,
+     "prof": 0.4,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bracos_cruzados",
+       "rosto": "maroto",
+       "vira": 0.4,
+       "olha_x": 0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "mao_testa",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "tesoura",
+     "x": 540,
+     "y": 1350,
+     "tam": 1.3,
+     "atras": true
+    },
+    {
+     "obj": "chave",
+     "x": 540,
+     "y": 1680,
+     "tam": 1.5,
+     "q": 0.25,
+     "mov": "surge"
+    },
+    {
+     "obj": "cachorro",
+     "x": 900,
+     "y": 1550,
+     "tam": 1.2,
+     "mov": "treme",
+     "prof": 0.15
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.2,
+     "x": 720,
+     "y": 1660
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 16,
+   "trecho_pt": "Você pisa ali",
+   "trecho_en": "You step there,",
+   "piada": "o herói vem distraído atrás de um rolo de fumo usado como isca, bem ao lado da tesoura",
+   "fundo": "amazonia",
+   "luz": "dia",
+   "quadro": "corpo",
+   "camera": "segue_dir",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 320,
+     "mov": "anda_dir",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.9,
+       "olha_y": 0.5
+      },
+      {
+       "q": 0.6,
+       "corpo": "encolhe",
+       "rosto": "susto",
+       "vira": 0.2,
+       "olha_y": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "tesoura",
+     "x": 690,
+     "y": 1560,
+     "tam": 0.9,
+     "prof": 0.1,
+     "atras": true
+    },
+    {
+     "obj": "tabaco",
+     "x": 900,
+     "y": 1500,
+     "prof": 0.35
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.2
+    },
+    {
+     "nome": "passo",
+     "q": 0.55
+    }
+   ]
+  },
+  {
+   "batida": 16,
+   "trecho_pt": "e gruda no chão.",
+   "trecho_en": "and your feet won't move.",
+   "piada": "ele puxa a própria perna com toda a força e não sai do lugar; o pescador aplaude lá atrás",
+   "fundo": "amazonia",
+   "luz": "dia",
+   "quadro": "geral",
+   "camera": "mao",
+   "atores": [
+    {
+     "fig": "pescador",
+     "x": 860,
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bate_palma",
+       "rosto": "gargalha",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 480,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": -0.4,
+       "olha_y": 0.9
+      },
+      {
+       "q": 0.35,
+       "corpo": "forca",
+       "rosto": "grito",
+       "vira": 0.3,
+       "olha_y": -0.7
+      },
+      {
+       "q": 0.7,
+       "corpo": "curva",
+       "rosto": "triste",
+       "vira": 0.2,
+       "olha_y": 0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "tesoura",
+     "x": 180,
+     "y": 1600,
+     "mov": "treme",
+     "prof": 0.05
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "treme",
+     "q": 0.35
+    },
+    {
+     "tipo": "poeira",
+     "q": 0.35,
+     "x": 480
+    }
+   ]
+  },
+  {
+   "batida": 17,
+   "trecho_pt": "Quando te soltam,",
+   "trecho_en": "Once freed,",
+   "piada": "a vizinha arranca a tesoura e o herói, que fazia força, empurra o ar",
+   "fundo": "amazonia",
+   "luz": "dia",
+   "quadro": "medio",
+   "camera": "afasta",
+   "atores": [
+    {
+     "fig": "vizinha",
+     "x": 780,
+     "mao_esq": "tesoura",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "puxa",
+       "rosto": "esforco",
+       "vira": -0.4
+      },
+      {
+       "q": 0.4,
+       "corpo": "segura_alto",
+       "rosto": "serio",
+       "vira": -0.4,
+       "olha_x": -0.7
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 310,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "empurra",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "corte",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 17,
+   "trecho_pt": "você foge com o tabaco.",
+   "trecho_en": "you run off with the tobacco.",
+   "piada": "ele some correndo entre as árvores, carregando o fumo que era a isca",
+   "fundo": "mata",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 420,
+     "mov": "vai",
+     "prof": 0.7,
+     "mao_dir": "tabaco",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "carrega",
+       "rosto": "medo",
+       "vira": -0.4,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "carrega",
+       "rosto": "maroto",
+       "vira": 0.4
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.1,
+     "x": 420
+    },
+    {
+     "tipo": "velocidade",
+     "q": 0.1
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.1
+    },
+    {
+     "nome": "passo",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 18,
+   "trecho_pt": "Na mata, um pássaro",
+   "trecho_en": "A forest bird",
+   "piada": "um passarinho aparece pousado em cima da pedra, encarando a câmera, e o herói espia de trás do tronco",
+   "fundo": "mata",
+   "luz": "noite",
+   "quadro": "geral",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 880,
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "pedra",
+     "x": 380,
+     "y": 1600,
+     "tam": 1.6,
+     "atras": true
+    },
+    {
+     "obj": "passaro",
+     "x": 380,
+     "y": 1290,
+     "tam": 1.3,
+     "q": 0.1,
+     "mov": "surge"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.1
+    }
+   ]
+  },
+  {
+   "batida": 18,
+   "trecho_pt": "assobia igual,",
+   "trecho_en": "whistles like you,",
+   "piada": "agora é o herói quem leva o susto do assobio",
+   "fundo": "mata",
+   "luz": "noite",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 600,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_orelha",
+       "rosto": "desconfia",
+       "vira": -0.6,
+       "olha_x": -0.9
+      },
+      {
+       "q": 0.45,
+       "corpo": "mao_testa",
+       "rosto": "susto",
+       "vira": -0.3,
+       "olha_x": -0.8
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "cheiro",
+     "x": 150,
+     "y": 660,
+     "tam": 0.9,
+     "gira": 90.0,
+     "cor": "#BFE6FF"
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.05
+    }
+   ]
+  },
+  {
+   "batida": 18,
+   "trecho_pt": "e isso é real.",
+   "trecho_en": "and that part is real.",
+   "piada": "o pássaro pousa na mão do herói, que o apresenta como prova",
+   "fundo": "mata",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "orbita",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 480,
+     "mao_dir": "passaro",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_dir",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "oferece",
+       "rosto": "riso",
+       "vira": 0.0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "planta",
+     "x": 880,
+     "y": 1500,
+     "tam": 2.0,
+     "prof": 0.4
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.5
+    }
+   ]
+  },
+  {
+   "batida": 19,
+   "trecho_pt": "Ele tem 27 centímetros",
+   "trecho_en": "It's 27 centimeters long",
+   "piada": "o pássaro real posa de lado na beira do rio, como em foto de medição",
+   "fundo": "rio",
+   "luz": "noite",
+   "quadro": "geral",
+   "camera": "parada",
+   "coisas": [
+    {
+     "obj": "passaro",
+     "x": 540,
+     "y": 1400,
+     "tam": 2.2,
+     "mov": "surge"
+    },
+    {
+     "obj": "barco",
+     "x": 880,
+     "y": 1400,
+     "tam": 3.5,
+     "prof": 0.65,
+     "atras": true
+    }
+   ],
+   "numero": {
+    "texto": "27",
+    "rotulo_pt": "centímetros: o pássaro real",
+    "rotulo_en": "centimeters: the real bird"
+   },
+   "sons": [
+    {
+     "nome": "numero",
+     "q": 0.15
+    }
+   ]
+  },
+  {
+   "batida": 19,
+   "trecho_pt": "e também se chama matinta-pereira.",
+   "trecho_en": "and shares your name.",
+   "piada": "herói e pássaro se encaram de perto, desconfiados do xará, e acabam se cumprimentando",
+   "fundo": "rio",
+   "luz": "noite",
+   "quadro": "medio",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 400,
+     "mao_dir": "passaro",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "desconfia",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "reverencia",
+       "rosto": "piscada",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 20,
+   "trecho_pt": "Agora a velhinha da rede",
+   "trecho_en": "Now the old woman in the hammock",
+   "piada": "a mesma rede da avó balança com alguém de costas, e a galinha velha faz companhia",
+   "fundo": "varanda",
+   "luz": "lampiao",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 500,
+     "dy": -120,
+     "tam": 0.85,
+     "costas": true,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "sentado",
+       "rosto": "dorme",
+       "vira": -0.2
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "rede",
+     "x": 500,
+     "y": 1480,
+     "tam": 2.6,
+     "mov": "balanca"
+    },
+    {
+     "obj": "galinha",
+     "x": 900,
+     "y": 1500,
+     "prof": 0.35
+    },
+    {
+     "obj": "xicara",
+     "x": 160,
+     "y": 1640,
+     "tam": 0.5,
+     "prof": 0.05
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "zzz",
+     "x": 780,
+     "y": 560
+    }
+   ]
+  },
+  {
+   "batida": 20,
+   "trecho_pt": "é você.",
+   "trecho_en": "is you.",
+   "piada": "o rosto vira para a câmera, acorda e leva um susto com a própria idade",
+   "fundo": "varanda",
+   "luz": "lampiao",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "heroi",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "dorme_em_pe",
+       "rosto": "dorme",
+       "vira": -0.5
+      },
+      {
+       "q": 0.4,
+       "corpo": "mao_testa",
+       "rosto": "susto",
+       "vira": 0.1,
+       "olha_x": 0.0
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.4
+    }
+   ]
+  },
+  {
+   "batida": 21,
+   "trecho_pt": "Uma moça passa,",
+   "trecho_en": "A woman passes,",
+   "piada": "a moça vem do fundo da rua sem notar o herói à espreita",
+   "fundo": "vila",
+   "luz": "noite",
+   "quadro": "corpo",
+   "camera": "parada",
+   "atores": [
+    {
+     "fig": "moca",
+     "x": 720,
+     "mov": "vem",
+     "prof": 0.7,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "parado",
+       "rosto": "riso",
+       "vira": 0.2
+      },
+      {
+       "q": 0.65,
+       "corpo": "mao_orelha",
+       "rosto": "admirado",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 250,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "espreita",
+       "rosto": "maroto",
+       "vira": 0.6,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.2
+    },
+    {
+     "nome": "passo",
+     "q": 0.45
+    }
+   ]
+  },
+  {
+   "batida": 21,
+   "trecho_pt": "e você pergunta:",
+   "trecho_en": "and you ask,",
+   "piada": "o herói cochicha com a mesma cara marota da avó",
+   "fundo": "vila",
+   "luz": "lampiao",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "heroi",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cochicha",
+       "rosto": "desconfia",
+       "vira": -0.3,
+       "olha_x": -0.7
+      },
+      {
+       "q": 0.45,
+       "corpo": "conta_segredo",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "batida": 21,
+   "trecho_pt": "\"Quem quer?\"",
+   "trecho_en": "\"Who wants it?\"",
+   "piada": "o herói repete o gesto da avó com a asa, e a moça já levanta a mão",
+   "fundo": "vila",
+   "luz": "noite",
+   "quadro": "medio",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "heroi",
+     "x": 310,
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "cintura",
+       "rosto": "maroto",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "segura_alto",
+       "rosto": "piscada",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    },
+    {
+     "fig": "moca",
+     "x": 780,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "admirado",
+       "vira": -0.5,
+       "olha_x": -0.8
+      },
+      {
+       "q": 0.55,
+       "corpo": "aponta_cima",
+       "rosto": "riso",
+       "vira": -0.4,
+       "olha_x": -0.7
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 22,
+   "trecho_pt": "Ela acha que é café",
+   "trecho_en": "She thinks you mean coffee",
+   "piada": "a mesma xícara gigante surge para a moça, e o herói aplaude escondido lá no fundo",
+   "fundo": "cerca",
+   "luz": "noite",
+   "quadro": "corpo",
+   "atores": [
+    {
+     "fig": "heroi",
+     "prof": 0.5,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "bate_palma",
+       "rosto": "maroto",
+       "vira": -0.4,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "moca",
+     "x": 260,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "pensa",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_y": -0.5
+      },
+      {
+       "q": 0.45,
+       "corpo": "curva",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "xicara",
+     "x": 790,
+     "y": 1450,
+     "tam": 1.8,
+     "q": 0.3,
+     "mov": "surge"
+    },
+    {
+     "obj": "cheiro",
+     "x": 770,
+     "y": 900,
+     "tam": 0.9,
+     "q": 0.45
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 22,
+   "trecho_pt": "e grita: \"Eu quero!\"",
+   "trecho_en": "and shouts, \"I do!\"",
+   "piada": "a moça enche o peito e berra na cara da câmera, igualzinho ao herói no começo",
+   "fundo": "cerca",
+   "luz": "noite",
+   "quadro": "close",
+   "atores": [
+    {
+     "fig": "moca",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "mao_peito",
+       "rosto": "esforco",
+       "vira": -0.2
+      },
+      {
+       "q": 0.35,
+       "corpo": "chama",
+       "rosto": "grito",
+       "vira": 0.2
+      },
+      {
+       "q": 0.75,
+       "corpo": "vitoria",
+       "rosto": "riso",
+       "vira": 0.0
+      }
+     ]
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.35
+    }
+   ]
+  },
+  {
+   "batida": 23,
+   "trecho_pt": "Opa.",
+   "trecho_en": "Oops.",
+   "piada": "mesmo enquadramento do primeiro opa: a moça olha a xícara vazia e o herói dá de ombros com a asa na mão",
+   "fundo": "varanda",
+   "luz": "lampiao",
+   "quadro": "medio",
+   "camera": "chicote",
+   "atores": [
+    {
+     "fig": "moca",
+     "x": 780,
+     "mao_esq": "xicara",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "segura_frente",
+       "rosto": "riso",
+       "vira": -0.3,
+       "olha_y": 0.6
+      },
+      {
+       "q": 0.35,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": -0.5,
+       "olha_x": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "x": 310,
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "parado",
+       "rosto": "serio",
+       "vira": 0.5,
+       "olha_x": 0.8
+      },
+      {
+       "q": 0.35,
+       "corpo": "da_ombros",
+       "rosto": "maroto",
+       "vira": 0.0
+      }
+     ]
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.35,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "susto",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 24,
+   "trecho_pt": "Não era café:",
+   "trecho_en": "It wasn't coffee,",
+   "piada": "de dentro da xícara gigante sobe uma asa em vez de fumacinha, e a moça recua",
+   "fundo": "capim",
+   "luz": "noite",
+   "quadro": "corpo",
+   "ceu": [
+    "estrelas"
+   ],
+   "atores": [
+    {
+     "fig": "moca",
+     "x": 250,
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "curva",
+       "rosto": "admirado",
+       "vira": 0.6,
+       "olha_x": 0.9
+      },
+      {
+       "q": 0.4,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "asa",
+     "x": 740,
+     "y": 1150,
+     "tam": 1.5,
+     "q": 0.3,
+     "mov": "sobe",
+     "atras": true
+    },
+    {
+     "obj": "xicara",
+     "x": 760,
+     "y": 1460,
+     "tam": 1.9
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.3
+    }
+   ]
+  },
+  {
+   "batida": 24,
+   "trecho_pt": "hoje à noite ela vira pássaro.",
+   "trecho_en": "and tonight she grows wings.",
+   "piada": "a mesma asa gigante no morro e o herói brota de trás dela; ao fundo, a moça estreia as próprias asas",
+   "fundo": "morro",
+   "luz": "noite",
+   "quadro": "corpo",
+   "ceu": [
+    "estrelas"
+   ],
+   "atores": [
+    {
+     "fig": "moca",
+     "x": 170,
+     "prof": 0.45,
+     "mao_esq": "asa",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.3
+      },
+      {
+       "q": 0.45,
+       "corpo": "vitoria",
+       "rosto": "admirado",
+       "vira": 0.5,
+       "olha_x": 0.8
+      }
+     ]
+    },
+    {
+     "fig": "heroi",
+     "mov": "sobe",
+     "mao_dir": "asa",
+     "chaves": [
+      {
+       "q": 0.0,
+       "corpo": "da_ombros",
+       "rosto": "maroto",
+       "vira": -0.2,
+       "olha_x": -0.6
+      },
+      {
+       "q": 0.55,
+       "corpo": "oferece",
+       "rosto": "piscada",
+       "vira": 0.2,
+       "olha_x": 0.6
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "asa",
+     "x": 540,
+     "y": 1380,
+     "tam": 3.0,
+     "ate": 0.5
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho"
+    },
+    {
+     "nome": "pop",
+     "q": 0.5
+    }
+   ]
+  }
+ ]
+}
