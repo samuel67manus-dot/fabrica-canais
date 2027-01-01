@@ -3202,6 +3202,36 @@
       }
     }
   },
+  "quem-mandou-proibir": {
+    "2027-01-05": {
+      "aprovado_pelo_dono": true,
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-05T15:00:00Z",
+        "quando": "2027-01-01T14:27:05+00:00",
+        "titulo": "Encha o tanque e a multa é do posto"
+      },
+      "duracao": 32.94,
+      "palavra_chave": "autosserviço",
+      "pauta": "piloto: Encha o tanque e a multa é do posto",
+      "status": "pronto",
+      "titulo": "Encha o tanque e a multa é do posto",
+      "visual": "colagem",
+      "youtube": {
+        "agendado_para": "2027-01-05T15:00:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "9zjbpH2ymFI",
+        "ok": true,
+        "url": "https://youtube.com/shorts/9zjbpH2ymFI"
+      }
+    }
+  },
   "scale-shock": {
     "2026-12-01": {
       "animacao": {

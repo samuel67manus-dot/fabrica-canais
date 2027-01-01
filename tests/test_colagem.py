@@ -67,7 +67,7 @@ def test_roteiro_fora_da_medida_e_recusado():
 def test_semana_dos_dois_canais():
     for slug in DOIS:
         canal = config.carregar_canal(slug)
-        assert canal["publicar"] is False and canal["so_com_nota"] and slug not in config.todos_canais() + config.todos_canais("novos")   # fora da rodada diária
+        assert canal["publicar"] is True and canal["so_com_nota"] and slug not in config.todos_canais() + config.todos_canais("novos")   # fora da rodada diária
         assert len(c.banco(slug)) >= 8
         q = c.agenda(canal, c.proxima_data(canal, date(2027, 1, 4)))
         dias = [x.astimezone(config.SP).date() for x in q.values()]
