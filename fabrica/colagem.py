@@ -1106,6 +1106,8 @@ def produzir(slug: str, dia: date, tema: str | None = None, ate: str = "") -> di
         return {}
     melhor = {v: (notas.get(v, {}).get("nota", 0.0), [p.model_copy(deep=True) for p in planos[v]]) for v in planos}
     for volta in range(1, VOLTAS + 1):
+        if abertos and (limite.usado() or {}).get("5h", 0) >= limite.TETO_5H:   # o resto da janela é da produção diária
+            raise limite.LimiteClaude(f"janela de 5 h do Claude em {limite.usado()['5h']:.0%} antes da volta {volta} do juiz")
         for v in list(abertos):
             curto, fdir = v != "longo", pasta / "quadros"
             fls = folhas(v, evs[v], curto, fdir)
