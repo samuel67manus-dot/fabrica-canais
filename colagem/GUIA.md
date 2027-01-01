@@ -6,7 +6,7 @@ Visual: colagem de papel recortado, 12 desenhos por segundo, fundo de cor chapad
 `{"f": "<frase exata da narração>", "bg": cor, "fd"?: "raios"|"grade"|"ret", "chao"?: 74-84 (linha do chão, % da altura), "cchao"?: cor, "tr"?: "esq"|"dir"|"cima"|"baixo", "cam"?: {"de":1,"ate":1.1,"ox":50,"oy":40}, "el": [...]}`
 - `bg`: papel, creme, tinta, tomate, verde, ceu, rosa, azul, cinza, mostarda. Troque a cor a cada plano.
 - `tr` só na 1ª frase de cada capítulo (também muda a trilha).
-- Frase com mais de ~4,5 s ou com duas ideias: use `sub` no lugar de `el`: `"sub": [{"bg":..,"el":[..]}, {"em":"<palavra da frase>","bg":..,"el":[..]}]`. A 2ª cena entra quando a palavra é dita. Nenhuma cena passa de 5 s.
+- **No Short a tela muda a cada 2 s:** frase de até 6 palavras = 1 cena, de 7 a 12 = 2 cenas, 13 ou mais = 3, sempre com `sub`. No longo, frase com mais de 14 palavras ou com duas ideias: 2 cenas. Use `sub` no lugar de `el`: `"sub": [{"bg":..,"el":[..]}, {"em":"<palavra da frase>","bg":..,"el":[..]}]`. A 2ª cena entra quando a palavra é dita. Nenhuma cena passa de 5 s.
 
 ## Elementos (x, y em % do quadro; s = altura em px num quadro de 1080 de base)
 - `["ic", id, x, y, s, {}]` recorte. id = nome de Fluent Emoji (`fire`, `police-car`, `man-judge-medium-light`, `classical-building`...), desenho próprio (`k_...`) ou foto do vídeo (`r_<id>` recortada, `f_<id>` em cartão).
@@ -46,3 +46,7 @@ k_mao (mão em foto, entra por cima), k_lupa, k_real, k_dolar, k_cent, k_bomba, 
 8. Metáfora visual só se for óbvia em 1 segundo. Nada de ícone genérico (lâmpada, engrenagem) no lugar do assunto.
 9. Objetos grandes: recorte principal com s de 600 a 1000 no longo e 650 a 1100 no Short.
 10. Último plano do Short termina no mesmo assunto do 1º (emenda).
+11. Cada cena tem outra composição: outro objeto, outro ângulo ou outro tamanho. Mesma peça no mesmo ângulo em 3 cenas do vídeo já é repetição; use os desenhos `d_` e as fotos.
+12. Cada personagem tem sempre o mesmo desenho, e dois personagens nunca dividem o mesmo recorte (juiz, monge e vendedor com o mesmo rosto confundem).
+13. O texto da tela e a fala dizem a mesma coisa. Informação forte que só aparece na tela é erro.
+14. Documento (`lei`) com no máximo 3 linhas no Short e por até 2 s.
