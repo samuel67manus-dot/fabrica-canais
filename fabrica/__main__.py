@@ -34,7 +34,9 @@ from .plano import FINAIS, MAX_TENTATIVAS_CICLO, dia_do_canal, precisa_rodar
 NOTA_MINIMA = 6.0  # nota de retenção calculada em código (portão barato antes do render)
 INTERVALO_MIN_H = 4  # horas mínimas entre dois Shorts do mesmo canal
 ITERACOES = max(1, min(9, int(os.environ.get("FABRICA_ITERACOES", "6"))))  # pedido dele (22/12): mais voltas (era 3)
-PRANCHETAS = max(1, int(os.environ.get("FABRICA_PRANCHETAS", "3")))  # tentativas de prancheta por volta, julgadas em quadros parados
+PRANCHETAS = max(1, int(os.environ.get("FABRICA_PRANCHETAS", "5")))  # tentativas de prancheta por volta, julgadas em quadros parados (01/01: a 1ª inteira, as outras são retoques olhando a imagem)
+SO_QUADROS = bool(os.environ.get("FABRICA_SO_QUADROS"))  # ensaio barato: roteiro e quadros parados, sem render do vídeo
+SEM_MELHORAR = 2  # retoques seguidos sem subir a nota: para de gastar nesta volta
 UMA_JULGADA = bool(os.environ.get("FABRICA_UMA_JULGADA"))  # prova da rotina de melhoria: para no primeiro vídeo julgado
 VOLTAS_SEM_VIDEO = 3  # 01/01: canal com etapas que não fechou vídeo em 3 voltas para (eram 6, e cada uma custa ~US$ 5 de uso)
 PACIENCIA = 2  # 24/12: voltas julgadas seguidas sem superar a melhor nota antes de parar cedo
@@ -452,7 +454,20 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                     pr25, cenas_vis, reprovou_prancheta = None, cenas, ""
                     if motor_25d:  # motor 2.5D do canal (fabrica/orbita_fatos.py); se falhar, o visual antigo com o mesmo roteiro
                         try:
-                            pr25 = orbita_fatos.montar(canal, rot.model_dump(), cenas, feedback_visual, prancheta, dr25)
+                            olhadas = pasta / "juiz-prancheta-melhor"  # os quadros da melhor prancheta até aqui
+                            def _refazer(fb, pr):
+                                """retoque olhando os quadros; sem eles (ou se a conferência recusar), a prancheta inteira de novo"""
+                                if em_etapas and nome3d == "maquete" and pr is not None and olhadas.exists():
+                                    try:
+                                        return orbita_fatos.retocar(canal, rot.model_dump(), cenas, pr, fb, olhadas, dr25)
+                                    except limite.LimiteClaude:
+                                        raise
+                                    except ErroFabrica as e:
+                                        log(f"[volta {volta}] {str(e)[:300]}; refaço a prancheta inteira")
+                                return orbita_fatos.montar(canal, rot.model_dump(), cenas, fb, pr, dr25)
+                            if guardado is None:
+                                shutil.rmtree(olhadas, ignore_errors=True)  # roteiro novo: os quadros eram de outra história
+                            pr25 = _refazer(feedback_visual, prancheta)
                             p25 = orbita_fatos.props(pr25, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
                             log(f"[2.5D] prancheta: {orbita_fatos.ritmo(p25['planos'])}")
                             if em_maquete and not em_etapas:  # com etapas, o juiz da prancheta já recebe a medida
@@ -460,6 +475,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                                     n = orbita_fatos.montar(canal, rot.model_dump(), cenas, fb, pr, dr25)
                                     return n, orbita_fatos.props(n, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
                                 pr25, p25 = sem_defeito(motor3d, pr25, p25, pasta, _refaz)
+                            sem_subir_pr = 0
                             melhor_pr = None  # 01/01: (nota, prancheta, props, correções): a próxima tentativa parte da melhor, não da última
                             for tent in range(1, PRANCHETAS + 1) if em_etapas else ():
                                 info = motor3d.parados(p25, pasta)
@@ -476,23 +492,39 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                                 log(f"[volta {volta}] etapa prancheta {tent}/{PRANCHETAS}: juiz {vp.nota}/10"
                                     + (f" ({'; '.join(vp.problemas)})" if vp.problemas else ""))
                                 notas_etapas.append({"volta": volta, "etapa": "prancheta", "nota": vp.nota, "problemas": vp.problemas})
+                                if SO_QUADROS:  # fica tudo guardado para olhar e, se valer, terminar à mão
+                                    alvo_q = pasta / f"quadros-{volta}-{tent}-{vp.nota}"; shutil.rmtree(alvo_q, ignore_errors=True)
+                                    if (pasta / "juiz-prancheta").exists():
+                                        shutil.copytree(pasta / "juiz-prancheta", alvo_q)
+                                    alvo_q.mkdir(exist_ok=True)
+                                    for nome_q, txt_q in (("prancheta", pr25.model_dump_json(indent=1, exclude_defaults=True)), ("roteiro", rot.model_dump_json(indent=1)), ("juiz", vp.model_dump_json(indent=1))):
+                                        (alvo_q / f"{nome_q}.json").write_text(txt_q, encoding="utf-8")
                                 if vp.nota >= NOTA_PRANCHETA:
                                     break
                                 if melhor_pr is None or vp.nota >= melhor_pr[0]:
+                                    sem_subir_pr = 0 if melhor_pr is None or vp.nota > melhor_pr[0] else sem_subir_pr + 1
                                     melhor_pr, caiu = (vp.nota, pr25, p25, vp.problemas, vp.correcoes), ""
+                                    shutil.rmtree(olhadas, ignore_errors=True)
+                                    if (pasta / "juiz-prancheta").exists():
+                                        shutil.copytree(pasta / "juiz-prancheta", olhadas)
                                 else:
+                                    sem_subir_pr += 1
                                     caiu = f" A última tentativa caiu para {vp.nota} porque: {'; '.join(vp.problemas[:3])}. Não repita isso: parta da prancheta abaixo."
                                 feedback_visual = (f"etapa prancheta: o juiz viu um quadro parado por plano e deu {melhor_pr[0]}/10 (mínimo "
                                                    f"{NOTA_PRANCHETA}). Problemas: {'; '.join(melhor_pr[3])}. Corrija: {melhor_pr[4]}{caiu}")
-                                if tent == PRANCHETAS:
+                                if tent == PRANCHETAS or sem_subir_pr >= SEM_MELHORAR:
                                     if melhor_pr[0] >= PISO_PRANCHETA:
                                         pr25, p25 = melhor_pr[1:3]
                                         break
+                                    if SO_QUADROS:
+                                        raise _CanalNovoPara(f"ensaio só de quadros: a prancheta parou em {melhor_pr[0]}")
                                     raise _PranchetaReprovada(melhor_pr[1], feedback_visual)
                                 if melhor is None:
                                     _canal_novo_para(slug, volta, conta_volta=False)
-                                pr25 = orbita_fatos.montar(canal, rot.model_dump(), cenas, feedback_visual, melhor_pr[1], dr25)
+                                pr25 = _refazer(feedback_visual, melhor_pr[1])
                                 p25 = orbita_fatos.props(pr25, canal, rot.model_dump(), cenas, palavras, duracao, pasta / "narracao.wav", dr25)
+                            if SO_QUADROS:
+                                raise _CanalNovoPara(f"ensaio só de quadros: parei na volta {volta} antes do vídeo")
                             if em_maquete:
                                 motor3d.renderizar(p25, pasta / "narracao.wav", video, rascunho=rascunho)
                             else:

@@ -53,7 +53,7 @@ def test_roteiro_fraco_ou_com_erro_de_fato_nao_passa(mundo):
 
 
 def test_quadros_abaixo_do_piso_nao_sao_renderizados(mundo):
-    mundo |= {"textos": [8.1], "quadros": [5.0, 7.2, 6.0] * 2}
+    mundo |= {"textos": [8.1], "quadros": [5.0, 7.2, 6.0, 5.0, 5.0, 6.0, 5.5, 5.5]}
     with pytest.raises(config.ErroFabrica, match="etapa prancheta"): m.produzir("map-twist", DIA)
     assert mundo["render"] == 0 and "7.2/10" in mundo["montadas"][2]
 
@@ -75,3 +75,40 @@ def test_canal_novo_sem_video_para_em_3_voltas(mundo, monkeypatch):
     monkeypatch.setattr(m, "ITERACOES", 6); mundo |= {"textos": [8.1], "quadros": [6.0] * 9}
     with pytest.raises(config.ErroFabrica, match="3 voltas sem fechar"): m.produzir("map-twist", DIA)
     assert mundo["quadros"] == []
+
+
+def test_para_de_gastar_depois_de_2_retoques_sem_subir(mundo, monkeypatch):
+    monkeypatch.setattr(m, "ITERACOES", 1); mundo |= {"textos": [8.1], "quadros": [6.0, 7.0, 7.0, 6.5, 9.0]}
+    with pytest.raises(config.ErroFabrica, match="7.0/10"): m.produzir("map-twist", DIA)
+    assert mundo["quadros"] == [9.0] and mundo["render"] == 0
+
+
+def _plano(n, **k):
+    return orbita_fatos.PlanoFato(cena=n, trecho=f"fala {n}", piada="x", fundo="mt_sala_mapas", luz="dia", quadro="corpo", **k)
+
+
+def test_retoque_ve_os_quadros_e_troca_so_o_plano_ruim(monkeypatch, tmp_path):
+    pasta = tmp_path / "melhor"; pasta.mkdir(); (pasta / "p03-004.0s.jpg").write_bytes(b"j")
+    pr = orbita_fatos.PranchetaFato(planos=[_plano(i) for i in range(1, 13)]); pedidos = []
+    monkeypatch.setattr(orbita_fatos, "_pedido", lambda *a, **k: "PEDIDO"); monkeypatch.setattr(orbita_fatos.skills, "carregar", lambda *a, **k: N(texto="", origem=""))
+    recusas = iter([["sai do quadro"], []]); monkeypatch.setattr(orbita_fatos, "validar", lambda *a, **k: next(recusas))
+
+    def chama(pedido, sistema, esquema, pasta_, **k):
+        pedidos.append(pedido)
+        novo = _plano(9, zoom=1.5); novo.trecho = "outra fala"  # fala e cena não mudam no retoque
+        return esquema(trocas=[{"n": 3, "motivo": "a mão tapa o rosto", "plano": novo.model_dump()}])
+    r = orbita_fatos.retocar({"slug": "map-twist"}, {}, [], pr, "Mb 4 s (p03): a mão tapa o rosto", pasta, chama=chama)
+    assert r.planos[2].zoom == 1.5 and (r.planos[2].cena, r.planos[2].trecho) == (3, "fala 3") and pr.planos[2].zoom == 1
+    assert [p for i, p in enumerate(r.planos) if i != 2] == [p for i, p in enumerate(pr.planos) if i != 2]
+    assert "p03-004.0s.jpg" in pedidos[0] and "sai do quadro" in pedidos[1]
+
+
+def test_segunda_prancheta_e_retoque_dos_quadros_da_melhor(mundo, monkeypatch):
+    monkeypatch.setattr(m, "ITERACOES", 1); mundo |= {"textos": [8.1], "quadros": [7.0, 7.9]}; visto = []
+
+    def parados(p, pasta):
+        d = Path(pasta) / "juiz-prancheta"; d.mkdir(parents=True, exist_ok=True); (d / "p01.jpg").write_bytes(b"q"); return [{"plano": 1}]
+    monkeypatch.setattr(m.maquete, "parados", parados)
+    monkeypatch.setattr(orbita_fatos, "retocar", lambda canal, rot, cenas, pr, fb, pasta, dr: (visto.append((fb, sorted(x.name for x in Path(pasta).iterdir()))), _Pr())[1])
+    assert m.produzir("map-twist", DIA)["status"] == "pronto"
+    assert len(mundo["montadas"]) == 1 and len(visto) == 1 and "7.0/10" in visto[0][0] and visto[0][1] == ["p01.jpg"]

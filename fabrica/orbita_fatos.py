@@ -572,6 +572,65 @@ def montar(canal: dict, rot: dict, cenas: list[dict], feedback: str = "", anteri
     raise ErroFabrica("a prancheta 2.5D não passou na validação")
 
 
+# ---------- retoque: quem dirige olha os quadros ----------
+# 01/01/2027: nos ensaios a prancheta era reescrita inteira só com o texto do juiz, sem ninguém ver a imagem: a nota ia de 6,4 a 7,0 e voltava
+# a 6,6, e cada reescrita encomendava objetos de novo. À mão, olhando os quadros e mudando só o plano ruim, o mesmo motor passou de 8.
+class PlanoTrocado(BaseModel):
+    n: int = Field(ge=1, description="Número do plano na prancheta (o pNN do nome do arquivo).")
+    motivo: str = Field(max_length=300, description="O que você viu de errado NA IMAGEM e o que muda.")
+    plano: PlanoFato
+
+
+class Retoque(BaseModel):
+    trocas: list[PlanoTrocado] = Field(min_length=1, max_length=12, description="Só os planos que mudam, inteiros.")
+    encomendas: list[oficina.Encomenda] = Field(default=[], max_length=2, description="Só se a imagem mostrar que falta ou está errado um objeto do assunto. Vazio é o normal.")
+
+
+OLHAR = """Você dirige e fotografa Shorts em 3D. Você VÊ o resultado: abra com Read todos os quadros citados e mais o primeiro e o último.
+Para cada plano com defeito, diga a si mesmo o que a imagem mostra de fato e conserte mexendo no mínimo: posição (x, y, prof), tamanho, zoom, mira, ângulo, pose, objeto.
+Medidas: a tela tem 1080 de largura e 1920 de altura em pontos; x 540 é o meio; zoom e tam multiplicam; mira_y positivo sobe a câmera de alvo para baixo (menos céu); angulo positivo olha de cima.
+Ordem do que importa: 1) no quadro 0 o objeto do título é a maior coisa da tela, inteiro, nítido e com a surpresa visível; 2) cada plano mostra a ação da fala, com o objeto dela na mão ou na frente;
+3) nada tapa rosto nem objeto principal; 4) sem metade do quadro vazia; 5) contato de verdade entre mão, pé e coisa.
+Objeto pequeno: aumente tam ou zoom de uma vez (30% a 80%), não de pouquinho. Objeto que não lê de jeito nenhum: troque a ideia do plano por outra que o motor mostra bem.
+Devolva só os planos que mudam, inteiros, com o mesmo 'cena' e o mesmo 'trecho'. Plano que o juiz não citou e que está bom na imagem não muda."""
+
+
+def retocar(canal: dict, rot: dict, cenas: list[dict], pr: PranchetaFato, problemas: str, pasta: Path, dr: dict | None = None,
+            tentativas: int = 3, chama=None) -> PranchetaFato:
+    """Conserta a prancheta olhando os quadros parados em `pasta` (pNN-...jpg). Devolve a prancheta inteira com só os planos ruins trocados."""
+    from . import juiz
+    pac = skills.carregar({"skills": {"roteiro": ["fatos-25d"] + (["fotografia-e-atuacao"] if os.environ.get("FABRICA_SKILLS") else [])}}, "roteiro")
+    citados = {int(x) for x in re.findall(r"\b[pP](?:lanos?\s+)?(\d{1,2})\b", problemas)} or {k + 1 for k in range(len(pr.planos))}
+    quadros_ = sorted(f.name for f in Path(pasta).glob("p*.jpg"))
+    resumo = [{"n": k + 1, **({"plano": p.model_dump(exclude_defaults=True)} if k + 1 in citados | {1, len(pr.planos)} else {"trecho": p.trecho, "fundo": p.fundo, "quadro": p.quadro})}
+              for k, p in enumerate(pr.planos)]
+    resto = pr.model_dump(exclude_defaults=True, include={"extras", "desenhos", "encomendas"})
+    base = (_pedido(canal, rot, cenas, dr) + f"\nQuadros parados desta prancheta (um por plano, abra os citados): {json.dumps(quadros_)}\n"
+            f"O juiz viu estes quadros e cobrou:\n{problemas}\n\nFiguras e objetos já feitos: {json.dumps(resto, ensure_ascii=False)}\n"
+            f"Prancheta (planos citados inteiros, os outros resumidos):\n{json.dumps(resumo, ensure_ascii=False)}\n")
+    erros: list[str] = []
+    for n in range(1, tentativas + 1):
+        pedido = base + (f"\nA sua última versão foi recusada pela conferência: {'; '.join(erros[:10])}\n" if erros else "") + "\nDevolva só as trocas no esquema pedido."
+        r = (chama or juiz.chamar)(pedido, OLHAR + "\n\n" + pac.texto, Retoque, Path(pasta), o_que="retoque da prancheta", arquivo=Path(pasta).parent / "retoque-instrucoes.md")
+        novo = pr.model_copy(deep=True)
+        erros = [f"não existe plano {t.n}" for t in r.trocas if t.n > len(novo.planos)]
+        for t in r.trocas:
+            if t.n <= len(novo.planos):
+                t.plano.cena, t.plano.trecho = novo.planos[t.n - 1].cena, novo.planos[t.n - 1].trecho  # a fala não muda no retoque
+                novo.planos[t.n - 1] = t.plano
+        if r.encomendas and oficina.ligada(canal):
+            velhas = [e for e in getattr(novo, "encomendas", None) or [] if e.nome not in {x.nome for x in r.encomendas}]
+            novo = PranchetaEncomenda.model_validate({**novo.model_dump(), "encomendas": [e.model_dump() for e in (velhas + r.encomendas)[-4:]]})
+        erros += [e for e in validar(novo, canal, cenas, dr) if not _so_conselho(canal, e)]
+        if not erros and r.encomendas and oficina.ligada(canal):
+            erros = oficina.atender(r.encomendas, set(), True, motor=_motor(canal))
+        if not erros:
+            print(f"[retoque] {len(r.trocas)} plano(s): " + " | ".join(f"p{t.n:02d} {t.motivo[:110]}" for t in r.trocas), flush=True)
+            return novo
+        print(f"[retoque {n}] recusado: {'; '.join(erros)[:400]}", flush=True)
+    raise ErroFabrica("o retoque da prancheta não passou na conferência: " + "; ".join(erros)[:300])
+
+
 # ---------- tempos, legenda, boca e props ----------
 def palavras_por_cena(cenas: list[dict], palavras: list[dict]) -> list[list[tuple[float, float, str]]]:
     """Uma entrada por palavra do roteiro (com a pontuação dele), com o tempo que a voz deu. Se a contagem não bater,
