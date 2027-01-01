@@ -235,6 +235,19 @@ jobs:
       - name: Nenhum trecho das regras do dono sai daqui
         if: always() && matrix.faixa.grupo == 'novos'
         run: if [ -n "$FABRICA_REGRAS" ]; then python -m fabrica.cofre conferir "$RUNNER_TEMP/dono" saida estado pautas series; fi
+      - name: Prévia cifrada do piloto (só neste ramo)
+        if: always() && hashFiles('.piloto/chave.pem') != ''
+        continue-on-error: true
+        run: |
+          D=$(mktemp -d); mkdir $D/p
+          for V in saida/*/*/video.mp4; do [ -f "$V" ] || continue; P=$(dirname "$V"); N=$(echo "$P" | tr '/' '_'); mkdir -p $D/p/$N
+            cp "$P"/*.json $D/p/$N/ 2>/dev/null || true
+            ffmpeg -v error -y -i "$V" -vf scale=480:-2 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 64k $D/p/$N/v.mp4; done
+          tar -C $D/p -cf $D/p.tar . && openssl rand -hex 32 > $D/s.txt
+          mkdir $D/r && openssl enc -aes-256-cbc -pbkdf2 -in $D/p.tar -out $D/r/p.bin -pass file:$D/s.txt
+          openssl pkeyutl -encrypt -pubin -inkey .piloto/chave.pem -pkeyopt rsa_padding_mode:oaep -in $D/s.txt -out $D/r/s.bin
+          cd $D/r && git init -q -b piloto-casa-previa && git add -A && git -c user.name=fabrica-bot -c user.email=fabrica-bot@users.noreply.github.com commit -qm previa
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" piloto-casa-previa
       - name: Guardar vídeos (3 dias)
         if: always()
         uses: actions/upload-artifact@v4
