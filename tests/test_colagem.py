@@ -102,6 +102,22 @@ def test_so_sobe_com_nota_e_uma_vez(monkeypatch, tmp_path):
     c.publicar(DOIS[0], dia, feitos, True)
     assert [t for t, _ in enviados] == ["longo", "s1", "s3"] and estado.registro(DOIS[0], "2030-01-10")["status"] == "abaixo_da_nota"
     assert c.completo(DOIS[0], dia)
+    assert not c.refazer(DOIS[0], dia)
+
+
+def test_semana_abaixo_da_nota_ganha_uma_segunda_volta(monkeypatch, tmp_path):
+    dia, feitos, _ = _semana(monkeypatch, tmp_path, True)
+    ruim = {v: {**f, "status": "abaixo_da_nota", "nota": 7.0} for v, f in feitos.items()}
+    c.publicar(DOIS[0], dia, ruim, True)
+    assert c.refazer(DOIS[0], dia) and not c.completo(DOIS[0], dia)
+    for d in ("06", "08", "10", "12"):
+        if estado.registro(DOIS[0], f"2030-01-{d}"):
+            estado.atualizar(DOIS[0], f"2030-01-{d}", status="refazendo")
+    assert not c.refazer(DOIS[0], dia) and not c.completo(DOIS[0], dia)   # parou no meio: continua, não recomeça
+    c.publicar(DOIS[0], dia, ruim, True)
+    assert c.completo(DOIS[0], dia)
+    monkeypatch.setenv("FABRICA_DO_ZERO", "sim")
+    assert c.refazer(DOIS[0], dia)
 
 
 def test_publicar_desligado_nao_envia(monkeypatch, tmp_path):
