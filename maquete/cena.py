@@ -159,7 +159,7 @@ partes += [x for l in tanque.values() for o in l for n_ in ("sobra", "numero", "
 partes += [o.agasalho for l in tanque.values() for o in l if getattr(o, "agasalho", None)]
 partes += [x for l in tanque.values() for o in l for x in getattr(o, "arcos", [])]  # rastro da volta do relógio
 partes += [o for r in raizes for q in ((getattr(r, "vida", None) or [])[:2], [getattr(r, "risco", None)], [getattr(r, "presas", None)], getattr(r, "pecas", None) or []) for o in q if o is not None]
-partes += [x for l in tanque.values() for o in l for L_ in [getattr(o, "lm", None)] if L_ for x in [q for _, q in L_["cols"] + L_["letras"] + L_["marcos"]] + L_["vao"] + [L_[k] for k in ("rolo", "sobra", "ponta", "alce", "desliza") if L_.get(k)] + (L_.get("pisa") or []) + (L_.get("patas") or [])]
+partes += [x for l in tanque.values() for o in l for L_ in [getattr(o, "lm", None)] if L_ for x in [q for _, q in L_["cols"] + L_["letras"] + L_["marcos"]] + L_["vao"] + [L_[k] for k in ("rolo", "sobra", "ponta", "liga", "alce", "desliza") if L_.get(k)] + (L_.get("pisa") or []) + (L_.get("patas") or [])]
 partes += [x for l in tanque.values() for o in l for x in getattr(o, "mexe2", None) or []]
 partes += [x for l in tanque.values() for o in l for x in getattr(o, "linhas", None) or []]
 partes += [q_[0] for l in tanque.values() for o in l for q_ in getattr(o, "partes", None) or []]  # partes que mexem das peças encomendadas
@@ -669,6 +669,7 @@ def hora_dita(p, nome):
 def milhas(p):
     """a caminhada contada: cada marco sobe na palavra que a fala diz ("a thousand", "two", "three"), nunca antes"""
     q = [(hora_dita(p, n) - p["t"]) / p["d"] for n in ("thousand", "two", "three")]; m = [k * 1000 / 3426 for k in (1, 2, 3)]
+    if "three" not in p["trecho"].lower() and q[0] < q[1]: return [(0, .24), (q[0], m[0]), (q[1] - .01, m[1] - .02), (q[1], m[1]), (1, m[1] + .09)]
     if not q[0] < q[1] < q[2]: q = [.28, .45, .555]
     return [(0, .24), (q[0], m[0]), (q[1] - .01, m[1] - .02), (q[1], m[1]), (q[2], m[2]), (.97, .905)]
 
@@ -693,12 +694,12 @@ def faixa_lua(o, r, p, tl, d):
     for a, x in L["letras"]: sm(x, 0, 1 if a <= ang + .03 or aberto else 0)
     ja = [a for a, _ in L["marcos"] if conta and ang >= a]
     for a, x in L["marcos"]: sm(x, 0, 2.1 * back((ang - a) / fim * d * 2.2 + .05) if ja and a == ja[-1] else 0)  # um marco por vez: o que a fala diz agora
-    if L["marcos"]: r.placa = next((x for a, x in L["marcos"] if ja and a == ja[-1]), None); r.area = (-.21, .21, -.095, .095)  # a legenda desvia dele
-    for i, x in enumerate(L["vao"]): sm(x, 0, back(tl - (.05 + .05 * i) * d) if p.get("numero") else 1 if L["nome"] != "canada" or ang < 3000 / 3426 * fim + (math.pi - 3000 / 3426 * fim) * (i + .7) / 6 else 0)  # o mapa chega e cobre
+    if L["marcos"]: r.placa = next((x for a, x in L["marcos"] if ja and a == ja[-1]), None); r.area = (-.25, .25, -.095, .095)  # a legenda desvia dele
+    for i, x in enumerate(L["vao"]): sm(x, 0, back(tl - (.05 + .05 * i) * d) if p.get("numero") and L["nome"] != "canada" else 1 if L["nome"] != "canada" or ang < .833 * fim + (math.pi - .833 * fim - .16) * (i + 1) / 6 else 0)  # o mapa chega e cobre
     if L["rolo"]: sm(L["rolo"], 0, 0 if aberto or (L["nome"] == "fita" and ang >= 2.5) else 1); L["rolo"].rotation_euler = (0, ang - math.pi / 2, 0)
     pr_, w, bal = O.LM.R, 0, 0; caiu = mov == "escorrega" and o.get("de") == 0  # a sobra já dobrada: o alce está pendurado na beirada e escorrega
     if L["sobra"]:
-        c = tl / d; tem_ = L["extra"] & 4 and aberto; sm(L["sobra"], 0, 1 if tem_ else 0); bal = (.2 * S(tl * 8.5 + .9) if mov == "treme" else .05 * S(tl * 9)) * (1 if L["extra"] & 1 else .3) + .08; dob = bal
+        c = tl / d; tem_ = L["extra"] & 4 and aberto and not (mov == "dobra" and o.get("de") == 0 and not L["extra"] & 1); sm(L["sobra"], 0, 1 if tem_ and not caiu else 0); sm(L["liga"], 0, 1 if tem_ and not caiu else 0); bal = (.2 * S(tl * 8.5 + .9) if mov == "treme" else .05 * S(tl * 9)) * (1 if L["extra"] & 1 else .3) + .08; dob = bal
         if caiu: dob = 1.25 + .10 * S(tl * 11)  # dobrada para trás, mas ainda à vista
         elif mov == "dobra": dob = 2.0 if o.get("de") == 0 else bal + (math.pi / 2 - bal) * suaviza((c - .12) / .38) + (.10 if L["extra"] & 8 else .42) * suaviza((c - .62) / .3)  # 90 graus no meio do plano; depois entra por baixo da beirada
         if L["extra"] & 8:  # de perto: 'treme' = a tira cede aos poucos; 'dobra' = ele dobra de 'q' até 'ate' ('de' = quanto do ângulo todo)
@@ -708,11 +709,12 @@ def faixa_lua(o, r, p, tl, d):
             if mov == "dobra" and o.get("de", 1) >= .99: t_cai = max(.2, hora_dita(p, "folded") - p["t"] + .04); dob += 1.5 * suaviza((tl - t_cai) / .16)
         L["sobra"].rotation_euler = (0, dob, 0)
     if L["alce"]:
-        g = L["alce"]; sm(g, 0, 1); cab_ = cab_x = 0; g.rotation_mode = "QUATERNION"; ry, rz = 0, 0; c = tl / d
+        g = L["alce"]; sm(g, 0, 1); cab_ = cab_x = cab_y = 0; g.rotation_mode = "QUATERNION"; ry, rz = 0, 0; c = tl / d
         if caiu:  # perdeu o chão: sai para fora da beirada, vira de patas para o ar e cai inteiro no quadro
-            u_ = max(0, min(1, (c - .10) / .90)); sm(g, 0, 1.12); g.location = (pr_ + .06 + .07 * min(1, u_ * 1.9), -.04, .12 + .55 * u_ * (1 - u_) - .30 * u_ + .004 * S(tl * 23)); ry = math.pi * suaviza(u_ * 1.9); rz = .3
+            t_ = max(.25, hora_dita(p, "sorry") - p["t"]); q_ = max(0, tl - t_); h_ = L["e_sobra"] / 2 + .2915 * L["esc"]; th = math.radians(72) * suaviza(q_ / .34); ch_ = -.3 + (.2915 - .05 * suaviza(q_ / .34)) * L["esc"]; z_ = max(ch_, h_ - 3.2 * q_ * q_); g.location = (pr_ + .085 + .01 * min(1, q_ * 3), -.02 - .08 * min(1, q_ * 3), z_ + .006 * S(tl * 31) * (q_ == 0)); cab_ = -.1; cab_y = -.92 * th; ry, rz = None, 0
+            em_pe = Euler((0, 0, .45 - .05 * th)).to_quaternion() @ Euler((0, th, 0)).to_quaternion()  # 01/01: parado no ar um instante, olhando para a gente, e cai sentado: de patas para cima a galhada atravessava o corpo e parecia defeito
         elif L["extra"] & 4 and aberto:
-            v_, h_ = L["l_sobra"] / 2 + .012, L["e_sobra"] / 2 + .2915 * L["esc"]; g.location = (pr_ * L["alt"] + v_ * math.cos(dob) + h_ * S(dob), 0, h_ * math.cos(dob) - v_ * S(dob)); ry = dob; rz = .15; cab_ = -1.0  # os dois cascos da frente plantados na tira, com sombra; os de trás no ar, fora dela
+            v_, h_ = L["l_sobra"] / 2 + .004, L["e_sobra"] / 2 + .2915 * L["esc"]; g.location = (pr_ * L["alt"] + v_ * math.cos(dob) + h_ * S(dob), .01, h_ * math.cos(dob) - v_ * S(dob)); ry = dob; rz = .45; cab_ = -.1  # de três quartos para a câmera, os quatro cascos na tira
             for i, q in enumerate(L.get("pisa") or []): c_, s_ = math.cos(rz + .35), S(rz + .35); px, py = -.03 * L["esc"], (-.07, .08)[i] * L["esc"]; q.location = (v_ + px * c_ - py * s_, px * s_ + py * c_, L["e_sobra"] / 2 + .0012)
             if mov == "dobra" and o.get("de") == 0: k = suaviza((c - .10) / .25); sm(g, 0, 1.75); g.location = (.17 + .095 * k, .24, .02 + .05 * k + .004 * S(tl * 13)); ry = .22 * k; rz = 1.45; cab_ = -1.25  # espia por trás da beirada: a cabeça inteira aparece, o corpo fica escondido
             elif mov == "dobra":  # a tira dobra debaixo dele: inclina, os cascos descem pela ponta e ele cai
@@ -724,14 +726,14 @@ def faixa_lua(o, r, p, tl, d):
             if mov == "escorrega":  # a tábua dá um coice: ele sobe, gira de patas para o ar e cai de costas no chão
                 c = max(0, min(1, (tl / d - .06) / .86)); g.location = (pr_ + .09 + .03 * c, -.04 * c, .144 - .30 * c + .80 * c * (1 - c)); ry = math.pi * suaviza(c * 1.25); rz = .3 * c
         else:  # em cima do rolo, cascos encostados: o ponto de apoio fica entre a normal da bola e o alto, como quem anda num tronco
-            nm_ = L["nome"]; lt = -.04 if o.get("de") else -.40; T_ = lambda v: V(O.LM._tomba(v, O.LM.TOMBO[nm_])); eixo = T_(O.LM.esf(ang, lt, L["q_rolo"])); tg = (T_(O.LM.esf(ang, lt + .05, L["q_rolo"])) - T_(O.LM.esf(ang, lt - .05, L["q_rolo"]))).normalized()
+            nm_ = L["nome"]; lt = -.04 if o.get("de") else -.16; T_ = lambda v: V(O.LM._tomba(v, O.LM.TOMBO[nm_])); eixo = T_(O.LM.esf(ang, lt, L["q_rolo"])); tg = (T_(O.LM.esf(ang, lt + .05, L["q_rolo"])) - T_(O.LM.esf(ang, lt - .05, L["q_rolo"]))).normalized()
             n_ = eixo.normalized() * .3 + V((0, 0, .7)); n_ = (n_ - tg * n_.dot(tg)).normalized(); g.location = eixo + n_ * (L["r_rolo"] + .137 + .005 * abs(S(tl * 14))) - tg * .03
             em_pe = _quat(tg, n_.cross(tg), n_); rz, ry = 0, None; cab_ = -1.2; cab_x = -.45
         g.rotation_quaternion = (Euler((0, ry, 0)).to_quaternion() if ry is not None else em_pe) @ Euler((0, 0, rz)).to_quaternion()
         v = 1 if mov == "escorrega" or L["extra"] & 8 and mov == "dobra" else .5 if L["extra"] & 8 and mov == "treme" else .42 if mov == "enche" else .12
         if L["extra"] & 4 and aberto and mov != "escorrega" and not (mov == "dobra" and not L["extra"] & 8): v = 0  # quem está na tira não pisa em falso
-        for i, x in enumerate(L["patas"][:4]): x.rotation_euler = (0, .75 * v * S(tl * 16 + (0, 3.1, 3.1, 0)[i]) + ((-.35 + .4 * S(tl * 15 + 3 * i)) if v == 0 and i > 1 and rz < 1 else 0), 0)
-        L["patas"][4].rotation_mode = "XYZ"; L["patas"][4].rotation_euler = (cab_x + .10 * S(tl * 5), 0, cab_ + .16 * S(tl * 3.3))
+        for i, x in enumerate(L["patas"][:4]): x.rotation_euler = (0, .75 * v * S(tl * 16 + (0, 3.1, 3.1, 0)[i]) + ((-.35 + .4 * S(tl * 15 + 3 * i)) if v == 0 and i > 1 and rz < .4 else 0), 0)
+        L["patas"][4].rotation_mode = "XYZ"; L["patas"][4].rotation_euler = (cab_x + .10 * S(tl * 5), cab_y, cab_ + .16 * S(tl * 3.3))
         if L["extra"] & 8 and mov == "dobra" and o.get("de", 1) >= .99 and tl > t_cai:  # cai de costas ao lado dele: barriga e patas para o alto, cabeça erguida olhando para a câmera, galhada inteira acima do chão
             tt = tl - t_cai; s_ = o.get("tam", 1) * hq / 3.1; z0_ = zc + (960 - o["y"]) / 1920 * hq; p0 = V(g.location); z1 = (.215 * L["esc"] * s_ - z0_) / s_; qd_ = .34; f_ = min(1, tt / qd_); r_ = max(0, tt - qd_); k = suaviza(f_)
             g.location = V((p0_[0] + CAI_X * f_ / s_, -.55 * f_ / s_, p0_[2] + (z1 - p0_[2]) * f_ * f_ + .07 * abs(S(r_ * 14)) * math.exp(-7 * r_) / s_)); q0 = Euler((0, .05, 0)).to_quaternion() @ Euler((0, 0, rz)).to_quaternion(); q1 = Euler((0, .38, 0)).to_quaternion() @ Euler((math.pi - .25, 0, .1)).to_quaternion()

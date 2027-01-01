@@ -61,12 +61,13 @@ def altura(nome, p, ang, alt=1.035):
     return R
 
 
-def bola(r, c=None, nome=None, baixa=.3):
+def bola(r, c=None, nome=None, baixa=.3, letreiro=False):
     """a Lua inteira, com crateras em relevo na curva dela; embaixo da faixa a borda da cratera é baixa, senão ela rasga o mapa"""
     lat = [q[1] / KM * LADO for col in ML[nome]["cols"] for f in col["f"] for q in f["p"]] if nome in ML else [0]; lat = (min(lat), max(lat))
     Cl, Me, Es = mat(c or "#d9d6e6", .92, tex="regolito"), mat("#eceaf6", .9, tex="regolito"), mat("#8f8aa8", .95, tex="regolito"); esfera("lua", R, (0, 0, 0), Cl, pai=r, seg=72)
     for lo, la, q in ((-38, 30, .075), (20, 8, .05), (48, 44, .06), (-15, -20, .085), (35, -32, .07), (-55, -8, .055), (4, 52, .06), (66, 2, .05), (-30, 62, .05), (8, -52, .06), (-62, -40, .05), (-4, 22, .034), (28, 28, .03), (-28, 4, .03), (14, -8, .026), (52, -14, .028), (100, 20, .07), (-100, 15, .07), (80, -40, .06), (-80, 45, .05)):
         k = 1
+        if letreiro and -52 < lo < 52 and -50 < la < -10: continue  # a cratera escura comia as letras de MOON
         if nome in ML: a, b = na_faixa((math.cos(math.radians(la)) * math.sin(math.radians(lo)), -math.cos(math.radians(la)) * math.cos(math.radians(lo)), math.sin(math.radians(la))), nome); e = 1.3 * q / R; k = baixa if -e < a < FIM[nome] + e + SOBRA / R and lat[0] - e < b < lat[1] + e else 1
         if k < 1 and a > FIM[nome] - .75: continue  # na ponta leste, onde a história acontece, o fundo escuro da cratera no meio das ilhas virava caco
         g = vazio("crat", (0, 0, 0), r); g.rotation_euler = (math.radians(90 - la), 0, math.radians(lo)); z = lambda p, h: (p, math.sqrt(R * R - p * p) + h * k)
@@ -92,7 +93,7 @@ def alce(r, c=None, susto=0):
 
 def _bandeirola(r, s, a):
     """marco de milhas espetado na Lua nua, abaixo da faixa (nunca tapa o mapa), de frente para a câmera; anda para o lado junto com a ponta"""
-    lo, la = (a - math.pi / 2) * .55, math.radians(-40); g = vazio("marco", (R * math.cos(la) * math.sin(lo), -R * math.cos(la) * math.cos(lo) - .13, R * math.sin(la) - .005), r); cil("haste", .008, .09, (0, .04, 0), mat("#ffffff", .3), (math.pi / 2, 0, 0), g, 10); caixa("pl_m", (.25, .012, .11), (0, 0, 0), mat("#ffb400", .4, verniz=.6), .008, g); caixa("pl_f", (.234, .016, .094), (0, -.001, 0), mat("#0a1f44", .5), .006, g); texto("et_g", s, .084, (0, -.011, 0), mat("#ffd23c", .5, emite=.35), prof=.004, pai=g); return g
+    lo, la = (a - math.pi / 2) * .55, math.radians(-40); g = vazio("marco", (R * math.cos(la) * math.sin(lo), -R * math.cos(la) * math.cos(lo) - .13, R * math.sin(la) - .005), r); cil("haste", .008, .09, (0, .04, 0), mat("#ffffff", .3), (math.pi / 2, 0, 0), g, 10); caixa("pl_m", (.31, .012, .11), (0, 0, 0), mat("#0a1f44", .5), .008, g); caixa("pl_f", (.294, .016, .094), (0, -.001, 0), mat("#ffb400", .4, emite=.1, verniz=.6), .006, g); texto("et_g", s, .064, (0, -.011, 0), mat("#0a1f44", .5), prof=.004, pai=g); return g
 
 
 def _rolo(g, b0, b1, q, rr, m):
@@ -110,8 +111,10 @@ def _rolo(g, b0, b1, q, rr, m):
 
 def lua_mapa(r, c, nome=None, extra=0):
     """nome: 'canada', 'usa', 'fita' (só a trena amarela) ou nada (Lua nua). extra: 1 = alce no rolo ou na sobra; 2 = o vão até a beirada escuro, com contorno amarelo tracejado; 4 = sobra para fora da beirada; 8 = detalhe: mapa fino e alce miúdo, para a câmera chegar perto da sobra"""
-    nome = (nome or "").lower(); L = r.lm = dict(nome=nome, extra=extra, cols=[], letras=[], marcos=[], vao=[], rolo=None, sobra=None, alce=None, desliza=None, alt=1.005 if extra & 8 else 1.012 if extra & 4 else 1.035, esc=.058 if extra & 8 else .46); bola(r, c, nome, .08 if extra & 8 else .3); alt = L["alt"]
+    nome = (nome or "").lower(); L = r.lm = dict(nome=nome, extra=extra, cols=[], letras=[], marcos=[], vao=[], rolo=None, sobra=None, alce=None, desliza=None, alt=1.005 if extra & 8 else 1.012 if extra & 4 else 1.035, esc=.058 if extra & 8 else .36 if extra & 4 else .46); let_ = nome in ("usa", "fita") or extra & 4 and not extra & 8; bola(r, c, nome, .08 if extra & 8 else .3, let_); alt = L["alt"]
     Fe, Az = mat("#ffb400", .3, .5, verniz=.6), mat("#12e0c8", .35, verniz=.7)
+    if let_:  # 01/01: sem o nome, quem vê no mudo lia a bola como uma pedra
+        for k, ch in enumerate("MOON"): g = vazio("letra_l", (0, 0, 0), r); g.rotation_euler = (math.radians(27), 0, math.radians(-30 + 20 * k)); texto("nome", ch, .15, (0, -R * 1.02, 0), mat("#ffc21a", .35, emite=.45, verniz=.5), prof=.016, pai=g, casa=True)
     if not nome: return
     t = vazio("tomba", (0, 0, 0), r); t.rotation_euler = (TOMBO[nome], 0, 0); d = L["desliza"] = vazio("desliza", (0, 0, 0), t); m = [mat(x, .5, tex="vinil", verniz=.45) for x in TINTA[nome]] + [mat("#4a0a18" if nome == "canada" else "#0c1f52", .6)]
     br_ = m[2]
@@ -140,20 +143,24 @@ def lua_mapa(r, c, nome=None, extra=0):
         if sx > 0 and extra & 4: g = vazio("beirada", (R, -.021, -.007) if extra & 8 else (R, -.128, -.034), r); g.scale = (.16 if extra & 8 else 1,) * 3; cil("pino", .012, .07, (-.022, 0, 0), M_, (0, math.pi / 2, 0), g, 20); esfera("bolinha", .021, (.014, 0, 0), M_, pai=g, seg=20); continue  # com a sobra, o pino verde fica na frente e logo abaixo dela: a ponta listrada passa dele
         l = .045 if sx > 0 else .07; g = vazio("beirada", (sx * R, 0, 0), r); cil("pino", .014, l + .005, (sx * (l / 2 - .01), 0, 0), M_, (0, math.pi / 2, 0), g, 20); esfera("bolinha", .027, (sx * l, 0, 0), M_, pai=g, seg=20)
         if sx < 0: tubo("gancho", [(-.035, -.02, .0), (-.03, -.05, .03), (.0, -.05, .05), (.03, -.045, .03)], .012, Fe, g, lados=10)
-    if extra & 2:
-        a0 = FIM[nome] if FIM[nome] < 3 else 3000 / 3426 * FIM[nome]; n = 6  # no Canadá: o que falta depois das 3.000 milhas
+    if extra & 2:  # 01/01: o que falta, medido como em desenho técnico (a caixa preta de antes parecia um buraco na Lua)
+        a0 = FIM[nome] + .03 if FIM[nome] < 3 else .833 * FIM[nome] + .16; a9 = math.pi - .02; n = 6; Ve, h = mat("#ff1f35", .4, emite=.55), R * 1.07; pt = lambda a, b: esf(a, b, h)
         for k in range(n):
-            a, b = a0 + (math.pi - a0) * (k + .12) / n, a0 + (math.pi - a0) * (k + .8) / n; o = vazio("vao", (0, 0, 0), t); a_, b_ = a0 + (math.pi - a0) * k / n, a0 + (math.pi - a0) * (k + 1) / n; bs = [-.25 + .47 * j / 6 for j in range(7)]
-            malha("vao_f", [esf(x, y, R * 1.022) for y in bs for x in (a_, b_)], [(2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2) for j in range(6)], [mat("#1a1238", .8)], o); Am = mat("#ffd23c", .4, emite=.6)
-            for y in (bs[0], bs[-1]): tubo("vao_c", [esf(a + (b - a) * j / 2, y, R * 1.035) for j in range(3)], .0075, Am, o, lados=8, passos=1)
-            if k in (0, n - 1):  # os dois lados do contorno
-                for j in range(5): tubo("vao_l", [esf(a_ + .012 if k == 0 else b_ - .012, bs[0] + .47 * (j + v) / 5, R * 1.035) for v in (.15, .45, .75)], .0075, Am, o, lados=8, passos=1)
+            o = vazio("vao", (0, 0, 0), t); a, b = a0 + (a9 - a0) * k / n, a0 + (a9 - a0) * (k + 1) / n; tubo("cota", [pt(a + (b - a) * j / 2, 0) for j in range(3)], .0095, Ve, o, lados=10, passos=1)
+            for x, sg in ((a0, 1),) * (k == 0 and nome == "usa") + ((a9, -1),) * (k == n - 1):
+                tubo("cota_s", [pt(x + sg * .10, -.10), pt(x, 0), pt(x + sg * .10, .10)], .0095, Ve, o, lados=10, passos=1)
             L["vao"].append(o)
     if nome == "canada":
-        L["marcos"] = [(k * 1000 / 3426 * FIM[nome], _bandeirola(r, f"{k},000", k * 1000 / 3426 * FIM[nome])) for k in (1, 2, 3)]
-        g = L["sobra"] = vazio("sobra", (R * alt - .0004, 0, 0), r); det = extra & 8; w = L["l_sobra"] = SOBRA * (1 if det else 3.6); L["e_sobra"] = .0022 if det else .022  # de longe a tira é engrossada para os cascos terem onde pisar (o mapa não muda de escala); de perto ela está no tamanho certo
+        L["marcos"] = [(k * 1000 / 3426 * FIM[nome], _bandeirola(r, f"{k},000 MILES", k * 1000 / 3426 * FIM[nome])) for k in (1, 2, 3)]
+        g = L["sobra"] = vazio("sobra", (R * alt - .0004, 0, 0), r); det = extra & 8; w = L["l_sobra"] = SOBRA * (1 if det else 9); L["e_sobra"] = .0022 if det else .022  # de longe a tira é engrossada para os cascos terem onde pisar (o mapa não muda de escala); de perto ela está no tamanho certo
         h_ = L["ponta"] = vazio("ponta", (w * 3 / 5, 0, -L["e_sobra"] * .55), g)  # as duas últimas tábuas dobram para baixo; o toco de dentro fica
-        for k in range(5): caixa("tabua", (w / 5, .030 if det else .085, L["e_sobra"]), (w * (k + .5) / 5 - (w * 3 / 5 if k > 2 else 0), 0, L["e_sobra"] * .55 if k > 2 else 0), m[0] if k % 2 == 0 else br_, .0003 if det else .002, h_ if k > 2 else g)
+        for k in range(5): caixa("tabua", (w / 5, .030 if det else .16, L["e_sobra"]), (w * (k + .5) / 5 - (w * 3 / 5 if k > 2 else 0), 0, L["e_sobra"] * .55 if k > 2 else 0), m[0] if k % 2 == 0 else br_, .0003 if det else .002, h_ if k > 2 else g)
+        q_ = vazio("liga", (0, 0, 0), r); L["liga"] = q_; a_, lb, n_ = (.07, .055, 5) if det else (.34, .20, 8); ed = []  # 01/01: a língua vermelha que liga o mapa à tira; sem ela a tira parecia uma prancha solta
+        for k in range(n_ + 1):
+            u = k / n_; a = math.pi - a_ * (1 - u); w_ = .015 if det else .08; h2 = R * alt + (.0004 if det else .006)
+            e0, e1 = (_tomba(esf(a, -.03 + sg * lb * (.75 + .25 * u), h2), TOMBO[nome]) for sg in (-1, 1)); f0, f1 = (R * alt + .002, -w_, L["e_sobra"] * .5), (R * alt + .002, w_, L["e_sobra"] * .5); v = max(0, (u - .45) / .55) ** 1.5
+            ed += [tuple(e0[i] + (f0[i] - e0[i]) * v for i in range(3)), tuple(e1[i] + (f1[i] - e1[i]) * v for i in range(3))]
+        fs = [(2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1) for k in range(n_)]; malha("liga_m", ed, fs, [m[0]], q_, True); malha("liga_v", ed, [f[::-1] for f in fs], [m[0]], q_, True)
         if extra & 1 and not det: L["pisa"] = [cil("pisa", .021, .0012, (0, 0, 0), mat("#1a0a10", .9, alfa=.45), pai=g, seg=20) for _ in range(2)]
     if nome in ("canada", "usa"):
         g = L["rolo"] = vazio("rolo", (0, 0, 0), d); b0, b1 = (-.62, .72) if nome == "canada" else (-.72, .33); rr = L["r_rolo"] = .044 if nome == "canada" else .02; q = L["q_rolo"] = R * 1.035 + rr - .002  # o do Canadá é grosso: dá para empurrar com as mãos e para o alce ficar em cima
@@ -167,16 +174,18 @@ def folha_mapa(r, c, nome=None, extra=0):
     if extra == 1: g.rotation_euler = (-math.pi / 2, 0, 0); g.location = (0, 0, -.28)
     if extra == 2: g.location = (((FIM["canada"] - FIM["usa"]) / 2 + .012) * R, 0, 0)  # alinhado pela beirada oeste com o dos 48 estados: o que passa a leste é a sobra
     for col in ML[nome]["cols"]: _dobra(nome, col, m, g, True, e)
-    if extra in (0, 4):
+    if extra in (0, 4, 12):
         for x in (-.15, .13): cil("pe", .012, .26, (x, .035, -.17), mat("#ffb400", .3, .5), pai=g, seg=16); cil("pe_b", .055, .02, (x, .035, -.29), mat("#0a1f44", .5), pai=g, seg=24)
     if extra == 2:  # o de cima tem poste próprio até o chão: nada fica solto no ar
         for x in (-.40, .40):  # os postes marcam as duas pontas dos 48 estados e sobem na frente do Canadá
             cil("pe", .011, 1.12, (x, -.03, -.34), mat("#ffb400", .3, .5), pai=r, seg=16); esfera("pe_t", .022, (x, -.03, .22), mat("#ffb400", .3, .5), pai=r, seg=16); cil("pe_b", .055, .02, (x, -.03, -.89), mat("#0a1f44", .5), pai=r, seg=24)
-    if extra == 4:  # a sobra dos dois lados da Lua, medida: da beirada dela à ponta do mapa
+        Ve, x0, x1, zs = mat("#ff1f35", .4, emite=.55), .415, .40 + (FIM["canada"] - FIM["usa"]) * R, -.34  # a sobra a leste do poste, medida
+        tubo("cota", [(x0, -.05, zs), (x1, -.05, zs)], .015, Ve, r, lados=10, passos=1)
+        for x, q in ((x0, 1), (x1, -1)): tubo("cota_s", [(x + q * .045, -.05, zs + .045), (x, -.05, zs), (x + q * .045, -.05, zs - .045)], .015, Ve, r, lados=10, passos=1)
+    if extra in (4, 12):  # a sobra dos dois lados da Lua, medida: da beirada dela à ponta do mapa
         Am = mat("#ffd23c", .4, emite=.7); meia = FIM[nome] * R / 2
-        for sx in (-1, 1):
-            for x in (R, meia): tubo("med", [(sx * x, -.045, .03), (sx * x, -.045, .215)], .0075, Am, g, lados=8, passos=1)
-            tubo("med_h", [(sx * R, -.045, .19), (sx * meia, -.045, .19)], .0075, Am, g, lados=8, passos=1)
-            for x, q in ((R, 1), (meia, -1)): tubo("med_s", [(sx * (x + q * .026), -.045, .212), (sx * x, -.045, .19), (sx * (x + q * .026), -.045, .168)], .0075, Am, g, lados=8, passos=1)
-    if extra != 1: caixa("nome_p", (.50, .012, .12), (0, -.014, .01 if nome == "usa" else -.05), mat("#0a1f44", .5), .006, g)
-    if extra != 1: texto("nome", dict(canada="CANADA", usa="LOWER 48")[nome], .10 if nome == "canada" else .088, (0, -.022, .01 if nome == "usa" else -.05), mat("#ffffff" if nome == "canada" else "#ffd23c", .4, emite=.3, verniz=.4), prof=.012, pai=g)
+        for sx in (-1, 1):  # uma seta de cada lado, igual à que mede o que falta
+            x0, x1 = sx * (R + .004), sx * meia; tubo("med_h", [(x0, -.05, .235), (x1, -.05, .235)], .013, Am, g, lados=10, passos=1)
+            for x, q in ((x0, sx), (x1, -sx)): tubo("med_s", [(x + q * .035, -.05, .270), (x, -.05, .235), (x + q * .035, -.05, .200)], .013, Am, g, lados=10, passos=1)
+    if extra not in (1, 12): caixa("nome_p", (.50, .012, .12), (0, -.014, .01 if nome == "usa" else -.05), mat("#0a1f44", .5), .006, g)
+    if extra not in (1, 12): texto("nome", dict(canada="CANADA", usa="LOWER 48")[nome], .10 if nome == "canada" else .088, (0, -.022, .01 if nome == "usa" else -.05), mat("#ffffff" if nome == "canada" else "#ffd23c", .4, emite=.3, verniz=.4), prof=.012, pai=g)
