@@ -1940,6 +1940,34 @@
         "ok": true,
         "url": "https://youtube.com/shorts/LXLdhDzVnG0"
       }
+    },
+    "2027-01-04": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-04T18:40:00Z",
+        "quando": "2027-01-01T15:44:25+00:00",
+        "titulo": "Throw a snowball in Alaska. It lands tomorrow"
+      },
+      "duracao": 30.739,
+      "nota_regua": 8.6,
+      "palavra_chave": "Alaska",
+      "pauta": "Throw a snowball in Alaska. It lands tomorrow",
+      "status": "pronto",
+      "titulo": "Throw a snowball in Alaska. It lands tomorrow",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-04T18:40:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "Uu4YjmvLH4U",
+        "ok": true,
+        "url": "https://youtube.com/shorts/Uu4YjmvLH4U"
+      }
     }
   },
   "mind-bugs": {
