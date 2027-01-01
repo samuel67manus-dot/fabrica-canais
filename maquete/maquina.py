@@ -42,7 +42,7 @@ def maquina(r, c, nome=None, estrago=0):
     ns = []
     for k in range(3):
         n = vazio("nota_e", (-.08, 0, .4), r); caixa("n", (.15, .006, .075), (0, 0, 0), mat("#6fae6a", .8, tex="papel"), .002, n); caixa("n_b", (.125, .008, .052), (0, 0, 0), mat("#dff0d0", .8), .002, n); texto("n_s", "$", .05, (0, -.006, 0), mat("#2f7a3a", .7), prof=.002, pai=n); ns.append(n)
-    l = vazio("luz", (.195, .09, .17), r); esfera("luz_b", .030, (0, 0, 0), mat("#ff4a3a", .3, emite=.2 if estrago & 1 else 2.4), pai=l, seg=20); cil("luz_p", .024, .03, (0, 0, -.02), La, pai=l, seg=20)
+    l = vazio("luz", (.195, .09, .17), r)  # a luz de aviso saiu: atrás da alavanca parecia uma segunda bola
     vs = []
     for k in range(4): v = vazio("vapor", (.1, .1, .2), r); [esfera("v", q_, (x_, 0, z_), mat("#8d93a8", 1, alfa=.50), pai=v, seg=18) for x_, z_, q_ in ((0, 0, .045), (.035, .012, .032), (-.034, .010, .034), (.006, .036, .030))]; vs.append(v)
     # fio que sai por trás até a tomada
