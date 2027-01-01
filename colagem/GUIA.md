@@ -43,7 +43,7 @@ k_mao (mão em foto, entra por cima), k_lupa, k_real, k_dolar, k_cent, k_bomba, 
 5. A legenda fica embaixo: no longo nada abaixo de y 84; no Short nada de texto entre y 76 e 84 nem abaixo de 90. No Short use y de 8 a 72.
 6. Não ponha tira em cima de tira nem em cima do rosto. Texto em cima (y 8 a 20) ou embaixo do objeto; no longo, também ao lado.
 7. Não repita a mesma composição em planos seguidos: alterne objeto só, pessoa + objeto, mapa, documento, número, multidão.
-8. Metáfora visual só se for óbvia em 1 segundo. Nada de ícone genérico (lâmpada, engrenagem) no lugar do assunto.
+8. Metáfora visual só se for óbvia em 1 segundo. Nada de ícone genérico (lâmpada, engrenagem) no lugar do assunto. Nem parecido: gaze não é papel higiênico, chapéu com pássaro não é pássaro. Sem o recorte exato, use o desenho próprio, a embalagem ou a peça com o nome escrito.
 9. Objetos grandes: recorte principal com s de 600 a 1000 no longo e 650 a 1100 no Short.
 10. Último plano do Short termina no mesmo assunto do 1º (emenda).
 11. Cada cena tem outra composição: outro objeto, outro ângulo ou outro tamanho. Mesma peça no mesmo ângulo em 3 cenas do vídeo já é repetição; use os desenhos `d_` e as fotos.
