@@ -1196,7 +1196,7 @@ def publicar(slug: str, dia: date, feitos: dict, real: bool) -> None:
             continue
         if f.get("status") != "pronto":
             if f:
-                estado.atualizar(slug, dia_v, status=f["status"], titulo=f["titulo"], nota_juiz=f["nota"], formato=v)
+                estado.atualizar(slug, dia_v, status=f["status"], titulo=f["titulo"], nota_juiz=f["nota"], formato=v, vezes=reg.get("vezes", 0) + 1)
             continue
         meta = _ler(pasta / f"meta-{v}.json")
         base = dict(status="pronto", titulo=meta["titulo"], pauta=meta["titulo"], tema=meta["tema"], nota_juiz=meta["nota"], duracao=meta["duracao"], formato=v, visual="colagem")
@@ -1220,8 +1220,22 @@ def completo(slug: str, dia: date) -> bool:
     """Os 4 vídeos da semana já estão agendados, ou em estado final? Antes de `comeca` a semana é dos pilotos, feitos à mão."""
     if dia < date.fromisoformat(str(carregar_canal(slug)["colagem"]["comeca"])):
         return True
-    regs = [estado.registro(slug, q.astimezone(SP).date().isoformat()) for q in agenda(carregar_canal(slug), dia).values()]
-    return all((r.get("youtube") or {}).get("ok") or r.get("status") == "abaixo_da_nota" for r in regs)
+    regs = _regs(slug, dia)
+    return not refazer(slug, dia) and all((r.get("youtube") or {}).get("ok") or r.get("status") == "abaixo_da_nota" for r in regs)
+
+
+def _regs(slug: str, dia: date) -> list[dict]:
+    return [estado.registro(slug, q.astimezone(SP).date().isoformat()) for q in agenda(carregar_canal(slug), dia).values()]
+
+
+def refazer(slug: str, dia: date) -> bool:
+    """A semana começa de novo, do tema: por ordem de quem disparou (FABRICA_DO_ZERO) ou, uma vez só, quando o longo ficou abaixo da nota e nada foi agendado."""
+    regs = _regs(slug, dia)
+    if any((r.get("youtube") or {}).get("ok") for r in regs):
+        return False
+    if os.environ.get("FABRICA_DO_ZERO") == "sim":
+        return True
+    return regs[0].get("status") == "abaixo_da_nota" and regs[0].get("vezes", 1) < 2
 
 
 def cmd(args) -> int:
@@ -1238,6 +1252,9 @@ def cmd(args) -> int:
     if not args.sem_espera and (m := limite.motivo(novos=True)):
         print(f"[colagem] {args.canal} {dia}: não começo agora: {m}", flush=True)
         return 0
+    if refazer(args.canal, dia):   # marca antes: se a rodada parar no meio, a próxima continua em vez de recomeçar
+        for q in agenda(canal, dia).values():
+            estado.atualizar(args.canal, q.astimezone(SP).date().isoformat(), status="refazendo")
     print(f"[colagem] limite do Claude no começo: {limite.usado()}", flush=True)
     try:
         publicar(args.canal, dia, produzir(args.canal, dia, args.tema or None, args.ate), args.real)
