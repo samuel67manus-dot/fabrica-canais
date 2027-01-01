@@ -1,0 +1,4 @@
+[juiz] os-sem-manual 2027-01-09: nota 6.6/10 para o vídeo guardado, pronto
+[tempo] os-sem-manual: até 299 min nesta rodada (0 canal(is) depois)
+[produzir] os-sem-manual 2027-01-09: já pronto, pulando
+[ensaio] os-sem-manual youtube: enviaria "SEIS capas vazias querem VESTIR os heróis | Os Sem-Manual #12" para 2027-01-09T22:22:00+00:00 (variável PUBLICAR diferente de 'sim')
