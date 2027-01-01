@@ -2317,6 +2317,34 @@
       "status": "abaixo_da_nota",
       "titulo": "Baader-Meinhof: Why a New Word Suddenly Stalks You",
       "voltas": 6
+    },
+    "2027-01-02": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-03T01:10:00Z",
+        "quando": "2027-01-01T04:38:08+00:00",
+        "titulo": "Spotlight effect: who's aiming the light at you?"
+      },
+      "duracao": 29.947,
+      "nota_regua": 8.1,
+      "palavra_chave": "spotlight effect",
+      "pauta": "The spotlight effect: the embarrassing T-shirt study, told as a cable chase",
+      "status": "pronto",
+      "titulo": "Spotlight effect: who's aiming the light at you?",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-03T01:10:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "8eiCd4RcXmE",
+        "ok": true,
+        "url": "https://youtube.com/shorts/8eiCd4RcXmE"
+      }
     }
   },
   "os-sem-manual": {
