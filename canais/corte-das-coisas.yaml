@@ -31,6 +31,7 @@ mascote: false          # 19/12: o Tiny já usa o mascote; o Corte fica sem, par
 paleta: {fundo1: "#0b3d2e", fundo2: "#127a5a", acento: "#ff8c42", acento2: "#ffd166", texto: "#ffffff"}
 rodape: "Narração com voz sintética. Animação feita em código."
 musica: null              # ex.: {arquivo: musica/faixa.mp3, credito: "Música: ... CC BY 4.0", volume: 0.12}
+som: novo   # 01/01/2027 18:55 SP: efeitos novos nos vídeos ainda não produzidos; começou junto com as regras novas de roteiro (ler os 10 vídeos sabendo das duas mudanças). Apague a linha para voltar ao som antigo
 estilo: >
   Como as coisas do dia a dia funcionam por dentro (objetos, comidas, invenções).
   Português do Brasil, segunda pessoa, frases curtas, um "uau" a cada poucos segundos.

@@ -30,6 +30,7 @@ mascote: true
 paleta: {fundo1: "#1b1464", fundo2: "#6a1b9a", acento: "#ffd23f", acento2: "#3bceac", texto: "#ffffff"}
 rodape: "Synthetic voice. Animation made in code."
 musica: null              # ex.: {arquivo: musica/faixa.mp3, credito: "Música: ... CC BY 4.0", volume: 0.12}
+som: novo   # 01/01/2027 18:55 SP: efeitos novos nos vídeos ainda não produzidos; começou junto com as regras novas de roteiro (ler os 10 vídeos sabendo das duas mudanças). Apague a linha para voltar ao som antigo
 estilo: >
   Curious, playful facts about everyday things, animals and the human body that sound
   impossible but are true. Second person, short punchy sentences, one surprise every

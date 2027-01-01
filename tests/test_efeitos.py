@@ -39,6 +39,14 @@ def test_tempo_vem_da_prancheta():
     assert any("moeda" in m["oque"] and abs(m["t"] - 1.0) < .2 for m in M) and all(0 <= m["t"] < 4 for m in M)
 
 
+def test_no_motor_2d_o_som_cai_com_a_coisa():
+    """01/01: num vídeo diário de verdade a queda soava 0,1 a 0,16 s antes de bater, e a escolha não via a fala"""
+    p = _props(); [x.pop("trecho") for x in p["planos"]]; p["planos"][1]["coisas"] = [{"obj": "carro", "q": .2, "ate": 1, "mov": "cruza_dir"}]; M = e.momentos(p)
+    assert any("moeda: cai" in m["oque"] and abs(m["t"] - 1.26) < .002 for m in M) and not any("moeda aparece" in m["oque"] for m in M)
+    assert any("carro: cruza_dir" in m["oque"] and abs(m["t"] - 3.2) < .002 for m in M)
+    assert 'Fala: "um dois"' in e.pedido(p) and 'Fala: "tres quatro"' in e.pedido(p)
+
+
 def test_escolha_estranha_e_descartada():
     s = e.pistas(_props(), {"sons": [{"momento": 99, "som": "bolha", "forca": 0}, {"momento": 0, "som": "nao_existe", "forca": 0}, {"momento": 0, "som": "bolha", "forca": 50}], "ambientes": [{"plano": 9, "som": "amb_rua"}]})
     assert len(s) == 1 and s[0]["db"] == e.lista()["bolha"]["db"] + 3
@@ -69,6 +77,6 @@ def test_falha_mantem_o_som_antigo(pasta, monkeypatch, quebra):
     r = e.aplicar({"som": "novo"}, pasta, v, esc); assert "erro" in r and v.read_bytes() == antes and not (pasta / "som-novo.mp4").exists()
 
 
-def test_so_os_quatro_canais_novos_ligados():
+def test_so_os_canais_certos_ligados():
     lig = {c for c in ("scale-shock", "map-twist", "mind-bugs", "price-time-machine", "corte-das-coisas", "tiny-big-facts", "os-sem-manual", "lenda-viva", "quem-mandou-proibir", "uncle-sam-said-no") if e.ligado(config.carregar_canal(c))}
-    assert lig == {"scale-shock", "map-twist", "mind-bugs", "price-time-machine"}
+    assert lig == {"scale-shock", "map-twist", "mind-bugs", "price-time-machine", "corte-das-coisas", "tiny-big-facts"}

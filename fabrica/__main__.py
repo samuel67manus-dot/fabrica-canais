@@ -668,6 +668,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
         campos["guardado"] = pendente.onde() if sem_nota else None
     if animacao:
         campos["animacao"] = animacao
+    if som:
+        campos["som"] = "antigo (falhou)" if som.get("erro") else "novo"  # 01/01: a leitura dos 10 vídeos precisa saber qual som cada um levou
     if d.get("abre"):
         campos["abre_em"] = d["abre"]  # cenário do quadro 0: os próximos 2 vídeos do canal abrem em outro
     if completa:
