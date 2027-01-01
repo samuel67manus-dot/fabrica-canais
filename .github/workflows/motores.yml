@@ -1,71 +1,32 @@
 name: motores
-
-# 30/12/2026: prova dos motores 3D na máquina do GitHub. Só à mão. Não lê nem grava estado, não abre canal, não publica nada.
-# O resultado (texto e uma folha pequena de quadros) vai para os ramos prova-<motor>.
-on:
-  workflow_dispatch:
-    inputs:
-      quais:
-        description: "lista JSON: maquete, massinha, encomenda (encomenda faz chamadas ao Claude do plano)"
-        default: '["maquete", "massinha"]'
-
-permissions:
-  contents: write   # grava só os ramos prova-<motor>
-
-concurrency: { group: motores, cancel-in-progress: false }
-
+on: { workflow_dispatch: { inputs: { quais: { default: '["regua"]' } } } }
+permissions: { contents: write, actions: read }
 jobs:
-  prova:
+  regua:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { motor: "${{ fromJSON(github.event.inputs.quais) }}" } }
+    env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", GH_TOKEN: "${{ github.token }}", TZ: America/Sao_Paulo }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12", cache: pip }
-      - uses: actions/setup-node@v4
-        with: { node-version: "22" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pyyaml requests pydantic numpy soundfile fonttools pillow edge-tts pytest
-      - uses: actions/cache@v4
-        with:
-          path: ~/maquete-motor
-          key: maquete-ffmpeg9.1-${{ hashFiles('maquete/ff/Cargo.toml', 'maquete/ff/src/**') }}
-      - name: Motor maquete
-        continue-on-error: true
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pyyaml requests pydantic numpy && npm install -g @anthropic-ai/claude-code
+      - name: Receber o pacote cifrado
         run: |
-          set -e
-          M="$HOME/maquete-motor"
-          if [ ! -x "$M/ffmaquete" ]; then
-            rm -rf "$M"; mkdir -p "$M/ffmpeg"
-            curl -fsSL https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-lgpl-shared-9.1.tar.xz | tar -xJ --strip-components=1 -C "$M/ffmpeg"
-            sudo apt-get install -y -qq libclang-dev pkg-config
-            (cd maquete/ff && FFMPEG_DIR="$M/ffmpeg" LD_LIBRARY_PATH="$M/ffmpeg/lib" cargo build --release && cp target/release/ffmaquete "$M/ffmaquete")
-          fi
-          { echo "FABRICA_FFMAQUETE=$M/ffmaquete"; echo "FABRICA_FF_DLLS=$M/ffmpeg/lib"; } >> "$GITHUB_ENV"
-      - name: Motor massinha
-        continue-on-error: true
-        run: bash massinha/prepara.sh
-      - name: Testes com os dois motores
-        id: testes
-        continue-on-error: true
-        run: |
-          mkdir -p "$RUNNER_TEMP/prova"
-          python -m pytest -q -rs tests/test_maquete.py tests/test_massinha.py tests/test_oficina.py tests/test_motor_25d.py > "$RUNNER_TEMP/testes.txt" 2>&1 || true
-          tail -40 "$RUNNER_TEMP/testes.txt"
-      - name: Claude Code
-        if: matrix.motor == 'encomenda'
-        run: npm install -g @anthropic-ai/claude-code
-      - name: Prova
-        continue-on-error: true
-        env:
-          MOTOR: ${{ matrix.motor }}
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ matrix.motor == 'encomenda' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
-        run: python ferramentas/prova_motores.py "$RUNNER_TEMP/prova" "$MOTOR"
-      - name: Resultado no ramo prova-<motor>
-        env: { MOTOR: "${{ matrix.motor }}" }
-        run: |
-          cd "$RUNNER_TEMP/prova"
-          mkdir ../saida; cp relatorio.txt *.jpg ../saida/ 2>/dev/null || true; tail -40 ../testes.txt > ../saida/testes.txt
-          cd ../saida; git init -q -b "prova-$MOTOR"; git add -A
-          git -c user.name=fabrica -c user.email=fabrica@users.noreply.github.com commit -qm "prova ${{ github.run_id }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "prova-$MOTOR"
+          git config user.name "fabrica-bot"; git config user.email "fabrica-bot@users.noreply.github.com"
+          K="$RUNNER_TEMP/k"; mkdir -p "$K/pub"; openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$K/priv.pem" 2>/dev/null
+          openssl pkey -in "$K/priv.pem" -pubout -out "$K/pub/chave.pem"; echo "${{ github.run_id }}" > "$K/pub/rodada.txt"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          (cd "$K/pub" && git init -q -b regua-chave && git add -A && git -c user.name=f -c user.email=f@users.noreply.github.com commit -qm chave && git push -q -f "$U" regua-chave)
+          for i in $(seq 60); do
+            if git fetch -q --depth 1 origin regua-pacote 2>/dev/null && [ "$(git show FETCH_HEAD:rodada.txt)" = "${{ github.run_id }}" ]; then break; fi
+            [ "$i" = 60 ] && exit 1; sleep 8
+          done
+          git show FETCH_HEAD:senha.bin > "$K/senha.bin"; for f in $(git ls-tree --name-only FETCH_HEAD | grep "^video.bin"); do git show "FETCH_HEAD:$f"; done > "$K/video.bin"
+          openssl pkeyutl -decrypt -inkey "$K/priv.pem" -pkeyopt rsa_padding_mode:oaep -in "$K/senha.bin" -out "$K/senha.txt"
+          mkdir -p medir/corvo; openssl enc -d -aes-256-cbc -pbkdf2 -in "$K/video.bin" -pass "file:$K/senha.txt" | tar -x -C medir/corvo
+      - run: |
+          R=$(find medir -type d -name regras | head -1); D=$(dirname "$R"); FABRICA_REGRAS="$PWD/$R" FABRICA_SKILLS="$PWD/$D/skills" python etapas.py "$D" /tmp/regua.txt
+      - run: |
+          mkdir /tmp/r; cp /tmp/regua.txt /tmp/r/regua.txt; cd /tmp/r; git init -q -b regua-resultado; git add -A; git -c user.name=f -c user.email=f@users.noreply.github.com commit -qm "${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" regua-resultado
