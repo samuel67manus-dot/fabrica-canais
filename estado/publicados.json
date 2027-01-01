@@ -1809,6 +1809,34 @@
       "status": "abaixo_da_nota",
       "titulo": "Point Roberts: 4 Border Crossings in One School Day",
       "voltas": 6
+    },
+    "2027-01-02": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-02T18:40:00Z",
+        "quando": "2027-01-01T04:36:51+00:00",
+        "titulo": "I packed 56 countries into Texas. Belgium got left out"
+      },
+      "duracao": 33.711,
+      "nota_regua": 8.4,
+      "palavra_chave": "Texas",
+      "pauta": "How many whole countries fit inside Texas: 56, and Belgium stays out",
+      "status": "pronto",
+      "titulo": "I packed 56 countries into Texas. Belgium got left out",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-02T18:40:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "LXLdhDzVnG0",
+        "ok": true,
+        "url": "https://youtube.com/shorts/LXLdhDzVnG0"
+      }
     }
   },
   "mind-bugs": {
