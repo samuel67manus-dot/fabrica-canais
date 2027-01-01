@@ -3200,6 +3200,34 @@
         "ok": true,
         "url": "https://youtube.com/shorts/klrHqaffjB4"
       }
+    },
+    "2027-01-04": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-04T15:30:00Z",
+        "quando": "2027-01-01T15:42:33+00:00",
+        "titulo": "Every penny this machine makes loses you money"
+      },
+      "duracao": 29.167,
+      "nota_regua": 8.3,
+      "palavra_chave": "penny",
+      "pauta": "Every penny this machine makes loses you money",
+      "status": "pronto",
+      "titulo": "Every penny this machine makes loses you money",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-04T15:30:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "ku0VzpvXUQU",
+        "ok": true,
+        "url": "https://youtube.com/shorts/ku0VzpvXUQU"
+      }
     }
   },
   "quem-mandou-proibir": {
