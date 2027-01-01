@@ -3688,6 +3688,34 @@
       "status": "abaixo_da_nota",
       "titulo": "The Sun Holds 1.3 Million Earths Only If You Blend Them",
       "voltas": 6
+    },
+    "2027-01-03": {
+      "avulso": true,
+      "braco": "",
+      "conferido_no_youtube": {
+        "descricao_igual": true,
+        "envio": "processed",
+        "erros": [],
+        "privacidade": "private",
+        "processamento": "succeeded",
+        "publishAt": "2027-01-03T20:20:00Z",
+        "quando": "2027-01-01T11:19:45+00:00",
+        "titulo": "Canada vs the Moon: 35 miles and one lost moose"
+      },
+      "duracao": 30.843,
+      "nota_regua": 8.3,
+      "palavra_chave": "Moon",
+      "pauta": "Canada vs the Moon: which country is long enough to cross it",
+      "status": "pronto",
+      "titulo": "Canada vs the Moon: 35 miles and one lost moose",
+      "visual": "maquete",
+      "youtube": {
+        "agendado_para": "2027-01-03T20:20:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "wQwS1lryhOw",
+        "ok": true,
+        "url": "https://youtube.com/shorts/wQwS1lryhOw"
+      }
     }
   },
   "tiny-big-facts": {
