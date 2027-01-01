@@ -8,11 +8,12 @@ on:
     inputs:
       pedido: { description: "arquivo em avulsos/, sem pasta", required: true }
       ensaio: { description: "sim = confere tudo e não envia", default: "sim" }
+      fila: { description: "principal (canais no ar) ou novos", default: "principal" }
 
 permissions:
   contents: write   # grava estado/ e os dois ramos temporários
 
-concurrency: { group: fabrica-principal, cancel-in-progress: false }   # nunca junto com a rodada dos canais no ar
+concurrency: { group: "fabrica-${{ github.event.inputs.fila == 'novos' && 'novos' || 'principal' }}", cancel-in-progress: false }   # nunca junto com a rodada dos mesmos canais
 
 env:
   TZ: America/Sao_Paulo
