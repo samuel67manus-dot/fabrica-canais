@@ -78,7 +78,7 @@ jobs:
         with: { python-version: "3.12", cache: pip }
       - name: Dia do vídeo longo
         id: data
-        env: { ENTRADA_DATA: "${{ github.event.inputs.data || '' }}" }
+        env: { ENTRADA_DATA: "${{ github.event.inputs.data || '' }}", FABRICA_DO_ZERO: "${{ github.event.inputs.do_zero || 'nao' }}" }
         run: |
           pip install -q pyyaml pydantic requests numpy soundfile
           [[ "$CANAL" =~ ^[a-z0-9-]{2,40}$ ]] || { echo "canal inválido"; exit 1; }
@@ -89,6 +89,7 @@ jobs:
           python - "$CANAL" "$D" >> "$GITHUB_OUTPUT" <<'P'
           import sys; from datetime import date; from fabrica import colagem
           print("falta=" + ("nao" if colagem.completo(sys.argv[1], date.fromisoformat(sys.argv[2])) else "sim"))
+          print("zero=" + ("sim" if colagem.refazer(sys.argv[1], date.fromisoformat(sys.argv[2])) else "nao"))
           P
       - uses: actions/setup-node@v4
         if: steps.data.outputs.falta == 'sim'
@@ -109,7 +110,7 @@ jobs:
         if: steps.data.outputs.falta == 'sim' && env.CANAL == 'quem-mandou-proibir'
         run: if [ -f ferramentas/prepara_voz.sh ]; then bash ferramentas/prepara_voz.sh; else echo "a voz H ainda não está na fábrica"; fi
       - name: Semana já começada (artefato de rodada anterior)
-        if: steps.data.outputs.falta == 'sim' && github.event.inputs.do_zero != 'sim'
+        if: steps.data.outputs.falta == 'sim' && steps.data.outputs.zero != 'sim'
         env: { GH_TOKEN: "${{ github.token }}", NOME: "colagem-${{ env.CANAL }}-${{ steps.data.outputs.dia }}" }
         run: |
           ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$NOME&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id // empty' || true)
@@ -123,6 +124,7 @@ jobs:
           ATE: ${{ github.event.inputs.ate || '' }}
           JA: ${{ github.event.inputs.sem_espera || 'nao' }}
           DIA: ${{ steps.data.outputs.dia }}
+          FABRICA_DO_ZERO: ${{ steps.data.outputs.zero }}
         run: |
           ARGS=(--canal "$CANAL" --data "$DIA" --ate "$ATE")
           if [ "$REAL" = "sim" ]; then ARGS+=(--real); fi
