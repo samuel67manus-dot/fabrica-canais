@@ -242,6 +242,22 @@ def cenarios(canal: dict) -> dict[str, str]:
     return {n: CATALOGO[n] for n in perfil(canal)["cenarios"] if n in CATALOGO}
 
 
+# 01/01/2027: palco sob medida (maquete/palcos.py). Os vídeos de 8 ou mais usam um lugar só, claro, feito para a história; os ensaios que
+# pararam em 7,0 pulavam entre 4 cenários prontos que não tinham a ver com ela. O nome descreve o palco e o motor monta.
+CHAO = ("neve", "gelo", "grama", "areia", "asfalto", "terra", "madeira", "azul", "amarelo", "laranja", "verde", "roxo", "rosa", "branco")
+LINHA = ("sem", "vermelha", "branca", "amarela", "preta")
+HORIZONTE = ("montanhas", "ilhas", "cidade", "campo", "dunas", "mar", "floresta", "parede")
+_PALCO = re.compile(rf"palco_(?:{'|'.join(CHAO)})_(?:{'|'.join(CHAO)})_(?:{'|'.join(LINHA)})_(?:{'|'.join(HORIZONTE)})")
+NOTA_PALCO = (f"PALCO SOB MEDIDA (prefira): monte o lugar da história pelo nome 'palco_<chão da esquerda>_<chão da direita>_<linha>_<horizonte>'. Chão: {', '.join(CHAO)}. Linha que corre no meio, da câmera "
+              f"ao horizonte: {', '.join(LINHA)}. Horizonte: {', '.join(HORIZONTE)} ('parede' = dentro de casa). Ex.: 'palco_neve_gelo_vermelha_ilhas', 'palco_madeira_madeira_sem_parede'. "
+              "Escolha um e use em quase todos os planos: o que varia é o enquadramento ('quadro', 'zoom', 'angulo', 'mira_x', 'mira_y'), o objeto e a ação. Dois chãos só quando a história tem dois lados. "
+              "Céu vazio é defeito: em quadro 'geral' ou 'corpo' sem placa de número, use zoom 1.1 a 1.3 e mira_y 100 a 160.")
+
+
+def tem_palco(canal: dict) -> bool:
+    return bool(canal.get("etapas")) and em_3d(canal) and _motor(canal) == "maquete"
+
+
 # 01/01: de 27 a 31/12 o Corte abriu 5 vezes na oficina e o Tiny 4 vezes no quintal, sempre com o apresentador à esquerda e o
 # objeto à direita. No feed e na grade do canal pareciam o mesmo vídeo.
 LADOS = ("esquerda", "direita")
@@ -294,7 +310,7 @@ def validar(pr: PranchetaFato, canal: dict, cenas: list[dict], dr: dict | None =
     P = pr.planos
     figs = {"host"} | {f.id for f in pr.extras}
     des = {d.id for d in pr.desenhos}
-    fundos_ok = cenarios(canal)
+    fundos_ok = cenarios(canal) | ({p.fundo: CATALOGO.get(p.fundo, "palco sob medida, de dia") for p in P if _PALCO.fullmatch(p.fundo)} if tem_palco(canal) else {})
     no_3d = em_3d(canal)
     if no_3d:
         objs_3d = motor_3d(canal).catalogo(canal)
@@ -469,7 +485,7 @@ def _pedido(canal: dict, rot: dict, cenas: list[dict], dr: dict | None) -> str:
         if c.get("icone"):
             extra.append(f"objeto: {c['icone']}")
         linhas.append(f"{i}. ({c.get('tipo', '')}) {c['fala']}" + (f"   [{'; '.join(extra)}]" if extra else ""))
-    cat = "\n".join(f"- {n}: {t}" for n, t in cenarios(canal).items())
+    cat = "\n".join(f"- {n}: {t}" for n, t in cenarios(canal).items()) + ("\n" + NOTA_PALCO if tem_palco(canal) else "")
     ap = apresentador(canal)
     return (f"Canal: {canal['nome']} ({canal['idioma']}). Estilo: {canal['estilo'].strip()}\n"
             f"Título do vídeo: {rot.get('titulo', '')}\nPalavra-chave (o OBJETO do quadro 0): {rot.get('palavra_chave', '')}\n"

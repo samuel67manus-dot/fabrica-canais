@@ -313,3 +313,15 @@ def test_tempo_exato_da_palavra_so_nos_canais_3d(monkeypatch, tmp_path):
     tiny = (config.carregar_canal("tiny-big-facts")["motor_25d"].get("motor") == "massinha")
     for slug, quer in (("corte-das-coisas", False), ("tiny-big-facts", tiny), ("map-twist", True)):
         voz.narrar([{"fala": "um dois"}], config.carregar_canal(slug), tmp_path / "v.wav"); assert vistos["exato"] is quer
+
+
+def test_palco_sob_medida_monta_e_so_vale_no_canal_com_etapas():
+    """01/01/2027: o lugar da história pelo nome; as listas da fábrica e do motor têm que ser as mesmas."""
+    import sys
+    from fabrica import config, maquete as mq, orbita_fatos as o
+    sys.path.insert(0, str(mq.RAIZ / "maquete") if hasattr(mq, "RAIZ") else "maquete")
+    import kit, palcos
+    assert (tuple(palcos.CHAO), tuple(palcos.LINHA), palcos.FUNDO) == (o.CHAO, o.LINHA, o.HORIZONTE)
+    assert palcos.palco("palco_neve_gelo_vermelha_ilhas")(kit.vazio("t"))["fora"] and not palcos.palco("palco_madeira_madeira_sem_parede")(kit.vazio("t"))["fora"]
+    assert palcos.palco("palco_neve_lava_sem_mar") is None and palcos.palco("mt_ilha") is None
+    assert o.tem_palco(config.carregar_canal("map-twist")) and not o.tem_palco(config.carregar_canal("corte-das-coisas"))

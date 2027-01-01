@@ -8,6 +8,7 @@ import kit as KIT
 import boneco as B, cenarios as C, objetos as O
 import cenarios_lendas as CL
 import mentes as MT
+import palcos as PC
 import forno as FN
 import corvos as CV
 import cara as CR
@@ -59,14 +60,14 @@ TRIO = {
     "noite": dict(chave=("#e4e9ff", 2.3, (.55, -.8, .95)), contra=("#4f9cff", 3.6, (-.75, .7, .40)), rosto="#fff0e0", amb=("#2f46c0", "#4a6af0", "#28306a", .5), ceu=dict(cores=("#3f6af0", "#2a3fb8", "#1a2480", "#0c1048"), nuvem=.35, estrelas=260, semente=21, cor_nuvem="#6a8cff"), nevoa="#2f4fc8"),
     "agua": dict(chave=("#d8fbff", 2.2, (-.4, -.7, 1.0)), contra=("#38e0ff", 3.0, (.7, .7, .45)), rosto="#f0fbff", amb=("#1fa8d0", "#5fe0f0", "#0f5a78", .6), ceu=dict(cores=("#7ff0f0", "#2fb8d8", "#1478b0", "#0a3f78"), nuvem=.3, semente=30), nevoa="#3fc0d8"),
 }
-PRONTOS = {"mt_sala_mapas", "mt_fronteira", "mt_montanha", "ptm_cofre", "ptm_mercado", "ptm_biblioteca", "ptm_rua73", "mb_auditorio", "mb_corredor", "mb_cerebro", "cdc_cozinha", "cdc_oficina", "cdc_microondas", "cdc_lasanha", "tbf_bairro", "tbf_quintal", "tbf_rua", "tbf_campus", "tbf_ninho"}
-NOVO = lambda nome: nome.startswith("ss_") or nome in PRONTOS  # cenários já refeitos com textura; os outros seguem com a luz antiga até a vez deles
+PRONTOS = {"mt_sala_mapas", "mt_fronteira", "mt_montanha", "mt_estreito", "ptm_cofre", "ptm_mercado", "ptm_biblioteca", "ptm_rua73", "mb_auditorio", "mb_porta", "mb_corredor", "mb_cerebro", "cdc_cozinha", "cdc_oficina", "cdc_microondas", "cdc_lasanha", "tbf_bairro", "tbf_quintal", "tbf_rua", "tbf_campus", "tbf_ninho"}
+NOVO = lambda nome: nome.startswith(("ss_", "palco_")) or nome in PRONTOS  # cenários já refeitos com textura; os outros seguem com a luz antiga até a vez deles
 
 # ------------------------------------------------------------ montagem
 bonecos = {f["id"]: B.Boneco(f) for f in P["elenco"]}
 sets, luz_set = {}, {}
 for nome in dict.fromkeys(p["fundo"] for p in PLANOS):
-    r = vazio("set_" + nome); f = C.CENARIOS.get(nome) or CL.cenario(nome)
+    r = vazio("set_" + nome); f = C.CENARIOS.get(nome) or PC.palco(nome) or CL.cenario(nome)
     luz_set[nome] = f(r); sets[nome] = r
 if any(o["obj"] == "lua_mapa" for p in PLANOS for o in p.get("coisas", [])):  # com a Lua em cena, o disco do sol lê como segunda lua
     for o in KIT._objetos:
@@ -353,6 +354,8 @@ def pega_em(a, objs, x):
         if onde == "beirada": k = m @ V((O.LM.R * .97, -.13, .055)); return [k, None, True] if x > k.x else [None, k, True]  # uma mão pousada na beirada direita da Lua
         if onde == "pino": return [m @ V((O.LM.R + .012, -.075, -.055)), m @ V((O.LM.R + .030, -.075, .060)), True]  # prende a ponta da trena no pino verde: uma mão embaixo, outra em cima
         T_ = Euler((O.LM.TOMBO[o.lm["nome"]], 0, 0)).to_matrix(); return [m @ (T_ @ V(O.LM.esf(o.lm["a"] - .02, k, O.LM.R * 1.06))) for k in (((.28, .10) if x > o.location.x else (.10, .28)) if onde == "agarra" else (-.34, .02))] + [True]  # puxando, as mãos pegam o canto de cima: o vão até o pino fica limpo
+    if o.nome_obj == "maquina_moeda": k = m @ (o.mexe2[0].matrix_basis @ V((.02, -.03, .255))); return [k, m @ (o.mexe2[0].matrix_basis @ V((.02, -.03, .20))), True] if onde == "agarra" else [k, None, True] if x > k.x else [None, k, True]
+    if o.nome_obj == "tomada": q_ = o.mexe2[0].matrix_basis; return [m @ (q_ @ V((-.085, -.02, .01))), m @ (q_ @ V((.085, -.02, .01))), True]
     if o.nome_obj == "cabo": return [*o.mente["maos"], True] if o.mente["maos"] else None
     pts = O.PEGAS.get((o.nome_obj, onde))
     if not pts: return None
@@ -852,6 +855,45 @@ def coisa(o, objs, p, tl, d, wq, hq, zc, dist):
     if o["obj"] == "vao_maior":  # colado na mala do plano; aceso até ela tapar o vão
         a_ = next(c_ for c_ in p["coisas"] if c_["obj"] == "texas"); s = a_.get("tam", 1) * hq / 3.1; k = 1 if tl < .30 or int(tl / .09) % 2 else .0
         objs[0].location = (chao_x(a_["x"], a_.get("prof") or 0, wq), -.4 if a_.get("prof") is None else a_["prof"] * FUNDO_Y, zc + (960 - a_["y"]) / 1920 * hq if a_.get("prof") is None else .3 * s); objs[0].rotation_euler = (0, 0, .28); objs[0].scale = (s, s, s); return
+    if o["obj"] == "bola_neve" and o.get("mov") in ("cruza_dir", "cruza_esq", "vem"):  # jogada: 'cruza_dir' sai de (x, y) e cai do outro lado da linha; 'vem' nasce lá no fundo e bate em (x, y)
+        s = o.get("tam", 1) * hq / 3.1; perto = (chao_x(o["x"], 0, wq), -.34, zc + (960 - o["y"]) / 1920 * hq); lx = 3 * (o.get("rumo") or 110); longe = (chao_x(540 + lx, o.get("prof") or .5, wq), (o.get("prof") or .5) * FUNDO_Y, .1 if o["mov"] == "cruza_dir" else .75)
+        a_, b_ = (perto, longe) if o["mov"] == "cruza_dir" else (longe, perto); P_ = O.ES.anima_bola(objs[0], tl, d, o["mov"], o.get("q", 0), o.get("ate", 1), s, a_, b_, (.10 if o["mov"] != "cruza_dir" or o["y"] < 800 else .30) * hq)
+        if o["mov"] == "cruza_esq": P_ = O.ES.anima_bola(objs[0], tl, d, "vem", o.get("q", 0), o.get("ate", 1), s, (chao_x(540 + lx, .1, wq), .2, zc + .12 * hq), (perto[0], -dist * .55, perto[2]), .03 * hq)  # sai da pata do urso e passa rente à câmera
+        if tl < o.get("q", 0) * d and o["mov"] != "cruza_dir": objs[0].scale = (0, 0, 0); return
+        objs[0].location = tuple(P_); objs[0].rotation_euler = (0, 0, 0); objs[0].scale = (s, s, s); mancha(P_[0], P_[1], max(0, P_[2] - .2 * s), .5 * s); return
+    if o["obj"] in ("maquina_moeda", "centavo", "tomada"):
+        s = o.get("tam", 1) * hq / 3.1; pr_ = o.get("prof") or 0; x, y, z = chao_x(o["x"], pr_, wq), pr_ * FUNDO_Y, .3 * s; r = objs[0]; mov, q_, g_ = o.get("mov", "fica"), o.get("q", 0), 0
+        if o["obj"] == "maquina_moeda": dx, g_ = O.MQ.anima_maquina(r, mov, tl, d, q_, o.get("ate", 1), o.get("estrago") or 0); x += dx * s
+        elif o["obj"] == "centavo":
+            dz, g_ = O.MQ.anima_centavo(r, mov, tl, d, q_); z += dz * s; c_ = tl - q_ * d
+            if mov == "cai": z += max(0, 1 - max(0, c_) / .28) ** 1 * 1.1 * hq if c_ < .28 else .06 * hq * abs(S((c_ - .28) * 14)) * math.exp(-7 * (c_ - .28))
+            if mov == "vem": k = suaviza(tl / d * 1.2); y = 3.2 * (1 - k) + y * k; z += .04 * s * abs(S(tl * 10))
+            if mov == "surge": s *= back(c_) if c_ > 0 else 0
+        else:  # o plugue sai da tomada na hora q, num tranco
+            c_ = tl - q_ * d; k = 0 if mov == "fica" else 1 if mov == "aberta" else suaviza(c_ / .12); t_ = S(tl * 38) * .008 if mov != "fica" and k == 0 else 0; r.mexe2[0].location = (.0 + t_, -.10 - .24 * k, -.09 + .16 * k); r.mexe2[0].rotation_euler = (.5 * k, 0, .2 * k)
+        r.location = (x, y, z); r.rotation_euler = (0, g_, math.radians(o.get("rumo") or 0)); r.scale = (s, s, s); mancha(x, y, 0, .62 * s); return
+    if o["obj"] in ("porteiro", "pensamento"):
+        s = o.get("tam", 1) * hq / 3.1; pr_ = o.get("prof") or 0; x, y, z = chao_x(o["x"], pr_, wq), pr_ * FUNDO_Y, .3 * s; r = objs[0]; mov, q_, g_ = o.get("mov", "fica"), o.get("q", 0), 0
+        if o["obj"] == "porteiro":
+            dz, g_ = O.PT.anima_porteiro(r, mov, tl, d, q_); z += dz * s
+            if mov == "surge": z -= (1 - mola(max(0, tl - q_ * d))) * .7 * s
+        else:  # flutua em cima da cabeça do 1º ator e anda com ele; 'bate' = na hora q bate na parede de cima, cai e quica
+            y -= .46 * (mov == "fica" and pr_ == 0); a_ = p["atores"][0] if p["atores"] and mov != "fica" else None; c_ = tl - q_ * d; t_ = min(tl, q_ * d) if mov == "bate" else tl; am = a_.get("mov", "fica") if a_ else "fica"
+            if a_: ve = min(300, 640 / d) * (-1 if am.endswith("_esq") else 1) if am.startswith("anda") else 0; x, y = chao_x(a_.get("x", 540) + (t_ - d / 2) * ve, a_.get("prof") or 0, wq), (a_.get("prof") or 0) * FUNDO_Y
+            z = (o.get("y", 0) if 0 < o.get("y", 0) < 400 else 134 + 31 * s) / 100; g_ = .05 * S(tl * 5); z += .03 * S(tl * 4.2); achata = 1
+            if mov == "surge": s *= back(c_) if c_ > 0 else 0
+            if mov == "bate" and c_ > 0:  # pancada: achata na verga, escorrega e vai ao chão
+                achata = 1 - .45 * math.exp(-c_ / .07); cai = max(0, c_ - .10); ch = .24 * s; alto = z; z = max(ch, alto - 4.9 * cai * cai * 1.5); tq = math.sqrt(max(0, (alto - ch) / 7.35)); z += .16 * abs(S((cai - tq) * 9)) * math.exp(-5 * (cai - tq)) if cai > tq else 0; x -= (1 if ve >= 0 else -1) * min(.55, .9 * cai); g_ = -1.15 * (1 if ve >= 0 else -1) * min(1, cai / .45); r.mexe2[1].scale = (0, 0, 0)
+            r.mexe2[0].scale = (achata, 1, 1 + .35 * (1 - achata))
+            if mov == "espreme": k = math.exp(-((tl - q_ * d) / .28) ** 2); z -= .42 * k; r.mexe2[0].scale = (1 + .25 * k, 1, 1 - .38 * k)  # abaixa e se aperta para passar
+        r.location = (x, y, z); r.rotation_euler = (0, g_, math.radians(o.get("rumo") or 0)); r.scale = (s, s, s)
+        if o["obj"] == "porteiro": mancha(x, y, 0, .5 * s)
+        return
+    if o["obj"] == "urso":
+        s = o.get("tam", 1) * hq / 3.1; x, y = chao_x(o["x"], o.get("prof") or 0, wq), (o.get("prof") or 0) * FUNDO_Y; dz, g_ = O.ES.anima_urso(objs[0], o.get("mov", "fica"), tl, d, o.get("q", 0), o.get("ate", 1)); z = .3 * s
+        if o.get("mov") == "sobe": z -= (1 - mola(max(0, tl - o.get("q", 0) * d))) * .66 * s
+        if o.get("mov") == "vem": k = min(1, tl / d); x += (1 - k) * .5 * wq; z += .03 * s * abs(S(tl * 9)); g_ += .07 * S(tl * 9)
+        objs[0].location = (x, y, z + dz * s); objs[0].rotation_euler = (0, g_, math.radians(o.get("rumo") or 0)); objs[0].scale = (s, s, s); mancha(x, y, 0, .62 * s); return
     lm_ = getattr(objs[0], "lm", None)
     if lm_: faixa_lua(o, objs[0], p, tl, d); o = {**o, "q": 0, "ate": 1}
     t0 = o.get("q", 0) * d; dt = tl - t0; fim = o.get("ate", 1) * d
@@ -880,7 +922,7 @@ def coisa(o, objs, p, tl, d, wq, hq, zc, dist):
     if o["obj"] in FN.FEITOS: yaw = math.radians(o.get("rumo") or 0); z += mesa + (o["y"] == 1400 and mov == "flutua") * .12; dx_, dg_ = FN.anima(o, objs[0], tl, d); x += dx_ * s; gira += dg_; mov = "fica" if mov in ("abre", "aberta", "fecha", "treme", "gira", "escorrega", "acende", "encaixa", "entra", "volta", "balanca", "sobe") else mov
     if o["obj"] in FN.FEITOS and (o["obj"] == "onda" or o["y"] != 1400): z = zc + (960 - o["y"]) / 1920 * hq
     if o.get("rumo") is not None and o["obj"] == "mamute": yaw = math.radians(o["rumo"])
-    if o["obj"] in ("teia", "mourao", "arbusto", "cartaz", "porta", "relogio_vida", "estouro", "pegada", "calendario", "placa", "cofre", "preco", "conta_72", "cracha", "nota100", "livro_1494", "compras", "cao", "etiqueta_fio") or (o["obj"] == "mamute_velho" and mov in ("ataca", "bufa")): yaw = math.radians(o.get("rumo", 0))
+    if o["obj"] in ("teia", "mourao", "arbusto", "cartaz", "porta", "relogio_vida", "estouro", "pegada", "calendario", "placa", "cofre", "preco", "conta_72", "cracha", "nota100", "livro_1494", "compras", "cao", "etiqueta_fio", "placa_dia", "bandeira_eua") or (o["obj"] == "mamute_velho" and mov in ("ataca", "bufa")): yaw = math.radians(o.get("rumo", 0))
     if pe_ is not None: yaw += math.radians(o.get("rumo") or 0); EN.anima(objs[0], mov, tl, dt, d)
     bate = [.10, .32, .54, .76]  # pancadas do outro lado: a folha salta e a luz vaza
     if mov == "pancada": k = sum(math.exp(-7 * (tl - q * d)) * (1 if tl >= q * d else 0) for q in bate); x += S(tl * 70) * .006 * s * k * .3

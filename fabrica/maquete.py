@@ -54,7 +54,7 @@ NOTA_PRANCHETA = (
     "Todo número ou porcentagem dito na fala entra em 'numero' no plano em que é dito (o motor faz o bloco 3D no alto do quadro); nesse plano "
     "os objetos ficam no chão ou na mão, nunca no alto. O rosto do apresentador tem que ler no celular: ele fica de frente (vira entre -0.4 e 0.4), "
     "com prof até 0.2, e em quadro 'corpo' ou 'medio' na maioria dos planos; 'geral' só para mostrar o cenário ou dois atores. "
-    "Não ponha 'fumaca' na frente de um ator. Quando a fala diz que ele chuta, empurra ou pega um objeto, o objeto fica encostado nele "
+    "Não ponha 'fumaca' na frente de um ator. 'placa_dia' é uma placa grande de madeira com até 10 letras no 'rotulo' (estrago 1 = pernas altas, lê acima do ator; 5 = alta e com neve em cima): uma de cada lado, tam 1.4, prof 0.3, x 215 e 760, diz num olhar o que é cada lado. 'bola_neve': 'cruza_dir' sai de (x, y) e cai do outro lado; 'vem' chega do fundo e estoura em (x, y) na hora 'ate' (com 'leva_na_cabeca' e 'perde_chapeu' na mesma hora). 'urso' (em pé, de gorro): 'sobe' salta de um 'monte_neve' com uma bola na pata, 'ergue', 'ataca' joga na hora 'q', 'acena'. Quando a fala diz que ele chuta, empurra ou pega um objeto, o objeto fica encostado nele "
     "(x a no máximo 200 do x do ator, mesma prof). 'dinheiro' é um maço de notas com '$100' escrito. "
     "Tamanho é de verdade: 'tam' 1 é um objeto de 60 cm ao lado de um boneco de 1,5 m. Para mostrar escala, mude o tamanho na cena: "
     "o maior com tam 4 a 7 e 'atras', o menor com tam 0.5, e o ator com tam 0.4 a 0.6 ao lado do gigante. Coisas que crescem de uma cena "
@@ -103,12 +103,12 @@ def _ffmaquete() -> str:
     raise ErroFabrica("motor maquete: falta compilar maquete/ff (cargo build --release; com AVX2, RUSTFLAGS='-C target-cpu=x86-64-v3') ou definir FABRICA_FFMAQUETE")
 
 
-PRONTOS = {"mt_sala_mapas", "mt_fronteira", "mt_montanha", "ptm_cofre", "ptm_mercado", "ptm_biblioteca", "ptm_rua73", "mb_auditorio", "mb_corredor", "mb_cerebro", "cdc_cozinha", "cdc_oficina", "cdc_microondas", "cdc_lasanha", "tbf_bairro", "tbf_quintal", "tbf_rua", "tbf_campus", "tbf_ninho"}  # cenários de outros canais já no visual novo (a mesma lista de cena.py)
+PRONTOS = {"mt_sala_mapas", "mt_fronteira", "mt_montanha", "mt_estreito", "ptm_cofre", "ptm_mercado", "ptm_biblioteca", "ptm_rua73", "mb_auditorio", "mb_porta", "mb_corredor", "mb_cerebro", "cdc_cozinha", "cdc_oficina", "cdc_microondas", "cdc_lasanha", "tbf_bairro", "tbf_quintal", "tbf_rua", "tbf_campus", "tbf_ninho"}  # cenários de outros canais já no visual novo (a mesma lista de cena.py)
 
 
 def _novo(props: dict) -> bool:
     """todos os cenários do vídeo já foram refeitos com textura e luz de três pontos (a mesma regra de NOVO em cena.py)"""
-    return bool(props.get("planos")) and all(str(p.get("fundo", "")).startswith("ss_") or p.get("fundo") in PRONTOS for p in props["planos"])
+    return bool(props.get("planos")) and all(str(p.get("fundo", "")).startswith(("ss_", "palco_")) or p.get("fundo") in PRONTOS for p in props["planos"])
 
 
 def _h(t: float) -> str:

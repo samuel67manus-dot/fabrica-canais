@@ -198,6 +198,7 @@ class Boneco:
         ca = CR.DADOS.get("boneco") or {}; host = f["id"] == "host"; tg = ca.get("gola") if host else "fina" if ca else None; ol = ca.get("olho") or {}  # cara do canal: proporções, gola e rosto; vazia = o boneco de sempre
         s.quad = vazio(nome + "_quad", (0, 0, .46), s.raiz); s.cab = vazio(nome + "_cab", (0, 0, .50), s.quad)
         t, h, roupa = s.quad, s.cab, f["roupa"]
+        if f.get("pele") and f["roupa"] != "pelo" and not f.get("mascara"): cil(nome + "_pescoco", .060, .26, (0, .005, .455), mat(f["pele"], .5), pai=t, seg=24)  # sem pescoço a cabeça parecia solta do corpo (juiz, 01/01/2027)
         longo = roupa in ("manto", "vestido", "tunica", "quimono") and not f.get("estampa")
         barra = -.30 if roupa in ("manto", "vestido") else -.16 if longo else -.06
         pf = [(.12 if not longo else .25, barra), (.245 if longo else .165, barra + .04), (.178, .05), (.165, .18), (.14, .29), (.1, .37), (.05, .41)]
@@ -422,7 +423,8 @@ class Boneco:
             R = I * e @ np.array([l[:3] for l in Euler(r).to_matrix().l[:3]]); s.chapeu.rotation_mode = "QUATERNION"; tr = R[0, 0] + R[1, 1] + R[2, 2]
             w4 = math.sqrt(max(0, 1 + tr)) / 2; q4 = [w4] + [math.copysign(math.sqrt(max(0, 1 + 2 * R[i, i] - tr)) / 2, R[(i + 2) % 3, (i + 1) % 3] - R[(i + 1) % 3, (i + 2) % 3]) for i in range(3)]; m = math.sqrt(sum(x * x for x in q4)) or 1; s.chapeu.rotation_quaternion = Quaternion([x / m for x in q4])
         else: s.chapeu.rotation_mode = "XYZ"
-        if getattr(s, "gira_chapeu", None) and not chapeu: g_ = Euler(s.gira_chapeu); s.chapeu.rotation_euler = g_; p_ = V((0, 0, .29)); s.chapeu.location = V(s.chapeu0) + p_ - g_.to_matrix() @ p_  # a cartola balança em cima da cabeça
+        gc_ = getattr(s, "gira_chapeu", None) or ((-.34, 0, 0) if s.fig.get("cabelo") == "chapeu" else None)  # aba erguida: reta, ela tapava os olhos em todo pulo e em toda câmera alta
+        if gc_ and not chapeu: g_ = Euler(gc_); s.chapeu.rotation_euler = g_; p_ = V((0, 0, .29)); s.chapeu.location = V(s.chapeu0) + p_ - g_.to_matrix() @ p_  # a cartola balança em cima da cabeça
         else: s.chapeu.rotation_euler = s.chapeu_r0  # a do capacete é inclinada
         maos = []; pt_ = getattr(s, "na_ponta", 0); longo = s.fig["roupa"] in ("manto", "vestido", "tunica", "quimono")
         if pt_: s.raiz.location.z += .15 * S(pt_) * e  # na ponta dos pés: o corpo sobe e só o bico do sapato fica no chão

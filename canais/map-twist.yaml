@@ -79,7 +79,7 @@ motor_25d:               # 22/12: motor de animação 2.5D do canal (fabrica/orb
     acabamento: {verniz: 0.15, aspereza: 1.35}
     luz: {chave: 1.15, contra: 0.45, rosto: 0.9, ambiente: 1.15, maciez: 0.5, cor_chave: "#FFE9BE", cor_contra: "#FFF2D0", tinge: 0.6}
     cor: {contraste: 1.0, saturacao: 0.96, temperatura: 6100, mistura: 0.6, luzes: [0.02, 0.01, -0.02], vinheta: null}
-  cenarios: [mt_sala_mapas, mt_fronteira, mt_vila, mt_ilha, mt_montanha]
+  cenarios: [mt_sala_mapas, mt_estreito, mt_fronteira, mt_vila, mt_ilha, mt_montanha]
   direcao: >
     O mapa ganha corpo: a fronteira é uma linha no chão que a Pina cruza, pula ou pisa em cima (um pé em cada país).
     Mostre o lugar com 'mapa', 'globo', 'pino' e 'bandeira' (cor do país). A sala de mapas explica; a estrada,

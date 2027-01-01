@@ -332,6 +332,7 @@ def versao_anterior(rot: Roteiro) -> str:
 
 # 28/12: padrão de roteiro dos canais com `etapas: true`; o texto fica fora do repositório público (config.regra)
 PADRAO_85 = regra("padrao_85")
+PALCO = regra("palco")  # 01/01/2027: roteiro pensado para ser mostrado (um lugar, um objeto, um gesto por frase); texto fora do repositório
 
 
 def palavras_por_segundo(canal: dict) -> float:
@@ -373,7 +374,7 @@ def _pedido(canal: dict, pauta: str, contexto_analise: str, feedback: str) -> st
            "('Trillion seconds ago, mammoths'), e sem palavra inventada" if regras_novas(canal) else "")
         + f". Cada cena: até {orcamento(canal)['cena']} palavras. "
         f"Roteiro acima disso é reprovado sem leitura.\n"
-        + (PADRAO_85 + _modelo(canal) if regras_novas(canal) else "") +
+        + (PADRAO_85 + _modelo(canal) + (PALCO and "\n" + PALCO + "\n") if regras_novas(canal) else "") +
         f"Pauta: {pauta}\n"
     )
     extras = [t for t in canal.get("cenas_extras", []) if t in EXTRAS]

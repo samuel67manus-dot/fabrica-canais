@@ -2,6 +2,9 @@
 import random
 import mapas
 import lua_mapa as LM
+import estreito as ES
+import maquina as MQ
+import porteiro as PT
 import precos as PV
 import forno as FN
 import mentes as MT
@@ -627,6 +630,42 @@ def _folha_mapa(r, c, nome=None, estrago=0): LM.folha_mapa(r, c, nome, estrago)
 def _alce(r, c, estrago=0): LM.alce(r, c, estrago)
 
 
+def _placa_dia(r, c, nome=None, estrago=0): ES.placa_dia(r, c, nome, estrago)
+
+
+def _monte_neve(r, c): ES.monte_neve(r, c)
+
+
+def _bandeira_eua(r, c): ES.bandeira_eua(r, c)
+
+
+def _bola_neve(r, c): ES.bola_neve(r, c)
+
+
+def _urso(r, c): ES.urso(r, c)
+
+
+def _porteiro(r, c): PT.porteiro(r, c)
+
+
+def _pensamento(r, c, nome=None): PT.pensamento(r, c, nome)
+
+
+def _casa_moeda(r, c): MQ.casa_moeda(r, c)
+
+
+def _pilha_moedas(r, c): MQ.pilha_moedas(r, c)
+
+
+def _maquina_moeda(r, c, nome=None, estrago=0): MQ.maquina(r, c, nome, estrago)
+
+
+def _tomada(r, c, estrago=0): MQ.tomada(r, c, estrago)
+
+
+def _centavo(r, c, estrago=0): MQ.centavo(r, c, estrago)
+
+
 def _holofote_vivo(r, c): MT.holofote_vivo(r, c)
 
 
@@ -879,9 +918,9 @@ def etiqueta(r, s, cor):
 def faz(nome, cor, pai, rotulo=None, estrago=0, andou=None):
     """monta o objeto sob um vazio novo; nome fora da lista vira uma caixa de papelão (nunca quebra o vídeo)"""
     r = vazio("o_" + nome, pai=pai); r.rotation_mode = "XYZ"
-    FEITOS.get(nome, FEITOS.get(PARECIDOS.get(nome, ""), _caixa))(r, cor, *([estrago] if nome in ("porta", "belgica", "texas", "alasca_chao", "vao_maior", "placa", "alce", "cofre", "cao", "corvo", "filhote", "mae_corvo", "cartaz", "plateia_viva") else [rotulo, estrago] if nome in ("lua_mapa", "folha_mapa", "preco") or nome in FN.FEITOS else [estrago] if nome == "relogio" and estrago else [rotulo] if nome in ("pais", "bando", "letreiro", "bloco", "compras") else []))
+    FEITOS.get(nome, FEITOS.get(PARECIDOS.get(nome, ""), _caixa))(r, cor, *([estrago] if nome in ("porta", "belgica", "texas", "alasca_chao", "vao_maior", "placa", "alce", "tomada", "centavo", "cofre", "cao", "corvo", "filhote", "mae_corvo", "cartaz", "plateia_viva") else [rotulo, estrago] if nome in ("lua_mapa", "folha_mapa", "preco", "placa_dia", "maquina_moeda") or nome in FN.FEITOS else [estrago] if nome == "relogio" and estrago else [rotulo] if nome in ("pais", "pensamento", "bando", "letreiro", "bloco", "compras") else []))
     r.nome_obj = nome
-    if rotulo and nome not in ("corvo", "filhote", "mae_corvo", "letreiro", "bloco", "bando", "rede", "cabo", "plateia_viva", "pais", "alasca", "lua_mapa", "folha_mapa", "preco", "compras") and nome not in FN.FEITOS: etiqueta(r, rotulo, cor)
+    if rotulo and nome not in ("corvo", "filhote", "mae_corvo", "letreiro", "bloco", "bando", "rede", "cabo", "plateia_viva", "pais", "alasca", "lua_mapa", "folha_mapa", "preco", "compras", "placa_dia", "maquina_moeda", "pensamento") and nome not in FN.FEITOS: etiqueta(r, rotulo, cor)
     if rotulo and nome == "alasca": mapas.cara_alasca(r)
     if nome == "relogio" and isinstance(andou, str): rastro_volta(r, float(andou[5:] or 1)); andou = None
     if nome in ("relogio", "mamute_velho") and andou and andou > .02: q = r.mexe["medalha"] if nome != "relogio" and "medalha" in r.mexe else r; q = getattr(r, "medalhao", q); fatia_tempo(q, andou) if andou < .98 else volta_completa(q)

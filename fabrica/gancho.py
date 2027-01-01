@@ -51,7 +51,7 @@ def escolher(canal: dict, pauta: str, contexto: str, pasta: Path, local: bool = 
     for rodada in range(1, RODADAS + 1):
         try:
             prop = juiz._chamar(base + f"Escreva {CANDIDATOS} aberturas diferentes, no idioma do canal." + feedback,
-                                ESCRITOR + ("\n\n" + pac_e.texto if pac_e.texto else ""), Ganchos, pasta / "gancho-escritor", local, False,
+                                ESCRITOR + (roteiro.PALCO and "\n\nA abertura já traz o palco, o objeto e o gesto do vídeo inteiro:\n" + roteiro.PALCO) + ("\n\n" + pac_e.texto if pac_e.texto else ""), Ganchos, pasta / "gancho-escritor", local, False,
                                 "escritor de ganchos")
             cands = [g for g in prop.ganchos if 0 < roteiro._palavras(g.fala) <= limite and g.fala.strip()[-1:] in ".!?"]
             if not cands:

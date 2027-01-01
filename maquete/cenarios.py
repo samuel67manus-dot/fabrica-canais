@@ -474,6 +474,12 @@ def mt_ilha(r):
     return dict(ceu="#8fd0f2", fora=True, luzes=[])
 
 
+def mt_estreito(r):
+    """gelo do mar entre as duas ilhas Diomedes, com a linha da data no meio"""
+    import estreito
+    return estreito.mt_estreito(r)
+
+
 def mt_montanha(r):
     """neve e picos do Alasca: chão de neve, montanhas facetadas, pinheiros nevados"""
     plano("neve", 60, 60, (0, 20, 0), mat("#eef6ff", .6, tex="neve"), r)
@@ -512,6 +518,12 @@ def mb_auditorio(r):
         for q in range(3): caixa("painel", (.86, .12, .86), (k * .96, 6.46, 2.6 + q * .96), mat(("#7a4fd8", "#e2447f", "#3a9fd8", "#8f5fe0")[(k * 3 + q * 2) % 4], .85, tex="pano"), .08, r)
     for x in (-2.1, 0, 2.1): torno("cupula", [(.06, .22), (.1, .2), (.30, 0), (.29, -.01), (.08, .17)], Ou, (x, 4.2, 4.5), pai=r, seg=32); cil("fio", .012, 2, (x, 4.2, 5.7), mat("#2a1c4a", .5), pai=r, seg=8); esfera("lampada", .10, (x, 4.2, 4.52), mat("#fff0c0", .3, emite=2.2), pai=r, seg=16)
     return dict(ceu="#5a3aa8", luzes=[("ponto", (-1.8, 3.0, 3.6), "#ffd0a0", 7), ("ponto", (1.8, 3.0, 3.6), "#ff9ac8", 7)])
+
+
+def mb_porta(r):
+    """quarto de um lado, cozinha do outro, e a passagem baixa no meio, vista em corte"""
+    import porteiro
+    return porteiro.mb_porta(r)
 
 
 def mb_corredor(r):
