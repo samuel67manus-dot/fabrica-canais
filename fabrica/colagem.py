@@ -818,7 +818,9 @@ def capa(canal: dict, rot: Roteiro, creditos: dict) -> dict:
 
 # ---------- a semana ----------
 def proxima_data(canal: dict, hoje: date) -> date:
-    return hoje + timedelta(days=(int(canal["colagem"]["dia_semana"]) - hoje.weekday() - 1) % 7 + 1)
+    """O próximo dia de vídeo longo, nunca antes de `comeca`: a semana anterior é do piloto, feito à mão."""
+    d = hoje + timedelta(days=(int(canal["colagem"]["dia_semana"]) - hoje.weekday() - 1) % 7 + 1)
+    return max(d, date.fromisoformat(str(canal["colagem"]["comeca"])))
 
 
 def agenda(canal: dict, dia: date) -> dict[str, datetime]:
@@ -861,6 +863,7 @@ def produzir(slug: str, dia: date, tema: str | None = None, ate: str = "") -> di
 
     def etapa(nome: str) -> bool:
         nonlocal marca
+        print(f"[colagem] limite do Claude: {limite.usado()}", flush=True)
         print(f"[colagem] {slug} {dia}: {nome} em {(time.time() - marca) / 60:.1f} min", flush=True)
         marca = time.time()
         return ate == nome
@@ -1047,6 +1050,7 @@ def cmd(args) -> int:
     if not args.sem_espera and (m := limite.motivo(novos=True)):
         print(f"[colagem] {args.canal} {dia}: não começo agora: {m}", flush=True)
         return 0
+    print(f"[colagem] limite do Claude no começo: {limite.usado()}", flush=True)
     try:
         publicar(args.canal, dia, produzir(args.canal, dia, args.tema or None, args.ate), args.real)
     except limite.LimiteClaude as e:
