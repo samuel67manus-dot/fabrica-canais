@@ -1303,7 +1303,7 @@ def test_episodios_da_serie_estao_completos():
     assert eps
     for n, arq in eps.items():
         ep = json.loads(arq.read_text(encoding="utf-8"))
-        assert len(ep["titulo"]) <= 100 and f"#{n}" in ep["titulo"] and ep["descricao"] and ep["tags"] and ep["hashtags"]
+        assert len(ep["titulo"]) <= 100 and (serie.em_teste("os-sem-manual", n) or f"#{n}" in ep["titulo"]) and ep["descricao"] and ep["tags"] and ep["hashtags"]
         P = ep["planos"]
         assert P[0].get("b") == 1
         assert [p["b"] for p in P if p.get("b")] == sorted(p["b"] for p in P if p.get("b"))
@@ -1346,7 +1346,7 @@ def test_serie_abre_o_tempo_da_luta_sem_narracao(monkeypatch, tmp_path):
 def test_episodios_da_serie_passam_no_validador():
     from fabrica import serie
     for n, arq in serie.episodios("os-sem-manual").items():
-        assert serie.validar_episodio(json.loads(arq.read_text(encoding="utf-8")), "os-sem-manual") == [], n
+        assert serie.validar_episodio(json.loads(arq.read_text(encoding="utf-8")), "os-sem-manual", n) == [], n
 
 
 def test_validador_da_serie_pega_vocabulario_inventado():

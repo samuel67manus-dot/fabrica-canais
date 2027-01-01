@@ -24,6 +24,8 @@ estilo: >
 checar_fatos: false        # ficção
 aprovacao_humana: false
 publicar: true             # dono, 22/12/2026: "Juntar e ligar"
+# 01/01/2027: teste 'premissa' (fabrica/serie.py), do ep. 15 ao 20. Desfazer: apagar a linha abaixo
+formato_teste: {nome: premissa, episodios: [15, 20]}
 escrever_episodios: true   # dono, 23/12/2026: "pode ligar o sim dos sem manual"; do ep. 4 em diante a fábrica escreve
 youtube:
   channel_id: UCygJi0-xaoETaN-inQ1iv1Q
