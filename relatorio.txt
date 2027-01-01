@@ -1,0 +1,16 @@
+preparo: 73 s
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Mem:              15           1           4           0          10          14
+/dev/root       145G   67G   79G  46% /
+[voxcpm] pronto em 20 s (bfloat16)
+[voxcpm] 2.2 s de fala em 28 s, conferência 1.00 (tentativa 1)
+[voxcpm] 4.3 s de fala em 68 s, conferência 1.00 (tentativa 1)
+[voxcpm] 3.4 s de fala em 54 s, conferência 0.97 (tentativa 1)
+[voxcpm] 3.5 s de fala em 57 s, conferência 0.98 (tentativa 1)
+[voxcpm] 3.5 s de fala em 57 s, conferência 1.00 (tentativa 1)
+[voxcpm] 4.2 s de fala em 68 s, conferência 0.96 (tentativa 1)
+[voxcpm] 3.4 s de fala em 54 s, conferência 0.93 (tentativa 1)
+[voz] VoxCPM2: 7 de 7 falas novas em 411 s
+1ª narração: 411 s para 25.8 s de vídeo
+2ª volta, nada mudou: 0 s para 25.8 s de vídeo
+memória: 11435532 KB
