@@ -342,3 +342,17 @@ def test_manhattan_monta_e_leva_o_credito_para_a_descricao():
     d = publicar_youtube.corpo({"idioma": "en", "youtube": {}}, meta, datetime(2027, 1, 9, tzinfo=timezone.utc))["snippet"]["description"]
     assert "OpenStreetMap contributors" in d and "sqcgl" in d
     assert orbita_fatos.creditos(None) == []
+
+
+def test_gestos_na_palavra_existem_no_motor_com_o_pe_plantado_e_os_dois_lados():
+    """02/01/2027: os nomes que a prancheta pode pedir têm que existir no motor; o gesto parado no lugar não pode patinar"""
+    from fabrica import orbita_fatos as o
+    cod = ("import sys, json; sys.path.insert(0, 'maquete'); import boneco as B; from kit import V, Matrix\n"
+           "pe = lambda f, i: V(tuple(v * .46 for v in f[:3])) + B._q(f[3:7]).to_matrix() @ V(((i * 2 - 1) * .085, 0, -.02)) + V(f[17 + 16 * i:20 + 16 * i]) * .4\n"
+           "anda = {n: max((pe(f, i) - pe(B.MOV[n][0], i)).length for f in B.MOV[n] for i in (0, 1)) for n in ('olha_relogio', 'aponta_dir', 'aponta_esq', 'escuta_dir', 'escuta_esq', 'solta')}\n"
+           "print(json.dumps([sorted(B.MOV), anda]))")
+    x = subprocess.run([sys.executable, "-c", cod], cwd=RAIZ, capture_output=True, text=True); assert x.returncode == 0, x.stderr[-400:]
+    nomes, anda = json.loads(x.stdout)
+    assert set(o.Acao.model_json_schema()["properties"]["nome"]["enum"]) <= set(nomes)
+    assert max(anda.values()) < .01, anda
+    assert all(n in maquete.NOTA_PRANCHETA for n in anda) and "olha_relogio" not in str(o.Prancheta25D.model_json_schema())

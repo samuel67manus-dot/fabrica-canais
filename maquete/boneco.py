@@ -31,6 +31,16 @@ ATRASO = {"mx": -.05, "my": -.05, "pal": -.02, "pal2": -.02, "sob": -.02, "v": 0
 
 
 MOV = json.loads((RAIZ / "maquete/movimentos.json").read_text(encoding="utf-8"))  # captura de atuação CC0 (ver importa_movimentos.py)
+MOV.update({k: v for k, v in json.loads((RAIZ / "maquete/gestos.json").read_text(encoding="utf-8")).items() if k[0] != "_"})  # gestos com motivo (relógio, apontar, escutar, soltar), MIT: ver importa_gestos.py
+
+
+def espelha(m):
+    """o mesmo movimento virado para o outro lado da tela"""
+    v, q = (lambda a: [-a[0], a[1], a[2]]), (lambda a: [a[0], -a[1], -a[2], a[3]]); lado = lambda g: [*v(g[:3]), *v(g[3:6]), *v(g[6:9]), *v(g[9:12]), *q(g[12:16])]
+    return [[*v(f[:3]), *q(f[3:7]), *q(f[7:11]), *lado(f[27:43]), *lado(f[11:27])] for f in m]
+
+
+MOV["aponta_esq"], MOV["escuta_dir"] = espelha(MOV["aponta_dir"]), espelha(MOV["escuta_esq"])
 LACO = {"sentado", "empurra_forte", "agachado", "agachado_anda", "corre", "trota", "debate", "danca_solta", "anda_calmo", "conversa"}  # estes repetem; os outros param no último quadro
 
 

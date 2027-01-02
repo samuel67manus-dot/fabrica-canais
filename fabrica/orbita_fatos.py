@@ -61,7 +61,8 @@ class CoisaFato(Coisa):
 class Acao(BaseModel):
     """movimento de corpo inteiro capturado de ator (só no 3D): por cima da pose, o rosto continua vindo de 'chaves'"""
     nome: Literal["cai", "leva_no_peito", "leva_na_cabeca", "empurra_forte", "senta", "sentado", "rola", "ajoelha", "agachado", "agachado_anda", "mexe", "pega", "corre", "trota",
-                  "pula", "aterrissa", "debate", "soca", "danca_solta", "joga_as_maos", "anda_calmo", "conversa"] = Field(description="cai = despenca de costas e fica no chão; leva_no_peito e leva_na_cabeca = tranco; debate = braços e pernas no ar.")
+                  "pula", "aterrissa", "debate", "soca", "danca_solta", "joga_as_maos", "anda_calmo", "conversa",
+                  "olha_relogio", "aponta_dir", "aponta_esq", "escuta_dir", "escuta_esq", "solta"] = Field(description="cai = despenca de costas e fica no chão; leva_no_peito e leva_na_cabeca = tranco; debate = braços e pernas no ar.")
     q: float = Field(0, ge=0, le=1, description="quando começa (0 a 1 do plano)")
     ate: float = Field(1, ge=0, le=1, description="quando volta para a pose")
     vel: float = Field(1, ge=.2, le=3)
