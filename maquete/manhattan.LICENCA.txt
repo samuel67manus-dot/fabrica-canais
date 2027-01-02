@@ -1,0 +1,6 @@
+manhattan.npz é um banco de dados derivado do OpenCities (places/us/new-york, commit f11e77e), sob a mesma licença:
+Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+Mudanças: recorte de 2,6 x 3 km, giro para a malha das ruas, contornos simplificados, prédios viram prismas.
+Crédito: Map: OpenCities (opencities.dev), © OpenStreetMap contributors, data under the ODbL. Alturas: NYC OTI.
+Empire State Building 3D model: sqcgl, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ (mudança: recolorido).
+O vídeo feito com ele é nosso; quem usar o arquivo de dados mantém esta licença.

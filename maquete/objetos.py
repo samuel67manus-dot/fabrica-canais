@@ -9,6 +9,7 @@ import veados as VE
 import maquina_cola as MC
 import tunel as TU
 import porteiro as PT
+import cidade as CI
 import precos as PV
 import forno as FN
 import mentes as MT
@@ -631,6 +632,9 @@ def _lua_mapa(r, c, nome=None, estrago=0): LM.lua_mapa(r, c, nome, estrago)
 def _folha_mapa(r, c, nome=None, estrago=0): LM.folha_mapa(r, c, nome, estrago)
 
 
+def _manhattan(r, c, estrago=0): CI.manhattan(r, c, estrago)
+
+
 def _alce(r, c, estrago=0): LM.alce(r, c, estrago)
 
 
@@ -937,7 +941,7 @@ def etiqueta(r, s, cor):
 def faz(nome, cor, pai, rotulo=None, estrago=0, andou=None):
     """monta o objeto sob um vazio novo; nome fora da lista vira uma caixa de papelão (nunca quebra o vídeo)"""
     r = vazio("o_" + nome, pai=pai); r.rotation_mode = "XYZ"
-    FEITOS.get(nome, FEITOS.get(PARECIDOS.get(nome, ""), _caixa))(r, cor, *([estrago] if nome in ("porta", "belgica", "texas", "alasca_chao", "vao_maior", "placa", "alce", "tomada", "centavo", "cofre", "cao", "corvo", "filhote", "mae_corvo", "cartaz", "plateia_viva") else [rotulo, estrago] if nome in ("lua_mapa", "folha_mapa", "preco", "placa_dia", "maquina_moeda", "neve_dobra", "veados", "maquina_cola", "tunel") or nome in FN.FEITOS else [estrago] if nome == "relogio" and estrago else [rotulo] if nome in ("pais", "pensamento", "bando", "letreiro", "bloco", "compras") else []))
+    FEITOS.get(nome, FEITOS.get(PARECIDOS.get(nome, ""), _caixa))(r, cor, *([estrago] if nome in ("porta", "belgica", "texas", "alasca_chao", "vao_maior", "placa", "alce", "manhattan", "tomada", "centavo", "cofre", "cao", "corvo", "filhote", "mae_corvo", "cartaz", "plateia_viva") else [rotulo, estrago] if nome in ("lua_mapa", "folha_mapa", "preco", "placa_dia", "maquina_moeda", "neve_dobra", "veados", "maquina_cola", "tunel") or nome in FN.FEITOS else [estrago] if nome == "relogio" and estrago else [rotulo] if nome in ("pais", "pensamento", "bando", "letreiro", "bloco", "compras") else []))
     r.nome_obj = nome
     if rotulo and nome not in ("corvo", "filhote", "mae_corvo", "letreiro", "bloco", "bando", "rede", "cabo", "plateia_viva", "pais", "alasca", "lua_mapa", "folha_mapa", "preco", "compras", "placa_dia", "maquina_moeda", "neve_dobra", "veados", "maquina_cola", "tunel", "pensamento") and nome not in FN.FEITOS: etiqueta(r, rotulo, cor)
     if rotulo and nome == "alasca": mapas.cara_alasca(r)

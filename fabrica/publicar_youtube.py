@@ -53,7 +53,7 @@ def corpo(canal: dict, meta: dict, quando: datetime) -> dict:
     from .render import CREDITO_LOTTIE
 
     lottie = CREDITO_LOTTIE if meta.get("emoji_animado") else None
-    for extra in (canal.get("rodape"), (canal.get("musica") or {}).get("credito"), lottie):
+    for extra in (canal.get("rodape"), (canal.get("musica") or {}).get("credito"), lottie, *(meta.get("creditos") or [])):
         if extra:
             descricao += "\n" + extra
     return {

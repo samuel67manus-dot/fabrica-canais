@@ -263,6 +263,14 @@ def tem_palco(canal: dict) -> bool:
 LADOS = ("esquerda", "direita")
 
 
+CREDITOS = {"manhattan": "Map: OpenCities (opencities.dev), © OpenStreetMap contributors, data under the ODbL. Empire State Building model: sqcgl, CC BY 4.0."}
+
+
+def creditos(pr) -> list[str]:
+    """crédito obrigatório de dado de terceiro usado na prancheta; vai na descrição do vídeo"""
+    return [t for o, t in CREDITOS.items() if pr and any(c.obj == o for p in pr.planos for c in getattr(p, "coisas", ()))]
+
+
 def direcao(dia) -> dict:
     """Variedade do dia (câmeras, poses, passagem, estilo do número) com a roda das lendas; cor e cenário são do canal."""
     d = orbita.direcao(dia)

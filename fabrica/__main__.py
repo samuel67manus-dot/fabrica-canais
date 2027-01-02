@@ -562,7 +562,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                     elif problemas:
                         feedback = "vídeo reprovado na checagem: " + "; ".join(problemas)
                     elif rascunho:
-                        melhor = (None, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short", abre=pr25.planos[0].fundo if pr25 else None))
+                        melhor = (None, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short", creditos=orbita_fatos.creditos(pr25), abre=pr25.planos[0].fundo if pr25 else None))
                         break
                     else:
                         try:
@@ -573,13 +573,13 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                         except ErroFabrica as e:
                             log(f"[volta {volta}] juiz indisponível ({e}); o vídeo fica guardado até ele responder")
                             if melhor is None:  # sem juiz não dá para comparar: fica a melhor já julgada, se houver
-                                melhor = (-1.0, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short", abre=pr25.planos[0].fundo if pr25 else None))
+                                melhor = (-1.0, dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=None, metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short", creditos=orbita_fatos.creditos(pr25), abre=pr25.planos[0].fundo if pr25 else None))
                             historico.append({"volta": volta, "juiz": "indisponivel"})
                             break
                         log(f"[volta {volta}] juiz {ver.nota}/10" + (f" ({'; '.join(ver.problemas)})" if ver.problemas else ""))
                         historico.append({"volta": volta, "nota_juiz": ver.nota, "problemas": ver.problemas})
                         dados = dict(rot=rot, cenas=cenas, duracao=duracao, nota=nota, motivos=motivos, juiz=ver.model_dump(),
-                                     metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short", abre=pr25.planos[0].fundo if pr25 else None)
+                                     metodo=(nome3d if em_maquete else "orbita-25d") if pr25 else "short", creditos=orbita_fatos.creditos(pr25), abre=pr25.planos[0].fundo if pr25 else None)
                         if melhor_que(ver.nota, ver.erro_de_fato, melhor):
                             melhor, sem_subir = (ver.nota, dados), 0
                             shutil.copy(video, pasta / "melhor.mp4")
@@ -634,7 +634,8 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
             **({"escrita": "nova"} if config.escrita_nova(canal) else {}),
             **({"som": som} if som else {}),
             **({"etapas": notas_etapas} if em_etapas else {}),
-            "emoji_animado": any(lottie_do_emoji(c.icone) for c in rot.cenas), "metodo": d.get("metodo", "short")}
+            "emoji_animado": any(lottie_do_emoji(c.icone) for c in rot.cenas), "metodo": d.get("metodo", "short"),
+            **({"creditos": d["creditos"]} if d.get("creditos") else {})}
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     # pedido dele (19/12): nota baixa ou skill faltando não seguram o vídeo; segue o melhor. Juiz fora do ar segura (01/01)
     # e fica registrado no meta.json. Só o canal com aprovacao_humana (casos reais) espera o ok.

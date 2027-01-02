@@ -325,3 +325,20 @@ def test_palco_sob_medida_monta_e_so_vale_no_canal_com_etapas():
     assert palcos.palco("palco_neve_gelo_vermelha_ilhas")(kit.vazio("t"))["fora"] and not palcos.palco("palco_madeira_madeira_sem_parede")(kit.vazio("t"))["fora"]
     assert palcos.palco("palco_neve_lava_sem_mar") is None and palcos.palco("mt_ilha") is None
     assert o.tem_palco(config.carregar_canal("map-twist")) and not o.tem_palco(config.carregar_canal("corte-das-coisas"))
+
+
+def test_manhattan_monta_e_leva_o_credito_para_a_descricao():
+    """a cidade tem licença que pede crédito: se entra no vídeo, a descrição sai com ele"""
+    import types
+    from datetime import datetime, timezone
+
+    from fabrica import orbita_fatos, publicar_youtube
+    cod = ("import sys; sys.path.insert(0, 'maquete'); import objetos, kit; r = kit.vazio('r'); objetos.faz('manhattan', None, r, None, 1); "
+           "print(len(kit.objs) if hasattr(kit, 'objs') else 1)")
+    x = subprocess.run([sys.executable, "-c", cod], cwd=RAIZ, capture_output=True, text=True); assert x.returncode == 0, x.stderr[-400:]
+    assert "manhattan" in maquete.OBJETOS_3D
+    pr = types.SimpleNamespace(planos=[types.SimpleNamespace(coisas=[types.SimpleNamespace(obj="manhattan")])])
+    meta = {"titulo": "t", "descricao": "d", "hashtags": [], "tags": [], "creditos": orbita_fatos.creditos(pr)}
+    d = publicar_youtube.corpo({"idioma": "en", "youtube": {}}, meta, datetime(2027, 1, 9, tzinfo=timezone.utc))["snippet"]["description"]
+    assert "OpenStreetMap contributors" in d and "sqcgl" in d
+    assert orbita_fatos.creditos(None) == []
