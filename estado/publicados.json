@@ -871,7 +871,7 @@
       }
     },
     "2027-01-03": {
-      "abre_em": "cdc_oficina",
+      "abre_em": "cdc_cozinha",
       "animacao": {
         "botao": "palavras_plano",
         "braco": "+",
@@ -886,35 +886,46 @@
       "cenas_tipos": [
         "gancho",
         "lista",
-        "passos",
         "numero",
         "passos",
         "lista",
-        "comparacao",
         "revelacao",
         "passos",
         "final"
       ],
-      "duracao": 35.117,
+      "conferencia": {
+        "motivo": "pronto",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 34.534,
       "estrutura": "Erro comum: o jeito que quase todo mundo usa errado e por quê",
       "foco": "corpo-humano",
       "guardado": null,
       "juiz_problemas": [
-        "0 s (q00): o objeto certo está aberto e o título se lê inteiro, mas Dona Lupa puxa o ar, com as mãos longe do dedo. Quem vê mudo não entende de imediato que o gesto é estalar o dedo. O dedo também ocupa só o canto inferior direito, e o buraco, que é a surpresa, fica pequeno.",
-        "3,7-6,6 s: 'Só que quem ouve o estalo jura que um osso bateu no outro' fala de uma terceira pessoa. O gancho abriu com 'você' e o erro comum deveria ser do espectador. É uma ligação morna no trecho em que o público do canal mais sai.",
-        "9e 15,3-16 s (q05): a fala diz que puxaram o dedo 'com um cabo', mas Dona Lupa está de braços cruzados no peito e a ponta do cabo fica solta ao lado dela. O puxão não se lê. O plano também repete a ação da cena anterior (13,3 s)."
+        "9b 0 s (q00): a airfryer está grande e o título 'AIRFRYER CHEIA, BATATA MOLE' é legível, mas as batatas no centro da cesta estão retas, amarelas e pontudas, com cara de crocantes. Só duas pontas escuras caem na borda. Quem vê mudo lê 'batata mole' e vê batata boa.",
+        "0 s (q00): a surpresa mais forte do vídeo, 'vira panela de vapor', não aparece no quadro 0. O título do gancho só diz o resultado que quem usa airfryer já conhece.",
+        "3,1 s (q01): a batata mole, prova do gancho, fica na frente do rosto do neto e se mistura com ele. A forma em arco é difícil de reconhecer como batata frita."
       ],
       "juiz_versao": "v1",
       "mecanismo_gancho": "cenario_voce",
       "nota": 10.0,
-      "nota_juiz": 8.1,
-      "palavra_chave": "estalar dedo",
-      "pauta": "Por dentro do dedo que estala: o barulho vem de um vazio que se abre na junta, não do osso",
+      "nota_juiz": 7.8,
+      "palavra_chave": "airfryer",
+      "pauta": "Como a airfryer funciona (ar quente em alta velocidade, não fritura)",
       "roteiro_por": "claude-code",
       "skills_faltando": [],
+      "som": "novo",
       "status": "pronto",
-      "titulo": "Estalar dedo abre um buraco entre os ossos",
-      "voltas": 5
+      "titulo": "Airfryer lotada vira panela de vapor (e a batata murcha)",
+      "voltas": 4,
+      "youtube": {
+        "agendado_para": "2027-01-03T21:39:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "lqT8gf28XZY",
+        "ok": true,
+        "url": "https://youtube.com/shorts/lqT8gf28XZY"
+      }
     },
     "2027-01-04": {
       "abre_em": "cdc_cozinha",
@@ -4972,7 +4983,7 @@
       }
     },
     "2027-01-03": {
-      "abre_em": "tbf_quarto",
+      "abre_em": "tbf_quintal",
       "animacao": {
         "botao": "palavras_plano",
         "braco": "+",
@@ -4986,36 +4997,49 @@
       "braco": "B",
       "cenas_tipos": [
         "gancho",
+        "passos",
+        "numero",
         "comparacao",
-        "passos",
-        "mascote",
         "revelacao",
-        "lista",
+        "revelacao",
+        "mascote",
         "passos",
-        "passos",
-        "lista",
+        "revelacao",
         "final"
       ],
-      "duracao": 38.895,
+      "conferencia": {
+        "motivo": "pronto",
+        "refeito": true,
+        "tentativas": 1
+      },
+      "duracao": 39.62,
       "estrutura": "POV: você é o objeto/animal e conta o que sente, na 2ª pessoa",
       "foco": "bichos-comuns",
       "guardado": null,
       "juiz_problemas": [
-        "7b/9e, 2,0 a 4,1 s (q01, 3,5 s): o rato some justamente na segunda metade do gancho. A tela só tem o Bit e a cientista parados, de frente, com cara neutra. As ondas da risada aparecem cortadas atrás da cabeça da cientista e parecem uma alça ou um rabo. No mudo, 'humans can't hear it' não se entende.",
-        "7b, 6,4 a 11,1 s (q02 e q03): pela lista de cenas e pelos quadros, são três planos seguidos sem o rato (orelha, pulo no campo, microfone). Somado ao plano de 2,0 s, o protagonista fica fora da tela por cerca de 7 dos 11 primeiros segundos, o trecho em que o canal mais perde gente. Isso também enfraquece o POV 'você é o rato'.",
-        "9e, 14,1 s (q04): a fala é 'just a reflex?', mas o martelo aparece na frente do peito e do ombro do Bit, e as pernas estão dobradas e escondidas. Nesse quadro não se vê joelho nem perna subindo; parece uma martelada no peito. O teste do reflexo, que sustenta o argumento, não se lê."
+        "9a/9b, 0,0 s (q00): tubarão e peixe-bruxa estão no quadro, mas o peixe-bruxa passa na frente do rosto do Bit, tapa um olho e a boca e parece morder o nariz dele. O susto não se lê e os três contornos viram um emaranhado. A gosma, que é a surpresa, é uma mancha pequena misturada com a cauda e os dentes.",
+        "9b, 0,0 s (q00): o título 'BITE A HAGFISH, GAG' fala com quem morde, enquanto a fala diz 'If you're a hagfish' (quem é mordido). Texto e voz põem o espectador em papéis opostos. 'BITE' sozinho na primeira linha e a vírgula antes de 'GAG' também travam a leitura. Nem 'slime' nem 'half a second' aparecem no quadro 0.",
+        "7b/continuidade, 3,6 s (q01): no 'gags' o peixe-bruxa sumiu da boca do tubarão, e pela lista de cenas ele volta preso nos dentes de 4,1 a 8,8 s. Parece que ele já escapou e foi mordido de novo. O protagonista 'você' também sai da tela dentro do gancho."
       ],
       "juiz_versao": "v1",
       "mecanismo_gancho": "cenario_voce",
       "nota": 8.5,
-      "nota_juiz": 8.1,
-      "palavra_chave": "rats laugh",
-      "pauta": "Rats laugh when you tickle them, too high for us to hear",
+      "nota_juiz": 7.2,
+      "palavra_chave": "hagfish",
+      "pauta": "How hagfish slime chokes sharks (threads that expand 10,000 times)",
       "roteiro_por": "claude-code",
       "skills_faltando": [],
+      "som": "novo",
       "status": "pronto",
-      "titulo": "Rats laugh when tickled, but you can't hear it",
-      "voltas": 6
+      "titulo": "A hagfish can gag a shark in under half a second",
+      "voltas": 5,
+      "youtube": {
+        "agendado_para": "2027-01-03T23:11:00Z",
+        "ficou_sem_agendamento": false,
+        "id": "IInaAgbgYwA",
+        "ok": true,
+        "url": "https://youtube.com/shorts/IInaAgbgYwA"
+      }
     },
     "2027-01-04": {
       "abre_em": "tbf_cozinha",

@@ -64,13 +64,13 @@
     }
   },
   "fabrica": {
-    "feitos": 14,
+    "feitos": 16,
     "problemas_recentes": [
-      "9b 0 s (q00): o ouvido gigante e o texto estão legíveis, mas a surpresa do título (um osso de 3 mm) não está na fala, no texto nem na imagem. 'Ouvido faz onda no líquido' soa como descrição, não como contradição ou número, que é o que o braço A pede.",
-      "0-3 s: a primeira frase não traz risco nem conflito. O mito ('o tímpano escuta') só começa aos 3 s, com 'Muita gente acha', uma ligação morna no trecho em que o público do canal mais sai.",
-      "7b 3,1 s (q01): o ouvido some da tela. O plano mostra só os dois personagens conversando na rua, e quem vê mudo perde o assunto dentro dos 6 s iniciais.",
-      "9b 0 s (q00): o texto 'SOLUÇO TRANCA: 35 MILÉSIMOS' não diz O QUE tranca. Falta 'garganta', a palavra da surpresa, e quem vê mudo lê uma frase truncada. A cabeça em corte com o cadeado ajuda, mas o texto e a fala não dizem a mesma coisa.",
-      "9c 0-2,8 s: a frase do gancho está inteira, mas só fecha em 2,83 s, um pouco acima dos 2,5 s. O resultado ('sua garganta tranca') só começa em 1,3 s."
+      "9b 0 s (q00): a caneta está grande e o título é legível, mas o papel com OI, que é a prova do 'não apaga', está cortado na borda esquerda e de lado. Quem vê mudo vê só alguém dando de ombros ao lado de uma caneta. A palavra que cria a surpresa ('esconde') não está na tela.",
+      "9e 3,4 s (q01): a fala é 'Você esfrega', mas a caneta encosta no papel pela ponta de escrever, e a borracha não aparece. Parece que ela está escrevendo. A caneta na mão (listras e ponta amarela) também não parece a caneta azul de borracha rosa do quadro 0.",
+      "9e 6,7 s (q02): em 'O segredo' não há caneta, papel nem calor na tela, só a apresentadora numa fábrica. O objeto do assunto some logo depois do gancho.",
+      "0 s (q00): o objeto certo está aberto e o título se lê inteiro, mas Dona Lupa puxa o ar, com as mãos longe do dedo. Quem vê mudo não entende de imediato que o gesto é estalar o dedo. O dedo também ocupa só o canto inferior direito, e o buraco, que é a surpresa, fica pequeno.",
+      "3,7-6,6 s: 'Só que quem ouve o estalo jura que um osso bateu no outro' fala de uma terceira pessoa. O gancho abriu com 'você' e o erro comum deveria ser do espectador. É uma ligação morna no trecho em que o público do canal mais sai."
     ]
   },
   "tendencias": [
@@ -87,7 +87,7 @@
     "youtube: o que menos funcionou: \"O fone toca mais som para te dar silêncio\" (0); \"O fone toca mais som para te dar silêncio\" (0).",
     "youtube: os mais vistos seguram 37.9% do vídeo; os menos vistos, 38.8%. Gancho e ritmo pesam mais que o tema.",
     "tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): o ouvido gigante e o texto estão legíveis, mas a surpresa do título (um osso de 3 mm) não está na fala, no texto nem na imagem. 'Ouvido faz onda no líquido' soa como descrição, não como contradição ou número, que é o que o braço A pede.; 0-3 s: a primeira frase não traz risco nem conflito. O mito ('o tímpano escuta') só começa aos 3 s, com 'Muita gente acha', uma ligação morna no trecho em que o público do canal mais sai.; 7b 3,1 s (q01): o ouvido some da tela. O plano mostra só os dois personagens conversando na rua, e quem vê mudo perde o assunto dentro dos 6 s iniciais.",
+    "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): a caneta está grande e o título é legível, mas o papel com OI, que é a prova do 'não apaga', está cortado na borda esquerda e de lado. Quem vê mudo vê só alguém dando de ombros ao lado de uma caneta. A palavra que cria a surpresa ('esconde') não está na tela.; 9e 3,4 s (q01): a fala é 'Você esfrega', mas a caneta encosta no papel pela ponta de escrever, e a borracha não aparece. Parece que ela está escrevendo. A caneta na mão (listras e ponta amarela) também não parece a caneta azul de borracha rosa do quadro 0.; 9e 6,7 s (q02): em 'O segredo' não há caneta, papel nem calor na tela, só a apresentadora numa fábrica. O objeto do assunto some logo depois do gancho.",
     "tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e",
     "tendência (2026-12-26): Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois.",
     "tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal."
@@ -95,6 +95,6 @@
   "avisos": [
     "\"Super cola não seca: ela endurece quando você molha\" ganhou 234 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798847038,
-  "data": "2027-01-01"
+  "em": 1798883991,
+  "data": "2027-01-02"
 }
