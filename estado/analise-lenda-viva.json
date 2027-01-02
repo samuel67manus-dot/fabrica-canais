@@ -4,50 +4,61 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 28,
+      "seguidores": 31,
       "n": 13,
       "recentes": [
+        "Simbá, o Marujo: a ilha onde ele desembarcou abriu o olho",
+        "\"Por que as pegadas só saem de casa?\"",
         "Baba Yaga: a bruxa da casa com pés de galinha",
         "Você nasceu como El Dorado | Parte 6",
-        "Simbá, o Marujo: a ilha onde ele desembarcou abriu o olho",
-        "Você nasceu como Mulan | Parte 5",
-        "Você nasceu como o Rei Arthur | Parte 4"
+        "Você nasceu como Mulan | Parte 5"
       ],
-      "mediana_views": 1288,
+      "mediana_views": 1289,
       "top": [
         [
           "Você nasceu como Matinta Pereira | Parte 3",
-          1360,
-          53.52
+          1361,
+          53.53
         ],
         [
           "Saci-Pererê: uma perna só e ninguém me alcança",
           1337,
-          66.67
+          66.68
         ],
         [
           "Leprechaun: pegaram o duende, mas nunca o ouro dele",
-          1321,
-          85
+          1325,
+          84.91
         ]
       ],
       "fracos": [
         [
-          "Você nasceu como Matinta Pereira | Parte 3",
-          0,
-          null
+          "Iara: antes da sereia, existia um homem-peixe",
+          27,
+          59.81000000000001
         ],
         [
-          "Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?",
+          "Você nasceu como Matinta Pereira | Parte 3",
           0,
           null
         ]
       ],
-      "retencao_media": 58.3,
-      "retencao_top": 61.6,
-      "retencao_fracos": 57.9,
-      "assistido_s": 26.3,
-      "engajamento_mediano": 1.82
+      "retencao_media": 62.6,
+      "retencao_top": 61.5,
+      "retencao_fracos": 72.2,
+      "assistido_s": 30.7,
+      "engajamento_mediano": 1.98,
+      "passou": {
+        "media": 52,
+        "melhor": [
+          "Você nasceu como Thor | Parte 2",
+          59.3
+        ],
+        "pior": [
+          "Leprechaun: pegaram o duende, mas nunca o ouro dele",
+          44.7
+        ]
+      }
     }
   },
   "fabrica": {
@@ -63,17 +74,20 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "youtube: mediana 1288 views. O que mais funcionou: \"Você nasceu como Matinta Pereira | Parte 3\" (1360 views, 54% assistido); \"Saci-Pererê: uma perna só e ninguém me alcança\" (1337 views, 67% assistido); \"Leprechaun: pegaram o duende, mas nunca o ouro dele\" (1321 views, 85% assistido).",
-    "youtube: o que menos funcionou: \"Você nasceu como Matinta Pereira | Parte 3\" (0); \"Saci-Pererê: por que ele tem uma perna só e o gorro vermelho?\" (0).",
-    "youtube: os mais vistos seguram 61.6% do vídeo; os menos vistos, 57.9%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: mediana 1289 views. O que mais funcionou: \"Você nasceu como Matinta Pereira | Parte 3\" (1361 views, 54% assistido); \"Saci-Pererê: uma perna só e ninguém me alcança\" (1337 views, 67% assistido); \"Leprechaun: pegaram o duende, mas nunca o ouro dele\" (1325 views, 85% assistido).",
+    "youtube: o que menos funcionou: \"Iara: antes da sereia, existia um homem-peixe\" (27); \"Você nasceu como Matinta Pereira | Parte 3\" (0).",
+    "youtube: os mais vistos seguram 61.5% do vídeo; os menos vistos, 72.2%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: em média 52% ficam depois do 1º instante. Abertura que mais segurou: \"Você nasceu como Thor | Parte 2\" (59%); a que menos segurou: \"Leprechaun: pegaram o duende, mas nunca o ouro dele\" (45%). Abra como a primeira.",
+    "onde mais gente saiu: \"Você nasceu como o Rei Arthur | Parte 4\" aos 5 s (20 pontos em 2 s); \"Você nasceu como Matinta Pereira | Parte 3\" aos 4 s (19 pontos em 2 s). Não repita esse tipo de trecho.",
     "tendência (2026-12-28): Duração: mire em 20 a 30 s e corte o último segundo parado. Estudos de 2026 acharam a maior mediana de views em 11-20 s (108 mil Shorts) e em 16-30 s (16,5 mil vídeos); é correlação, não garantia.",
     "tendência (2026-12-28): Gancho: abra já no desenho mais estranho da lenda, entendível no mudo, sem vinheta nem 'oi, eu sou'. Ponha de 2 a 4 palavras de legenda no 1º quadro (dica de guias do setor).",
     "tendência (2026-12-28): Ritmo: troque o desenho, o zoom ou o texto a cada 1,5-2 s, ou seja, um objeto ou ação nova por pedaço de fala. No fim, repita a composição, a cor ou o movimento do 1º quadro para emendar o loop (recom"
   ],
   "avisos": [
-    "\"Você nasceu como El Dorado | Parte 6\" ganhou 565 views em um dia; os outros ganharam 0",
-    "\"Você nasceu como Mulan | Parte 5\" ganhou 345 views em um dia; os outros ganharam 0"
+    "\"Simbá, o Marujo: a ilha onde ele desembarcou abriu o olho\" ganhou 927 views em um dia; os outros ganharam 1",
+    "\"Você nasceu como El Dorado | Parte 6\" ganhou 345 views em um dia; os outros ganharam 1",
+    "\"Você nasceu como Mulan | Parte 5\" ganhou 84 views em um dia; os outros ganharam 1"
   ],
-  "em": 1798883991,
+  "em": 1798895802,
   "data": "2027-01-02"
 }

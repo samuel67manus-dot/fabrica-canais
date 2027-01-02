@@ -7,47 +7,58 @@
       "seguidores": 5,
       "n": 13,
       "recentes": [
-        "You Were Born as Mulan | Part 5",
-        "You Were Born as El Dorado | Part 6",
-        "You Were Born as King Arthur | Part 4",
-        "You Were Born as Matinta Pereira | Part 3",
-        "You Were Born as Thor | Part 2"
+        "Sinbad the Sailor Landed on an Island. It Opened Its Eye.",
+        "\"Why do the footprints only go out?\"",
+        "6 Greek Mythology Monsters, Explained by the Monsters Themselves",
+        "Baba Yaga: The Witch Whose House Has Chicken Feet",
+        "You Were Born as El Dorado | Part 6"
       ],
-      "mediana_views": 1020,
+      "mediana_views": 958.0,
       "top": [
         [
           "You Were Born as Thor | Part 2",
-          1285,
-          54.620000000000005
-        ],
-        [
-          "The Curupira: why no hunter can find me",
-          1271,
-          58.96
+          1288,
+          54.459999999999994
         ],
         [
           "Caipora: The Forest Guardian Who Takes Tobacco as a Toll",
-          1200,
+          1206,
           46.84
+        ],
+        [
+          "Polyphemus: The Cyclops Blinded by \"Nobody\"",
+          1158,
+          47.9
         ]
       ],
       "fracos": [
         [
-          "You Were Born as Matinta Pereira | Part 3",
+          "6 Greek Mythology Monsters, Explained by the Monsters Themselves",
           0,
           null
         ],
         [
-          "6 Brazilian Folklore Creatures, Explained by the Creatures Themselves",
+          "You Were Born as Matinta Pereira | Part 3",
           0,
           null
         ]
       ],
-      "retencao_media": 55.3,
-      "retencao_top": 54.4,
-      "retencao_fracos": 57.0,
-      "assistido_s": 23.0,
-      "engajamento_mediano": 1.35
+      "retencao_media": 54.0,
+      "retencao_top": 53.5,
+      "retencao_fracos": 48.4,
+      "assistido_s": 28.1,
+      "engajamento_mediano": 1.23,
+      "passou": {
+        "media": 57,
+        "melhor": [
+          "You Were Born as Thor | Part 2",
+          64.4
+        ],
+        "pior": [
+          "Momotarō: The Boy Born From a Giant Peach (Or Was He?)",
+          51.0
+        ]
+      }
     }
   },
   "fabrica": {
@@ -63,17 +74,20 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "youtube: mediana 1020 views. O que mais funcionou: \"You Were Born as Thor | Part 2\" (1285 views, 55% assistido); \"The Curupira: why no hunter can find me\" (1271 views, 59% assistido); \"Caipora: The Forest Guardian Who Takes Tobacco as a Toll\" (1200 views, 47% assistido).",
-    "youtube: o que menos funcionou: \"You Were Born as Matinta Pereira | Part 3\" (0); \"6 Brazilian Folklore Creatures, Explained by the Creatures Themselves\" (0).",
-    "youtube: os mais vistos seguram 54.4% do vídeo; os menos vistos, 57.0%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: mediana 958 views. O que mais funcionou: \"You Were Born as Thor | Part 2\" (1288 views, 54% assistido); \"Caipora: The Forest Guardian Who Takes Tobacco as a Toll\" (1206 views, 47% assistido); \"Polyphemus: The Cyclops Blinded by \"Nobody\"\" (1158 views, 48% assistido).",
+    "youtube: o que menos funcionou: \"6 Greek Mythology Monsters, Explained by the Monsters Themselves\" (0); \"You Were Born as Matinta Pereira | Part 3\" (0).",
+    "youtube: os mais vistos seguram 53.5% do vídeo; os menos vistos, 48.4%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: em média 57% ficam depois do 1º instante. Abertura que mais segurou: \"You Were Born as Thor | Part 2\" (64%); a que menos segurou: \"Momotarō: The Boy Born From a Giant Peach (Or Was He?)\" (51%). Abra como a primeira.",
+    "onde mais gente saiu: \"You Were Born as Matinta Pereira | Part 3\" aos 4 s (21 pontos em 2 s); \"You Were Born as Thor | Part 2\" aos 4 s (20 pontos em 2 s). Não repita esse tipo de trecho.",
     "tendência (2026-12-28): Tema: folk horror e lendas regionais dos EUA estão em alta no TikTok; o 'POV: you live in Appalachia, don't look out the window' foi a surpresa do ano na análise da Exolyt (abr/2025 a abr/2026). Conte",
     "tendência (2026-12-28): Calendário: folclore sobe em picos nas datas pagãs. O solstício de inverno (21/12/2025) foi o maior dia do ano, com quase 40 mil posts, e Beltane (1/5) teve 30 mil, contra 19 mil do Halloween. O pico ",
     "tendência (2026-12-28): Duração: mire menos de 30 s. É a faixa que 48% dos criadores apontam como a melhor em entretenimento e comédia (pesquisa Adobe com 507 criadores, mar/2026; é opinião declarada, não medição). Corte tod"
   ],
   "avisos": [
-    "\"You Were Born as Mulan | Part 5\" ganhou 108 views em um dia; os outros ganharam 1",
-    "\"You Were Born as King Arthur | Part 4\" ganhou 369 views em um dia; os outros ganharam 1"
+    "\"Sinbad the Sailor Landed on an Island. It Opened Its Eye.\" ganhou 210 views em um dia; os outros ganharam 3",
+    "\"You Were Born as El Dorado | Part 6\" ganhou 1051 views em um dia; os outros ganharam 3",
+    "\"You Were Born as Mulan | Part 5\" ganhou 94 views em um dia; os outros ganharam 3"
   ],
-  "em": 1798883991,
+  "em": 1798895802,
   "data": "2027-01-02"
 }

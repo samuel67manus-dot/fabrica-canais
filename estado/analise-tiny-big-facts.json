@@ -5,7 +5,7 @@
     "youtube": {
       "plataforma": "youtube",
       "seguidores": 8,
-      "n": 13,
+      "n": 14,
       "recentes": [
         "Horses can't throw up: a full stomach locks tighter",
         "Split up cow best friends and their milk drops",
@@ -13,22 +13,22 @@
         "Why a crow you've never met hates your face",
         "Frogs push dinner down with their own eyeballs"
       ],
-      "mediana_views": 173,
+      "mediana_views": 192.0,
       "top": [
         [
           "Frogs push dinner down with their own eyeballs",
           1247,
-          54.27000000000001
+          54.22
         ],
         [
           "Spiderweb glue grabs harder if you wash the spider's legs",
-          1215,
-          50.92
+          1216,
+          50.99
         ],
         [
           "Dogs drink water backward, at roller coaster force",
           1152,
-          73.72
+          73.59
         ]
       ],
       "fracos": [
@@ -44,10 +44,21 @@
         ]
       ],
       "retencao_media": 46.2,
-      "retencao_top": 55.1,
-      "retencao_fracos": 37.6,
+      "retencao_top": 53.4,
+      "retencao_fracos": 40.3,
       "assistido_s": 16.9,
-      "engajamento_mediano": 0.58
+      "engajamento_mediano": 0.62,
+      "passou": {
+        "media": 54,
+        "melhor": [
+          "Frogs push dinner down with their own eyeballs",
+          64.3
+        ],
+        "pior": [
+          "Flamingos are born gray, then they put on makeup",
+          37.4
+        ]
+      }
     },
     "tiktok": {
       "plataforma": "tiktok",
@@ -66,9 +77,9 @@
   "fabrica": {
     "feitos": 19,
     "problemas_recentes": [
-      "7b/9e, 2,0 a 4,1 s (q01, 3,5 s): o rato some justamente na segunda metade do gancho. A tela só tem o Bit e a cientista parados, de frente, com cara neutra. As ondas da risada aparecem cortadas atrás da cabeça da cientista e parecem uma alça ou um rabo. No mudo, 'humans can't hear it' não se entende.",
-      "7b, 6,4 a 11,1 s (q02 e q03): pela lista de cenas e pelos quadros, são três planos seguidos sem o rato (orelha, pulo no campo, microfone). Somado ao plano de 2,0 s, o protagonista fica fora da tela por cerca de 7 dos 11 primeiros segundos, o trecho em que o canal mais perde gente. Isso também enfraquece o POV 'você é o rato'.",
-      "9e, 14,1 s (q04): a fala é 'just a reflex?', mas o martelo aparece na frente do peito e do ombro do Bit, e as pernas estão dobradas e escondidas. Nesse quadro não se vê joelho nem perna subindo; parece uma martelada no peito. O teste do reflexo, que sustenta o argumento, não se lê.",
+      "9a/9b, 0,0 s (q00): tubarão e peixe-bruxa estão no quadro, mas o peixe-bruxa passa na frente do rosto do Bit, tapa um olho e a boca e parece morder o nariz dele. O susto não se lê e os três contornos viram um emaranhado. A gosma, que é a surpresa, é uma mancha pequena misturada com a cauda e os dentes.",
+      "9b, 0,0 s (q00): o título 'BITE A HAGFISH, GAG' fala com quem morde, enquanto a fala diz 'If you're a hagfish' (quem é mordido). Texto e voz põem o espectador em papéis opostos. 'BITE' sozinho na primeira linha e a vírgula antes de 'GAG' também travam a leitura. Nem 'slime' nem 'half a second' aparecem no quadro 0.",
+      "7b/continuidade, 3,6 s (q01): no 'gags' o peixe-bruxa sumiu da boca do tubarão, e pela lista de cenas ele volta preso nos dentes de 4,1 a 8,8 s. Parece que ele já escapou e foi mordido de novo. O protagonista 'você' também sai da tela dentro do gancho.",
       "9a/9b, 0 s (q00): gato, tigela e 'CATS CAN'T TASTE SUGAR' se leem na hora, mas o saco SUGAR previsto na cena não aparece. O braço direito do Bit sai do quadro e leva o saco junto. No mudo, metade da contradição (o açúcar recusado) fica só no texto.",
       "7b, 2,9 a 4,5 s (q01, 3,5 s): a fala é 'your ice cream' e o gancho é o roubo, mas o quadro mostra só Bit sorrindo ao lado da tigela, sem gato. O ladrão some justamente quando a frase do gancho fecha."
     ]
@@ -82,20 +93,19 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "experimento (Shorts curtos com loop, desde 2026-12-20): 11 Shorts novos, mediana 204 views em ~40 h (51.0x a fase da queda, 0.41x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.",
-    "youtube: mediana 173 views. O que mais funcionou: \"Frogs push dinner down with their own eyeballs\" (1247 views, 54% assistido); \"Spiderweb glue grabs harder if you wash the spider's legs\" (1215 views, 51% assistido); \"Dogs drink water backward, at roller coaster force\" (1152 views, 74% assistido).",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 12 Shorts novos, mediana 325 views em ~40 h (81.2x a fase da queda, 0.65x a de antes); melhorou, ainda abaixo de antes da queda. Próximo passo: manter curto e com loop; trocar temas por mais surpreendentes e testar a estrutura que mais segurou.",
+    "youtube: mediana 192 views. O que mais funcionou: \"Frogs push dinner down with their own eyeballs\" (1247 views, 54% assistido); \"Spiderweb glue grabs harder if you wash the spider's legs\" (1216 views, 51% assistido); \"Dogs drink water backward, at roller coaster force\" (1152 views, 74% assistido).",
     "youtube: o que menos funcionou: \"Hummingbird hover: 80 flaps a second to stay still\" (13); \"Spiderweb glue grabs harder if you wash the spider's legs\" (0).",
-    "youtube: os mais vistos seguram 55.1% do vídeo; os menos vistos, 37.6%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: os mais vistos seguram 53.4% do vídeo; os menos vistos, 40.3%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: em média 54% ficam depois do 1º instante. Abertura que mais segurou: \"Frogs push dinner down with their own eyeballs\" (64%); a que menos segurou: \"Flamingos are born gray, then they put on makeup\" (37%). Abra como a primeira.",
+    "onde mais gente saiu: \"Spiderweb glue grabs harder if you wash the spider's legs\" aos 4 s (31 pontos em 2 s); \"Frogs push dinner down with their own eyeballs\" aos 4 s (26 pontos em 2 s). Não repita esse tipo de trecho.",
     "tiktok: os 6 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
-    "evite o que o juiz apontou nos últimos vídeos: 7b/9e, 2,0 a 4,1 s (q01, 3,5 s): o rato some justamente na segunda metade do gancho. A tela só tem o Bit e a cientista parados, de frente, com cara neutra. As ondas da risada aparecem cortadas atrás da cabeça da cientista e parecem uma alça ou um rabo. No mudo, 'humans can't hear it' não se entende.; 7b, 6,4 a 11,1 s (q02 e q03): pela lista de cenas e pelos quadros, são três planos seguidos sem o rato (orelha, pulo no campo, microfone). Somado ao plano de 2,0 s, o protagonista fica fora da tela por cerca de 7 dos 11 primeiros segundos, o trecho em que o canal mais perde gente. Isso também enfraquece o POV 'você é o rato'.; 9e, 14,1 s (q04): a fala é 'just a reflex?', mas o martelo aparece na frente do peito e do ombro do Bit, e as pernas estão dobradas e escondidas. Nesse quadro não se vê joelho nem perna subindo; parece uma martelada no peito. O teste do reflexo, que sustenta o argumento, não se lê.",
-    "tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras",
-    "tendência (2026-12-26): Formatos de gancho com exemplos de Shorts virais na vidIQ (casos de sucesso, não teste controlado): surpresa 'Did you know that...?' (31 mi+ de views), curiosidade 'Have you heard about...?' (16 mi+) ",
-    "tendência (2026-12-26): Estrutura: uma pergunta, uma resposta, uma conclusão. O panorama de dez/2026 da mean.ceo põe explicadores educativos rápidos entre os formatos em alta e recomenda cortar tempo morto, mostrar a prova c"
+    "evite o que o juiz apontou nos últimos vídeos: 9a/9b, 0,0 s (q00): tubarão e peixe-bruxa estão no quadro, mas o peixe-bruxa passa na frente do rosto do Bit, tapa um olho e a boca e parece morder o nariz dele. O susto não se lê e os três contornos viram um emaranhado. A gosma, que é a surpresa, é uma mancha pequena misturada com a cauda e os dentes.; 9b, 0,0 s (q00): o título 'BITE A HAGFISH, GAG' fala com quem morde, enquanto a fala diz 'If you're a hagfish' (quem é mordido). Texto e voz põem o espectador em papéis opostos. 'BITE' sozinho na primeira linha e a vírgula antes de 'GAG' também travam a leitura. Nem 'slime' nem 'half a second' aparecem no quadro 0.; 7b/continuidade, 3,6 s (q01): no 'gags' o peixe-bruxa sumiu da boca do tubarão, e pela lista de cenas ele volta preso nos dentes de 4,1 a 8,8 s. Parece que ele já escapou e foi mordido de novo. O protagonista 'você' também sai da tela dentro do gancho.",
+    "tendência (2026-12-26): Gancho: ponha a afirmação surpreendente já no 1º segundo, sem introdução. O guia da vidIQ (revisado em dez/2026) fala em cerca de 1 segundo para o espectador decidir e sugere gancho de 5 a 10 palavras"
   ],
   "avisos": [
-    "\"Split up cow best friends and their milk drops\" ganhou 726 views em um dia; os outros ganharam 0",
-    "\"Bombardier beetle: up to 735 boiling blasts a second\" ganhou 78 views em um dia; os outros ganharam 0"
+    "\"Horses can't throw up: a full stomach locks tighter\" ganhou 929 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798883992,
+  "em": 1798895802,
   "data": "2027-01-02"
 }

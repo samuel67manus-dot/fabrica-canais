@@ -4,16 +4,16 @@
   "plataformas": {
     "youtube": {
       "plataforma": "youtube",
-      "seguidores": 7,
-      "n": 14,
+      "seguidores": 9,
+      "n": 13,
       "recentes": [
-        "Super cola não seca: ela endurece quando você molha",
+        "Airfryer lotada vira panela de vapor (e a batata murcha)",
+        "Soluço: sua garganta tranca em 35 milésimos",
+        "Caneta apagável não apaga: ela esconde",
         "Seu ouvido faz onda num líquido com um osso de 3 mm",
-        "Relógio de quartzo treme 32 mil vezes a cada tique",
-        "O fone toca mais som para te dar silêncio",
-        "Vela reacende sem tocar no pavio: o fogo vem pela fumaça"
+        "Super cola não seca: ela endurece quando você molha"
       ],
-      "mediana_views": 30.5,
+      "mediana_views": 88,
       "top": [
         [
           "Por que a bolha de sabão é redonda?",
@@ -21,14 +21,14 @@
           37.78
         ],
         [
-          "Vela reacende sem tocar no pavio: o fogo vem pela fumaça",
-          399,
-          52.53
+          "Super cola não seca: ela endurece quando você molha",
+          931,
+          86.52
         ],
         [
-          "Super cola não seca: ela endurece quando você molha",
-          234,
-          null
+          "Vela reacende sem tocar no pavio: o fogo vem pela fumaça",
+          400,
+          52.92
         ]
       ],
       "fracos": [
@@ -43,11 +43,22 @@
           null
         ]
       ],
-      "retencao_media": 38.4,
-      "retencao_top": 37.9,
-      "retencao_fracos": 38.8,
-      "assistido_s": 17.9,
-      "engajamento_mediano": 1.3
+      "retencao_media": 54.2,
+      "retencao_top": 52.6,
+      "retencao_fracos": 37.6,
+      "assistido_s": 23.3,
+      "engajamento_mediano": 1.44,
+      "passou": {
+        "media": 42,
+        "melhor": [
+          "Vela reacende sem tocar no pavio: o fogo vem pela fumaça",
+          53.6
+        ],
+        "pior": [
+          "Seu isqueiro queima metal antes de acender o gás",
+          31.7
+        ]
+      }
     },
     "tiktok": {
       "plataforma": "tiktok",
@@ -69,8 +80,8 @@
       "9b 0 s (q00): a caneta está grande e o título é legível, mas o papel com OI, que é a prova do 'não apaga', está cortado na borda esquerda e de lado. Quem vê mudo vê só alguém dando de ombros ao lado de uma caneta. A palavra que cria a surpresa ('esconde') não está na tela.",
       "9e 3,4 s (q01): a fala é 'Você esfrega', mas a caneta encosta no papel pela ponta de escrever, e a borracha não aparece. Parece que ela está escrevendo. A caneta na mão (listras e ponta amarela) também não parece a caneta azul de borracha rosa do quadro 0.",
       "9e 6,7 s (q02): em 'O segredo' não há caneta, papel nem calor na tela, só a apresentadora numa fábrica. O objeto do assunto some logo depois do gancho.",
-      "0 s (q00): o objeto certo está aberto e o título se lê inteiro, mas Dona Lupa puxa o ar, com as mãos longe do dedo. Quem vê mudo não entende de imediato que o gesto é estalar o dedo. O dedo também ocupa só o canto inferior direito, e o buraco, que é a surpresa, fica pequeno.",
-      "3,7-6,6 s: 'Só que quem ouve o estalo jura que um osso bateu no outro' fala de uma terceira pessoa. O gancho abriu com 'você' e o erro comum deveria ser do espectador. É uma ligação morna no trecho em que o público do canal mais sai."
+      "9b 0 s (q00): a airfryer está grande e o título 'AIRFRYER CHEIA, BATATA MOLE' é legível, mas as batatas no centro da cesta estão retas, amarelas e pontudas, com cara de crocantes. Só duas pontas escuras caem na borda. Quem vê mudo lê 'batata mole' e vê batata boa.",
+      "0 s (q00): a surpresa mais forte do vídeo, 'vira panela de vapor', não aparece no quadro 0. O título do gancho só diz o resultado que quem usa airfryer já conhece."
     ]
   },
   "tendencias": [
@@ -82,19 +93,21 @@
   ],
   "linhas": [
     "teste A/B do gancho: A ganha: gancho de contradição/número segue padrão.",
-    "experimento (Shorts curtos com loop, desde 2026-12-20): 10 Shorts novos, mediana 82 views em ~40 h (1.3x a fase da queda, 0.36x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.",
-    "youtube: mediana 30 views. O que mais funcionou: \"Por que a bolha de sabão é redonda?\" (959 views, 38% assistido); \"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" (399 views, 53% assistido); \"Super cola não seca: ela endurece quando você molha\" (234 views).",
+    "experimento (Shorts curtos com loop, desde 2026-12-20): 12 Shorts novos, mediana 82 views em ~40 h (1.3x a fase da queda, 0.36x a de antes); não melhorou. Próximo passo: distribuição provavelmente cortada na conta: conferir 'Exibido no feed' no Studio; se perto de 0, pausar 3 dias e voltar com 1 Short/dia bem diferente; persistindo, canal em outra conta.",
+    "youtube: mediana 88 views. O que mais funcionou: \"Por que a bolha de sabão é redonda?\" (959 views, 38% assistido); \"Super cola não seca: ela endurece quando você molha\" (931 views, 87% assistido); \"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" (400 views, 53% assistido).",
     "youtube: o que menos funcionou: \"O fone toca mais som para te dar silêncio\" (0); \"O fone toca mais som para te dar silêncio\" (0).",
-    "youtube: os mais vistos seguram 37.9% do vídeo; os menos vistos, 38.8%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: os mais vistos seguram 52.6% do vídeo; os menos vistos, 37.6%. Gancho e ritmo pesam mais que o tema.",
+    "youtube: em média 42% ficam depois do 1º instante. Abertura que mais segurou: \"Vela reacende sem tocar no pavio: o fogo vem pela fumaça\" (54%); a que menos segurou: \"Seu isqueiro queima metal antes de acender o gás\" (32%). Abra como a primeira.",
     "tiktok: os 14 vídeos estão com 0 views de verdade: a plataforma não está entregando esse formato. Não use os títulos de lá como exemplo do que funciona.",
     "evite o que o juiz apontou nos últimos vídeos: 9b 0 s (q00): a caneta está grande e o título é legível, mas o papel com OI, que é a prova do 'não apaga', está cortado na borda esquerda e de lado. Quem vê mudo vê só alguém dando de ombros ao lado de uma caneta. A palavra que cria a surpresa ('esconde') não está na tela.; 9e 3,4 s (q01): a fala é 'Você esfrega', mas a caneta encosta no papel pela ponta de escrever, e a borracha não aparece. Parece que ela está escrevendo. A caneta na mão (listras e ponta amarela) também não parece a caneta azul de borracha rosa do quadro 0.; 9e 6,7 s (q02): em 'O segredo' não há caneta, papel nem calor na tela, só a apresentadora numa fábrica. O objeto do assunto some logo depois do gancho.",
     "tendência (2026-12-26): Tema quente: 'Morango Cravejado' foi a trend nº 1 do TikTok no Brasil em 2026 (brigadeiro branco, casca de chocolate, caramelo crocante). Sugestão nossa: mostrar por dentro por que o caramelo estala e",
-    "tendência (2026-12-26): Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois.",
-    "tendência (2026-12-26): Duração: mire 30 a 50 s, com uma ideia só. É a faixa indicada por um guia para explicativos; outras fontes apontam até 60 s, então compare com a retenção do próprio canal."
+    "tendência (2026-12-26): Gancho completo em 2 a 2,5 s: abra com a imagem mais forte (o objeto já cortado ou um flash de 0,3 s do resultado) e uma pergunta específica ou contradição. Nada de introdução; o contexto vem depois."
   ],
   "avisos": [
-    "\"Super cola não seca: ela endurece quando você molha\" ganhou 234 views em um dia; os outros ganharam 0"
+    "\"Soluço: sua garganta tranca em 35 milésimos\" ganhou 177 views em um dia; os outros ganharam 0",
+    "\"Seu ouvido faz onda num líquido com um osso de 3 mm\" ganhou 281 views em um dia; os outros ganharam 0",
+    "\"Super cola não seca: ela endurece quando você molha\" ganhou 697 views em um dia; os outros ganharam 0"
   ],
-  "em": 1798883991,
+  "em": 1798895802,
   "data": "2027-01-02"
 }
