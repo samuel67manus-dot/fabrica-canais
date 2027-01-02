@@ -223,7 +223,7 @@ jobs:
             PRONTO=$(D="$D" python -c 'import json, os; d = os.environ["D"]; print(sum(r.get(d, {}).get("status") in ("pronto", "aprovado") and not (r[d].get("youtube") or {}).get("ok") for r in json.load(open("estado/publicados.json")).values()))')
             RESP=""; ID=""
             for i in 1 2 3 4; do
-              if ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$PREFIXO-$D&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id // empty'); then RESP=sim; fi
+              if ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$PREFIXO-$D&per_page=30" --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .workflow_run.id // empty'); then RESP=sim; fi
               if [ -n "$ID" ] || { [ -n "$RESP" ] && [ "$PRONTO" = 0 ]; }; then break; fi
               sleep $((i * 15))
             done
