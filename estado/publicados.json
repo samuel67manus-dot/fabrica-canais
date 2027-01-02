@@ -915,6 +915,52 @@
       "status": "pronto",
       "titulo": "Estalar dedo abre um buraco entre os ossos",
       "voltas": 5
+    },
+    "2027-01-04": {
+      "abre_em": "cdc_cozinha",
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "-",
+        "valor": 5.0,
+        "valores": {
+          "palavras_plano": 5.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "passos",
+        "comparacao",
+        "numero",
+        "passos",
+        "revelacao",
+        "lista",
+        "passos",
+        "final"
+      ],
+      "duracao": 34.929,
+      "estrutura": "Corte por dentro: abre o objeto no 1º segundo e mostra a peça que ninguém vê",
+      "foco": "corpo-humano",
+      "guardado": null,
+      "juiz_problemas": [
+        "9e 15,9 s (q05): a fala diz 'jogam ele de volta', mas o homenzinho não aparece voando. Só se veem dois pezinhos minúsculos embaixo, na parede do estômago, o que parece erro de desenho. Dona Lupa está de braços cruzados, meio escondida atrás do órgão. É o pico de ação do meio e quem vê mudo não entende.",
+        "9e 25,4 s (q08): a gosma parece balões ou gotas de água azul soltas no ar, não muco grudado. Na fala 'se cobre' o homenzinho ainda está limpo, e a ideia que salva o personagem não se lê sem som.",
+        "9e 22,2 s (q07): a faixa azul do muco é pequena e fica espremida entre o ácido e a carne. As 'folhas de papel' aparecem como placas cinza grossas atrás do bloco, antes da fala delas, e contradizem 'fino'. É o plano da resposta do gancho e o mais confuso do vídeo."
+      ],
+      "juiz_versao": "v1",
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 8.1,
+      "palavra_chave": "estômago",
+      "pauta": "Por dentro do estômago: uma pessoa minúscula caiu lá dentro e tem que achar a saída; as paredes apertam, o ácido sobe, e o que a salva é a camada de muco que protege a parede",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "som": "novo",
+      "status": "pronto",
+      "titulo": "Estômago dissolve carne, mas não a própria parede",
+      "voltas": 4
     }
   },
   "lenda-viva": {
@@ -1217,6 +1263,21 @@
         "ok": true,
         "url": "https://youtube.com/shorts/zTAcPH94l9A"
       }
+    },
+    "2027-01-04": {
+      "duracao": 33.508208333333336,
+      "formato": "casa",
+      "guardado": null,
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.2,
+      "pauta": "Zashiki-warashi, o espírito-criança das casas antigas do Japão: a família tem 5 crianças, alguém conta e dá 6, e ninguém é estranho (traz sorte à casa; quando vai embora, a sorte vai junto)",
+      "roteiro_por": "claude-code",
+      "serie_parte": 2,
+      "status": "pronto",
+      "titulo": "\"Pai, por que tem 6 crianças na fila?\" #zashikiwarashi",
+      "voltas": 6
     }
   },
   "living-legend-tales": {
@@ -1515,6 +1576,19 @@
         "ok": true,
         "url": "https://youtube.com/shorts/agaBcMUdLAg"
       }
+    },
+    "2027-01-04": {
+      "duracao": 35.11020833333333,
+      "guardado": null,
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.2,
+      "pauta": "Skrýmir, o gigante nórdico: a luva dele é tão grande que Thor e os amigos dormiram dentro achando que era uma casa (o problema: ele ronca e a floresta inteira treme)",
+      "roteiro_por": "claude-code",
+      "status": "pronto",
+      "titulo": "Skrýmir: Thor Slept in a Snoring Giant's Glove",
+      "voltas": 6
     }
   },
   "map-twist": {
@@ -2913,6 +2987,19 @@
         "ok": true,
         "url": "https://youtube.com/shorts/Aazv8-IPDtk"
       }
+    },
+    "2027-01-04": {
+      "duracao": 46.183,
+      "episodio": 14,
+      "guardado": null,
+      "juiz_versao": "v1",
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": 4.5,
+      "pauta": "os-sem-manual episódio 14",
+      "roteiro_por": "serie",
+      "status": "pronto",
+      "titulo": "Ele só volta 3 SEGUNDOS. Era o que faltava | Os Sem-Manual #14"
     }
   },
   "price-time-machine": {
@@ -4873,6 +4960,52 @@
       "status": "pronto",
       "titulo": "Rats laugh when tickled, but you can't hear it",
       "voltas": 6
+    },
+    "2027-01-04": {
+      "abre_em": "tbf_cozinha",
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "-",
+        "valor": 5.0,
+        "valores": {
+          "palavras_plano": 5.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "A",
+      "cenas_tipos": [
+        "gancho",
+        "lista",
+        "comparacao",
+        "numero",
+        "lista",
+        "mascote",
+        "mascote",
+        "revelacao",
+        "final"
+      ],
+      "duracao": 38.165,
+      "estrutura": "Pergunta absurda + escalada: cada cena deixa o fato mais estranho, a resposta só na virada",
+      "foco": "bichos-comuns",
+      "guardado": null,
+      "juiz_problemas": [
+        "9a/9b, 0 s (q00): gato, tigela e 'CATS CAN'T TASTE SUGAR' se leem na hora, mas o saco SUGAR previsto na cena não aparece. O braço direito do Bit sai do quadro e leva o saco junto. No mudo, metade da contradição (o açúcar recusado) fica só no texto.",
+        "7b, 2,9 a 4,5 s (q01, 3,5 s): a fala é 'your ice cream' e o gancho é o roubo, mas o quadro mostra só Bit sorrindo ao lado da tigela, sem gato. O ladrão some justamente quando a frase do gancho fecha.",
+        "9e, 13,9 s (q04): o DNA já aparece partido ao meio em 'The gene for', antes de a fala dizer 'is broken' (14,4 s). Isso entrega a quebra antes da hora. Ele também está pequeno, atrás do braço do Bit, e mal se reconhece."
+      ],
+      "juiz_versao": "v1",
+      "mecanismo_gancho": "contradicao",
+      "nota": 8.5,
+      "nota_juiz": 7.8,
+      "palavra_chave": "cats",
+      "pauta": "Cats can't taste sweet things at all",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "som": "novo",
+      "status": "pronto",
+      "titulo": "Cats can't taste sugar. Your ice cream still isn't safe",
+      "voltas": 5
     }
   },
   "uncle-sam-said-no": {
