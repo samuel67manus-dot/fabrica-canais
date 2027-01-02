@@ -140,7 +140,7 @@ def montar(ep: dict, elenco: list, canal: dict, wav: Path) -> dict:
             "musica": {"arquivo": mus["arquivo"], "volume": mus.get("volume", 0.1)} if mus else None,
             "legendas": leg, "boca": lenda.boca(wav, tot), "ambiente": None,
             "direcao": ep.get("direcao") or {"paleta": "roxa", "transicao": "corte", "numero": "carimbo"},
-            "elenco": elenco, "desenhos": ep.get("desenhos", []),
+            "elenco": elenco, "desenhos": ep.get("desenhos", []), "gancho": ep.get("gancho"),  # texto grande do quadro 0 (opcional)
             "planos": [{k: v for k, v in p.items() if k not in ("b", "tr", "seg")} for p in planos]}
 
 

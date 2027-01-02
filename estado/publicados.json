@@ -3034,10 +3034,11 @@
       "juiz_versao": "v1",
       "metodo": "serie",
       "motor_voz": "edge",
+      "nota_anterior": 4.5,
       "nota_juiz": 4.5,
       "pauta": "os-sem-manual episódio 14",
       "roteiro_por": "serie",
-      "status": "pronto",
+      "status": "refazer",
       "titulo": "Ele só volta 3 SEGUNDOS. Era o que faltava | Os Sem-Manual #14"
     },
     "2027-01-05": {
