@@ -1,0 +1,3803 @@
+{
+ "titulo": "Você pode CALAR todos, mas a BARRIGA fala | Os Sem-Manual",
+ "descricao": "Calar o professor, a fofoca e até um gigante com um botão só. Parece perfeito, até a barriga do Mudo começar a falar por todo mundo.\n\nVolte ao primeiro segundo e olhe o canto da tela: alguém já estava calado ali. Então quem está contando a história?\n\nOs Sem-Manual, minissérie animada original. Dá para começar por este episódio.",
+ "palavra_chave": "os sem-manual",
+ "tags": [
+  "minissérie animada",
+  "botão de calar",
+  "barriga falante",
+  "superpoderes",
+  "e se você pudesse",
+  "desenho animado",
+  "animação original"
+ ],
+ "hashtags": [
+  "OsSemManual",
+  "animação",
+  "superpoderes"
+ ],
+ "falas": [
+  "Você pode calar qualquer pessoa, mas a voz dela sai da sua barriga.",
+  "Na escola, o Mudo cala o professor. A barriga dá a aula.",
+  "Em casa, cala a fofoca da Pausa. A barriga espalha para a rua inteira.",
+  "Na rua, o gigante Standby quer o botão de calar.",
+  "O Mudo se esconde e cala o gigante. A barriga ruge.",
+  "Então ele solta a barriga de propósito: senta!",
+  "Standby obedece à própria voz. Senta, rola e dorme.",
+  "Mas ele também calou o narrador. Desde o começo, quem fala aqui é a barriga."
+ ],
+ "desenhos": [
+  {
+   "id": "mud",
+   "pecas": [
+    {
+     "d": "M -50 126 L -10 126 L -12 180 L -48 180 Z",
+     "cor": "#22304F"
+    },
+    {
+     "d": "M 10 126 L 50 126 L 48 180 L 12 180 Z",
+     "cor": "#22304F"
+    },
+    {
+     "d": "M -64 172 L -8 172 L -8 196 L -72 196 Z",
+     "cor": "#4FD1E8"
+    },
+    {
+     "d": "M 8 172 L 64 172 L 72 196 L 8 196 Z",
+     "cor": "#4FD1E8"
+    },
+    {
+     "d": "M -66 -10 L -126 44 L -110 66 L -62 40 Z",
+     "cor": "#33284F"
+    },
+    {
+     "d": "M 66 -10 L 124 -48 L 138 -28 L 66 40 Z",
+     "cor": "#33284F"
+    },
+    {
+     "d": "M -130 38 C -148 46 -146 74 -126 76 C -108 76 -100 60 -108 46 Z",
+     "cor": "#4FD1E8"
+    },
+    {
+     "d": "M 120 -46 C 118 -68 146 -74 152 -54 C 156 -38 144 -26 132 -28 Z",
+     "cor": "#4FD1E8"
+    },
+    {
+     "d": "M 0 -36 C 70 -36 102 8 102 60 C 102 120 62 146 0 146 C -62 146 -102 120 -102 60 C -102 8 -70 -36 0 -36 Z",
+     "cor": "#33284F"
+    },
+    {
+     "d": "M 0 -6 C 54 -6 82 24 82 62 C 82 108 50 130 0 130 C -50 130 -82 108 -82 62 C -82 24 -54 -6 0 -6 Z",
+     "cor": "#4A3B70"
+    },
+    {
+     "d": "M 0 -200 C 66 -200 94 -156 90 -104 L 80 -70 L -80 -70 L -90 -104 C -94 -156 -66 -200 0 -200 Z",
+     "cor": "#2B2140"
+    },
+    {
+     "d": "M -70 -122 C -60 -148 60 -148 70 -122 C 80 -60 44 -24 0 -24 C -44 -24 -80 -60 -70 -122 Z",
+     "cor": "#F3C6A5"
+    },
+    {
+     "d": "M -78 -114 C -74 -178 62 -184 80 -114 C 54 -138 30 -146 10 -124 C -12 -146 -50 -138 -78 -114 Z",
+     "cor": "#2B2140"
+    },
+    {
+     "d": "M -48 -172 C -30 -188 0 -190 20 -184 C 0 -178 -24 -172 -38 -160 Z",
+     "cor": "#54447A"
+    },
+    {
+     "d": "M -28 -114 C -14 -114 -8 -102 -8 -88 C -8 -74 -16 -66 -28 -66 C -40 -66 -48 -74 -48 -88 C -48 -102 -42 -114 -28 -114 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 28 -114 C 42 -114 48 -102 48 -88 C 48 -74 40 -66 28 -66 C 16 -66 8 -74 8 -88 C 8 -102 14 -114 28 -114 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -26 -98 C -18 -98 -14 -92 -14 -84 C -14 -75 -18 -69 -26 -69 C -34 -69 -38 -75 -38 -84 C -38 -92 -34 -98 -26 -98 Z",
+     "cor": "#1D1220"
+    },
+    {
+     "d": "M 26 -98 C 34 -98 38 -92 38 -84 C 38 -75 34 -69 26 -69 C 18 -69 14 -75 14 -84 C 14 -92 18 -98 26 -98 Z",
+     "cor": "#1D1220"
+    },
+    {
+     "d": "M -18 -50 C -8 -44 8 -44 18 -50 L 16 -43 C 8 -37 -8 -37 -16 -43 Z",
+     "cor": "#7A1A1A"
+    },
+    {
+     "d": "M -58 -32 C -30 -20 30 -20 58 -32 L 64 -10 C 30 4 -30 4 -64 -10 Z",
+     "cor": "#4FD1E8"
+    }
+   ]
+  },
+  {
+   "id": "boca",
+   "pecas": [
+    {
+     "d": "M -68 48 C -40 16 40 16 68 48 C 62 122 -62 122 -68 48 Z",
+     "cor": "#FF7A3C"
+    },
+    {
+     "d": "M -54 52 C -34 30 34 30 54 52 C 48 106 -48 106 -54 52 Z",
+     "cor": "#7A1A1A"
+    },
+    {
+     "d": "M -44 44 C -24 36 24 36 44 44 L 38 58 L -38 58 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -28 86 C -14 68 14 68 28 86 C 14 98 -14 98 -28 86 Z",
+     "cor": "#FF8FA0"
+    }
+   ]
+  },
+  {
+   "id": "boca_fina",
+   "pecas": [
+    {
+     "d": "M -62 60 C -30 42 30 42 62 60 C 30 86 -30 86 -62 60 Z",
+     "cor": "#FF7A3C"
+    },
+    {
+     "d": "M -48 62 C -24 55 24 55 48 62 C 24 72 -24 72 -48 62 Z",
+     "cor": "#7A1A1A"
+    }
+   ]
+  },
+  {
+   "id": "boca_gigante",
+   "pecas": [
+    {
+     "d": "M -122 40 C -86 -34 86 -34 122 40 C 126 166 -126 166 -122 40 Z",
+     "cor": "#F4C13D"
+    },
+    {
+     "d": "M -102 44 C -74 -14 74 -14 102 44 C 102 146 -102 146 -102 44 Z",
+     "cor": "#7A1A1A"
+    },
+    {
+     "d": "M -84 20 C -44 -6 44 -6 84 20 L 62 44 L 42 24 L 20 48 L 0 26 L -20 48 L -42 24 L -62 44 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -56 104 C -30 72 30 72 56 104 C 30 128 -30 128 -56 104 Z",
+     "cor": "#FF8FA0"
+    }
+   ]
+  },
+  {
+   "id": "narrador",
+   "pecas": [
+    {
+     "d": "M -74 178 L 74 178 L 86 206 L -86 206 Z",
+     "cor": "#4A4458"
+    },
+    {
+     "d": "M -11 96 L 11 96 L 11 184 L -11 184 Z",
+     "cor": "#7C859B"
+    },
+    {
+     "d": "M -94 -6 L -74 -6 C -74 96 74 96 74 -6 L 94 -6 C 94 128 -94 128 -94 -6 Z",
+     "cor": "#7C859B"
+    },
+    {
+     "d": "M 0 -180 C 48 -180 68 -144 68 -92 L 68 0 C 68 50 40 76 0 76 C -40 76 -68 50 -68 0 L -68 -92 C -68 -144 -48 -180 0 -180 Z",
+     "cor": "#F4C13D"
+    },
+    {
+     "d": "M -60 -134 L 60 -134 L 64 -120 L -64 -120 Z",
+     "cor": "#D99F2B"
+    },
+    {
+     "d": "M -44 -158 L 44 -158 L 52 -146 L -52 -146 Z",
+     "cor": "#D99F2B"
+    },
+    {
+     "d": "M -28 -100 C -14 -100 -8 -88 -8 -72 C -8 -56 -16 -46 -28 -46 C -40 -46 -48 -56 -48 -72 C -48 -88 -42 -100 -28 -100 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 28 -100 C 42 -100 48 -88 48 -72 C 48 -56 40 -46 28 -46 C 16 -46 8 -56 8 -72 C 8 -88 14 -100 28 -100 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -24 -84 C -16 -84 -12 -77 -12 -68 C -12 -58 -16 -52 -24 -52 C -32 -52 -36 -58 -36 -68 C -36 -77 -32 -84 -24 -84 Z",
+     "cor": "#1D1220"
+    },
+    {
+     "d": "M 32 -84 C 40 -84 44 -77 44 -68 C 44 -58 40 -52 32 -52 C 24 -52 20 -58 20 -68 C 20 -77 24 -84 32 -84 Z",
+     "cor": "#1D1220"
+    },
+    {
+     "d": "M -58 -16 L 54 -24 L 58 22 L -54 30 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -22 -14 L -12 -20 L 22 18 L 12 26 Z",
+     "cor": "#E8483F"
+    },
+    {
+     "d": "M 12 -20 L 22 -14 L -12 26 L -22 18 Z",
+     "cor": "#E8483F"
+    }
+   ]
+  },
+  {
+   "id": "botao_calar",
+   "pecas": [
+    {
+     "d": "M -240 10 C -240 -50 -130 -90 0 -90 C 130 -90 240 -50 240 10 L 240 40 C 240 100 130 130 0 130 C -130 130 -240 100 -240 40 Z",
+     "cor": "#4A4458"
+    },
+    {
+     "d": "M -240 10 C -240 -50 -130 -90 0 -90 C 130 -90 240 -50 240 10 C 240 65 130 98 0 98 C -130 98 -240 65 -240 10 Z",
+     "cor": "#A9B2C6"
+    },
+    {
+     "d": "M -180 -30 L 180 -30 L 180 10 C 180 50 100 74 0 74 C -100 74 -180 50 -180 10 Z",
+     "cor": "#8F1F2A"
+    },
+    {
+     "d": "M -180 -30 C -180 -72 -100 -98 0 -98 C 100 -98 180 -72 180 -30 C 180 12 100 38 0 38 C -100 38 -180 12 -180 -30 Z",
+     "cor": "#E8483F"
+    },
+    {
+     "d": "M -90 -46 L -60 -46 L -20 -78 L -20 18 L -60 -14 L -90 -14 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 16 -60 L 32 -74 L 86 0 L 70 14 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M 70 -74 L 86 -60 L 32 14 L 16 0 Z",
+     "cor": "#FFFFFF"
+    }
+   ]
+  },
+  {
+   "id": "balao_mudo",
+   "pecas": [
+    {
+     "d": "M -110 -114 L 110 -114 C 146 -114 156 -96 156 -66 L 156 42 C 156 74 140 90 110 90 L -20 90 L -84 150 L -76 90 L -110 90 C -140 90 -156 74 -156 42 L -156 -66 C -156 -96 -146 -114 -110 -114 Z",
+     "cor": "#FFFFFF"
+    },
+    {
+     "d": "M -96 -36 L -58 -36 L -8 -78 L -8 54 L -58 12 L -96 12 Z",
+     "cor": "#4A4458"
+    },
+    {
+     "d": "M 20 -42 L 38 -58 L 104 18 L 86 34 Z",
+     "cor": "#E8483F"
+    },
+    {
+     "d": "M 86 -58 L 104 -42 L 38 34 L 20 18 Z",
+     "cor": "#E8483F"
+    }
+   ]
+  },
+  {
+   "id": "lousa",
+   "pecas": [
+    {
+     "d": "M -340 -180 L 340 -180 L 340 180 L -340 180 Z",
+     "cor": "#7B4A2E"
+    },
+    {
+     "d": "M -316 -156 L 316 -156 L 316 156 L -316 156 Z",
+     "cor": "#1F6E4A"
+    },
+    {
+     "d": "M -280 -110 L -60 -110 L -60 -98 L -280 -98 Z",
+     "cor": "#DDF3E4"
+    },
+    {
+     "d": "M -280 -66 L -100 -66 L -100 -54 L -280 -54 Z",
+     "cor": "#DDF3E4"
+    },
+    {
+     "d": "M 140 -120 L 250 60 L 30 60 Z",
+     "cor": "#DDF3E4"
+    },
+    {
+     "d": "M 140 -94 L 228 48 L 52 48 Z",
+     "cor": "#1F6E4A"
+    },
+    {
+     "d": "M -360 170 L 360 170 L 360 194 L -360 194 Z",
+     "cor": "#C98A5B"
+    }
+   ]
+  },
+  {
+   "id": "carteira",
+   "pecas": [
+    {
+     "d": "M -200 -60 L -166 -60 L -176 170 L -206 170 Z",
+     "cor": "#4A4458"
+    },
+    {
+     "d": "M 166 -60 L 200 -60 L 206 170 L 176 170 Z",
+     "cor": "#4A4458"
+    },
+    {
+     "d": "M -190 -60 L 190 -60 L 180 10 L -180 10 Z",
+     "cor": "#7B4A2E"
+    },
+    {
+     "d": "M -240 -96 L 240 -96 L 240 -56 L -240 -56 Z",
+     "cor": "#C98A5B"
+    },
+    {
+     "d": "M -240 -96 L 240 -96 L 240 -84 L -240 -84 Z",
+     "cor": "#E8B07C"
+    }
+   ]
+  },
+  {
+   "id": "caderno",
+   "pecas": [
+    {
+     "d": "M -90 -66 L 90 -66 L 90 66 L -90 66 Z",
+     "cor": "#2F8F83"
+    },
+    {
+     "d": "M -90 -66 L -62 -66 L -62 66 L -90 66 Z",
+     "cor": "#1D5F57"
+    },
+    {
+     "d": "M -36 -36 L 64 -36 L 64 6 L -36 6 Z",
+     "cor": "#FFF6DC"
+    },
+    {
+     "d": "M -22 -22 L 48 -22 L 48 -14 L -22 -14 Z",
+     "cor": "#6F7688"
+    }
+   ]
+  },
+  {
+   "id": "janela",
+   "pecas": [
+    {
+     "d": "M -300 -300 L 300 -300 L 300 300 L -300 300 Z",
+     "cor": "#C4693F"
+    },
+    {
+     "d": "M -280 -230 L -210 -230 L -210 -200 L -280 -200 Z",
+     "cor": "#A8522D"
+    },
+    {
+     "d": "M 210 -120 L 280 -120 L 280 -90 L 210 -90 Z",
+     "cor": "#A8522D"
+    },
+    {
+     "d": "M -276 120 L -206 120 L -206 150 L -276 150 Z",
+     "cor": "#A8522D"
+    },
+    {
+     "d": "M -194 -250 L 194 -250 L 194 216 L -194 216 Z",
+     "cor": "#FFF6DC"
+    },
+    {
+     "d": "M -170 -226 L 170 -226 L 170 200 L -170 200 Z",
+     "cor": "#FFD27A"
+    },
+    {
+     "d": "M -170 -226 L -104 -226 C -110 -80 -130 40 -170 110 Z",
+     "cor": "#B78BE8"
+    },
+    {
+     "d": "M 170 -226 L 104 -226 C 110 -80 130 40 170 110 Z",
+     "cor": "#B78BE8"
+    }
+   ]
+  },
+  {
+   "id": "parapeito",
+   "pecas": [
+    {
+     "d": "M -220 -24 L 220 -24 L 220 16 L -220 16 Z",
+     "cor": "#FFF6DC"
+    },
+    {
+     "d": "M -200 16 L 200 16 L 200 92 L -200 92 Z",
+     "cor": "#C4693F"
+    },
+    {
+     "d": "M -200 16 L 200 16 L 200 30 L -200 30 Z",
+     "cor": "#A8522D"
+    }
+   ]
+  },
+  {
+   "id": "lixeira",
+   "pecas": [
+    {
+     "d": "M -130 -140 L 130 -140 L 108 190 L -108 190 Z",
+     "cor": "#5F83A6"
+    },
+    {
+     "d": "M -84 -100 L -60 -100 L -52 160 L -72 160 Z",
+     "cor": "#3F5F80"
+    },
+    {
+     "d": "M -12 -100 L 12 -100 L 12 160 L -12 160 Z",
+     "cor": "#3F5F80"
+    },
+    {
+     "d": "M 60 -100 L 84 -100 L 72 160 L 52 160 Z",
+     "cor": "#3F5F80"
+    },
+    {
+     "d": "M -148 -170 L 148 -170 L 148 -132 L -148 -132 Z",
+     "cor": "#7FA6C9"
+    },
+    {
+     "d": "M -148 -170 L 148 -170 L 148 -158 L -148 -158 Z",
+     "cor": "#BFD8EC"
+    }
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "b": 1,
+   "tr": "Você pode calar qualquer pessoa,",
+   "fundo": "tbf_rua",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "bigorna",
+     "x": 300,
+     "dy": 0,
+     "tam": 0.78,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "aponta_dir",
+       "rosto": "fala_bravo",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0
+      },
+      {
+       "q": 0.35,
+       "corpo": "mao_peito",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "balao_mudo",
+     "x": 430,
+     "y": 560,
+     "tam": 1,
+     "gira": -4,
+     "mov": "surge",
+     "q": 0.04,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "botao_calar",
+     "x": 740,
+     "y": 1490,
+     "tam": 0.85,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "mud",
+     "x": 740,
+     "y": 1085,
+     "tam": 1.75,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 740,
+     "y": 1085,
+     "tam": 1.75,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.22,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 740,
+     "y": 1085,
+     "tam": 1.75,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0.22,
+     "ate": 0.38,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 740,
+     "y": 1085,
+     "tam": 1.75,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0.38,
+     "ate": 0.6,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 740,
+     "y": 1085,
+     "tam": 1.75,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0.6,
+     "ate": 0.76,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 740,
+     "y": 1085,
+     "tam": 1.75,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0.76,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "narrador",
+     "x": 90,
+     "y": 1430,
+     "tam": 0.42,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "botao",
+     "q": 0.01
+    },
+    {
+     "nome": "pop",
+     "q": 0.06
+    },
+    {
+     "nome": "coco",
+     "q": 0.45
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 740,
+     "y": 1200,
+     "cor": "#FF7A3C",
+     "q": 0.05
+    }
+   ],
+   "amb": {
+    "rim": "#4FD1E8"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 740,
+      "y": 1100,
+      "r": 740,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     },
+     {
+      "x": 260,
+      "y": 1050,
+      "r": 560,
+      "cor": "#6A4A1A"
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.03,
+      "cor": "#FFD0C8"
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.04,
+      "f": 28
+     }
+    ]
+   }
+  },
+  {
+   "b": 1,
+   "tr": "mas a voz dela sai da sua barriga.",
+   "fundo": "tbf_rua",
+   "quadro": "close",
+   "camera": "aproxima",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "mud",
+     "x": 540,
+     "y": 890,
+     "tam": 3,
+     "gira": -2,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "boca",
+     "x": 540,
+     "y": 890,
+     "tam": 3,
+     "gira": -2,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.18,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 540,
+     "y": 890,
+     "tam": 3,
+     "gira": -2,
+     "mov": "fica",
+     "q": 0.18,
+     "ate": 0.32,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 540,
+     "y": 890,
+     "tam": 3,
+     "gira": -2,
+     "mov": "fica",
+     "q": 0.32,
+     "ate": 0.5,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 540,
+     "y": 890,
+     "tam": 3,
+     "gira": -2,
+     "mov": "fica",
+     "q": 0.5,
+     "ate": 0.64,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 540,
+     "y": 890,
+     "tam": 3.3,
+     "gira": -2,
+     "mov": "surge",
+     "q": 0.64,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.64,
+     "x": 880,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.05
+    },
+    {
+     "nome": "pop",
+     "q": 0.32
+    },
+    {
+     "nome": "susto",
+     "q": 0.64
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 540,
+     "y": 1090,
+     "cor": "#FF7A3C",
+     "q": 0.1
+    },
+    {
+     "tipo": "ondas",
+     "x": 540,
+     "y": 1090,
+     "cor": "#FF7A3C",
+     "q": 0.64
+    }
+   ],
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 1050,
+      "r": 800,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.64,
+      "f": 26
+     }
+    ]
+   }
+  },
+  {
+   "b": 2,
+   "tr": "Na escola, o Mudo cala o professor.",
+   "fundo": "sala",
+   "quadro": "corpo",
+   "camera": "aproxima",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "bigorna",
+     "x": 290,
+     "dy": 0,
+     "tam": 0.9,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "aponta_cima",
+       "rosto": "fala_serio",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0
+      },
+      {
+       "q": 0.35,
+       "corpo": "aponta_dir",
+       "rosto": "fala_bravo",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.66,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0.8,
+       "olha_y": 0.2
+      }
+     ]
+    },
+    {
+     "fig": "mudo",
+     "x": 890,
+     "dy": 0,
+     "tam": 0.85,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "mao_orelha",
+       "rosto": "triste",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0
+      },
+      {
+       "q": 0.4,
+       "corpo": "pensa",
+       "rosto": "maroto",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0.6
+      },
+      {
+       "q": 0.58,
+       "corpo": "soco_baixo",
+       "rosto": "riso",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": 0.6
+      }
+     ],
+     "espelho": true
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "lousa",
+     "x": 540,
+     "y": 500,
+     "tam": 1.05,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "carteira",
+     "x": 680,
+     "y": 1380,
+     "tam": 0.8,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "botao_calar",
+     "x": 680,
+     "y": 1270,
+     "tam": 0.5,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.3,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "balao_mudo",
+     "x": 440,
+     "y": 620,
+     "tam": 0.9,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.62,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.1
+    },
+    {
+     "nome": "pop",
+     "q": 0.3
+    },
+    {
+     "nome": "botao",
+     "q": 0.6
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 680,
+     "y": 1250,
+     "cor": "#E8483F",
+     "q": 0.6
+    }
+   ],
+   "amb": {
+    "rim": "#3FCB7A"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 950,
+      "r": 840,
+      "cor": "#1F6E4A",
+      "pulsa": true
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.61,
+      "cor": "#FFD0C8"
+     }
+    ]
+   }
+  },
+  {
+   "b": 2,
+   "tr": "A barriga dá a aula.",
+   "fundo": "sala",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "pilha",
+     "x": 860,
+     "dy": 0,
+     "tam": 0.85,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.3
+      },
+      {
+       "q": 0.45,
+       "corpo": "aponta_esq",
+       "rosto": "gargalha",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      }
+     ],
+     "espelho": true
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "lousa",
+     "x": 540,
+     "y": 480,
+     "tam": 1.05,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "mud",
+     "x": 370,
+     "y": 1125,
+     "tam": 2,
+     "gira": 3,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 370,
+     "y": 1125,
+     "tam": 2,
+     "gira": 3,
+     "mov": "surge",
+     "q": 0,
+     "ate": 0.3,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 370,
+     "y": 1125,
+     "tam": 2,
+     "gira": 3,
+     "mov": "fica",
+     "q": 0.3,
+     "ate": 0.48,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 370,
+     "y": 1125,
+     "tam": 2.2,
+     "gira": 3,
+     "mov": "fica",
+     "q": 0.48,
+     "ate": 0.72,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 370,
+     "y": 1125,
+     "tam": 2,
+     "gira": 3,
+     "mov": "fica",
+     "q": 0.72,
+     "ate": 0.84,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 370,
+     "y": 1125,
+     "tam": 2.2,
+     "gira": 3,
+     "mov": "fica",
+     "q": 0.84,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "riso",
+     "q": 0.5,
+     "x": 880,
+     "y": 680
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.03
+    },
+    {
+     "nome": "coco",
+     "q": 0.48
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 370,
+     "y": 1260,
+     "cor": "#FF7A3C",
+     "q": 0.05
+    }
+   ],
+   "amb": {
+    "rim": "#FF7A3C"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 400,
+      "y": 1150,
+      "r": 800,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.48,
+      "f": 18
+     }
+    ]
+   }
+  },
+  {
+   "seg": 1.0,
+   "fundo": "sala",
+   "quadro": "close",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "mud",
+     "x": 540,
+     "y": 880,
+     "tam": 2.9,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "boca",
+     "x": 540,
+     "y": 880,
+     "tam": 2.9,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.45,
+     "atras": true
+    },
+    {
+     "obj": "caderno",
+     "x": 540,
+     "y": 1090,
+     "tam": 2,
+     "gira": -5,
+     "mov": "surge",
+     "q": 0.1,
+     "ate": 0.32,
+     "atras": false
+    },
+    {
+     "obj": "caderno",
+     "x": 540,
+     "y": 1090,
+     "tam": 0.9,
+     "gira": 35,
+     "mov": "fica",
+     "q": 0.32,
+     "ate": 0.45,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 540,
+     "y": 880,
+     "tam": 2.9,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0.45,
+     "ate": 0.72,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 540,
+     "y": 880,
+     "tam": 3.3,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.72,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "estrelas",
+     "q": 0.47,
+     "x": 540,
+     "y": 1080
+    },
+    {
+     "tipo": "exclama",
+     "q": 0.72,
+     "x": 870,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "zas",
+     "q": 0.1
+    },
+    {
+     "nome": "impacto",
+     "q": 0.43
+    },
+    {
+     "nome": "coco",
+     "q": 0.72
+    }
+   ],
+   "numero": null,
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 1000,
+      "r": 820,
+      "cor": "#1F6E4A",
+      "pulsa": true
+     }
+    ],
+    "para": [
+     {
+      "q": 0.46,
+      "dur": 0.1
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.43,
+      "f": 38
+     }
+    ]
+   }
+  },
+  {
+   "b": 3,
+   "tr": "Em casa, cala a fofoca da Pausa.",
+   "fundo": "mb_quarto",
+   "quadro": "corpo",
+   "camera": "aproxima",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "mudo",
+     "x": 200,
+     "dy": 0,
+     "tam": 0.85,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "assusta",
+       "rosto": "medo",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.1
+      },
+      {
+       "q": 0.5,
+       "corpo": "soco_baixo",
+       "rosto": "esforco",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.75,
+       "corpo": "cintura",
+       "rosto": "maroto",
+       "vira": 0.3,
+       "olha_x": 0.8,
+       "olha_y": 0
+      }
+     ]
+    },
+    {
+     "fig": "pausa",
+     "x": 610,
+     "dy": 0,
+     "tam": 0.9,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "conta_segredo",
+       "rosto": "fala_malandro",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": -0.2
+      },
+      {
+       "q": 0.56,
+       "corpo": "mao_peito",
+       "rosto": "susto",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0.5
+      }
+     ]
+    },
+    {
+     "fig": "pilha",
+     "x": 890,
+     "dy": 0,
+     "tam": 0.85,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "mao_orelha",
+       "rosto": "riso",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.2
+      },
+      {
+       "q": 0.6,
+       "corpo": "da_ombros",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_x": 0.8,
+       "olha_y": 0.2
+      }
+     ],
+     "espelho": true
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "botao_calar",
+     "x": 340,
+     "y": 1490,
+     "tam": 0.55,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.3,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "balao_mudo",
+     "x": 690,
+     "y": 620,
+     "tam": 0.95,
+     "gira": 3,
+     "mov": "surge",
+     "q": 0.55,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "assobio",
+     "q": 0.05
+    },
+    {
+     "nome": "botao",
+     "q": 0.53
+    },
+    {
+     "nome": "pop",
+     "q": 0.57
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 340,
+     "y": 1470,
+     "cor": "#E8483F",
+     "q": 0.53
+    }
+   ],
+   "amb": {
+    "rim": "#B78BE8"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 560,
+      "y": 1000,
+      "r": 840,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.54,
+      "cor": "#FFD0C8"
+     }
+    ]
+   }
+  },
+  {
+   "b": 3,
+   "tr": "A barriga espalha para a rua inteira.",
+   "fundo": "tbf_bairro",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "bigorna",
+     "x": 240,
+     "dy": 0,
+     "tam": 0.72,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "mao_orelha",
+       "rosto": "admirado",
+       "vira": 0.4,
+       "olha_x": 0.7,
+       "olha_y": -0.9
+      },
+      {
+       "q": 0.5,
+       "corpo": "aponta_cima",
+       "rosto": "gargalha",
+       "vira": 0.3,
+       "olha_x": 0.6,
+       "olha_y": -0.8
+      }
+     ]
+    },
+    {
+     "fig": "escotilha",
+     "x": 840,
+     "dy": 0,
+     "tam": 0.72,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "mao_testa",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0.6,
+       "olha_y": -0.9
+      },
+      {
+       "q": 0.55,
+       "corpo": "bate_palma",
+       "rosto": "gargalha",
+       "vira": 0.2,
+       "olha_x": 0.4,
+       "olha_y": -0.8
+      }
+     ],
+     "espelho": true
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "janela",
+     "x": 540,
+     "y": 640,
+     "tam": 1.15,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "mud",
+     "x": 540,
+     "y": 660,
+     "tam": 1.3,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "parapeito",
+     "x": 540,
+     "y": 880,
+     "tam": 1.1,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "boca",
+     "x": 540,
+     "y": 660,
+     "tam": 1.5,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0,
+     "ate": 0.25,
+     "atras": true
+    },
+    {
+     "obj": "boca_fina",
+     "x": 540,
+     "y": 660,
+     "tam": 1.3,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0.25,
+     "ate": 0.38,
+     "atras": true
+    },
+    {
+     "obj": "boca",
+     "x": 540,
+     "y": 650,
+     "tam": 1.7,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.38,
+     "ate": 0.68,
+     "atras": true
+    },
+    {
+     "obj": "boca_fina",
+     "x": 540,
+     "y": 660,
+     "tam": 1.3,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0.68,
+     "ate": 0.78,
+     "atras": true
+    },
+    {
+     "obj": "boca",
+     "x": 540,
+     "y": 650,
+     "tam": 1.8,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.78,
+     "ate": 1,
+     "atras": true
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "riso",
+     "q": 0.55,
+     "x": 240,
+     "y": 860
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.03
+    },
+    {
+     "nome": "cresce",
+     "q": 0.35
+    },
+    {
+     "nome": "coco",
+     "q": 0.6
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 540,
+     "y": 750,
+     "cor": "#FF7A3C",
+     "q": 0.03
+    },
+    {
+     "tipo": "ondas",
+     "x": 540,
+     "y": 750,
+     "cor": "#FF7A3C",
+     "q": 0.4
+    },
+    {
+     "tipo": "ondas",
+     "x": 540,
+     "y": 750,
+     "cor": "#FF7A3C",
+     "q": 0.78
+    }
+   ],
+   "amb": {
+    "rim": "#FF7A3C"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 720,
+      "r": 720,
+      "cor": "#8A4A1A",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.4,
+      "f": 22
+     },
+     {
+      "q": 0.78,
+      "f": 28
+     }
+    ]
+   }
+  },
+  {
+   "b": 4,
+   "tr": "Na rua, o gigante Standby",
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 740,
+     "dy": 0,
+     "tam": 1.1,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "salto",
+       "rosto": "bravo",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0.7
+      },
+      {
+       "q": 0.3,
+       "corpo": "forca",
+       "rosto": "fala_bravo",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0.8
+      }
+     ],
+     "espelho": true,
+     "borra": "#F4C13D",
+     "vai": [
+      {
+       "q": 0.02,
+       "x": 740,
+       "alto": 300,
+       "dur": 0.28
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "mud",
+     "x": 200,
+     "y": 1315,
+     "tam": 1,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.32,
+     "atras": false
+    },
+    {
+     "obj": "mud",
+     "x": 180,
+     "y": 1290,
+     "tam": 1,
+     "gira": -14,
+     "mov": "fica",
+     "q": 0.32,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 200,
+     "y": 1315,
+     "tam": 1,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.32,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 180,
+     "y": 1290,
+     "tam": 1,
+     "gira": -14,
+     "mov": "fica",
+     "q": 0.32,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.3,
+     "x": 740,
+     "y": 1520
+    },
+    {
+     "tipo": "exclama",
+     "q": 0.38,
+     "x": 200,
+     "y": 1010
+    }
+   ],
+   "sons": [
+    {
+     "nome": "queda",
+     "q": 0.02
+    },
+    {
+     "nome": "trovao",
+     "q": 0.3
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "choque",
+     "x": 740,
+     "y": 1480,
+     "cor": "#F4C13D",
+     "q": 0.3,
+     "tam": 1.8
+    }
+   ],
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 760,
+      "y": 850,
+      "r": 760,
+      "cor": "#1F6E73",
+      "pulsa": true
+     },
+     {
+      "x": 200,
+      "y": 1250,
+      "r": 500,
+      "cor": "#5B2F8F"
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.3,
+      "f": 50
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.3,
+      "cor": "#FFE9A8"
+     }
+    ]
+   }
+  },
+  {
+   "b": 4,
+   "tr": "quer o botão de calar.",
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "aproxima",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 810,
+     "dy": 0,
+     "tam": 1.05,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "aponta_dir",
+       "rosto": "fala_bravo",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.5,
+       "corpo": "chama",
+       "rosto": "maroto",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.8
+      }
+     ],
+     "espelho": true
+    },
+    {
+     "fig": "mudo",
+     "x": 170,
+     "dy": 0,
+     "tam": 0.72,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "guarda",
+       "rosto": "medo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.6
+      },
+      {
+       "q": 0.5,
+       "corpo": "empurra",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.5
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "botao_calar",
+     "x": 410,
+     "y": 1460,
+     "tam": 0.8,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.08,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "botao",
+     "q": 0.08
+    },
+    {
+     "nome": "cresce",
+     "q": 0.4
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 410,
+     "y": 1430,
+     "cor": "#E8483F",
+     "q": 0.12
+    }
+   ],
+   "amb": {
+    "rim": "#E8483F"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 400,
+      "y": 1380,
+      "r": 600,
+      "cor": "#8F1F2A",
+      "pulsa": true
+     },
+     {
+      "x": 820,
+      "y": 850,
+      "r": 680,
+      "cor": "#1F6E73"
+     }
+    ]
+   }
+  },
+  {
+   "seg": 1.0,
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 830,
+     "dy": 0,
+     "tam": 1.05,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "soco_prep",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.36,
+       "corpo": "soco_baixo",
+       "rosto": "grito",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.7
+      },
+      {
+       "q": 0.78,
+       "corpo": "espreita",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.2
+      }
+     ],
+     "espelho": true,
+     "borra": "#F4C13D",
+     "vai": [
+      {
+       "q": 0.26,
+       "x": 690,
+       "dur": 0.12
+      }
+     ]
+    },
+    {
+     "fig": "mudo",
+     "x": 420,
+     "dy": 0,
+     "tam": 0.78,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "guarda",
+       "rosto": "susto",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.4
+      },
+      {
+       "q": 0.28,
+       "corpo": "salto",
+       "rosto": "esforco",
+       "vira": 0.3,
+       "olha_x": 0.5,
+       "olha_y": 0.5
+      },
+      {
+       "q": 0.7,
+       "corpo": "agacha",
+       "rosto": "medo",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": -0.4
+      }
+     ],
+     "borra": "#4FD1E8",
+     "vai": [
+      {
+       "q": 0.28,
+       "x": 140,
+       "alto": 420,
+       "dur": 0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.38,
+     "x": 450,
+     "y": 1520
+    },
+    {
+     "tipo": "poeira",
+     "q": 0.7,
+     "x": 140,
+     "y": 1520
+    }
+   ],
+   "sons": [
+    {
+     "nome": "zas",
+     "q": 0.26
+    },
+    {
+     "nome": "socao",
+     "q": 0.38
+    },
+    {
+     "nome": "passo",
+     "q": 0.7
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "golpe",
+     "x": 440,
+     "y": 1400,
+     "cor": "#F4C13D",
+     "q": 0.38,
+     "tam": 1.7
+    }
+   ],
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 260,
+      "y": 1050,
+      "r": 620,
+      "cor": "#5B2F8F"
+     },
+     {
+      "x": 820,
+      "y": 900,
+      "r": 720,
+      "cor": "#1F6E73"
+     }
+    ],
+    "para": [
+     {
+      "q": 0.4,
+      "dur": 0.14
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.38,
+      "f": 54
+     }
+    ],
+    "aberra": [
+     {
+      "q": 0.38
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.38
+     }
+    ]
+   }
+  },
+  {
+   "b": 5,
+   "tr": "O Mudo se esconde",
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 790,
+     "dy": 0,
+     "tam": 1,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "mao_testa",
+       "rosto": "desconfia",
+       "vira": 0.4,
+       "olha_x": 0.9,
+       "olha_y": 0
+      },
+      {
+       "q": 0.5,
+       "corpo": "espreita",
+       "rosto": "bravo",
+       "vira": -0.4,
+       "olha_x": -0.9,
+       "olha_y": 0.1
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "mud",
+     "x": 290,
+     "y": 1290,
+     "tam": 1.1,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.4,
+     "atras": true
+    },
+    {
+     "obj": "mud",
+     "x": 290,
+     "y": 1190,
+     "tam": 1.1,
+     "gira": 5,
+     "mov": "fica",
+     "q": 0.4,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "lixeira",
+     "x": 290,
+     "y": 1270,
+     "tam": 1.3,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.45,
+     "x": 850,
+     "y": 520
+    }
+   ],
+   "sons": [
+    {
+     "nome": "passo",
+     "q": 0.05
+    },
+    {
+     "nome": "grilo",
+     "q": 0.25
+    },
+    {
+     "nome": "pop",
+     "q": 0.4
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "amb": {
+    "rim": "#4FD1E8"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 290,
+      "y": 1180,
+      "r": 580,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     },
+     {
+      "x": 800,
+      "y": 900,
+      "r": 660,
+      "cor": "#1F6E73"
+     }
+    ]
+   }
+  },
+  {
+   "b": 5,
+   "tr": "e cala o gigante.",
+   "fundo": "ss_cidade",
+   "quadro": "close",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 540,
+     "dy": 0,
+     "tam": 1,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "forca",
+       "rosto": "grito",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.45,
+       "corpo": "mao_peito",
+       "rosto": "fala_bravo",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0.5
+      },
+      {
+       "q": 0.72,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "balao_mudo",
+     "x": 790,
+     "y": 430,
+     "tam": 1.2,
+     "gira": 5,
+     "mov": "surge",
+     "q": 0.38,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "grito",
+     "q": 0.02,
+     "x": 540,
+     "y": 700
+    }
+   ],
+   "sons": [
+    {
+     "nome": "trovao",
+     "q": 0.02
+    },
+    {
+     "nome": "botao",
+     "q": 0.36
+    },
+    {
+     "nome": "grilo",
+     "q": 0.55
+    }
+   ],
+   "numero": null,
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 800,
+      "r": 760,
+      "cor": "#1F6E73",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.02,
+      "f": 30
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.37,
+      "cor": "#FFD0C8"
+     }
+    ]
+   }
+  },
+  {
+   "b": 5,
+   "tr": "A barriga ruge.",
+   "fundo": "ss_cidade",
+   "quadro": "close",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "mud",
+     "x": 540,
+     "y": 850,
+     "tam": 2.7,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "boca_gigante",
+     "x": 540,
+     "y": 850,
+     "tam": 2.9,
+     "gira": 0,
+     "mov": "surge",
+     "q": 0.25,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "lixeira",
+     "x": 540,
+     "y": 1160,
+     "tam": 2,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.28,
+     "atras": false
+    },
+    {
+     "obj": "lixeira",
+     "x": 860,
+     "y": 560,
+     "tam": 1.3,
+     "gira": 60,
+     "mov": "fica",
+     "q": 0.28,
+     "ate": 0.45,
+     "atras": false
+    },
+    {
+     "obj": "lixeira",
+     "x": 1000,
+     "y": 200,
+     "tam": 0.7,
+     "gira": 150,
+     "mov": "fica",
+     "q": 0.45,
+     "ate": 0.62,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "tremida",
+     "q": 0.28,
+     "x": 540,
+     "y": 1050
+    }
+   ],
+   "sons": [
+    {
+     "nome": "cresce",
+     "q": 0.03
+    },
+    {
+     "nome": "trovao",
+     "q": 0.27
+    },
+    {
+     "nome": "queda",
+     "q": 0.5
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "choque",
+     "x": 540,
+     "y": 1050,
+     "cor": "#F4C13D",
+     "q": 0.27,
+     "tam": 2
+    },
+    {
+     "tipo": "ondas",
+     "x": 540,
+     "y": 1050,
+     "cor": "#F4C13D",
+     "q": 0.5
+    }
+   ],
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 1050,
+      "r": 820,
+      "cor": "#6A4A1A",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.27,
+      "f": 54
+     },
+     {
+      "q": 0.6,
+      "f": 34
+     }
+    ],
+    "aberra": [
+     {
+      "q": 0.28
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.27,
+      "cor": "#FFE9A8"
+     }
+    ]
+   }
+  },
+  {
+   "seg": 1.0,
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 900,
+     "dy": 0,
+     "tam": 1.05,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "aponta_dir",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.25,
+       "corpo": "soco_prep",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.45,
+       "corpo": "soco",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      }
+     ],
+     "espelho": true,
+     "borra": "#F4C13D",
+     "vai": [
+      {
+       "q": 0.3,
+       "x": 690,
+       "dur": 0.15
+      }
+     ]
+    },
+    {
+     "fig": "mudo",
+     "x": 380,
+     "dy": 0,
+     "tam": 0.82,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "encolhe",
+       "rosto": "medo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.3
+      },
+      {
+       "q": 0.3,
+       "corpo": "bloqueia",
+       "rosto": "esforco",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": -0.3
+      },
+      {
+       "q": 0.47,
+       "corpo": "arremessado",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.86,
+       "corpo": "sentado",
+       "rosto": "desconfia",
+       "vira": 0.3,
+       "olha_x": 0.7,
+       "olha_y": 0
+      }
+     ],
+     "borra": "#4FD1E8",
+     "vai": [
+      {
+       "q": 0.48,
+       "x": 150,
+       "alto": 300,
+       "dur": 0.36
+      }
+     ]
+    }
+   ],
+   "coisas": [],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.85,
+     "x": 150,
+     "y": 1520
+    },
+    {
+     "tipo": "tonto",
+     "q": 0.88,
+     "x": 150,
+     "y": 1080
+    }
+   ],
+   "sons": [
+    {
+     "nome": "zas",
+     "q": 0.3
+    },
+    {
+     "nome": "socao",
+     "q": 0.46
+    },
+    {
+     "nome": "impacto",
+     "q": 0.85
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "golpe",
+     "x": 450,
+     "y": 1150,
+     "cor": "#F4C13D",
+     "q": 0.46,
+     "tam": 1.7
+    }
+   ],
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 260,
+      "y": 1100,
+      "r": 620,
+      "cor": "#5B2F8F"
+     },
+     {
+      "x": 800,
+      "y": 900,
+      "r": 720,
+      "cor": "#1F6E73"
+     }
+    ],
+    "para": [
+     {
+      "q": 0.47,
+      "dur": 0.14
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.46,
+      "f": 52
+     }
+    ],
+    "aberra": [
+     {
+      "q": 0.46
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.46
+     }
+    ]
+   }
+  },
+  {
+   "b": 6,
+   "tr": "Então ele solta a barriga",
+   "fundo": "ss_cidade",
+   "quadro": "close",
+   "camera": "aproxima",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "mud",
+     "x": 540,
+     "y": 900,
+     "tam": 2.8,
+     "gira": -5,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.5,
+     "atras": true
+    },
+    {
+     "obj": "boca_fina",
+     "x": 540,
+     "y": 900,
+     "tam": 2.8,
+     "gira": -5,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.5,
+     "atras": false
+    },
+    {
+     "obj": "mud",
+     "x": 540,
+     "y": 870,
+     "tam": 3,
+     "gira": 5,
+     "mov": "fica",
+     "q": 0.5,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "boca",
+     "x": 540,
+     "y": 870,
+     "tam": 3.1,
+     "gira": 5,
+     "mov": "surge",
+     "q": 0.5,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.3,
+     "x": 870,
+     "y": 440
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.28
+    },
+    {
+     "nome": "carga",
+     "q": 0.5
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "poeira_luz",
+     "cor": "#FFE08A"
+    }
+   ],
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 1000,
+      "r": 780,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.5,
+      "f": 18
+     }
+    ]
+   }
+  },
+  {
+   "b": 6,
+   "tr": "de propósito: senta!",
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 810,
+     "dy": 0,
+     "tam": 1.05,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "soco_prep",
+       "rosto": "bravo",
+       "vira": 0.5,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      },
+      {
+       "q": 0.58,
+       "corpo": "assusta",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.2
+      }
+     ],
+     "espelho": true
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "mud",
+     "x": 290,
+     "y": 1180,
+     "tam": 1.7,
+     "gira": -8,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.55,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 290,
+     "y": 1180,
+     "tam": 1.7,
+     "gira": -8,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.55,
+     "atras": false
+    },
+    {
+     "obj": "mud",
+     "x": 310,
+     "y": 1180,
+     "tam": 1.7,
+     "gira": 8,
+     "mov": "fica",
+     "q": 0.55,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "boca_gigante",
+     "x": 310,
+     "y": 1180,
+     "tam": 2,
+     "gira": 8,
+     "mov": "surge",
+     "q": 0.55,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "tremida",
+     "q": 0.57,
+     "x": 800,
+     "y": 950
+    }
+   ],
+   "sons": [
+    {
+     "nome": "carga",
+     "q": 0.05
+    },
+    {
+     "nome": "trovao",
+     "q": 0.56
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "choque",
+     "x": 330,
+     "y": 1300,
+     "cor": "#F4C13D",
+     "q": 0.56,
+     "tam": 2
+    },
+    {
+     "tipo": "ondas",
+     "x": 420,
+     "y": 1280,
+     "cor": "#F4C13D",
+     "q": 0.6
+    }
+   ],
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 330,
+      "y": 1250,
+      "r": 720,
+      "cor": "#6A4A1A",
+      "pulsa": true
+     },
+     {
+      "x": 820,
+      "y": 850,
+      "r": 660,
+      "cor": "#1F6E73"
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.56,
+      "f": 54
+     }
+    ],
+    "aberra": [
+     {
+      "q": 0.57
+     }
+    ],
+    "clarao": [
+     {
+      "q": 0.56,
+      "cor": "#FFE9A8"
+     }
+    ]
+   }
+  },
+  {
+   "b": 7,
+   "tr": "Standby obedece à própria voz.",
+   "fundo": "ss_cidade",
+   "quadro": "close",
+   "camera": "aproxima",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 540,
+     "dy": 0,
+     "tam": 1,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "mao_orelha",
+       "rosto": "admirado",
+       "vira": 0.3,
+       "olha_x": 0.8,
+       "olha_y": 0
+      },
+      {
+       "q": 0.4,
+       "corpo": "coca_cabeca",
+       "rosto": "desconfia",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0.8
+      },
+      {
+       "q": 0.72,
+       "corpo": "reverencia",
+       "rosto": "firme",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ]
+    }
+   ],
+   "coisas": [],
+   "efeitos": [
+    {
+     "tipo": "interroga",
+     "q": 0.4,
+     "x": 860,
+     "y": 420
+    }
+   ],
+   "sons": [
+    {
+     "nome": "tique",
+     "q": 0.1
+    },
+    {
+     "nome": "coco",
+     "q": 0.4
+    },
+    {
+     "nome": "passo",
+     "q": 0.74
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 120,
+     "y": 1100,
+     "cor": "#F4C13D",
+     "q": 0.05
+    }
+   ],
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 800,
+      "r": 760,
+      "cor": "#1F6E73",
+      "pulsa": true
+     },
+     {
+      "x": 80,
+      "y": 1100,
+      "r": 480,
+      "cor": "#6A4A1A"
+     }
+    ]
+   }
+  },
+  {
+   "b": 7,
+   "tr": "Senta, rola e dorme.",
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 740,
+     "dy": 0,
+     "tam": 1,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "sentado",
+       "rosto": "susto",
+       "vira": 0.3,
+       "olha_x": 0.8,
+       "olha_y": 0
+      },
+      {
+       "q": 0.32,
+       "corpo": "tomba",
+       "rosto": "esforco",
+       "vira": 0.2,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.66,
+       "corpo": "sentado",
+       "rosto": "dorme",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ],
+     "espelho": true,
+     "borra": "#F4C13D",
+     "vai": [
+      {
+       "q": 0.34,
+       "x": 640,
+       "alto": 60,
+       "dur": 0.26
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "mud",
+     "x": 200,
+     "y": 1275,
+     "tam": 1.2,
+     "gira": 6,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "boca_gigante",
+     "x": 200,
+     "y": 1275,
+     "tam": 1.3,
+     "gira": 6,
+     "mov": "surge",
+     "q": 0,
+     "ate": 0.18,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 200,
+     "y": 1275,
+     "tam": 1.2,
+     "gira": 6,
+     "mov": "fica",
+     "q": 0.18,
+     "ate": 0.32,
+     "atras": false
+    },
+    {
+     "obj": "boca_gigante",
+     "x": 200,
+     "y": 1275,
+     "tam": 1.3,
+     "gira": 6,
+     "mov": "surge",
+     "q": 0.32,
+     "ate": 0.5,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 200,
+     "y": 1275,
+     "tam": 1.2,
+     "gira": 6,
+     "mov": "fica",
+     "q": 0.5,
+     "ate": 0.64,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 200,
+     "y": 1275,
+     "tam": 1.2,
+     "gira": 6,
+     "mov": "fica",
+     "q": 0.64,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "poeira",
+     "q": 0.03,
+     "x": 740,
+     "y": 1520
+    },
+    {
+     "tipo": "poeira",
+     "q": 0.58,
+     "x": 640,
+     "y": 1520
+    },
+    {
+     "tipo": "zzz",
+     "q": 0.7,
+     "x": 760,
+     "y": 720
+    }
+   ],
+   "sons": [
+    {
+     "nome": "impacto",
+     "q": 0.03
+    },
+    {
+     "nome": "zas",
+     "q": 0.34
+    },
+    {
+     "nome": "socao",
+     "q": 0.58
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "choque",
+     "x": 740,
+     "y": 1490,
+     "cor": "#F4C13D",
+     "q": 0.03,
+     "tam": 1.7
+    }
+   ],
+   "amb": {
+    "rim": "#F4C13D"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 680,
+      "y": 1050,
+      "r": 760,
+      "cor": "#1F6E73",
+      "pulsa": true
+     },
+     {
+      "x": 200,
+      "y": 1250,
+      "r": 500,
+      "cor": "#5B2F8F"
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.03,
+      "f": 46
+     },
+     {
+      "q": 0.58,
+      "f": 40
+     }
+    ]
+   }
+  },
+  {
+   "seg": 0.9,
+   "fundo": "ss_cidade",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "standby",
+     "x": 720,
+     "dy": 0,
+     "tam": 1,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "sentado",
+       "rosto": "dorme",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ]
+    },
+    {
+     "fig": "mudo",
+     "x": 260,
+     "dy": 0,
+     "tam": 0.85,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "vitoria",
+       "rosto": "riso",
+       "vira": 0.1,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.4,
+       "corpo": "danca",
+       "rosto": "gargalha",
+       "vira": 0.2,
+       "olha_x": 0,
+       "olha_y": 0
+      },
+      {
+       "q": 0.75,
+       "corpo": "cochicha",
+       "rosto": "piscada",
+       "vira": 0,
+       "olha_x": 0,
+       "olha_y": 0
+      }
+     ]
+    }
+   ],
+   "coisas": [],
+   "efeitos": [
+    {
+     "tipo": "zzz",
+     "q": 0.02,
+     "x": 840,
+     "y": 720
+    },
+    {
+     "tipo": "estrelas",
+     "q": 0.1,
+     "x": 260,
+     "y": 820
+    }
+   ],
+   "sons": [
+    {
+     "nome": "brilho",
+     "q": 0.05
+    },
+    {
+     "nome": "pop",
+     "q": 0.4
+    },
+    {
+     "nome": "grilo",
+     "q": 0.75
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "amb": {
+    "rim": "#4FD1E8"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 300,
+      "y": 1100,
+      "r": 680,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     },
+     {
+      "x": 780,
+      "y": 950,
+      "r": 640,
+      "cor": "#1F6E73"
+     }
+    ]
+   }
+  },
+  {
+   "b": 8,
+   "tr": "Mas ele também calou o narrador.",
+   "fundo": "tbf_rua",
+   "quadro": "close",
+   "camera": "aproxima",
+   "luz": "noite",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "narrador",
+     "x": 620,
+     "y": 900,
+     "tam": 2.3,
+     "gira": -5,
+     "mov": "surge",
+     "q": 0.02,
+     "ate": 0.55,
+     "atras": true
+    },
+    {
+     "obj": "narrador",
+     "x": 620,
+     "y": 900,
+     "tam": 2.3,
+     "gira": 6,
+     "mov": "fica",
+     "q": 0.55,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "botao_calar",
+     "x": 230,
+     "y": 1330,
+     "tam": 0.7,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "balao_mudo",
+     "x": 840,
+     "y": 400,
+     "tam": 1.05,
+     "gira": 5,
+     "mov": "surge",
+     "q": 0.5,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.55,
+     "x": 300,
+     "y": 560
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.03
+    },
+    {
+     "nome": "botao",
+     "q": 0.48
+    },
+    {
+     "nome": "susto",
+     "q": 0.55
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 230,
+     "y": 1310,
+     "cor": "#E8483F",
+     "q": 0.48
+    }
+   ],
+   "pos": {
+    "luz": [
+     {
+      "x": 620,
+      "y": 880,
+      "r": 780,
+      "cor": "#6A4A1A",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.5,
+      "f": 26
+     }
+    ]
+   }
+  },
+  {
+   "b": 8,
+   "tr": "Desde o começo,",
+   "fundo": "tbf_rua",
+   "quadro": "corpo",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [
+    {
+     "fig": "bigorna",
+     "x": 300,
+     "dy": 0,
+     "tam": 0.78,
+     "mov": "fica",
+     "caido": false,
+     "costas": false,
+     "chaves": [
+      {
+       "q": 0,
+       "corpo": "aponta_dir",
+       "rosto": "fala_bravo",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0
+      },
+      {
+       "q": 0.35,
+       "corpo": "mao_peito",
+       "rosto": "susto",
+       "vira": 0.4,
+       "olha_x": 0.8,
+       "olha_y": 0.4
+      }
+     ]
+    }
+   ],
+   "coisas": [
+    {
+     "obj": "balao_mudo",
+     "x": 430,
+     "y": 560,
+     "tam": 1,
+     "gira": -4,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "botao_calar",
+     "x": 740,
+     "y": 1490,
+     "tam": 0.85,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "mud",
+     "x": 740,
+     "y": 1085,
+     "tam": 1.75,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 740,
+     "y": 1085,
+     "tam": 1.75,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    },
+    {
+     "obj": "narrador",
+     "x": 90,
+     "y": 1430,
+     "tam": 0.42,
+     "gira": 0,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [],
+   "sons": [
+    {
+     "nome": "fita",
+     "q": 0.02
+    },
+    {
+     "nome": "cresce",
+     "q": 0.3
+    },
+    {
+     "nome": "brilho",
+     "q": 0.7
+    }
+   ],
+   "numero": null,
+   "esc": 0.95,
+   "chao": 1360,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 90,
+     "y": 1420,
+     "cor": "#F4C13D",
+     "q": 0.6
+    }
+   ],
+   "amb": {
+    "rim": "#4FD1E8"
+   },
+   "pos": {
+    "luz": [
+     {
+      "x": 740,
+      "y": 1100,
+      "r": 700,
+      "cor": "#5B2F8F"
+     },
+     {
+      "x": 90,
+      "y": 1420,
+      "r": 440,
+      "cor": "#6A4A1A",
+      "pulsa": true
+     }
+    ],
+    "aberra": [
+     {
+      "q": 0.03
+     }
+    ],
+    "cam": [
+     {
+      "q": 0,
+      "z": 1,
+      "x": 540,
+      "y": 960,
+      "dur": 0.01
+     },
+     {
+      "q": 0.25,
+      "z": 2.2,
+      "x": 246,
+      "y": 1390,
+      "dur": 0.45
+     }
+    ]
+   }
+  },
+  {
+   "b": 8,
+   "tr": "quem fala aqui é a barriga.",
+   "fundo": "tbf_rua",
+   "quadro": "close",
+   "camera": "parada",
+   "luz": "lampiao",
+   "ceu": [],
+   "moldura": false,
+   "atores": [],
+   "coisas": [
+    {
+     "obj": "mud",
+     "x": 540,
+     "y": 890,
+     "tam": 3,
+     "gira": -2,
+     "mov": "fica",
+     "q": 0,
+     "ate": 1,
+     "atras": true
+    },
+    {
+     "obj": "boca",
+     "x": 540,
+     "y": 890,
+     "tam": 3,
+     "gira": -2,
+     "mov": "fica",
+     "q": 0,
+     "ate": 0.16,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 540,
+     "y": 890,
+     "tam": 3,
+     "gira": -2,
+     "mov": "fica",
+     "q": 0.16,
+     "ate": 0.28,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 540,
+     "y": 890,
+     "tam": 3,
+     "gira": -2,
+     "mov": "fica",
+     "q": 0.28,
+     "ate": 0.44,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 540,
+     "y": 890,
+     "tam": 3,
+     "gira": -2,
+     "mov": "fica",
+     "q": 0.44,
+     "ate": 0.56,
+     "atras": false
+    },
+    {
+     "obj": "boca",
+     "x": 540,
+     "y": 890,
+     "tam": 3.3,
+     "gira": -2,
+     "mov": "surge",
+     "q": 0.56,
+     "ate": 0.82,
+     "atras": false
+    },
+    {
+     "obj": "boca_fina",
+     "x": 540,
+     "y": 890,
+     "tam": 3,
+     "gira": -2,
+     "mov": "fica",
+     "q": 0.82,
+     "ate": 1,
+     "atras": false
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclama",
+     "q": 0.56,
+     "x": 880,
+     "y": 480
+    }
+   ],
+   "sons": [
+    {
+     "nome": "pop",
+     "q": 0.03
+    },
+    {
+     "nome": "pop",
+     "q": 0.28
+    },
+    {
+     "nome": "coco",
+     "q": 0.56
+    },
+    {
+     "nome": "fita",
+     "q": 0.86
+    }
+   ],
+   "numero": null,
+   "fx": [
+    {
+     "tipo": "ondas",
+     "x": 540,
+     "y": 1090,
+     "cor": "#FF7A3C",
+     "q": 0.05
+    },
+    {
+     "tipo": "ondas",
+     "x": 540,
+     "y": 1090,
+     "cor": "#FF7A3C",
+     "q": 0.56
+    }
+   ],
+   "pos": {
+    "luz": [
+     {
+      "x": 540,
+      "y": 1050,
+      "r": 820,
+      "cor": "#5B2F8F",
+      "pulsa": true
+     }
+    ],
+    "tremor": [
+     {
+      "q": 0.56,
+      "f": 28
+     }
+    ],
+    "cam": [
+     {
+      "q": 0,
+      "z": 1,
+      "x": 540,
+      "y": 960,
+      "dur": 0.01
+     },
+     {
+      "q": 0.5,
+      "z": 1.3,
+      "x": 540,
+      "y": 1050,
+      "dur": 0.35
+     }
+    ],
+    "fita": [
+     0.87,
+     2
+    ]
+   }
+  }
+ ]
+}
