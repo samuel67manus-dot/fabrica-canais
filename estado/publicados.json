@@ -1278,6 +1278,21 @@
       "status": "pronto",
       "titulo": "\"Pai, por que tem 6 crianças na fila?\" #zashikiwarashi",
       "voltas": 6
+    },
+    "2027-01-05": {
+      "duracao": 35.464416666666665,
+      "formato": "casa",
+      "guardado": null,
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.0,
+      "pauta": "Corpo-seco: a árvore do quintal tem unhas e cresceu perto da janela (a terra não o aceitou e ele se agarra nos troncos)",
+      "roteiro_por": "claude-code",
+      "serie_parte": 3,
+      "status": "pronto",
+      "titulo": "\"Vó, por que aquela árvore tem unhas?\" #corposeco",
+      "voltas": 6
     }
   },
   "living-legend-tales": {
@@ -1588,6 +1603,19 @@
       "roteiro_por": "claude-code",
       "status": "pronto",
       "titulo": "Skrýmir: Thor Slept in a Snoring Giant's Glove",
+      "voltas": 6
+    },
+    "2027-01-05": {
+      "duracao": 34.658875,
+      "guardado": null,
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.0,
+      "pauta": "Talos, o gigante de bronze de Creta: dá 3 voltas na ilha por dia e tudo nele depende de um prego no tornozelo (o problema: um gigante que não pode tropeçar)",
+      "roteiro_por": "claude-code",
+      "status": "pronto",
+      "titulo": "Talos: The Bronze Giant Who Couldn't Afford to Trip",
       "voltas": 6
     }
   },
@@ -3000,6 +3028,19 @@
       "roteiro_por": "serie",
       "status": "pronto",
       "titulo": "Ele só volta 3 SEGUNDOS. Era o que faltava | Os Sem-Manual #14"
+    },
+    "2027-01-05": {
+      "duracao": 46.196,
+      "episodio": 14,
+      "guardado": null,
+      "juiz_versao": "v1",
+      "metodo": "serie",
+      "motor_voz": "edge",
+      "nota_juiz": 5.2,
+      "pauta": "os-sem-manual episódio 14",
+      "roteiro_por": "serie",
+      "status": "pronto",
+      "titulo": "Ele só volta 3 SEGUNDOS. Era o que faltava | Os Sem-Manual #14"
     }
   },
   "price-time-machine": {
@@ -4225,6 +4266,21 @@
       }
     }
   },
+  "segundo-lenda-viva": {
+    "2027-01-05": {
+      "duracao": 39.605958333333334,
+      "guardado": null,
+      "juiz_versao": "v1",
+      "metodo": "orbita-v6",
+      "motor_voz": "edge",
+      "nota_juiz": 7.2,
+      "pauta": "Talos, o gigante de bronze de Creta: dá 3 voltas na ilha por dia e tudo nele depende de um prego no tornozelo (o problema: um gigante que não pode tropeçar)",
+      "roteiro_por": "par",
+      "status": "pronto",
+      "titulo": "Talos: o gigante de bronze que não podia tropeçar",
+      "voltas": 1
+    }
+  },
   "tiny-big-facts": {
     "2026-12-17": {
       "duracao": 39.22,
@@ -5006,6 +5062,51 @@
       "status": "pronto",
       "titulo": "Cats can't taste sugar. Your ice cream still isn't safe",
       "voltas": 5
+    },
+    "2027-01-05": {
+      "abre_em": "tbf_quintal",
+      "animacao": {
+        "botao": "palavras_plano",
+        "braco": "+",
+        "valor": 7.0,
+        "valores": {
+          "palavras_plano": 7.0,
+          "prof_alvo": 0.35
+        },
+        "versao": 1
+      },
+      "braco": "B",
+      "cenas_tipos": [
+        "gancho",
+        "mascote",
+        "lista",
+        "mascote",
+        "revelacao",
+        "lista",
+        "revelacao",
+        "final"
+      ],
+      "duracao": 34.26,
+      "estrutura": "Mito x verdade: abre com o que todo mundo acha, derruba com a prova",
+      "foco": "bichos-comuns",
+      "guardado": null,
+      "juiz_problemas": [
+        "9f, 20,4 a 27,9 s: a prova começa a 59% do vídeo, mas a asa só acende a partir de 22,7 s (66%) e a conclusão 'pigeons may be flying' só chega a 26,7 s (78%). O miolo demora a pagar o gancho.",
+        "13,0 a 16,1 s (q05): 'Still, you can't wake a hen and ask what she saw' gasta 3,1 s em piada sem informação nova, logo antes da prova. É o trecho com mais risco de saída no meio.",
+        "Segurar, 1,9 s, 26,7 s e 32,1 s: a mesma ideia ('flying in a dream') é dita três vezes, com a mesma imagem de ave planando de olhos fechados. O gancho já entrega a conclusão, e o fim acrescenta só o contraste da cerca."
+      ],
+      "juiz_versao": "v1",
+      "mecanismo_gancho": "cenario_voce",
+      "nota": 8.5,
+      "nota_juiz": 7.7,
+      "palavra_chave": "chicken",
+      "pauta": "Chickens have REM sleep, so they probably dream",
+      "roteiro_por": "claude-code",
+      "skills_faltando": [],
+      "som": "novo",
+      "status": "pronto",
+      "titulo": "Chickens may dream of flying, a pigeon brain scan hints",
+      "voltas": 6
     }
   },
   "uncle-sam-said-no": {
