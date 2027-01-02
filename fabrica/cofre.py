@@ -17,6 +17,7 @@ import os
 import subprocess
 import sys
 import tarfile
+import zlib
 from collections import Counter
 from pathlib import Path
 
@@ -53,8 +54,12 @@ def fechar(pasta: Path, saida: Path) -> None:
 
 
 def abrir(pasta: Path) -> list[str]:
-    with tarfile.open(fileobj=io.BytesIO(_openssl(PACOTE.read_bytes(), "-d")), mode="r:gz") as t:
-        t.extractall(pasta, filter="data")
+    dados = _openssl(PACOTE.read_bytes(), "-d")
+    try:  # 02/01/2027: 1 em cada 256 senhas erradas passa pelo openssl e devolve lixo; o teste disso parou uma rodada
+        with tarfile.open(fileobj=io.BytesIO(dados), mode="r:gz") as t:
+            t.extractall(pasta, filter="data")
+    except (tarfile.TarError, OSError, EOFError, zlib.error) as e:
+        raise ErroFabrica("as regras cifradas não abriram com esta senha") from e
     return sorted(p.relative_to(pasta).as_posix() for p in pasta.rglob("*") if p.is_file())
 
 

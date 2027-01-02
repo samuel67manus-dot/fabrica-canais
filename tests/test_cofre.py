@@ -32,6 +32,13 @@ def test_vai_e_volta_e_so_abre_com_a_senha(dono, tmp_path, monkeypatch):
     with pytest.raises(config.ErroFabrica, match="não abriram"): cofre.abrir(tmp_path / "c")
 
 
+def test_senha_errada_que_o_openssl_aceita_por_acaso(dono, tmp_path, monkeypatch):
+    cofre.PACOTE.write_bytes(b"x")
+    for lixo in (b"\xe0\xa0 lixo", b"", b"\x1f\x8b\x08\x00" + b"z" * 40):
+        monkeypatch.setattr(cofre, "_openssl", lambda *a: lixo)
+        with pytest.raises(config.ErroFabrica, match="não abriram"): cofre.abrir(tmp_path / "d")
+
+
 def test_senha_fraca_nao_cifra(dono, monkeypatch):
     for s in ("", "curta", "a" * 64, "minha senha comprida que eu decorei ontem"):
         monkeypatch.setenv("FABRICA_SEGREDO", s); assert not cofre.senha_forte(s)
