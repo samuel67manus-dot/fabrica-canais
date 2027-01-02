@@ -3028,18 +3028,18 @@
       }
     },
     "2027-01-04": {
-      "duracao": 46.183,
+      "duracao": 37.58,
       "episodio": 14,
       "guardado": null,
       "juiz_versao": "v1",
       "metodo": "serie",
       "motor_voz": "edge",
       "nota_anterior": 4.5,
-      "nota_juiz": 4.5,
+      "nota_juiz": 7.0,
       "pauta": "os-sem-manual episódio 14",
       "roteiro_por": "serie",
-      "status": "refazer",
-      "titulo": "Ele só volta 3 SEGUNDOS. Era o que faltava | Os Sem-Manual #14"
+      "status": "pronto",
+      "titulo": "Segure 3 SEGUNDOS ou o universo NUNCA liga | Os Sem-Manual #14"
     },
     "2027-01-05": {
       "duracao": 40.795,
