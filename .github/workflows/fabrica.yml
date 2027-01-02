@@ -213,10 +213,27 @@ jobs:
           echo "dia=$D" >> "$GITHUB_OUTPUT"
       - name: Vídeos já feitos para este dia (artefato de rodada anterior)
         # se outra rodada (ex.: comando lote) já fez o vídeo, a fábrica usa e não refaz
-        env: { GH_TOKEN: "${{ github.token }}", DIA: "${{ steps.data.outputs.dia }}" }
+        env: { GH_TOKEN: "${{ github.token }}", DIA: "${{ steps.data.outputs.dia }}", CMD: "${{ needs.plano.outputs.cmd }}" }
         run: |
-          ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$PREFIXO-$DIA&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id // empty' || true)
-          if [ -n "$ID" ]; then gh run download "$ID" -n "$PREFIXO-$DIA" --dir saida || echo "não baixei o artefato"; else echo "sem artefato anterior para $DIA"; fi
+          # 02/01/2027: a conferência cuida de hoje e de amanhã, mas só baixava os vídeos de hoje: refez em 3 h o Corte e o Tiny
+          # de 03/01, que estavam prontos. Agora baixa os dois dias. E a busca tenta de novo quando o GitHub não responde ou
+          # quando o estado diz que há vídeo pronto; sem resposta nenhuma, a rodada para, e a próxima agenda o que está pronto.
+          DIAS="$DIA"; if [ "$CMD" = "conferir" ]; then DIAS="$DIA $(date -d "$DIA + 1 day" +%F)"; fi
+          for D in $DIAS; do
+            PRONTO=$(D="$D" python -c 'import json, os; d = os.environ["D"]; print(sum(r.get(d, {}).get("status") in ("pronto", "aprovado") and not (r[d].get("youtube") or {}).get("ok") for r in json.load(open("estado/publicados.json")).values()))')
+            RESP=""; ID=""
+            for i in 1 2 3 4; do
+              if ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$PREFIXO-$D&per_page=1" --jq '.artifacts[0] | select(.expired == false) | .workflow_run.id // empty'); then RESP=sim; fi
+              if [ -n "$ID" ] || { [ -n "$RESP" ] && [ "$PRONTO" = 0 ]; }; then break; fi
+              sleep $((i * 15))
+            done
+            if [ -z "$RESP" ]; then echo "o GitHub não respondeu à busca dos vídeos de $D; paro para não refazer o que está pronto"; exit 1; fi
+            if [ -z "$ID" ]; then echo "sem artefato anterior para $D ($PRONTO pronto(s) no estado)"; continue; fi
+            for i in 1 2 3; do
+              rm -rf /tmp/baixa; if gh run download "$ID" -n "$PREFIXO-$D" --dir /tmp/baixa; then mkdir -p saida && cp -rn /tmp/baixa/. saida/; break; fi
+              echo "não baixei o artefato de $D (tentativa $i)"; sleep $((i * 15))
+            done
+          done
           rm -f saida/alertas.txt   # 24/12: alerta que veio no artefato é de outra rodada e já foi avisado
       - name: Vídeos prontos que só esperam a nota do juiz (01/01)
         # o vídeo de amanhã pode estar no artefato de outro dia: o estado guarda a rodada em que ele ficou (fabrica/pendente.py)
