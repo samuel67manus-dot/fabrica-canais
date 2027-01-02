@@ -1299,6 +1299,20 @@ def test_serie_segue_a_ordem_e_nao_repete(monkeypatch, tmp_path):
         serie.escolher("x", "2030-01-05")
 
 
+def test_serie_adiantada_nao_repete_o_episodio(monkeypatch, tmp_path):
+    """02/01/2027: 04 e 05/01 foram feitos adiantados e os dois saíram com o episódio 14."""
+    regs = {"2030-01-01": {"pauta": "x episódio 02", "youtube": {"ok": True}},
+            "2030-01-02": {"pauta": "x episódio 03", "status": "pronto"}}
+    serie = _serie(monkeypatch, tmp_path, regs)
+    assert serie.escolher("x", "2030-01-02") == 3                   # o próprio dia continua com o dele
+    assert serie.escolher("x", "2030-01-03") == 4
+    regs["2030-01-03"] = {"pauta": "x episódio 03", "status": "pronto"}
+    assert "x episódio 03" in serie._prontos_antes("x", "2030-01-03") and not serie._prontos_antes("x", "2030-01-02")
+    assert serie.escolher("x", "2030-01-03") == 4                   # o repetido é trocado pelo seguinte
+    monkeypatch.setattr(serie, "hoje_sp", lambda: date(2030, 1, 3))  # dia que passou sem envio não segura o episódio
+    assert serie.escolher("x", "2030-01-03") == 3
+
+
 def test_serie_sem_episodio_nao_marca_falha(monkeypatch):
     from fabrica import __main__ as m
 

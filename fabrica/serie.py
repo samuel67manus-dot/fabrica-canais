@@ -41,8 +41,24 @@ def pauta_de(slug: str, n: int) -> str:
     return f"{slug} episódio {n:02d}"
 
 
+def _prontos_antes(slug: str, dia: str) -> set[str]:
+    """Episódios prontos, ainda sem envio, guardados para hoje ou para um dia antes deste (02/01/2027: a produção adiantada de
+    vários dias fazia o mesmo episódio em todos eles, porque só contava o que já estava no YouTube)."""
+    return {r.get("pauta") for d, r in estado.ler().get(slug, {}).items()
+            if hoje_sp().isoformat() <= d < dia and r.get("status") in ("pronto", "aprovado") and r.get("pauta")}
+
+
+def _mostrar_juiz(slug: str, n: int, ver: dict) -> None:
+    """A série não tem volta de correção: o motivo da nota fica no log, para quem for consertar o episódio."""
+    for p in ver.get("problemas") or []:
+        print(f"[serie] {slug} ep. {n}, juiz: {p[:400]}", flush=True)
+    if ver.get("correcoes"):
+        print(f"[serie] {slug} ep. {n}, correções: {ver['correcoes'][:1500]}", flush=True)
+
+
 def escolher(slug: str, dia: str) -> int:
-    """O menor episódio que ainda não foi enviado. Nunca passa na frente de um episódio já agendado para depois."""
+    """O menor episódio que ainda não foi enviado nem está pronto para um dia antes deste. Nunca passa na frente de um episódio
+    já agendado para depois."""
     enviados = {r.get("pauta"): d for d, r in estado.ler().get(slug, {}).items()
                 if (r.get("youtube") or {}).get("ok") and d != dia}
     if any(d > dia for d in enviados.values()):
@@ -50,7 +66,8 @@ def escolher(slug: str, dia: str) -> int:
     antes = [d for d, r in estado.ler().get(slug, {}).items() if hoje_sp().isoformat() <= d < dia and r.get("status") == pendente.AGUARDA]
     if antes:  # o de hoje ainda espera a nota: adiantar o de amanhã mandaria o mesmo episódio nos dois dias
         raise EsperaNota(f"{slug} {dia}: o episódio de {antes[0]} ainda espera a nota do juiz; este vem depois dele")
-    fila = [n for n in episodios(slug) if pauta_de(slug, n) not in enviados]
+    prontos = _prontos_antes(slug, dia)
+    fila = [n for n in episodios(slug) if pauta_de(slug, n) not in enviados and pauta_de(slug, n) not in prontos]
     try:
         escreve = bool(carregar_canal(slug).get("escrever_episodios"))
     except ErroFabrica:
@@ -132,8 +149,12 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     pasta = pasta_video(slug, dia)
     video, reg = pasta / "video.mp4", estado.registro(slug, chave)
     if reg.get("status") in ("pronto", "aguardando_aprovacao", "aprovado") and video.exists() and not rascunho:
-        print(f"[produzir] {slug} {dia}: já pronto, pulando", flush=True)
-        return reg
+        if reg.get("pauta") not in _prontos_antes(slug, chave) or (reg.get("youtube") or {}).get("ok"):
+            print(f"[produzir] {slug} {dia}: já pronto, pulando", flush=True)
+            if (pasta / "meta.json").exists():
+                _mostrar_juiz(slug, reg.get("episodio") or 0, json.loads((pasta / "meta.json").read_text(encoding="utf-8")).get("juiz") or {})
+            return reg
+        print(f"[produzir] {slug} {dia}: {reg.get('pauta')} já é o vídeo de um dia antes; faço o seguinte", flush=True)
     n = escolher(slug, chave)
     ep = json.loads(episodios(slug)[n].read_text(encoding="utf-8"))
     elenco = json.loads((PASTA / slug / "elenco.json").read_text(encoding="utf-8"))
@@ -157,6 +178,7 @@ def produzir(slug: str, dia, rascunho: bool = False) -> dict:
     try:
         ver, _ = juiz.julgar(canal, meta, cenas, video, total)
         meta |= {"nota_juiz": ver.nota, "juiz_versao": juiz.versao_ativa(), "juiz": ver.model_dump()}
+        _mostrar_juiz(slug, n, meta["juiz"])
     except ErroFabrica as e:
         print(f"[serie] juiz indisponível ({e}); o episódio fica guardado até ele responder", flush=True)
     (pasta / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
