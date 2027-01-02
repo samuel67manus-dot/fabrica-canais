@@ -417,10 +417,17 @@ class Membro:
 
 
 # ------------------------------------------------------------ GLB
+_trs = {}
+
+
 def trs(o):
     """posição, giro e escala com Y para cima"""
-    q, l, s = o.giro, o._l, o._s
-    return [round(v, 5) for v in (l.x, l.z, -l.y, q.x, q.z, -q.y, q.w, s.x, s.z, s.y)]
+    l, s = o._l, o._s; quat = o.rotation_mode == "QUATERNION"; r = o._q if quat else o._r
+    chave = (l.x, l.y, l.z, r.w if quat else None, r.x, r.y, r.z, s.x, s.y, s.z); antes = _trs.get(id(o))
+    if antes and antes[0] == chave: return antes[1]  # quase tudo fica parado de um quadro para o outro: não refaz a conta
+    q = r if quat else r.to_quaternion()
+    v = [round(v, 5) for v in (l.x, l.z, -l.y, q.x, q.z, -q.y, q.w, s.x, s.z, s.y)]
+    _trs[id(o)] = (chave, v); return v
 
 
 def modelo(arq, pai=None, pecas=None, fora=(), pos=(0, 0, 0), cores=None):
