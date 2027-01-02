@@ -590,7 +590,7 @@ def _uma_volta(rot: RoteiroLenda, lang: str, canal: dict, pasta: Path, rascunho:
         renderizar(props, wav, video, rascunho=rascunho, composicao="Lenda")
     if rascunho:
         return res
-    problemas = checar_video(video, total, canal["duracao_alvo"], canal.get("duracao_minima", 20))
+    problemas = checar_video(video, total, canal["duracao_alvo"], canal.get("duracao_minima", 20), voz=wav)
     if problemas:
         res["reprovacao"] = "vídeo reprovado na checagem: " + "; ".join(problemas)
         return res

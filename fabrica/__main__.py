@@ -556,7 +556,7 @@ def produzir(slug: str, dia, rascunho: bool = False, versao: str = "curta", paut
                     if pr25 is None and not reprovou_prancheta:
                         props = montar_props(canal, cenas, palavras, "narracao.wav", duracao)
                         renderizar(props, pasta / "narracao.wav", video, rascunho=rascunho)
-                    problemas = [] if rascunho else checar_video(video, duracao, canal["duracao_alvo"], minimo_do_canal(canal)) if not reprovou_prancheta else []
+                    problemas = [] if rascunho else checar_video(video, duracao, canal["duracao_alvo"], minimo_do_canal(canal), voz=pasta / "narracao.wav") if not reprovou_prancheta else []
                     if reprovou_prancheta:
                         feedback = reprovou_prancheta + " (nada foi renderizado; a próxima volta refaz só a prancheta)"
                     elif problemas:

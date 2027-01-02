@@ -261,7 +261,7 @@ def _ciclo_falso(monkeypatch, tmp_path, rot, notas):
     monkeypatch.setattr(m, "nota_retencao", lambda r, c, d, alvo=None: (9.0, []))
     monkeypatch.setattr(m, "narrar", lambda cenas, canal, dest: ([{**x, "inicio": i * 5.0, "duracao": 5.0} for i, x in enumerate(cenas)], [], 36.0))
     monkeypatch.setattr(m, "renderizar", lambda props, wav, video, rascunho=False: Path(video).write_bytes(b"v%d" % len(feedbacks)))
-    monkeypatch.setattr(m, "checar_video", lambda v, d, a, minimo=20: [])
+    monkeypatch.setattr(m, "checar_video", lambda v, d, a, minimo=20, voz=None: [])
     monkeypatch.setattr(m, "capa", lambda v, s, d: d)
     fila = list(notas)
 
@@ -362,6 +362,26 @@ def test_quadro_congelado_reprova(tmp_path, monkeypatch):
     monkeypatch.setattr(subprocess, "run", lambda *a, **k: R())
     erros = qualidade.checar_video(tmp_path / "v.mp4", 70.0, [62, 80])
     assert any("parada" in e for e in erros)
+
+
+def test_buraco_na_narracao_reprova_mesmo_com_musica(tmp_path, monkeypatch):
+    """a trilha tapa o silêncio no vídeo pronto; a conferência tem de olhar a narração sozinha"""
+    import subprocess
+
+    from fabrica import qualidade
+
+    monkeypatch.setattr(qualidade, "ffprobe_json", lambda v: {
+        "streams": [{"codec_type": "video", "width": 1080, "height": 1920}, {"codec_type": "audio"}], "format": {"duration": "10.0"}})
+    voz, video = tmp_path / "voz.wav", tmp_path / "v.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=300:d=10,volume='if(between(t,3,7),0,1)':eval=frame", str(voz)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=108x192:r=10:d=10", "-i", str(voz), "-f", "lavfi", "-i", "sine=900:d=10,volume=0.2",
+                    "-filter_complex", "[1][2]amix=normalize=0", "-t", "10", str(video)], check=True)
+    sem = qualidade.checar_video(video, 10.0, [8, 12], 5)
+    com = qualidade.checar_video(video, 10.0, [8, 12], 5, voz=voz)
+    assert not any("silêncio" in e for e in sem) and any("silêncio" in e for e in com)
+    # o respiro do fim não reprova, mesmo quando a narração acaba antes do vídeo
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=300:d=9,volume='if(gt(t,6.5),0,1)':eval=frame", str(voz)], check=True)
+    assert not any("silêncio" in e for e in qualidade.checar_video(video, 10.0, [8, 12], 5, voz=voz))
 
 
 # ---------- 19/12: engajamento (Shorts curtos, gancho no 1º segundo, loop, variação, medição) ----------
@@ -1429,7 +1449,7 @@ def test_volta_reprovada_antes_do_juiz_nao_conta_para_parar(monkeypatch, tmp_pat
     monkeypatch.setattr(m, "ITERACOES", 6)
     n = {"i": 0}
 
-    def checar(v, d, a, minimo=20):
+    def checar(v, d, a, minimo=20, voz=None):
         n["i"] += 1
         return ["tela preta"] if n["i"] == 2 else []
     monkeypatch.setattr(m, "checar_video", checar)

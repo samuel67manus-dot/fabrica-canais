@@ -24,7 +24,8 @@ GATILHOS = re.compile(
 )
 
 
-def checar_video(video: Path, duracao_esperada: float, alvo: list[int], minimo: float = DURACAO_MINIMA) -> list[str]:
+def checar_video(video: Path, duracao_esperada: float, alvo: list[int], minimo: float = DURACAO_MINIMA, voz: Path | None = None) -> list[str]:
+    """`voz`: a narração sozinha. Com música o silêncio se mede nela: no vídeo pronto a trilha tapa o buraco (02/01/2027)."""
     erros: list[str] = []
     info = ffprobe_json(video)
     v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
@@ -55,8 +56,16 @@ def checar_video(video: Path, duracao_esperada: float, alvo: list[int], minimo: 
     congelados = re.findall(r"freeze_duration: ([\d.]+)", r.stderr)
     if congelados:
         erros.append(f"imagem parada por {max(float(x) for x in congelados):.1f} s (máx. {CONGELADO_MAX} s)")
-    silencios = re.findall(r"silence_duration: ([\d.]+)", r.stderr)
-    if any(float(s) > 1.6 for s in silencios[:-1] if s):
+    if voz and Path(voz).exists():
+        r = subprocess.run(["ffmpeg", "-v", "info", "-i", str(voz), "-af", "silencedetect=n=-45dB:d=1.6", "-f", "null", "-"],
+                           capture_output=True, text=True)
+        m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", r.stderr)
+        fim_voz = int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if m else dur
+        # só o silêncio que vai até o fim é o respiro da última frase
+        silencios = [d for fim, d in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", r.stderr) if float(fim) < fim_voz - 0.3]
+    else:  # sem a narração à parte (série, com silêncio de propósito, e vídeo feito fora): a regra de sempre
+        silencios = re.findall(r"silence_duration: ([\d.]+)", r.stderr)[:-1]
+    if any(float(d) > 1.6 for d in silencios):
         erros.append("silêncio longo no meio do vídeo")
     return erros
 
