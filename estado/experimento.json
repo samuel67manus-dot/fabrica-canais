@@ -288,5 +288,40 @@
     "de_onde_veio": "Radar de hype de 01/01/2027: Mundo em Traços (276 inscritos) nariz 341 mil, ouvido 66 mil, mas mediana de 2,2 mil.",
     "regra": "Se passar de 3.000 views, vira série do Corte depois da leitura de 10/01.",
     "desfazer": "voltar a linha do estômago em pautas/corte-das-coisas-corpo-humano.txt"
+  },
+  "som_novo": {
+    "nome": "efeitos ligados ao que acontece na tela (som: novo)",
+    "primeiro_video": {
+      "corte-das-coisas": "2027-01-04",
+      "tiny-big-facts": "2027-01-04"
+    },
+    "antes_dele": "Corte e Tiny de 03/01 e antes saíram com o som antigo",
+    "medido": {
+      "corte-das-coisas 2027-01-04": {
+        "sons": 42,
+        "voz_acima_do_resto_db": {
+          "mediana": 31.1,
+          "pior_decimo": 16.7
+        }
+      },
+      "tiny-big-facts 2027-01-04": {
+        "sons": 38,
+        "voz_acima_do_resto_db": {
+          "mediana": 31.6,
+          "pior_decimo": 14.8
+        }
+      },
+      "tiny-big-facts 2027-01-05": {
+        "sons": 34,
+        "voz_acima_do_resto_db": {
+          "mediana": 27.9,
+          "pior_decimo": 12.0
+        }
+      }
+    },
+    "nao_conferido": "ninguém ouviu: tempo de cada som e gosto vêm do registro da rodada, não do vídeo",
+    "ler_em": "2027-01-10",
+    "cuidado": "começou junto com as regras novas de roteiro (escrita_nova): a leitura não separa um do outro",
+    "desfazer": "apagar a linha som: novo no yaml do canal"
   }
 }
